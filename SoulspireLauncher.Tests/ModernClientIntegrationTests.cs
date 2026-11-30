@@ -106,7 +106,7 @@ public sealed class ModernClientIntegrationTests
     }
 
     [Fact]
-    public void ModernNativeLaunch_RequiresAnExplicitEligibleNativePackageOnTesting()
+    public void ModernNativeLaunch_RequiresAnExplicitEligibleNativePackageOnBothChannels()
     {
         var manifest = BuildTestingModernManifest(baselineEligible: true, compatEligible: true, verified: false);
         var settings = new LauncherSettings { UpdateChannel = UpdateChannel.Testing, ClientEngine = ClientEngineMode.ModernNative };
@@ -127,7 +127,9 @@ public sealed class ModernClientIntegrationTests
         Assert.Equal(ClientEngineMode.ModernNative, ModernClientConfigGenerator.ResolveEngineForLaunch(settings, manifest));
 
         settings.UpdateChannel = UpdateChannel.Stable;
-        Assert.Equal(ClientEngineMode.Classic, ModernClientConfigGenerator.ResolveEngineForLaunch(settings, manifest));
+        Assert.Throws<InvalidOperationException>(() => ModernClientConfigGenerator.ResolveEngineForLaunch(settings, manifest));
+        native.ClientVerified = true;
+        Assert.Equal(ClientEngineMode.ModernNative, ModernClientConfigGenerator.ResolveEngineForLaunch(settings, manifest));
     }
 
     [Fact]
@@ -153,6 +155,36 @@ public sealed class ModernClientIntegrationTests
         manifest.ModernClient.Baseline.PackageUrl = "http://insecure.example.com/client.zip";
         Assert.False(ManifestUpdateService.ValidateManifestForChannel(manifest, UpdateChannel.Testing, out var badUrlErr));
         Assert.Contains("HTTPS", badUrlErr);
+    }
+
+    [Fact]
+    public void NativePackageValidation_RequiresValidMetadataAndStableCertification()
+    {
+        var manifest = BuildTestingModernManifest(verified: true);
+        var native = new ManifestModernClientPackage
+        {
+            Profile = "native",
+            PackageUrl = "http://example.test/native.zip",
+            PackageSha256 = new string('a', 64),
+            PackageSize = 1024,
+            ExperimentalEligible = true
+        };
+        manifest.ModernClient!.Native = native;
+
+        Assert.False(ManifestUpdateService.ValidateManifestForChannel(manifest, UpdateChannel.Testing, out var invalidUrl));
+        Assert.Contains("HTTPS", invalidUrl);
+        native.PackageUrl = "https://example.test/native.zip";
+        Assert.True(ManifestUpdateService.ValidateManifestForChannel(manifest, UpdateChannel.Testing, out var validTesting), validTesting);
+
+        manifest.Channel = "stable";
+        Assert.False(ManifestUpdateService.ValidateManifestForChannel(manifest, UpdateChannel.Stable, out var unverifiedStable));
+        Assert.Contains("clientVerified=false", unverifiedStable);
+        native.ClientVerified = true;
+        native.PackageSize = 0;
+        Assert.False(ManifestUpdateService.ValidateManifestForChannel(manifest, UpdateChannel.Stable, out var invalidSize));
+        Assert.Contains("packageSize", invalidSize);
+        native.PackageSize = 1024;
+        Assert.True(ManifestUpdateService.ValidateManifestForChannel(manifest, UpdateChannel.Stable, out var validStable), validStable);
     }
 
     [Fact]

@@ -66,7 +66,8 @@ public sealed class ModernClientConfigGenerator
     {
         var engine = ResolveEffectiveEngine(settings, manifest);
         if (settings.ClientEngine == ClientEngineMode.ModernNative &&
-            ManifestUpdateService.NormalizeUserFacingChannel(settings.UpdateChannel) == UpdateChannel.Testing)
+            (ManifestUpdateService.NormalizeUserFacingChannel(settings.UpdateChannel) == UpdateChannel.Testing ||
+             manifest.ModernClient?.Native is not null))
         {
             var package = manifest.ModernClient?.Native;
             if (engine != ClientEngineMode.ModernNative || package is null ||
@@ -74,7 +75,7 @@ public sealed class ModernClientConfigGenerator
                 string.IsNullOrWhiteSpace(package.PackageUrl))
             {
                 throw new InvalidOperationException(
-                    "The Testing manifest does not provide an eligible Modern Native client package. Check / Sync Updates or explicitly select another client profile.");
+                    "The selected channel does not provide an eligible Modern Native client package. Check / Sync Updates and try again.");
             }
         }
         return engine;
