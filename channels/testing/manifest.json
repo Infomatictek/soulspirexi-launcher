@@ -8278,477 +8278,477 @@
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/adventurer.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/adventurer.png",
-      "sha256": "55b267c4543c5f8a3a8d031308dd92246407abdb581b4de6aed89c6d04e712e9",
-      "size": 1390
+      "sha256": "5f11ddf70e0e0273dccbabc3414c0d9de6981e9fe56cbe3a24388d8273ef1dea",
+      "size": 16090
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/aegistemplar.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/aegistemplar.png",
-      "sha256": "cd4b56498075d725f9bc33b00de7293006a41d300007d0e8bd9f48500f84b1a5",
-      "size": 17959
+      "sha256": "331e82cdef3cbfa3356dec0deb926ee4ea79467e07e7573f9efeb71505cb8585",
+      "size": 27562
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/alphawarden.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/alphawarden.png",
-      "sha256": "51b0e0f653791a17d757f9d1ff76dc8192de5cf760dc44fd33bf50d64484ccb7",
-      "size": 28300
+      "sha256": "cdca8ca34701d8a2be4d6af364a3768997d3c1058f13f6b40f2f3491704831e4",
+      "size": 28572
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/animist.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/animist.png",
-      "sha256": "42eb28f1274fc2386a41b2e07bbe2fd2b47dcd59fc839e03c4413e98328dfb7d",
-      "size": 21975
+      "sha256": "8a61dcda9492acd6c7d75bc2aa724072de8b53a6171f626907f3d57120d0f304",
+      "size": 26863
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/arcanearcher.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/arcanearcher.png",
-      "sha256": "8aa6dd7d4679f5111f300bb2f5f2513fa9cbab68da767ff4f17e03a878e2f371",
-      "size": 1409
+      "sha256": "77c1d1a760a926fdd36b6e69b264618bc8c875aa203249915346977b53807234",
+      "size": 22713
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/archivist.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/archivist.png",
-      "sha256": "e906bf49888a2818bfdbe1341d8f329af3c2026eace845c0edf7cb208c6b3bff",
-      "size": 1244
+      "sha256": "de31ab3d989d35018565abaa3168b227a5ae9818b7dca35b8368929da0fe8347",
+      "size": 22082
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/astromancer.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/astromancer.png",
-      "sha256": "68be91c7871dd55d73c14a7686a2fff0cb52e65e8d91160a61524e0d5627af0f",
-      "size": 1213
+      "sha256": "cef4cbae5a4d3da27033623d4149848fa3fe2968e7689ead9970b9690b5c2bd2",
+      "size": 16267
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/azurebastion.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/azurebastion.png",
-      "sha256": "784844b0456016533851e9d575331cd346431833c89ebd38cd1fa58ad9837563",
-      "size": 22182
+      "sha256": "56bc0a63c379256dc9692a26a480eadabb2e419b490bfdeaadc13bd687e59c5b",
+      "size": 26901
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/bandit.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/bandit.png",
-      "sha256": "14741f8e47d7ed0624d35de34ee181d20d6e2fd130e0628d1911e004f4e0c013",
-      "size": 1423
+      "sha256": "e294c29c05b5fee2caaaa7a21d8f53f1863a8df65828afaeebb432868f23e04b",
+      "size": 16075
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/beastspeaker.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/beastspeaker.png",
-      "sha256": "a95453337e43c3004d720fc058ec865cd44dc25a71886d3af39c4ca708ffb2ad",
-      "size": 1177
+      "sha256": "a47fb90501e75afdf4d950c4d25bf07d460b9b2bb263b846197811f7e314198a",
+      "size": 23629
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/berserker.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/berserker.png",
-      "sha256": "539dce2f8d744d1af9a9ad77dee5589b2bff6fab450f2b3df2fb6bb346dd0f72",
-      "size": 17345
+      "sha256": "2efa13149841bebb227e147c0e45af7e2b48feae833e8087b9711990a77a8e98",
+      "size": 16518
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/bishop.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/bishop.png",
-      "sha256": "908dfe156f19c307aa52b9ff997dd42b93a0f03e12553f048ab331fc96884ac7",
-      "size": 19164
+      "sha256": "9fcaa711fbe84af4e0540951248ae25a0862a3403bf8001158b99bb8f91e8d9e",
+      "size": 25623
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/blackbelt.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/blackbelt.png",
-      "sha256": "0aa6550a825a47a6d2367e33f9e0891b3a7878a3e14fc1fa5151f930cef7766a",
-      "size": 23081
+      "sha256": "08b1d8787130fd79947e2bcc62bf092d980aa7bc53906c89dd95b965c0a1372d",
+      "size": 16518
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/bladewheel.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/bladewheel.png",
-      "sha256": "6bfa0964991fb85fe0996ed7b4386d1524d44d8d45e1875b9129df02c291902f",
-      "size": 23710
+      "sha256": "2660418fc103fcb4cbcbf86cea9d54b05798165336f7fab7c9f4fa1e8cb9ed3a",
+      "size": 16558
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/buccaneer.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/buccaneer.png",
-      "sha256": "616a4b34987c43465fdb88baf930de575925b937da9a11a824c9c8c1ecba3ccd",
-      "size": 18185
+      "sha256": "6d4da576709c67430dcf13bcdf0bcc02e7ddea4c1dddb137fff90a5abb36b3e9",
+      "size": 28311
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/celestial.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/celestial.png",
-      "sha256": "f91633ac1501ba3ca099e95450121023865ad237b1dfa2e1190f7afc7fcb9227",
-      "size": 25248
+      "sha256": "d9def2150ff5ec3cbadd0db2585495b6e9b62fae5d55524a9014445e2909b5a1",
+      "size": 26270
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/channeler.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/channeler.png",
-      "sha256": "66cbe982f33a57d5c31bf37b87d76a78d1f6861390650b84a186f317152ba25b",
-      "size": 1415
+      "sha256": "c4ee164af7d13040a5fa4e7fbab7bea73e1500e456cc18c7bffb9eec269a1ecd",
+      "size": 23416
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/chiweaver.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/chiweaver.png",
-      "sha256": "29c5b962ea1e7ac3f49901e50560f80169098a25df54cd82238d58ffdb035538",
-      "size": 19669
+      "sha256": "115192dcfabe7e364caee1daac97dcc6d19e59d0499c2428a404c555b2c4b4f4",
+      "size": 25562
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/commander.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/commander.png",
-      "sha256": "2801ee6923186fb6234813e5b7e2e7ddd707cb114239f9853e8fdc7747a3a091",
-      "size": 17905
+      "sha256": "d522acba2be7de8c623efcec768a764aebba11bb667aff9860027b312b598666",
+      "size": 23803
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/crimsonduelist.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/crimsonduelist.png",
-      "sha256": "eb205d75ed63d9d2398819bb27b22ea8812815755cdb423181a484ec32492871",
-      "size": 14978
+      "sha256": "3696d89dfc6fbab156894fa94be0401d9b28c611071002ad745ac9a243ae47e8",
+      "size": 28246
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/diviner.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/diviner.png",
-      "sha256": "d80b294b05a0a6251067bce0def252b654b98a71f19ef55da9bc5db469c03b66",
-      "size": 1413
+      "sha256": "4d9eab8b1e096558e67c800d468650e3aa2c82f9b03b2c91408fc9c47376081d",
+      "size": 23814
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/dreadnought.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/dreadnought.png",
-      "sha256": "a1ebbdb2d952052ad5f141b3762fe9788ec850a5614a0b20842ad10fdb3cd492",
-      "size": 19729
+      "sha256": "7edc37dd4a41046a8e8f37292e6899da9eb75ee4a6ebf91dc42f7e4c98618ce9",
+      "size": 26572
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/echo_neutral.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/echo_neutral.png",
-      "sha256": "45f223df83c2c62979331c0824dd9d00abbaafe75f3980fcbd68270699309299",
-      "size": 787
+      "sha256": "3a1b8331dc070a11873cf7c8a40f6e0ece1464c60ef24b2bb4e69fc7b9375703",
+      "size": 26041
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/flintlock.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/flintlock.png",
-      "sha256": "3a65c8bb77154869362cca4f5dc7fb45a869e7b1447c20eee9f730ff27ab0c07",
-      "size": 18448
+      "sha256": "5c836f33d0e9bb21202dab9504718a7024570fb45d43eaf0185b778b4a763c1b",
+      "size": 16613
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/gambler.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/gambler.png",
-      "sha256": "24e47fc2625d9eee5bfad8dab809eb01549fec1bf8a5036e32c12c4b3d103791",
-      "size": 18116
+      "sha256": "47b5f9d5633b74968f8b0c6b573b7b1a1c2ff91f9486b6c907e3602a96fc3ec5",
+      "size": 22549
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/gladiator.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/gladiator.png",
-      "sha256": "d34ee2f4693e2da843774fecab95179093eb359b66261af2ac4d48eab1f9afab",
-      "size": 25068
+      "sha256": "b2bb8858f02a4aee0eccf3464e4a3865ac724cdf4bc5e73498bcfe9d4338564d",
+      "size": 26880
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/herald.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/herald.png",
-      "sha256": "d2eaff5d83e43023b75950f896117ed914b4b4c7532de62096f44fe7558e6ee5",
-      "size": 1394
+      "sha256": "760363b50a2209947b439d4e3eecb2cd12ee178529dfca47e7927c2a9c61849e",
+      "size": 23810
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/huntsman.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/huntsman.png",
-      "sha256": "e766e5bd691040a25bd78ba0fae45e4198a2b7cfbfa612de4c22d446bc034bb2",
-      "size": 20769
+      "sha256": "7e9e5d73ffb2194a2bdca78950652ce17d966d06fe0add97da990c2e00635aa1",
+      "size": 26884
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/imperialarcher.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/imperialarcher.png",
-      "sha256": "f17928441c840fde3508947045ae281c7c39a1fcca95b4279fbcda3599aa826d",
-      "size": 16981
+      "sha256": "ec29435df441ab7e47e434cc79a5e4103d38b28013690766e08e8fbd2ce5ce80",
+      "size": 15496
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/inquisitor.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/inquisitor.png",
-      "sha256": "f2d18ba9843384e72a8d04d306bda29273cb677924323e2ccc5f7ecb0743c45d",
-      "size": 17256
+      "sha256": "d43051e74fa323cd7ac031952a3f54c3a84fbf61f29e5d909177e1046d77840c",
+      "size": 28273
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/kagemusha.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/kagemusha.png",
-      "sha256": "af693165c705ff5d6e7c2179b9b67bb2ff20cb3336480f92530c9519a687b873",
-      "size": 15282
+      "sha256": "692d520ff6dbe281c4006e718ae8e9ff83da44ac59518d753ef7c76a9dedfc90",
+      "size": 28524
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/kurogane.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/kurogane.png",
-      "sha256": "e9e4c118e2fce28ff7ff307b8440f27931bd9d1ecb8c9bbdbbde2d6b0e99a475",
-      "size": 2737
+      "sha256": "bc6beb0030219f909f5c600ac5c5e896aed1659c2db7b44274266fa9520132e7",
+      "size": 16411
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/lancer.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/lancer.png",
-      "sha256": "645f6c66194b4df3676e78e28c8da759dc9f9c5c5267cd67bb26eb34d4a606bf",
-      "size": 1250
+      "sha256": "de04654f3f8c247c51204441539bacc3e6473cc13bcc8b1de5326a7302246b04",
+      "size": 15894
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/lifebinder.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/lifebinder.png",
-      "sha256": "4043059d5b50f73d86772d0c2b12937a4e142e2463ff00cfeb77e794888fad93",
-      "size": 18090
+      "sha256": "e73d3f46c1c194afffdddc2e57f0320591095a3d17b077e63ad0d8169ab1a68e",
+      "size": 25588
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/magus.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/magus.png",
-      "sha256": "97628663b781176dbc3694d8b1ac59d807a9797ccf9d2867fea90eb99257dc49",
-      "size": 26087
+      "sha256": "3ff4bb3d245d307f7a632567922eaa0d3f1dec43a0084e940ac44ca61201a912",
+      "size": 25511
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/medic.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/medic.png",
-      "sha256": "1eaf008e397b3696a28923e9422c962bafc74675dd8698ce2ed97b0d4c623218",
-      "size": 14895
+      "sha256": "7ea2c344ad2990c5ba8ee70987e229586c2905ce58c87e30cf51385f271c5d28",
+      "size": 25078
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/minstrel.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/minstrel.png",
-      "sha256": "27f5815a74dba20c2145bd9579964cef7018583b5731e41a3160f87bf02c7e5e",
-      "size": 1090
+      "sha256": "ede1f7fe28ad2b7ed3470c72814eb0fd0078c5b8d9f0c9775a99bfc8e60be915",
+      "size": 26265
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/miragesentinel.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/miragesentinel.png",
-      "sha256": "66d6feb05a81581a0e637d8d96f36b2b3f7b0903164efdfbba208ce74dbde354",
-      "size": 24585
+      "sha256": "6043c58a669b09036fcc1107b458ec038aa412a03c43a106d7dceeea74f61a0b",
+      "size": 29115
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/musician.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/musician.png",
-      "sha256": "57d127b1ae6b610c659f1ae2bcebaa87d700b267defeb657d4ab5b2d1843f9bc",
-      "size": 1449
+      "sha256": "5cba03ecb39916c68d31a2d3c963be40d58c08a2fcd77bb9f69e00540ac597a6",
+      "size": 21906
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/necromancer.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/necromancer.png",
-      "sha256": "e7322d8792f8938a5ae29df3825e715b379cc31df40d8693b2a6eac62d63d698",
-      "size": 13658
+      "sha256": "dd8822cdd634cfde8fd5707ba2b45c0e0d0ccedbd239a5b87194893ce1fd6476",
+      "size": 26889
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/nightblade.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/nightblade.png",
-      "sha256": "372ea74b9bfbaa8006671341511fa3c8549ba17eaade43cfd6e30a257378fc2b",
-      "size": 1403
+      "sha256": "b25c7528189b3a00e7551d11f2a19cbc62583c3e8d5e971b2cbe367261c82a98",
+      "size": 23589
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/oathbreaker.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/oathbreaker.png",
-      "sha256": "38b6c89994dfbc3411bfe128b8b2561d7892d334994b04b40a523ee871b9a82c",
-      "size": 1508
+      "sha256": "7c854a83ff3727c9973f4b994a1bdb2c59c65e59963948b6e6f9bfb0ca678fdc",
+      "size": 16240
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/phantom.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/phantom.png",
-      "sha256": "87ccc8f87dcca078e1e30fadf0026fd119ec6ce2913f5f8b140da141d196a9c6",
-      "size": 1433
+      "sha256": "79b19bab7b27a7d481e7e991bd6063f10834b5db15ecd1ec04b03b1d5994c4f1",
+      "size": 29088
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/primalist.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/primalist.png",
-      "sha256": "7b3c8a477ebeb96e5afc885cad7ee575c658e6aeac0756fd603fc21525fb4884",
-      "size": 1438
+      "sha256": "463cf5272fd43b1770579371dd8f13c0e278c3df5895753ce5f6dfb3154a0e06",
+      "size": 16470
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/pugilist.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/pugilist.png",
-      "sha256": "c1d77e45048b9813542b677c0ba9ea4c1ab5a45210dbb1a246daf71dbf31f003",
-      "size": 18433
+      "sha256": "8e428d0ecfc78bd3036ad2a4f6c152ee98a07418c0e7fbd2cf536ebd8e1706d6",
+      "size": 16711
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/reaper.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/reaper.png",
-      "sha256": "8cf37137af74ae1c28af81d7b68ed1b258e719bd4df4c37a8a748d79b0150ec5",
-      "size": 1439
+      "sha256": "85850a6dfe7cf571cf5db0cccab6d9f15e4f614a54fa659a9cf18e1f7e26f74c",
+      "size": 16043
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/ronin.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/ronin.png",
-      "sha256": "5349992fe70637920c277028a81d29a336db19f07036752f4fc10b5454cc2c10",
-      "size": 16737
+      "sha256": "6f1e975ada182b2697db2b1272a3d7171583f569cc9377937f40034b14be4d5e",
+      "size": 26682
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/royaltactician.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/royaltactician.png",
-      "sha256": "694b8c89d7e86eed0d26759b28d440375729be499e1a281e99b769fd0d93fcae",
-      "size": 1100
+      "sha256": "f678d38c6e2e697e3dd888db004bf5b58cdce67754cb979d225bd3c1ff048bf9",
+      "size": 21801
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/sage.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/sage.png",
-      "sha256": "0bfa8460f77ebe8750c2ed177bd36868e8ab4f02d9d4262778ae5bbca66f5f2a",
-      "size": 12521
+      "sha256": "6d8cccad48a542ebfba7d080f62c0aac6565a7da6ab442aead875543d40b68b6",
+      "size": 16083
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/scarletweaver.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/scarletweaver.png",
-      "sha256": "daf4b1f65dfc52036933f1d0e40fe8bc7909f79b8fc95c166f6779b81a12edc9",
-      "size": 1191
+      "sha256": "43633491854be727fd8822a03a9c3148f67d145d94f8fc1ff8051ae89533f177",
+      "size": 15983
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/scourge.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/scourge.png",
-      "sha256": "351a7501c5fc5ba96aced23973cfe663ccd0e3026e15c2784d27ff645d1143e3",
-      "size": 1438
+      "sha256": "301ca5279507fdfc3213f747aeeb419b154f13dcf0449955a944672267d381f5",
+      "size": 23889
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/sensei.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/sensei.png",
-      "sha256": "a0244acdf6debc5c64ec9b3bb77acab6e94ee33ad7cfaff8e53438d88494c433",
-      "size": 14292
+      "sha256": "c8f01b418b462c279ebb21ed362294e9c19d904f218931123961d9c0f1d4c902",
+      "size": 26636
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/skyborn.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/skyborn.png",
-      "sha256": "690ee4890b3d471cbd833daf4c344ade0868170f64afe8dc65ae7a7c3c334ef3",
-      "size": 1347
+      "sha256": "bcb3df8dad58ab903c3d5e4b7d66b05f123aebe566ecf43330ed2aba876d3097",
+      "size": 26731
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/sniper.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/sniper.png",
-      "sha256": "d10530f2a160e81f6203f0fb43c3a4c8a1dad484e4d6dfaf096a7be3de049d7c",
-      "size": 1090
+      "sha256": "cf20940287d9bf1f39f524915900cdc84cfcff8a3c845001be53797326c3dc58",
+      "size": 16669
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/spartan.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/spartan.png",
-      "sha256": "79f160854cf4fdb8a62d104a5ecff2e110e96a76c93fcd4aa1f6cd33c7908ed3",
-      "size": 19083
+      "sha256": "b2bb8858f02a4aee0eccf3464e4a3865ac724cdf4bc5e73498bcfe9d4338564d",
+      "size": 26880
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/spellblade.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/spellblade.png",
-      "sha256": "049bf08998e9a06a67b116e25b0fd047a00cd2d128df6d97a96100d57963cc13",
-      "size": 20081
+      "sha256": "62589f38544bbb68127e580582d2c7970953af410a3defe220dd2e978b71ec9d",
+      "size": 15983
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/templar.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/templar.png",
-      "sha256": "c66987f764b78cbb6f51c1930c9aba960c21f26d5dff0d7bf50481615ea01abb",
-      "size": 25227
+      "sha256": "c3e5cb4ead0414207fb5424b1c9550ea37127e49b6485c588efc095848d2520e",
+      "size": 25564
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/terramancer.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/terramancer.png",
-      "sha256": "74448a9aa8e29bbfca5e8f8718bf0df2a5a1a588b3cb5e777188155a3481b4b3",
-      "size": 1346
+      "sha256": "aa0cf52405c7cb9610df3790780548d72fa7e58c9c9dcbd6ab8bf5b70d3c1d41",
+      "size": 16101
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/trickster.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/trickster.png",
-      "sha256": "4a4ec37dedfc003ac207ab872f8289f2b4bc0fe9e648ee1165ec624756aee779",
-      "size": 1236
+      "sha256": "249a1c065ba23098115f07d2be110ac3e5ec865b64077ede2a19e2cba5e783c2",
+      "size": 23634
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/untamed.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/untamed.png",
-      "sha256": "2bd2c6980c059ce3c393ac6779d955ee442c1be62e82dbe5cc3443e72569184c",
-      "size": 1477
+      "sha256": "6e6eb41f1ec6c6d7ce05b3bbb43408d066080007ba4ba9b23ab4f86f0004bbb1",
+      "size": 16310
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/valkyrie.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/valkyrie.png",
-      "sha256": "b303b083b783833cb44affa13a16912607eb7ac2ad87813d2a3fa7d130a4835d",
-      "size": 1483
+      "sha256": "dec35fcb9345e9ec94a0a4d391f1305a57437e918c38a38133a3ea3551c2e695",
+      "size": 23739
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/vampire.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/vampire.png",
-      "sha256": "f05a3bddfb6abdb842382ecc3d1597ff51fe45615e8b2e3c44baa482c4a6f62e",
-      "size": 20458
+      "sha256": "95fe69765079980e186aad12838e15980636706afd007f3e3036d8721f3df66e",
+      "size": 26322
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/vanguard.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/vanguard.png",
-      "sha256": "9b6ddfc1c7f2d1ba88e11394d0551bcb1cc6c642bd5de42244f41df827ea3056",
-      "size": 18314
+      "sha256": "f0649ef4aec6512e6e8ffbe4c1ec339149a1e43b4c54fd6c3242fd301f72a5f7",
+      "size": 28557
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/verdant.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/verdant.png",
-      "sha256": "1326e69024063a09f9e7fcfdea848bf04591dfc0c21b5e5070437bdfd0768a96",
-      "size": 17417
+      "sha256": "f81eff2698f07affc4b3cfef058b9696106c15dea106ce175152148ebe5bf558",
+      "size": 25136
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/warlord.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/warlord.png",
-      "sha256": "a5b21e0b11b130a933d0252afb264bb8bccaff736708ddd2e8a185233f20056a",
-      "size": 15849
+      "sha256": "edda5ea4f655cbdffe1ce2f0c833a66fc73c8236ac619d4cbb1c3dc2b0f52c2d",
+      "size": 23746
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/warmage.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/warmage.png",
-      "sha256": "f3d2f7e45d3bd60c83441ea8479b118d085fe3a5094c651f10a67e014d5a186b",
-      "size": 1273
+      "sha256": "0e64bfbbc7efa4539a7652457d1ebf1ec5d04644f767d5a85ccc47c7171b39e6",
+      "size": 16059
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/wyvernheart.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/wyvernheart.png",
-      "sha256": "96dacbfadb3ee9f1eb3856b0aaed5c90e1cc7a4d6cdbb9d5c10fb02d0511bdb0",
-      "size": 16531
+      "sha256": "faa950bb45db416755a98f132ea3ce933bb783a44cbf9bfc87bda5db36500ebf",
+      "size": 26584
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/crystals/zealot.png",
       "targetPath": "vanacore/soulspire_core/assets/crystals/zealot.png",
-      "sha256": "0fb5f25f0a35287dab98495a23e51fd093d8120c35a29cb219f3d9a5cc57b527",
-      "size": 1339
+      "sha256": "b3da0ec5b95337ede67dfad966e025c546a5ca60d3ae75aa8be83aa89bfbf1b0",
+      "size": 16117
     },
     {
       "category": "addon",

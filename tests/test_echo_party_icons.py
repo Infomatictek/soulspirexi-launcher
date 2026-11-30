@@ -56,7 +56,7 @@ class EchoPartyIconsTest(unittest.TestCase):
     def test_neutral_echo_fallback_icon_present_and_in_testing_manifest(self):
         self.assertTrue(NEUTRAL_ICON.is_file(), "Missing neutral Echo fallback icon echo_neutral.png")
         w, h, _bd, color_type, size, sha = read_png_header(NEUTRAL_ICON)
-        self.assertEqual((w, h), (64, 64))
+        self.assertEqual((w, h), (128, 128))
         self.assertEqual(color_type, 6, "echo_neutral.png must be RGBA with transparency")
 
         manifest = json.loads(TESTING_MANIFEST.read_text(encoding="utf-8"))
