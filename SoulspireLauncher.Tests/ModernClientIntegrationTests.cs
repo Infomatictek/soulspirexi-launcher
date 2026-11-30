@@ -491,6 +491,58 @@ public sealed class ModernClientIntegrationTests
         }
     }
 
+    [Theory]
+    [InlineData(ClientEngineMode.ModernBaseline)]
+    [InlineData(ClientEngineMode.ModernCompat)]
+    [InlineData(ClientEngineMode.ModernNative)]
+    public void ModernClientConfigGenerator_StartsNewAccountsOnLowAndPreservesGraphicsChanges(ClientEngineMode mode)
+    {
+        var profileDir = Path.Combine(Path.GetTempPath(), $"sxi-graphics-{Guid.NewGuid():N}");
+        var settings = new LauncherSettings { Username = "Rin" };
+        var gamepad = new FfxiGamepadConfig(null, null, null, null, "Test");
+        var generator = new ModernClientConfigGenerator();
+        try
+        {
+            var iniName = generator.WriteAllConfigs(profileDir, settings, mode, "play.soulspirexi.com", null, null, gamepad);
+            var iniPath = Path.Combine(profileDir, iniName);
+            var freshIni = File.ReadAllText(iniPath);
+            Assert.Contains("drawdistance=1", freshIni);
+            Assert.Contains("drawdistance.mobs=1", freshIni);
+            Assert.Contains("glow.quality=0", freshIni);
+            Assert.Contains("[graphics.effects]", freshIni);
+            Assert.Contains("sun.enabled=0", freshIni);
+            Assert.Contains("aniso=2", freshIni);
+            Assert.DoesNotContain("antialias=", freshIni);
+
+            // A player can set custom values or let VanaCore restore defaults by removing keys.
+            File.WriteAllText(iniPath, """
+                [graphics]
+                renderer=d3d12
+                drawdistance=3
+                antialias=fxaa
+                [graphics.effects]
+                bloom.enabled=1
+                """);
+            settings.ModernClientUseD3D11Fallback = true;
+            generator.WriteAllConfigs(profileDir, settings, mode, "play.soulspirexi.com", null, null, gamepad);
+            var customizedIni = File.ReadAllText(iniPath);
+            Assert.Contains("renderer=d3d11", customizedIni);
+            Assert.DoesNotContain("renderer=d3d12", customizedIni);
+            Assert.Contains("drawdistance=3", customizedIni);
+            Assert.Contains("antialias=fxaa", customizedIni);
+            Assert.Contains("bloom.enabled=1", customizedIni);
+            Assert.DoesNotContain("drawdistance.mobs=", customizedIni);
+            Assert.DoesNotContain("sun.enabled=", customizedIni);
+        }
+        finally
+        {
+            if (Directory.Exists(profileDir))
+            {
+                Directory.Delete(profileDir, recursive: true);
+            }
+        }
+    }
+
     [Fact]
     public void ModernClientConfigGenerator_InheritsAndPreservesCustomFfxiGamepadBindingsAcrossRelaunches()
     {

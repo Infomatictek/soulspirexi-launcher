@@ -102,7 +102,17 @@ public sealed class ModernClientConfigGenerator
         string serverHost,
         string? polFolder,
         string? ffxiFolder,
-        FfxiGamepadConfig? gamepadConfig = null)
+        FfxiGamepadConfig? gamepadConfig = null) =>
+        BuildIniContent(settings, mode, serverHost, polFolder, ffxiFolder, gamepadConfig, null);
+
+    private static string BuildIniContent(
+        LauncherSettings settings,
+        ClientEngineMode mode,
+        string serverHost,
+        string? polFolder,
+        string? ffxiFolder,
+        FfxiGamepadConfig? gamepadConfig,
+        string? existingIni)
     {
         var isBaseline = mode == ClientEngineMode.ModernBaseline;
         var isNative = mode == ClientEngineMode.ModernNative;
@@ -177,7 +187,7 @@ public sealed class ModernClientConfigGenerator
 
         sb.AppendLine("[graphics]");
         sb.AppendLine($"renderer={(settings.ModernClientUseD3D11Fallback ? "d3d11" : "d3d12")}");
-        sb.AppendLine();
+        AppendGraphicsSettings(sb, existingIni);
 
         var ffxiWindowMode = settings.WindowMode switch
         {
@@ -241,6 +251,54 @@ public sealed class ModernClientConfigGenerator
         sb.AppendLine($"enabled={(isBaseline ? 0 : 1)}");
 
         return sb.ToString();
+    }
+
+    private static void AppendGraphicsSettings(StringBuilder sb, string? existingIni)
+    {
+        if (existingIni is null)
+        {
+            // Match VanaCore's bundled Low preset in addons/vanacore/vana/vana.lua.
+            sb.AppendLine("drawdistance=1");
+            sb.AppendLine("drawdistance.mobs=1");
+            sb.AppendLine("glow.quality=0");
+            sb.AppendLine();
+            sb.AppendLine("[graphics.effects]");
+            sb.AppendLine("sun.enabled=0");
+            sb.AppendLine("sun_detail=1024");
+            sb.AppendLine("sun_distance=60");
+            sb.AppendLine("ao.enabled=0");
+            sb.AppendLine("ao_quality=0");
+            sb.AppendLine("fog.enabled=0");
+            sb.AppendLine("bloom.enabled=0");
+            sb.AppendLine("rays.enabled=0");
+            sb.AppendLine("elight.enabled=0");
+            sb.AppendLine("filter=0");
+            sb.AppendLine("aniso=2");
+            sb.AppendLine();
+            return;
+        }
+
+        // VanaCore represents many preset defaults by removing keys. Preserve those absences.
+        var sections = SettingsImportService.ParseIni(existingIni);
+        if (sections.TryGetValue("graphics", out var graphics))
+        {
+            graphics.Remove("renderer");
+            foreach (var (key, value) in graphics)
+            {
+                sb.AppendLine($"{key}={value}");
+            }
+        }
+        sb.AppendLine();
+
+        if (sections.TryGetValue("graphics.effects", out var effects) && effects.Count > 0)
+        {
+            sb.AppendLine("[graphics.effects]");
+            foreach (var (key, value) in effects)
+            {
+                sb.AppendLine($"{key}={value}");
+            }
+            sb.AppendLine();
+        }
     }
 
     public static string BuildBootScriptContent(LauncherSettings settings, ClientEngineMode mode)
@@ -322,20 +380,9 @@ public sealed class ModernClientConfigGenerator
         var iniPath = Path.Combine(modernProfileDir, iniFileName);
         var bootPath = Path.Combine(modernProfileDir, BootScriptRelativePath);
 
-        // Preserve existing customized [ffxi] gamepad.* bindings in vanacore.ini across updates/relaunches;
-        // otherwise non-destructively import the player's real FFXI controller config (Registry / Ashita).
-        FfxiGamepadConfig? resolvedGamepad = explicitGamepadConfig;
-        if (resolvedGamepad is null && File.Exists(iniPath))
-        {
-            try
-            {
-                resolvedGamepad = SettingsImportService.ParseVanaCoreIniGamepadConfig(File.ReadAllText(iniPath, Encoding.UTF8));
-            }
-            catch
-            {
-                // Fall back to fresh non-destructive import below.
-            }
-        }
+        var existingIni = File.Exists(iniPath) ? File.ReadAllText(iniPath, Encoding.UTF8) : null;
+        // Keep the account's bindings when available, then fall back to the FFXI controller import.
+        var resolvedGamepad = explicitGamepadConfig ?? SettingsImportService.ParseVanaCoreIniGamepadConfig(existingIni);
 
         if (resolvedGamepad is null)
         {
@@ -348,7 +395,7 @@ public sealed class ModernClientConfigGenerator
             ? $"FFXI controller config inherited ({resolvedGamepad.Source}): mode={(resolvedGamepad.PadMode is not null ? "set" : "unset")}, buttons={(resolvedGamepad.PadSin is not null ? "set" : "unset")}, guid={(resolvedGamepad.PadGuid is not null ? "set" : "unset")}."
             : $"FFXI controller config not found ({resolvedGamepad.Source}); VanaCore will use default gamepad settings until configured.";
 
-        File.WriteAllText(iniPath, BuildIniContent(settings, mode, serverHost, polFolder, ffxiFolder, resolvedGamepad), new UTF8Encoding(false));
+        File.WriteAllText(iniPath, BuildIniContent(settings, mode, serverHost, polFolder, ffxiFolder, resolvedGamepad, existingIni), new UTF8Encoding(false));
         File.WriteAllText(bootPath, BuildBootScriptContent(settings, mode), new UTF8Encoding(false));
         return iniFileName;
     }

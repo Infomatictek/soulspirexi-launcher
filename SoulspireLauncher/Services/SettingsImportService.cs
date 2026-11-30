@@ -620,7 +620,7 @@ public sealed class SettingsImportService
             .FirstOrDefault();
     }
 
-    private static Dictionary<string, Dictionary<string, string>> ParseIni(string content)
+    internal static Dictionary<string, Dictionary<string, string>> ParseIni(string content)
     {
         var result = new Dictionary<string, Dictionary<string, string>>(StringComparer.OrdinalIgnoreCase);
         var currentSection = string.Empty;
