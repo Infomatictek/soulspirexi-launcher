@@ -1014,7 +1014,7 @@ public sealed class MainViewModel : INotifyPropertyChanged, IDisposable
     {
         get
         {
-            var installed = ManifestUpdateService.LoadInstalledState(AshitaPath);
+            var installed = ManifestUpdateService.LoadInstalledState(ManifestUpdateService.GetManagedPayloadRoot(_manifest, _settings));
             if (installed is null || string.IsNullOrWhiteSpace(installed.ManifestVersion))
             {
                 return "Not synced";
@@ -1109,16 +1109,14 @@ public sealed class MainViewModel : INotifyPropertyChanged, IDisposable
         ? $"Canonical Testing payload ({(ResolvedNativeHookCount > 0 ? $"{ResolvedNativeHookCount}-hook" : "native")} DLL, Soulspire Core, Stage 2A performance diagnostics, Testing QoL, and weapon presentation updates) without affecting Stable players."
         : "Stable channel delivers production-verified SoulspireXI client builds.";
 
-    public IReadOnlyList<ClientEngineMode> ClientEngineOptions { get; } =
-    [
-        ClientEngineMode.Classic,
-        ClientEngineMode.ModernBaseline,
-        ClientEngineMode.ModernCompat,
-        ClientEngineMode.ModernNative
-    ];
+    private bool NativeOnly => _manifest.ModernClient?.NativeOnly == true;
+
+    public IReadOnlyList<ClientEngineMode> ClientEngineOptions => NativeOnly
+        ? [ClientEngineMode.ModernNative]
+        : [ClientEngineMode.Classic, ClientEngineMode.ModernBaseline, ClientEngineMode.ModernCompat, ClientEngineMode.ModernNative];
 
     public bool CanSelectModernEngine =>
-        IsTestingChannel ||
+        NativeOnly || IsTestingChannel ||
         _manifest.ModernClient?.ClientVerified == true ||
         _manifest.ModernClient?.Baseline?.ClientVerified == true ||
         _manifest.ModernClient?.Compat?.ClientVerified == true ||
@@ -1129,9 +1127,11 @@ public sealed class MainViewModel : INotifyPropertyChanged, IDisposable
         get => ModernClientConfigGenerator.ResolveEffectiveEngine(_settings, _manifest);
         set
         {
-            var effective = ModernClientConfigGenerator.IsModernEngine(value) && !CanSelectModernEngine
-                ? ClientEngineMode.Classic
-                : value;
+            var effective = NativeOnly
+                ? ClientEngineMode.ModernNative
+                : ModernClientConfigGenerator.IsModernEngine(value) && !CanSelectModernEngine
+                    ? ClientEngineMode.Classic
+                    : value;
             if (_settings.ClientEngine != effective)
             {
                 _settings.ClientEngine = effective;
@@ -1176,7 +1176,7 @@ public sealed class MainViewModel : INotifyPropertyChanged, IDisposable
     }
 
     public string ActiveModernProfileDirectory =>
-        ModernClientConfigGenerator.ResolveProfileDirectory(ModernClientPath, SelectedClientEngine);
+        ModernClientConfigGenerator.ResolveProfileDirectory(ModernClientPath, SelectedClientEngine, NativeOnly);
 
     public bool ModernClientUseD3D11Fallback
     {
@@ -1618,6 +1618,14 @@ public sealed class MainViewModel : INotifyPropertyChanged, IDisposable
     private void ApplyManifest(LauncherManifest manifest)
     {
         _manifest = manifest;
+        OnPropertyChanged(nameof(ClientEngineOptions));
+        OnPropertyChanged(nameof(SelectedClientEngine));
+        OnPropertyChanged(nameof(CanSelectModernEngine));
+        OnPropertyChanged(nameof(IsModernEngineSelected));
+        OnPropertyChanged(nameof(IsModernCompatSelected));
+        OnPropertyChanged(nameof(ActiveModernProfileDirectory));
+        OnPropertyChanged(nameof(ClientEngineStatusText));
+        OnPropertyChanged(nameof(ModernDiagnosticsStatusText));
         OnPropertyChanged(nameof(ServerName));
         OnPropertyChanged(nameof(Tagline));
         NotifyPayloadMetadataChanged();
@@ -2196,6 +2204,10 @@ public sealed class MainViewModel : INotifyPropertyChanged, IDisposable
             }
             else
             {
+                if (NativeOnly && _manifestService.GetOutdatedFiles(_manifest, _settings).Count > 0)
+                {
+                    throw new InvalidOperationException("The native client content is incomplete. Connect to the update service and sync before playing.");
+                }
                 Log("Warning: Could not reach GitHub for remote manifest; launching with local client files.");
             }
 
@@ -2246,7 +2258,7 @@ public sealed class MainViewModel : INotifyPropertyChanged, IDisposable
 
             if (ModernClientConfigGenerator.IsModernEngine(effectiveEngine))
             {
-                var profileDir = ModernClientConfigGenerator.ResolveProfileDirectory(ModernClientPath, effectiveEngine);
+                var profileDir = ModernClientConfigGenerator.ResolveProfileDirectory(ModernClientPath, effectiveEngine, NativeOnly);
                 var modernPkg = _manifest.ModernClient?.ResolvePackage(effectiveEngine);
                 if (modernPkg is not null && !string.IsNullOrWhiteSpace(modernPkg.PackageUrl))
                 {
@@ -2280,7 +2292,7 @@ public sealed class MainViewModel : INotifyPropertyChanged, IDisposable
                     var syncedCompat = ModernClientInstallService.SyncCompatibilityOverlayFromAshita(_settings.AshitaPath, profileDir);
                     Log($"Prepared isolated Modern Compatibility overlay ({syncedCompat} files copied; Classic Ashita untouched).");
                 }
-                else if (effectiveEngine == ClientEngineMode.ModernNative)
+                else if (effectiveEngine == ClientEngineMode.ModernNative && !NativeOnly)
                 {
                     StatusMessage = "Syncing pure VanaCore-native Soulspire Core, assets & Pivot overlays into isolated Modern native folder...";
                     var syncedNative = ModernClientInstallService.SyncNativeOverlayFromAshita(_settings.AshitaPath, profileDir);
@@ -2312,7 +2324,10 @@ public sealed class MainViewModel : INotifyPropertyChanged, IDisposable
                     effectiveEngine,
                     plan.BootServerHost,
                     polDir,
-                    string.IsNullOrWhiteSpace(ffxiDir) ? null : ffxiDir);
+                    string.IsNullOrWhiteSpace(ffxiDir) ? null : ffxiDir,
+                    previousProfileDirectory: NativeOnly
+                        ? ModernClientConfigGenerator.ResolveProfileDirectory(ModernClientPath, ClientEngineMode.ModernNative)
+                        : null);
                 if (!string.IsNullOrWhiteSpace(_modernConfigGenerator.LastGamepadImportDiagnostic))
                 {
                     Log(_modernConfigGenerator.LastGamepadImportDiagnostic);
@@ -2920,7 +2935,7 @@ public sealed class MainViewModel : INotifyPropertyChanged, IDisposable
         ProgressPercent = 0;
         try
         {
-            var profileDir = ModernClientConfigGenerator.ResolveProfileDirectory(ModernClientPath, effectiveEngine);
+            var profileDir = ModernClientConfigGenerator.ResolveProfileDirectory(ModernClientPath, effectiveEngine, NativeOnly);
             var progress = new Progress<SyncProgress>(p =>
             {
                 StatusMessage = p.Message;
@@ -2937,6 +2952,10 @@ public sealed class MainViewModel : INotifyPropertyChanged, IDisposable
             if (effectiveEngine == ClientEngineMode.ModernCompat)
             {
                 ModernClientInstallService.SyncCompatibilityOverlayFromAshita(_settings.AshitaPath, profileDir);
+            }
+            else if (NativeOnly)
+            {
+                await _manifestService.SyncSoulspireFilesAsync(_manifest, _settings, forceAll: false, progress);
             }
             else if (effectiveEngine == ClientEngineMode.ModernNative)
             {
@@ -2970,7 +2989,7 @@ public sealed class MainViewModel : INotifyPropertyChanged, IDisposable
             var mode = ModernClientConfigGenerator.IsModernEngine(SelectedClientEngine)
                 ? SelectedClientEngine
                 : ClientEngineMode.ModernBaseline;
-            var profileDir = ModernClientConfigGenerator.ResolveProfileDirectory(ModernClientPath, mode);
+            var profileDir = ModernClientConfigGenerator.ResolveProfileDirectory(ModernClientPath, mode, NativeOnly);
             var result = _modernDiagnosticsService.ExportBundle(
                 profileDir,
                 mode,
@@ -3008,7 +3027,7 @@ public sealed class MainViewModel : INotifyPropertyChanged, IDisposable
         var mode = ModernClientConfigGenerator.IsModernEngine(SelectedClientEngine)
             ? SelectedClientEngine
             : ClientEngineMode.ModernBaseline;
-        var profileDir = ModernClientConfigGenerator.ResolveProfileDirectory(ModernClientPath, mode);
+        var profileDir = ModernClientConfigGenerator.ResolveProfileDirectory(ModernClientPath, mode, NativeOnly);
         var logsDir = Path.Combine(profileDir, "logs");
         Directory.CreateDirectory(logsDir);
         Process.Start(new ProcessStartInfo

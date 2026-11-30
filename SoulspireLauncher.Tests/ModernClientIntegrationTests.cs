@@ -188,6 +188,71 @@ public sealed class ModernClientIntegrationTests
     }
 
     [Fact]
+    public void NativeOnlyManifest_MigratesClassicSelectionAndRoutesOnlyNativeContent()
+    {
+        var settings = new LauncherSettings
+        {
+            ClientEngine = ClientEngineMode.Classic,
+            UpdateChannel = UpdateChannel.Testing,
+            ModernClientPath = Path.Combine(Path.GetTempPath(), "modern"),
+            EnablePivotOverlay = false
+        };
+        var manifest = new LauncherManifest
+        {
+            Channel = "testing",
+            ModernClient = new ManifestModernClient
+            {
+                NativeOnly = true,
+                Native = new ManifestModernClientPackage
+                {
+                    Profile = "native",
+                    PackageUrl = "https://example.test/native.zip",
+                    PackageSha256 = new string('a', 64),
+                    PackageSize = 1024,
+                    ExperimentalEligible = true
+                }
+            },
+            Files =
+            [
+                new() { Category = "addon", TargetPath = "vanacore/soulspire_core/soulspire_core.lua" },
+                new() { Category = "addon", TargetPath = "soulspire_talents/assets/soulforge.png" },
+                new() { Category = "addon", TargetPath = "vanacore/soulspire_core/settings/user.json" },
+                new() { Category = "addon", TargetPath = "soulspire_core/soulspire_core.lua" },
+                new() { Category = "plugin", TargetPath = "soulspire_native.dll" },
+                new() { Category = "dat", TargetPath = "ROM/1/1.DAT" },
+            ],
+            OptionalOverlays =
+            [
+                new()
+                {
+                    Id = "flintlock-akimbo-compact",
+                    Required = true,
+                    Files = [new() { Category = "dat-optional", TargetPath = "ROM/1/2.DAT" }]
+                }
+            ]
+        };
+
+        Assert.True(ManifestUpdateService.ValidateManifestForChannel(manifest, UpdateChannel.Testing, out var error), error);
+        Assert.Equal(ClientEngineMode.ModernNative, ModernClientConfigGenerator.ResolveEngineForLaunch(settings, manifest));
+        var entries = ManifestUpdateService.EnumerateActiveFiles(manifest, settings).ToArray();
+        Assert.Equal(4, entries.Length);
+        Assert.All(entries, entry => Assert.Equal("native-resource", entry.Category));
+        var core = Assert.Single(entries, entry => entry.TargetPath.EndsWith("soulspire_core.lua", StringComparison.Ordinal));
+        Assert.Equal(Path.Combine(settings.ModernClientPath, "native-only", "addons", "vanacore", "soulspire_core", "soulspire_core.lua"),
+            ManifestUpdateService.ResolveTargetFilePath(settings, core));
+        Assert.Contains(entries, entry => entry.TargetPath == "addons/vanacore/soulspire_core/assets/soulspire_talents/soulforge.png");
+        Assert.Contains(entries, entry => entry.TargetPath == "pivot/flintlock-akimbo-compact/ROM/1/2.DAT");
+
+        settings.UpdateChannel = UpdateChannel.Stable;
+        manifest.Channel = "stable";
+        Assert.Throws<InvalidOperationException>(() => ModernClientConfigGenerator.ResolveEngineForLaunch(settings, manifest));
+        manifest.ModernClient.Native!.ClientVerified = true;
+        manifest.ModernClient.ClientVerified = true;
+        Assert.True(ManifestUpdateService.ValidateManifestForChannel(manifest, UpdateChannel.Stable, out var stableError), stableError);
+        Assert.Equal(ClientEngineMode.ModernNative, ModernClientConfigGenerator.ResolveEngineForLaunch(settings, manifest));
+    }
+
+    [Fact]
     public void ModernBaseline_DisablesAllSoulspireHooksAddonsMenusAndWritesZeroPasswords()
     {
         var settings = new LauncherSettings

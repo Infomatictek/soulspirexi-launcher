@@ -394,6 +394,9 @@ public sealed class ManifestModernClientPackage
 
 public sealed class ManifestModernClient
 {
+    [JsonPropertyName("nativeOnly")]
+    public bool NativeOnly { get; set; }
+
     [JsonPropertyName("engine")]
     public string Engine { get; set; } = "vanacore";
 

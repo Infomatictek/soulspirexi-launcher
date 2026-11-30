@@ -26,16 +26,21 @@ public sealed class ModernClientConfigGenerator
         _ => "baseline"
     };
 
-    public static string ResolveProfileDirectory(string modernClientRoot, ClientEngineMode mode)
+    public static string ResolveProfileDirectory(string modernClientRoot, ClientEngineMode mode, bool nativeOnly = false)
     {
         var root = string.IsNullOrWhiteSpace(modernClientRoot)
             ? Path.Combine(AppContext.BaseDirectory, "ModernClient")
             : modernClientRoot.Trim();
-        return Path.Combine(root, GetProfileFolderName(mode));
+        return Path.Combine(root, nativeOnly ? "native-only" : GetProfileFolderName(mode));
     }
 
     public static ClientEngineMode ResolveEffectiveEngine(LauncherSettings settings, LauncherManifest? manifest)
     {
+        if (manifest?.ModernClient?.NativeOnly == true)
+        {
+            return ClientEngineMode.ModernNative;
+        }
+
         if (!IsModernEngine(settings.ClientEngine))
         {
             return ClientEngineMode.Classic;
@@ -65,12 +70,16 @@ public sealed class ModernClientConfigGenerator
     public static ClientEngineMode ResolveEngineForLaunch(LauncherSettings settings, LauncherManifest manifest)
     {
         var engine = ResolveEffectiveEngine(settings, manifest);
-        if (settings.ClientEngine == ClientEngineMode.ModernNative &&
-            (ManifestUpdateService.NormalizeUserFacingChannel(settings.UpdateChannel) == UpdateChannel.Testing ||
-             manifest.ModernClient?.Native is not null))
+        if (manifest.ModernClient?.NativeOnly == true ||
+            (settings.ClientEngine == ClientEngineMode.ModernNative &&
+             (ManifestUpdateService.NormalizeUserFacingChannel(settings.UpdateChannel) == UpdateChannel.Testing ||
+              manifest.ModernClient?.Native is not null)))
         {
             var package = manifest.ModernClient?.Native;
-            if (engine != ClientEngineMode.ModernNative || package is null ||
+            var eligible = ManifestUpdateService.NormalizeUserFacingChannel(settings.UpdateChannel) == UpdateChannel.Stable
+                ? package?.ClientVerified == true
+                : package?.ClientVerified == true || package?.ExperimentalEligible == true;
+            if (engine != ClientEngineMode.ModernNative || !eligible || package is null ||
                 !string.Equals(package.Profile, "native", StringComparison.OrdinalIgnoreCase) ||
                 string.IsNullOrWhiteSpace(package.PackageUrl))
             {
@@ -312,7 +321,8 @@ public sealed class ModernClientConfigGenerator
         string serverHost,
         string? polFolder,
         string? ffxiFolder,
-        FfxiGamepadConfig? explicitGamepadConfig = null)
+        FfxiGamepadConfig? explicitGamepadConfig = null,
+        string? previousProfileDirectory = null)
     {
         Directory.CreateDirectory(modernProfileDir);
         Directory.CreateDirectory(Path.Combine(modernProfileDir, "scripts"));
@@ -326,11 +336,13 @@ public sealed class ModernClientConfigGenerator
         // Preserve existing customized [ffxi] gamepad.* bindings in vanacore.ini across updates/relaunches;
         // otherwise non-destructively import the player's real FFXI controller config (Registry / Ashita).
         FfxiGamepadConfig? resolvedGamepad = explicitGamepadConfig;
-        if (resolvedGamepad is null && File.Exists(iniPath))
+        var previousIniPath = previousProfileDirectory is null ? null : Path.Combine(previousProfileDirectory, iniFileName);
+        var existingIniPath = File.Exists(iniPath) ? iniPath : previousIniPath;
+        if (resolvedGamepad is null && existingIniPath is not null && File.Exists(existingIniPath))
         {
             try
             {
-                resolvedGamepad = SettingsImportService.ParseVanaCoreIniGamepadConfig(File.ReadAllText(iniPath, Encoding.UTF8));
+                resolvedGamepad = SettingsImportService.ParseVanaCoreIniGamepadConfig(File.ReadAllText(existingIniPath, Encoding.UTF8));
             }
             catch
             {

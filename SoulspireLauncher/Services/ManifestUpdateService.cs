@@ -403,6 +403,15 @@ public sealed class ManifestUpdateService
     {
         error = string.Empty;
 
+        if (manifest.ModernClient is { NativeOnly: true } nativeOnly &&
+            (nativeOnly.Native is not { Profile: "native" } native ||
+             (requestedChannel == UpdateChannel.Stable ? !native.ClientVerified : !native.ClientVerified && !native.ExperimentalEligible) ||
+             nativeOnly.Baseline is not null || nativeOnly.Compat is not null))
+        {
+            error = "Native-only manifests require an eligible explicit native package and no legacy runtime profiles.";
+            return false;
+        }
+
         // Stable channel must never distribute an unverified Modern (VanaCore) client descriptor,
         // even if the manifest omits the legacy registry metadata block.
         if (manifest.ModernClient is not null)
@@ -481,6 +490,7 @@ public sealed class ManifestUpdateService
         // Stable channel must never distribute a newly built registry DLL that has not passed Windows client verification.
         if (requestedChannel == UpdateChannel.Stable &&
             !string.IsNullOrWhiteSpace(reg.NativeDllCompiledHash) &&
+            manifest.ModernClient?.NativeOnly != true &&
             !reg.NativeDllCompiledHash.Equals("legacy-pre-registry", StringComparison.OrdinalIgnoreCase) &&
             !reg.NativeDllClientVerified)
         {
@@ -701,8 +711,15 @@ public sealed class ManifestUpdateService
     public static string ResolveTargetFilePath(LauncherSettings settings, ManifestFileEntry entry)
     {
         var relative = entry.TargetPath.Replace('/', Path.DirectorySeparatorChar);
+        var root = entry.Category == "native-resource"
+            ? ModernClientConfigGenerator.ResolveProfileDirectory(settings.ModernClientPath, ClientEngineMode.ModernNative, nativeOnly: true)
+            : settings.AshitaPath;
         string candidate;
-        if (entry.Category.Equals("dat-optional", StringComparison.OrdinalIgnoreCase))
+        if (entry.Category == "native-resource")
+        {
+            candidate = Path.Combine(root, relative);
+        }
+        else if (entry.Category.Equals("dat-optional", StringComparison.OrdinalIgnoreCase))
         {
             var folder = string.IsNullOrWhiteSpace(entry.OverlayFolder)
                 ? AshitaConfigGenerator.FlintlockOverlayFolderName
@@ -726,12 +743,12 @@ public sealed class ManifestUpdateService
             candidate = Path.Combine(settings.AshitaPath, "addons", relative);
         }
 
-        var fullRoot = Path.GetFullPath(settings.AshitaPath).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar)
+        var fullRoot = Path.GetFullPath(root).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar)
             + Path.DirectorySeparatorChar;
         var fullCandidate = Path.GetFullPath(candidate);
         if (!fullCandidate.StartsWith(fullRoot, StringComparison.OrdinalIgnoreCase))
         {
-            throw new InvalidOperationException($"Refusing unsafe manifest target path outside Ashita folder: {entry.TargetPath}");
+            throw new InvalidOperationException($"Refusing unsafe manifest target path outside its managed folder: {entry.TargetPath}");
         }
 
         return fullCandidate;
@@ -762,6 +779,15 @@ public sealed class ManifestUpdateService
         LauncherManifest manifest,
         LauncherSettings settings)
     {
+        if (manifest.ModernClient?.NativeOnly == true)
+        {
+            foreach (var entry in EnumerateNativeFiles(manifest, settings))
+            {
+                yield return entry;
+            }
+            yield break;
+        }
+
         foreach (var entry in manifest.Files)
         {
             yield return entry;
@@ -779,6 +805,78 @@ public sealed class ManifestUpdateService
             {
                 entry.OverlayFolder = folder;
                 yield return entry;
+            }
+        }
+    }
+
+    public static string GetManagedPayloadRoot(LauncherManifest manifest, LauncherSettings settings) =>
+        manifest.ModernClient?.NativeOnly == true
+            ? ModernClientConfigGenerator.ResolveProfileDirectory(settings.ModernClientPath, ClientEngineMode.ModernNative, nativeOnly: true)
+            : settings.AshitaPath;
+
+    private static IEnumerable<ManifestFileEntry> EnumerateNativeFiles(LauncherManifest manifest, LauncherSettings settings)
+    {
+        const string corePrefix = "vanacore/soulspire_core/";
+        var files = new Dictionary<string, ManifestFileEntry>(StringComparer.OrdinalIgnoreCase);
+        foreach (var entry in manifest.Files)
+        {
+            var target = entry.TargetPath.Replace('\\', '/');
+            if (entry.Category == "addon" && target.StartsWith(corePrefix, StringComparison.OrdinalIgnoreCase))
+            {
+                files.Add("addons/" + target, entry);
+            }
+            else if (entry.Category == "dat")
+            {
+                files.Add("pivot/" + AshitaConfigGenerator.OverlayFolderName + "/" + target, entry);
+            }
+        }
+
+        // Some shared artwork still has its canonical manifest entry under an older addon.
+        // Explicit native files take precedence over the shared source.
+        foreach (var entry in manifest.Files)
+        {
+            if (entry.Category != "addon")
+            {
+                continue;
+            }
+
+            var target = entry.TargetPath.Replace('\\', '/');
+            foreach (var (source, destination) in new[]
+            {
+                ("soulspire_talents/assets/", "assets/soulspire_talents/"),
+                ("crystalsocket/assets/", "assets/crystalsocket/"),
+                ("soulspire_soulhud/assets/status_icons/", "assets/status_icons/")
+            })
+            {
+                if (target.StartsWith(source, StringComparison.OrdinalIgnoreCase))
+                {
+                    files.TryAdd("addons/" + corePrefix + destination + target[source.Length..], entry);
+                }
+            }
+        }
+
+        foreach (var overlay in manifest.OptionalOverlays.Where(o => IsOptionalOverlayEnabled(settings, o)))
+        {
+            var folder = string.IsNullOrWhiteSpace(overlay.OverlayFolder) ? overlay.Id : overlay.OverlayFolder;
+            foreach (var entry in overlay.Files)
+            {
+                files.Add("pivot/" + folder + "/" + entry.TargetPath.Replace('\\', '/'), entry);
+            }
+        }
+
+        foreach (var (target, entry) in files)
+        {
+            if (!IsProtectedPlayerConfigPath("addon", target))
+            {
+                yield return new ManifestFileEntry
+                {
+                    Category = "native-resource",
+                    SourcePath = entry.SourcePath,
+                    TargetPath = target,
+                    Sha256 = entry.Sha256,
+                    Size = entry.Size,
+                    DownloadUrl = entry.DownloadUrl
+                };
             }
         }
     }
@@ -1052,10 +1150,15 @@ public sealed class ManifestUpdateService
         bool isCold = true)
     {
         var syncSw = PerformanceDiagnosticsService.StartSpanIfEnabled(perfEnabled);
-        Directory.CreateDirectory(settings.AshitaPath);
-        RemoveRetiredAddons(settings);
+        var nativeOnly = manifest.ModernClient?.NativeOnly == true;
+        var payloadRoot = GetManagedPayloadRoot(manifest, settings);
+        Directory.CreateDirectory(payloadRoot);
+        if (!nativeOnly)
+        {
+            RemoveRetiredAddons(settings);
+        }
 
-        var previousState = LoadInstalledState(settings.AshitaPath);
+        var previousState = LoadInstalledState(payloadRoot);
         var pending = GetOutdatedFiles(manifest, settings, forceAll, perf, perfEnabled, isCold)
             .Where(e => !IsProtectedPlayerConfigPath(e.Category, e.TargetPath))
             .ToList();
@@ -1063,8 +1166,11 @@ public sealed class ManifestUpdateService
         if (pending.Count == 0)
         {
             ReconcileRemovedManagedFiles(manifest, settings, previousState);
-            RemoveRetiredPlugins(manifest, settings);
-            SaveInstalledState(settings.AshitaPath, manifest, settings);
+            if (!nativeOnly)
+            {
+                RemoveRetiredPlugins(manifest, settings);
+            }
+            SaveInstalledState(payloadRoot, manifest, settings);
             progress?.Report(new SyncProgress { Message = "All SoulspireXI client files are up to date.", Percent = 100 });
             perf?.RecordSpan(perfEnabled, "sync", syncSw, isCold, "complete", "client_only", files: 0, bytes: 0);
             return 0;
@@ -1181,7 +1287,10 @@ public sealed class ManifestUpdateService
 
             // Phase 3: Reconcile retired managed files, clean up obsolete CrystalJobs files, mirror custom DAT folder, and save installed state.
             ReconcileRemovedManagedFiles(manifest, settings, previousState);
-            RemoveRetiredPlugins(manifest, settings);
+            if (!nativeOnly)
+            {
+                RemoveRetiredPlugins(manifest, settings);
+            }
 
             foreach (var (entry, _, destPath) in stagedFiles)
             {
@@ -1195,7 +1304,7 @@ public sealed class ManifestUpdateService
                 }
             }
 
-            SaveInstalledState(settings.AshitaPath, manifest, settings);
+            SaveInstalledState(payloadRoot, manifest, settings);
 
             progress?.Report(new SyncProgress
             {
