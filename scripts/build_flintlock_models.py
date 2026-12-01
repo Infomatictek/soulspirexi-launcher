@@ -1,6 +1,8 @@
 """Build the per-hand VanaCore Pivot overlay using this install's effective file tables."""
 import argparse
+import hashlib
 import os
+import shutil
 import struct
 import tempfile
 from pathlib import Path
@@ -82,6 +84,65 @@ def build(game, compact, overlays, stage):
     (stage / "flintlock-pairs-v1").write_bytes(b"FLP1")
 
 
+def sync_profile(game, profile):
+    """Refresh only the launcher's generated Pivot folder, retaining it if the build fails."""
+    import msvcrt
+
+    pivot = profile / "pivot"
+    compact = pivot / "flintlock-akimbo-compact"
+    roots = [pivot / "soulspirexi", compact]
+    dest = pivot / NAME
+    backup = profile / (NAME + ".previous")
+    marker = "flintlock-pairs-v1"
+    with (profile / ".flintlock-model-build.lock").open("a+b") as guard:
+        guard.seek(0)
+        msvcrt.locking(guard.fileno(), msvcrt.LK_NBLCK, 1)
+        # A stopped launcher can leave the old complete folder here during activation.
+        if backup.exists() and not dest.exists():
+            require((backup / marker).read_bytes() == b"FLP1", "Unrecognized backup folder")
+            backup.rename(dest)
+        digest = hashlib.sha256(b"Flintlock pair layout v1")
+        for rom in range(1, 21):
+            suffix = str(rom) if rom > 1 else ""
+            for kind in ("FTABLE", "VTABLE"):
+                rel = (Path("ROM"+suffix) if suffix else Path()) / (kind+suffix+".DAT")
+                source = next((p / rel for p in [*roots, game] if (p / rel).is_file()), None)
+                if source:
+                    digest.update(str(rel).encode())
+                    digest.update(source.read_bytes())
+        assets = sorted((compact / "ROM").rglob("*.DAT"))
+        require(len(assets) == 278, "Compact Flintlock overlay is incomplete")
+        for file in assets:
+            digest.update(file.relative_to(compact).as_posix().encode())
+            digest.update(file.read_bytes())
+        stamp = digest.hexdigest()
+        signature = dest / "input.sha256"
+        if (signature.is_file() and signature.read_text() == stamp and
+                (dest / marker).is_file() and (dest / dat_path(PLACE_BASE+1)).is_file() and
+                (dest / "FTABLE.DAT").is_file() and (dest / "VTABLE.DAT").is_file()):
+            return
+        if dest.exists():
+            require((dest / marker).read_bytes() == b"FLP1", "Unrecognized existing overlay folder")
+        if backup.exists():
+            require((backup / marker).read_bytes() == b"FLP1", "Unrecognized backup folder")
+            shutil.rmtree(backup)
+        with tempfile.TemporaryDirectory(dir=profile) as temp:
+            stage = Path(temp) / NAME
+            stage.mkdir()
+            build(game, compact, roots, stage)
+            (stage / "input.sha256").write_text(stamp)
+            if dest.exists():
+                dest.rename(backup)
+            try:
+                stage.rename(dest)
+            except OSError:
+                if backup.exists():
+                    backup.rename(dest)
+                raise
+        if backup.exists():
+            shutil.rmtree(backup)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--game", type=Path, required=True)
@@ -89,8 +150,13 @@ if __name__ == "__main__":
                         "dat-overlays" / "flintlock-akimbo-compact")
     parser.add_argument("--overlay", type=Path, action="append", default=[],
                         help="Existing active table overlays, highest priority first (repeatable)")
-    parser.add_argument("--output", type=Path, required=True, help="New Pivot overlay directory")
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--output", type=Path, help="New Pivot overlay directory")
+    mode.add_argument("--sync-profile", type=Path, help="Managed Modern Native launcher profile")
     args = parser.parse_args()
+    if args.sync_profile:
+        sync_profile(args.game, args.sync_profile)
+        raise SystemExit(0)
     dest = args.output.resolve()
     require(not dest.exists(), f"Output already exists: {dest}")
     dest.parent.mkdir(parents=True, exist_ok=True)

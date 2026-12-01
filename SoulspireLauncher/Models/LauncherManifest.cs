@@ -358,6 +358,9 @@ public sealed class ManifestClientDataCache
 
 public sealed class ManifestModernClientPackage
 {
+    [JsonPropertyName("independentFlintlockModels")]
+    public bool IndependentFlintlockModels { get; set; }
+
     [JsonPropertyName("profile")]
     public string Profile { get; set; } = string.Empty;
 

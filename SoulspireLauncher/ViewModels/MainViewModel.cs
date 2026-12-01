@@ -2295,6 +2295,11 @@ public sealed class MainViewModel : INotifyPropertyChanged, IDisposable
                 var polDir = !string.IsNullOrWhiteSpace(diag.DetectedPolPath) && Directory.Exists(diag.DetectedPolPath)
                     ? diag.DetectedPolPath
                     : null;
+                if (effectiveEngine == ClientEngineMode.ModernNative && modernPkg?.IndependentFlintlockModels == true)
+                {
+                    StatusMessage = "Preparing Flintlock gun models for this FFXI installation…";
+                    await ModernClientInstallService.PrepareFlintlockModelsAsync(profileDir, ffxiDir);
+                }
                 if (polDir is null && !string.IsNullOrWhiteSpace(ffxiDir))
                 {
                     var parent = Directory.GetParent(ffxiDir.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar))?.FullName;

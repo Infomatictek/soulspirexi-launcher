@@ -44,6 +44,39 @@ public sealed record ModernInstallResult(
 /// </summary>
 public sealed class ModernClientInstallService
 {
+    public static async Task PrepareFlintlockModelsAsync(string profileDir, string? gameDir)
+    {
+        if (string.IsNullOrWhiteSpace(gameDir) || !File.Exists(Path.Combine(gameDir, "FTABLE.DAT")))
+            throw new InvalidOperationException("Select your Final Fantasy XI installation to prepare the Flintlock models.");
+        using var tool = typeof(ModernClientInstallService).Assembly.GetManifestResourceStream("SoulspireLauncher.FlintlockModels.exe")
+            ?? throw new InvalidOperationException("Update SoulspireLauncher from the signed Testing channel to install the Flintlock models.");
+        var temporary = Directory.CreateTempSubdirectory("Soulspire-Flintlock-");
+        try
+        {
+            var exe = Path.Combine(temporary.FullName, "FlintlockModels.exe");
+            await using (var output = new FileStream(exe, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+                await tool.CopyToAsync(output);
+            var start = new System.Diagnostics.ProcessStartInfo(exe)
+            {
+                UseShellExecute = false, CreateNoWindow = true, RedirectStandardError = true,
+            };
+            start.ArgumentList.Add("--game");
+            start.ArgumentList.Add(gameDir);
+            start.ArgumentList.Add("--sync-profile");
+            start.ArgumentList.Add(profileDir);
+            using var builder = System.Diagnostics.Process.Start(start)
+                ?? throw new InvalidOperationException("Could not start the Flintlock model builder.");
+            var error = await builder.StandardError.ReadToEndAsync();
+            await builder.WaitForExitAsync();
+            if (builder.ExitCode != 0)
+                throw new InvalidOperationException($"Flintlock model preparation failed. {error.Trim()}");
+        }
+        finally
+        {
+            temporary.Delete(recursive: true);
+        }
+    }
+
     public const string StateFileName = ".soulspire-modern-state.json";
 
     private static readonly JsonSerializerOptions JsonOptions = new()

@@ -26,6 +26,7 @@
 
   <ItemGroup>
     <EmbeddedResource Include="..\manifest.json" Link="Resources\manifest.json" />
+    <EmbeddedResource Include="..\publish\model-builder\FlintlockModels.exe" LogicalName="SoulspireLauncher.FlintlockModels.exe" Condition="Exists('..\publish\model-builder\FlintlockModels.exe')" />
     <EmbeddedResource Include="..\keys\soulspire-launcher-release-v1.pub.pem" LogicalName="SoulspireLauncher.Resources.release-signing-public.pem" />
     <Resource Include="Assets\app.ico" />
     <Resource Include="Assets\app.png" />
