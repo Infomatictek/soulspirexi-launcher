@@ -8,41 +8,41 @@
   "baseline": {
     "profile": "baseline",
     "version": "0.9.9",
-    "tag": "v0.9.9-soulspire-native.25",
-    "commitSha": "805e70b568",
+    "tag": "v0.9.9-soulspire-native.26",
+    "commitSha": "0f554a1b64",
     "upstreamCommit": "04545ec52120c2df527ac3c0c4ab32392cfc10c5",
-    "packageUrl": "https://github.com/Infomatictek/soulspirexi-client/releases/download/v0.9.9-soulspire-native.25/soulspirexi-client-experimental-0.9.9-805e70b568-win32.zip",
-    "packageSha256": "e6e2e0f207313cf6cadd07d7370be4a6268a4483b8d4b19d698cee256d28daef",
-    "packageSize": 99090462,
+    "packageUrl": "https://github.com/Infomatictek/soulspirexi-client/releases/download/v0.9.9-soulspire-native.26/soulspirexi-client-experimental-0.9.9-0f554a1b64-win32.zip",
+    "packageSha256": "a8d667ac60357b9a99ed5cc2a47763ab8b0a2604803078c62999dbf9772eb11e",
+    "packageSize": 99091027,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "VanaCore v0.9.9-soulspire-native.25 clean Startup Baseline, with Soulspire addons and hooks disabled."
+    "notes": "VanaCore v0.9.9-soulspire-native.26 clean Startup Baseline, with Soulspire addons and hooks disabled."
   },
   "compat": {
     "profile": "compat",
     "version": "0.9.9",
-    "tag": "v0.9.9-soulspire-native.25",
-    "commitSha": "805e70b568",
+    "tag": "v0.9.9-soulspire-native.26",
+    "commitSha": "0f554a1b64",
     "upstreamCommit": "04545ec52120c2df527ac3c0c4ab32392cfc10c5",
-    "packageUrl": "https://github.com/Infomatictek/soulspirexi-client/releases/download/v0.9.9-soulspire-native.25/soulspirexi-client-experimental-0.9.9-805e70b568-win32.zip",
-    "packageSha256": "e6e2e0f207313cf6cadd07d7370be4a6268a4483b8d4b19d698cee256d28daef",
-    "packageSize": 99090462,
+    "packageUrl": "https://github.com/Infomatictek/soulspirexi-client/releases/download/v0.9.9-soulspire-native.26/soulspirexi-client-experimental-0.9.9-0f554a1b64-win32.zip",
+    "packageSha256": "a8d667ac60357b9a99ed5cc2a47763ab8b0a2604803078c62999dbf9772eb11e",
+    "packageSize": 99091027,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "VanaCore v0.9.9-soulspire-native.25 compatibility profile (ART-ICON-001 native party Soul icons + 67 accessible crystal icons)."
+    "notes": "VanaCore v0.9.9-soulspire-native.26 compatibility profile (ART-ICON-001 native party Soul icons + 67 accessible crystal icons)."
   },
   "native": {
     "profile": "native",
     "version": "0.9.9",
-    "tag": "v0.9.9-soulspire-native.25",
-    "commitSha": "805e70b568",
+    "tag": "v0.9.9-soulspire-native.26",
+    "commitSha": "0f554a1b64",
     "upstreamCommit": "04545ec52120c2df527ac3c0c4ab32392cfc10c5",
-    "packageUrl": "https://github.com/Infomatictek/soulspirexi-client/releases/download/v0.9.9-soulspire-native.25/soulspirexi-client-experimental-0.9.9-805e70b568-win32.zip",
-    "packageSha256": "e6e2e0f207313cf6cadd07d7370be4a6268a4483b8d4b19d698cee256d28daef",
-    "packageSize": 99090462,
+    "packageUrl": "https://github.com/Infomatictek/soulspirexi-client/releases/download/v0.9.9-soulspire-native.26/soulspirexi-client-experimental-0.9.9-0f554a1b64-win32.zip",
+    "packageSha256": "a8d667ac60357b9a99ed5cc2a47763ab8b0a2604803078c62999dbf9772eb11e",
+    "packageSize": 99091027,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "VanaCore v0.9.9-soulspire-native.25 Modern Native profile (zero-Ashita, ART-ICON-001 player & Echo native party Soul icons + 67 approved accessible crystal icons). Includes one-time OS2::Draw and mesh vtable[10] trace to vanacore.log for Berserker offhand verification."
+    "notes": "VanaCore v0.9.9-soulspire-native.26 Modern Native profile (zero-Ashita, ART-ICON-001 player & Echo native party Soul icons + 67 approved accessible crystal icons). Includes one-time OS2::SkinVertices and boneTable trace to vanacore.log for Berserker offhand verification."
   },
-  "manifestVersion": "2.2.3-testing.38"
+  "manifestVersion": "2.2.3-testing.39"
 }
