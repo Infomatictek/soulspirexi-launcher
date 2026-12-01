@@ -1,5 +1,23 @@
 # SoulspireXI — COR Flintlock Dual Pistols Phase 1 Progress
 
+## Independent Main and Sub appearances
+
+The paired-guns feature build reads each hand from server patch 0086 and uses a ranged appearance ID for the ordered pair. Every viewer running the matching VanaCore build can resolve the same appearance. Two items sharing one firearm appearance use the existing Akimbo DAT. Single-gun appearances omit the empty hand's pistol and muzzle flash.
+
+The optional `flintlock-independent-models` Pivot folder accompanies the existing `flintlock-akimbo-compact` overlay. Build it with Python 3.10+ for the target FFXI installation. Supply any existing overlays that provide custom file tables in effective priority order, highest first. The builder retains those mappings. Place the completed folder under the matching VanaCore client's Pivot root before starting the client.
+
+```powershell
+python scripts/build_flintlock_models.py --game "D:\Games\FINAL FANTASY XI" --output "D:\Staging\flintlock-independent-models"
+```
+
+The build produces about 2.5 GiB of models and file tables. It reads the game installation and writes a new directory. Rebuild the tables and models when the client's underlying file tables or compact firearm assets change. The unmodified game directory and a separate output folder make it possible to build and check this pack before installing it. The generator can also produce a single DAT for an asset preview.
+
+```powershell
+python scripts/flintlock_pair.py --main dat-overlays/flintlock-akimbo-compact/ROM/365/61.DAT --sub dat-overlays/flintlock-akimbo-compact/ROM/203/92.DAT silver-death-humem.DAT
+```
+
+Live certification `FLTG-02` covers swapping slots, single guns, muzzle flashes, holsters and other players' views after zoning.
+
 Branch: `feat/flintlock-dual-pistols-phase1`  
 Repository: `Infomatictek/soulspirexi-launcher`  
 Scope: Phase 1 visual-only dual pistols for **COR Flintlock** (`job = 17`, `branch = 1`). Vanilla ranged damage, TP, ammunition, equipment rules, and combat timing remain untouched.
