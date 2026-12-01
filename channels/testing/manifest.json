@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.40",
+  "manifestVersion": "2.2.3-testing.41",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
     "version": "main (Soulspire Native 27-hook)",
@@ -12150,43 +12150,43 @@
     "baseline": {
       "profile": "baseline",
       "version": "0.9.9",
-      "tag": "v0.9.9-soulspire-native.27",
-      "commitSha": "dd677aa606",
+      "tag": "v0.9.9-soulspire-native.28",
+      "commitSha": "d737c2a412",
       "upstreamCommit": "04545ec52120c2df527ac3c0c4ab32392cfc10c5",
-      "packageUrl": "https://github.com/Infomatictek/soulspirexi-client/releases/download/v0.9.9-soulspire-native.27/soulspirexi-client-experimental-0.9.9-dd677aa606-win32.zip",
-      "packageSha256": "70fc7f675c47747d3cdb66404407817f0dd6d9c746b4fd4cda0fbdb791b020a3",
-      "packageSize": 99089240,
+      "packageUrl": "https://github.com/Infomatictek/soulspirexi-client/releases/download/v0.9.9-soulspire-native.28/soulspirexi-client-experimental-0.9.9-d737c2a412-win32.zip",
+      "packageSha256": "87011eeaab8ff499e93dd2f79562bc16f0cdff1235cf11554553425aca08afa1",
+      "packageSize": 99089793,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "VanaCore v0.9.9-soulspire-native.27 clean Startup Baseline, with Soulspire addons and hooks disabled."
+      "notes": "VanaCore v0.9.9-soulspire-native.28 clean Startup Baseline, with Soulspire addons and hooks disabled."
     },
     "compat": {
       "profile": "compat",
       "version": "0.9.9",
-      "tag": "v0.9.9-soulspire-native.27",
-      "commitSha": "dd677aa606",
+      "tag": "v0.9.9-soulspire-native.28",
+      "commitSha": "d737c2a412",
       "upstreamCommit": "04545ec52120c2df527ac3c0c4ab32392cfc10c5",
-      "packageUrl": "https://github.com/Infomatictek/soulspirexi-client/releases/download/v0.9.9-soulspire-native.27/soulspirexi-client-experimental-0.9.9-dd677aa606-win32.zip",
-      "packageSha256": "70fc7f675c47747d3cdb66404407817f0dd6d9c746b4fd4cda0fbdb791b020a3",
-      "packageSize": 99089240,
+      "packageUrl": "https://github.com/Infomatictek/soulspirexi-client/releases/download/v0.9.9-soulspire-native.28/soulspirexi-client-experimental-0.9.9-d737c2a412-win32.zip",
+      "packageSha256": "87011eeaab8ff499e93dd2f79562bc16f0cdff1235cf11554553425aca08afa1",
+      "packageSize": 99089793,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "VanaCore v0.9.9-soulspire-native.27 compatibility profile (ART-ICON-001 native party Soul icons + 67 accessible crystal icons)."
+      "notes": "VanaCore v0.9.9-soulspire-native.28 compatibility profile (ART-ICON-001 native party Soul icons + 67 accessible crystal icons)."
     },
     "native": {
       "profile": "native",
       "version": "0.9.9",
-      "tag": "v0.9.9-soulspire-native.27",
-      "commitSha": "dd677aa606",
+      "tag": "v0.9.9-soulspire-native.28",
+      "commitSha": "d737c2a412",
       "upstreamCommit": "04545ec52120c2df527ac3c0c4ab32392cfc10c5",
-      "packageUrl": "https://github.com/Infomatictek/soulspirexi-client/releases/download/v0.9.9-soulspire-native.27/soulspirexi-client-experimental-0.9.9-dd677aa606-win32.zip",
-      "packageSha256": "70fc7f675c47747d3cdb66404407817f0dd6d9c746b4fd4cda0fbdb791b020a3",
-      "packageSize": 99089240,
+      "packageUrl": "https://github.com/Infomatictek/soulspirexi-client/releases/download/v0.9.9-soulspire-native.28/soulspirexi-client-experimental-0.9.9-d737c2a412-win32.zip",
+      "packageSha256": "87011eeaab8ff499e93dd2f79562bc16f0cdff1235cf11554553425aca08afa1",
+      "packageSize": 99089793,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "VanaCore v0.9.9-soulspire-native.27 Modern Native profile (zero-Ashita, ART-ICON-001 player & Echo native party Soul icons + 67 approved accessible crystal icons). Fixes Berserker sub-weapon bone swap (0x72 <- 0x7A) and marks 0x7A active for offhand skinning."
+      "notes": "VanaCore v0.9.9-soulspire-native.28 Modern Native profile (zero-Ashita, ART-ICON-001 player & Echo native party Soul icons + 67 approved accessible crystal icons). Dynamically swaps Berserker sub-weapon os2_res->boneTable bone(s) to 0x7A at draw time."
     },
-    "manifestVersion": "2.2.3-testing.40"
+    "manifestVersion": "2.2.3-testing.41"
   },
   "version": "2.2.3-testing.29",
   "notes": "SoulspireXI Testing v2.2.3-testing.29 — fixes retail Trust 1018/1019 leak (Iroha II / Shantotto II), adds canonical role icons and concise descriptions for all 66 Soul Echoes, adds Client Sentinel 90-action metadata parity diagnostics, and pins VanaCore v0.9.9-soulspire-native.17."
