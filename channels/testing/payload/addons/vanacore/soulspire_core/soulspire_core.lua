@@ -350,7 +350,8 @@ local function sync_native_capabilities_to_server(now)
         return false
     end
     if vana.game and type(vana.game.self) == 'function' then
-        local sid = tonumber(vana.game.self()) or 0
+        local raw_sid = vana.game.self()
+        local sid = tonumber(raw_sid) or 0
         if sid <= 0 then
             caps_sync_due_at = (now or native_clock()) + 1.5
             return false
