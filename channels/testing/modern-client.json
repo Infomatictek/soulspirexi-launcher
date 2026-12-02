@@ -8,42 +8,42 @@
   "baseline": {
     "profile": "baseline",
     "version": "0.9.9",
-    "tag": "v0.9.9-soulspire-native.29",
-    "commitSha": "8c27a9889a",
+    "tag": "v0.9.9-soulspire-native.30",
+    "commitSha": "c835eded56",
     "upstreamCommit": "04545ec52120c2df527ac3c0c4ab32392cfc10c5",
-    "packageUrl": "https://github.com/Infomatictek/soulspirexi-client/releases/download/v0.9.9-soulspire-native.29/soulspirexi-client-experimental-0.9.9-8c27a9889a-win32.zip",
-    "packageSha256": "c0a8f82c9f55bf743cd5499ced5dfdda4fc46a93bce0a12ac75ceb80cc548ed4",
-    "packageSize": 99104932,
+    "packageUrl": "https://github.com/Infomatictek/soulspirexi-client/releases/download/v0.9.9-soulspire-native.30/soulspirexi-client-experimental-0.9.9-c835eded56-win32.zip",
+    "packageSha256": "0ca5e42cfbc56d8c4730881e8c880b8d4129c42f658cbfc7baf243914ce20b2d",
+    "packageSize": 99107458,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "VanaCore v0.9.9-soulspire-native.29 clean Startup Baseline, with Soulspire addons and hooks disabled."
+    "notes": "VanaCore v0.9.9-soulspire-native.30 clean Startup Baseline, with Soulspire addons and hooks disabled."
   },
   "compat": {
     "profile": "compat",
     "version": "0.9.9",
-    "tag": "v0.9.9-soulspire-native.29",
-    "commitSha": "8c27a9889a",
+    "tag": "v0.9.9-soulspire-native.30",
+    "commitSha": "c835eded56",
     "upstreamCommit": "04545ec52120c2df527ac3c0c4ab32392cfc10c5",
-    "packageUrl": "https://github.com/Infomatictek/soulspirexi-client/releases/download/v0.9.9-soulspire-native.29/soulspirexi-client-experimental-0.9.9-8c27a9889a-win32.zip",
-    "packageSha256": "c0a8f82c9f55bf743cd5499ced5dfdda4fc46a93bce0a12ac75ceb80cc548ed4",
-    "packageSize": 99104932,
+    "packageUrl": "https://github.com/Infomatictek/soulspirexi-client/releases/download/v0.9.9-soulspire-native.30/soulspirexi-client-experimental-0.9.9-c835eded56-win32.zip",
+    "packageSha256": "0ca5e42cfbc56d8c4730881e8c880b8d4129c42f658cbfc7baf243914ce20b2d",
+    "packageSize": 99107458,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "VanaCore v0.9.9-soulspire-native.29 compatibility profile (ART-ICON-001 native party Soul icons + 67 accessible crystal icons)."
+    "notes": "VanaCore v0.9.9-soulspire-native.30 compatibility profile (ART-ICON-001 native party Soul icons + 67 accessible crystal icons)."
   },
   "native": {
     "profile": "native",
     "version": "0.9.9",
-    "tag": "v0.9.9-soulspire-native.29",
-    "commitSha": "8c27a9889a",
+    "tag": "v0.9.9-soulspire-native.30",
+    "commitSha": "c835eded56",
     "upstreamCommit": "04545ec52120c2df527ac3c0c4ab32392cfc10c5",
-    "packageUrl": "https://github.com/Infomatictek/soulspirexi-client/releases/download/v0.9.9-soulspire-native.29/soulspirexi-client-experimental-0.9.9-8c27a9889a-win32.zip",
-    "packageSha256": "c0a8f82c9f55bf743cd5499ced5dfdda4fc46a93bce0a12ac75ceb80cc548ed4",
-    "packageSize": 99104932,
+    "packageUrl": "https://github.com/Infomatictek/soulspirexi-client/releases/download/v0.9.9-soulspire-native.30/soulspirexi-client-experimental-0.9.9-c835eded56-win32.zip",
+    "packageSha256": "0ca5e42cfbc56d8c4730881e8c880b8d4129c42f658cbfc7baf243914ce20b2d",
+    "packageSize": 99107458,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "VanaCore v0.9.9-soulspire-native.29 Modern Native profile (zero-Ashita, ART-ICON-001 player & Echo native party Soul icons + 67 approved accessible crystal icons). Dynamically swaps Berserker sub-weapon os2_res->boneTable bone(s) to 0x7A at draw time. Flintlock renders the equipped Main and Sub guns independently.",
+    "notes": "VanaCore v0.9.9-soulspire-native.30 Modern Native profile (zero-Ashita, ART-ICON-001 player & Echo native party Soul icons + 67 approved accessible crystal icons). Berserker sub Great Axe tracks left hand when engaged and mirrors crossed-back X when holstered; Flintlock renders equipped Main and Sub guns independently.",
     "independentFlintlockModels": true
   },
-  "manifestVersion": "2.2.3-testing.42"
+  "manifestVersion": "2.2.3-testing.43"
 }
