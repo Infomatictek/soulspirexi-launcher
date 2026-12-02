@@ -29,6 +29,7 @@ permissions:
 jobs:
   validate-soul-actions:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout launcher repository
         uses: actions/checkout@v7

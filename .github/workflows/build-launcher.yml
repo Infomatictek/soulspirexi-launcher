@@ -38,6 +38,7 @@ permissions:
 jobs:
   verify-manifest:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     outputs:
       should_build: ${{ steps.changes.outputs.should_build }}
       should_build_native: ${{ steps.changes.outputs.should_build_native }}
@@ -117,6 +118,7 @@ jobs:
     needs: verify-manifest
     if: needs.verify-manifest.outputs.should_build == 'true'
     runs-on: windows-latest
+    timeout-minutes: 30
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -286,7 +288,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: SoulspireLauncher-win-x64
-          retention-days: 14
+          retention-days: 3
           path: |
             publish/SoulspireLauncher/SoulspireLauncher.exe
             publish/SoulspireLauncher/SoulspireUpdater.exe
@@ -297,6 +299,7 @@ jobs:
     needs: verify-manifest
     if: needs.verify-manifest.outputs.should_build_native == 'true'
     runs-on: windows-latest
+    timeout-minutes: 25
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -399,7 +402,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: soulspire-native-win-x86
-          retention-days: 14
+          retention-days: 3
           path: |
             plugins/ashita4/soulspire_native.dll
             soulspire_native/selftest.exe
@@ -408,9 +411,15 @@ jobs:
             soulspire_native-build.log
 
   build-testing-channel:
-    needs: [verify-manifest, build-and-test]
-    if: needs.verify-manifest.outputs.should_build == 'true'
-    runs-on: windows-latest
+    needs: [verify-manifest, build-and-test, build-soulspire-native]
+    if: >-
+      always() &&
+      needs.verify-manifest.result == 'success' &&
+      needs.build-and-test.result == 'success' &&
+      (needs.build-soulspire-native.result == 'success' || needs.build-soulspire-native.result == 'skipped') &&
+      needs.verify-manifest.outputs.should_build == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -422,64 +431,60 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Build and self-test 31-hook soulspire_native.dll (Win32 / x86)
-        shell: pwsh
-        env:
-          SOULSPIRE_NATIVE_KEEP_SELFTEST: "1"
-        run: |
-          $ErrorActionPreference = 'Continue'
-          & cmd.exe /c "soulspire_native\build.cmd 2>&1" | Tee-Object -FilePath "soulspire_native-testing-build.log"
-          $rc = $LASTEXITCODE
-          $ErrorActionPreference = 'Stop'
-          if ($rc -ne 0) {
-            Get-Content "soulspire_native-testing-build.log" -Tail 40
-            exit $rc
-          }
+      - name: Reuse freshly compiled soulspire_native.dll artifact when native sources changed
+        if: needs.build-soulspire-native.result == 'success'
+        uses: actions/download-artifact@v8
+        with:
+          name: soulspire-native-win-x86
+          path: ci-native
 
-      - name: Verify 31-hook soulspire_native.dll and build Testing channel manifest
-        shell: pwsh
+      - name: Verify soulspire_native.dll and build Testing channel manifest (zero duplicate MSVC build)
+        shell: bash
         run: |
-          $ErrorActionPreference = 'Stop'
-          $dllPath = "plugins/ashita4/soulspire_native.dll"
-          $hash = (Get-FileHash -Path $dllPath -Algorithm SHA256).Hash.ToLowerInvariant()
-          $size = (Get-Item $dllPath).Length
-          @(
-            "commit_sha=${{ github.sha }}"
-            "ref=${{ github.ref }}"
-            "branch=${{ github.ref_name }}"
-            "run_id=${{ github.run_id }}"
-            "soulspire_native_dll_size=$size"
-            "soulspire_native_dll_sha256=$hash"
-          ) | Set-Content -Path "soulspire_native-testing-build-info.txt" -Encoding UTF8
+          set -euo pipefail
+          if [ -f ci-native/plugins/ashita4/soulspire_native.dll ]; then
+            DLL_PATH="ci-native/plugins/ashita4/soulspire_native.dll"
+            BUILD_INFO="ci-native/soulspire_native-build-info.txt"
+          else
+            DLL_PATH="plugins/ashita4/soulspire_native.dll"
+            HASH="$(sha256sum "$DLL_PATH" | awk '{print $1}')"
+            SIZE="$(stat -c%s "$DLL_PATH")"
+            BUILD_INFO="soulspire_native-testing-build-info.txt"
+            cat > "$BUILD_INFO" <<EOF
+          commit_sha=${{ github.sha }}
+          ref=${{ github.ref }}
+          branch=${{ github.ref_name }}
+          run_id=${{ github.run_id }}
+          soulspire_native_dll_size=${SIZE}
+          soulspire_native_dll_sha256=${HASH}
+          EOF
+          fi
 
-          python scripts/verify-soulspire-native-dll.py $dllPath --build-info soulspire_native-testing-build-info.txt
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python scripts/publish-testing-channel.py `
-            --native-dll $dllPath `
-            --build-info soulspire_native-testing-build-info.txt `
-            --modern-client-json channels/testing/modern-client.json `
-            --manifest-version "2.2.99-testing.1" `
-            --server-version "${{ github.ref_name }} (${{ github.sha }})" `
-            --server-branch "main" `
-            --server-commit "${{ github.sha }}" `
-            --server-image "soulspirexi/server:main" `
-            --repo-branch "main" `
+          python3 scripts/verify-soulspire-native-dll.py "$DLL_PATH" --build-info "$BUILD_INFO"
+          python3 scripts/publish-testing-channel.py \
+            --native-dll "$DLL_PATH" \
+            --build-info "$BUILD_INFO" \
+            --modern-client-json channels/testing/modern-client.json \
+            --manifest-version "2.2.99-testing.1" \
+            --server-version "${{ github.ref_name }} (${{ github.sha }})" \
+            --server-branch "main" \
+            --server-commit "${{ github.sha }}" \
+            --server-image "soulspirexi/server:main" \
+            --repo-branch "main" \
             --native-hooks 32
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-          python scripts/verify-launcher-manifest.py --manifest channels/testing/manifest.json
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python3 scripts/verify-launcher-manifest.py --manifest channels/testing/manifest.json
+          cp -f "$BUILD_INFO" soulspire_native-testing-build-info.txt
 
       - name: Upload verified Testing channel package artifact
         uses: actions/upload-artifact@v7
         with:
           name: SoulspireXI-Testing-Channel-Package
-          retention-days: 14
+          retention-days: 3
           path: |
             channels/testing/manifest.json
             channels/testing/payload/plugins/ashita4/soulspire_native.dll
             soulspire_native-testing-build-info.txt
-            soulspire_native-testing-build.log
 
   sync-soulspire-native-binary:
     needs: [verify-manifest, build-and-test, build-soulspire-native]
@@ -650,6 +655,7 @@ jobs:
       (needs.build-soulspire-native.result == 'success' || needs.build-soulspire-native.result == 'skipped') &&
       (startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.publish_channel != 'none'))
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: write
     steps:
