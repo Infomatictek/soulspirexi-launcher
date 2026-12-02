@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.44",
+  "manifestVersion": "2.2.3-testing.45",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
     "version": "main (patch 0086)",
@@ -12150,44 +12150,44 @@
     "baseline": {
       "profile": "baseline",
       "version": "0.9.9",
-      "tag": "v0.9.9-soulspire-native.30",
-      "commitSha": "c835eded56",
+      "tag": "v0.9.9-soulspire-native.31",
+      "commitSha": "3bccba7f3c",
       "upstreamCommit": "04545ec52120c2df527ac3c0c4ab32392cfc10c5",
-      "packageUrl": "https://github.com/Infomatictek/soulspirexi-client/releases/download/v0.9.9-soulspire-native.30/soulspirexi-client-experimental-0.9.9-c835eded56-win32.zip",
-      "packageSha256": "0ca5e42cfbc56d8c4730881e8c880b8d4129c42f658cbfc7baf243914ce20b2d",
-      "packageSize": 99107458,
+      "packageUrl": "https://github.com/Infomatictek/soulspirexi-client/releases/download/v0.9.9-soulspire-native.31/soulspirexi-client-experimental-0.9.9-3bccba7f3c-win32.zip",
+      "packageSha256": "766d7ce7435394fd7e597c4f21fd5b74db99ce09b7405499f5e7ca1fae3416ad",
+      "packageSize": 99107791,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "VanaCore v0.9.9-soulspire-native.30 clean Startup Baseline, with Soulspire addons and hooks disabled."
+      "notes": "VanaCore v0.9.9-soulspire-native.31 clean Startup Baseline, with Soulspire addons and hooks disabled."
     },
     "compat": {
       "profile": "compat",
       "version": "0.9.9",
-      "tag": "v0.9.9-soulspire-native.30",
-      "commitSha": "c835eded56",
+      "tag": "v0.9.9-soulspire-native.31",
+      "commitSha": "3bccba7f3c",
       "upstreamCommit": "04545ec52120c2df527ac3c0c4ab32392cfc10c5",
-      "packageUrl": "https://github.com/Infomatictek/soulspirexi-client/releases/download/v0.9.9-soulspire-native.30/soulspirexi-client-experimental-0.9.9-c835eded56-win32.zip",
-      "packageSha256": "0ca5e42cfbc56d8c4730881e8c880b8d4129c42f658cbfc7baf243914ce20b2d",
-      "packageSize": 99107458,
+      "packageUrl": "https://github.com/Infomatictek/soulspirexi-client/releases/download/v0.9.9-soulspire-native.31/soulspirexi-client-experimental-0.9.9-3bccba7f3c-win32.zip",
+      "packageSha256": "766d7ce7435394fd7e597c4f21fd5b74db99ce09b7405499f5e7ca1fae3416ad",
+      "packageSize": 99107791,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "VanaCore v0.9.9-soulspire-native.30 compatibility profile (ART-ICON-001 native party Soul icons + 67 accessible crystal icons)."
+      "notes": "VanaCore v0.9.9-soulspire-native.31 compatibility profile (ART-ICON-001 native party Soul icons + 67 accessible crystal icons)."
     },
     "native": {
       "profile": "native",
       "version": "0.9.9",
-      "tag": "v0.9.9-soulspire-native.30",
-      "commitSha": "c835eded56",
+      "tag": "v0.9.9-soulspire-native.31",
+      "commitSha": "3bccba7f3c",
       "upstreamCommit": "04545ec52120c2df527ac3c0c4ab32392cfc10c5",
-      "packageUrl": "https://github.com/Infomatictek/soulspirexi-client/releases/download/v0.9.9-soulspire-native.30/soulspirexi-client-experimental-0.9.9-c835eded56-win32.zip",
-      "packageSha256": "0ca5e42cfbc56d8c4730881e8c880b8d4129c42f658cbfc7baf243914ce20b2d",
-      "packageSize": 99107458,
+      "packageUrl": "https://github.com/Infomatictek/soulspirexi-client/releases/download/v0.9.9-soulspire-native.31/soulspirexi-client-experimental-0.9.9-3bccba7f3c-win32.zip",
+      "packageSha256": "766d7ce7435394fd7e597c4f21fd5b74db99ce09b7405499f5e7ca1fae3416ad",
+      "packageSize": 99107791,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "VanaCore v0.9.9-soulspire-native.30 Modern Native profile (zero-Ashita, ART-ICON-001 player & Echo native party Soul icons + 67 approved accessible crystal icons). Berserker sub Great Axe tracks left hand when engaged and mirrors crossed-back X when holstered; Flintlock renders equipped Main and Sub guns independently.",
+      "notes": "VanaCore v0.9.9-soulspire-native.31 Modern Native profile (zero-Ashita, ART-ICON-001 player & Echo native party Soul icons + 67 approved accessible crystal icons). Berserker sub Great Axe tracks left hand when engaged and self-orients spine/neck/hand axes for true back-view crossed X when holstered; Flintlock renders equipped Main and Sub guns independently.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.44"
+    "manifestVersion": "2.2.3-testing.45"
   },
   "version": "2.2.3-testing.42",
   "notes": "Testing .42 pairs VanaCore .29 with server patch 0086 and prepares independent Flintlock gun models for Modern Native."
