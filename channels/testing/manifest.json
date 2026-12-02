@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.43",
+  "manifestVersion": "2.2.3-testing.44",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
     "version": "main (patch 0086)",
@@ -12187,7 +12187,7 @@
       "notes": "VanaCore v0.9.9-soulspire-native.30 Modern Native profile (zero-Ashita, ART-ICON-001 player & Echo native party Soul icons + 67 approved accessible crystal icons). Berserker sub Great Axe tracks left hand when engaged and mirrors crossed-back X when holstered; Flintlock renders equipped Main and Sub guns independently.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.43"
+    "manifestVersion": "2.2.3-testing.44"
   },
   "version": "2.2.3-testing.42",
   "notes": "Testing .42 pairs VanaCore .29 with server patch 0086 and prepares independent Flintlock gun models for Modern Native."
