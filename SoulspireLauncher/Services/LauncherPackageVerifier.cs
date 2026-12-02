@@ -110,6 +110,21 @@ public static class LauncherPackageVerifier
         }
 
         var host = uri.Host.ToLowerInvariant();
+        if (host == "downloads.soulspirexi.com")
+        {
+            var path = uri.AbsolutePath;
+            if (path.Contains("..", StringComparison.Ordinal))
+            {
+                return false;
+            }
+
+            return path.StartsWith("/launcher/", StringComparison.OrdinalIgnoreCase) ||
+                   path.StartsWith("/channels/", StringComparison.OrdinalIgnoreCase) ||
+                   path.StartsWith("/client/", StringComparison.OrdinalIgnoreCase) ||
+                   path.StartsWith("/objects/", StringComparison.OrdinalIgnoreCase) ||
+                   path.StartsWith("/payloads/", StringComparison.OrdinalIgnoreCase);
+        }
+
         if (host == "github.com")
         {
             var expectedPrefix = $"/{expectedOwner.Trim()}/{expectedRepo.Trim()}/releases/download/";

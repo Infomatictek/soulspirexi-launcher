@@ -403,6 +403,14 @@ public sealed class LauncherAutoSelfUpdaterTests
         // Untrusted non-HTTPS download URL -> MUST fail closed
         Assert.False(LauncherPackageVerifier.IsTrustedDownloadUri("http://evil.example.com/SoulspireLauncher.exe"));
         Assert.False(LauncherPackageVerifier.IsTrustedDownloadUri("https://evil.example.com/SoulspireLauncher.exe"));
+
+        // Self-hosted official downloads.soulspirexi.com endpoints (WS8-INFRA-012)
+        Assert.True(LauncherPackageVerifier.IsTrustedDownloadUri("https://downloads.soulspirexi.com/launcher/stable/v2.1.8/SoulspireLauncher.exe"));
+        Assert.True(LauncherPackageVerifier.IsTrustedDownloadUri("https://downloads.soulspirexi.com/client/vanacore/v0.9.9-soulspire-native.33/soulspirexi-client-experimental-0.9.9-e715481516-win32.zip"));
+        Assert.False(LauncherPackageVerifier.IsTrustedDownloadUri("http://downloads.soulspirexi.com/launcher/stable/v2.1.8/SoulspireLauncher.exe"));
+        Assert.False(LauncherPackageVerifier.IsTrustedDownloadUri("https://downloads.soulspirexi.com/.meta/status.json"));
+        Assert.False(LauncherPackageVerifier.IsTrustedDownloadUri("https://downloads.soulspirexi.com/unknown/file.exe"));
+        Assert.False(LauncherPackageVerifier.IsTrustedDownloadUri("https://downloads.soulspirexi.com/launcher/../.meta/secret.json"));
     }
 
     [Fact]
