@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "channel": "testing",
+  "generationId": "20261203T030000Z-testing-v2.2.3-testing.49-native.35",
+  "approvedAtUtc": "2026-12-03T03:00:00Z",
+  "approvedBy": "fixture-signer",
+  "launcher": {
+    "tag": "v2.2.3-testing.49",
+    "version": "2.2.3-testing.49",
+    "sourceCommit": "1111111111111111111111111111111111111111",
+    "assetName": "SoulspireLauncher-win-x64.zip",
+    "packageSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "packageSize": 114417392,
+    "executableName": "SoulspireLauncher.exe",
+    "executableSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "updaterName": "SoulspireUpdater.exe",
+    "updaterSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "minUpgradeFromVersion": "2.1.0"
+  },
+  "vanacore": {
+    "required": true,
+    "tag": "v0.9.9-soulspire-native.35",
+    "version": "0.9.9",
+    "sourceCommit": "2222222222222222222222222222222222222222",
+    "assetName": "soulspirexi-client-experimental-0.9.9-2222222222-win32.zip",
+    "packageSha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "packageSize": 99110470,
+    "symbolsAssetName": "soulspirexi-client-symbols-0.9.9-2222222222-win32.zip",
+    "symbolsSha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+  },
+  "compatibility": {
+    "manifestVersion": "2.2.3-testing.49",
+    "launcherManifestSha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "modernClientProfiles": [
+      "baseline",
+      "compat",
+      "native"
+    ],
+    "minLauncherVersion": "2.2.3-testing.48",
+    "maxLauncherVersion": "",
+    "minServerProtocol": "2026-11-27",
+    "registryHash": "cf86aa59ff8d16c6"
+  },
+  "rollback": {
+    "previousLauncherTag": "v2.2.3-testing.48",
+    "previousVanaCoreTag": "v0.9.9-soulspire-native.34"
+  },
+  "contract": "soulspire-release-approval-v1",
+  "signatureAlgorithm": "ECDSA-P256-SHA256",
+  "signatureKeyId": "soulspire-launcher-release-v1",
+  "signatureBase64": "MEYCIQD6Hn61H6m5TiQhvz768vmZysdyR/oKu/tnjymF1NbkgQIhAJC4OhWvYIVzVV+M3ej9h6v7e4YxkIoDvz/6mzHNwiEh"
+}

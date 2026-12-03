@@ -50,7 +50,11 @@ public sealed class DistributionAcceptanceTests
         {
             requests.Add(uri);
             if (uri.Host == "downloads.soulspirexi.com")
+            {
+                if (uri.AbsolutePath.EndsWith("/release-approval.json", StringComparison.Ordinal))
+                    return new HttpResponseMessage(HttpStatusCode.NotFound);
                 return selfHostedUnavailable ? new HttpResponseMessage(HttpStatusCode.ServiceUnavailable) : Text(json);
+            }
             if (!selfHostedUnavailable)
                 throw new HttpRequestException("GitHub is offline");
             Assert.Equal("raw.githubusercontent.com", uri.Host);
@@ -61,7 +65,7 @@ public sealed class DistributionAcceptanceTests
         Assert.True(result.UpdateAvailable);
         Assert.Equal(metadata.DownloadUrl, result.DownloadUrl);
         Assert.Equal("https://downloads.soulspirexi.com/launcher/testing/latest.json", requests[0].AbsoluteUri);
-        Assert.Equal(selfHostedUnavailable ? 2 : 1, requests.Count);
+        Assert.Equal(2, requests.Count);
 
         if (selfHostedUnavailable)
         {

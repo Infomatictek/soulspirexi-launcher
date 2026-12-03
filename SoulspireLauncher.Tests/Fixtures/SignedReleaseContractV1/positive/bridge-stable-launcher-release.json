@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "channel": "stable",
+  "version": "2.1.9",
+  "tag": "v2.1.9",
+  "publishedAtUtc": "2026-12-03T03:00:00Z",
+  "minUpgradeFromVersion": "2.1.0",
+  "packageType": "zip",
+  "assetName": "SoulspireLauncher-win-x64.zip",
+  "downloadUrl": "https://github.com/Infomatictek/soulspirexi-launcher/releases/download/v2.1.9/SoulspireLauncher-win-x64.zip",
+  "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "size": 114417392,
+  "executableName": "SoulspireLauncher.exe",
+  "executableSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "updaterName": "SoulspireUpdater.exe",
+  "updaterSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "releaseUrl": "https://github.com/Infomatictek/soulspirexi-launcher/releases/tag/v2.1.9",
+  "releaseNotes": "Signed contract fixture for stable/v2.1.9",
+  "signatureAlgorithm": "ECDSA-P256-SHA256",
+  "signatureKeyId": "soulspire-launcher-release-v1",
+  "signatureBase64": "MEUCIGIdsPuHz2RP1R0YUdSDMk00kMo3WdHnnpLP08q7sZzDAiEA6yDimo/FSdMiQKgi6rl3BdhFpvPrml1whtZ/9sl9U8Q="
+}

@@ -528,6 +528,12 @@ public sealed class LauncherSelfUpdateService
                     _allowLoopbackHttpForTests);
                 if (!string.IsNullOrWhiteSpace(parsed.LatestTag))
                 {
+                    if (_requireSignature && channelFeedUrl.StartsWith("https://downloads.soulspirexi.com/", StringComparison.Ordinal))
+                    {
+                        var approval = await ReleaseApproval.FetchAsync(
+                            _http, GetChannelSlug(channel), _trustedPublicKeyPem, feedTimeout.Token).ConfigureAwait(false);
+                        approval?.RequireLauncher(parsed.ReleaseMetadata!);
+                    }
                     return parsed;
                 }
 

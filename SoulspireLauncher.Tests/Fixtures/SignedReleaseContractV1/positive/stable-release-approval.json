@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "channel": "stable",
+  "generationId": "20261203T030000Z-stable-v2.1.9",
+  "approvedAtUtc": "2026-12-03T03:00:00Z",
+  "approvedBy": "fixture-signer",
+  "launcher": {
+    "tag": "v2.1.9",
+    "version": "2.1.9",
+    "sourceCommit": "3333333333333333333333333333333333333333",
+    "assetName": "SoulspireLauncher-win-x64.zip",
+    "packageSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+    "packageSize": 73335943,
+    "executableName": "SoulspireLauncher.exe",
+    "executableSha256": "2222222222222222222222222222222222222222222222222222222222222222",
+    "updaterName": "SoulspireUpdater.exe",
+    "updaterSha256": "3333333333333333333333333333333333333333333333333333333333333333",
+    "minUpgradeFromVersion": "2.1.0"
+  },
+  "vanacore": {
+    "required": false,
+    "tag": "",
+    "version": "",
+    "sourceCommit": "",
+    "assetName": "",
+    "packageSha256": "",
+    "packageSize": 0,
+    "symbolsAssetName": "",
+    "symbolsSha256": ""
+  },
+  "compatibility": {
+    "manifestVersion": "2.1.9",
+    "launcherManifestSha256": "4444444444444444444444444444444444444444444444444444444444444444",
+    "modernClientProfiles": [],
+    "minLauncherVersion": "2.1.8",
+    "maxLauncherVersion": "",
+    "minServerProtocol": "2026-11-27",
+    "registryHash": "cf86aa59ff8d16c6"
+  },
+  "rollback": {
+    "previousLauncherTag": "v2.1.8",
+    "previousVanaCoreTag": ""
+  },
+  "contract": "soulspire-release-approval-v1",
+  "signatureAlgorithm": "ECDSA-P256-SHA256",
+  "signatureKeyId": "soulspire-launcher-release-v1",
+  "signatureBase64": "MEYCIQDGItHijpxTIhF1SBzK4VCSgeJ1p7c4yUu5P6igagUs4AIhAPe4DxW9auI0ySTMSExuezRcLsR5rCugpEaIDxzHC4ay"
+}

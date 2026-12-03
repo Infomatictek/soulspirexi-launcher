@@ -194,11 +194,19 @@ public sealed class ManifestUpdateService
                 }
                 // Published payloads share the signed manifest version's immutable directory.
                 // Older self-hosted manifests still carry the GitHub mirror's raw base.
-                official.Manifest.ResolvedRawBaseUrl =
-                    Uri.TryCreate(official.Manifest.Repo.RawBaseUrl, UriKind.Absolute, out var publishedBase) &&
-                    publishedBase.Host == "downloads.soulspirexi.com"
-                        ? publishedBase.AbsoluteUri.TrimEnd('/')
-                        : $"https://downloads.soulspirexi.com/payloads/channel-{slug}-{Uri.EscapeDataString(official.Manifest.ManifestVersion)}";
+                if (Uri.TryCreate(official.Manifest.Repo.RawBaseUrl, UriKind.Absolute, out var publishedBase) &&
+                    publishedBase.Host == "downloads.soulspirexi.com")
+                {
+                    var approval = await ReleaseApproval.FetchAsync(_http, slug, _trustedPublicKeyPem, cancellationToken)
+                        .ConfigureAwait(false) ?? throw new InvalidDataException("Missing approval for the immutable managed payload.");
+                    approval.RequireManifest(official.Manifest, LauncherSelfUpdateService.GetCurrentInformationalVersion());
+                    official.Manifest.ResolvedRawBaseUrl = publishedBase.AbsoluteUri.TrimEnd('/');
+                }
+                else
+                {
+                    official.Manifest.ResolvedRawBaseUrl =
+                        $"https://downloads.soulspirexi.com/payloads/channel-{slug}-{Uri.EscapeDataString(official.Manifest.ManifestVersion)}";
+                }
                 ApplyLocalOverride(official.Manifest, localOverride);
                 perf?.RecordSpan(perfEnabled, "manifest_fetch", checkSw, isColdCheck, "complete", "client_plus_server_rtt");
                 return new ManifestFetchResult

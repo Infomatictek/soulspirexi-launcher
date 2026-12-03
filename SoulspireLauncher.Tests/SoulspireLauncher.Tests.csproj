@@ -19,6 +19,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\SoulspireLauncher\SoulspireLauncher.csproj" />
+    <None Update="Fixtures\SignedReleaseContractV1\**\*" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>
