@@ -134,6 +134,48 @@ public sealed class DistributionAcceptanceTests
             new ModernClientInstallService(http).EnsureInstalledAsync("unused", package));
     }
 
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task NativeInstallerRejectsRedirectOrOversizedBodyWithoutModifyingProfile(bool redirect)
+    {
+        var fixture = Directory.CreateTempSubdirectory("Soulspire-Native-Transport-");
+        try
+        {
+            var profileConfig = Path.Combine(fixture.FullName, "player.ini");
+            File.WriteAllText(profileConfig, "existing-profile");
+            var requests = new List<Uri>();
+            using var http = new HttpClient(new Handler(uri =>
+            {
+                requests.Add(uri);
+                if (!redirect)
+                    return new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(new byte[65]) };
+
+                var response = new HttpResponseMessage(HttpStatusCode.TemporaryRedirect);
+                response.Headers.Location = new Uri("https://untrusted.example/client/payload.zip");
+                return response;
+            }));
+            var package = new ManifestModernClientPackage
+            {
+                Profile = "native",
+                PackageUrl = "https://downloads.soulspirexi.com/client/native/payload.zip",
+                PackageSha256 = new string('a', 64),
+                PackageSize = 64
+            };
+
+            var error = await Assert.ThrowsAsync<InvalidDataException>(() =>
+                new ModernClientInstallService(http).EnsureInstalledAsync(fixture.FullName, package));
+            Assert.Contains(redirect ? "Untrusted download redirect" : "exceeds the signed size", error.Message);
+            Assert.Equal(package.PackageUrl, Assert.Single(requests).AbsoluteUri);
+            Assert.Equal("existing-profile", File.ReadAllText(profileConfig));
+            Assert.Equal(profileConfig, Assert.Single(Directory.GetFiles(fixture.FullName)));
+        }
+        finally
+        {
+            fixture.Delete(recursive: true);
+        }
+    }
+
     [Fact]
     public void BridgeAcceptsOnlyThePairCopiedByTheLegacyUpdater()
     {
