@@ -114,6 +114,9 @@ public sealed class LauncherInstallState
     [JsonPropertyName("activeExecutableSha256")]
     public string ActiveExecutableSha256 { get; set; } = string.Empty;
 
+    [JsonPropertyName("activeUpdaterSha256")]
+    public string? ActiveUpdaterSha256 { get; set; }
+
     [JsonPropertyName("previousVersion")]
     public string? PreviousVersion { get; set; }
 
@@ -122,6 +125,12 @@ public sealed class LauncherInstallState
 
     [JsonPropertyName("previousBackupSha256")]
     public string? PreviousBackupSha256 { get; set; }
+
+    [JsonPropertyName("previousUpdaterSha256")]
+    public string? PreviousUpdaterSha256 { get; set; }
+
+    [JsonPropertyName("previousWasLauncherOnly")]
+    public bool PreviousWasLauncherOnly { get; set; }
 
     [JsonPropertyName("pendingVerification")]
     public bool PendingVerification { get; set; }

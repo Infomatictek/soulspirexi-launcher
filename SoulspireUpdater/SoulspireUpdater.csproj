@@ -18,4 +18,10 @@
     <Description>Standalone atomic updater and rollback helper for SoulspireXI Launcher.</Description>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Compile Include="..\SoulspireLauncher\Models\LauncherReleaseMetadata.cs" Link="LauncherReleaseMetadata.cs" />
+    <Compile Include="..\SoulspireLauncher\Services\LauncherInstallationService.cs" Link="LauncherInstallationService.cs" />
+    <Compile Include="..\SoulspireLauncher\Services\LauncherPackageVerifier.cs" Link="LauncherPackageVerifier.cs" />
+  </ItemGroup>
+
 </Project>

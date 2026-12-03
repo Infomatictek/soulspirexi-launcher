@@ -20,6 +20,19 @@ public sealed class ManagedUpdateAndChannelTests
     private static string Sha256(byte[] bytes) =>
         Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
 
+    private static ManifestUpdateService CreateSignedManifestService(
+        string json, Func<HttpRequestMessage, HttpResponseMessage?>? intercept = null)
+    {
+        using var key = ECDsa.Create(ECCurve.NamedCurves.nistP256);
+        var signature = Convert.ToBase64String(key.SignData(Encoding.UTF8.GetBytes(json),
+            HashAlgorithmName.SHA256, DSASignatureFormat.Rfc3279DerSequence));
+        var handler = new StubHttpHandler(req => intercept?.Invoke(req) ?? new HttpResponseMessage(HttpStatusCode.OK)
+        {
+            Content = new StringContent(req.RequestUri!.AbsolutePath.EndsWith(".sig") ? signature : json, Encoding.UTF8)
+        });
+        return new ManifestUpdateService(new HttpClient(handler), key.ExportSubjectPublicKeyInfoPem());
+    }
+
     [Fact]
     public async Task SyncSoulspireFilesAsync_ChecksumMismatchAbortsWithoutModifyingLiveFiles()
     {
@@ -41,7 +54,7 @@ public sealed class ManagedUpdateAndChannelTests
             {
                 Channel = "stable",
                 ManifestVersion = "2.1.0",
-                Repo = new ManifestRepo { RawBaseUrl = "https://updates.soulspirexi.test" },
+                Repo = new ManifestRepo { RawBaseUrl = "https://downloads.soulspirexi.com/payloads/fixture" },
                 Files =
                 [
                     new ManifestFileEntry
@@ -103,7 +116,7 @@ public sealed class ManagedUpdateAndChannelTests
             {
                 Channel = "testing",
                 ManifestVersion = "2.1.0-testing.1",
-                Repo = new ManifestRepo { RawBaseUrl = "https://updates.soulspirexi.test" },
+                Repo = new ManifestRepo { RawBaseUrl = "https://downloads.soulspirexi.com/payloads/fixture" },
                 Files =
                 [
                     new ManifestFileEntry
@@ -195,7 +208,7 @@ public sealed class ManagedUpdateAndChannelTests
             {
                 Channel = "testing",
                 ManifestVersion = "2.1.0-testing.1",
-                Repo = new ManifestRepo { RawBaseUrl = "https://updates.soulspirexi.test" },
+                Repo = new ManifestRepo { RawBaseUrl = "https://downloads.soulspirexi.com/payloads/fixture" },
                 Files =
                 [
                     new ManifestFileEntry
@@ -229,7 +242,7 @@ public sealed class ManagedUpdateAndChannelTests
             {
                 Channel = "stable",
                 ManifestVersion = "2.1.0",
-                Repo = new ManifestRepo { RawBaseUrl = "https://updates.soulspirexi.test" },
+                Repo = new ManifestRepo { RawBaseUrl = "https://downloads.soulspirexi.com/payloads/fixture" },
                 Files =
                 [
                     new ManifestFileEntry
@@ -487,16 +500,12 @@ public sealed class ManagedUpdateAndChannelTests
               ]
             }
             """;
-        var handler = new StubHttpHandler(_ => new HttpResponseMessage(HttpStatusCode.OK)
-        {
-            Content = new StringContent(unverifiedStableJson, Encoding.UTF8, "application/json")
-        });
-        var service = new ManifestUpdateService(new HttpClient(handler));
+        var service = CreateSignedManifestService(unverifiedStableJson);
         var bundledStable = new LauncherManifest
         {
             Channel = "stable",
             ManifestVersion = "2.1.0",
-            Repo = new ManifestRepo { RawBaseUrl = "https://updates.soulspirexi.test" },
+            Repo = new ManifestRepo { RawBaseUrl = "https://downloads.soulspirexi.com/payloads/fixture" },
             Files = [new ManifestFileEntry { Category = "plugin", SourcePath = "a", TargetPath = "a", Sha256 = new string('a', 64) }]
         };
 
@@ -530,14 +539,11 @@ public sealed class ManagedUpdateAndChannelTests
         {
             Channel = "stable",
             ManifestVersion = "2.1.0",
-            Repo = new ManifestRepo { RawBaseUrl = "https://updates.soulspirexi.test" },
+            Repo = new ManifestRepo { RawBaseUrl = "https://downloads.soulspirexi.com/payloads/fixture" },
             Files = [new ManifestFileEntry { Category = "plugin", SourcePath = "a", TargetPath = "a", Sha256 = new string('a', 64) }]
         };
 
-        var okService = new ManifestUpdateService(new HttpClient(new StubHttpHandler(_ => new HttpResponseMessage(HttpStatusCode.OK)
-        {
-            Content = new StringContent(testingJson, Encoding.UTF8, "application/json")
-        })));
+        var okService = CreateSignedManifestService(testingJson);
         var okResult = await okService.FetchManifestDetailedAsync(bundledStable, localOverride: null, UpdateChannel.Testing);
         Assert.NotNull(okResult.Manifest);
         Assert.True(okResult.FromRemote);
@@ -554,10 +560,7 @@ public sealed class ManagedUpdateAndChannelTests
             StringComparison.OrdinalIgnoreCase);
         Assert.NotEqual(testingJson, badJson);
 
-        var badService = new ManifestUpdateService(new HttpClient(new StubHttpHandler(_ => new HttpResponseMessage(HttpStatusCode.OK)
-        {
-            Content = new StringContent(badJson, Encoding.UTF8, "application/json")
-        })));
+        var badService = CreateSignedManifestService(badJson);
         var badResult = await badService.FetchManifestDetailedAsync(bundledStable, localOverride: null, UpdateChannel.Testing);
         Assert.Null(badResult.Manifest);
         Assert.False(badResult.FromRemote);
@@ -571,7 +574,7 @@ public sealed class ManagedUpdateAndChannelTests
         {
             Channel = "stable",
             ManifestVersion = "2.1.0",
-            Repo = new ManifestRepo { RawBaseUrl = "https://updates.soulspirexi.test" },
+            Repo = new ManifestRepo { RawBaseUrl = "https://downloads.soulspirexi.com/payloads/fixture" },
             Files = [new ManifestFileEntry { Category = "plugin", SourcePath = "a", TargetPath = "a", Sha256 = new string('a', 64) }]
         };
 
@@ -579,8 +582,7 @@ public sealed class ManagedUpdateAndChannelTests
         var stableJson = """
             {"schemaVersion":1,"channel":"stable","manifestVersion":"2.1.0","files":[{"category":"plugin","sourcePath":"a","targetPath":"a","sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","size":10}]}
             """;
-        var svcWrongChannel = new ManifestUpdateService(new HttpClient(new StubHttpHandler(_ =>
-            new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(stableJson, Encoding.UTF8, "application/json") })));
+        var svcWrongChannel = CreateSignedManifestService(stableJson);
         var resWrong = await svcWrongChannel.FetchManifestDetailedAsync(bundledStable, null, UpdateChannel.Testing);
         Assert.Null(resWrong.Manifest);
         Assert.False(resWrong.UsedBundledFallback);
@@ -590,18 +592,16 @@ public sealed class ManagedUpdateAndChannelTests
         var wrongCandidateJson = """
             {"schemaVersion":1,"channel":"testing","candidateId":"default-27hook","manifestVersion":"2.1.0-testing.1","files":[{"category":"plugin","sourcePath":"a","targetPath":"a","sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","size":10}]}
             """;
-        var svcWrongCand = new ManifestUpdateService(new HttpClient(new StubHttpHandler(_ =>
-            new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(wrongCandidateJson, Encoding.UTF8, "application/json") })));
+        var svcWrongCand = CreateSignedManifestService(wrongCandidateJson);
         var resWrongCand = await svcWrongCand.FetchManifestDetailedAsync(bundledStable, null, UpdateChannel.TestingRegistry24Hook);
         Assert.Null(resWrongCand.Manifest);
         Assert.Contains("registry-24hook", resWrongCand.ErrorMessage);
 
         // 3. Invalid JSON on Testing channel must surface parse error and never fall back to Stable.
-        var svcBadJson = new ManifestUpdateService(new HttpClient(new StubHttpHandler(_ =>
-            new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent("{not-valid-json", Encoding.UTF8, "application/json") })));
-        var resBadJson = await svcBadJson.FetchManifestDetailedAsync(bundledStable, null, UpdateChannel.TestingRegistry24Hook);
-        Assert.Null(resBadJson.Manifest);
-        Assert.Contains("Invalid manifest JSON", resBadJson.ErrorMessage);
+        var svcBadJson = CreateSignedManifestService("{not-valid-json");
+        var invalid = await Assert.ThrowsAsync<InvalidDataException>(() =>
+            svcBadJson.FetchManifestDetailedAsync(bundledStable, null, UpdateChannel.TestingRegistry24Hook));
+        Assert.Contains("Invalid signed channel manifest JSON", invalid.Message);
     }
 
     [Fact]
@@ -641,22 +641,13 @@ public sealed class ManagedUpdateAndChannelTests
             }
             """;
 
-        var handler = new StubHttpHandler(req =>
+        var service = CreateSignedManifestService(validRegJson, req =>
         {
-            var url = req.RequestUri!.ToString();
-            requestedUrls.Add(url);
-            if (url.Contains("/commits/"))
-            {
-                return new HttpResponseMessage(HttpStatusCode.NotFound);
-            }
-
-            return new HttpResponseMessage(HttpStatusCode.OK)
-            {
-                Content = new StringContent(validRegJson, Encoding.UTF8, "application/json")
-            };
+            requestedUrls.Add(req.RequestUri!.ToString());
+            return req.RequestUri.AbsolutePath.Contains("/commits/")
+                ? new HttpResponseMessage(HttpStatusCode.NotFound)
+                : null;
         });
-
-        var service = new ManifestUpdateService(new HttpClient(handler));
         var bundledStable = new LauncherManifest
         {
             Channel = "stable",

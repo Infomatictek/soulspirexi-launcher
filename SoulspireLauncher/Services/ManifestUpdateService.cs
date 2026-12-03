@@ -54,10 +54,14 @@ public sealed class ManifestUpdateService
     };
 
     private readonly HttpClient _http;
+    private readonly HttpClient _bootstrapHttp;
+    private readonly string? _trustedPublicKeyPem;
 
-    public ManifestUpdateService(HttpClient? httpClient = null)
+    public ManifestUpdateService(HttpClient? httpClient = null, string? trustedPublicKeyPem = null)
     {
         _http = httpClient ?? CreateDefaultHttpClient();
+        _bootstrapHttp = httpClient ?? CreateDefaultHttpClient(allowAutoRedirect: true);
+        _trustedPublicKeyPem = trustedPublicKeyPem ?? LauncherPackageVerifier.LoadEmbeddedTrustedPublicKeyPem();
     }
 
     public static string GetManifestRelativePath(UpdateChannel channel) => channel switch
@@ -81,9 +85,9 @@ public sealed class ManifestUpdateService
             _ => string.IsNullOrWhiteSpace(fallback.Repo.Branch) ? "main" : fallback.Repo.Branch.Trim()
         };
 
-    public static HttpClient CreateDefaultHttpClient()
+    public static HttpClient CreateDefaultHttpClient(bool allowAutoRedirect = false)
     {
-        var client = new HttpClient
+        var client = new HttpClient(new HttpClientHandler { AllowAutoRedirect = allowAutoRedirect })
         {
             Timeout = TimeSpan.FromSeconds(60)
         };
@@ -166,6 +170,47 @@ public sealed class ManifestUpdateService
         int? lastStatusCode = null;
         string? lastError = null;
         var rejectedByValidation = false;
+
+        if (channel is UpdateChannel.Stable or UpdateChannel.Testing)
+        {
+            var slug = LauncherSelfUpdateService.GetChannelSlug(channel);
+            var officialUrl = $"https://downloads.soulspirexi.com/channels/{slug}/manifest.json";
+            var official = await TryFetchManifestFromUrlDetailedAsync(officialUrl, cancellationToken)
+                .ConfigureAwait(false);
+            lastUrl = officialUrl;
+            lastStatusCode = official.StatusCode;
+            lastError = official.Error;
+            if (official.Manifest is not null)
+            {
+                if (!ValidateManifestForChannel(official.Manifest, channel, out var error))
+                {
+                    return new ManifestFetchResult
+                    {
+                        RequestedChannel = channel,
+                        RequestedUrl = officialUrl,
+                        HttpStatusCode = official.StatusCode,
+                        ErrorMessage = error
+                    };
+                }
+                // Published payloads share the signed manifest version's immutable directory.
+                // Older self-hosted manifests still carry the GitHub mirror's raw base.
+                official.Manifest.ResolvedRawBaseUrl =
+                    Uri.TryCreate(official.Manifest.Repo.RawBaseUrl, UriKind.Absolute, out var publishedBase) &&
+                    publishedBase.Host == "downloads.soulspirexi.com"
+                        ? publishedBase.AbsoluteUri.TrimEnd('/')
+                        : $"https://downloads.soulspirexi.com/payloads/channel-{slug}-{Uri.EscapeDataString(official.Manifest.ManifestVersion)}";
+                ApplyLocalOverride(official.Manifest, localOverride);
+                perf?.RecordSpan(perfEnabled, "manifest_fetch", checkSw, isColdCheck, "complete", "client_plus_server_rtt");
+                return new ManifestFetchResult
+                {
+                    Manifest = official.Manifest,
+                    FromRemote = true,
+                    RequestedChannel = channel,
+                    RequestedUrl = officialUrl,
+                    HttpStatusCode = official.StatusCode
+                };
+            }
+        }
 
         if (!string.IsNullOrWhiteSpace(rawBase))
         {
@@ -332,12 +377,23 @@ public sealed class ManifestUpdateService
             return false;
         }
 
+        if (manifest.SchemaVersion != 1 ||
+            !LauncherSelfUpdateService.TryParseVersionTag(manifest.ManifestVersion, out _) ||
+            (!string.IsNullOrWhiteSpace(manifest.MinLauncherVersion) &&
+             (!LauncherSelfUpdateService.TryParseVersionTag(manifest.MinLauncherVersion, out _) ||
+              LauncherSelfUpdateService.CompareVersionTags(
+                  LauncherSelfUpdateService.GetCurrentInformationalVersion(), manifest.MinLauncherVersion) < 0)))
+        {
+            error = "Channel manifest requires a compatible launcher version or schema.";
+            return false;
+        }
+
         var declared = (manifest.Channel ?? "stable").Trim();
         var candidateId = (manifest.CandidateId ?? string.Empty).Trim();
 
         if (requestedChannel == UpdateChannel.Stable)
         {
-            if (declared.Equals("testing", StringComparison.OrdinalIgnoreCase))
+            if (!declared.Equals("stable", StringComparison.OrdinalIgnoreCase))
             {
                 error = "Refusing Testing manifest on Stable channel.";
                 return false;
@@ -583,11 +639,13 @@ public sealed class ManifestUpdateService
         string url,
         CancellationToken cancellationToken)
     {
+        var receivedManifest = false;
         try
         {
             using var cts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
             cts.CancelAfter(TimeSpan.FromSeconds(10));
-            using var response = await _http.GetAsync(url, cts.Token).ConfigureAwait(false);
+            using var response = await LauncherPackageVerifier.GetTrustedDownloadAsync(
+                _http, url, "Infomatictek", "soulspirexi-launcher", cts.Token).ConfigureAwait(false);
             var statusCode = (int)response.StatusCode;
             if (!response.IsSuccessStatusCode)
             {
@@ -597,30 +655,37 @@ public sealed class ManifestUpdateService
                 return (null, statusCode, reason);
             }
 
-            var json = await response.Content.ReadAsStringAsync(cts.Token).ConfigureAwait(false);
-            var parsed = JsonSerializer.Deserialize<LauncherManifest>(json, JsonOptions);
-            if (parsed is null)
-            {
-                return (null, statusCode, "Remote manifest JSON deserialized to null.");
-            }
+            receivedManifest = true;
+            var bytes = await response.Content.ReadAsByteArrayAsync(cts.Token).ConfigureAwait(false);
+            var uri = new UriBuilder(url);
+            uri.Path += ".sig";
+            // A manifest already arrived. A missing or invalid signature is a trust failure.
+            using var signatureResponse = await LauncherPackageVerifier.GetTrustedDownloadAsync(
+                _http, uri.Uri.AbsoluteUri, "Infomatictek", "soulspirexi-launcher", cts.Token).ConfigureAwait(false);
+            if (!signatureResponse.IsSuccessStatusCode)
+                throw new InvalidDataException("Remote channel manifest detached signature is unavailable.");
+            var signature = await signatureResponse.Content.ReadAsStringAsync(cts.Token).ConfigureAwait(false);
+            LauncherPackageVerifier.VerifyDetachedSignature(bytes, signature, _trustedPublicKeyPem);
+            var parsed = JsonSerializer.Deserialize<LauncherManifest>(bytes, JsonOptions)
+                ?? throw new InvalidDataException("Remote channel manifest is empty.");
 
             return (parsed, statusCode, null);
         }
         catch (JsonException ex)
         {
-            return (null, null, $"Invalid manifest JSON: {ex.Message}");
+            throw new InvalidDataException("Invalid signed channel manifest JSON.", ex);
         }
-        catch (TaskCanceledException)
+        catch (TaskCanceledException ex) when (!cancellationToken.IsCancellationRequested)
         {
-            return (null, null, "Request timed out while contacting GitHub.");
+            if (receivedManifest)
+                throw new InvalidDataException("Could not finish verifying the remote channel manifest.", ex);
+            return (null, null, "Request timed out while contacting the manifest source.");
         }
         catch (HttpRequestException ex)
         {
+            if (receivedManifest)
+                throw new InvalidDataException("Could not finish verifying the remote channel manifest.", ex);
             return (null, ex.StatusCode.HasValue ? (int)ex.StatusCode.Value : null, ex.Message);
-        }
-        catch (Exception ex)
-        {
-            return (null, null, ex.Message);
         }
     }
 
@@ -1119,13 +1184,13 @@ public sealed class ManifestUpdateService
                 var separator = baseUrl.Contains('?') ? "&" : "?";
                 var url = $"{baseUrl}{separator}{cacheBuster}";
 
-                await DownloadFileAsync(url, stagedPath, cancellationToken).ConfigureAwait(false);
+                await DownloadFileAsync(url, stagedPath, cancellationToken, managedPayload: true).ConfigureAwait(false);
 
                 if (!VerifyStagedFile(stagedPath, entry, out var verifyError))
                 {
                     TryDeleteFile(stagedPath);
                     var retryUrl = $"{baseUrl}{separator}cb={Guid.NewGuid():N}";
-                    await DownloadFileAsync(retryUrl, stagedPath, cancellationToken).ConfigureAwait(false);
+                    await DownloadFileAsync(retryUrl, stagedPath, cancellationToken, managedPayload: true).ConfigureAwait(false);
                     if (!VerifyStagedFile(stagedPath, entry, out verifyError))
                     {
                         TryDeleteFile(stagedPath);
@@ -1233,20 +1298,23 @@ public sealed class ManifestUpdateService
             return false;
         }
 
-        if (entry.Size > 0 && info.Length != entry.Size)
+        if (entry.Size < 0 || info.Length != entry.Size)
         {
             error = $"Size mismatch for {entry.TargetPath}. Expected {entry.Size} bytes, got {info.Length} bytes.";
             return false;
         }
 
-        if (!string.IsNullOrWhiteSpace(entry.Sha256))
+        if (!LauncherPackageVerifier.IsValidSha256Hex(entry.Sha256))
         {
-            var actualHash = ComputeSha256(stagedPath);
-            if (!actualHash.Equals(entry.Sha256, StringComparison.OrdinalIgnoreCase))
-            {
-                error = $"Checksum mismatch for {entry.TargetPath}. Expected {entry.Sha256}, got {actualHash}.";
-                return false;
-            }
+            error = $"Missing or invalid SHA-256 for {entry.TargetPath}.";
+            return false;
+        }
+
+        var actualHash = ComputeSha256(stagedPath);
+        if (!actualHash.Equals(entry.Sha256, StringComparison.OrdinalIgnoreCase))
+        {
+            error = $"Checksum mismatch for {entry.TargetPath}. Expected {entry.Sha256}, got {actualHash}.";
+            return false;
         }
 
         error = string.Empty;
@@ -1664,9 +1732,12 @@ public sealed class ManifestUpdateService
         }
     }
 
-    private async Task DownloadFileAsync(string url, string destinationPath, CancellationToken cancellationToken)
+    private async Task DownloadFileAsync(string url, string destinationPath, CancellationToken cancellationToken, bool managedPayload = false)
     {
-        using var response = await _http.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false);
+        using var response = managedPayload
+            ? await LauncherPackageVerifier.GetTrustedDownloadAsync(
+                _http, url, "Infomatictek", "soulspirexi-launcher", cancellationToken).ConfigureAwait(false)
+            : await _bootstrapHttp.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false);
         response.EnsureSuccessStatusCode();
 
         await using var src = await response.Content.ReadAsStreamAsync(cancellationToken).ConfigureAwait(false);

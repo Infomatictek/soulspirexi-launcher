@@ -293,15 +293,15 @@ public sealed class ModernClientIntegrationTests
                 Version = "0.9.9",
                 Tag = "v0.9.9-soulspire-baseline.1",
                 CommitSha = "56ef560c02",
-                PackageUrl = "https://example.test/client.zip",
+                PackageUrl = "https://downloads.soulspirexi.com/client/test/client.zip",
                 PackageSha256 = new string('f', 64),
                 PackageSize = zipBytes.Length,
                 ExperimentalEligible = true
             };
 
             // Tampered / mismatched SHA-256 MUST fail closed before extraction.
-            var shaEx = await Assert.ThrowsAsync<InvalidOperationException>(() => installer.EnsureInstalledAsync(baselineDir, badPkg));
-            Assert.Contains("SHA-256 verification FAILED", shaEx.Message);
+            var shaEx = await Assert.ThrowsAsync<InvalidDataException>(() => installer.EnsureInstalledAsync(baselineDir, badPkg));
+            Assert.Contains("SHA-256 mismatch", shaEx.Message);
             Assert.False(File.Exists(Path.Combine(baselineDir, "VanaCore.exe")));
 
             // Valid SHA-256 downloads, extracts cleanly (flattening VanaCore/ prefix), and records state.

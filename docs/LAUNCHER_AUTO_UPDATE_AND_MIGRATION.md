@@ -8,18 +8,26 @@ Starting with `SoulspireLauncher` `v2.2.0` (on `feat/launcher-auto-self-updater`
   - `SoulspireLauncher.exe` — canonical entry point (Start Menu & Desktop shortcuts remain stable across updates).
   - `SoulspireUpdater.exe` — independently packaged, self-contained atomic updater & rollback helper.
   - `releases\<version>\` — versioned release archive (automatically retains current + previous 2 versions).
-  - `rollback\SoulspireLauncher.prev.exe` — SHA-256 verified backup of the previous working executable.
-  - `install-state.json` — tracks active version, previous version/hash, pending verification, and recovery state.
+  - `rollback\SoulspireLauncher.prev.exe` and `rollback\SoulspireUpdater.prev.exe` retain the previous release pair.
+  - `install-state.json` tracks the active release and both executable hashes. `pending-release-pair.json` lets the updater resume an interrupted replacement before the launcher opens.
   - `logs\updater.log` — structured updater & rollback diagnostic log.
 - **Preserved Player Data**:
   - `%APPDATA%\SoulspireXI\settings.json` (Update Channel, Production/Staging environment, Staging ports, graphics, gamepad, DPAPI-encrypted credentials, Ashita path) is **never overwritten**.
   - Existing `Ashita/` installations are preserved untouched.
 - **Verified Trust Chain**:
-  - Channel-isolated release metadata (`launcher-release.json`) strictly separates **Stable** (`vX.Y.Z`) from **Testing Core UI** (`vX.Y.Z-testing.core-ui.<N>`).
-  - HTTPS-only allowlist (`github.com/Infomatictek/soulspirexi-launcher/releases/download/...`), streaming `.part` download with cleanup on interruption, SHA-256 verification of both ZIP and extracted `SoulspireLauncher.exe` / `SoulspireUpdater.exe`, PE header validation, ZipSlip protection, and ECDSA-P256-SHA256 signature verification (fail-closed on any mismatch or tampering).
-  - `SoulspireUpdater.exe` is always staged out of the active installation directory before execution, handles Windows file locks / Defender scans with retries, performs atomic replacement (`File.Replace`), automatically rolls back if any swap step fails, and restarts `SoulspireLauncher.exe --just-updated`.
+  - Stable and Testing prefer `https://downloads.soulspirexi.com/launcher/{channel}/latest.json`. GitHub channel feeds and Releases remain available during migration.
+  - The pinned ECDSA P-256 key authenticates launcher metadata and the detached signature for each managed manifest. The launcher verifies download origins and redirects, package size and SHA-256, and both launcher ZIP executable hashes.
+  - The verified target updater runs from staging so it can replace the active launcher and updater. Both executables must match the same release before startup can proceed.
 - **Staging Relay Coordination**:
   - Automatic updates defer cleanly if the Staging TCP relay (`StagingRelayService`) is running so active gameplay sessions are never severed; manual update clicks explicitly warn and require user confirmation before stopping the relay.
+
+---
+
+## Bridge release for installations that only trust GitHub
+
+Publish the bridge for each supported channel through the existing signed release workflow. Keep the bridge metadata on the existing GitHub discovery path and sign a GitHub Release asset URL in that metadata. A launcher that only trusts GitHub must be able to install the complete bridge ZIP before it receives links to the self-hosted origin. Validate the upgrade with the actual old launcher and through its normal update action.
+
+Keep the signed bridge ZIP and verification instructions available through the official downloads page for players who miss the automatic transition, including after the GitHub compatibility feed is eventually retired. The manual recovery route uses the full paired ZIP. Replace or install both executables together and keep the existing settings and profile directories. Do not retire the existing feed until the bridge and manual recovery route have passed acceptance.
 
 ---
 
