@@ -2,7 +2,6 @@ using System.IO;
 using System.Net;
 using System.Net.Http;
 using System.Security.Cryptography;
-using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using SoulspireLauncher.Models;
@@ -27,6 +26,7 @@ public sealed class ReleaseApprovalTests
     }
 
     private static JsonObject ReadObject(string path) => JsonNode.Parse(File.ReadAllBytes(Fixture(path)))!.AsObject();
+    private static string PublisherTestKey => File.ReadAllText(Fixture("test-public.pem"));
 
     [Theory]
     [InlineData("testing-release-approval", "testing")]
@@ -37,8 +37,7 @@ public sealed class ReleaseApprovalTests
         Assert.Equal(File.ReadAllBytes(Fixture($"positive/{name}.canonical.txt")),
             ReleaseApproval.BuildCanonicalSigningPayload(JsonSerializer.SerializeToElement(approval)));
 
-        using var key = ECDsa.Create(ECCurve.NamedCurves.nistP256);
-        Assert.NotNull(ReleaseApproval.Verify(SignApproval(key, approval), channel, key.ExportSubjectPublicKeyInfoPem()));
+        Assert.NotNull(ReleaseApproval.Verify(File.ReadAllBytes(Fixture($"positive/{name}.json")), channel, PublisherTestKey));
     }
 
     [Theory]
@@ -51,11 +50,9 @@ public sealed class ReleaseApprovalTests
         var payload = LauncherPackageVerifier.BuildCanonicalSigningPayload(meta);
         Assert.Equal(File.ReadAllBytes(Fixture($"positive/{name}.canonical.txt")), payload);
         Assert.StartsWith(prefix, meta.DownloadUrl);
-        using var key = ECDsa.Create(ECCurve.NamedCurves.nistP256);
-        meta.SignatureBase64 = Sign(key, payload);
         var result = LauncherSelfUpdateService.ParseChannelReleaseMetadataJson(JsonSerializer.Serialize(meta),
             new Version(2, 1, 8), channel == "stable" ? UpdateChannel.Stable : UpdateChannel.Testing,
-            trustedPublicKeyPem: key.ExportSubjectPublicKeyInfoPem(), requireSignature: true);
+            trustedPublicKeyPem: PublisherTestKey, requireSignature: true);
         Assert.True(result.UpdateAvailable);
     }
 
@@ -67,24 +64,9 @@ public sealed class ReleaseApprovalTests
     [InlineData("approval-tag-version-mismatch")]
     public void RejectsPublisherNegativeApprovalCases(string name)
     {
-        using var key = ECDsa.Create(ECCurve.NamedCurves.nistP256);
-        var pub = key.ExportSubjectPublicKeyInfoPem();
-        var approval = ReadObject($"negative/{name}.json");
-        byte[] bytes;
-        if (name.EndsWith("mismatch", StringComparison.Ordinal))
-            bytes = SignApproval(key, approval);
-        else if (name == "approval-missing-signature")
-            bytes = JsonSerializer.SerializeToUtf8Bytes(approval);
-        else
-        {
-            var positive = ReadObject("positive/testing-release-approval.json");
-            SignApproval(key, positive);
-            approval["signatureBase64"] = positive["signatureBase64"]!.GetValue<string>();
-            bytes = JsonSerializer.SerializeToUtf8Bytes(approval);
-        }
-
+        var bytes = File.ReadAllBytes(Fixture($"negative/{name}.json"));
         Assert.Throws<InvalidDataException>(() => ReleaseApproval.Verify(bytes,
-            name == "approval-channel-mismatch" ? "stable" : "testing", pub));
+            name == "approval-channel-mismatch" ? "stable" : "testing", PublisherTestKey));
     }
 
     [Fact]
@@ -92,11 +74,9 @@ public sealed class ReleaseApprovalTests
     {
         var meta = JsonSerializer.Deserialize<LauncherReleaseMetadata>(
             File.ReadAllBytes(Fixture("negative/launcher-release-untrusted-host.json")))!;
-        using var key = ECDsa.Create(ECCurve.NamedCurves.nistP256);
-        meta.SignatureBase64 = Sign(key, LauncherPackageVerifier.BuildCanonicalSigningPayload(meta));
         Assert.Throws<InvalidDataException>(() => LauncherSelfUpdateService.ParseChannelReleaseMetadataJson(
             JsonSerializer.Serialize(meta), new Version(2, 2, 3), UpdateChannel.Testing,
-            "2.2.3-testing.48", key.ExportSubjectPublicKeyInfoPem(), requireSignature: true));
+            "2.2.3-testing.48", PublisherTestKey, requireSignature: true));
     }
 
     private sealed class FixtureHandler(Func<Uri, HttpResponseMessage> respond) : HttpMessageHandler
@@ -105,21 +85,29 @@ public sealed class ReleaseApprovalTests
             Task.FromResult(respond(request.RequestUri!));
     }
 
+    [Fact]
+    public void VerifiesPublisherPositiveManifestSignature()
+    {
+        using var key = ECDsa.Create();
+        key.ImportFromPem(PublisherTestKey);
+        var manifest = File.ReadAllBytes(Fixture("positive/testing-manifest.json"));
+        var signature = Convert.FromBase64String(File.ReadAllText(Fixture("positive/testing-manifest.json.sig")));
+        Assert.True(key.VerifyData(manifest, signature, HashAlgorithmName.SHA256, DSASignatureFormat.Rfc3279DerSequence));
+    }
+
     [Theory]
     [InlineData("manifest-tampered-bytes")]
     [InlineData("manifest-incompatible-min-launcher")]
     public async Task RejectsPublisherNegativeManifestCases(string name)
     {
-        using var key = ECDsa.Create(ECCurve.NamedCurves.nistP256);
         var manifest = File.ReadAllBytes(Fixture($"negative/{name}.json"));
-        var signed = name == "manifest-tampered-bytes"
-            ? File.ReadAllBytes(Fixture("positive/testing-manifest.json")) : manifest;
+        var signature = File.ReadAllText(Fixture($"negative/{name}.json.sig"));
         using var http = new HttpClient(new FixtureHandler(uri => new HttpResponseMessage(HttpStatusCode.OK)
         {
             Content = uri.AbsolutePath.EndsWith(".sig", StringComparison.Ordinal)
-                ? new StringContent(Sign(key, signed)) : new ByteArrayContent(manifest)
+                ? new StringContent(signature) : new ByteArrayContent(manifest)
         }));
-        var service = new ManifestUpdateService(http, key.ExportSubjectPublicKeyInfoPem());
+        var service = new ManifestUpdateService(http, PublisherTestKey);
         var request = () => service.FetchManifestDetailedAsync(new LauncherManifest(), null, UpdateChannel.Testing);
         if (name == "manifest-tampered-bytes")
             await Assert.ThrowsAsync<InvalidDataException>(request);
@@ -135,7 +123,16 @@ public sealed class ReleaseApprovalTests
     public void BindsApprovedLauncherAndAllNativeProfiles()
     {
         using var key = ECDsa.Create(ECCurve.NamedCurves.nistP256);
-        var bytes = SignApproval(key, ReadObject("positive/testing-release-approval.json"));
+        var document = ReadObject("positive/testing-release-approval.json");
+        var manifest = JsonSerializer.Deserialize<LauncherManifest>(
+            File.ReadAllBytes(Fixture("positive/testing-manifest.json")))!;
+        manifest.ModernClient = new ManifestModernClient
+        {
+            Baseline = NativeFixture(), Compat = NativeFixture(), Native = NativeFixture()
+        };
+        var digest = Convert.ToHexString(SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(manifest)));
+        document["compatibility"]!["launcherManifestSha256"] = digest;
+        var bytes = SignApproval(key, document);
         var approval = ReleaseApproval.Verify(bytes, "testing", key.ExportSubjectPublicKeyInfoPem());
         var launcher = JsonSerializer.Deserialize<LauncherReleaseMetadata>(
             File.ReadAllBytes(Fixture("positive/testing-launcher-release.json")))!;
@@ -143,18 +140,62 @@ public sealed class ReleaseApprovalTests
         launcher.UpdaterSha256 = new string('0', 64);
         Assert.Throws<InvalidDataException>(() => approval.RequireLauncher(launcher));
 
+        approval.RequireManifest(manifest, digest, "2.2.3-testing.48");
+        Assert.Throws<InvalidDataException>(() => approval.RequireManifest(manifest, digest, "2.2.3-testing.47"));
+        manifest.ModernClient.Native.PackageSize--;
+        Assert.Throws<InvalidDataException>(() => approval.RequireManifest(manifest, digest, "2.2.3-testing.48"));
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task BindsRawPublishedManifestBeforeUsingItWithGitHubUnavailable(bool changedBytes)
+    {
+        using var key = ECDsa.Create(ECCurve.NamedCurves.nistP256);
+        var document = ReadObject("positive/testing-release-approval.json");
         var manifest = JsonSerializer.Deserialize<LauncherManifest>(
             File.ReadAllBytes(Fixture("positive/testing-manifest.json")))!;
-        var package = () => new ManifestModernClientPackage
+        manifest.ModernClient = new ManifestModernClient
+        {
+            Baseline = NativeFixture(), Compat = NativeFixture(), Native = NativeFixture()
+        };
+        var approvedBytes = JsonSerializer.SerializeToUtf8Bytes(manifest);
+        document["compatibility"]!["launcherManifestSha256"] = Convert.ToHexString(SHA256.HashData(approvedBytes));
+        var approval = SignApproval(key, document);
+        // Both responses have valid detached signatures. Whitespace alone changes the approved digest.
+        byte[] servedBytes = changedBytes ? [.. approvedBytes, (byte)'\n'] : approvedBytes;
+        using var http = new HttpClient(new FixtureHandler(uri =>
+        {
+            Assert.Equal("downloads.soulspirexi.com", uri.Host);
+            HttpContent content = uri.AbsolutePath switch
+            {
+                "/channels/testing/manifest.json" => new ByteArrayContent(servedBytes),
+                "/channels/testing/manifest.json.sig" => new StringContent(Sign(key, servedBytes)),
+                "/channels/testing/release-approval.json" => new ByteArrayContent(approval),
+                _ => throw new InvalidOperationException($"Unexpected request for {uri}")
+            };
+            return new HttpResponseMessage(HttpStatusCode.OK) { Content = content };
+        }));
+        var service = new ManifestUpdateService(http, key.ExportSubjectPublicKeyInfoPem());
+        var request = () => service.FetchManifestDetailedAsync(new LauncherManifest(), null, UpdateChannel.Testing);
+        if (changedBytes)
+        {
+            var error = await Assert.ThrowsAsync<InvalidDataException>(request);
+            Assert.Contains("signed approval SHA-256", error.Message);
+        }
+        else
+        {
+            var result = await request();
+            Assert.True(result.FromRemote);
+            Assert.Equal(manifest.Repo.RawBaseUrl, result.Manifest?.ResolvedRawBaseUrl);
+        }
+    }
+
+    private static ManifestModernClientPackage NativeFixture() =>
+        new()
         {
             Tag = "v0.9.9-soulspire-native.35", Version = "0.9.9", CommitSha = new string('2', 10),
             PackageSha256 = new string('d', 64), PackageSize = 99110470,
             PackageUrl = "https://downloads.soulspirexi.com/client/vanacore/v0.9.9-soulspire-native.35/soulspirexi-client-experimental-0.9.9-2222222222-win32.zip"
         };
-        manifest.ModernClient = new ManifestModernClient { Baseline = package(), Compat = package(), Native = package() };
-        approval.RequireManifest(manifest, "2.2.3-testing.48");
-        Assert.Throws<InvalidDataException>(() => approval.RequireManifest(manifest, "2.2.3-testing.47"));
-        manifest.ModernClient.Native.PackageSize--;
-        Assert.Throws<InvalidDataException>(() => approval.RequireManifest(manifest, "2.2.3-testing.48"));
-    }
 }

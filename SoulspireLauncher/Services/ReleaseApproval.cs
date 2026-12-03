@@ -103,8 +103,11 @@ public sealed class ReleaseApproval
             throw new InvalidDataException("Launcher release does not match its signed approval.");
     }
 
-    public void RequireManifest(LauncherManifest manifest, string currentLauncherVersion)
+    public void RequireManifest(LauncherManifest manifest, string publishedSha256, string currentLauncherVersion)
     {
+        if (!EqualHash(publishedSha256, Compatibility, "launcherManifestSha256"))
+            throw new InvalidDataException("Published manifest bytes do not match the signed approval SHA-256.");
+
         if (manifest.Channel != Field(_approval, "channel") ||
             manifest.ManifestVersion != Field(Compatibility, "manifestVersion") ||
             !EqualHash(manifest.Registry?.Hash, Compatibility, "registryHash") ||
@@ -170,6 +173,7 @@ public sealed class ReleaseApproval
             LauncherInstallationService.CanonicalLauncherExeName != Field(Launcher, "executableName") ||
             LauncherInstallationService.CanonicalUpdaterExeName != Field(Launcher, "updaterName") ||
             Field(Launcher, "assetName") != "SoulspireLauncher-win-x64.zip" ||
+            !LauncherPackageVerifier.IsValidSha256Hex(Field(Compatibility, "launcherManifestSha256")) ||
             profiles.Distinct(StringComparer.Ordinal).Count() != profiles.Length ||
             profiles.Any(name => name is not ("baseline" or "compat" or "native")) ||
             required != (profiles.Length > 0))

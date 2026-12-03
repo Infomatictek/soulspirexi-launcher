@@ -199,7 +199,8 @@ public sealed class ManifestUpdateService
                 {
                     var approval = await ReleaseApproval.FetchAsync(_http, slug, _trustedPublicKeyPem, cancellationToken)
                         .ConfigureAwait(false) ?? throw new InvalidDataException("Missing approval for the immutable managed payload.");
-                    approval.RequireManifest(official.Manifest, LauncherSelfUpdateService.GetCurrentInformationalVersion());
+                    approval.RequireManifest(official.Manifest, official.PublishedSha256!,
+                        LauncherSelfUpdateService.GetCurrentInformationalVersion());
                     official.Manifest.ResolvedRawBaseUrl = publishedBase.AbsoluteUri.TrimEnd('/');
                 }
                 else
@@ -643,7 +644,7 @@ public sealed class ManifestUpdateService
         }
     }
 
-    private async Task<(LauncherManifest? Manifest, int? StatusCode, string? Error)> TryFetchManifestFromUrlDetailedAsync(
+    private async Task<(LauncherManifest? Manifest, int? StatusCode, string? Error, string? PublishedSha256)> TryFetchManifestFromUrlDetailedAsync(
         string url,
         CancellationToken cancellationToken)
     {
@@ -660,7 +661,7 @@ public sealed class ManifestUpdateService
                 var reason = string.IsNullOrWhiteSpace(response.ReasonPhrase)
                     ? response.StatusCode.ToString()
                     : response.ReasonPhrase;
-                return (null, statusCode, reason);
+                return (null, statusCode, reason, null);
             }
 
             receivedManifest = true;
@@ -677,7 +678,7 @@ public sealed class ManifestUpdateService
             var parsed = JsonSerializer.Deserialize<LauncherManifest>(bytes, JsonOptions)
                 ?? throw new InvalidDataException("Remote channel manifest is empty.");
 
-            return (parsed, statusCode, null);
+            return (parsed, statusCode, null, Convert.ToHexString(SHA256.HashData(bytes)));
         }
         catch (JsonException ex)
         {
@@ -687,13 +688,13 @@ public sealed class ManifestUpdateService
         {
             if (receivedManifest)
                 throw new InvalidDataException("Could not finish verifying the remote channel manifest.", ex);
-            return (null, null, "Request timed out while contacting the manifest source.");
+            return (null, null, "Request timed out while contacting the manifest source.", null);
         }
         catch (HttpRequestException ex)
         {
             if (receivedManifest)
                 throw new InvalidDataException("Could not finish verifying the remote channel manifest.", ex);
-            return (null, ex.StatusCode.HasValue ? (int)ex.StatusCode.Value : null, ex.Message);
+            return (null, ex.StatusCode.HasValue ? (int)ex.StatusCode.Value : null, ex.Message, null);
         }
     }
 
