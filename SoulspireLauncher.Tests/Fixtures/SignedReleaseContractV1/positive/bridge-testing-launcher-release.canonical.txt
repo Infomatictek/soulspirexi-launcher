@@ -1,0 +1,14 @@
+schemaVersion=1
+channel=testing
+version=2.2.3-testing.49
+tag=v2.2.3-testing.49
+packageType=zip
+assetName=SoulspireLauncher-win-x64.zip
+downloadUrl=https://github.com/Infomatictek/soulspirexi-launcher/releases/download/v2.2.3-testing.49/SoulspireLauncher-win-x64.zip
+sha256=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+size=114417392
+executableName=SoulspireLauncher.exe
+executableSha256=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+updaterName=SoulspireUpdater.exe
+updaterSha256=cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+minUpgradeFromVersion=2.1.0

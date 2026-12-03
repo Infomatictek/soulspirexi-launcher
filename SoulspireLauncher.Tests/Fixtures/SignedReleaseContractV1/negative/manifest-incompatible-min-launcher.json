@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "channel": "testing",
+  "manifestVersion": "2.2.3-testing.49",
+  "minLauncherVersion": "99.0.0",
+  "repo": {
+    "owner": "Infomatictek",
+    "name": "soulspirexi-launcher",
+    "branch": "main",
+    "rawBaseUrl": "https://downloads.soulspirexi.com/payloads/channel-testing-2.2.3-testing.49"
+  },
+  "registry": {
+    "hash": "cf86aa59ff8d16c6"
+  },
+  "files": [
+    {
+      "category": "plugin",
+      "sourcePath": "addons/vanacore/soulspire_core/init.lua",
+      "targetPath": "addons/vanacore/soulspire_core/init.lua",
+      "size": 1024,
+      "sha256": "5555555555555555555555555555555555555555555555555555555555555555"
+    }
+  ]
+}
