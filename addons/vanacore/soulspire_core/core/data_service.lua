@@ -1194,7 +1194,7 @@ DataService.BASE_JOB_WEAPON_SKILLS = {
 
 DataService.SOUL_ELIGIBLE_SKILLS = {
     -- WAR
-    commander      = { 6 },
+    commander      = { 1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 25, 26 },
     berserker      = { 6 },
     spartan        = { 8 },
     gladiator      = { 8 },

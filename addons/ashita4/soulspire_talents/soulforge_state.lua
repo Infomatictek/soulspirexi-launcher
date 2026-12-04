@@ -89,7 +89,7 @@ local BASE_JOB_WEAPON_SKILLS = {
 }
 
 local SOUL_ELIGIBLE_SKILLS = {
-    commander = { 6 }, berserker = { 6 }, spartan = { 8 }, gladiator = { 8 },
+    commander = { 1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 25, 26 }, berserker = { 6 }, spartan = { 8 }, gladiator = { 8 },
     blackbelt = { 1 }, chiweaver = { 1 }, sensei = { 12 },
     bishop = { 11, 12 }, zealot = { 12 }, valkyrie = { 8 },
     astromancer = { 12 }, channeler = { 12 }, necromancer = { 7 },

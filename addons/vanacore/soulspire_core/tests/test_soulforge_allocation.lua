@@ -108,10 +108,12 @@ for _, s in ipairs(nin_skills) do
 end
 assert(has_katana and not has_gaxe and not has_sword, 'Shinobi skill list must include ONLY Katana (not Great Axe or Sword)')
 
--- 5c. WAR Souls: Commander (Great Axe ONLY), Berserker (Great Axe ONLY), Spartan (Polearm ONLY)
+-- 5c. WAR Souls: Commander (twelve mastery families), Berserker (Great Axe ONLY), Spartan (Polearm ONLY)
 act.setActiveIdentity('WAR', 'commander', 'Commander')
 local cdr_rows = act.filtered()
-assert(#cdr_rows == 1 and cdr_rows[1].id == 80, 'WAR Commander must show Great Axe (6) ONLY, got ' .. tostring(#cdr_rows))
+local expectedCommander = { [80]=true, [96]=true, [212]=true, [42]=true, [112]=true, [192]=true, [16]=true }
+assert(#cdr_rows == 7, 'Commander should see seven legal WS entries in this sample catalog')
+for _, row in ipairs(cdr_rows) do assert(expectedCommander[row.id], 'unexpected Commander WS ' .. tostring(row.id)) end
 act.setActiveIdentity('WAR', 'berserker', 'Berserker')
 local bsk_rows = act.filtered()
 assert(#bsk_rows == 1 and bsk_rows[1].id == 80, 'WAR Berserker must show Great Axe (6) ONLY, got ' .. tostring(#bsk_rows))

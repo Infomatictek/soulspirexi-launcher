@@ -8236,8 +8236,8 @@
       "category": "addon",
       "sourcePath": "addons/ashita4/soulspire_talents/soulforge_state.lua",
       "targetPath": "soulspire_talents/soulforge_state.lua",
-      "sha256": "7728736ac04e40a4638a48baebad84e444cdd6da6180001c1eb8feaee9933f80",
-      "size": 80268
+      "sha256": "9c5c92d7cce968b16eab2146f7096d78ba142b17047d4c0813f79d88e0225e8c",
+      "size": 80305
     },
     {
       "category": "addon",
@@ -9706,8 +9706,8 @@
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/core/data_service.lua",
       "targetPath": "vanacore/soulspire_core/core/data_service.lua",
-      "sha256": "cbff78605f05320e9179c968e7ffc2b787a30f9d0abbc81275f8199c333f6c74",
-      "size": 56482
+      "sha256": "8a56e8175ae1dd8d8197052c2e2598bcfa781b52dc6d50204b1b21f9eaef30ad",
+      "size": 56519
     },
     {
       "category": "addon",
@@ -10113,8 +10113,8 @@
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/tests/test_soulforge_allocation.lua",
       "targetPath": "vanacore/soulspire_core/tests/test_soulforge_allocation.lua",
-      "sha256": "3514109f4274b7fd5723cdbe1f2d8a7e91585978f84132b7efff7a02f6f4472f",
-      "size": 17988
+      "sha256": "a7211e1fd090b41084e927a2d040d9512a3668cce23ebe06c62b73a940a7f2e9",
+      "size": 18196
     },
     {
       "category": "addon",
