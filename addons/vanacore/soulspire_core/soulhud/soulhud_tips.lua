@@ -161,9 +161,27 @@ local warriorSkills = { [1]='Hand-to-Hand',[2]='Dagger',[3]='Sword',[4]='Great S
 local function masterySlot(kv, key)
     return warriorSkills[num(kv,key)] or 'None'
 end
+local supportFamilies = { 'attack', 'ranged attack', 'magic attack', 'accuracy', 'ranged accuracy', 'magic accuracy',
+    'attack speed', 'cast speed', 'TP gain', 'protection', 'debuff suppression', 'Defiance' }
+local function componentNames(mask)
+    local labels = {}
+    for index, label in ipairs(supportFamilies) do
+        if math.floor(mask / 2 ^ (index - 1)) % 2 == 1 then labels[#labels + 1] = label end
+    end
+    return #labels > 0 and table.concat(labels, ', ') or 'none'
+end
 E.commander = {
-    pips={core='Issue a battlefield command. Land attacks to keep it active.',live=function(c) return ('Second command %ds. Main %s. Sub %s. Ranged %s.'):format(num(c.kv,'shout2_rem'),masterySlot(c.kv,'main_skill'),masterySlot(c.kv,'sub_skill'),masterySlot(c.kv,'ranged_skill')) end},
-    bar={core='Use Tactical Breach after opening a skillchain for an ally.',live=function(c) return ('Breach %ds. Martial Focus %ds. Call to Arms %ds. Defiance %s.'):format(num(c.kv,'breach_rem'),num(c.kv,'focus_rem'),num(c.kv,'arms_rem'),num(c.kv,'defiance')>0 and 'active' or 'inactive') end},
+    pips={core='Issue a battlefield command. Land attacks to keep it active.',live=function(c)
+        return ('Second command %ds. Main %s. Sub %s. Ranged %s. Your effective components: %s. Suppressed: %s.'):format(
+            num(c.kv,'shout2_rem'),masterySlot(c.kv,'main_skill'),masterySlot(c.kv,'sub_skill'),masterySlot(c.kv,'ranged_skill'),
+            componentNames(num(c.kv,'eff')),componentNames(num(c.kv,'sup')))
+    end},
+    bar={core='Use Tactical Breach after opening a skillchain for an ally.',live=function(c)
+        local chain = ({[0]='no eligible opening',[1]='Breach eligible',[2]='Hold eligible'})[num(c.kv,'sc')]
+        return ('Shared shout %s. %s. Breach %ds. Martial Focus %ds. Call to Arms %ds. Defiance %s.'):format(
+            num(c.kv,'rc')>0 and 'recovering' or 'ready',chain or 'no eligible opening',num(c.kv,'breach_rem'),
+            num(c.kv,'focus_rem'),num(c.kv,'arms_rem'),num(c.kv,'defiance')>0 and 'active' or 'inactive')
+    end},
 }
 E.berserker = {
     pips={core='Additional Double Attack swings deal damage without generating TP.',live=function(c) return ('Momentum %d. Due bonus %.1f%% (peak missing HP %.1f%%). Avatar %ds. Frenzy %ds. Pursuit %ds.'):format(num(c.kv,'momentum'),num(c.kv,'due_bonus_bp')/100,num(c.kv,'due_missing')/100,num(c.kv,'avatar_rem'),num(c.kv,'frenzy_rem'),num(c.kv,'pursuit_rem')) end},

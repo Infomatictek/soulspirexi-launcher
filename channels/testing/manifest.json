@@ -10042,8 +10042,8 @@
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/soulhud/soulhud_tips.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_tips.lua",
-      "sha256": "d74a7b62073fdba1a7d2cb44e8f7c249753855ce246f966dbd113dee757eafcd",
-      "size": 103550
+      "sha256": "5e2a0e538b1d56dab1d17ab2c694bdb290dca75193b756a78ddfd3c747623efc",
+      "size": 104433
     },
     {
       "category": "addon",
