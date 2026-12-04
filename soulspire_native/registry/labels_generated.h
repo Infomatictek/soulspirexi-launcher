@@ -1,12 +1,12 @@
 // AUTO-GENERATED FILE — DO NOT EDIT DIRECTLY.
 // Source of truth: soulspirexi-src/registry/souls.json
-// Registry version: 2026.11.22-66-souls-approved (schema 1.0.0, hash cf86aa59ff8d16c6)
+// Registry version: 2026.11.22-66-souls-approved (schema 1.0.0, hash 2021d672e2043f13)
 // Regenerate with: python3 tools/registry_compiler.py --generate --launcher-repo <path>
 #pragma once
 #include <cstdint>
 
 namespace soulspire::native {
-constexpr const char* kRegistryHash = "cf86aa59ff8d16c6";
+constexpr const char* kRegistryHash = "2021d672e2043f13";
 inline const char* generated_label_for(uint8_t job, uint8_t branch, bool full = false) noexcept {
     switch (job) {
         case 1: // WAR

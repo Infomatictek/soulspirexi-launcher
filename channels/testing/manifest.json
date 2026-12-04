@@ -12,7 +12,7 @@
     "notes": "Flintlock paired guns and independent ammunition verified in the patch 0086 server image."
   },
   "serverName": "SoulspireXI",
-  "tagline": "Faerie Companions (Eos & Titania) • Job Specs • 4-Tier Weaponskill Talent Trees",
+  "tagline": "Faerie Companions (Eos & Titania) \u2022 Job Specs \u2022 4-Tier Weaponskill Talent Trees",
   "defaultHost": "play.soulspirexi.com",
   "useHairpin": false,
   "ports": {
@@ -410,8 +410,8 @@
       "category": "addon",
       "sourcePath": "addons/ashita4/crystalsocket/soul_registry_generated.lua",
       "targetPath": "crystalsocket/soul_registry_generated.lua",
-      "sha256": "8c896d36fe04c18ab12e1683e1be5720c1c39aa25ad906bbf5a1a0686e5978ac",
-      "size": 18834
+      "sha256": "ff5e896ad036f8361d32be98e987957979b550c4fb2f38bbcefc6ab8b9bca280",
+      "size": 18799
     },
     {
       "category": "addon",
@@ -459,14 +459,14 @@
       "category": "plugin",
       "sourcePath": "plugins/ashita4/data/soul-identities.json",
       "targetPath": "data/soul-identities.json",
-      "sha256": "f9cf9895360c269624ca5116dc8700e35089406406b348740eb6f919cee75628",
+      "sha256": "70ff1fc5d27cc7c519db4174ad8e8a336ab1721437f80be4092dd6bc4e987b8d",
       "size": 6600
     },
     {
       "category": "plugin",
       "sourcePath": "plugins/ashita4/data/soul-weapon-config.json",
       "targetPath": "data/soul-weapon-config.json",
-      "sha256": "cb898cc95e18ad75beb163bfa82f41eef0608ff4776dbc5b50d49a12d6fb39c5",
+      "sha256": "1f8cc7c93df277d08998288fc4cea5d461dd7be2725c8acf071cc43bab26e132",
       "size": 11631
     },
     {
@@ -6164,8 +6164,8 @@
       "category": "addon",
       "sourcePath": "addons/ashita4/soulspire_core/core/soul_registry_generated.lua",
       "targetPath": "soulspire_core/core/soul_registry_generated.lua",
-      "sha256": "8c896d36fe04c18ab12e1683e1be5720c1c39aa25ad906bbf5a1a0686e5978ac",
-      "size": 18834
+      "sha256": "ff5e896ad036f8361d32be98e987957979b550c4fb2f38bbcefc6ab8b9bca280",
+      "size": 18799
     },
     {
       "category": "addon",
@@ -6500,8 +6500,8 @@
       "category": "addon",
       "sourcePath": "addons/ashita4/soulspire_soul_actions/data/soul_actions.tsv",
       "targetPath": "soulspire_soul_actions/data/soul_actions.tsv",
-      "sha256": "2122dbd6c2226f0d5a38179fab8209366e5c0c6c680e154d033281f3f9e93ede",
-      "size": 20017
+      "sha256": "f692d5b26013025e39e9674f8591eb9fd0ef3959aacf2995c03d2c504a4ac978",
+      "size": 21842
     },
     {
       "category": "addon",
@@ -6577,8 +6577,8 @@
       "category": "addon",
       "sourcePath": "addons/ashita4/soulspire_soul_actions/soul_registry_generated.lua",
       "targetPath": "soulspire_soul_actions/soul_registry_generated.lua",
-      "sha256": "8c896d36fe04c18ab12e1683e1be5720c1c39aa25ad906bbf5a1a0686e5978ac",
-      "size": 18834
+      "sha256": "ff5e896ad036f8361d32be98e987957979b550c4fb2f38bbcefc6ab8b9bca280",
+      "size": 18799
     },
     {
       "category": "addon",
@@ -8229,8 +8229,8 @@
       "category": "addon",
       "sourcePath": "addons/ashita4/soulspire_talents/soul_registry_generated.lua",
       "targetPath": "soulspire_talents/soul_registry_generated.lua",
-      "sha256": "8c896d36fe04c18ab12e1683e1be5720c1c39aa25ad906bbf5a1a0686e5978ac",
-      "size": 18834
+      "sha256": "ff5e896ad036f8361d32be98e987957979b550c4fb2f38bbcefc6ab8b9bca280",
+      "size": 18799
     },
     {
       "category": "addon",
@@ -9881,22 +9881,22 @@
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/data/soul-identities.json",
       "targetPath": "vanacore/soulspire_core/data/soul-identities.json",
-      "sha256": "f9cf9895360c269624ca5116dc8700e35089406406b348740eb6f919cee75628",
+      "sha256": "70ff1fc5d27cc7c519db4174ad8e8a336ab1721437f80be4092dd6bc4e987b8d",
       "size": 6600
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/data/soul-weapon-config.json",
       "targetPath": "vanacore/soulspire_core/data/soul-weapon-config.json",
-      "sha256": "cb898cc95e18ad75beb163bfa82f41eef0608ff4776dbc5b50d49a12d6fb39c5",
+      "sha256": "1f8cc7c93df277d08998288fc4cea5d461dd7be2725c8acf071cc43bab26e132",
       "size": 11631
     },
     {
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/data/soul_actions.tsv",
       "targetPath": "vanacore/soulspire_core/data/soul_actions.tsv",
-      "sha256": "2122dbd6c2226f0d5a38179fab8209366e5c0c6c680e154d033281f3f9e93ede",
-      "size": 20017
+      "sha256": "f692d5b26013025e39e9674f8591eb9fd0ef3959aacf2995c03d2c504a4ac978",
+      "size": 21842
     },
     {
       "category": "addon",
@@ -10000,8 +10000,8 @@
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/soulhud/soulhud_layout.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_layout.lua",
-      "sha256": "1cae3a18b2eac1031350f37f2a9be75d6167b0bc383f235d37cc6eed999f4433",
-      "size": 53661
+      "sha256": "e2a4c92e47e2a38ddb28891f8f69276b3d70117b7272d5bd599ce688254a85a8",
+      "size": 52467
     },
     {
       "category": "addon",
@@ -10042,8 +10042,8 @@
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/soulhud/soulhud_tips.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_tips.lua",
-      "sha256": "d796b89dfa39c725b41662aa6176e976ec8f7e421689b347a6351a78d7adaa11",
-      "size": 108729
+      "sha256": "d74a7b62073fdba1a7d2cb44e8f7c249753855ce246f966dbd113dee757eafcd",
+      "size": 103550
     },
     {
       "category": "addon",
@@ -12121,7 +12121,7 @@
   ],
   "registry": {
     "version": "2026.11.22-66-souls-approved",
-    "hash": "cf86aa59ff8d16c6",
+    "hash": "2021d672e2043f13",
     "idLockStatus": "locked",
     "nativeDllCompiledHash": "cf86aa59ff8d16c6",
     "nativeDllSha256": "e85092d753aabb50554ad7633435d3987b4179024e93c8dc7225e8f75c866e08",

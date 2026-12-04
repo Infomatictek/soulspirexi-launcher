@@ -94,60 +94,25 @@ local BESPOKE = {}
 -- =============================================================================
 -- 1. WAR: commander, berserker, spartan (gladiator)
 -- =============================================================================
+local commandNames = { [32]='Warcry',[496]='Strike True',[497]='Press the Attack',[498]='Rally',[499]='Defy Adversity',[500]='Fight Through It' }
 BESPOKE.commander = function(kv)
-    local stCode  = math.floor(num(kv, 'stance'))
-    local stName  = WAR_STANCE_NAMES[stCode] or 'NO STANCE'
-    local breach  = num(kv, 'breach_rem')
-    local warcry  = num(kv, 'warcry_rem')
-    local banner  = math.max(warcry, num(kv, 'bulwark_rem'), num(kv, 'cadence_rem'), num(kv, 'regroup_rem'))
-    local orders  = first(kv, 'orders')
-    if orders == 0 then
-        orders = (stCode > 0 and 1 or 0) + (warcry > 0 and 1 or 0) + (banner > 0 and 1 or 0) + (breach > 0 and 1 or 0)
-    end
-    local bar
-    if breach > 0 then
-        bar = timerBar('breach', 'Tactical Breach', breach, 'No Mark', 10)
-    elseif banner > 0 then
-        bar = timerBar('banner', warcry > 0 and 'Warcry Banner' or 'Formation Order', banner, 'Idle', 45)
-    else
-        bar = timerBar('stance', 'Active Command', num(kv, 'stance_rem'), 'Ready', 180)
-    end
-    return {
-        pips = pips('Orders', orders, 4, 'violet', breach > 0 or warcry > 0, stName),
-        bar  = bar,
-    }
+    local first=commandNames[num(kv,'shout1')] or 'No command'
+    local second=commandNames[num(kv,'shout2')]
+    return { pips=badge(first,second or '',second~=nil),
+        bar=timerBar('command',first,num(kv,'shout1_rem'),'Ready',60) }
 end
 
 BESPOKE.berserker = function(kv)
-    local bRem  = num(kv, 'berserk_rem')
-    local aRem  = num(kv, 'aggressor_rem')
-    local sRem  = num(kv, 'surge_rem')
-    local brRem = math.max(num(kv, 'bloodrage_rem'), num(kv, 'warcry_rem'), num(kv, 'retal_rem'))
-    local fury  = first(kv, 'fury')
-    if fury == 0 then
-        fury = (bRem > 0 and 1 or 0) + (aRem > 0 and 1 or 0) + (sRem > 0 and 1 or 0) + (brRem > 0 and 1 or 0)
-    end
-    local bar
-    if sRem > 0 then
-        bar = timerBar('surge', 'Bloodlust Surge', sRem, 'Idle', 10)
-    elseif brRem > 0 then
-        bar = timerBar('rage', 'Blood Rage', brRem, 'Idle', 45)
-    else
-        bar = timerBar('berserk', 'Berserk Fury', bRem, 'Ready', 240)
-    end
-    return {
-        pips = pips('Fury', fury, 4, 'crimson', sRem > 0),
-        bar  = bar,
-    }
+    local chance=num(kv,'da_chance')
+    local overflow=num(kv,'da_overflow')
+    return { pips=badge(('Double Attack %d%%'):format(chance),('Overflow +%d'):format(overflow),overflow>0),
+        bar=timerBar('surge','Bloodlust Surge',num(kv,'surge_rem'),'Ready',180) }
 end
 
 BESPOKE.spartan = function(kv)
-    local brace = math.floor(num(kv, 'brace'))
-    local right = brace >= 2 and 'HVY BRACE' or (brace == 1 and 'LGT BRACE' or nil)
-    return {
-        pips = pips('Grit', num(kv, 'grit'), 5, 'gold', brace > 0, right),
-        bar  = timerBar('ward', 'Phalanx Ward', num(kv, 'ward_rem'), 'Idle', 12),
-    }
+    local grit=num(kv,'grit')
+    return { pips=badge(('Grit %d/100'):format(grit),('Stored %d'):format(num(kv,'stored')),grit>=20),
+        bar=timerBar('brace','Brace',num(kv,'brace_rem'),'Ready',5) }
 end
 BESPOKE.gladiator = BESPOKE.spartan
 

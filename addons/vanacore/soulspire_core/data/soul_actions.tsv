@@ -162,3 +162,25 @@ diviner	ability	857	Recall Meridian	Remove your corridor and end its bonuses imm
 diviner	ability	859	Meridian Shift	Move the anchor to your current position and keep the original expiry. 20s recast.
 diviner	spell	159	Ley Spark	Strike one enemy with earth magic. Costs 4 MP. 5s recast.
 diviner	spell	783	Lay Meridian	Anchor a point beneath you. Move 3-15 yalms away to form an accuracy corridor for your party. Costs 0 MP. 18s recast.
+berserker	ability	912	Bloodlust Surge	Strengthens your attacks and lowers your defense.
+berserker	ability	913	Savage Cleave	Strike one enemy and suffer nonlethal recoil.
+berserker	ability	1001	Avatar of Rage	Unleash a brief burst of relentless melee attacks.
+berserker	ability	1002	Frenzy	Increase your Double Attack chance.
+berserker	ability	1003	Relentless Pursuit	Missed swings improve subsequent accuracy.
+berserker	ability	1004	Ruthless Momentum	Additional Double Attack hits build momentum against one target.
+berserker	ability	1005	Executioner's Due	Retain damage bonuses earned at low HP. Additional Double Attack hits can ready Savage Cleave.
+commander	ability	1006	Martial Focus	Amplify your equipped weapon masteries.
+commander	ability	1007	Call to Arms	Maintain two commands for a short time.
+commander	ability	1008	Strike True	Improve the party's accuracy.
+commander	ability	1009	Press the Attack	Accelerate attacks and spellcasting.
+commander	ability	1010	Rally	Increase the party's Store TP.
+commander	ability	1011	Defy Adversity	Protect wounded allies.
+commander	ability	1012	Fight Through It	Suppress debilitating effects.
+commander	ability	1013	Hold the Opening	Extend an eligible skillchain opening.
+spartan	ability	1014	Brace	Spend Grit to brace against incoming attacks.
+spartan	ability	1015	Javelin Throw	Hurl a javelin to establish threat.
+spartan	ability	1016	Entrench	Strengthen shield absorption and reduce Grit costs.
+spartan	ability	1017	Suppressing Thrust	Retaliate after incoming attacks and suppress enemy TP.
+spartan	ability	1018	Final Stand	Gain additional combat Grit as your HP falls.
+spartan	ability	1019	Aspis Assault	Strike with your shield and alternate empowered attacks and blocks.
+spartan	ability	1020	With Your Shield	Stand against fatal damage under the protection of your shield.

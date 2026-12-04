@@ -86,10 +86,10 @@ local ROLE_SCALE = {
 -- Soul header data (signature weapon + how it plays). Souls not listed fall back to their role text.
 -- ---------------------------------------------------------------------------------------------
 local SOULS = {
-    commander      = { w = 'Any weapon', p = 'Battlefield tactician. Weaves short-cooldown party and mark abilities that grow stronger as you level, at the cost of some swing uptime.' },
-    berserker      = { w = 'Any weapon', p = 'Unrelenting fury. Berserk, Blood Rage and Warcry are pushed into heavy Attack, Double Attack and weaponskill damage.' },
-    spartan        = { w = 'Polearm + Buckler', p = 'Frontline wall. Damage you take and block turns into Grit, which Polearm weaponskills cash in for big barriers and heavy threat.' },
-    gladiator      = { w = 'Polearm + Buckler', p = 'Frontline wall. Damage you take and block turns into Grit, which Polearm weaponskills cash in for big barriers and heavy threat.' },
+    commander      = { w = 'Any weapon', p = 'Choose a weapon mastery and a battlefield command. Land attacks to extend your command and open skillchains for allies.' },
+    berserker      = { w = 'Dual Great Axes', p = 'Additional melee swings deal damage without granting TP. Time Savage Cleave around incoming damage and healing.' },
+    spartan        = { w = 'Polearm and shield', p = 'Build Grit through combat. Time Brace against incoming attacks and use Provoke to recover threat.' },
+    gladiator      = { w = 'Polearm and shield', p = 'Build Grit through combat. Time Brace against incoming attacks and use Provoke to recover threat.' },
     sensei         = { w = 'Staff', p = 'Agile staff master. Dodges and parries incoming blows, ripostes misses, and anchors threat through Counterstance.' },
     chiweaver      = { w = 'Bare fists only', p = 'Empty-handed healer. Landing melee Chi bolts and ranged hand-to-hand weaponskills builds Chi Flow, which powers party-wide Chi Blast heals. Runs on zero MP.', scale = 'Runs purely on melee Chi Flow with zero MP. More Chi means stronger healing and more debuffs cleansed.' },
     blackbelt      = { w = 'Hand-to-Hand', p = 'Pure hand-to-hand striker. Gives up weapon variety for relentless kicks, Double Attack, crits and constant weaponskill flow.' },
@@ -157,120 +157,21 @@ end
 -- ---------------------------------------------------------------------------------------------
 local E = {}
 
-local WAR_STANCE_NAMES = {
-    [0] = 'No Stance',
-    [1] = 'Berserk (+15% party Attack on Warcry)',
-    [2] = 'Defender (+20% party Defense & -8% damage taken on Warcry)',
-    [3] = 'Aggressor (+25 party Accuracy & +8% Double Attack on Warcry)',
-    [4] = 'Retaliation (+12% party Counter & +10 Store TP on Warcry)',
-    [5] = 'Restraint (+12% party Weaponskill Damage & +200 TP Bonus on Warcry)',
-}
-
+local warriorSkills = { [1]='Hand-to-Hand',[2]='Dagger',[3]='Sword',[4]='Great Sword',[5]='Axe',[6]='Great Axe',[7]='Scythe',[8]='Polearm',[11]='Club',[12]='Staff',[25]='Bow',[26]='Marksmanship' }
+local function masterySlot(kv, key)
+    return warriorSkills[num(kv,key)] or 'None'
+end
 E.commander = {
-    pips = {
-        core  = 'Build: activate one Warrior stance (Berserk, Defender, Aggressor, Retaliation or Restraint). Spend: Warcry shares that stance\'s tactical bonus with the whole party, while Bulwark, Cadence and Rallying Horn layer extra party orders.',
-        scale = 'Order potency scales across level milestones (Lv10, 30, 50, 70+). Only one Warrior stance stays active at a time so you can swap orders cleanly.',
-        live  = function(c)
-            local st = math.floor(num(c.kv, 'stance'))
-            local orders = math.floor(num(c.kv, 'orders'))
-            return ('%d/4 orders active. Current stance: %s.'):format(orders, WAR_STANCE_NAMES[st] or 'No Stance')
-        end,
-        nxt   = function(c)
-            if num(c.kv, 'stance') <= 0 then return 'Activate Berserk, Defender, Aggressor, Retaliation or Restraint before using Warcry.' end
-            if num(c.kv, 'warcry_rem') <= 0 then return 'Press Warcry to share your active stance bonus with the party.' end
-            return 'Weave Formation: Bulwark, Battle Cadence and Tactical Breach between swings.'
-        end,
-    },
-    bar = {
-        core  = 'Tactical Breach marks your target for 10s so every ally deals more Skillchain, Magic Burst and critical damage, and gains bonus TP when closing a Skillchain.',
-        scale = 'At Lv10/30/50/70+, Breach boosts Skillchains by +12/18/24/30%, Magic Bursts and crits by +8/12/16/20%, and refunds +100/150/200/250 TP to the closer.',
-        live  = function(c)
-            local br = num(c.kv, 'breach_rem')
-            if br > 0 then
-                return ('Tactical Breach is on your target for %s (+%d%% Skillchain damage, +%d%% Magic Burst/crit).'):format(
-                    secs(br), tier(c.lvl, 12, 18, 24, 30), tier(c.lvl, 8, 12, 16, 20))
-            end
-            local wc = num(c.kv, 'warcry_rem')
-            if wc > 0 then return ('Warcry Banner is active for %s.'):format(secs(wc)) end
-            local bn = math.max(num(c.kv, 'bulwark_rem'), num(c.kv, 'cadence_rem'), num(c.kv, 'regroup_rem'))
-            if bn > 0 then return ('Formation order active for %s.'):format(secs(bn)) end
-            return 'No Tactical Breach mark or banner timer running.'
-        end,
-        nxt   = function(c)
-            if num(c.kv, 'breach_rem') <= 0 then return 'Use Tactical Breach before your party closes a Skillchain or Magic Burst.' end
-            return 'Close a Skillchain or Magic Burst while Tactical Breach is active.'
-        end,
-    },
+    pips={core='Issue a battlefield command. Land attacks to keep it active.',live=function(c) return ('Second command %ds. Main %s. Sub %s. Ranged %s.'):format(num(c.kv,'shout2_rem'),masterySlot(c.kv,'main_skill'),masterySlot(c.kv,'sub_skill'),masterySlot(c.kv,'ranged_skill')) end},
+    bar={core='Use Tactical Breach after opening a skillchain for an ally.',live=function(c) return ('Breach %ds. Martial Focus %ds. Call to Arms %ds. Defiance %s.'):format(num(c.kv,'breach_rem'),num(c.kv,'focus_rem'),num(c.kv,'arms_rem'),num(c.kv,'defiance')>0 and 'active' or 'inactive') end},
 }
-
 E.berserker = {
-    pips = {
-        core  = 'Build: layer Berserk (+300 TP on use), Aggressor (+5% Crit, zero Evasion loss), Blood Rage, Warcry and Bloodlust Surge. Spend: unleash heavy weaponskills and Savage Cleave during your overlap window.',
-        scale = 'Pure damage: every cooldown multiplies your Attack%, Double Attack damage and critical hit rate with zero self-healing.',
-        live  = function(c)
-            local f = math.floor(num(c.kv, 'fury'))
-            if f <= 0 then return 'No fury buffs active. Pop Berserk (+300 TP) and Aggressor to start.' end
-            return ('%d/4 fury buffs active. Your swings and weaponskills are running at heightened offense.'):format(f)
-        end,
-        nxt   = function(c)
-            if num(c.kv, 'berserk_rem') <= 0 then return 'Activate Berserk for +300 instant TP and heavy Attack.' end
-            if num(c.kv, 'surge_rem') <= 0 then return 'Trigger Bloodlust Surge before your next weaponskill or Savage Cleave.' end
-            return 'All fury windows aligned — fire your hardest weaponskill.'
-        end,
-    },
-    bar = {
-        core  = 'Bloodlust Surge supercharges Attack% and Double Attack damage for 10s on a short 25s cooldown.',
-        scale = 'Scales to +10/14/18/24% Attack and +15/22/30/40% Double Attack damage at Lv10/30/50/70+.',
-        live  = function(c)
-            local s = num(c.kv, 'surge_rem')
-            if s > 0 then
-                return ('Bloodlust Surge is up for %s (+%d%% Attack, +%d%% Double Attack damage).'):format(
-                    secs(s), tier(c.lvl, 10, 14, 18, 24), tier(c.lvl, 15, 22, 30, 40))
-            end
-            local b = num(c.kv, 'berserk_rem')
-            if b > 0 then return ('Berserk is active for %s.'):format(secs(b)) end
-            return 'Bloodlust Surge and Berserk are currently idle.'
-        end,
-        nxt   = function(c)
-            if num(c.kv, 'surge_rem') > 0 then return 'Weave Savage Cleave and a weaponskill before the 10s surge ends.' end
-            return 'Use Bloodlust Surge (25s cooldown) whenever you have TP ready.'
-        end,
-    },
+    pips={core='Additional Double Attack swings deal damage without generating TP.',live=function(c) return ('Momentum %d. Due bonus %.1f%% (peak missing HP %.1f%%). Avatar %ds. Frenzy %ds. Pursuit %ds.'):format(num(c.kv,'momentum'),num(c.kv,'due_bonus_bp')/100,num(c.kv,'due_missing')/100,num(c.kv,'avatar_rem'),num(c.kv,'frenzy_rem'),num(c.kv,'pursuit_rem')) end},
+    bar={core='Savage Cleave causes nonlethal recoil.',live=function(c) return ('Last recoil %d HP of %d. Cleave %s.'):format(num(c.kv,'recoil_actual'),num(c.kv,'recoil'),num(c.kv,'cleave_ready')>0 and 'ready' or 'recovering') end},
 }
-
 E.spartan = {
-    pips = {
-        core  = 'Build: taking hits and blocking grants Grit. Spend: any Polearm weaponskill burns all your Grit into a protective barrier and heavy Enmity.',
-        scale = 'The barrier is a share of your Max HP (and VIT makes you tougher), not weapon damage. Enmity keeps enemies pointed at you.',
-        live  = function(c)
-            local g = math.floor(num(c.kv, 'grit'))
-            local br = math.floor(num(c.kv, 'brace'))
-            local brTxt = br >= 2 and ' Heavy Brace is armed (-50% next hit, fills Grit to 5).'
-                or (br == 1 and ' Light Brace is armed (-25% next hit, +1 Grit).' or '')
-            if g <= 0 then return 'No Grit yet. Take a hit or block to start building.' .. brTxt end
-            local per = tier(c.lvl, 4, 5, 6, 7)
-            return ('%d Grit: a Polearm weaponskill now would raise a barrier of about %d%% of your Max HP.%s'):format(g, math.min(g * per, 40), brTxt)
-        end,
-        nxt   = function(c)
-            local g = math.floor(num(c.kv, 'grit'))
-            if g >= 5 then return 'Grit is full. Use a Polearm weaponskill to cash it in.' end
-            return ('Each Grit adds about %d%% more barrier. At 5 Grit the barrier is as big as it gets.'):format(tier(c.lvl, 4, 5, 6, 7))
-        end,
-    },
-    bar = {
-        core  = 'Spend 2 Grit on Phalanx Ward for a short window of heavy blocking and reduced damage while you hold the enemy\'s attention.',
-        scale = 'Block chance, damage reduction and threat all grow with your level and Max HP/VIT.',
-        live  = function(c)
-            local r = num(c.kv, 'ward_rem')
-            if r > 0 then return ('Phalanx Ward is up for %s: you block more, take less damage and cannot be knocked back.'):format(secs(r)) end
-            return 'Phalanx Ward is not active.'
-        end,
-        nxt   = function(c)
-            if num(c.kv, 'ward_rem') > 0 then return 'Keep taking hits. Landing blocks while it is up refills Grit.' end
-            if num(c.kv, 'grit') >= 2 then return 'You have the 2 Grit needed. Phalanx Ward is ready when its cooldown allows.' end
-            return 'Reach 2 Grit to use Phalanx Ward.'
-        end,
-    },
+    pips={core='Equip a polearm and shield to build combat Grit.',live=function(c) return ('Physical guard %d. Magical guard %d.'):format(num(c.kv,'physical_guard'),num(c.kv,'magical_guard')) end},
+    bar={core='Time Brace before a damaging spell or enemy special attack.',live=function(c) return ('Brace %s. Aspis strike %s. Aspis block %s. With Your Shield %ds. Terror %ds.'):format(num(c.kv,'brace_rem')>3 and 'perfect window' or 'normal',num(c.kv,'aspis_hit')>0 and 'armed' or 'idle',num(c.kv,'aspis_block')>0 and 'armed' or 'idle',num(c.kv,'shield_rem'),num(c.kv,'terror_rem')) end},
 }
 E.gladiator = E.spartan
 
