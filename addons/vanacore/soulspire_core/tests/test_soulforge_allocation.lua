@@ -195,13 +195,18 @@ for _, entry in ipairs(id_data.souls or {}) do
             assert(ds_elig[sid] == true, 'Weapon Mastery and DataService must agree on skill ' .. tostring(sid) .. ' for ' .. tostring(skey))
         end
     end
-    assert(cnt >= 1 and cnt <= 5, 'Every canonical Soul must have narrow authoritative weapon family eligibility (1..5), got ' .. tostring(cnt) .. ' for ' .. tostring(skey))
     local low = string.lower(skey):gsub('[^a-z0-9]', '')
+    if low == 'commander' then
+        assert(cnt == 12, 'Commander requires all twelve mastery families')
+        for _, sid in ipairs({1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 25, 26}) do assert(elig[sid]) end
+    else
+        assert(cnt >= 1 and cnt <= 5, 'Unexpected number of weapon families for ' .. tostring(skey))
+    end
     if low == 'flintlock' then
         assert(cnt == 1 and elig[26] == true, 'Flintlock must be strictly Marksmanship (26)')
     elseif low == 'necromancer' then
         assert(cnt == 1 and elig[7] == true, 'Necromancer must be strictly Scythe (7)')
-    elseif low == 'berserker' or low == 'commander' then
+    elseif low == 'berserker' then
         assert(cnt == 1 and elig[6] == true, low .. ' must be strictly Great Axe (6)')
     elseif low == 'spartan' then
         assert(cnt == 1 and elig[8] == true, 'Spartan must be strictly Polearm (8)')

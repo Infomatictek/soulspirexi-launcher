@@ -8636,8 +8636,8 @@
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/tests/test_soulforge_allocation.lua",
       "targetPath": "vanacore/soulspire_core/tests/test_soulforge_allocation.lua",
-      "sha256": "a7211e1fd090b41084e927a2d040d9512a3668cce23ebe06c62b73a940a7f2e9",
-      "size": 18196
+      "sha256": "5afde6476ff846249b2af816f30c79c8337a37fdec32757572b386aeaf8f6b97",
+      "size": 18321
     },
     {
       "category": "addon",
