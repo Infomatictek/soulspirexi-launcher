@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "registryVersion": "2026.11.22-66-souls-approved",
-  "companionHash": "474d49d8e29beed5",
+  "companionHash": "3f7223a668781152",
   "trustSpellBaseId": 896,
   "trustSpellLastSoulId": 961,
   "trustSpellMaxId": 1023,
@@ -22,7 +22,7 @@
       "iconAsset": "assets/crystals/commander.png",
       "iconId": 22,
       "iconIdV2": 1014,
-      "description": "Commander (WAR Support) - Active battlefield tactician (Lv10+): weaves short-cooldown party & mark JAs that scale..."
+      "description": "Commander (WAR Support) - Choose weapon masteries and sustain battlefield commands through successful attacks."
     },
     {
       "spellId": 897,
@@ -38,7 +38,7 @@
       "iconAsset": "assets/crystals/berserker.png",
       "iconId": 22,
       "iconIdV2": 1010,
-      "description": "Berserker (WAR Damage) - Unrelenting fury (Lv10+): amplifies Berserk, Blood Rage, and Warcry with heavy Attack..."
+      "description": "Berserker (WAR Damage) - Gain additional melee attacks and choose when to trade HP for Savage Cleave damage."
     },
     {
       "spellId": 898,
@@ -54,7 +54,7 @@
       "iconAsset": "assets/crystals/spartan.png",
       "iconId": 22,
       "iconIdV2": 1000,
-      "description": "Spartan (WAR Tank) - Frontline phalanx tank (Lv10+): requires a Polearm paired with a Size-1 Buckler (or an empty..."
+      "description": "Spartan (WAR Tank) - Equip a polearm and shield to earn Grit, time Brace and control enemy threat."
     },
     {
       "spellId": 899,
