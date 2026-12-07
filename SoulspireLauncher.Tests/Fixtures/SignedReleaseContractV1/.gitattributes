@@ -1,0 +1,4 @@
+*.json -text
+*.sig -text
+*.canonical.txt -text
+negative/manifest-tampered-bytes.json whitespace=-blank-at-eof

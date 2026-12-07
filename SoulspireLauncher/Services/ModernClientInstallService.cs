@@ -129,7 +129,11 @@ public sealed class ModernClientInstallService
             return false;
         }
 
-        return state.PackageSha256.Equals(package.PackageSha256.Trim(), StringComparison.OrdinalIgnoreCase);
+        return state.PackageSha256.Equals(package.PackageSha256.Trim(), StringComparison.OrdinalIgnoreCase) &&
+            state.Tag.Equals(package.Tag, StringComparison.Ordinal) &&
+            state.CommitSha.Equals(package.CommitSha, StringComparison.OrdinalIgnoreCase) &&
+            state.Profile.Equals(package.Profile, StringComparison.OrdinalIgnoreCase) &&
+            state.Version.Equals(package.Version, StringComparison.Ordinal);
     }
 
     public async Task<ModernInstallResult> EnsureInstalledAsync(
@@ -150,10 +154,13 @@ public sealed class ModernClientInstallService
         }
 
         var expectedSha = (package.PackageSha256 ?? string.Empty).Trim().ToLowerInvariant();
-        if (expectedSha.Length != 64 || !expectedSha.All(Uri.IsHexDigit))
+        if (!LauncherPackageVerifier.IsValidSha256Hex(expectedSha) || package.PackageSize <= 0)
         {
-            throw new InvalidOperationException($"Refusing unverified Modern client package '{package.Profile}': missing valid SHA-256 checksum.");
+            throw new InvalidOperationException($"Refusing unverified Modern client package '{package.Profile}': missing valid size or SHA-256.");
         }
+
+        if (!LauncherPackageVerifier.IsTrustedDownloadUri(package.PackageUrl, "Infomatictek", "soulspirexi-client"))
+            throw new InvalidDataException("Untrusted Modern client package URL.");
 
         Directory.CreateDirectory(profileDir);
 
@@ -172,7 +179,8 @@ public sealed class ModernClientInstallService
         var tempZip = Path.Combine(profileDir, $".download-{Guid.NewGuid():N}.zip.tmp");
         try
         {
-            using (var response = await _http.GetAsync(package.PackageUrl, HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false))
+            using (var response = await LauncherPackageVerifier.GetTrustedDownloadAsync(
+                _http, package.PackageUrl, "Infomatictek", "soulspirexi-client", cancellationToken).ConfigureAwait(false))
             {
                 response.EnsureSuccessStatusCode();
                 var totalBytes = response.Content.Headers.ContentLength ?? package.PackageSize;
@@ -184,8 +192,11 @@ public sealed class ModernClientInstallService
                 int read;
                 while ((read = await netStream.ReadAsync(buffer, cancellationToken).ConfigureAwait(false)) > 0)
                 {
-                    await fileStream.WriteAsync(buffer.AsMemory(0, read), cancellationToken).ConfigureAwait(false);
                     downloaded += read;
+                    if (downloaded > package.PackageSize)
+                        throw new InvalidDataException("Modern client package exceeds the signed size.");
+
+                    await fileStream.WriteAsync(buffer.AsMemory(0, read), cancellationToken).ConfigureAwait(false);
                     if (totalBytes > 0)
                     {
                         var pct = 10.0 + Math.Min(60.0, (downloaded / (double)totalBytes) * 60.0);
@@ -204,13 +215,9 @@ public sealed class ModernClientInstallService
                 Percent = 75
             });
 
-            var actualSha = ComputeSha256(tempZip);
-            if (!actualSha.Equals(expectedSha, StringComparison.OrdinalIgnoreCase))
-            {
-                throw new InvalidOperationException(
-                    $"SHA-256 verification FAILED for Modern ({package.Profile}) package! " +
-                    $"Expected {expectedSha}, got {actualSha}. Installation aborted.");
-            }
+            var integrity = LauncherPackageVerifier.VerifyFileIntegrity(tempZip, expectedSha, package.PackageSize, minimumSizeBytes: 1);
+            if (!integrity.IsValid)
+                throw new InvalidDataException(integrity.ErrorMessage);
 
             progress?.Report(new SyncProgress
             {
@@ -245,7 +252,7 @@ public sealed class ModernClientInstallService
                 Version = package.Version,
                 Tag = package.Tag,
                 CommitSha = package.CommitSha,
-                PackageSha256 = actualSha,
+                PackageSha256 = integrity.ComputedSha256,
                 InstalledUtc = DateTimeOffset.UtcNow
             };
             File.WriteAllText(

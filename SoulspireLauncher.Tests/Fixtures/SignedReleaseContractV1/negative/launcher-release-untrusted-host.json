@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "channel": "testing",
+  "version": "2.2.3-testing.49",
+  "tag": "v2.2.3-testing.49",
+  "publishedAtUtc": "2026-12-03T03:00:00Z",
+  "minUpgradeFromVersion": "2.1.0",
+  "packageType": "zip",
+  "assetName": "SoulspireLauncher-win-x64.zip",
+  "downloadUrl": "https://downloads.soulspirexi.com.evil.example/launcher/testing/v2.2.3-testing.49/SoulspireLauncher-win-x64.zip",
+  "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "size": 114417392,
+  "executableName": "SoulspireLauncher.exe",
+  "executableSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "updaterName": "SoulspireUpdater.exe",
+  "updaterSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "releaseUrl": "https://downloads.soulspirexi.com.evil.example/",
+  "releaseNotes": "Signed contract fixture for testing/v2.2.3-testing.49",
+  "signatureAlgorithm": "ECDSA-P256-SHA256",
+  "signatureKeyId": "soulspire-launcher-release-v1",
+  "signatureBase64": "MEUCIB51zVyV1dwoHyJwafuxgA0LCCYNcSjLmDlmiv87YooqAiEA81LZxTpigx8kJXQ9xINpSt3S5n7qAm0CbuR4VpHP7/c="
+}

@@ -1,5 +1,6 @@
 using System.IO;
 using System.IO.Compression;
+using System.Net.Http;
 using System.Security.Cryptography;
 using System.Text;
 using SoulspireLauncher.Models;
@@ -104,7 +105,8 @@ public static class LauncherPackageVerifier
             return true;
         }
 
-        if (!uri.Scheme.Equals(Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase))
+        if (!uri.Scheme.Equals(Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase) ||
+            !uri.IsDefaultPort || uri.UserInfo.Length != 0 || uri.Fragment.Length != 0)
         {
             return false;
         }
@@ -138,6 +140,66 @@ public static class LauncherPackageVerifier
         }
 
         return host is "objects.githubusercontent.com" or "release-assets.githubusercontent.com";
+    }
+
+    internal static async Task<HttpResponseMessage> GetTrustedDownloadAsync(
+        HttpClient client, string url, string owner, string repo, CancellationToken cancellationToken,
+        bool allowLoopbackHttpForTests = false)
+    {
+        if (!Uri.TryCreate(url, UriKind.Absolute, out var destination) ||
+            !IsTrustedDownloadUri(url, owner, repo, allowLoopbackHttpForTests))
+        {
+            throw new InvalidDataException($"Untrusted download URL: {url}");
+        }
+
+        // GitHub Release downloads redirect to GitHub's signed asset CDN. Validate each hop
+        // and keep self-hosted and raw GitHub URLs on their original origin.
+        var githubRelease = destination.Host == "github.com";
+        for (var hop = 0; hop < 5; hop++)
+        {
+            var response = await client.GetAsync(destination, HttpCompletionOption.ResponseHeadersRead, cancellationToken)
+                .ConfigureAwait(false);
+            if ((int)response.StatusCode is not (301 or 302 or 303 or 307 or 308))
+            {
+                return response;
+            }
+
+            using (response)
+            {
+                var location = response.Headers.Location;
+                if (location is null ||
+                    !Uri.TryCreate(destination, location, out var next) ||
+                    !IsTrustedDownloadUri(next.AbsoluteUri, owner, repo, allowLoopbackHttpForTests) ||
+                    (next.Host != destination.Host &&
+                     !(githubRelease && next.Host is ("objects.githubusercontent.com" or "release-assets.githubusercontent.com"))))
+                {
+                    throw new InvalidDataException("Untrusted download redirect.");
+                }
+
+                destination = next;
+            }
+        }
+
+        throw new InvalidDataException("Too many download redirects.");
+    }
+
+    internal static void VerifyDetachedSignature(byte[] content, string signature, string? publicKeyPem)
+    {
+        try
+        {
+            if (string.IsNullOrWhiteSpace(publicKeyPem))
+                throw new InvalidDataException("Channel manifest verification key is missing.");
+
+            using var ecdsa = ECDsa.Create();
+            ecdsa.ImportFromPem(publicKeyPem);
+            if (ecdsa.KeySize != 256 || !ecdsa.VerifyData(content, Convert.FromBase64String(signature),
+                    HashAlgorithmName.SHA256, DSASignatureFormat.Rfc3279DerSequence))
+                throw new InvalidDataException("Channel manifest signature verification failed.");
+        }
+        catch (Exception ex) when (ex is CryptographicException or ArgumentException or FormatException)
+        {
+            throw new InvalidDataException("Invalid channel manifest signature or verification key.", ex);
+        }
     }
 
     /// <summary>
@@ -318,7 +380,7 @@ public static class LauncherPackageVerifier
         }
 
         var expectedExeName = string.IsNullOrWhiteSpace(metadata.ExecutableName)
-            ? LauncherSelfUpdateService.CanonicalLauncherExeName
+            ? LauncherInstallationService.CanonicalLauncherExeName
             : Path.GetFileName(metadata.ExecutableName.Trim());
         var expectedUpdaterName = string.IsNullOrWhiteSpace(metadata.UpdaterName)
             ? null
@@ -354,7 +416,7 @@ public static class LauncherPackageVerifier
                     throw new InvalidDataException($"Archive contains unsafe entry path: {entry.FullName}");
                 }
 
-                if (string.Equals(entry.Name, LauncherSelfUpdateService.LegacyLauncherExeName, StringComparison.OrdinalIgnoreCase))
+                if (string.Equals(entry.Name, LauncherInstallationService.LegacyLauncherExeName, StringComparison.OrdinalIgnoreCase))
                 {
                     throw new InvalidDataException("Archive contains forbidden legacy OverlordsLauncher.exe.");
                 }

@@ -368,7 +368,7 @@ public sealed class TestingQolSettingsTests
             {
                 Channel = "testing",
                 ManifestVersion = "2.2.0-testing.1",
-                Repo = new ManifestRepo { RawBaseUrl = "https://updates.soulspirexi.test" },
+                Repo = new ManifestRepo { RawBaseUrl = "https://downloads.soulspirexi.com/payloads/fixture" },
                 Files =
                 [
                     new ManifestFileEntry

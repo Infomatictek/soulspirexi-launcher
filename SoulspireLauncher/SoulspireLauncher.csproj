@@ -16,7 +16,7 @@
     <Product>SoulspireXI Launcher</Product>
     <Company>SoulspireXI</Company>
     <Authors>SoulspireXI</Authors>
-    <Copyright>Copyright © SoulspireXI</Copyright>
+    <Copyright>Copyright Â© SoulspireXI</Copyright>
     <Description>Official Ashita v4 client launcher and auto-updater for SoulspireXI.</Description>
   </PropertyGroup>
 
@@ -30,6 +30,10 @@
     <EmbeddedResource Include="..\keys\soulspire-launcher-release-v1.pub.pem" LogicalName="SoulspireLauncher.Resources.release-signing-public.pem" />
     <Resource Include="Assets\app.ico" />
     <Resource Include="Assets\app.png" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(InformationalVersion)' == '2.2.3-testing.49'">
+    <EmbeddedResource Include="..\publish\rollback-48\SoulspireUpdater.exe" LogicalName="SoulspireLauncher.Testing48Updater" />
   </ItemGroup>
 
 </Project>

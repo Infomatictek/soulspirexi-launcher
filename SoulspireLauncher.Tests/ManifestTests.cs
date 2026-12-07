@@ -463,6 +463,9 @@ public sealed class ManifestTests
             }
             """;
 
+            using var key = System.Security.Cryptography.ECDsa.Create(System.Security.Cryptography.ECCurve.NamedCurves.nistP256);
+            var manifestSignature = Convert.ToBase64String(key.SignData(Encoding.UTF8.GetBytes(manifestJson),
+                System.Security.Cryptography.HashAlgorithmName.SHA256, System.Security.Cryptography.DSASignatureFormat.Rfc3279DerSequence));
             var fileAttempts = 0;
             var requestedUrls = new List<string>();
             using var handler = new StubHttpMessageHandler(req =>
@@ -482,7 +485,7 @@ public sealed class ManifestTests
                 {
                     return new HttpResponseMessage(System.Net.HttpStatusCode.OK)
                     {
-                        Content = new StringContent(manifestJson, Encoding.UTF8, "application/json")
+                        Content = new StringContent(req.RequestUri!.AbsolutePath.EndsWith(".sig") ? manifestSignature : manifestJson, Encoding.UTF8)
                     };
                 }
 
@@ -502,7 +505,7 @@ public sealed class ManifestTests
             });
 
             using var http = new HttpClient(handler);
-            var service = new ManifestUpdateService(http);
+            var service = new ManifestUpdateService(http, key.ExportSubjectPublicKeyInfoPem());
             var fallback = new LauncherManifest();
             var (manifest, fromRemote) = await service.FetchManifestAsync(fallback, localOverride: null);
 

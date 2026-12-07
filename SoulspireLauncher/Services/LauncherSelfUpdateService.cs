@@ -44,8 +44,8 @@ public sealed class LauncherSelfUpdateService
     public const string UpdateFailedArg = "--update-failed";
     public const string UpdatedFromArg = "--updated-from";
     public const string UpdatedToArg = "--updated-to";
-    public const string CanonicalLauncherExeName = "SoulspireLauncher.exe";
-    public const string LegacyLauncherExeName = "OverlordsLauncher.exe";
+    public const string CanonicalLauncherExeName = LauncherInstallationService.CanonicalLauncherExeName;
+    public const string LegacyLauncherExeName = LauncherInstallationService.LegacyLauncherExeName;
     public const string ReleaseMetadataAssetName = "launcher-release.json";
     private const long MinimumValidExeBytes = LauncherPackageVerifier.DefaultMinimumValidExeBytes;
 
@@ -305,6 +305,20 @@ public sealed class LauncherSelfUpdateService
         }
 
         var tagOrVersion = string.IsNullOrWhiteSpace(meta.Tag) ? meta.Version : meta.Tag;
+        if (requireSignature &&
+            (meta.SchemaVersion != 1 || meta.Size <= 0 ||
+             !TryParseVersionTag(tagOrVersion, out _) ||
+             !TryParseVersionTag(meta.Version, out _) ||
+             CompareVersionTags(tagOrVersion, meta.Version) != 0 ||
+             (metaChannelSlug != expectedChannelSlug &&
+              !(channel == UpdateChannel.TestingCoreUi && metaChannelSlug == "stable")) ||
+             (!string.IsNullOrWhiteSpace(meta.MinUpgradeFromVersion) &&
+              (!TryParseVersionTag(meta.MinUpgradeFromVersion, out _) ||
+               CompareVersionTags(currentTag, meta.MinUpgradeFromVersion) < 0))))
+        {
+            throw new InvalidDataException("Launcher release metadata is incompatible with this launcher or channel.");
+        }
+
         var isPrerelease = metaChannelSlug != "stable" ||
             (TryParseVersionTag(tagOrVersion, out _, out var pre) && !string.IsNullOrEmpty(pre));
         if (channel == UpdateChannel.Stable && isPrerelease)
@@ -486,13 +500,22 @@ public sealed class LauncherSelfUpdateService
 
         // 1. Prefer authenticated per-channel launcher-release.json feed (no GitHub API rate-limit,
         //    includes SHA-256 + optional ECDSA signature + ZIP/updater hashes + strict channel separation).
-        var channelFeedUrl = ResolveChannelReleaseFeedUrl(manifest, channel);
-        try
+        var compatibilityFeed = ResolveChannelReleaseFeedUrl(manifest, channel);
+        var feeds = channel is UpdateChannel.Stable or UpdateChannel.Testing
+            ? new[] { $"https://downloads.soulspirexi.com/launcher/{GetChannelSlug(channel)}/latest.json", compatibilityFeed }
+            : new[] { compatibilityFeed };
+        foreach (var channelFeedUrl in feeds)
         {
-            using var feedResp = await _http.GetAsync(channelFeedUrl, cts.Token).ConfigureAwait(false);
-            if (feedResp.IsSuccessStatusCode)
+            try
             {
-                var feedJson = await feedResp.Content.ReadAsStringAsync(cts.Token).ConfigureAwait(false);
+                using var feedTimeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+                feedTimeout.CancelAfter(TimeSpan.FromSeconds(8));
+                using var feedResp = await LauncherPackageVerifier.GetTrustedDownloadAsync(
+                    _http, channelFeedUrl, owner, repo, feedTimeout.Token, _allowLoopbackHttpForTests).ConfigureAwait(false);
+                if (!feedResp.IsSuccessStatusCode)
+                    continue;
+
+                var feedJson = await feedResp.Content.ReadAsStringAsync(feedTimeout.Token).ConfigureAwait(false);
                 var parsed = ParseChannelReleaseMetadataJson(
                     feedJson,
                     currentVersion,
@@ -505,20 +528,29 @@ public sealed class LauncherSelfUpdateService
                     _allowLoopbackHttpForTests);
                 if (!string.IsNullOrWhiteSpace(parsed.LatestTag))
                 {
+                    if (_requireSignature && channelFeedUrl.StartsWith("https://downloads.soulspirexi.com/", StringComparison.Ordinal))
+                    {
+                        var approval = await ReleaseApproval.FetchAsync(
+                            _http, GetChannelSlug(channel), _trustedPublicKeyPem, feedTimeout.Token).ConfigureAwait(false);
+                        approval?.RequireLauncher(parsed.ReleaseMetadata!);
+                    }
                     return parsed;
                 }
+
+                if (_requireSignature)
+                    throw new InvalidDataException("Launcher update feed returned metadata for a different channel.");
+            }
+            catch (HttpRequestException)
+            {
+                // A source may be temporarily unavailable during dual-publish.
+            }
+            catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
+            {
+                // Give the next source its own timeout.
             }
         }
-        catch (InvalidDataException)
-        {
-            // Cryptographic signature or trust validation error MUST fail closed rather than silently falling back.
-            throw;
-        }
-        catch
-        {
-            // Feed may not be published yet on older branches; fall through to GitHub Releases API.
-        }
 
+        cts.CancelAfter(TimeSpan.FromSeconds(12));
         // 2. Fallback to GitHub Releases API (supports companion launcher-release.json asset;
         //    when RequireSignature=true, unsigned releases without a verified launcher-release.json fail closed).
         if (IsTestingChannel(channel))
@@ -663,8 +695,11 @@ public sealed class LauncherSelfUpdateService
             return null;
         }
 
-        var metaJson = await _http.GetStringAsync(metaUrl, ct).ConfigureAwait(false);
-        return ParseChannelReleaseMetadataJson(
+        using var response = await LauncherPackageVerifier.GetTrustedDownloadAsync(
+            _http, metaUrl, owner, repo, ct, _allowLoopbackHttpForTests).ConfigureAwait(false);
+        response.EnsureSuccessStatusCode();
+        var metaJson = await response.Content.ReadAsStringAsync(ct).ConfigureAwait(false);
+        var parsed = ParseChannelReleaseMetadataJson(
             metaJson,
             currentVersion,
             channel,
@@ -674,6 +709,7 @@ public sealed class LauncherSelfUpdateService
             owner,
             repo,
             _allowLoopbackHttpForTests);
+        return string.Equals(parsed.LatestTag, tagName, StringComparison.OrdinalIgnoreCase) ? parsed : null;
     }
 
     public static string? GetCurrentExecutablePath()
@@ -706,22 +742,8 @@ public sealed class LauncherSelfUpdateService
         return path;
     }
 
-    public static string ResolveCanonicalTargetExePath(string currentExePath)
-    {
-        if (string.IsNullOrWhiteSpace(currentExePath))
-        {
-            return currentExePath;
-        }
-
-        var fileName = Path.GetFileName(currentExePath);
-        if (string.Equals(fileName, LegacyLauncherExeName, StringComparison.OrdinalIgnoreCase))
-        {
-            var dir = Path.GetDirectoryName(currentExePath) ?? string.Empty;
-            return Path.Combine(dir, CanonicalLauncherExeName);
-        }
-
-        return currentExePath;
-    }
+    public static string ResolveCanonicalTargetExePath(string currentExePath) =>
+        LauncherInstallationService.ResolveCanonicalTargetExePath(currentExePath);
 
     public static bool CleanupObsoleteLegacyLauncherBinary(string? currentExePath = null)
     {
@@ -816,10 +838,25 @@ public sealed class LauncherSelfUpdateService
             throw new InvalidDataException($"Refusing to download launcher update from untrusted URL: {update.DownloadUrl}");
         }
 
-        if (update.ReleaseMetadata is not null &&
-            !LauncherPackageVerifier.VerifySignature(update.ReleaseMetadata, _trustedPublicKeyPem, _requireSignature, out var sigErr))
+        if (update.ReleaseMetadata is { } signed &&
+            !LauncherPackageVerifier.VerifySignature(signed, _trustedPublicKeyPem, _requireSignature, out var sigErr))
         {
             throw new InvalidDataException(sigErr);
+        }
+
+        if (_requireSignature &&
+            (update.ReleaseMetadata is not { PackageType: "zip" } pair ||
+             !string.Equals(update.DownloadUrl, pair.DownloadUrl.Trim(), StringComparison.Ordinal) ||
+             !string.Equals(update.LatestTag, pair.Tag, StringComparison.OrdinalIgnoreCase) ||
+             !string.Equals(GetChannelSlug(update.Channel), pair.Channel, StringComparison.OrdinalIgnoreCase) ||
+             pair.Size <= 0 || update.ExpectedSize != pair.Size ||
+             !LauncherPackageVerifier.IsValidSha256Hex(pair.Sha256) ||
+             !LauncherPackageVerifier.IsValidSha256Hex(pair.ExecutableSha256) ||
+             !LauncherPackageVerifier.IsValidSha256Hex(pair.UpdaterSha256) ||
+             pair.ExecutableName != CanonicalLauncherExeName ||
+             pair.UpdaterName != LauncherInstallationService.CanonicalUpdaterExeName))
+        {
+            throw new InvalidDataException("A signed launcher package containing both verified executables is required.");
         }
 
         var safeTag = LauncherInstallationService.SanitizeVersionFolderName(
@@ -842,8 +879,9 @@ public sealed class LauncherSelfUpdateService
                 Percent = 5
             });
 
-            using (var response = await _http.GetAsync(update.DownloadUrl, HttpCompletionOption.ResponseHeadersRead, cancellationToken)
-                       .ConfigureAwait(false))
+            using (var response = await LauncherPackageVerifier.GetTrustedDownloadAsync(
+                _http, update.DownloadUrl, "Infomatictek", "soulspirexi-launcher", cancellationToken, _allowLoopbackHttpForTests)
+                .ConfigureAwait(false))
             {
                 response.EnsureSuccessStatusCode();
                 var totalBytes = response.Content.Headers.ContentLength ?? update.ExpectedSize;
@@ -855,8 +893,10 @@ public sealed class LauncherSelfUpdateService
                 int read;
                 while ((read = await remoteStream.ReadAsync(buffer, cancellationToken).ConfigureAwait(false)) > 0)
                 {
-                    await fileStream.WriteAsync(buffer.AsMemory(0, read), cancellationToken).ConfigureAwait(false);
                     totalRead += read;
+                    if (update.ExpectedSize > 0 && totalRead > update.ExpectedSize)
+                        throw new InvalidDataException("Launcher package exceeds the declared size.");
+                    await fileStream.WriteAsync(buffer.AsMemory(0, read), cancellationToken).ConfigureAwait(false);
 
                     if (totalBytes > 0)
                     {
@@ -1017,15 +1057,9 @@ public sealed class LauncherSelfUpdateService
         var planPath = Path.Combine(staged.StagingDirectory, "update-plan.json");
         File.WriteAllText(planPath, JsonSerializer.Serialize(plan, JsonOptions), Encoding.UTF8);
 
-        // Preferred path: invoke our own ALREADY-INSTALLED trusted SoulspireUpdater.exe copied out of installRoot.
-        // Secondary trusted path: only if localTrustedUpdater doesn't exist yet (first upgrade from legacy single-file EXE)
-        // AND staged.StagedUpdaterPath was already verified by SHA-256 + signature against authenticated release metadata.
+        // Run the signed target updater so the transaction uses the target release's protocol.
         string? trustedUpdaterSource = null;
-        if (File.Exists(localTrustedUpdater))
-        {
-            trustedUpdaterSource = localTrustedUpdater;
-        }
-        else if (!string.IsNullOrWhiteSpace(staged.StagedUpdaterPath) &&
+        if (!string.IsNullOrWhiteSpace(staged.StagedUpdaterPath) &&
                  !string.IsNullOrWhiteSpace(staged.VerifiedUpdaterSha256) &&
                  File.Exists(staged.StagedUpdaterPath))
         {
@@ -1039,6 +1073,10 @@ public sealed class LauncherSelfUpdateService
             {
                 trustedUpdaterSource = staged.StagedUpdaterPath;
             }
+        }
+        else if (!_requireSignature && File.Exists(localTrustedUpdater))
+        {
+            trustedUpdaterSource = localTrustedUpdater;
         }
 
         if (!string.IsNullOrWhiteSpace(trustedUpdaterSource))
@@ -1058,7 +1096,10 @@ public sealed class LauncherSelfUpdateService
             return true;
         }
 
-        // Legacy fallback for older single-file releases without SoulspireUpdater.exe
+        if (_requireSignature)
+            throw new InvalidDataException("The signed launcher update must include a verified updater.");
+
+        // Legacy single-file update path.
         LaunchUpdaterAndPrepareRestart(staged.StagedExePath, canonicalTargetExe);
         return false;
     }
@@ -1067,13 +1108,15 @@ public sealed class LauncherSelfUpdateService
     {
         var canonicalTargetExe = ResolveCanonicalTargetExePath(currentExePath);
         var installRoot = Path.GetDirectoryName(canonicalTargetExe) ?? string.Empty;
-        if (!LauncherInstallationService.CanRollback(installRoot, out _))
+        if (!LauncherInstallationService.CanRollback(installRoot, out var state))
         {
             throw new InvalidOperationException("No verified previous launcher backup is available for rollback.");
         }
 
         var localTrustedUpdater = Path.Combine(installRoot, LauncherInstallationService.CanonicalUpdaterExeName);
-        if (!File.Exists(localTrustedUpdater))
+        var activeUpdater = LauncherPackageVerifier.VerifyFileIntegrity(
+            localTrustedUpdater, state!.ActiveUpdaterSha256, 0, 64, requirePeHeader: true);
+        if (!LauncherPackageVerifier.IsValidSha256Hex(state.ActiveUpdaterSha256) || !activeUpdater.IsValid)
         {
             throw new FileNotFoundException(
                 "SoulspireUpdater.exe was not found next to SoulspireLauncher.exe; cannot launch automated rollback.",

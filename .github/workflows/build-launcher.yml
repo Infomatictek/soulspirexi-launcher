@@ -185,6 +185,11 @@ jobs:
           "info_version=$infoVer" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
           "num_version=$numVer" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
 
+      - name: Prepare published .48 updater for bridge rollback
+        if: steps.version.outputs.info_version == '2.2.3-testing.49'
+        shell: pwsh
+        run: ./scripts/prepare-testing-48-rollback.ps1
+
       - name: Bundle Flintlock model builder for native profiles
         shell: pwsh
         run: |
@@ -474,7 +479,9 @@ jobs:
             --native-hooks 32
 
           python3 scripts/verify-launcher-manifest.py --manifest channels/testing/manifest.json
-          cp -f "$BUILD_INFO" soulspire_native-testing-build-info.txt
+          if [ "$BUILD_INFO" != "soulspire_native-testing-build-info.txt" ]; then
+            cp -f "$BUILD_INFO" soulspire_native-testing-build-info.txt
+          fi
 
       - name: Upload verified Testing channel package artifact
         uses: actions/upload-artifact@v7

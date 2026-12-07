@@ -1450,12 +1450,6 @@ public sealed class MainViewModel : INotifyPropertyChanged, IDisposable
         var currentInstallDir = !string.IsNullOrWhiteSpace(currentExePath) ? Path.GetDirectoryName(currentExePath) : null;
         if (!string.IsNullOrWhiteSpace(currentInstallDir))
         {
-            var recovery = LauncherInstallationService.RecoverFromInterruptedUpdate(currentInstallDir);
-            if (recovery.RecoveredCorruptOrMissingExe || recovery.CleanedTempFilesCount > 0 || recovery.ClearedPendingVerification)
-            {
-                Log($"Launcher recovery: {recovery.Summary}");
-            }
-
             RefreshInstallState();
         }
 
