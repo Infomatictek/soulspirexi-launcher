@@ -479,7 +479,9 @@ public static partial class LauncherInstallationService
     {
         const string launcherDigest = "1423397a529bada8b387855fef0645b39966228abcded66c4d06ccc0130c6e48";
         const string updaterDigest = "36061e248a7f540686830857d51ac1feed814c8db7bc3a4dc51a868cca1f29e1";
-        if (!string.Equals(state.CurrentVersion, "2.2.3-testing.49", StringComparison.OrdinalIgnoreCase) ||
+        // The shipped .48 self-updater persists LatestTag, including its leading v.
+        if (!(string.Equals(state.CurrentVersion, "v2.2.3-testing.49", StringComparison.OrdinalIgnoreCase) ||
+              string.Equals(state.CurrentVersion, "2.2.3-testing.49", StringComparison.OrdinalIgnoreCase)) ||
             !string.Equals(state.PreviousBackupSha256, launcherDigest, StringComparison.OrdinalIgnoreCase) ||
             !Matches(GetRollbackBackupPath(root), launcherDigest))
             return;
