@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.50",
+  "manifestVersion": "2.2.3-testing.51",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
     "version": "main (patch 0086)",
@@ -44,9 +44,9 @@
     },
     {
       "category": "dat",
-      "sourcePath": "dat-overlay/ROM/118/114.DAT",
+      "sourcePath": "channels/testing/payload/dat-overlay/ROM/118/114.DAT",
       "targetPath": "ROM/118/114.DAT",
-      "sha256": "c03224f15e9c68d5672c51aa96950ffb8c3a8b8292ff3183897a4a5d8e13d5ec",
+      "sha256": "1ae3fe6922e9944f135a7e213c74aee6c686e5efcd05802a74b4e164f639a8d5",
       "size": 403280
     },
     {
@@ -65,9 +65,9 @@
     },
     {
       "category": "dat",
-      "sourcePath": "dat-overlay/ROM/181/72.DAT",
+      "sourcePath": "channels/testing/payload/dat-overlay/ROM/181/72.DAT",
       "targetPath": "ROM/181/72.DAT",
-      "sha256": "27307ee0a07dd3b10a6f6b3b5114713d74cfe91fc583fab80118dacb7437ad97",
+      "sha256": "004a029ed111438329bbb82b98787ccf261904a485c4c415c32f45197e1f95b1",
       "size": 471104
     },
     {
@@ -79,9 +79,9 @@
     },
     {
       "category": "dat",
-      "sourcePath": "dat-overlay/ROM/181/74.DAT",
+      "sourcePath": "channels/testing/payload/dat-overlay/ROM/181/74.DAT",
       "targetPath": "ROM/181/74.DAT",
-      "sha256": "1550893868dd8c48d7994822d57b36ea1967d523ef46c4cf58146485a7608ce3",
+      "sha256": "fe5d20340c6e3620821b20e2e773751c9f61cde95553c6b53f07d521fca77ae0",
       "size": 1507392
     },
     {
@@ -457,16 +457,16 @@
     },
     {
       "category": "plugin",
-      "sourcePath": "plugins/ashita4/data/soul-identities.json",
+      "sourcePath": "channels/testing/payload/plugins/ashita4/data/soul-identities.json",
       "targetPath": "data/soul-identities.json",
-      "sha256": "f9cf9895360c269624ca5116dc8700e35089406406b348740eb6f919cee75628",
+      "sha256": "533b830ab5cdfa7dfa696c6aa49d7962f10fbd61725e53581c55755b01326234",
       "size": 6600
     },
     {
       "category": "plugin",
       "sourcePath": "channels/testing/payload/plugins/ashita4/data/soul-weapon-config.json",
       "targetPath": "data/soul-weapon-config.json",
-      "sha256": "8da6eb5a457fca9c6145167c7f2a0c73610f91256c973a639b2f68de8f1406f5",
+      "sha256": "552d2e4d0e9b423a617a221edf906c88c6773a8ccca7bb663c63da99f994d901",
       "size": 12398
     },
     {
@@ -6498,17 +6498,17 @@
     },
     {
       "category": "addon",
-      "sourcePath": "addons/ashita4/soulspire_soul_actions/data/soul_actions.tsv",
+      "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_soul_actions/data/soul_actions.tsv",
       "targetPath": "soulspire_soul_actions/data/soul_actions.tsv",
-      "sha256": "2122dbd6c2226f0d5a38179fab8209366e5c0c6c680e154d033281f3f9e93ede",
-      "size": 20017
+      "sha256": "17dfbf077c40dd8e795f9a50d6dbb8a88ae147d3fdadb8a73f21aa6b7511db4a",
+      "size": 24097
     },
     {
       "category": "addon",
-      "sourcePath": "addons/ashita4/soulspire_soul_actions/data/visibility.tsv",
+      "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_soul_actions/data/visibility.tsv",
       "targetPath": "soulspire_soul_actions/data/visibility.tsv",
-      "sha256": "cfabc20c2ba519ffb0f7a7dd437cae341396d06f44b1489b96b5f27e16c1bf1f",
-      "size": 6320
+      "sha256": "17bf81e1bffd860ef546083f05693f96243dedfdfa76540b7c6db4f06d98b115",
+      "size": 7663
     },
     {
       "category": "addon",
@@ -9634,10 +9634,10 @@
     },
     {
       "category": "addon",
-      "sourcePath": "addons/vanacore/soulspire_core/cache/abilities.json",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/abilities.json",
       "targetPath": "vanacore/soulspire_core/cache/abilities.json",
-      "sha256": "429adba5c1eb377afeadc8b7b72e5ec35c8f54c14ee7b73f5823537f970c8f2c",
-      "size": 194802
+      "sha256": "9b5da8d43bb5af326d99fe281f6dc713ec8933abb49cd87542298cd4531af3ca",
+      "size": 202844
     },
     {
       "category": "addon",
@@ -9648,9 +9648,9 @@
     },
     {
       "category": "addon",
-      "sourcePath": "addons/vanacore/soulspire_core/cache/manifest.json",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/manifest.json",
       "targetPath": "vanacore/soulspire_core/cache/manifest.json",
-      "sha256": "1169eec7c6a68adc4c83da6d7fa6ff7e61873b3c8479211818ec0424660c25ea",
+      "sha256": "60169a6e35030afed12b5e9c4b73d8b0f4a52af00456c4fe397710fc014ed209",
       "size": 1976
     },
     {
@@ -9683,10 +9683,10 @@
     },
     {
       "category": "addon",
-      "sourcePath": "addons/vanacore/soulspire_core/core/actions.lua",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/actions.lua",
       "targetPath": "vanacore/soulspire_core/core/actions.lua",
-      "sha256": "7b16c9be73d141d855f625300d901b84a15a22bed9338e58b3e63693b2cff4ea",
-      "size": 9808
+      "sha256": "e8bc05d092f0343c8ea23dbccb1637e54398026f9215b303c39fbfff8ebd516c",
+      "size": 10620
     },
     {
       "category": "addon",
@@ -9879,31 +9879,31 @@
     },
     {
       "category": "addon",
-      "sourcePath": "addons/vanacore/soulspire_core/data/soul-identities.json",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-identities.json",
       "targetPath": "vanacore/soulspire_core/data/soul-identities.json",
-      "sha256": "f9cf9895360c269624ca5116dc8700e35089406406b348740eb6f919cee75628",
+      "sha256": "533b830ab5cdfa7dfa696c6aa49d7962f10fbd61725e53581c55755b01326234",
       "size": 6600
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-weapon-config.json",
       "targetPath": "vanacore/soulspire_core/data/soul-weapon-config.json",
-      "sha256": "8da6eb5a457fca9c6145167c7f2a0c73610f91256c973a639b2f68de8f1406f5",
+      "sha256": "552d2e4d0e9b423a617a221edf906c88c6773a8ccca7bb663c63da99f994d901",
       "size": 12398
     },
     {
       "category": "addon",
-      "sourcePath": "addons/vanacore/soulspire_core/data/soul_actions.tsv",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_actions.tsv",
       "targetPath": "vanacore/soulspire_core/data/soul_actions.tsv",
-      "sha256": "2122dbd6c2226f0d5a38179fab8209366e5c0c6c680e154d033281f3f9e93ede",
-      "size": 20017
+      "sha256": "17dfbf077c40dd8e795f9a50d6dbb8a88ae147d3fdadb8a73f21aa6b7511db4a",
+      "size": 24097
     },
     {
       "category": "addon",
-      "sourcePath": "addons/vanacore/soulspire_core/data/visibility.tsv",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/visibility.tsv",
       "targetPath": "vanacore/soulspire_core/data/visibility.tsv",
-      "sha256": "cfabc20c2ba519ffb0f7a7dd437cae341396d06f44b1489b96b5f27e16c1bf1f",
-      "size": 6320
+      "sha256": "17bf81e1bffd860ef546083f05693f96243dedfdfa76540b7c6db4f06d98b115",
+      "size": 7663
     },
     {
       "category": "addon",
@@ -9998,10 +9998,10 @@
     },
     {
       "category": "addon",
-      "sourcePath": "addons/vanacore/soulspire_core/soulhud/soulhud_layout.lua",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/soulhud_layout.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_layout.lua",
-      "sha256": "1cae3a18b2eac1031350f37f2a9be75d6167b0bc383f235d37cc6eed999f4433",
-      "size": 53661
+      "sha256": "e2a4c92e47e2a38ddb28891f8f69276b3d70117b7272d5bd599ce688254a85a8",
+      "size": 52467
     },
     {
       "category": "addon",
@@ -10040,10 +10040,10 @@
     },
     {
       "category": "addon",
-      "sourcePath": "addons/vanacore/soulspire_core/soulhud/soulhud_tips.lua",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/soulhud_tips.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_tips.lua",
-      "sha256": "d796b89dfa39c725b41662aa6176e976ec8f7e421689b347a6351a78d7adaa11",
-      "size": 108729
+      "sha256": "5e2a0e538b1d56dab1d17ab2c694bdb290dca75193b756a78ddfd3c747623efc",
+      "size": 104433
     },
     {
       "category": "addon",
@@ -10091,8 +10091,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulspire_core.lua",
       "targetPath": "vanacore/soulspire_core/soulspire_core.lua",
-      "sha256": "4294298efb3c026fe72d8515eefbeb8f0f35487f2d4a6d24c6a1f165b02031e1",
-      "size": 42954
+      "sha256": "18435ca08c2561a8a4825ef4c3def7063a002c30183cfafa1521b3d2bf94ee83",
+      "size": 43091
     },
     {
       "category": "addon",
@@ -12189,6 +12189,6 @@
     },
     "manifestVersion": "2.2.3-testing.50"
   },
-  "version": "2.2.3-testing.50",
-  "notes": "Warrior equipment eligibility update for Testing, paired with VanaCore native .35."
+  "version": "2.2.3-testing.51",
+  "notes": "Warrior Soul native ability and trait menus, descriptions and HUD for Commander, Berserker and Spartan."
 }

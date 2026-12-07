@@ -1,4 +1,4 @@
--- SoulspireXI — Full VanaCore-Native Soulspire Core (CLIENT-MODERN-001 / DEC-028)
+-- SoulspireXI â€” Full VanaCore-Native Soulspire Core (CLIENT-MODERN-001 / DEC-028)
 --
 -- Single unified VanaCore-native addon (`addons/vanacore/soulspire_core/`) with ZERO Ashita
 -- dependencies (`AshitaCore`, `ashita.*`, `d3d8`, `soulspire_native.dll`, `crystaljobs.dll`).
@@ -221,6 +221,7 @@ local function sync_soulforge_identity()
         return
     end
     local id = identity:active()
+    if actions then actions:sync_row_limit(id) end
     if type(id) ~= 'table' then return end
     local job_key = (id.job and id.job > 0 and data_service and type(data_service.souls_by_jb) == 'table')
         and (function()
@@ -717,6 +718,7 @@ if type(vana) == 'table' and vana.events then
             if new_job >= 1 and new_job <= 22 and new_job ~= last_known_job then
                 local prev_job = last_known_job
                 last_known_job = new_job
+                if actions and new_job ~= 1 then actions:sync_row_limit(nil) end
                 if prev_job > 0 then
                     if sf_actions and type(sf_actions.invalidate) == 'function' then
                         sf_actions.invalidate('job_change')
