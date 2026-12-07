@@ -1,15 +1,14 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.51",
+  "manifestVersion": "2.2.3-testing.52",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
-    "version": "main (patch 0086)",
-    "branch": "main",
-    "commit": "4abe8f6",
-    "dockerImage": "soulspirexi/server:main-patch0086-4abe8f6",
+    "version": "Warrior status display (patch 0090)",
+    "branch": "fix/warrior-status-display",
+    "commit": "135c2aa59b64b070ec4e80f5751d4a01a7370240",
     "crystalJobsHooks": 27,
-    "notes": "Flintlock paired guns and independent ammunition verified in the patch 0086 server image."
+    "notes": "Requires independent Warrior status markers and display slots 640 through 660."
   },
   "serverName": "SoulspireXI",
   "tagline": "Faerie Companions (Eos & Titania) • Job Specs • 4-Tier Weaponskill Talent Trees",
@@ -51,17 +50,17 @@
     },
     {
       "category": "dat",
-      "sourcePath": "dat-overlay/ROM/119/57.DAT",
+      "sourcePath": "channels/testing/payload/dat-overlay/ROM/119/57.DAT",
       "targetPath": "ROM/119/57.DAT",
-      "sha256": "5c8e4c04123cd53f95da4ef41b8486e30db22068cf20589a192653a65606c466",
-      "size": 3932160
+      "sha256": "06ee09090cf797bb1f9b0abc1fd95377fadfd42e0cee3f32b8c7a8dbe8783231",
+      "size": 4061184
     },
     {
       "category": "dat",
-      "sourcePath": "dat-overlay/ROM/180/102.DAT",
+      "sourcePath": "channels/testing/payload/dat-overlay/ROM/180/102.DAT",
       "targetPath": "ROM/180/102.DAT",
-      "sha256": "e5bbc9ffb78124525a62f3b9ee41e53deec93f728b883b929fab17218c2506ab",
-      "size": 106660
+      "sha256": "11e9750dd5dfdb9f8bbd480b92712aa56a28b47a0d82bcec9c0ab3fba928ec7f",
+      "size": 107148
     },
     {
       "category": "dat",
@@ -459,14 +458,14 @@
       "category": "plugin",
       "sourcePath": "channels/testing/payload/plugins/ashita4/data/soul-identities.json",
       "targetPath": "data/soul-identities.json",
-      "sha256": "533b830ab5cdfa7dfa696c6aa49d7962f10fbd61725e53581c55755b01326234",
+      "sha256": "2a1227f7d3d19926ac5727a8f48dd465b62ca4d5773bf0d34f94996a8d02cb87",
       "size": 6600
     },
     {
       "category": "plugin",
       "sourcePath": "channels/testing/payload/plugins/ashita4/data/soul-weapon-config.json",
       "targetPath": "data/soul-weapon-config.json",
-      "sha256": "552d2e4d0e9b423a617a221edf906c88c6773a8ccca7bb663c63da99f994d901",
+      "sha256": "397add25ea704b31828da841acaee1278dc4588ccb39cc1e6265d16337592068",
       "size": 12398
     },
     {
@@ -5833,10 +5832,10 @@
     },
     {
       "category": "addon",
-      "sourcePath": "addons/ashita4/kazenoeye/status_catalog.lua",
+      "sourcePath": "channels/testing/payload/addons/ashita4/kazenoeye/status_catalog.lua",
       "targetPath": "kazenoeye/status_catalog.lua",
-      "sha256": "04e557bd6e4616a511a27b5ca8458f21eebee9fe47c6166cc30380469a863f49",
-      "size": 13725
+      "sha256": "70639630f8d113dcbf9e6b1eb2e1b833098c72ae90cb27b8f9a3caed5585c565",
+      "size": 17478
     },
     {
       "category": "addon",
@@ -7919,10 +7918,10 @@
     },
     {
       "category": "addon",
-      "sourcePath": "addons/ashita4/soulspire_soulhud/status_catalog.lua",
+      "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_soulhud/status_catalog.lua",
       "targetPath": "soulspire_soulhud/status_catalog.lua",
-      "sha256": "04e557bd6e4616a511a27b5ca8458f21eebee9fe47c6166cc30380469a863f49",
-      "size": 13725
+      "sha256": "70639630f8d113dcbf9e6b1eb2e1b833098c72ae90cb27b8f9a3caed5585c565",
+      "size": 17478
     },
     {
       "category": "addon",
@@ -9650,7 +9649,7 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/manifest.json",
       "targetPath": "vanacore/soulspire_core/cache/manifest.json",
-      "sha256": "60169a6e35030afed12b5e9c4b73d8b0f4a52af00456c4fe397710fc014ed209",
+      "sha256": "f72bc7507cafec63347ea0c065b31f6dbf2111db1305ff201941479aa956f86b",
       "size": 1976
     },
     {
@@ -9881,14 +9880,14 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-identities.json",
       "targetPath": "vanacore/soulspire_core/data/soul-identities.json",
-      "sha256": "533b830ab5cdfa7dfa696c6aa49d7962f10fbd61725e53581c55755b01326234",
+      "sha256": "2a1227f7d3d19926ac5727a8f48dd465b62ca4d5773bf0d34f94996a8d02cb87",
       "size": 6600
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-weapon-config.json",
       "targetPath": "vanacore/soulspire_core/data/soul-weapon-config.json",
-      "sha256": "552d2e4d0e9b423a617a221edf906c88c6773a8ccca7bb663c63da99f994d901",
+      "sha256": "397add25ea704b31828da841acaee1278dc4588ccb39cc1e6265d16337592068",
       "size": 12398
     },
     {
@@ -10082,10 +10081,10 @@
     },
     {
       "category": "addon",
-      "sourcePath": "addons/vanacore/soulspire_core/soulhud/status_catalog.lua",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/status_catalog.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/status_catalog.lua",
-      "sha256": "04e557bd6e4616a511a27b5ca8458f21eebee9fe47c6166cc30380469a863f49",
-      "size": 13725
+      "sha256": "70639630f8d113dcbf9e6b1eb2e1b833098c72ae90cb27b8f9a3caed5585c565",
+      "size": 17478
     },
     {
       "category": "addon",
@@ -10122,6 +10121,447 @@
       "targetPath": "vanacore/soulspire_core/tests/test_vanacore_entrypoint_lifecycle.lua",
       "sha256": "db93bc6afeb0a8f97469e27f06c0b4d32fc51fe31a73de3af6c11180513c0724",
       "size": 27456
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/ashita4/kazenoeye/assets/status_icons/640.png",
+      "targetPath": "kazenoeye/assets/status_icons/640.png",
+      "sha256": "ecb5271d2ba5a16bc848b964e424a7b30db4cb6f2e9a663ba1f7ed08ab23aac5",
+      "size": 2074
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/ashita4/kazenoeye/assets/status_icons/641.png",
+      "targetPath": "kazenoeye/assets/status_icons/641.png",
+      "sha256": "60b292dc2d11bc61f433099371f832290b9a2d55a69c2f9be523bbe0cfbd71f1",
+      "size": 1893
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/ashita4/kazenoeye/assets/status_icons/642.png",
+      "targetPath": "kazenoeye/assets/status_icons/642.png",
+      "sha256": "1d67e0d24a7fde86a3de96fdc63734021e0c83db143b64bdeb65fe9f67d4ed52",
+      "size": 2526
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/ashita4/kazenoeye/assets/status_icons/643.png",
+      "targetPath": "kazenoeye/assets/status_icons/643.png",
+      "sha256": "8cb8774d87c99ee27f3beb9d4bd144bc9dcae740f2adeea92bb0a86ab91663ce",
+      "size": 2267
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/ashita4/kazenoeye/assets/status_icons/644.png",
+      "targetPath": "kazenoeye/assets/status_icons/644.png",
+      "sha256": "fba1eac1c57fbd264ee8fe5c0fdb67a53c2f08622310d124aba98b185a3d5523",
+      "size": 1985
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/ashita4/kazenoeye/assets/status_icons/645.png",
+      "targetPath": "kazenoeye/assets/status_icons/645.png",
+      "sha256": "513d47fa0a53b0e95ea460fec40efadedfeb88bb36e6d2fa533bc9f45f8053aa",
+      "size": 1860
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/ashita4/kazenoeye/assets/status_icons/646.png",
+      "targetPath": "kazenoeye/assets/status_icons/646.png",
+      "sha256": "c7c65f528aee56194e70353301bb48881377015def7d06752eff7b7c21dfa27c",
+      "size": 2110
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/ashita4/kazenoeye/assets/status_icons/647.png",
+      "targetPath": "kazenoeye/assets/status_icons/647.png",
+      "sha256": "fcb1274ee9898044cdb14ce3d1c7be19c661a84dbbc4a180765d32000ec4547f",
+      "size": 2535
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/ashita4/kazenoeye/assets/status_icons/648.png",
+      "targetPath": "kazenoeye/assets/status_icons/648.png",
+      "sha256": "bf7ded0955406033971c71ba475c95d01bc79d8ab8bd6e17e92ba7e06f6555ca",
+      "size": 2015
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/ashita4/kazenoeye/assets/status_icons/649.png",
+      "targetPath": "kazenoeye/assets/status_icons/649.png",
+      "sha256": "5aafaebc4807b9710e3128e3308be769efdf64badc195b51009db77f2f015f5e",
+      "size": 1965
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/ashita4/kazenoeye/assets/status_icons/650.png",
+      "targetPath": "kazenoeye/assets/status_icons/650.png",
+      "sha256": "373d4b9befb148b9e72e3fc99b1b6e0628caebf46a236c92e457ae8638a169c0",
+      "size": 1947
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/ashita4/kazenoeye/assets/status_icons/651.png",
+      "targetPath": "kazenoeye/assets/status_icons/651.png",
+      "sha256": "de65621862e778fadb334f01812f29e2fc73542905ec7a53af7caa793b065f55",
+      "size": 2061
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/ashita4/kazenoeye/assets/status_icons/652.png",
+      "targetPath": "kazenoeye/assets/status_icons/652.png",
+      "sha256": "b064c26b59b6c06707ebf11ce5dc67194b3b885ebedd717dd4012f938a9ce920",
+      "size": 2075
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/ashita4/kazenoeye/assets/status_icons/653.png",
+      "targetPath": "kazenoeye/assets/status_icons/653.png",
+      "sha256": "2058cb9b48e4e6fb9be219bd4b391a45acf6415e27d7108df129b01dd984785b",
+      "size": 2101
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/ashita4/kazenoeye/assets/status_icons/654.png",
+      "targetPath": "kazenoeye/assets/status_icons/654.png",
+      "sha256": "d8f4cd4ee56ddf3111e0dd83f43be89df2888434420647be2ea7ff5fd58d9e69",
+      "size": 1871
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/ashita4/kazenoeye/assets/status_icons/655.png",
+      "targetPath": "kazenoeye/assets/status_icons/655.png",
+      "sha256": "818fa525673c48efd9f32523caa8a2fd707c47d812dd796c836513f5cda92eaa",
+      "size": 2261
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/ashita4/kazenoeye/assets/status_icons/656.png",
+      "targetPath": "kazenoeye/assets/status_icons/656.png",
+      "sha256": "d3668a430703797fd703568ddf00ac98ece018ea1a6710a441a49db054c044be",
+      "size": 2179
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/ashita4/kazenoeye/assets/status_icons/657.png",
+      "targetPath": "kazenoeye/assets/status_icons/657.png",
+      "sha256": "f3875bc569f13f204e428ba704dce1cfce5f6424c14f1cabc4f4f6f876b0fdff",
+      "size": 2067
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/ashita4/kazenoeye/assets/status_icons/658.png",
+      "targetPath": "kazenoeye/assets/status_icons/658.png",
+      "sha256": "d3487f898c4dfe866613ee8a88859520e2beb5eae3a72ad8a8106c382410252a",
+      "size": 1937
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/ashita4/kazenoeye/assets/status_icons/659.png",
+      "targetPath": "kazenoeye/assets/status_icons/659.png",
+      "sha256": "238680c9d45944bf04e5d91f17458a4ba0ec1b04f22e833c2301fbf2aeb8b370",
+      "size": 2279
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/ashita4/kazenoeye/assets/status_icons/660.png",
+      "targetPath": "kazenoeye/assets/status_icons/660.png",
+      "sha256": "345b4d9e88c15f10c181b6510ad009a437f31636fea2e31fdeb39664b3615bc2",
+      "size": 1532
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_soulhud/assets/status_icons/640.png",
+      "targetPath": "soulspire_soulhud/assets/status_icons/640.png",
+      "sha256": "ecb5271d2ba5a16bc848b964e424a7b30db4cb6f2e9a663ba1f7ed08ab23aac5",
+      "size": 2074
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_soulhud/assets/status_icons/641.png",
+      "targetPath": "soulspire_soulhud/assets/status_icons/641.png",
+      "sha256": "60b292dc2d11bc61f433099371f832290b9a2d55a69c2f9be523bbe0cfbd71f1",
+      "size": 1893
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_soulhud/assets/status_icons/642.png",
+      "targetPath": "soulspire_soulhud/assets/status_icons/642.png",
+      "sha256": "1d67e0d24a7fde86a3de96fdc63734021e0c83db143b64bdeb65fe9f67d4ed52",
+      "size": 2526
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_soulhud/assets/status_icons/643.png",
+      "targetPath": "soulspire_soulhud/assets/status_icons/643.png",
+      "sha256": "8cb8774d87c99ee27f3beb9d4bd144bc9dcae740f2adeea92bb0a86ab91663ce",
+      "size": 2267
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_soulhud/assets/status_icons/644.png",
+      "targetPath": "soulspire_soulhud/assets/status_icons/644.png",
+      "sha256": "fba1eac1c57fbd264ee8fe5c0fdb67a53c2f08622310d124aba98b185a3d5523",
+      "size": 1985
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_soulhud/assets/status_icons/645.png",
+      "targetPath": "soulspire_soulhud/assets/status_icons/645.png",
+      "sha256": "513d47fa0a53b0e95ea460fec40efadedfeb88bb36e6d2fa533bc9f45f8053aa",
+      "size": 1860
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_soulhud/assets/status_icons/646.png",
+      "targetPath": "soulspire_soulhud/assets/status_icons/646.png",
+      "sha256": "c7c65f528aee56194e70353301bb48881377015def7d06752eff7b7c21dfa27c",
+      "size": 2110
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_soulhud/assets/status_icons/647.png",
+      "targetPath": "soulspire_soulhud/assets/status_icons/647.png",
+      "sha256": "fcb1274ee9898044cdb14ce3d1c7be19c661a84dbbc4a180765d32000ec4547f",
+      "size": 2535
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_soulhud/assets/status_icons/648.png",
+      "targetPath": "soulspire_soulhud/assets/status_icons/648.png",
+      "sha256": "bf7ded0955406033971c71ba475c95d01bc79d8ab8bd6e17e92ba7e06f6555ca",
+      "size": 2015
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_soulhud/assets/status_icons/649.png",
+      "targetPath": "soulspire_soulhud/assets/status_icons/649.png",
+      "sha256": "5aafaebc4807b9710e3128e3308be769efdf64badc195b51009db77f2f015f5e",
+      "size": 1965
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_soulhud/assets/status_icons/650.png",
+      "targetPath": "soulspire_soulhud/assets/status_icons/650.png",
+      "sha256": "373d4b9befb148b9e72e3fc99b1b6e0628caebf46a236c92e457ae8638a169c0",
+      "size": 1947
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_soulhud/assets/status_icons/651.png",
+      "targetPath": "soulspire_soulhud/assets/status_icons/651.png",
+      "sha256": "de65621862e778fadb334f01812f29e2fc73542905ec7a53af7caa793b065f55",
+      "size": 2061
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_soulhud/assets/status_icons/652.png",
+      "targetPath": "soulspire_soulhud/assets/status_icons/652.png",
+      "sha256": "b064c26b59b6c06707ebf11ce5dc67194b3b885ebedd717dd4012f938a9ce920",
+      "size": 2075
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_soulhud/assets/status_icons/653.png",
+      "targetPath": "soulspire_soulhud/assets/status_icons/653.png",
+      "sha256": "2058cb9b48e4e6fb9be219bd4b391a45acf6415e27d7108df129b01dd984785b",
+      "size": 2101
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_soulhud/assets/status_icons/654.png",
+      "targetPath": "soulspire_soulhud/assets/status_icons/654.png",
+      "sha256": "d8f4cd4ee56ddf3111e0dd83f43be89df2888434420647be2ea7ff5fd58d9e69",
+      "size": 1871
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_soulhud/assets/status_icons/655.png",
+      "targetPath": "soulspire_soulhud/assets/status_icons/655.png",
+      "sha256": "818fa525673c48efd9f32523caa8a2fd707c47d812dd796c836513f5cda92eaa",
+      "size": 2261
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_soulhud/assets/status_icons/656.png",
+      "targetPath": "soulspire_soulhud/assets/status_icons/656.png",
+      "sha256": "d3668a430703797fd703568ddf00ac98ece018ea1a6710a441a49db054c044be",
+      "size": 2179
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_soulhud/assets/status_icons/657.png",
+      "targetPath": "soulspire_soulhud/assets/status_icons/657.png",
+      "sha256": "f3875bc569f13f204e428ba704dce1cfce5f6424c14f1cabc4f4f6f876b0fdff",
+      "size": 2067
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_soulhud/assets/status_icons/658.png",
+      "targetPath": "soulspire_soulhud/assets/status_icons/658.png",
+      "sha256": "d3487f898c4dfe866613ee8a88859520e2beb5eae3a72ad8a8106c382410252a",
+      "size": 1937
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_soulhud/assets/status_icons/659.png",
+      "targetPath": "soulspire_soulhud/assets/status_icons/659.png",
+      "sha256": "238680c9d45944bf04e5d91f17458a4ba0ec1b04f22e833c2301fbf2aeb8b370",
+      "size": 2279
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_soulhud/assets/status_icons/660.png",
+      "targetPath": "soulspire_soulhud/assets/status_icons/660.png",
+      "sha256": "345b4d9e88c15f10c181b6510ad009a437f31636fea2e31fdeb39664b3615bc2",
+      "size": 1532
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/assets/status_icons/640.png",
+      "targetPath": "vanacore/soulspire_core/assets/status_icons/640.png",
+      "sha256": "ecb5271d2ba5a16bc848b964e424a7b30db4cb6f2e9a663ba1f7ed08ab23aac5",
+      "size": 2074
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/assets/status_icons/641.png",
+      "targetPath": "vanacore/soulspire_core/assets/status_icons/641.png",
+      "sha256": "60b292dc2d11bc61f433099371f832290b9a2d55a69c2f9be523bbe0cfbd71f1",
+      "size": 1893
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/assets/status_icons/642.png",
+      "targetPath": "vanacore/soulspire_core/assets/status_icons/642.png",
+      "sha256": "1d67e0d24a7fde86a3de96fdc63734021e0c83db143b64bdeb65fe9f67d4ed52",
+      "size": 2526
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/assets/status_icons/643.png",
+      "targetPath": "vanacore/soulspire_core/assets/status_icons/643.png",
+      "sha256": "8cb8774d87c99ee27f3beb9d4bd144bc9dcae740f2adeea92bb0a86ab91663ce",
+      "size": 2267
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/assets/status_icons/644.png",
+      "targetPath": "vanacore/soulspire_core/assets/status_icons/644.png",
+      "sha256": "fba1eac1c57fbd264ee8fe5c0fdb67a53c2f08622310d124aba98b185a3d5523",
+      "size": 1985
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/assets/status_icons/645.png",
+      "targetPath": "vanacore/soulspire_core/assets/status_icons/645.png",
+      "sha256": "513d47fa0a53b0e95ea460fec40efadedfeb88bb36e6d2fa533bc9f45f8053aa",
+      "size": 1860
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/assets/status_icons/646.png",
+      "targetPath": "vanacore/soulspire_core/assets/status_icons/646.png",
+      "sha256": "c7c65f528aee56194e70353301bb48881377015def7d06752eff7b7c21dfa27c",
+      "size": 2110
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/assets/status_icons/647.png",
+      "targetPath": "vanacore/soulspire_core/assets/status_icons/647.png",
+      "sha256": "fcb1274ee9898044cdb14ce3d1c7be19c661a84dbbc4a180765d32000ec4547f",
+      "size": 2535
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/assets/status_icons/648.png",
+      "targetPath": "vanacore/soulspire_core/assets/status_icons/648.png",
+      "sha256": "bf7ded0955406033971c71ba475c95d01bc79d8ab8bd6e17e92ba7e06f6555ca",
+      "size": 2015
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/assets/status_icons/649.png",
+      "targetPath": "vanacore/soulspire_core/assets/status_icons/649.png",
+      "sha256": "5aafaebc4807b9710e3128e3308be769efdf64badc195b51009db77f2f015f5e",
+      "size": 1965
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/assets/status_icons/650.png",
+      "targetPath": "vanacore/soulspire_core/assets/status_icons/650.png",
+      "sha256": "373d4b9befb148b9e72e3fc99b1b6e0628caebf46a236c92e457ae8638a169c0",
+      "size": 1947
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/assets/status_icons/651.png",
+      "targetPath": "vanacore/soulspire_core/assets/status_icons/651.png",
+      "sha256": "de65621862e778fadb334f01812f29e2fc73542905ec7a53af7caa793b065f55",
+      "size": 2061
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/assets/status_icons/652.png",
+      "targetPath": "vanacore/soulspire_core/assets/status_icons/652.png",
+      "sha256": "b064c26b59b6c06707ebf11ce5dc67194b3b885ebedd717dd4012f938a9ce920",
+      "size": 2075
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/assets/status_icons/653.png",
+      "targetPath": "vanacore/soulspire_core/assets/status_icons/653.png",
+      "sha256": "2058cb9b48e4e6fb9be219bd4b391a45acf6415e27d7108df129b01dd984785b",
+      "size": 2101
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/assets/status_icons/654.png",
+      "targetPath": "vanacore/soulspire_core/assets/status_icons/654.png",
+      "sha256": "d8f4cd4ee56ddf3111e0dd83f43be89df2888434420647be2ea7ff5fd58d9e69",
+      "size": 1871
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/assets/status_icons/655.png",
+      "targetPath": "vanacore/soulspire_core/assets/status_icons/655.png",
+      "sha256": "818fa525673c48efd9f32523caa8a2fd707c47d812dd796c836513f5cda92eaa",
+      "size": 2261
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/assets/status_icons/656.png",
+      "targetPath": "vanacore/soulspire_core/assets/status_icons/656.png",
+      "sha256": "d3668a430703797fd703568ddf00ac98ece018ea1a6710a441a49db054c044be",
+      "size": 2179
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/assets/status_icons/657.png",
+      "targetPath": "vanacore/soulspire_core/assets/status_icons/657.png",
+      "sha256": "f3875bc569f13f204e428ba704dce1cfce5f6424c14f1cabc4f4f6f876b0fdff",
+      "size": 2067
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/assets/status_icons/658.png",
+      "targetPath": "vanacore/soulspire_core/assets/status_icons/658.png",
+      "sha256": "d3487f898c4dfe866613ee8a88859520e2beb5eae3a72ad8a8106c382410252a",
+      "size": 1937
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/assets/status_icons/659.png",
+      "targetPath": "vanacore/soulspire_core/assets/status_icons/659.png",
+      "sha256": "238680c9d45944bf04e5d91f17458a4ba0ec1b04f22e833c2301fbf2aeb8b370",
+      "size": 2279
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/assets/status_icons/660.png",
+      "targetPath": "vanacore/soulspire_core/assets/status_icons/660.png",
+      "sha256": "345b4d9e88c15f10c181b6510ad009a437f31636fea2e31fdeb39664b3615bc2",
+      "size": 1532
     }
   ],
   "news": [
@@ -12187,8 +12627,8 @@
       "notes": "VanaCore v0.9.9-soulspire-native.35 Modern Native profile (zero-Ashita, ART-ICON-001 player & Echo native party Soul icons + 67 approved accessible crystal icons). Berserker sub 2H weapon tracks left hand when engaged and locks a rigid in-plane back-normal crossed-X delta to the main weapon when holstered for clip-free walk/run motion across Great Axes and Great Swords; Flintlock renders equipped Main and Sub guns independently. Includes the Warrior equipment eligibility update.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.50"
+    "manifestVersion": "2.2.3-testing.52"
   },
-  "version": "2.2.3-testing.51",
-  "notes": "Warrior Soul native ability and trait menus, descriptions and HUD for Commander, Berserker and Spartan."
+  "version": "2.2.3-testing.52",
+  "notes": "Correct Warrior Soul status icons, names and help text in the native status bar and party HUD. Requires Warrior server patch 0090."
 }

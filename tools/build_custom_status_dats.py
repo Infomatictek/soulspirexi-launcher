@@ -400,28 +400,101 @@ def build_catalog_lua(effects: list[dict]) -> str:
     return "\n".join(lines)
 
 
+# The original table contains slots 0..639. Both forms of the server's status
+# packet can represent 640..766. 767 has the empty-slot low byte (0xff).
+FIRST_EXTENDED_SLOT = 640
+MAX_ICON = 766
+
+
+def validate_icon_slots(effects: list[dict]) -> None:
+    slots = [entry["iconId"] for entry in effects]
+    if len(slots) != len(set(slots)):
+        raise ValueError("Duplicate status icon slot")
+    for slot in slots:
+        if not 1 <= slot <= MAX_ICON or slot in (255, 511, 639):
+            raise ValueError(f"Invalid status icon slot {slot}")
+
+
+def write_testing_overlay(repo: Path, effects: list[dict]) -> None:
+    """Append extended icons to the shipped overlay and preserve every existing record."""
+    validate_icon_slots(effects)
+    extended = [e for e in effects if e["iconId"] >= FIRST_EXTENDED_SLOT]
+    overlay = repo / "dat-overlay/ROM"
+    payload = repo / "channels/testing/payload"
+    icons = bytearray((overlay / "119/57.DAT").read_bytes())
+    if len(icons) != FIRST_EXTENDED_SLOT * RECORD_SIZE:
+        raise ValueError("Unexpected base icon table size; review extended slot allocations")
+    names = (overlay / "180/102.DAT").read_bytes()
+    # Guard against reusing a named slot added to the base client.
+    body = names[D_MSG_HEADER_SIZE:]
+    if struct.unpack_from("<H", names, 0x0a)[0]:
+        body = bytes(b ^ 255 for b in body)
+    for entry in extended:
+        offset, length = struct.unpack_from("<II", body, 8 * entry["iconId"])
+        record = body[D_MSG_TOC_SIZE + offset:D_MSG_TOC_SIZE + offset + length]
+        field_count = struct.unpack_from("<I", record)[0] if record else 0
+        if field_count and (field_count != 2 or any(decode_d_msg_status_record(record))):
+            raise ValueError(f"Occupied base status name at slot {entry['iconId']}")
+
+    targets = {
+        "ashita4/kazenoeye": "status_catalog.lua",
+        "ashita4/soulspire_soulhud": "status_catalog.lua",
+        "vanacore/soulspire_core": "soulhud/status_catalog.lua",
+    }
+    catalog = build_catalog_lua(effects)
+    for root, filename in targets.items():
+        target = payload / "addons" / root / filename
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(catalog, encoding="utf-8", newline="\n")
+
+    for entry in sorted(extended, key=lambda e: e["iconId"]):
+        slot = entry["iconId"]
+        image = render_icon(entry)
+        offset = slot * RECORD_SIZE
+        icons.extend(bytes(offset - len(icons)))
+        icons.extend(build_record(entry, image))
+        for root in targets:
+            icon_dir = payload / "addons" / root / "assets/status_icons"
+            icon_dir.mkdir(parents=True, exist_ok=True)
+            image.save(icon_dir / f"{slot}.png")
+
+    names = patch_status_names_dat(names, extended)
+    verify_status_names_dat(names, extended)
+    for name, data in (("119/57.DAT", icons), ("180/102.DAT", names)):
+        path = payload / "dat-overlay/ROM" / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+
+
 def main() -> None:
     here = Path(__file__).resolve().parent
     repo = here.parent
     parser = argparse.ArgumentParser(description="Build SoulspireXI custom status icons, ROM/119/57.DAT + ROM/180/102.DAT patches and addon status catalogs.")
-    parser.add_argument("--manifest", type=Path, default=Path(r"C:\soulspirexi\modules\custom\data\custom_status_manifest.json"))
+    parser.add_argument("--manifest", type=Path, default=here / "custom_status_manifest.json")
     parser.add_argument("--base-dat", type=Path, default=Path(r"D:\PlayOnline\SquareEnix\FINAL FANTASY XI\ROM\119\57.DAT"))
     parser.add_argument("--out-dat", type=Path, default=repo / "dat-overlay" / "ROM" / "119" / "57.DAT")
     parser.add_argument("--base-names-dat", type=Path, default=Path(r"D:\PlayOnline\SquareEnix\FINAL FANTASY XI\ROM\180\102.DAT"))
     parser.add_argument("--out-names-dat", type=Path, default=repo / "dat-overlay" / "ROM" / "180" / "102.DAT")
     parser.add_argument("--png-dir", type=Path, default=repo / "assets" / "status_icons")
     parser.add_argument("--addons-dir", type=Path, default=repo / "addons" / "ashita4")
+    parser.add_argument("--testing", action="store_true", help="Build the Testing overlay and its addon resources from the shipped base.")
     args = parser.parse_args()
 
     local_manifest = here / "custom_status_manifest.json"
     if args.manifest.exists():
         manifest_text = args.manifest.read_text(encoding="utf-8")
-        local_manifest.write_text(manifest_text, encoding="utf-8")  # keep a copy so the repo builds standalone
+        if args.manifest.resolve() != local_manifest.resolve():
+            local_manifest.write_text(manifest_text, encoding="utf-8", newline="\n")
     elif local_manifest.exists():
         manifest_text = local_manifest.read_text(encoding="utf-8")
     else:
         raise SystemExit(f"manifest not found: {args.manifest}")
     effects = sorted(json.loads(manifest_text)["effects"], key=lambda e: e["effectId"])
+
+    validate_icon_slots(effects)
+    if args.testing:
+        write_testing_overlay(repo, effects)
+        return
 
     args.out_dat.parent.mkdir(parents=True, exist_ok=True)
     args.out_names_dat.parent.mkdir(parents=True, exist_ok=True)
@@ -431,7 +504,7 @@ def main() -> None:
     backup_dir.mkdir(parents=True, exist_ok=True)
     backup_dat = backup_dir / "57.DAT.bak"
     if not backup_dat.exists():
-        shutil.copy2(args.out_dat if args.out_dat.exists() else args.base_dat, backup_dat)
+        shutil.copy2(args.base_dat if args.base_dat.exists() else args.out_dat, backup_dat)
 
     backup_names_dat = backup_dir / "102.DAT.bak"
     if not backup_names_dat.exists():
@@ -442,18 +515,13 @@ def main() -> None:
 
     # Always start from the pristine retail DAT so removed/re-assigned slots never leave stale icons behind.
     dat_bytes = bytearray(backup_dat.read_bytes())
-    num_records = len(dat_bytes) // RECORD_SIZE
+    required_size = (max(e["iconId"] for e in effects) + 1) * RECORD_SIZE
+    if len(dat_bytes) < required_size:
+        dat_bytes.extend(bytes(required_size - len(dat_bytes)))
 
-    seen_icons: set[int] = set()
     rendered: dict[int, Image.Image] = {}
     for entry in effects:
         icon_id = entry["iconId"]
-        if not (1 <= icon_id < 639) or icon_id in (0, 255, 511) or icon_id >= num_records:
-            raise ValueError(f"Invalid iconId {icon_id} for effect {entry['effectId']}")
-        if icon_id in seen_icons:
-            raise ValueError(f"Duplicate iconId {icon_id}")
-        seen_icons.add(icon_id)
-
         img = render_icon(entry)
         rendered[icon_id] = img
         img.save(args.png_dir / f"{icon_id}.png", format="PNG")

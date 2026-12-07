@@ -45,5 +45,5 @@
     "notes": "VanaCore v0.9.9-soulspire-native.35 Modern Native profile (zero-Ashita, ART-ICON-001 player & Echo native party Soul icons + 67 approved accessible crystal icons). Berserker sub 2H weapon tracks left hand when engaged and locks a rigid in-plane back-normal crossed-X delta to the main weapon when holstered for clip-free walk/run motion across Great Axes and Great Swords; Flintlock renders equipped Main and Sub guns independently. Includes the Warrior equipment eligibility update.",
     "independentFlintlockModels": true
   },
-  "manifestVersion": "2.2.3-testing.50"
+  "manifestVersion": "2.2.3-testing.52"
 }

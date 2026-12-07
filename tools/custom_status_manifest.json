@@ -1,11 +1,12 @@
 {
   "version": 1,
   "maxEffectId": 1024,
-  "iconPoolMaxExclusive": 639,
+  "iconPoolMaxExclusive": 767,
   "excludedIcons": [
     0,
     255,
-    511
+    511,
+    639
   ],
   "effects": [
     {
@@ -1879,6 +1880,569 @@
       "isDebuff": false,
       "isShared": false,
       "soulKey": "gambler"
+    },
+    {
+      "effectId": 885,
+      "iconId": 640,
+      "key": "BERSERKER_AVATAR_OF_RAGE",
+      "aliases": [],
+      "name": "berserker_avatar_of_rage",
+      "displayName": "Avatar of Rage",
+      "tooltip": "Ordinary attacks surge with fury.",
+      "flags": [
+        "DISPELABLE",
+        "DEATH",
+        "ON_ZONE",
+        "ON_JOBCHANGE"
+      ],
+      "flagMask": 4194593,
+      "type": 0,
+      "minDuration": 0,
+      "visualTheme": {
+        "role": "offense",
+        "border": "#dc2626",
+        "accent": "#fca5a5",
+        "motif": "crossed_blades"
+      },
+      "isDebuff": false,
+      "isShared": false,
+      "soulKey": "berserker"
+    },
+    {
+      "effectId": 886,
+      "iconId": 641,
+      "key": "BERSERKER_FRENZY",
+      "aliases": [],
+      "name": "berserker_frenzy",
+      "displayName": "Frenzy",
+      "tooltip": "Improves Double Attack.",
+      "flags": [
+        "DISPELABLE",
+        "DEATH",
+        "ON_ZONE",
+        "ON_JOBCHANGE"
+      ],
+      "flagMask": 4194593,
+      "type": 0,
+      "minDuration": 0,
+      "visualTheme": {
+        "role": "offense",
+        "border": "#dc2626",
+        "accent": "#fca5a5",
+        "motif": "sword_surge"
+      },
+      "isDebuff": false,
+      "isShared": false,
+      "soulKey": "berserker"
+    },
+    {
+      "effectId": 887,
+      "iconId": 642,
+      "key": "BERSERKER_RELENTLESS_PURSUIT",
+      "aliases": [],
+      "name": "berserker_relentless_pursuit",
+      "displayName": "Relentless Pursuit",
+      "tooltip": "Missed swings improve subsequent accuracy.",
+      "flags": [
+        "DISPELABLE",
+        "DEATH",
+        "ON_ZONE",
+        "ON_JOBCHANGE"
+      ],
+      "flagMask": 4194593,
+      "type": 0,
+      "minDuration": 0,
+      "visualTheme": {
+        "role": "offense",
+        "border": "#dc2626",
+        "accent": "#fca5a5",
+        "motif": "crosshair_expose"
+      },
+      "isDebuff": false,
+      "isShared": false,
+      "soulKey": "berserker"
+    },
+    {
+      "effectId": 888,
+      "iconId": 643,
+      "key": "BERSERKER_RUTHLESS_MOMENTUM",
+      "aliases": [],
+      "name": "berserker_ruthless_momentum",
+      "displayName": "Ruthless Momentum",
+      "tooltip": "Additional Double Attack swings build momentum against the current target.",
+      "flags": [
+        "DISPELABLE",
+        "DEATH",
+        "ON_ZONE",
+        "ON_JOBCHANGE"
+      ],
+      "flagMask": 4194593,
+      "type": 0,
+      "minDuration": 0,
+      "visualTheme": {
+        "role": "offense",
+        "border": "#dc2626",
+        "accent": "#fca5a5",
+        "motif": "chain_burst"
+      },
+      "isDebuff": false,
+      "isShared": false,
+      "soulKey": "berserker"
+    },
+    {
+      "effectId": 889,
+      "iconId": 644,
+      "key": "BERSERKER_EXECUTIONERS_DUE",
+      "aliases": [],
+      "name": "berserker_executioners_due",
+      "displayName": "Executioner's Due",
+      "tooltip": "Missing HP strengthens ordinary attacks and Savage Cleave.",
+      "flags": [
+        "DISPELABLE",
+        "DEATH",
+        "ON_ZONE",
+        "ON_JOBCHANGE"
+      ],
+      "flagMask": 4194593,
+      "type": 0,
+      "minDuration": 0,
+      "visualTheme": {
+        "role": "offense",
+        "border": "#dc2626",
+        "accent": "#fca5a5",
+        "motif": "severed_blade"
+      },
+      "isDebuff": false,
+      "isShared": false,
+      "soulKey": "berserker"
+    },
+    {
+      "effectId": 890,
+      "iconId": 645,
+      "key": "COMMANDER_MARTIAL_FOCUS",
+      "aliases": [],
+      "name": "commander_martial_focus",
+      "displayName": "Martial Focus",
+      "tooltip": "Amplify your equipped weapon masteries.",
+      "flags": [
+        "DISPELABLE",
+        "DEATH",
+        "ON_ZONE",
+        "ON_JOBCHANGE"
+      ],
+      "flagMask": 4194593,
+      "type": 0,
+      "minDuration": 0,
+      "visualTheme": {
+        "role": "support",
+        "border": "#8c6421",
+        "accent": "#ffd778",
+        "motif": "sheathed_blade"
+      },
+      "isDebuff": false,
+      "isShared": false,
+      "soulKey": "commander"
+    },
+    {
+      "effectId": 891,
+      "iconId": 646,
+      "key": "COMMANDER_CALL_TO_ARMS",
+      "aliases": [],
+      "name": "commander_call_to_arms",
+      "displayName": "Call to Arms",
+      "tooltip": "Maintain two commands for a short time.",
+      "flags": [
+        "DISPELABLE",
+        "DEATH",
+        "ON_ZONE",
+        "ON_JOBCHANGE"
+      ],
+      "flagMask": 4194593,
+      "type": 0,
+      "minDuration": 0,
+      "visualTheme": {
+        "role": "support",
+        "border": "#8c6421",
+        "accent": "#ffd778",
+        "motif": "roar_wave"
+      },
+      "isDebuff": false,
+      "isShared": false,
+      "soulKey": "commander"
+    },
+    {
+      "effectId": 892,
+      "iconId": 647,
+      "key": "COMMANDER_STRIKE_TRUE",
+      "aliases": [],
+      "name": "commander_strike_true",
+      "displayName": "Strike True",
+      "tooltip": "Improve the party\u2019s accuracy.",
+      "flags": [
+        "DISPELABLE",
+        "DEATH",
+        "ON_ZONE",
+        "ON_JOBCHANGE"
+      ],
+      "flagMask": 4194593,
+      "type": 0,
+      "minDuration": 0,
+      "visualTheme": {
+        "role": "support",
+        "border": "#8c6421",
+        "accent": "#ffd778",
+        "motif": "crosshair_expose"
+      },
+      "isDebuff": false,
+      "isShared": false,
+      "soulKey": "commander"
+    },
+    {
+      "effectId": 893,
+      "iconId": 648,
+      "key": "COMMANDER_PRESS_THE_ATTACK",
+      "aliases": [],
+      "name": "commander_press_the_attack",
+      "displayName": "Press the Attack",
+      "tooltip": "Accelerate attacks and spellcasting.",
+      "flags": [
+        "DISPELABLE",
+        "DEATH",
+        "ON_ZONE",
+        "ON_JOBCHANGE"
+      ],
+      "flagMask": 4194593,
+      "type": 0,
+      "minDuration": 0,
+      "visualTheme": {
+        "role": "support",
+        "border": "#8c6421",
+        "accent": "#ffd778",
+        "motif": "crossed_blades"
+      },
+      "isDebuff": false,
+      "isShared": false,
+      "soulKey": "commander"
+    },
+    {
+      "effectId": 894,
+      "iconId": 649,
+      "key": "COMMANDER_RALLY",
+      "aliases": [],
+      "name": "commander_rally",
+      "displayName": "Rally",
+      "tooltip": "Increase the party\u2019s Store TP.",
+      "flags": [
+        "DISPELABLE",
+        "DEATH",
+        "ON_ZONE",
+        "ON_JOBCHANGE"
+      ],
+      "flagMask": 4194593,
+      "type": 0,
+      "minDuration": 0,
+      "visualTheme": {
+        "role": "support",
+        "border": "#8c6421",
+        "accent": "#ffd778",
+        "motif": "lightning_rune"
+      },
+      "isDebuff": false,
+      "isShared": false,
+      "soulKey": "commander"
+    },
+    {
+      "effectId": 895,
+      "iconId": 650,
+      "key": "COMMANDER_DEFY_ADVERSITY",
+      "aliases": [],
+      "name": "commander_defy_adversity",
+      "displayName": "Defy Adversity",
+      "tooltip": "Protect wounded allies.",
+      "flags": [
+        "DISPELABLE",
+        "DEATH",
+        "ON_ZONE",
+        "ON_JOBCHANGE"
+      ],
+      "flagMask": 4194593,
+      "type": 0,
+      "minDuration": 0,
+      "visualTheme": {
+        "role": "support",
+        "border": "#8c6421",
+        "accent": "#ffd778",
+        "motif": "shield_ward"
+      },
+      "isDebuff": false,
+      "isShared": false,
+      "soulKey": "commander"
+    },
+    {
+      "effectId": 896,
+      "iconId": 651,
+      "key": "COMMANDER_FIGHT_THROUGH_IT",
+      "aliases": [],
+      "name": "commander_fight_through_it",
+      "displayName": "Fight Through It",
+      "tooltip": "Suppress debilitating effects.",
+      "flags": [
+        "DISPELABLE",
+        "DEATH",
+        "ON_ZONE",
+        "ON_JOBCHANGE"
+      ],
+      "flagMask": 4194593,
+      "type": 0,
+      "minDuration": 0,
+      "visualTheme": {
+        "role": "support",
+        "border": "#8c6421",
+        "accent": "#ffd778",
+        "motif": "rune_shield"
+      },
+      "isDebuff": false,
+      "isShared": false,
+      "soulKey": "commander"
+    },
+    {
+      "effectId": 897,
+      "iconId": 652,
+      "key": "SPARTAN_BRACE",
+      "aliases": [],
+      "name": "spartan_brace",
+      "displayName": "Brace",
+      "tooltip": "Spend Grit to brace against incoming attacks.",
+      "flags": [
+        "DISPELABLE",
+        "DEATH",
+        "ON_ZONE",
+        "ON_JOBCHANGE"
+      ],
+      "flagMask": 4194593,
+      "type": 0,
+      "minDuration": 0,
+      "visualTheme": {
+        "role": "tank",
+        "border": "#b45309",
+        "accent": "#fde047",
+        "motif": "spartan_shield"
+      },
+      "isDebuff": false,
+      "isShared": false,
+      "soulKey": "spartan"
+    },
+    {
+      "effectId": 898,
+      "iconId": 653,
+      "key": "SPARTAN_ENTRENCH",
+      "aliases": [],
+      "name": "spartan_entrench",
+      "displayName": "Entrench",
+      "tooltip": "Strengthen shield absorption and reduce Grit costs.",
+      "flags": [
+        "DISPELABLE",
+        "DEATH",
+        "ON_ZONE",
+        "ON_JOBCHANGE"
+      ],
+      "flagMask": 4194593,
+      "type": 0,
+      "minDuration": 0,
+      "visualTheme": {
+        "role": "tank",
+        "border": "#b45309",
+        "accent": "#fde047",
+        "motif": "gear_shield"
+      },
+      "isDebuff": false,
+      "isShared": false,
+      "soulKey": "spartan"
+    },
+    {
+      "effectId": 899,
+      "iconId": 654,
+      "key": "SPARTAN_SUPPRESSING_THRUST",
+      "aliases": [],
+      "name": "spartan_suppressing_thrust",
+      "displayName": "Suppressing Thrust",
+      "tooltip": "Retaliate after incoming attacks and suppress enemy TP.",
+      "flags": [
+        "DISPELABLE",
+        "DEATH",
+        "ON_ZONE",
+        "ON_JOBCHANGE"
+      ],
+      "flagMask": 4194593,
+      "type": 0,
+      "minDuration": 0,
+      "visualTheme": {
+        "role": "tank",
+        "border": "#b45309",
+        "accent": "#fde047",
+        "motif": "fencing_thrust"
+      },
+      "isDebuff": false,
+      "isShared": false,
+      "soulKey": "spartan"
+    },
+    {
+      "effectId": 900,
+      "iconId": 655,
+      "key": "SPARTAN_FINAL_STAND",
+      "aliases": [],
+      "name": "spartan_final_stand",
+      "displayName": "Final Stand",
+      "tooltip": "Gain additional combat Grit as your HP falls.",
+      "flags": [
+        "DISPELABLE",
+        "DEATH",
+        "ON_ZONE",
+        "ON_JOBCHANGE"
+      ],
+      "flagMask": 4194593,
+      "type": 0,
+      "minDuration": 0,
+      "visualTheme": {
+        "role": "tank",
+        "border": "#b45309",
+        "accent": "#fde047",
+        "motif": "holy_crest"
+      },
+      "isDebuff": false,
+      "isShared": false,
+      "soulKey": "spartan"
+    },
+    {
+      "effectId": 901,
+      "iconId": 656,
+      "key": "SPARTAN_ASPIS_ASSAULT",
+      "aliases": [],
+      "name": "spartan_aspis_assault",
+      "displayName": "Aspis Assault",
+      "tooltip": "Strike with your shield and alternate empowered attacks and blocks.",
+      "flags": [
+        "DISPELABLE",
+        "DEATH",
+        "ON_ZONE",
+        "ON_JOBCHANGE"
+      ],
+      "flagMask": 4194593,
+      "type": 0,
+      "minDuration": 0,
+      "visualTheme": {
+        "role": "tank",
+        "border": "#b45309",
+        "accent": "#fde047",
+        "motif": "shattered_armor"
+      },
+      "isDebuff": false,
+      "isShared": false,
+      "soulKey": "spartan"
+    },
+    {
+      "effectId": 902,
+      "iconId": 657,
+      "key": "SPARTAN_WITH_YOUR_SHIELD",
+      "aliases": [],
+      "name": "spartan_with_your_shield",
+      "displayName": "With Your Shield",
+      "tooltip": "Stand against fatal damage under the protection of your shield.",
+      "flags": [
+        "DISPELABLE",
+        "DEATH",
+        "ON_ZONE",
+        "ON_JOBCHANGE"
+      ],
+      "flagMask": 4194593,
+      "type": 0,
+      "minDuration": 0,
+      "visualTheme": {
+        "role": "tank",
+        "border": "#b45309",
+        "accent": "#fde047",
+        "motif": "radiant_shield"
+      },
+      "isDebuff": false,
+      "isShared": false,
+      "soulKey": "spartan"
+    },
+    {
+      "effectId": 903,
+      "iconId": 658,
+      "key": "COMMANDER_WARCRY",
+      "aliases": [],
+      "name": "commander_warcry",
+      "displayName": "Warcry",
+      "tooltip": "Raises party members' melee attack, ranged attack, and magic attack.",
+      "flags": [
+        "DISPELABLE",
+        "DEATH",
+        "ON_ZONE",
+        "ON_JOBCHANGE"
+      ],
+      "flagMask": 4194593,
+      "type": 0,
+      "minDuration": 0,
+      "visualTheme": {
+        "role": "support",
+        "border": "#8c6421",
+        "accent": "#ffd778",
+        "motif": "sun_sword"
+      },
+      "isDebuff": false,
+      "isShared": false,
+      "soulKey": "commander"
+    },
+    {
+      "effectId": 904,
+      "iconId": 659,
+      "key": "COMMANDER_DEFIANCE",
+      "aliases": [],
+      "name": "commander_defiance",
+      "displayName": "Defiance",
+      "tooltip": "Act through eligible disabling effects.",
+      "flags": [
+        "DEATH",
+        "NO_CANCEL"
+      ],
+      "flagMask": 8388640,
+      "type": 0,
+      "minDuration": 0,
+      "visualTheme": {
+        "role": "support",
+        "border": "#8c6421",
+        "accent": "#ffd778",
+        "motif": "astral_ring"
+      },
+      "isDebuff": false,
+      "isShared": false,
+      "soulKey": "commander"
+    },
+    {
+      "effectId": 905,
+      "iconId": 660,
+      "key": "SPARTAN_FATAL_TERROR",
+      "aliases": [],
+      "name": "spartan_fatal_terror",
+      "displayName": "With Your Shield - Terror",
+      "tooltip": "Fatal blows extend this disabling penalty.",
+      "flags": [
+        "DEATH",
+        "NO_CANCEL"
+      ],
+      "flagMask": 8388640,
+      "type": 0,
+      "minDuration": 0,
+      "visualTheme": {
+        "role": "debuff",
+        "border": "#94223a",
+        "accent": "#ff7684",
+        "motif": "severed_blade"
+      },
+      "isDebuff": true,
+      "isShared": false,
+      "soulKey": "spartan"
     }
   ]
 }
