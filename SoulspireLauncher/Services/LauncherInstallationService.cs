@@ -425,6 +425,7 @@ public static partial class LauncherInstallationService
         {
             // The bridge may have been applied by the previous updater, which stored the
             // two verified files in releases/<version> but persisted only the launcher hash.
+            RestoreTesting48UpdaterBackup(root, state);
             state.SchemaVersion = 2;
             state.ActiveUpdaterSha256 = legacyUpdaterSha;
             SaveInstallState(root, state);
@@ -470,6 +471,39 @@ public static partial class LauncherInstallationService
         }
 
         return cleaned;
+    }
+
+    // The shipped .48 updater saves only the outgoing launcher. The bridge carries
+    // the published updater so even a portable installation can roll back offline.
+    private static void RestoreTesting48UpdaterBackup(string root, LauncherInstallState state)
+    {
+        const string launcherDigest = "1423397a529bada8b387855fef0645b39966228abcded66c4d06ccc0130c6e48";
+        const string updaterDigest = "36061e248a7f540686830857d51ac1feed814c8db7bc3a4dc51a868cca1f29e1";
+        if (!string.Equals(state.CurrentVersion, "2.2.3-testing.49", StringComparison.OrdinalIgnoreCase) ||
+            !string.Equals(state.PreviousBackupSha256, launcherDigest, StringComparison.OrdinalIgnoreCase) ||
+            !Matches(GetRollbackBackupPath(root), launcherDigest))
+            return;
+
+        using var source = typeof(LauncherInstallationService).Assembly
+            .GetManifestResourceStream("SoulspireLauncher.Testing48Updater");
+        if (source is null)
+            throw new InvalidDataException("The Testing bridge is missing its verified .48 rollback updater.");
+        var destination = GetUpdaterBackupPath(root);
+        var temporary = destination + ".tmp";
+        try
+        {
+            using (var output = File.Create(temporary))
+                source.CopyTo(output);
+            if (!Matches(temporary, updaterDigest))
+                throw new InvalidDataException("Invalid Testing .48 rollback updater.");
+            File.Move(temporary, destination, overwrite: true);
+            state.PreviousUpdaterSha256 = updaterDigest;
+            state.PreviousWasLauncherOnly = false;
+        }
+        finally
+        {
+            SafeDeleteFile(temporary);
+        }
     }
 
     private static bool LegacyInstalledPairMatches(string root, LauncherInstallState state, out string? updaterSha)

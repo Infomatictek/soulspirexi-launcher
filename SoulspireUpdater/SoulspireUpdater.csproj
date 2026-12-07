@@ -14,7 +14,7 @@
     <Product>SoulspireXI Launcher</Product>
     <Company>SoulspireXI</Company>
     <Authors>SoulspireXI</Authors>
-    <Copyright>Copyright © SoulspireXI</Copyright>
+    <Copyright>Copyright Â© SoulspireXI</Copyright>
     <Description>Standalone atomic updater and rollback helper for SoulspireXI Launcher.</Description>
   </PropertyGroup>
 
@@ -22,6 +22,10 @@
     <Compile Include="..\SoulspireLauncher\Models\LauncherReleaseMetadata.cs" Link="LauncherReleaseMetadata.cs" />
     <Compile Include="..\SoulspireLauncher\Services\LauncherInstallationService.cs" Link="LauncherInstallationService.cs" />
     <Compile Include="..\SoulspireLauncher\Services\LauncherPackageVerifier.cs" Link="LauncherPackageVerifier.cs" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(InformationalVersion)' == '2.2.3-testing.49'">
+    <EmbeddedResource Include="..\publish\rollback-48\SoulspireUpdater.exe" LogicalName="SoulspireLauncher.Testing48Updater" />
   </ItemGroup>
 
 </Project>
