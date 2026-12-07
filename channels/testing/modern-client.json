@@ -8,42 +8,42 @@
   "baseline": {
     "profile": "baseline",
     "version": "0.9.9",
-    "tag": "v0.9.9-soulspire-native.34",
-    "commitSha": "311bf4e262",
+    "tag": "v0.9.9-soulspire-native.35",
+    "commitSha": "3692013d9adb878ac57af30b89297b52e65cb318",
     "upstreamCommit": "04545ec52120c2df527ac3c0c4ab32392cfc10c5",
-    "packageUrl": "https://github.com/Infomatictek/soulspirexi-client/releases/download/v0.9.9-soulspire-native.34/soulspirexi-client-experimental-0.9.9-311bf4e262-win32.zip",
-    "packageSha256": "c9e296b960e3dd9c9232f7c1c0f0c0dafbc03c9c36a35f1c4724529fe37d7710",
-    "packageSize": 99110470,
+    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.9-soulspire-native.35/soulspirexi-client-experimental-0.9.9-3692013d9a-win32.zip",
+    "packageSha256": "05028ea5499623a56eb1d0d8ced3b83bc9b7ba2e18f99ef608ba2c6d6813315d",
+    "packageSize": 97130188,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "VanaCore v0.9.9-soulspire-native.34 clean Startup Baseline, with Soulspire addons and hooks disabled."
+    "notes": "VanaCore v0.9.9-soulspire-native.35 clean Startup Baseline, with Soulspire addons and hooks disabled."
   },
   "compat": {
     "profile": "compat",
     "version": "0.9.9",
-    "tag": "v0.9.9-soulspire-native.34",
-    "commitSha": "311bf4e262",
+    "tag": "v0.9.9-soulspire-native.35",
+    "commitSha": "3692013d9adb878ac57af30b89297b52e65cb318",
     "upstreamCommit": "04545ec52120c2df527ac3c0c4ab32392cfc10c5",
-    "packageUrl": "https://github.com/Infomatictek/soulspirexi-client/releases/download/v0.9.9-soulspire-native.34/soulspirexi-client-experimental-0.9.9-311bf4e262-win32.zip",
-    "packageSha256": "c9e296b960e3dd9c9232f7c1c0f0c0dafbc03c9c36a35f1c4724529fe37d7710",
-    "packageSize": 99110470,
+    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.9-soulspire-native.35/soulspirexi-client-experimental-0.9.9-3692013d9a-win32.zip",
+    "packageSha256": "05028ea5499623a56eb1d0d8ced3b83bc9b7ba2e18f99ef608ba2c6d6813315d",
+    "packageSize": 97130188,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "VanaCore v0.9.9-soulspire-native.34 compatibility profile (ART-ICON-001 native party Soul icons + 67 accessible crystal icons)."
+    "notes": "VanaCore v0.9.9-soulspire-native.35 compatibility profile (ART-ICON-001 native party Soul icons + 67 accessible crystal icons)."
   },
   "native": {
     "profile": "native",
     "version": "0.9.9",
-    "tag": "v0.9.9-soulspire-native.34",
-    "commitSha": "311bf4e262",
+    "tag": "v0.9.9-soulspire-native.35",
+    "commitSha": "3692013d9adb878ac57af30b89297b52e65cb318",
     "upstreamCommit": "04545ec52120c2df527ac3c0c4ab32392cfc10c5",
-    "packageUrl": "https://github.com/Infomatictek/soulspirexi-client/releases/download/v0.9.9-soulspire-native.34/soulspirexi-client-experimental-0.9.9-311bf4e262-win32.zip",
-    "packageSha256": "c9e296b960e3dd9c9232f7c1c0f0c0dafbc03c9c36a35f1c4724529fe37d7710",
-    "packageSize": 99110470,
+    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.9-soulspire-native.35/soulspirexi-client-experimental-0.9.9-3692013d9a-win32.zip",
+    "packageSha256": "05028ea5499623a56eb1d0d8ced3b83bc9b7ba2e18f99ef608ba2c6d6813315d",
+    "packageSize": 97130188,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "VanaCore v0.9.9-soulspire-native.34 Modern Native profile (zero-Ashita, ART-ICON-001 player & Echo native party Soul icons + 67 approved accessible crystal icons). Berserker sub 2H weapon tracks left hand when engaged and locks a rigid in-plane back-normal crossed-X delta to the main weapon when holstered for clip-free walk/run motion across Great Axes and Great Swords; Flintlock renders equipped Main and Sub guns independently.",
+    "notes": "VanaCore v0.9.9-soulspire-native.35 Modern Native profile (zero-Ashita, ART-ICON-001 player & Echo native party Soul icons + 67 approved accessible crystal icons). Berserker sub 2H weapon tracks left hand when engaged and locks a rigid in-plane back-normal crossed-X delta to the main weapon when holstered for clip-free walk/run motion across Great Axes and Great Swords; Flintlock renders equipped Main and Sub guns independently. Includes the Warrior equipment eligibility update.",
     "independentFlintlockModels": true
   },
-  "manifestVersion": "2.2.3-testing.48"
+  "manifestVersion": "2.2.3-testing.50"
 }
