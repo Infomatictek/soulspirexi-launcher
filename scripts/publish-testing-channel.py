@@ -348,6 +348,12 @@ def build_testing_manifest(
             testing_manifest["registry"]["nativeHooks"] = crystaljobs_hooks
             testing_manifest["registry"]["crystalJobsHooks"] = crystaljobs_hooks
 
+    channel_sync = testing_dir / "registry_sync.json"
+    if channel_sync.is_file() and isinstance(testing_manifest.get("registry"), dict):
+        registry = json.loads(channel_sync.read_text(encoding="utf-8"))
+        testing_manifest["registry"].update(version=registry["registryVersion"], hash=registry["registryHash"],
+                                            idLockStatus=registry["idLockStatus"])
+
     if repo_branch:
         repo_cfg = testing_manifest.setdefault("repo", {})
         owner = repo_cfg.get("owner", "Infomatictek")

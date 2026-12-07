@@ -388,6 +388,9 @@ def verify_manifest(repo_root: Path, manifest_path: Path | None = None) -> list[
     # Validate coordinated registry metadata consistency when present.
     reg_meta = manifest.get("registry")
     reg_sync_path = repo_root / "registry_sync.json"
+    channel_sync = manifest_file.parent / "registry_sync.json"
+    if declared_channel == "testing" and channel_sync.is_file():
+        reg_sync_path = channel_sync
     dll_state_path = repo_root / "soulspire_native" / "dll_sync_state.json"
     if not dll_state_path.is_file():
         dll_state_path = repo_root / "native" / "crystaljobs" / "dll_sync_state.json"

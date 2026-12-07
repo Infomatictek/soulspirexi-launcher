@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0.0",
+  "registryVersion": "2026.11.22-66-souls-approved",
+  "entitiesVersion": "2026.11.22-phase4-complete",
+  "idLockStatus": "locked",
+  "registryHash": "df10b23c8bd0d977",
+  "counts": {
+    "souls": 66,
+    "actions": 185,
+    "weaponSkills": 219,
+    "wsTalents": 1111,
+    "statusEffects": 92,
+    "items": 13
+  },
+  "compatibility": {
+    "presentationMismatchPolicy": "warn-only-backwards-compatible",
+    "gameplayBlockedOnMismatch": false
+  }
+}

@@ -44,6 +44,10 @@ class WarriorStatuses(unittest.TestCase):
         self.assertEqual(len(names), len(original_names))
         self.assertEqual({i for i, row in enumerate(names) if row != original_names[i]}, slots)
         manifest = json.loads((ROOT / "channels/testing/manifest.json").read_text("utf-8"))
+        registry = json.loads((ROOT / "channels/testing/registry_sync.json").read_text("utf-8"))
+        identity = json.loads((PAYLOAD / "addons/vanacore/soulspire_core/data/soul-identities.json").read_text("utf-8"))
+        self.assertEqual(registry["registryHash"], manifest["registry"]["hash"])
+        self.assertEqual(identity["registryHash"], registry["registryHash"])
         routes = {(r["category"], r["targetPath"]): r for r in manifest["files"]}
 
         def installed(category, target):
