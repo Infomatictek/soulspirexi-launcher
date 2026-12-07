@@ -8,6 +8,8 @@ on:
       - "feat/**"
     tags:
       - "v*"
+      # The signed .48 bridge pair is promoted from tested bytes by the publisher.
+      - "!v2.2.3-testing.49"
   pull_request:
     branches:
       - main
