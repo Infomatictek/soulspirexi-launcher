@@ -5,7 +5,7 @@ local ability = {Name = {[2] = 'Test Ability'}, Description = {[2] = 'Performs a
 local mock = {}
 function mock:GetSpellById(id) if id == 338 then return spell end end
 function mock:GetAbilityById(id) if id == 150 then return ability end end
-local root = '.'
+local root = ((os.getenv('TEMP') or os.getenv('TMP') or '/tmp'):gsub('\\', '/'):gsub('/+$', ''))
 assert(audit.start(mock, root))
 assert(audit.running())
 local complete

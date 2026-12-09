@@ -83,8 +83,25 @@ local memAfter = collectgarbage('count')
 -- ---------------------------------------------------------------------------
 -- 3. Hash Corruption, Missing Cache, Malformed Cache & Version Mismatch Detection
 -- ---------------------------------------------------------------------------
-local tmpDir = '/tmp/soulspire_cache_test_' .. tostring(math.floor(os.clock() * 100000))
-os.execute('rm -rf ' .. tmpDir .. ' && mkdir -p ' .. tmpDir)
+local is_win = package.config:sub(1, 1) == '\\'
+local tmp_base = ((os.getenv('TEMP') or os.getenv('TMP') or '/tmp'):gsub('\\', '/'):gsub('/+$', ''))
+local function rm_rf(dir)
+    if is_win then
+        os.execute('rmdir /s /q "' .. dir:gsub('/', '\\') .. '" 2>nul')
+    else
+        os.execute('rm -rf "' .. dir .. '"')
+    end
+end
+local function mkdir_p(dir)
+    if is_win then
+        os.execute('mkdir "' .. dir:gsub('/', '\\') .. '" 2>nul')
+    else
+        os.execute('mkdir -p "' .. dir .. '"')
+    end
+end
+local tmpDir = tmp_base .. '/soulspire_cache_test_' .. tostring(math.floor(os.clock() * 100000))
+rm_rf(tmpDir)
+mkdir_p(tmpDir)
 for _, fname in ipairs({ 'manifest.json', 'souls.json', 'weapon_skills.json', 'talents.json', 'abilities.json', 'equipment.json', 'ui_metadata.json' }) do
     copy_file('cache/' .. fname, tmpDir .. '/' .. fname)
 end
@@ -116,7 +133,7 @@ local cState = dsCompat:apply_server_compat({
 assert_eq(cState, 'incompatible_schema', 'Schema mismatch detected cleanly')
 assert_true(not dsCompat:is_cache_usable(), 'Incompatible schema prevents stale cache use')
 
-os.execute('rm -rf ' .. tmpDir)
+rm_rf(tmpDir)
 
 -- ---------------------------------------------------------------------------
 -- 4. Weapon Mastery Vertical Slice: Cached Sync, WS #16 Compact State,

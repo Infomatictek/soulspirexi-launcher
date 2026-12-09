@@ -38,13 +38,31 @@ end
 local events = {}
 local tick_ms = 100000
 
+local is_win = package.config:sub(1, 1) == '\\'
+local tmp_base = ((os.getenv('TEMP') or os.getenv('TMP') or '/tmp'):gsub('\\', '/'):gsub('/+$', ''))
+local tmp_root = tmp_base .. '/soulspire_core_int_test'
+local function rm_rf(dir)
+    if is_win then
+        os.execute('rmdir /s /q "' .. dir:gsub('/', '\\') .. '" 2>nul')
+    else
+        os.execute('rm -rf "' .. dir .. '"')
+    end
+end
+local function mkdir_p(dir)
+    if is_win then
+        os.execute('mkdir "' .. dir:gsub('/', '\\') .. '" 2>nul')
+    else
+        os.execute('mkdir -p "' .. dir .. '"')
+    end
+end
+
 _G.addon = {
     name = '',
     author = '',
     version = '',
     desc = '',
     link = '',
-    path = '/tmp/soulspire_core_int_test/addons/soulspire_core',
+    path = tmp_root .. '/addons/soulspire_core',
 }
 
 _G.ashita = {
@@ -107,11 +125,13 @@ package.loaded['imgui'] = setmetatable({}, {
 })
 
 -- Prepare temp directory mirroring Ashita's `addons/soulspire_core` + `plugins/data` layout.
-os.execute('rm -rf /tmp/soulspire_core_int_test && mkdir -p /tmp/soulspire_core_int_test/addons/soulspire_core /tmp/soulspire_core_int_test/plugins/data')
+rm_rf(tmp_root)
+mkdir_p(tmp_root .. '/addons/soulspire_core')
+mkdir_p(tmp_root .. '/plugins/data')
 local cfg_in = assert(io.open('../../../plugins/ashita4/data/soul-weapon-config.json', 'rb'))
 local cfg_bytes = cfg_in:read('*a')
 cfg_in:close()
-local cfg_out = assert(io.open('/tmp/soulspire_core_int_test/plugins/data/soul-weapon-config.json', 'wb'))
+local cfg_out = assert(io.open(tmp_root .. '/plugins/data/soul-weapon-config.json', 'wb'))
 cfg_out:write(cfg_bytes)
 cfg_out:close()
 
@@ -194,7 +214,7 @@ assert(has_log('0x050_trace=2'), 'Equip diag must include both observed 0x050 pa
 assert(has_log('Equip diag report written to:') and has_log('soul-weapon-equip-diag.local.json'),
     'Equip diag must print generated report path in chat')
 
-local rep_f = assert(io.open('/tmp/soulspire_core_int_test/plugins/data/soul-weapon-equip-diag.local.json', 'rb'))
+local rep_f = assert(io.open(tmp_root .. '/plugins/data/soul-weapon-equip-diag.local.json', 'rb'))
 local rep_body = rep_f:read('*a')
 rep_f:close()
 assert(rep_body:find('"diagnosticType": "soulspire_weapon_equip_diag"', 1, true) ~= nil)
@@ -218,7 +238,7 @@ events.d3d_present()
 events.unload()
 
 -- Cleanup temp dir.
-os.execute('rm -rf /tmp/soulspire_core_int_test')
+rm_rf(tmp_root)
 
 _G.print = orig_print
 print('Packaged soulspire_core end-to-end integration tests passed.')

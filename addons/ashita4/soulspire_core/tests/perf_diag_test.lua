@@ -17,9 +17,26 @@ local function assert_true(cond, msg)
     end
 end
 
-local tmp_root = '/tmp/soulspire_perf_diag_test'
-os.execute('rm -rf ' .. tmp_root)
-os.execute('mkdir -p ' .. tmp_root .. '/addons/ashita4/config ' .. tmp_root .. '/logs/soulspire_perf')
+local is_win = package.config:sub(1, 1) == '\\'
+local tmp_base = ((os.getenv('TEMP') or os.getenv('TMP') or '/tmp'):gsub('\\', '/'):gsub('/+$', ''))
+local function rm_rf(dir)
+    if is_win then
+        os.execute('rmdir /s /q "' .. dir:gsub('/', '\\') .. '" 2>nul')
+    else
+        os.execute('rm -rf "' .. dir .. '"')
+    end
+end
+local function mkdir_p(dir)
+    if is_win then
+        os.execute('mkdir "' .. dir:gsub('/', '\\') .. '" 2>nul')
+    else
+        os.execute('mkdir -p "' .. dir .. '"')
+    end
+end
+local tmp_root = tmp_base .. '/soulspire_perf_diag_test'
+rm_rf(tmp_root)
+mkdir_p(tmp_root .. '/addons/ashita4/config')
+mkdir_p(tmp_root .. '/logs/soulspire_perf')
 
 -- 1. Disabled by default: zero side effects, zero export, zero listener attachment
 do
@@ -163,5 +180,5 @@ do
     assert_true(dt_on_us < 50.0, 'Enabled record_frame must be < 50 us/op (0.05ms), got ' .. tostring(dt_on_us))
 end
 
-os.execute('rm -rf ' .. tmp_root)
+rm_rf(tmp_root)
 print('PerfDiag LuaJIT tests + overhead benchmark passed.')

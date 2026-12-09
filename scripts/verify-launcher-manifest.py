@@ -498,6 +498,75 @@ def verify_manifest(repo_root: Path, manifest_path: Path | None = None) -> list[
                         f"manifest clientDataCache.contentVersion ({cdc.get('contentVersion')}) != cache/manifest.json ({cache_m.get('contentVersion')})"
                     )
 
+    # Canonical 66/66 Soul identity -> companion iconAsset -> packaged PNG & manifest parity
+    identities_path = repo_root / "addons" / "vanacore" / "soulspire_core" / "data" / "soul-identities.json"
+    companions_path = repo_root / "addons" / "vanacore" / "soulspire_core" / "data" / "soul-companions.json"
+    if identities_path.is_file() and companions_path.is_file():
+        try:
+            id_data = json.loads(identities_path.read_text(encoding="utf-8"))
+            cmp_data = json.loads(companions_path.read_text(encoding="utf-8"))
+        except Exception as exc:
+            errors.append(f"Failed parsing Soul icon registries: {exc}")
+            return errors
+
+        id_pairs: dict[tuple[int, int], dict] = {}
+        for s_entry in id_data.get("souls", []):
+            jid = s_entry.get("jobId")
+            br = s_entry.get("branch") if "branch" in s_entry else s_entry.get("branchId")
+            if isinstance(jid, int) and isinstance(br, int):
+                id_pairs[(jid, br)] = s_entry
+
+        cmp_pairs: dict[tuple[int, int], dict] = {}
+        for c_entry in cmp_data.get("companions", []):
+            jid = c_entry.get("jobId")
+            br = c_entry.get("branchId")
+            if isinstance(jid, int) and isinstance(br, int):
+                if (jid, br) in cmp_pairs:
+                    errors.append(f"Duplicate (jobId, branchId) in soul-companions.json: {(jid, br)}")
+                cmp_pairs[(jid, br)] = c_entry
+
+        if len(id_pairs) != 66 or len(cmp_pairs) != 66:
+            errors.append(
+                f"Soul icon parity count mismatch: identities={len(id_pairs)} companions={len(cmp_pairs)} (expected 66)"
+            )
+        else:
+            tracked_targets = {
+                (e.get("category"), str(e.get("targetPath", ""))): e
+                for e in files
+                if isinstance(e, dict)
+            }
+            tracks_vanacore_crystals = any(
+                tgt.startswith("vanacore/soulspire_core/assets/crystals/") for (_, tgt) in tracked_targets
+            )
+            is_canonical_channel = manifest_file.resolve() in (
+                (repo_root / "manifest.json").resolve(),
+                (repo_root / "channels" / "testing" / "manifest.json").resolve(),
+            )
+            for pair, s_entry in sorted(id_pairs.items()):
+                c_entry = cmp_pairs.get(pair)
+                if c_entry is None:
+                    errors.append(
+                        f"Missing (jobId, branchId) {pair} ({s_entry.get('name')}) in soul-companions.json"
+                    )
+                    continue
+                icon_asset = str(c_entry.get("iconAsset") or "")
+                if not icon_asset.startswith("assets/crystals/") or not icon_asset.endswith(".png"):
+                    errors.append(
+                        f"Invalid iconAsset for Soul {pair} ({s_entry.get('name')}): {icon_asset!r}"
+                    )
+                    continue
+                disk_icon = repo_root / "addons" / "vanacore" / "soulspire_core" / icon_asset
+                if not disk_icon.is_file():
+                    errors.append(
+                        f"Packaged crystal icon PNG missing on disk for {pair} ({s_entry.get('name')}): {disk_icon.relative_to(repo_root).as_posix()}"
+                    )
+                if tracks_vanacore_crystals or is_canonical_channel:
+                    manifest_target = f"vanacore/soulspire_core/{icon_asset}"
+                    if ("addon", manifest_target) not in tracked_targets:
+                        errors.append(
+                            f"Crystal icon asset missing from {manifest_file.name}: {manifest_target}"
+                        )
+
     return errors
 
 

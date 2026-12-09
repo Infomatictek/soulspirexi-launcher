@@ -28,6 +28,9 @@ public sealed class InstalledModernClientState
 
     [JsonPropertyName("installedUtc")]
     public DateTimeOffset InstalledUtc { get; set; } = DateTimeOffset.UtcNow;
+
+    [JsonPropertyName("managedFiles")]
+    public Dictionary<string, string> ManagedFiles { get; set; } = new(StringComparer.OrdinalIgnoreCase);
 }
 
 public sealed record ModernInstallResult(
@@ -78,6 +81,7 @@ public sealed class ModernClientInstallService
     }
 
     public const string StateFileName = ".soulspire-modern-state.json";
+    public const string PendingTransactionFileName = ".txn-pending.json";
 
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
@@ -90,6 +94,39 @@ public sealed class ModernClientInstallService
     public ModernClientInstallService(HttpClient? httpClient = null)
     {
         _http = httpClient ?? ManifestUpdateService.CreateDefaultHttpClient();
+    }
+
+    public static bool RecoverInterruptedTransactionIfNeeded(string profileDir)
+    {
+        if (string.IsNullOrWhiteSpace(profileDir) || !Directory.Exists(profileDir))
+        {
+            return false;
+        }
+
+        var pendingPath = Path.Combine(profileDir, PendingTransactionFileName);
+        var hasStageDirs = Directory.GetDirectories(profileDir, ".stage-*").Length > 0;
+        if (!File.Exists(pendingPath) && !hasStageDirs)
+        {
+            return false;
+        }
+
+        var rollbackSnapshot = Path.Combine(profileDir, ModernClientConfigGenerator.RollbackFolderName, ModernClientConfigGenerator.RollbackSnapshotFileName);
+        if (File.Exists(pendingPath) && File.Exists(rollbackSnapshot))
+        {
+            ModernClientConfigGenerator.RestoreRollbackSnapshot(profileDir);
+        }
+        else
+        {
+            if (File.Exists(pendingPath))
+            {
+                File.Delete(pendingPath);
+            }
+            foreach (var stageDir in Directory.GetDirectories(profileDir, ".stage-*"))
+            {
+                try { Directory.Delete(stageDir, recursive: true); } catch { /* ignore */ }
+            }
+        }
+        return true;
     }
 
     public static InstalledModernClientState? LoadState(string profileDir)
@@ -112,6 +149,11 @@ public sealed class ModernClientInstallService
 
     public static bool IsUpToDate(string profileDir, ManifestModernClientPackage package)
     {
+        if (File.Exists(Path.Combine(profileDir, PendingTransactionFileName)))
+        {
+            return false;
+        }
+
         if (GameLaunchService.ResolveModernClientExecutable(profileDir) is null)
         {
             return false;
@@ -129,11 +171,39 @@ public sealed class ModernClientInstallService
             return false;
         }
 
-        return state.PackageSha256.Equals(package.PackageSha256.Trim(), StringComparison.OrdinalIgnoreCase) &&
+        var metaMatches = state.PackageSha256.Equals(package.PackageSha256.Trim(), StringComparison.OrdinalIgnoreCase) &&
             state.Tag.Equals(package.Tag, StringComparison.Ordinal) &&
             state.CommitSha.Equals(package.CommitSha, StringComparison.OrdinalIgnoreCase) &&
             state.Profile.Equals(package.Profile, StringComparison.OrdinalIgnoreCase) &&
             state.Version.Equals(package.Version, StringComparison.Ordinal);
+        if (!metaMatches)
+        {
+            return false;
+        }
+
+        if (state.ManagedFiles is { Count: > 0 })
+        {
+            foreach (var (rel, expectedHash) in state.ManagedFiles)
+            {
+                var norm = ModernClientConfigGenerator.NormalizeRelativePath(rel);
+                if (ModernClientConfigGenerator.IsUserOwnedProfileFile(norm))
+                {
+                    continue;
+                }
+                var full = Path.Combine(profileDir, norm.Replace('/', Path.DirectorySeparatorChar));
+                if (!File.Exists(full))
+                {
+                    return false;
+                }
+                if (!string.IsNullOrWhiteSpace(expectedHash) &&
+                    !ModernClientConfigGenerator.ComputeFileSha256(full).Equals(expectedHash, StringComparison.OrdinalIgnoreCase))
+                {
+                    return false;
+                }
+            }
+        }
+
+        return true;
     }
 
     public async Task<ModernInstallResult> EnsureInstalledAsync(
@@ -163,6 +233,7 @@ public sealed class ModernClientInstallService
             throw new InvalidDataException("Untrusted Modern client package URL.");
 
         Directory.CreateDirectory(profileDir);
+        RecoverInterruptedTransactionIfNeeded(profileDir);
 
         if (!forceReinstall && IsUpToDate(profileDir, package))
         {
@@ -177,6 +248,7 @@ public sealed class ModernClientInstallService
         });
 
         var tempZip = Path.Combine(profileDir, $".download-{Guid.NewGuid():N}.zip.tmp");
+        var stagingDir = Path.Combine(profileDir, $".stage-{Guid.NewGuid():N}");
         try
         {
             using (var response = await LauncherPackageVerifier.GetTrustedDownloadAsync(
@@ -211,7 +283,7 @@ public sealed class ModernClientInstallService
 
             progress?.Report(new SyncProgress
             {
-                Message = $"Verifying SHA-256 checksum for Modern ({package.Profile}) package...",
+                Message = $"Verifying SHA-256 checksums for Modern ({package.Profile}) staged payload...",
                 Percent = 75
             });
 
@@ -219,54 +291,111 @@ public sealed class ModernClientInstallService
             if (!integrity.IsValid)
                 throw new InvalidDataException(integrity.ErrorMessage);
 
+            // Stage and validate EVERY file in an isolated sibling directory before touching live files.
+            ExtractPackageArchiveSafely(tempZip, stagingDir);
+            var stagedHashes = VerifyAndHashStagedPayload(stagingDir, package.Profile);
+
             progress?.Report(new SyncProgress
             {
-                Message = $"Installing verified Modern ({package.Profile}) client into isolated folder...",
+                Message = $"Installing verified Modern ({package.Profile}) client transactionally...",
                 Percent = 85
             });
 
-            ModernClientConfigGenerator.CreateRollbackSnapshot(profileDir);
+            ModernClientConfigGenerator.CreateRollbackSnapshot(profileDir, stagedHashes.Keys);
+            var pendingPath = Path.Combine(profileDir, PendingTransactionFileName);
+            var pendingTxn = new ModernClientConfigGenerator.PendingTransactionMetadata
+            {
+                Operation = "install",
+                CandidateFiles = stagedHashes.Keys.OrderBy(p => p, StringComparer.OrdinalIgnoreCase).ToList(),
+                CreatedUtc = DateTimeOffset.UtcNow
+            };
+            File.WriteAllText(pendingPath, JsonSerializer.Serialize(pendingTxn, JsonOptions), new UTF8Encoding(false));
+
+            var previousState = LoadState(profileDir);
             try
             {
-                ExtractPackageArchiveSafely(tempZip, profileDir);
+                // Remove any prior baseline managed file omitted from the new payload before activation.
+                if (previousState?.ManagedFiles is { Count: > 0 })
+                {
+                    foreach (var prevRel in previousState.ManagedFiles.Keys)
+                    {
+                        var normPrev = ModernClientConfigGenerator.NormalizeRelativePath(prevRel);
+                        if (ModernClientConfigGenerator.IsUserOwnedProfileFile(normPrev) || stagedHashes.ContainsKey(normPrev))
+                        {
+                            continue;
+                        }
+                        var prevPath = Path.Combine(profileDir, normPrev.Replace('/', Path.DirectorySeparatorChar));
+                        if (File.Exists(prevPath))
+                        {
+                            File.Delete(prevPath);
+                        }
+                    }
+                }
+
+                // Activate every staged file and verify post-copy hash matches stagedHashes.
+                foreach (var (rel, stagedSha) in stagedHashes)
+                {
+                    if (ModernClientConfigGenerator.IsUserOwnedProfileFile(rel))
+                    {
+                        var existingUserFile = Path.Combine(profileDir, rel.Replace('/', Path.DirectorySeparatorChar));
+                        if (File.Exists(existingUserFile))
+                        {
+                            continue;
+                        }
+                    }
+
+                    var srcFile = Path.Combine(stagingDir, rel.Replace('/', Path.DirectorySeparatorChar));
+                    var destFile = Path.Combine(profileDir, rel.Replace('/', Path.DirectorySeparatorChar));
+                    Directory.CreateDirectory(Path.GetDirectoryName(destFile)!);
+                    File.Copy(srcFile, destFile, overwrite: true);
+                    var activatedSha = ModernClientConfigGenerator.ComputeFileSha256(destFile);
+                    if (!activatedSha.Equals(stagedSha, StringComparison.OrdinalIgnoreCase))
+                    {
+                        throw new InvalidDataException($"Post-activation SHA-256 mismatch for {rel}.");
+                    }
+                }
+
+                var installedExe = GameLaunchService.ResolveModernClientExecutable(profileDir);
+                if (string.IsNullOrWhiteSpace(installedExe) ||
+                    (!File.Exists(Path.Combine(profileDir, "VanaCore.Core.dll")) &&
+                     !File.Exists(Path.Combine(profileDir, "SoulspireClient.Core.dll"))))
+                {
+                    throw new InvalidOperationException(
+                        $"Modern ({package.Profile}) package activated cleanly, but VanaCore.exe or VanaCore.Core.dll was not found. Rolled back.");
+                }
+
+                var newState = new InstalledModernClientState
+                {
+                    Profile = package.Profile,
+                    Version = package.Version,
+                    Tag = package.Tag,
+                    CommitSha = package.CommitSha,
+                    PackageSha256 = integrity.ComputedSha256,
+                    InstalledUtc = DateTimeOffset.UtcNow,
+                    ManagedFiles = new Dictionary<string, string>(stagedHashes, StringComparer.OrdinalIgnoreCase)
+                };
+                var stateTempPath = Path.Combine(profileDir, StateFileName + ".tmp");
+                File.WriteAllText(stateTempPath, JsonSerializer.Serialize(newState, JsonOptions), new UTF8Encoding(false));
+                File.Move(stateTempPath, Path.Combine(profileDir, StateFileName), overwrite: true);
+
+                if (File.Exists(pendingPath))
+                {
+                    File.Delete(pendingPath);
+                }
+
+                progress?.Report(new SyncProgress
+                {
+                    Message = $"Modern ({package.Profile}) {package.Tag} verified and installed.",
+                    Percent = 100
+                });
+
+                return new ModernInstallResult(true, false, profileDir, installedExe, newState);
             }
             catch
             {
                 ModernClientConfigGenerator.RestoreRollbackSnapshot(profileDir);
                 throw;
             }
-
-            var installedExe = GameLaunchService.ResolveModernClientExecutable(profileDir);
-            if (string.IsNullOrWhiteSpace(installedExe) ||
-                (!File.Exists(Path.Combine(profileDir, "VanaCore.Core.dll")) &&
-                 !File.Exists(Path.Combine(profileDir, "SoulspireClient.Core.dll"))))
-            {
-                ModernClientConfigGenerator.RestoreRollbackSnapshot(profileDir);
-                throw new InvalidOperationException(
-                    $"Modern ({package.Profile}) package extracted cleanly, but VanaCore.exe or VanaCore.Core.dll was not found. Rolled back.");
-            }
-
-            var newState = new InstalledModernClientState
-            {
-                Profile = package.Profile,
-                Version = package.Version,
-                Tag = package.Tag,
-                CommitSha = package.CommitSha,
-                PackageSha256 = integrity.ComputedSha256,
-                InstalledUtc = DateTimeOffset.UtcNow
-            };
-            File.WriteAllText(
-                Path.Combine(profileDir, StateFileName),
-                JsonSerializer.Serialize(newState, JsonOptions),
-                new UTF8Encoding(false));
-
-            progress?.Report(new SyncProgress
-            {
-                Message = $"Modern ({package.Profile}) {package.Tag} verified and installed.",
-                Percent = 100
-            });
-
-            return new ModernInstallResult(true, false, profileDir, installedExe, newState);
         }
         finally
         {
@@ -274,7 +403,76 @@ public sealed class ModernClientInstallService
             {
                 try { File.Delete(tempZip); } catch { /* ignore cleanup errors */ }
             }
+            if (Directory.Exists(stagingDir))
+            {
+                try { Directory.Delete(stagingDir, recursive: true); } catch { /* ignore cleanup errors */ }
+            }
         }
+    }
+
+    public static Dictionary<string, string> VerifyAndHashStagedPayload(string stagingDir, string profile)
+    {
+        if (GameLaunchService.ResolveModernClientExecutable(stagingDir) is null ||
+            (!File.Exists(Path.Combine(stagingDir, "VanaCore.Core.dll")) &&
+             !File.Exists(Path.Combine(stagingDir, "SoulspireClient.Core.dll"))))
+        {
+            throw new InvalidOperationException(
+                $"Staged Modern ({profile}) payload missing VanaCore.exe or VanaCore.Core.dll.");
+        }
+
+        if (File.Exists(Path.Combine(stagingDir, "dlss", "nvngx_dlssnr.dll")))
+        {
+            throw new InvalidDataException("Staged payload contains forbidden nvngx_dlssnr.dll.");
+        }
+
+        if (Directory.Exists(Path.Combine(stagingDir, "addons", "vanacore", "libs", "gamedata")))
+        {
+            throw new InvalidDataException("Staged payload contains un-cleared addons/vanacore/libs/gamedata directory.");
+        }
+
+        var stagedHashes = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var abs in Directory.GetFiles(stagingDir, "*", SearchOption.AllDirectories))
+        {
+            var rel = ModernClientConfigGenerator.NormalizeRelativePath(Path.GetRelativePath(stagingDir, abs));
+            stagedHashes[rel] = ModernClientConfigGenerator.ComputeFileSha256(abs);
+        }
+
+        var sumsPath = Path.Combine(stagingDir, "SHA256SUMS.txt");
+        if (File.Exists(sumsPath))
+        {
+            var verifiedCount = 0;
+            foreach (var rawLine in File.ReadAllLines(sumsPath, Encoding.UTF8))
+            {
+                if (string.IsNullOrWhiteSpace(rawLine))
+                {
+                    continue;
+                }
+                if (!ModernClientConfigGenerator.TryParseSha256SumLine(rawLine, out var rel, out var expectedFileSha))
+                {
+                    throw new InvalidDataException($"Malformed entry in staged SHA256SUMS.txt: {rawLine.Trim()}");
+                }
+                if (rel.Equals("SHA256SUMS.txt", StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+                if (!stagedHashes.TryGetValue(rel, out var actualFileSha))
+                {
+                    throw new InvalidDataException($"Staged payload missing file listed in SHA256SUMS.txt: {rel}");
+                }
+                if (!actualFileSha.Equals(expectedFileSha, StringComparison.OrdinalIgnoreCase))
+                {
+                    throw new InvalidDataException(
+                        $"Staged payload SHA-256 mismatch for {rel}: expected {expectedFileSha}, got {actualFileSha}");
+                }
+                verifiedCount++;
+            }
+            if (verifiedCount == 0)
+            {
+                throw new InvalidDataException("Staged SHA256SUMS.txt contained zero verifiable file entries.");
+            }
+        }
+
+        return stagedHashes;
     }
 
     /// <summary>

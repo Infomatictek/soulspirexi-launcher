@@ -16,8 +16,9 @@ assert(unloaded:evaluate({
 
 -- 2. Load authoritative registry-generated plugins/ashita4/data/soul-weapon-config.json.
 local config_path = '../../../plugins/ashita4/data/soul-weapon-config.json'
-local tmp_cal = '/tmp/soulspire_weapon_calibration_test.json'
-local tmp_exp = '/tmp/soulspire_weapon_export_test.json'
+local tmp_base = ((os.getenv('TEMP') or os.getenv('TMP') or '/tmp'):gsub('\\', '/'):gsub('/+$', ''))
+local tmp_cal = tmp_base .. '/soulspire_weapon_calibration_test.json'
+local tmp_exp = tmp_base .. '/soulspire_weapon_export_test.json'
 local native_reloads = 0
 local mgr = WP.new(config_path, tmp_cal, function()
     native_reloads = native_reloads + 1

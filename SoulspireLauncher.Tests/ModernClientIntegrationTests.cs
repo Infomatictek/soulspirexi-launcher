@@ -685,6 +685,186 @@ public sealed class ModernClientIntegrationTests
         }
     }
 
+    [Fact]
+    public async Task ModernClientInstallService_TransactionalUpgradeRollbackAndInterruptedRecovery_ByteForByteExact()
+    {
+        var root = Path.Combine(Path.GetTempPath(), "sxi-modern-txn-" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            var profileDir = Path.Combine(root, "ModernClient", "native");
+            Directory.CreateDirectory(Path.Combine(profileDir, "login"));
+            File.WriteAllText(Path.Combine(profileDir, "vanacore.user123.ini"), "[server]\nuser=Tester\n");
+            File.WriteAllText(Path.Combine(profileDir, "login", "servers.ini"), "[servers]\nplay.soulspirexi.com:54231=SHA256:abc\n");
+            var userIniBefore = ModernClientConfigGenerator.ComputeFileSha256(Path.Combine(profileDir, "vanacore.user123.ini"));
+            var serversIniBefore = ModernClientConfigGenerator.ComputeFileSha256(Path.Combine(profileDir, "login", "servers.ini"));
+
+            // 1. Baseline v1 payload (has VanaCore.exe, VanaCore.Core.dll, baseline-only.txt, SHA256SUMS.txt; NO LuaCore.dll)
+            var v1Files = new Dictionary<string, string>(StringComparer.Ordinal)
+            {
+                ["VanaCore.exe"] = "v1-exe-binary",
+                ["VanaCore.Core.dll"] = "v1-core-dll",
+                ["baseline-only.txt"] = "v1-legacy-file",
+                ["addons/vanacore/vana/data.lua"] = "-- v1 vana data",
+                ["build-provenance.json"] = "{\"version\":\"0.9.9-soulspire-native.35\"}",
+            };
+            var v1Zip = BuildModernZipWithSums(v1Files);
+            var v1ZipSha = Convert.ToHexString(SHA256.HashData(v1Zip)).ToLowerInvariant();
+
+            // 2. Candidate v2 payload (modifies core binaries, drops baseline-only.txt, ADDS LuaCore.dll + nested v2 file)
+            var v2Files = new Dictionary<string, string>(StringComparer.Ordinal)
+            {
+                ["VanaCore.exe"] = "v2-exe-0.9.47",
+                ["VanaCore.Core.dll"] = "v2-core-0.9.47",
+                ["LuaCore.dll"] = "v2-luacore-0.9.47",
+                ["addons/vanacore/vana/data.lua"] = "-- v2 vana data",
+                ["addons/vanacore/new047/helper.lua"] = "-- added in 0.9.47",
+                ["build-provenance.json"] = "{\"version\":\"0.9.47\"}",
+            };
+            var v2Zip = BuildModernZipWithSums(v2Files);
+            var v2ZipSha = Convert.ToHexString(SHA256.HashData(v2Zip)).ToLowerInvariant();
+
+            // 3. Tampered inner file payload (outer ZIP SHA-256 valid, inner SHA256SUMS.txt mismatch)
+            var tamperedV2Zip = BuildModernZipWithSums(v2Files, corruptEntryInSums: "LuaCore.dll");
+            var tamperedZipSha = Convert.ToHexString(SHA256.HashData(tamperedV2Zip)).ToLowerInvariant();
+
+            byte[] activeBytes = v1Zip;
+            using var handler = new StubHttpHandler(_ => new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new ByteArrayContent(activeBytes)
+            });
+            using var http = new HttpClient(handler);
+            var installer = new ModernClientInstallService(http);
+
+            var v1Pkg = new ManifestModernClientPackage
+            {
+                Profile = "native",
+                Version = "0.9.9",
+                Tag = "v0.9.9-soulspire-native.35",
+                CommitSha = "3692013d9a",
+                PackageUrl = "https://github.com/Infomatictek/soulspirexi-client/releases/download/v0.9.9-soulspire-native.35/v1.zip",
+                PackageSha256 = v1ZipSha,
+                PackageSize = v1Zip.Length,
+                ExperimentalEligible = true
+            };
+
+            // Clean install succeeds and records full managed inventory
+            var r1 = await installer.EnsureInstalledAsync(profileDir, v1Pkg);
+            Assert.True(r1.Downloaded);
+            Assert.True(File.Exists(Path.Combine(profileDir, "baseline-only.txt")));
+            Assert.False(File.Exists(Path.Combine(profileDir, ModernClientInstallService.PendingTransactionFileName)));
+
+            var baselineChecksums = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var rel in v1Files.Keys.Append("SHA256SUMS.txt"))
+            {
+                baselineChecksums[rel] = ModernClientConfigGenerator.ComputeFileSha256(
+                    Path.Combine(profileDir, rel.Replace('/', Path.DirectorySeparatorChar)));
+            }
+
+            // Inner SHA256SUMS.txt mismatch MUST fail closed in staging without touching live v1 files
+            activeBytes = tamperedV2Zip;
+            var tamperedPkg = new ManifestModernClientPackage
+            {
+                Profile = "native",
+                Version = "0.9.47",
+                Tag = "v0.9.47-cand",
+                CommitSha = "e4fa13013b",
+                PackageUrl = "https://github.com/Infomatictek/soulspirexi-client/releases/download/v0.9.47-cand/v2.zip",
+                PackageSha256 = tamperedZipSha,
+                PackageSize = tamperedV2Zip.Length,
+                ExperimentalEligible = true
+            };
+            await Assert.ThrowsAsync<InvalidDataException>(() => installer.EnsureInstalledAsync(profileDir, tamperedPkg));
+            Assert.False(File.Exists(Path.Combine(profileDir, "LuaCore.dll")));
+            Assert.Equal(baselineChecksums["VanaCore.exe"], ModernClientConfigGenerator.ComputeFileSha256(Path.Combine(profileDir, "VanaCore.exe")));
+
+            // Valid v2 upgrade succeeds
+            activeBytes = v2Zip;
+            var v2Pkg = new ManifestModernClientPackage
+            {
+                Profile = "native",
+                Version = "0.9.47",
+                Tag = "v0.9.47-cand",
+                CommitSha = "8c14f6ff1e",
+                PackageUrl = "https://github.com/Infomatictek/soulspirexi-client/releases/download/v0.9.47-cand/v2.zip",
+                PackageSha256 = v2ZipSha,
+                PackageSize = v2Zip.Length,
+                ExperimentalEligible = true
+            };
+            var r2 = await installer.EnsureInstalledAsync(profileDir, v2Pkg);
+            Assert.True(r2.Downloaded);
+            Assert.True(File.Exists(Path.Combine(profileDir, "LuaCore.dll")));
+            Assert.False(File.Exists(Path.Combine(profileDir, "baseline-only.txt")));
+
+            // Explicit rollback restores EVERY baseline file byte-for-byte, removes LuaCore.dll + candidate-only files,
+            // and preserves user configs untouched
+            ModernClientConfigGenerator.RestoreRollbackSnapshot(profileDir);
+            Assert.False(File.Exists(Path.Combine(profileDir, "LuaCore.dll")));
+            Assert.False(File.Exists(Path.Combine(profileDir, "addons", "vanacore", "new047", "helper.lua")));
+            foreach (var (rel, expectedSha) in baselineChecksums)
+            {
+                var p = Path.Combine(profileDir, rel.Replace('/', Path.DirectorySeparatorChar));
+                Assert.True(File.Exists(p), $"Restored baseline file missing: {rel}");
+                Assert.Equal(expectedSha, ModernClientConfigGenerator.ComputeFileSha256(p));
+            }
+            Assert.Equal(userIniBefore, ModernClientConfigGenerator.ComputeFileSha256(Path.Combine(profileDir, "vanacore.user123.ini")));
+            Assert.Equal(serversIniBefore, ModernClientConfigGenerator.ComputeFileSha256(Path.Combine(profileDir, "login", "servers.ini")));
+            Assert.Equal("v0.9.9-soulspire-native.35", ModernClientInstallService.LoadState(profileDir)?.Tag);
+
+            // Simulate an interrupted upgrade crash (mixed files + leftover LuaCore.dll + .txn-pending.json):
+            // automatic recovery restores v1 byte-for-byte cleanly before declaring state up to date.
+            ModernClientConfigGenerator.CreateRollbackSnapshot(profileDir, v2Files.Keys.Append("SHA256SUMS.txt"));
+            File.WriteAllText(Path.Combine(profileDir, "LuaCore.dll"), "mixed-crash-luacore");
+            File.WriteAllText(Path.Combine(profileDir, "VanaCore.exe"), "mixed-crash-exe");
+            File.WriteAllText(
+                Path.Combine(profileDir, ModernClientInstallService.PendingTransactionFileName),
+                "{\"operation\":\"install\",\"candidateFiles\":[\"LuaCore.dll\",\"VanaCore.exe\"]}");
+
+            Assert.False(ModernClientInstallService.IsUpToDate(profileDir, v1Pkg));
+            activeBytes = v1Zip;
+            var rRecovered = await installer.EnsureInstalledAsync(profileDir, v1Pkg);
+            Assert.False(rRecovered.Downloaded);
+            Assert.True(rRecovered.UpToDate);
+            Assert.False(File.Exists(Path.Combine(profileDir, "LuaCore.dll")));
+            foreach (var (rel, expectedSha) in baselineChecksums)
+            {
+                var p = Path.Combine(profileDir, rel.Replace('/', Path.DirectorySeparatorChar));
+                Assert.Equal(expectedSha, ModernClientConfigGenerator.ComputeFileSha256(p));
+            }
+        }
+        finally
+        {
+            if (Directory.Exists(root))
+            {
+                Directory.Delete(root, recursive: true);
+            }
+        }
+    }
+
+    private static byte[] BuildModernZipWithSums(Dictionary<string, string> files, string? corruptEntryInSums = null)
+    {
+        var sumLines = new List<string>();
+        foreach (var (rel, body) in files.OrderBy(kv => kv.Key, StringComparer.Ordinal))
+        {
+            var sha = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(body))).ToLowerInvariant();
+            if (corruptEntryInSums is not null && rel.Equals(corruptEntryInSums, StringComparison.OrdinalIgnoreCase))
+            {
+                sha = new string('0', 64);
+            }
+            sumLines.Add($"{sha}  {rel}");
+        }
+
+        using var ms = new MemoryStream();
+        using (var zip = new ZipArchive(ms, ZipArchiveMode.Create, leaveOpen: true))
+        {
+            foreach (var (rel, body) in files)
+            {
+                WriteEntry(zip, "VanaCore/" + rel, body);
+            }
+            WriteEntry(zip, "VanaCore/SHA256SUMS.txt", string.Join("\n", sumLines) + "\n");
+        }
+        return ms.ToArray();
+    }
+
     private static byte[] BuildStubModernZipBytes(string exeBody, string coreBody)
     {
         using var ms = new MemoryStream();

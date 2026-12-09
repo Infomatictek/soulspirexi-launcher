@@ -1,6 +1,8 @@
 using System.IO;
 using System.Security.Cryptography;
 using System.Text;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using SoulspireLauncher.Models;
 
 namespace SoulspireLauncher.Services;
@@ -15,6 +17,95 @@ public sealed class ModernClientConfigGenerator
     public const string DefaultIniFileName = "vanacore.ini";
     public const string BootScriptRelativePath = @"scripts\boot.txt";
     public const string RollbackFolderName = ".rollback";
+    public const string RollbackFilesFolderName = "files";
+    public const string RollbackSnapshotFileName = "snapshot.json";
+    public const string RollbackBaselineStateFileName = "baseline-state.json";
+
+    public sealed class RollbackSnapshotMetadata
+    {
+        [JsonPropertyName("baselineState")]
+        public InstalledModernClientState? BaselineState { get; set; }
+
+        [JsonPropertyName("baselineFiles")]
+        public Dictionary<string, string> BaselineFiles { get; set; } = new(StringComparer.OrdinalIgnoreCase);
+
+        [JsonPropertyName("candidateFiles")]
+        public List<string> CandidateFiles { get; set; } = new();
+
+        [JsonPropertyName("createdUtc")]
+        public DateTimeOffset CreatedUtc { get; set; } = DateTimeOffset.UtcNow;
+    }
+
+    public sealed class PendingTransactionMetadata
+    {
+        [JsonPropertyName("operation")]
+        public string Operation { get; set; } = "upgrade";
+
+        [JsonPropertyName("candidateFiles")]
+        public List<string> CandidateFiles { get; set; } = new();
+
+        [JsonPropertyName("createdUtc")]
+        public DateTimeOffset CreatedUtc { get; set; } = DateTimeOffset.UtcNow;
+    }
+
+    private static readonly JsonSerializerOptions RollbackJsonOptions = new()
+    {
+        WriteIndented = true,
+        PropertyNameCaseInsensitive = true
+    };
+
+    public static string NormalizeRelativePath(string relPath) =>
+        relPath.Replace('\\', '/').Trim().TrimStart('/');
+
+    public static bool IsUserOwnedProfileFile(string normalizedRelPath)
+    {
+        var norm = NormalizeRelativePath(normalizedRelPath);
+        if (string.IsNullOrWhiteSpace(norm))
+        {
+            return true;
+        }
+
+        var lower = norm.ToLowerInvariant();
+        if (lower.StartsWith(".rollback/", StringComparison.Ordinal) ||
+            lower.StartsWith(".stage-", StringComparison.Ordinal) ||
+            lower.Equals(RollbackFolderName, StringComparison.Ordinal) ||
+            lower.Equals(ModernClientInstallService.StateFileName, StringComparison.Ordinal) ||
+            lower.Equals(ModernClientInstallService.PendingTransactionFileName, StringComparison.Ordinal) ||
+            lower.StartsWith("login/", StringComparison.Ordinal) ||
+            lower.StartsWith("logs/", StringComparison.Ordinal) ||
+            lower.StartsWith("screenshots/", StringComparison.Ordinal))
+        {
+            return true;
+        }
+
+        if (!lower.Contains('/', StringComparison.Ordinal) &&
+            (lower.Equals("vanacore.ini", StringComparison.Ordinal) ||
+             (lower.StartsWith("vanacore.", StringComparison.Ordinal) &&
+              lower.EndsWith(".ini", StringComparison.Ordinal) &&
+              !lower.Equals("vanacore.example.ini", StringComparison.Ordinal) &&
+              !lower.Equals("vanacore.soulspire-minimal.ini", StringComparison.Ordinal))))
+        {
+            return true;
+        }
+
+        return false;
+    }
+
+    private static bool IsLauncherSyncedOverlayPath(string normalizedRelPath)
+    {
+        var lower = NormalizeRelativePath(normalizedRelPath).ToLowerInvariant();
+        return lower.StartsWith("pivot/", StringComparison.Ordinal) ||
+               lower.StartsWith("data/", StringComparison.Ordinal) ||
+               lower.StartsWith("plugins/ashita/", StringComparison.Ordinal) ||
+               lower.StartsWith("addons/ashita/", StringComparison.Ordinal) ||
+               lower.StartsWith("addons/vanacore/soulspire_core/", StringComparison.Ordinal);
+    }
+
+    public static string ComputeFileSha256(string path)
+    {
+        using var stream = File.OpenRead(path);
+        return Convert.ToHexString(SHA256.HashData(stream)).ToLowerInvariant();
+    }
 
     public static bool IsModernEngine(ClientEngineMode mode) =>
         mode is ClientEngineMode.ModernBaseline or ClientEngineMode.ModernCompat or ClientEngineMode.ModernNative;
@@ -401,10 +492,14 @@ public sealed class ModernClientConfigGenerator
     }
 
     /// <summary>
-    /// Snapshots existing ModernClient executables/DLLs to .rollback\ before updates
-    /// so players can roll back cleanly without touching Classic Ashita v4.
+    /// Snapshots ALL baseline managed files in modernProfileDir (plus any overlapping files targeted
+    /// by incomingManagedRelativePaths) into .rollback/files/ with SHA-256 verification metadata,
+    /// while preserving user-owned configs and login records untouched.
     /// </summary>
-    public static int CreateRollbackSnapshot(string modernProfileDir)
+    public static int CreateRollbackSnapshot(string modernProfileDir) =>
+        CreateRollbackSnapshot(modernProfileDir, null);
+
+    public static int CreateRollbackSnapshot(string modernProfileDir, IEnumerable<string>? incomingManagedRelativePaths)
     {
         if (string.IsNullOrWhiteSpace(modernProfileDir) || !Directory.Exists(modernProfileDir))
         {
@@ -412,40 +507,310 @@ public sealed class ModernClientConfigGenerator
         }
 
         var rollbackDir = Path.Combine(modernProfileDir, RollbackFolderName);
+        var rollbackFilesDir = Path.Combine(rollbackDir, RollbackFilesFolderName);
         if (Directory.Exists(rollbackDir))
         {
             Directory.Delete(rollbackDir, recursive: true);
         }
         Directory.CreateDirectory(rollbackDir);
+        Directory.CreateDirectory(rollbackFilesDir);
 
-        var copied = 0;
-        foreach (var name in new[] { "SoulspireClient.exe", "VanaCore.exe", "SoulspireClient.Core.dll", "VanaCore.Core.dll", "build-provenance.json" })
+        var candidateSet = new HashSet<string>(
+            (incomingManagedRelativePaths ?? Enumerable.Empty<string>())
+                .Select(NormalizeRelativePath)
+                .Where(p => !string.IsNullOrEmpty(p) && !IsUserOwnedProfileFile(p)),
+            StringComparer.OrdinalIgnoreCase);
+
+        var baselineState = ModernClientInstallService.LoadState(modernProfileDir);
+        var statePath = Path.Combine(modernProfileDir, ModernClientInstallService.StateFileName);
+        if (File.Exists(statePath))
         {
-            var src = Path.Combine(modernProfileDir, name);
-            if (File.Exists(src))
+            File.Copy(statePath, Path.Combine(rollbackDir, RollbackBaselineStateFileName), overwrite: true);
+        }
+
+        var baselinePaths = new SortedSet<string>(StringComparer.OrdinalIgnoreCase);
+        if (baselineState?.ManagedFiles is { Count: > 0 })
+        {
+            foreach (var rel in baselineState.ManagedFiles.Keys)
             {
-                File.Copy(src, Path.Combine(rollbackDir, name), overwrite: true);
-                copied++;
+                var norm = NormalizeRelativePath(rel);
+                if (!IsUserOwnedProfileFile(norm) && File.Exists(Path.Combine(modernProfileDir, norm.Replace('/', Path.DirectorySeparatorChar))))
+                {
+                    baselinePaths.Add(norm);
+                }
             }
         }
+        else
+        {
+            var sumsPath = Path.Combine(modernProfileDir, "SHA256SUMS.txt");
+            if (File.Exists(sumsPath))
+            {
+                foreach (var rawLine in File.ReadAllLines(sumsPath, Encoding.UTF8))
+                {
+                    if (TryParseSha256SumLine(rawLine, out var sumRel, out _) &&
+                        !IsUserOwnedProfileFile(sumRel) &&
+                        File.Exists(Path.Combine(modernProfileDir, sumRel.Replace('/', Path.DirectorySeparatorChar))))
+                    {
+                        baselinePaths.Add(sumRel);
+                    }
+                }
+                baselinePaths.Add("SHA256SUMS.txt");
+            }
+            else
+            {
+                foreach (var abs in Directory.GetFiles(modernProfileDir, "*", SearchOption.AllDirectories))
+                {
+                    var norm = NormalizeRelativePath(Path.GetRelativePath(modernProfileDir, abs));
+                    if (IsUserOwnedProfileFile(norm) || IsLauncherSyncedOverlayPath(norm))
+                    {
+                        continue;
+                    }
+                    baselinePaths.Add(norm);
+                }
+            }
+        }
+
+        foreach (var cand in candidateSet)
+        {
+            var existing = Path.Combine(modernProfileDir, cand.Replace('/', Path.DirectorySeparatorChar));
+            if (!IsUserOwnedProfileFile(cand) && File.Exists(existing))
+            {
+                baselinePaths.Add(cand);
+            }
+        }
+
+        var snapshot = new RollbackSnapshotMetadata
+        {
+            BaselineState = baselineState,
+            CandidateFiles = candidateSet.OrderBy(p => p, StringComparer.OrdinalIgnoreCase).ToList(),
+            CreatedUtc = DateTimeOffset.UtcNow
+        };
+
+        var copied = 0;
+        foreach (var rel in baselinePaths)
+        {
+            var src = Path.Combine(modernProfileDir, rel.Replace('/', Path.DirectorySeparatorChar));
+            if (!File.Exists(src))
+            {
+                continue;
+            }
+
+            var dest = Path.Combine(rollbackFilesDir, rel.Replace('/', Path.DirectorySeparatorChar));
+            Directory.CreateDirectory(Path.GetDirectoryName(dest)!);
+            File.Copy(src, dest, overwrite: true);
+            snapshot.BaselineFiles[rel] = ComputeFileSha256(dest);
+            copied++;
+        }
+
+        File.WriteAllText(
+            Path.Combine(rollbackDir, RollbackSnapshotFileName),
+            JsonSerializer.Serialize(snapshot, RollbackJsonOptions),
+            new UTF8Encoding(false));
+
         return copied;
+    }
+
+    public static bool TryParseSha256SumLine(string line, out string relativePath, out string sha256)
+    {
+        relativePath = string.Empty;
+        sha256 = string.Empty;
+        if (string.IsNullOrWhiteSpace(line))
+        {
+            return false;
+        }
+
+        var trimmed = line.Trim();
+        var sep = trimmed.IndexOfAny(new[] { ' ', '\t' });
+        if (sep != 64)
+        {
+            return false;
+        }
+
+        var hex = trimmed[..64].ToLowerInvariant();
+        if (!hex.All(Uri.IsHexDigit))
+        {
+            return false;
+        }
+
+        var rest = trimmed[64..].TrimStart(' ', '\t', '*');
+        if (string.IsNullOrWhiteSpace(rest))
+        {
+            return false;
+        }
+
+        var norm = NormalizeRelativePath(rest);
+        if (norm.StartsWith("../", StringComparison.Ordinal) || norm.Contains("/../", StringComparison.Ordinal))
+        {
+            return false;
+        }
+
+        relativePath = norm;
+        sha256 = hex;
+        return true;
     }
 
     public static int RestoreRollbackSnapshot(string modernProfileDir)
     {
+        if (string.IsNullOrWhiteSpace(modernProfileDir) || !Directory.Exists(modernProfileDir))
+        {
+            return 0;
+        }
+
         var rollbackDir = Path.Combine(modernProfileDir, RollbackFolderName);
         if (!Directory.Exists(rollbackDir))
         {
             return 0;
         }
 
-        var restored = 0;
-        foreach (var file in Directory.GetFiles(rollbackDir))
+        var snapshotPath = Path.Combine(rollbackDir, RollbackSnapshotFileName);
+        if (!File.Exists(snapshotPath))
         {
-            var dest = Path.Combine(modernProfileDir, Path.GetFileName(file));
-            File.Copy(file, dest, overwrite: true);
+            // Legacy flat-file rollback compatibility
+            var legacyRestored = 0;
+            foreach (var file in Directory.GetFiles(rollbackDir))
+            {
+                var name = Path.GetFileName(file);
+                if (name.Equals(RollbackBaselineStateFileName, StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+                File.Copy(file, Path.Combine(modernProfileDir, name), overwrite: true);
+                legacyRestored++;
+            }
+            return legacyRestored;
+        }
+
+        var snapshot = JsonSerializer.Deserialize<RollbackSnapshotMetadata>(
+            File.ReadAllText(snapshotPath, Encoding.UTF8), RollbackJsonOptions)
+            ?? throw new InvalidDataException("Rollback snapshot metadata is corrupt.");
+
+        var pendingPath = Path.Combine(modernProfileDir, ModernClientInstallService.PendingTransactionFileName);
+        PendingTransactionMetadata? pending = null;
+        if (File.Exists(pendingPath))
+        {
+            try
+            {
+                pending = JsonSerializer.Deserialize<PendingTransactionMetadata>(
+                    File.ReadAllText(pendingPath, Encoding.UTF8), RollbackJsonOptions);
+            }
+            catch
+            {
+                pending = null;
+            }
+        }
+
+        var currentState = ModernClientInstallService.LoadState(modernProfileDir);
+        var toRemove = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var p in snapshot.CandidateFiles)
+        {
+            toRemove.Add(NormalizeRelativePath(p));
+        }
+        if (pending?.CandidateFiles is not null)
+        {
+            foreach (var p in pending.CandidateFiles)
+            {
+                toRemove.Add(NormalizeRelativePath(p));
+            }
+        }
+        if (currentState?.ManagedFiles is not null)
+        {
+            foreach (var p in currentState.ManagedFiles.Keys)
+            {
+                toRemove.Add(NormalizeRelativePath(p));
+            }
+        }
+
+        var rollbackFilesDir = Path.Combine(rollbackDir, RollbackFilesFolderName);
+        var fullProfileRoot = Path.GetFullPath(modernProfileDir).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar)
+            + Path.DirectorySeparatorChar;
+
+        foreach (var rel in toRemove)
+        {
+            if (IsUserOwnedProfileFile(rel) || snapshot.BaselineFiles.ContainsKey(rel))
+            {
+                continue;
+            }
+
+            var target = Path.GetFullPath(Path.Combine(modernProfileDir, rel.Replace('/', Path.DirectorySeparatorChar)));
+            if (!target.StartsWith(fullProfileRoot, StringComparison.OrdinalIgnoreCase))
+            {
+                continue;
+            }
+
+            if (File.Exists(target))
+            {
+                File.Delete(target);
+                PruneEmptyParentDirectories(Path.GetDirectoryName(target), modernProfileDir);
+            }
+        }
+
+        var restored = 0;
+        foreach (var (rel, expectedSha) in snapshot.BaselineFiles)
+        {
+            var norm = NormalizeRelativePath(rel);
+            var backupPath = Path.Combine(rollbackFilesDir, norm.Replace('/', Path.DirectorySeparatorChar));
+            if (!File.Exists(backupPath))
+            {
+                throw new InvalidDataException($"Rollback snapshot missing backup file: {norm}");
+            }
+
+            var destPath = Path.GetFullPath(Path.Combine(modernProfileDir, norm.Replace('/', Path.DirectorySeparatorChar)));
+            if (!destPath.StartsWith(fullProfileRoot, StringComparison.OrdinalIgnoreCase))
+            {
+                throw new InvalidDataException($"Unsafe rollback destination path: {norm}");
+            }
+
+            Directory.CreateDirectory(Path.GetDirectoryName(destPath)!);
+            File.Copy(backupPath, destPath, overwrite: true);
+            var actualSha = ComputeFileSha256(destPath);
+            if (!string.IsNullOrEmpty(expectedSha) && !actualSha.Equals(expectedSha, StringComparison.OrdinalIgnoreCase))
+            {
+                throw new InvalidDataException($"Rollback verification failed for {norm}: SHA-256 mismatch.");
+            }
             restored++;
         }
+
+        var liveStatePath = Path.Combine(modernProfileDir, ModernClientInstallService.StateFileName);
+        var backupStatePath = Path.Combine(rollbackDir, RollbackBaselineStateFileName);
+        if (File.Exists(backupStatePath))
+        {
+            File.Copy(backupStatePath, liveStatePath, overwrite: true);
+        }
+        else if (snapshot.BaselineState is null && File.Exists(liveStatePath))
+        {
+            File.Delete(liveStatePath);
+        }
+
+        if (File.Exists(pendingPath))
+        {
+            File.Delete(pendingPath);
+        }
+        foreach (var stageDir in Directory.GetDirectories(modernProfileDir, ".stage-*"))
+        {
+            try { Directory.Delete(stageDir, recursive: true); } catch { /* ignore */ }
+        }
+
         return restored;
+    }
+
+    private static void PruneEmptyParentDirectories(string? dirPath, string stopRootDir)
+    {
+        var stopFull = Path.GetFullPath(stopRootDir).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+        var cur = dirPath;
+        while (!string.IsNullOrWhiteSpace(cur))
+        {
+            var curFull = Path.GetFullPath(cur).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+            if (curFull.Equals(stopFull, StringComparison.OrdinalIgnoreCase) ||
+                !curFull.StartsWith(stopFull + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
+            {
+                break;
+            }
+            if (!Directory.Exists(curFull) || Directory.EnumerateFileSystemEntries(curFull).Any())
+            {
+                break;
+            }
+            Directory.Delete(curFull, recursive: false);
+            cur = Path.GetDirectoryName(curFull);
+        }
     }
 }

@@ -11,7 +11,7 @@
     "notes": "Requires independent Warrior status markers and display slots 640 through 660."
   },
   "serverName": "SoulspireXI",
-  "tagline": "Faerie Companions (Eos & Titania) • Job Specs • 4-Tier Weaponskill Talent Trees",
+  "tagline": "Faerie Companions (Eos & Titania) \u2022 Job Specs \u2022 4-Tier Weaponskill Talent Trees",
   "defaultHost": "play.soulspirexi.com",
   "useHairpin": false,
   "ports": {
@@ -6233,8 +6233,8 @@
       "category": "addon",
       "sourcePath": "addons/ashita4/soulspire_core/tests/cache_and_sync_test.lua",
       "targetPath": "soulspire_core/tests/cache_and_sync_test.lua",
-      "sha256": "45c61c4c8149e0ff138cacd4e9113bc5132c969b4a29084ece29c26c87986fa2",
-      "size": 16637
+      "sha256": "d4d0e8620ee76e377d0a23384c0d269f7501f92eb8b5611af6d56cb886b6c6c4",
+      "size": 17109
     },
     {
       "category": "addon",
@@ -6261,15 +6261,15 @@
       "category": "addon",
       "sourcePath": "addons/ashita4/soulspire_core/tests/perf_diag_test.lua",
       "targetPath": "soulspire_core/tests/perf_diag_test.lua",
-      "sha256": "a6bee4dc3413b37a5f185cf5e4d77d402999b3a58687b639183b9499cf1df698",
-      "size": 7616
+      "sha256": "a5bc42e99303c53ca79efac6e566088db89302f09a00475772e286a391bdb8ad",
+      "size": 8088
     },
     {
       "category": "addon",
       "sourcePath": "addons/ashita4/soulspire_core/tests/soulspire_core_integration_test.lua",
       "targetPath": "soulspire_core/tests/soulspire_core_integration_test.lua",
-      "sha256": "5bb1c89264b881c956ba66f30c5ed96e39046d14984c8a5b1d139b911d0c2d19",
-      "size": 9356
+      "sha256": "ef86eeaa2aa87754000381575da0103ab4910d78ab304251b000fe4991e706e4",
+      "size": 9788
     },
     {
       "category": "addon",
@@ -6296,15 +6296,15 @@
       "category": "addon",
       "sourcePath": "addons/ashita4/soulspire_core/tests/weapon_presentation_test.lua",
       "targetPath": "soulspire_core/tests/weapon_presentation_test.lua",
-      "sha256": "4a5952a28a3fd7bbbc01f89128f9f8180256d4e55aa909e57d16660a8c9bd95c",
-      "size": 8055
+      "sha256": "8d869db6a17ca4f6ce746ef10ea863bc59237a407e89d915329b5d9616ef2e71",
+      "size": 8172
     },
     {
       "category": "addon",
       "sourcePath": "addons/ashita4/soulspire_core/tests/weapon_render_probe_test.lua",
       "targetPath": "soulspire_core/tests/weapon_render_probe_test.lua",
-      "sha256": "a7c20bccaf9d7826e965a05838aa4e8a9ad16755c8f39012b320b30a134864bc",
-      "size": 12133
+      "sha256": "01c6a5786726cabb0ca8d0a9f226d4bdb3c3f1e9202da7b10560c3ddcf2145db",
+      "size": 12618
     },
     {
       "category": "addon",
@@ -6632,8 +6632,8 @@
       "category": "addon",
       "sourcePath": "addons/ashita4/soulspire_soul_actions/tests/resource_audit_test.lua",
       "targetPath": "soulspire_soul_actions/tests/resource_audit_test.lua",
-      "sha256": "ce83b643b5cad0912445f6a98a9b059ae4fff0d681fbd8d807efcc67f611bac8",
-      "size": 1038
+      "sha256": "e19006fa1175c186b8f226dcf759c231a31f78be372df4ff6741670655004d1c",
+      "size": 1118
     },
     {
       "category": "addon",
@@ -10119,8 +10119,8 @@
       "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/tests/test_vanacore_entrypoint_lifecycle.lua",
       "targetPath": "vanacore/soulspire_core/tests/test_vanacore_entrypoint_lifecycle.lua",
-      "sha256": "db93bc6afeb0a8f97469e27f06c0b4d32fc51fe31a73de3af6c11180513c0724",
-      "size": 27456
+      "sha256": "f0345934b64ea37926deb143a7f88e0cdc9b2d7f1c0b8474d1547bde62686f89",
+      "size": 27597
     },
     {
       "category": "addon",

@@ -213,7 +213,10 @@ _G.vana = {
         register = function(opts)
             return { data = opts.defaults or {}, save = function() return true end }
         end,
-        folder = function() return '/tmp/soulspire_test_cfg' end,
+        folder = function()
+            local tmp_base = ((os.getenv('TEMP') or os.getenv('TMP') or '/tmp'):gsub('\\', '/'):gsub('/+$', ''))
+            return tmp_base .. '/soulspire_test_cfg'
+        end,
     },
     fs = {
         exists = function(p)

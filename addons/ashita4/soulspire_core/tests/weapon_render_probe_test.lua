@@ -161,8 +161,15 @@ do
     Probe.clear_snapshots()
 
     -- 4. Mandatory diagnostic provenance, unique report filenames, .soulspire-state.json parsing, and probe clear isolation.
-    local tmp_dir = '/tmp/soulspire_probe_prov_test'
-    os.execute('rm -rf ' .. tmp_dir .. ' && mkdir -p ' .. tmp_dir)
+    local is_win = package.config:sub(1, 1) == '\\'
+    local tmp_base = ((os.getenv('TEMP') or os.getenv('TMP') or '/tmp'):gsub('\\', '/'):gsub('/+$', ''))
+    local tmp_dir = tmp_base .. '/soulspire_probe_prov_test'
+    if is_win then
+        os.execute('rmdir /s /q "' .. tmp_dir:gsub('/', '\\') .. '" 2>nul')
+        os.execute('mkdir "' .. tmp_dir:gsub('/', '\\') .. '" 2>nul')
+    else
+        os.execute('rm -rf "' .. tmp_dir .. '" && mkdir -p "' .. tmp_dir .. '"')
+    end
     local sf = assert(io.open(tmp_dir .. '/.soulspire-state.json', 'wb'))
     sf:write('{"Channel":"testing","ManifestVersion":"2.2.0-testing.19","LastSyncedUtc":"2026-11-25T05:00:00Z"}')
     sf:close()
@@ -242,7 +249,11 @@ do
     })
     assert(ok_p3 == true and #rep_p3.provenance.capture_labels == 1 and rep_p3.provenance.capture_labels[1] == 'fresh_only',
         'after clear, captureLabels must contain ONLY the new label')
-    os.execute('rm -rf ' .. tmp_dir)
+    if is_win then
+        os.execute('rmdir /s /q "' .. tmp_dir:gsub('/', '\\') .. '" 2>nul')
+    else
+        os.execute('rm -rf "' .. tmp_dir .. '"')
+    end
     Probe.clear_snapshots()
 end
 

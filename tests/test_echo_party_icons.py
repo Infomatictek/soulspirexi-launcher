@@ -9,6 +9,8 @@ COMPANIONS_JSON = REPO_ROOT / "addons" / "vanacore" / "soulspire_core" / "data" 
 CRYSTALS_DIR = REPO_ROOT / "addons" / "vanacore" / "soulspire_core" / "assets" / "crystals"
 TESTING_MANIFEST = REPO_ROOT / "channels" / "testing" / "manifest.json"
 NEUTRAL_ICON = CRYSTALS_DIR / "echo_neutral.png"
+IDENTITIES_JSON = REPO_ROOT / "addons" / "vanacore" / "soulspire_core" / "data" / "soul-identities.json"
+STABLE_MANIFEST = REPO_ROOT / "manifest.json"
 
 
 def read_png_header(path: Path):
@@ -65,6 +67,40 @@ class EchoPartyIconsTest(unittest.TestCase):
         self.assertIn(target, by_target, "echo_neutral.png must be tracked in channels/testing/manifest.json")
         self.assertEqual(by_target[target].get("sha256"), sha)
         self.assertEqual(by_target[target].get("size"), size)
+
+    def test_all_66_soul_identities_map_via_job_branch_to_companions_and_manifests(self):
+        identities = json.loads(IDENTITIES_JSON.read_text(encoding="utf-8")).get("souls", [])
+        companions = json.loads(COMPANIONS_JSON.read_text(encoding="utf-8")).get("companions", [])
+        self.assertEqual(len(identities), 66)
+        self.assertEqual(len(companions), 66)
+
+        by_jb = {(int(c["jobId"]), int(c["branchId"])): c for c in companions}
+        self.assertEqual(len(by_jb), 66)
+
+        stable_targets = {
+            e.get("targetPath"): e
+            for e in json.loads(STABLE_MANIFEST.read_text(encoding="utf-8")).get("files", [])
+        }
+        testing_targets = {
+            e.get("targetPath"): e
+            for e in json.loads(TESTING_MANIFEST.read_text(encoding="utf-8")).get("files", [])
+        }
+
+        divergent_checked = {}
+        for s_entry in identities:
+            pair = (int(s_entry["jobId"]), int(s_entry["branch"]))
+            self.assertIn(pair, by_jb, f"Missing companion entry for {s_entry}")
+            icon_asset = by_jb[pair]["iconAsset"]
+            self.assertTrue((REPO_ROOT / "addons" / "vanacore" / "soulspire_core" / icon_asset).is_file())
+            target = f"vanacore/soulspire_core/{icon_asset}"
+            self.assertIn(target, testing_targets, f"Testing manifest missing {target}")
+            self.assertIn(target, stable_targets, f"Stable manifest missing {target}")
+            if s_entry["name"] in ("Stillwater", "Martyr", "Shinobi"):
+                divergent_checked[s_entry["name"]] = icon_asset
+
+        self.assertEqual(divergent_checked.get("Stillwater"), "assets/crystals/chiweaver.png")
+        self.assertEqual(divergent_checked.get("Martyr"), "assets/crystals/aegistemplar.png")
+        self.assertEqual(divergent_checked.get("Shinobi"), "assets/crystals/kurogane.png")
 
 
 if __name__ == "__main__":
