@@ -1,0 +1,528 @@
+{
+  "schemaVersion": 1,
+  "notes": "Explicit policy mapping Stable frozen base roots to Testing channel overlay files until Stable promotion.",
+  "baseRoots": [
+    "addons",
+    "dat-overlay",
+    "plugins/ashita4"
+  ],
+  "testingOverlayRoot": "channels/testing/payload",
+  "testingOverrides": {
+    "addons/ashita4/kazenoeye/assets/status_icons/640.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/ashita4/kazenoeye/assets/status_icons/641.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/ashita4/kazenoeye/assets/status_icons/642.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/ashita4/kazenoeye/assets/status_icons/643.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/ashita4/kazenoeye/assets/status_icons/644.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/ashita4/kazenoeye/assets/status_icons/645.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/ashita4/kazenoeye/assets/status_icons/646.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/ashita4/kazenoeye/assets/status_icons/647.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/ashita4/kazenoeye/assets/status_icons/648.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/ashita4/kazenoeye/assets/status_icons/649.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/ashita4/kazenoeye/assets/status_icons/650.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/ashita4/kazenoeye/assets/status_icons/651.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/ashita4/kazenoeye/assets/status_icons/652.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/ashita4/kazenoeye/assets/status_icons/653.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/ashita4/kazenoeye/assets/status_icons/654.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/ashita4/kazenoeye/assets/status_icons/655.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/ashita4/kazenoeye/assets/status_icons/656.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/ashita4/kazenoeye/assets/status_icons/657.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/ashita4/kazenoeye/assets/status_icons/658.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/ashita4/kazenoeye/assets/status_icons/659.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/ashita4/kazenoeye/assets/status_icons/660.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/ashita4/kazenoeye/status_catalog.lua": {
+      "kind": "stable_freeze_shadow",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/ashita4/soulspire_soul_actions/data/soul_actions.tsv": {
+      "kind": "stable_freeze_shadow",
+      "category": "warrior_native_menu_data",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior native menu/ability DATs and compiled action tables for Testing .51/.52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/ashita4/soulspire_soul_actions/data/visibility.tsv": {
+      "kind": "stable_freeze_shadow",
+      "category": "warrior_native_menu_data",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior native menu/ability DATs and compiled action tables for Testing .51/.52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/ashita4/soulspire_soulhud/assets/status_icons/640.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/ashita4/soulspire_soulhud/assets/status_icons/641.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/ashita4/soulspire_soulhud/assets/status_icons/642.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/ashita4/soulspire_soulhud/assets/status_icons/643.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/ashita4/soulspire_soulhud/assets/status_icons/644.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/ashita4/soulspire_soulhud/assets/status_icons/645.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/ashita4/soulspire_soulhud/assets/status_icons/646.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/ashita4/soulspire_soulhud/assets/status_icons/647.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/ashita4/soulspire_soulhud/assets/status_icons/648.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/ashita4/soulspire_soulhud/assets/status_icons/649.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/ashita4/soulspire_soulhud/assets/status_icons/650.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/ashita4/soulspire_soulhud/assets/status_icons/651.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/ashita4/soulspire_soulhud/assets/status_icons/652.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/ashita4/soulspire_soulhud/assets/status_icons/653.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/ashita4/soulspire_soulhud/assets/status_icons/654.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/ashita4/soulspire_soulhud/assets/status_icons/655.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/ashita4/soulspire_soulhud/assets/status_icons/656.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/ashita4/soulspire_soulhud/assets/status_icons/657.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/ashita4/soulspire_soulhud/assets/status_icons/658.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/ashita4/soulspire_soulhud/assets/status_icons/659.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/ashita4/soulspire_soulhud/assets/status_icons/660.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/ashita4/soulspire_soulhud/status_catalog.lua": {
+      "kind": "stable_freeze_shadow",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/vanacore/soulspire_core/assets/status_icons/640.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/vanacore/soulspire_core/assets/status_icons/641.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/vanacore/soulspire_core/assets/status_icons/642.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/vanacore/soulspire_core/assets/status_icons/643.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/vanacore/soulspire_core/assets/status_icons/644.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/vanacore/soulspire_core/assets/status_icons/645.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/vanacore/soulspire_core/assets/status_icons/646.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/vanacore/soulspire_core/assets/status_icons/647.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/vanacore/soulspire_core/assets/status_icons/648.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/vanacore/soulspire_core/assets/status_icons/649.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/vanacore/soulspire_core/assets/status_icons/650.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/vanacore/soulspire_core/assets/status_icons/651.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/vanacore/soulspire_core/assets/status_icons/652.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/vanacore/soulspire_core/assets/status_icons/653.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/vanacore/soulspire_core/assets/status_icons/654.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/vanacore/soulspire_core/assets/status_icons/655.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/vanacore/soulspire_core/assets/status_icons/656.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/vanacore/soulspire_core/assets/status_icons/657.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/vanacore/soulspire_core/assets/status_icons/658.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/vanacore/soulspire_core/assets/status_icons/659.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/vanacore/soulspire_core/assets/status_icons/660.png": {
+      "kind": "testing_only",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/vanacore/soulspire_core/cache/abilities.json": {
+      "kind": "stable_freeze_shadow",
+      "category": "warrior_native_menu_data",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior native menu/ability DATs and compiled action tables for Testing .51/.52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/vanacore/soulspire_core/cache/manifest.json": {
+      "kind": "stable_freeze_shadow",
+      "category": "warrior_native_menu_data",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior native menu/ability DATs and compiled action tables for Testing .51/.52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/vanacore/soulspire_core/core/actions.lua": {
+      "kind": "stable_freeze_shadow",
+      "category": "warrior_hud_lua",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior VanaCore HUD layout, tooltips, action row limits, and capability sync Lua for Testing .51/.52."
+    },
+    "addons/vanacore/soulspire_core/data/soul-identities.json": {
+      "kind": "stable_freeze_shadow",
+      "category": "testing_registry_sync",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Testing registry df10b23c8bd0d977 Soul identities and Warrior weapon configs (Stable frozen at cf86aa59ff8d16c6)."
+    },
+    "addons/vanacore/soulspire_core/data/soul-weapon-config.json": {
+      "kind": "stable_freeze_shadow",
+      "category": "testing_registry_sync",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Testing registry df10b23c8bd0d977 Soul identities and Warrior weapon configs (Stable frozen at cf86aa59ff8d16c6)."
+    },
+    "addons/vanacore/soulspire_core/data/soul_actions.tsv": {
+      "kind": "stable_freeze_shadow",
+      "category": "warrior_native_menu_data",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior native menu/ability DATs and compiled action tables for Testing .51/.52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/vanacore/soulspire_core/data/visibility.tsv": {
+      "kind": "stable_freeze_shadow",
+      "category": "warrior_native_menu_data",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior native menu/ability DATs and compiled action tables for Testing .51/.52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/vanacore/soulspire_core/soulhud/soulhud_layout.lua": {
+      "kind": "stable_freeze_shadow",
+      "category": "warrior_hud_lua",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior VanaCore HUD layout, tooltips, action row limits, and capability sync Lua for Testing .51/.52."
+    },
+    "addons/vanacore/soulspire_core/soulhud/soulhud_tips.lua": {
+      "kind": "stable_freeze_shadow",
+      "category": "warrior_hud_lua",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior VanaCore HUD layout, tooltips, action row limits, and capability sync Lua for Testing .51/.52."
+    },
+    "addons/vanacore/soulspire_core/soulhud/status_catalog.lua": {
+      "kind": "stable_freeze_shadow",
+      "category": "warrior_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior independent status icons and hover catalog for Testing .52 (frozen out of Stable 2.1.0)."
+    },
+    "addons/vanacore/soulspire_core/soulspire_core.lua": {
+      "kind": "stable_freeze_shadow",
+      "category": "warrior_hud_lua",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior VanaCore HUD layout, tooltips, action row limits, and capability sync Lua for Testing .51/.52."
+    },
+    "dat-overlay/ROM/118/114.DAT": {
+      "kind": "stable_freeze_shadow",
+      "category": "warrior_native_menu_data",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior native menu/ability DATs and compiled action tables for Testing .51/.52 (frozen out of Stable 2.1.0)."
+    },
+    "dat-overlay/ROM/119/57.DAT": {
+      "kind": "stable_freeze_shadow",
+      "category": "warrior_native_menu_data",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior native menu/ability DATs and compiled action tables for Testing .51/.52 (frozen out of Stable 2.1.0)."
+    },
+    "dat-overlay/ROM/180/102.DAT": {
+      "kind": "stable_freeze_shadow",
+      "category": "warrior_native_menu_data",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior native menu/ability DATs and compiled action tables for Testing .51/.52 (frozen out of Stable 2.1.0)."
+    },
+    "dat-overlay/ROM/181/72.DAT": {
+      "kind": "stable_freeze_shadow",
+      "category": "warrior_native_menu_data",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior native menu/ability DATs and compiled action tables for Testing .51/.52 (frozen out of Stable 2.1.0)."
+    },
+    "dat-overlay/ROM/181/74.DAT": {
+      "kind": "stable_freeze_shadow",
+      "category": "warrior_native_menu_data",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Warrior native menu/ability DATs and compiled action tables for Testing .51/.52 (frozen out of Stable 2.1.0)."
+    },
+    "plugins/ashita4/data/soul-identities.json": {
+      "kind": "stable_freeze_shadow",
+      "category": "testing_registry_sync",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Testing registry df10b23c8bd0d977 Soul identities and Warrior weapon configs (Stable frozen at cf86aa59ff8d16c6)."
+    },
+    "plugins/ashita4/data/soul-weapon-config.json": {
+      "kind": "stable_freeze_shadow",
+      "category": "testing_registry_sync",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Testing registry df10b23c8bd0d977 Soul identities and Warrior weapon configs (Stable frozen at cf86aa59ff8d16c6)."
+    },
+    "plugins/ashita4/soulspire_native.dll": {
+      "kind": "stable_freeze_shadow",
+      "category": "testing_native_dll",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "27-hook Testing soulspire_native.dll (Stable frozen at 24-hook DLL)."
+    }
+  }
+}
