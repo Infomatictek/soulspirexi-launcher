@@ -125,18 +125,35 @@ class ChannelPayloadReconciliationTests(unittest.TestCase):
             self.assertNotEqual(s1["treeSha256"], t1["treeSha256"])
 
             # Verify all 11 soulspire_core LuaJIT tests pass on the assembled Testing tree
-            from lupa.luajit21 import LuaRuntime
-
             core_dir = tmp_path / "testing_1" / "addons" / "ashita4" / "soulspire_core"
             tests = sorted((core_dir / "tests").glob("*_test.lua"))
             self.assertEqual(len(tests), 11)
-            prev_cwd = os.getcwd()
             try:
-                os.chdir(core_dir)
+                from lupa.luajit21 import LuaRuntime  # type: ignore[import-not-found]
+            except ImportError:
+                LuaRuntime = None
+
+            if LuaRuntime is not None:
+                prev_cwd = os.getcwd()
+                try:
+                    os.chdir(core_dir)
+                    for test_path in tests:
+                        LuaRuntime().execute(f"dofile({str(test_path.relative_to(core_dir))!r})")
+                finally:
+                    os.chdir(prev_cwd)
+            else:
+                luajit_bin = shutil.which("luajit")
+                if not luajit_bin:
+                    self.skipTest("luajit/lupa not installed in this environment")
                 for test_path in tests:
-                    LuaRuntime().execute(f"dofile({str(test_path.relative_to(core_dir))!r})")
-            finally:
-                os.chdir(prev_cwd)
+                    proc = subprocess.run(
+                        [luajit_bin, str(test_path.relative_to(core_dir))],
+                        cwd=str(core_dir),
+                        capture_output=True,
+                        text=True,
+                        check=False,
+                    )
+                    self.assertEqual(proc.returncode, 0, f"{test_path.name} failed:\n{proc.stdout}\n{proc.stderr}")
 
 
 if __name__ == "__main__":
