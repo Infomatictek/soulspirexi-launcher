@@ -55,6 +55,12 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Install LuaJIT test dependency
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install 'lupa==2.8'
+
       - name: Run Python unit tests
         shell: bash
         run: |
@@ -65,7 +71,6 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python -m pip install 'lupa==2.8'
           python tests/run_soul_lua_tests.py
 
       - name: Verify launcher manifest (strict read-only)
@@ -73,6 +78,8 @@ jobs:
         run: |
           set -euo pipefail
           python scripts/verify-launcher-manifest.py
+          python scripts/verify-launcher-manifest.py --manifest channels/testing/manifest.json
+          python scripts/channel_payload_packaging.py verify
           git diff --exit-code
 
       - name: Determine whether Windows builds are required
@@ -102,7 +109,7 @@ jobs:
           echo "Changed files:"
           echo "$changed"
 
-          if echo "$changed" | grep -Eq '^(SoulspireLauncher/|SoulspireUpdater/|SoulspireLauncher\.Tests/|SoulspireLauncher\.sln|keys/|manifest\.json|channels/launcher-releases/|dat-overlay/|addons/|plugins/|soulspire_native/|scripts/|tests/|\.github/workflows/build-launcher\.yml)'; then
+          if echo "$changed" | grep -Eq '^(SoulspireLauncher/|SoulspireUpdater/|SoulspireLauncher\.Tests/|SoulspireLauncher\.sln|keys/|manifest\.json|channels/launcher-releases/|channels/payload-policy\.json|dat-overlay/|addons/|plugins/|soulspire_native/|scripts/|tests/|\.github/workflows/build-launcher\.yml)'; then
             echo "should_build=true" >> "$GITHUB_OUTPUT"
           else
             echo "No launcher/client/manifest files changed; skipping redundant Windows launcher build."

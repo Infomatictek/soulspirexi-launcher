@@ -233,6 +233,17 @@ def verify_manifest(repo_root: Path, manifest_path: Path | None = None) -> list[
                 errors.append(
                     f"Testing manifest entry points outside Stable or {allowed_testing_prefix} roots: {src}"
                 )
+        policy_path = repo_root / "channels" / "payload-policy.json"
+        if not candidate_id and manifest_file == (repo_root / "channels" / "testing" / "manifest.json").resolve() and policy_path.is_file():
+            import importlib.util
+
+            pkg_script = Path(__file__).resolve().parent / "channel_payload_packaging.py"
+            if pkg_script.is_file():
+                spec = importlib.util.spec_from_file_location("channel_payload_packaging", str(pkg_script))
+                if spec and spec.loader:
+                    pkg_mod = importlib.util.module_from_spec(spec)
+                    spec.loader.exec_module(pkg_mod)
+                    errors.extend(pkg_mod.verify_channel_policy(repo_root))
     else:
         for src, (cat, tgt) in sorted(expected.items()):
             if src not in manifest_sources:
