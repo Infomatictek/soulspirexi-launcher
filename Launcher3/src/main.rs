@@ -80,6 +80,41 @@ fn pause(session: State<Session>, paused: bool) -> Result<()> {
 }
 
 mod game;
+// The installer can lose power between replacing the EXE and the updater.
+// Recover with the archived copy of this exact companion, never an unverified
+// neighbor or a path supplied by the local journal.
+fn verified_worker(path: &std::path::Path) -> Result<File> {
+    let mut file = File::options()
+        .read(true)
+        .share_mode(1)
+        .open(path)
+        .map_err(io)?;
+    let mut hash = Sha256::new();
+    std::io::copy(&mut file, &mut hash).map_err(io)?;
+    if format!("{:x}", hash.finalize()) != env!("UPDATER_HASH") {
+        return Err("Updater integrity failed. Restore the signed launcher pair.".into());
+    }
+    Ok(file)
+}
+
+fn recover(root: &std::path::Path) -> Result<()> {
+    let archive = root
+        .join("releases")
+        .join(env!("CARGO_PKG_VERSION"))
+        .join("SoulspireUpdater.exe");
+    let _lock = verified_worker(&archive)?;
+    Command::new(&archive)
+        .arg("--recover")
+        .arg("--install-root")
+        .arg(root)
+        .arg("--parent-pid")
+        .arg(std::process::id().to_string())
+        .creation_flags(0x08000000)
+        .spawn()
+        .map_err(io)?;
+    Ok(())
+}
+
 fn execute(
     app: AppHandle,
     action: String,
@@ -102,17 +137,16 @@ fn execute(
     let worker = env::current_exe()
         .map_err(io)?
         .with_file_name("SoulspireUpdater.exe");
-    // Deny replacement while checking and starting the matching release companion.
-    let mut file = File::options()
-        .read(true)
-        .share_mode(1)
-        .open(&worker)
-        .map_err(io)?;
-    let mut hash = Sha256::new();
-    std::io::copy(&mut file, &mut hash).map_err(io)?;
-    if format!("{:x}", hash.finalize()) != env!("UPDATER_HASH") {
-        return Err("Updater integrity failed. Restore the signed launcher pair.".into());
+    let root = worker.parent().ok_or("Invalid install path")?;
+    if root.join("pending-release-pair.json").exists() {
+        if action != "load" {
+            return Err("Restart the launcher to finish recovery.".into());
+        }
+        recover(root)?;
+        app.exit(0);
+        return Ok(Value::Null);
     }
+    let file = verified_worker(&worker)?;
     let mut child = Command::new(&worker)
         .arg("--worker")
         .creation_flags(0x08000000)

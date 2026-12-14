@@ -36,16 +36,25 @@ try
         plan.ExpectedUpdaterSha256=new string('0',64);
         Require(!LauncherInstallationService.ApplyStagedUpdate(plan).Success,"Tampered updater accepted");
         plan.ExpectedUpdaterSha256=Hash(plan.StagedUpdaterPath);
-        var result=LauncherInstallationService.ApplyStagedUpdate(plan);
-        Require(result.Success,result.Message);
+        // Deny replacement of the second file so recovery must finish a mixed pair.
+        using (File.Open(Path.Combine(root,names[1]),FileMode.Open,FileAccess.Read,FileShare.Read))
+        {
+            var interrupted=LauncherInstallationService.ApplyStagedUpdate(plan,maxLockRetries:1);
+            Require(!interrupted.Success && LauncherInstallationService.HasPendingReleasePair(root),"Missing interruption journal");
+            Require(Hash(Path.Combine(root,names[0]))==plan.ExpectedExeSha256,"First file not switched");
+            Require(Hash(Path.Combine(root,names[1]))==Hash(Path.Combine(old,names[1])),"Second file changed unexpectedly");
+        }
+        var recovery=LauncherInstallationService.GetVerifiedRecoveryUpdater(root);
+        Require(recovery!=null && Hash(recovery)==plan.ExpectedUpdaterSha256,"Missing verified recovery helper");
         LauncherInstallationService.RecoverFromInterruptedUpdate(root);
+        Require(!LauncherInstallationService.HasPendingReleasePair(root),"Unfinished recovery");
         foreach(var name in names) Require(Hash(Path.Combine(root,name))==Hash(Path.Combine(candidate,name)),"Installed pair mismatch");
         Require(LauncherInstallationService.CanRollback(root,out _),"No verified rollback");
-        result=LauncherInstallationService.RollbackToPrevious(root);
+        var result=LauncherInstallationService.RollbackToPrevious(root);
         Require(result.Success,result.Message);
         foreach(var name in names) Require(Hash(Path.Combine(root,name))==Hash(Path.Combine(old,name)),"Restored pair mismatch");
         Require(service.UnprotectPassword(service.Load())==secret,"Settings changed on rollback");
-        Console.WriteLine("Bad updater rejected. Installed new pair and restored both original binaries byte-for-byte.");
+        Console.WriteLine("Bad updater rejected. Recovered interrupted pair and restored both original binaries byte-for-byte.");
     }
     var url="https://downloads.soulspirexi.com/channels/testing/";
     using var http=new HttpClient(new HttpClientHandler{AllowAutoRedirect=false});
