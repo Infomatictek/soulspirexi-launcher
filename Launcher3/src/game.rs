@@ -95,11 +95,13 @@ pub fn launch(mut plan: Value) -> Result<()> {
     }
     plan["password"] = unlock(field(&plan, "protectedPassword")?)?.into();
     let arguments = args(&plan)?;
-    let pipe = arguments.iter().any(|a| a == "--password-stdin");
+    if field(&plan, "username")?.trim().is_empty() || field(&plan, "password")?.is_empty() {
+        return Err("Enter your account and password before playing.".into());
+    }
     let mut game = Command::new(exe)
         .current_dir(dir)
         .args(arguments)
-        .stdin(if pipe { Stdio::piped() } else { Stdio::null() })
+        .stdin(Stdio::piped())
         .spawn()
         .map_err(io)?;
     if let Some(mut stdin) = game.stdin.take() {

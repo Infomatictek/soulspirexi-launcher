@@ -24,10 +24,13 @@ internal static class NativeConfig
             var extra = SettingsImportService.ParseIni(old);
             foreach (var (section, pairs) in extra)
             {
-                if (section is "pivot.order" or "server" or "addons") continue;
+                if (section.ToLowerInvariant() is "pivot.order" or "server" or "addons" or "login") continue;
                 if (!sections.TryGetValue(section, out var values)) sections[section] = values = new(StringComparer.OrdinalIgnoreCase);
                 foreach (var (key, value) in pairs)
-                    if (!(section == "input" && key == "gamepad.disableenumeration")) values.TryAdd(key, value);
+                {
+                    if (key.ToLowerInvariant() is "password" or "bootloader" or "retail" or "gamepad.disableenumeration") continue;
+                    values.TryAdd(key, value);
+                }
             }
             var merged = new StringBuilder();
             foreach (var (section, pairs) in sections)

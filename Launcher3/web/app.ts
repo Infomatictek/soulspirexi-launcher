@@ -60,7 +60,7 @@ function render() {
   text("headline", first?.title || "No updates available");
   text(
     "excerpt",
-    first?.body || "Refresh server status to check for announcements.",
+    first?.body.split("\n\n")[0] || "Refresh server status to check for announcements.",
   );
   $<HTMLButtonElement>("read").disabled = !first;
   const article = document.querySelector("article")!;
@@ -139,10 +139,13 @@ async function refresh() {
     throw e;
   }
 }
+let account = "", remembered = false;
 async function load(save?: Record<string, unknown>) {
   const model = save
     ? await request<Settings>("save", save, secret.value)
     : await request<Settings>("load");
+  account = model.username;
+  remembered = model.saved;
   if (save) password = model.saved ? "" : secret.value;
   secret.value = "";
   secret.placeholder = model.saved ? "Saved · leave blank to keep" : "Optional";
@@ -167,7 +170,26 @@ async function load(save?: Record<string, unknown>) {
   profile.value = active;
   await refresh();
 }
+const once = $<HTMLInputElement>("once");
+dialog("login").onclose = () => { once.value = ""; };
+$<HTMLFormElement>("signIn").onsubmit = (event) => {
+  event.preventDefault();
+  password = once.value;
+  dialog("login").close();
+  operation("play");
+};
 function operation(action: string) {
+  if (action === "play" && !account) {
+    text("message", "Save your account name in Settings before playing.");
+    dialog("sheet").showModal();
+    (config.elements.namedItem("username") as HTMLInputElement).focus();
+    return;
+  }
+  if (action === "play" && !remembered && !password) {
+    text("account", account);
+    dialog("login").showModal();
+    return;
+  }
   const transfer = ["play", "verify", "sync"].includes(action);
   task(
     "Checking signed release…",
@@ -177,6 +199,7 @@ function operation(action: string) {
         {},
         action === "play" ? password : "",
       );
+      if (action === "play") password = "";
       text("message", r.message);
       if (action === "sync") text("sync", "Sync / Repair");
     },
@@ -252,6 +275,8 @@ function switchTo(name: string) {
       (o) => o.value.toLowerCase() === name.toLowerCase(),
     )?.value ?? name;
   password = "";
+  account = "";
+  remembered = false;
   active = name;
   task("Opening profile…", () => load());
 }
