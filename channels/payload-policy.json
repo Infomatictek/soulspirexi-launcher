@@ -523,6 +523,12 @@
       "category": "testing_native_dll",
       "promoteToBaseOnStableRelease": true,
       "reason": "27-hook Testing soulspire_native.dll (Stable frozen at 24-hook DLL)."
+    },
+    "addons/vanacore/vanastore/soulspire.lua": {
+      "kind": "testing_only",
+      "category": "vanastore",
+      "promoteToBaseOnStableRelease": false,
+      "reason": "Native-only Testing store policy and protected addon names."
     }
   }
 }

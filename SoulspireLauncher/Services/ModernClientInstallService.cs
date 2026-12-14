@@ -463,6 +463,8 @@ public sealed class ModernClientInstallService
             copied += CopyDirectoryContents(srcPluginData, Path.Combine(nativeDir, "data"));
         }
 
+        copied += VanaStoreBundle.Sync(ashitaDir, nativeDir);
+
         // 2. Single unified VanaCore-native addon + self-contained data & visual artwork
         var srcVanaCoreAddon = Path.Combine(ashitaDir, "addons", "vanacore", "soulspire_core");
         if (Directory.Exists(srcVanaCoreAddon))

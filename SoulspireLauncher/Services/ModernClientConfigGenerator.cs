@@ -396,7 +396,10 @@ public sealed class ModernClientConfigGenerator
             : $"FFXI controller config not found ({resolvedGamepad.Source}); VanaCore will use default gamepad settings until configured.";
 
         File.WriteAllText(iniPath, BuildIniContent(settings, mode, serverHost, polFolder, ffxiFolder, resolvedGamepad, existingIni), new UTF8Encoding(false));
-        File.WriteAllText(bootPath, BuildBootScriptContent(settings, mode), new UTF8Encoding(false));
+        var boot = BuildBootScriptContent(settings, mode);
+        if (mode == ClientEngineMode.ModernNative && File.Exists(bootPath))
+            boot += VanaStoreBundle.RetainedLoads(modernProfileDir, File.ReadAllLines(bootPath));
+        File.WriteAllText(bootPath, boot, new UTF8Encoding(false));
         return iniFileName;
     }
 
