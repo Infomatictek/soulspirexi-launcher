@@ -1,0 +1,8 @@
+/target
+/dist
+/node_modules
+/publish
+/bin
+/obj
+*.zip
+/gen

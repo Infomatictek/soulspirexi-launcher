@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SoulspireXI Launcher</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <button id="refresh" title="Refresh server status">
+        <i></i><span id="status">Connecting…</span>
+        <svg viewBox="0 0 24 24">
+          <path d="M20 11a8 8 0 1 0-2 7M20 4v7h-7" />
+        </svg>
+      </button>
+      <button id="settings">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 6h9m4 0h5M3 12h3m4 0h11M3 18h11m4 0h3" />
+          <circle cx="14" cy="6" r="2" />
+          <circle cx="8" cy="12" r="2" />
+          <circle cx="16" cy="18" r="2" />
+        </svg>
+        Settings
+      </button>
+    </header>
+    <main>
+      <section id="hero">
+        <div class="crest">
+          <svg viewBox="0 0 86 68">
+            <path
+              d="M43 2 55 32 43 62 31 32Z M43 2v60 M31 32h24 M26 18q-6 14 4 26L9 27l13 20 21 15 21-15 13-20-21 17q10-12 4-26"
+            />
+            <path class="gem" d="m43 12 7 20-7 19-7-19Z" />
+          </svg>
+        </div>
+        <h1>S<span>OULSPIRE</span><em>XI</em></h1>
+        <div class="rule">VANA<span>CORE</span></div>
+      </section>
+      <section id="dispatch">
+        <nav>
+          <button id="patch" aria-pressed="true">Patch notes</button
+          ><button id="news" aria-pressed="false">News</button>
+        </nav>
+        <button id="read">
+          <small id="date">LAUNCHER 3.0</small
+          ><strong id="headline">A native journey</strong>
+          <p id="excerpt">Checking the signed channel for updates…</p>
+          <span class="link">Read more <b>→</b></span>
+        </button>
+      </section>
+    </main>
+    <footer>
+      <section class="account">
+        <label for="profile">PROFILE</label>
+        <div class="row">
+          <select id="profile" aria-label="Active profile">
+            <option>Default</option></select
+          ><button id="add" aria-label="Add profile" title="New profile">
+            ＋
+          </button>
+        </div>
+      </section>
+      <section id="ops">
+        <div role="status" id="message">Preparing launcher…</div>
+        <progress hidden id="progress" max="100"></progress>
+        <div class="row">
+          <button id="sync">Install / Repair</button
+          ><button id="verify">Verify files</button
+          ><button hidden id="pause">Pause</button
+          ><button hidden id="retry">Retry</button>
+        </div>
+      </section>
+      <div id="launch">
+        <button id="play">PLAY</button
+        ><small id="version">3.0.0-testing.1</small>
+      </div>
+    </footer>
+    <dialog id="sheet">
+      <form id="config">
+        <div class="row">
+          <h2>Settings</h2>
+          <button type="button" data-close aria-label="Close settings">
+            ✕
+          </button>
+        </div>
+        <div class="grid">
+          <label
+            >Channel<select name="updateChannel" data-num>
+              <option value="1">Testing</option>
+              <option value="0">Stable</option>
+            </select></label
+          >
+          <label
+            >Account<input name="username" autocomplete="off" maxlength="64"
+          /></label>
+          <label class="wide"
+            >FINAL FANTASY XI folder<input name="ffxiPath"
+          /></label>
+          <label class="wide"
+            >VanaCore folder <small>Contains the native subfolder</small
+            ><input required name="modernClientPath"
+          /></label>
+          <label
+            >Password<input type="password" autocomplete="off" id="secret"
+          /></label>
+          <label
+            ><input name="rememberPassword" type="checkbox" /> Remember on this
+            PC</label
+          >
+          <label
+            >Display<select name="windowMode" data-num>
+              <option value="3">Borderless</option>
+              <option value="1">Windowed</option>
+              <option value="0">Fullscreen</option>
+            </select></label
+          >
+          <label
+            >Language<select name="language">
+              <option>US</option>
+              <option>EU</option>
+              <option>JP</option>
+            </select></label
+          >
+          <label
+            >Game width<input
+              type="number"
+              name="windowWidth"
+              required
+              min="640"
+              max="16384"
+          /></label>
+          <label
+            >Game height<input
+              type="number"
+              name="windowHeight"
+              required
+              min="480"
+              max="16384"
+          /></label>
+          <label
+            >Menu width<input
+              type="number"
+              name="menuWidth"
+              required
+              min="640"
+              max="16384"
+          /></label>
+          <label
+            >Menu height<input
+              type="number"
+              name="menuHeight"
+              required
+              min="480"
+              max="16384"
+          /></label>
+          <label
+            ><input type="checkbox" name="hardwareMouse" /> Hardware
+            mouse</label
+          >
+          <label
+            ><input type="checkbox" name="modernClientUseD3D11Fallback" />
+            Direct3D 11 fallback</label
+          >
+          <label
+            ><input type="checkbox" name="gamepadDisableEnumeration" /> Disable
+            gamepad detection</label
+          >
+          <label
+            ><input type="checkbox" name="autoCloseOnLaunch" /> Close after
+            Play</label
+          >
+          <label hidden id="prod"
+            ><input type="checkbox" name="production" /> Switch to
+            Production</label
+          >
+        </div>
+        <div class="row actions">
+          <button id="update" type="button">Update launcher</button
+          ><button id="rollback" type="button">Roll back</button
+          ><button class="primary">Save settings</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="details">
+      <button data-close aria-label="Close" class="close">✕</button>
+      <article></article>
+    </dialog>
+    <dialog id="prompt">
+      <form id="newProfile">
+        <h2>New profile</h2>
+        <label
+          >Profile name<input
+            required
+            pattern="[a-zA-Z0-9_\-]{1,32}"
+            id="name"
+            maxlength="32"
+        /></label>
+        <div class="row actions">
+          <button type="button" data-close>Cancel</button
+          ><button class="primary">Create</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="confirm">
+      <h2>Restore previous launcher?</h2>
+      <p>The verified backup will replace this launcher and updater.</p>
+      <div class="row actions">
+        <button data-close>Cancel</button
+        ><button id="restore" class="primary">Restore</button>
+      </div>
+    </dialog>
+  </body>
+</html>

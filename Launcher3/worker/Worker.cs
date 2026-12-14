@@ -1,0 +1,221 @@
+using System.Text;
+using System.Text.Json;
+using System.Security.Cryptography;
+using SoulspireLauncher.Services;
+using SoulspireLauncher.Models;
+using static SoulspireLauncher.Models.ClientEngineMode;
+
+namespace Launcher3;
+
+internal static class Worker
+{
+    static readonly string Root = Path.TrimEndingDirectorySeparator(AppContext.BaseDirectory);
+    static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
+    static readonly HttpClient Http = new(new HttpClientHandler { AllowAutoRedirect = false }) { Timeout = TimeSpan.FromMinutes(3) };
+    static readonly ManualResetEventSlim Ready = new(true);
+    static readonly CancellationTokenSource Stop = new();
+    internal static CancellationToken Token => Stop.Token;
+    internal static void Checkpoint() => Ready.Wait(Token);
+    internal static void Send(object value) => Console.WriteLine(JsonSerializer.Serialize(value, Json));
+
+    public static int Main(string[] args)
+    {
+        if (args is not ["--worker"]) return SoulspireUpdater.Program.Main(args);
+        Console.InputEncoding = Console.OutputEncoding = new UTF8Encoding(false);
+        try
+        {
+            var request = JsonSerializer.Deserialize<Request>(Console.ReadLine()!, Json)!;
+            var control = new Thread(() =>
+            {
+                while (Console.ReadLine() is { } signal)
+                {
+                    if (signal == "pause") Ready.Reset();
+                    if (signal == "resume") Ready.Set();
+                }
+                Stop.Cancel();
+            })
+            { IsBackground = true };
+            control.Start();
+            Send(new { result = Run(request).GetAwaiter().GetResult() });
+            return 0;
+        }
+        catch (Exception ex)
+        {
+            Send(new { error = ex.Message });
+            return 1;
+        }
+    }
+
+    record Request(string Action, string Home, int Parent, JsonElement Options, string? Password);
+    static async Task<object> Run(Request r)
+    {
+        var launcher = Path.Combine(Root, "SoulspireLauncher.exe");
+        if (r.Action == "load" && (LauncherInstallationService.HasPendingReleasePair(Root) ||
+            File.Exists(LauncherInstallationService.GetInstallStatePath(Root))))
+            LauncherInstallationService.RecoverFromInterruptedUpdate(Root);
+
+        if (LauncherInstallationService.HasPendingReleasePair(Root))
+            throw new InvalidDataException("Recover the interrupted launcher update before continuing.");
+
+        Directory.CreateDirectory(r.Home);
+        using var gate = File.Open(Path.Combine(r.Home, "launcher.lock"), FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None);
+        var store = new SettingsService(Root, r.Home);
+        var fresh = !File.Exists(store.SettingsPath);
+        if (!fresh) _ = JsonSerializer.Deserialize<LauncherSettings>(File.ReadAllText(store.SettingsPath), Json)
+            ?? throw new InvalidDataException("Unreadable profile. Restore the settings backup.");
+        var s = store.Load();
+        if (fresh)
+        {
+            s.UpdateChannel = UpdateChannel.Testing;
+            new SettingsImportService().ImportBestAvailable(s);
+        }
+        else if (string.IsNullOrWhiteSpace(s.ModernClientPath))
+        {
+            // 2.x sometimes persisted an empty native root, relative to the old launcher.
+            var old = JsonSerializer.Deserialize<LauncherSettings>(File.ReadAllText(store.SettingsPath), Json)!;
+            if (Path.IsPathFullyQualified(old.AshitaPath) && !old.AshitaPath.StartsWith(@"\\") &&
+                Directory.GetParent(old.AshitaPath) is { } parent)
+            {
+                var candidate = Path.Combine(parent.FullName, "ModernClient");
+                if (File.Exists(Path.Combine(candidate, "native", "VanaCore.exe")))
+                {
+                    s.ModernClientPath = candidate;
+                    s.AshitaPath = old.AshitaPath;
+                }
+            }
+        }
+        s.ClientEngine = ModernNative;
+        if (string.IsNullOrWhiteSpace(s.ModernClientPath)) s.ModernClientPath = Path.Combine(Root, "ModernClient");
+        if (r.Action == "save")
+        {
+            var edits = r.Options.Deserialize<LauncherSettings>(Json)!;
+            if (string.IsNullOrWhiteSpace(edits.ModernClientPath) || edits.Username.Any(char.IsControl) || edits.Username.Contains('"') || edits.Username.Length > 64 ||
+                edits.Language is not ("US" or "EU" or "JP") || !Enum.IsDefined(edits.WindowMode) ||
+                edits.UpdateChannel is not (UpdateChannel.Testing or UpdateChannel.Stable) ||
+                edits.WindowWidth is < 640 or > 16384 || edits.WindowHeight is < 480 or > 16384 ||
+                edits.MenuWidth is < 640 or > 16384 || edits.MenuHeight is < 480 or > 16384)
+                throw new InvalidDataException("Check account, display and channel values.");
+            foreach (var path in new[] { edits.ModernClientPath, edits.FfxiPath })
+                if (path.Length > 0 && (!Path.IsPathFullyQualified(path) || path.StartsWith(@"\\") || path.Any(char.IsControl)))
+                    throw new InvalidDataException("Choose an absolute local folder.");
+            if (edits.Username != s.Username) s.EncryptedPasswordBase64 = "";
+            s.Username = edits.Username;
+            s.RememberPassword = edits.RememberPassword;
+            s.FfxiPath = edits.FfxiPath;
+            s.ModernClientPath = edits.ModernClientPath;
+            s.UpdateChannel = edits.UpdateChannel;
+            s.WindowMode = edits.WindowMode;
+            s.WindowWidth = edits.WindowWidth;
+            s.WindowHeight = edits.WindowHeight;
+            s.MenuWidth = edits.MenuWidth;
+            s.MenuHeight = edits.MenuHeight;
+            s.Language = edits.Language;
+            s.ModernClientUseD3D11Fallback = edits.ModernClientUseD3D11Fallback;
+            s.GamepadDisableEnumeration = edits.GamepadDisableEnumeration;
+            s.HardwareMouse = edits.HardwareMouse;
+            s.AutoCloseOnLaunch = edits.AutoCloseOnLaunch;
+            if (r.Options.TryGetProperty("production", out var production) && production.GetBoolean())
+            {
+                s.ServerTarget = ServerTargetMode.Production;
+                s.UseCustomServer = false;
+            }
+            var temp = Directory.CreateTempSubdirectory("Soulspire-Profile-");
+            try
+            {
+                var staged = new SettingsService(Root, temp.FullName);
+                staged.Save(s, r.Password);
+                var local = store.SettingsPath + "." + Guid.NewGuid().ToString("N");
+                File.Copy(staged.SettingsPath, local);
+                File.Move(local, store.SettingsPath, true);
+            }
+            finally { temp.Delete(true); }
+        }
+        var profile = ModernClientConfigGenerator.ResolveProfileDirectory(s.ModernClientPath, ModernNative);
+        var fallback = new LauncherManifest();
+        var diag = new FfxiInstallDetector().Inspect(s, fallback);
+        if (string.IsNullOrWhiteSpace(s.FfxiPath)) s.FfxiPath = diag.DetectedFfxiPath ?? "";
+        if (r.Action is "load" or "save")
+            return new
+            {
+                s.Username,
+                s.RememberPassword,
+                saved = s.EncryptedPasswordBase64.Length > 0,
+                s.FfxiPath,
+                s.ModernClientPath,
+                s.WindowWidth,
+                s.WindowHeight,
+                s.MenuWidth,
+                s.MenuHeight,
+                s.WindowMode,
+                s.ModernClientUseD3D11Fallback,
+                s.Language,
+                s.GamepadDisableEnumeration,
+                s.HardwareMouse,
+                s.AutoCloseOnLaunch,
+                s.UpdateChannel,
+                s.ServerTarget,
+                installed = File.Exists(Path.Combine(profile, "VanaCore.exe")),
+                rollback = LauncherInstallationService.CanRollback(Root, out _)
+            };
+        var updater = new LauncherSelfUpdateService();
+        if (r.Action == "rollback")
+            return new { exit = updater.LaunchRollbackAndPrepareRestart(launcher, r.Parent) };
+        if (r.Action == "update")
+        {
+            var check = await updater.CheckForUpdateAsync(fallback, s.UpdateChannel, Token);
+            if (check.ReleaseMetadata is null) throw new InvalidDataException("Signed launcher feed unavailable.");
+            if (!check.UpdateAvailable) return new { message = "No newer signed launcher available." };
+            var staged = await updater.DownloadAndVerifyUpdateAsync(check, cancellationToken: Token);
+            return new { exit = updater.LaunchStandaloneUpdaterAndPrepareRestart(staged, launcher, parentPid: r.Parent) };
+        }
+        if (s.UpdateChannel != UpdateChannel.Testing)
+            throw new InvalidOperationException("Stable has no signed native VanaCore package. Select Testing in Settings or use your previous launcher.");
+        var approval = await ReleaseApproval.FetchAsync(Http, "testing", updater.TrustedPublicKeyPem, Token)
+            ?? throw new InvalidDataException("Missing signed channel approval.");
+        var bytes = await Http.GetByteArrayAsync("https://downloads.soulspirexi.com/channels/testing/manifest.json", Token);
+        var m = JsonSerializer.Deserialize<LauncherManifest>(bytes, Json)!;
+        approval.RequireManifest(m, Convert.ToHexString(SHA256.HashData(bytes)), LauncherSelfUpdateService.GetCurrentInformationalVersion());
+        if (!ManifestUpdateService.ValidateManifestForChannel(m, s.UpdateChannel, out var reason))
+            throw new InvalidDataException(reason);
+        if (ModernClientConfigGenerator.ResolveEngineForLaunch(s, m) != ModernNative || m.ModernClient?.Native is not { } pkg)
+            throw new InvalidDataException("Native VanaCore is unavailable on this channel.");
+        var plan = StagingRelayService.ResolveConnectionPlan(s, m);
+        if (r.Action == "refresh")
+        {
+            var status = await new ServerStatusService().CheckAsync(plan.StatusProbeHost, plan.StatusProbeLobbyPort, plan.StatusProbeSearchPort, Token);
+            return new { m.ManifestVersion, pkg.Tag, pkg.Notes, m.News, status.IsOnline, status.SummaryText };
+        }
+        if (r.Action is not ("play" or "verify" or "sync")) throw new InvalidOperationException("Unknown action.");
+        if (r.Action == "play" && (s.ServerTarget != ServerTargetMode.Production || plan.RequiresLoopbackRelay))
+            throw new InvalidOperationException("Use the previous launcher for custom or staging connections, or select Production in Settings.");
+        if (System.Diagnostics.Process.GetProcessesByName("VanaCore").Length > 0 && r.Action != "verify")
+            throw new IOException("Close VanaCore before updating this installation.");
+        var sync = new NativeSync(profile, s, Http);
+        if (r.Action == "play" && !File.Exists(Path.Combine(s.FfxiPath, "FTABLE.DAT")))
+            throw new IOException("Select the installed FINAL FANTASY XI folder in Settings.");
+        var result = await sync.Apply(m, pkg, r.Action == "verify");
+        if (r.Action != "play") return new { message = result };
+        if (pkg.IndependentFlintlockModels) await sync.Models();
+        var ini = NativeConfig.Write(profile, s, plan.BootServerHost, diag.DetectedPolPath);
+        var protectedPassword = string.IsNullOrEmpty(r.Password)
+            ? (s.RememberPassword ? s.EncryptedPasswordBase64 : "")
+            : Convert.ToBase64String(ProtectedData.Protect(Encoding.UTF8.GetBytes(r.Password), null, DataProtectionScope.CurrentUser));
+        Checkpoint();
+        // Private pipe only. The native host consumes the handoff before responding to WebView2.
+        return new
+        {
+            handoff = new
+            {
+                profile,
+                ini,
+                host = plan.BootServerHost,
+                s.Username,
+                protectedPassword,
+                s.Language,
+                sha256 = sync.ExecutableHash
+            },
+            message = "VanaCore launched.",
+            exit = s.AutoCloseOnLaunch
+        };
+    }
+}

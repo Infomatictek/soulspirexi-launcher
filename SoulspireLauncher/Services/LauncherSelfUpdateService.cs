@@ -1030,7 +1030,7 @@ public sealed class LauncherSelfUpdateService
     public bool LaunchStandaloneUpdaterAndPrepareRestart(
         StagedLauncherUpdate staged,
         string currentExePath,
-        string? currentVersion = null)
+        string? currentVersion = null, int? parentPid = null)
     {
         var canonicalTargetExe = ResolveCanonicalTargetExePath(currentExePath);
         var installRoot = Path.GetDirectoryName(canonicalTargetExe) ?? string.Empty;
@@ -1039,7 +1039,7 @@ public sealed class LauncherSelfUpdateService
         var plan = new LauncherUpdatePlan
         {
             Operation = "apply",
-            ParentProcessId = Environment.ProcessId,
+            ParentProcessId = (parentPid ?? Environment.ProcessId),
             InstallRoot = installRoot,
             TargetExePath = canonicalTargetExe,
             StagedExePath = staged.StagedExePath,
@@ -1087,7 +1087,7 @@ public sealed class LauncherSelfUpdateService
             Process.Start(new ProcessStartInfo
             {
                 FileName = runnerCopy,
-                Arguments = $"--apply --plan \"{planPath}\" --parent-pid {Environment.ProcessId}",
+                Arguments = $"--apply --plan \"{planPath}\" --parent-pid {(parentPid ?? Environment.ProcessId)}",
                 WorkingDirectory = staged.StagingDirectory,
                 CreateNoWindow = true,
                 UseShellExecute = false,
@@ -1104,7 +1104,7 @@ public sealed class LauncherSelfUpdateService
         return false;
     }
 
-    public bool LaunchRollbackAndPrepareRestart(string currentExePath)
+    public bool LaunchRollbackAndPrepareRestart(string currentExePath, int? parentPid = null)
     {
         var canonicalTargetExe = ResolveCanonicalTargetExePath(currentExePath);
         var installRoot = Path.GetDirectoryName(canonicalTargetExe) ?? string.Empty;
@@ -1131,7 +1131,7 @@ public sealed class LauncherSelfUpdateService
         Process.Start(new ProcessStartInfo
         {
             FileName = runnerCopy,
-            Arguments = $"--rollback --install-root \"{installRoot}\" --parent-pid {Environment.ProcessId}",
+            Arguments = $"--rollback --install-root \"{installRoot}\" --parent-pid {(parentPid ?? Environment.ProcessId)}",
             WorkingDirectory = stagingDir,
             CreateNoWindow = true,
             UseShellExecute = false,
