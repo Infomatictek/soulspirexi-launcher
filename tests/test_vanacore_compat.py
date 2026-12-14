@@ -268,10 +268,15 @@ class VanaCoreCompatibilityTests(unittest.TestCase):
             )
             self.assertEqual(len(prof["packageSha256"]), 64)
             self.assertIn(prof["tag"], prof["packageUrl"])
-            # The .35 mirror uses the ten-character revision in its immutable archive name.
+            # Private builds use a ten-character revision. Pin each exact URL to its full revision and digest.
             mirror_35 = ("https://downloads.soulspirexi.com/client/vanacore/v0.9.9-soulspire-native.35/"
                          "soulspirexi-client-experimental-0.9.9-3692013d9a-win32.zip")
-            if prof["packageUrl"] == mirror_35:
+            mirror_36 = ("https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.36/"
+                         "soulspirexi-client-experimental-0.9.57-ca70ceb613-win32.zip")
+            if prof["packageUrl"] == mirror_36:
+                self.assertEqual(prof["commitSha"], "ca70ceb613faa3dfe6045955659ad770c754e1fd")
+                self.assertEqual(prof["packageSha256"], "e66a48d79afe6fadf8ace9ba5a9ec47be74cd1cf94976159309bc4394dd7dae3")
+            elif prof["packageUrl"] == mirror_35:
                 self.assertEqual(prof["commitSha"], "3692013d9adb878ac57af30b89297b52e65cb318")
                 self.assertEqual(prof["packageSha256"], "05028ea5499623a56eb1d0d8ced3b83bc9b7ba2e18f99ef608ba2c6d6813315d")
             else:
