@@ -115,6 +115,8 @@ local LEASE_REFRESH_INTERVAL = 0.50
 local CAP_WEAPON_MODEL_RESOLVE = 131072 -- 0x20000 (kCapWeaponModelResolve)
 local caps_sent_this_zone   = false
 local caps_sync_due_at      = 0
+local between_zones = false
+local last_zone_in = nil
 
 local runtime_diag = {
     crys_req_sent       = 0,
@@ -347,7 +349,7 @@ local function sync_native_capabilities_to_server(now)
     if not (type(vana) == 'table' and vana.soulspire and type(vana.soulspire.diagnostics) == 'function') then
         return false
     end
-    if not (vana.chat and type(vana.chat.run) == 'function') then
+    if not (vana.packets and type(vana.packets.inject) == 'function') then
         return false
     end
     if vana.game and type(vana.game.self) == 'function' then
@@ -364,8 +366,14 @@ local function sync_native_capabilities_to_server(now)
         caps_sync_due_at = (now or native_clock()) + 1.5
         return false
     end
-    local ok = pcall(vana.chat.run, string.format('/say !soulhud cap %u', caps), 1)
-    if ok then
+    -- The deployed 0x0B5 handler dispatches !commands before chat routing.
+    -- Kind 0x18 (LinkshellPvp) has no recipients even on command failure
+    -- in LSB 091e7409 + patch 0079. Never fall back to Say or run a chat line.
+    -- Only the weapon model bit is used by the server's silent cap handler.
+    local packet = string.rep('\0', 4) .. string.char(0x18, 0) .. '!soulhud cap 131072\0'
+    packet = packet .. string.rep('\0', (-#packet) % 4)
+    local ok, sent = pcall(vana.packets.inject, false, 0x0B5, packet)
+    if ok and sent ~= false then
         caps_sent_this_zone = true
         caps_sync_due_at = 0
         return true
@@ -571,14 +579,16 @@ local function init_all()
         and type(vana) == 'table' and vana.game and type(vana.game.self) == 'function' then
         local sid = vana.game.self()
         if tonumber(sid) and tonumber(sid) > 0 then
-            character_mod:sync(false)
+            if character_mod:sync(false) then last_zone_in = native_clock() end
         end
     end
 
-    log_msg(string.format(
-        'Initialized VanaCore-Native Core v%s (startup_ok=%s, souls=%d, actions=%d, visibility=%d, reg_src=%s). Commands: /soulspire, /soulforge, /crystals, /soulhud.',
-        addon.version, tostring(startup_report.ok), soul_cnt, a_cnt, v_cnt,
-        tostring(identity and identity.registry_source or 'none')))
+    if type(vana.log) == 'function' then
+        vana.log(string.format(
+            'Initialized VanaCore-Native Core v%s (startup_ok=%s, souls=%d, actions=%d, visibility=%d, reg_src=%s). Commands: /soulspire, /soulforge, /crystals, /soulhud.',
+            addon.version, tostring(startup_report.ok), soul_cnt, a_cnt, v_cnt,
+            tostring(identity and identity.registry_source or 'none')))
+    end
     if not startup_report.ok then
         print_status()
     end
@@ -608,7 +618,7 @@ if type(vana) == 'table' and vana.events then
         if sf_actions and type(sf_actions.tick) == 'function' then
             sf_actions.tick(now)
         end
-        if character_mod and type(character_mod.tick) == 'function' then
+        if not between_zones and character_mod and type(character_mod.tick) == 'function' then
             character_mod:tick(now)
         end
         if not caps_sent_this_zone and caps_sync_due_at > 0 and now >= caps_sync_due_at then
@@ -719,7 +729,7 @@ if type(vana) == 'table' and vana.events then
                 local prev_job = last_known_job
                 last_known_job = new_job
                 if actions and new_job ~= 1 then actions:sync_row_limit(nil) end
-                if prev_job > 0 then
+                if prev_job > 0 and not between_zones then
                     if sf_actions and type(sf_actions.invalidate) == 'function' then
                         sf_actions.invalidate('job_change')
                     end
@@ -730,8 +740,26 @@ if type(vana) == 'table' and vana.events then
             end
         end
         if id == 0x00A or id == 0x00B then
+            -- Login can deliver load and zone-in together. A real zone-out
+            -- always wins, including rapid re-entry into the same zone.
+            if id == 0x00B then
+                if between_zones then return end
+                between_zones, last_zone_in = true, nil
+                caps_sync_due_at = 0
+                last_known_job = 0
+                if character_mod then
+                    character_mod.retry_after = nil
+                    local cs = character_mod.crystal_state
+                    if cs and cs.pending and CsProto and cs.pending.operation ~= CsProto.OP_SELECT then
+                        cs.pending = nil -- stale read from the old zone
+                    end
+                end
+            else
+                if last_zone_in and now - last_zone_in < 2 then return end
+                between_zones, last_zone_in = false, now
+                caps_sync_due_at = now + 1.5
+            end
             caps_sent_this_zone = false
-            caps_sync_due_at = (id == 0x00A) and (now + 1.5) or (now + 5.0)
             close_hub(id == 0x00A and 'zone_in' or 'zone_out')
             if sf_actions then
                 if type(sf_actions.invalidate) == 'function' then
@@ -948,6 +976,8 @@ if type(vana) == 'table' and vana.events then
     end)
 
     vana.events.on('logout', function()
+        between_zones, last_zone_in = true, nil
+        caps_sync_due_at, last_known_job = 0, 0
         close_hub('logout')
     end)
 
