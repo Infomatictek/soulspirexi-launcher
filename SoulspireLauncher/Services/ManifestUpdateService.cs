@@ -840,6 +840,10 @@ public sealed class ManifestUpdateService
             yield return entry;
         }
 
+        if (settings.UpdateChannel == UpdateChannel.Testing &&
+            manifest.Files.Any(VanaStoreBundle.IsPolicy))
+            foreach (var file in VanaStoreBundle.Files()) yield return file;
+
         foreach (var overlay in manifest.OptionalOverlays)
         {
             if (!IsOptionalOverlayEnabled(settings, overlay))
@@ -1743,9 +1747,11 @@ public sealed class ManifestUpdateService
 
     private async Task DownloadFileAsync(string url, string destinationPath, CancellationToken cancellationToken, bool managedPayload = false)
     {
+        var store = managedPayload && VanaStoreBundle.IsPinnedUrl(url);
         using var response = managedPayload
             ? await LauncherPackageVerifier.GetTrustedDownloadAsync(
-                _http, url, "Infomatictek", "soulspirexi-launcher", cancellationToken).ConfigureAwait(false)
+                _http, url, store ? "CatsAndBoats" : "Infomatictek",
+                store ? "cexi-addons" : "soulspirexi-launcher", cancellationToken).ConfigureAwait(false)
             : await _bootstrapHttp.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false);
         response.EnsureSuccessStatusCode();
 

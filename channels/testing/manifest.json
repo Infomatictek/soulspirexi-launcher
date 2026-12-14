@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.54",
+  "manifestVersion": "2.2.3-testing.55",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
     "version": "Warrior status display (patch 0090)",
@@ -10562,6 +10562,13 @@
       "targetPath": "vanacore/soulspire_core/assets/status_icons/660.png",
       "sha256": "345b4d9e88c15f10c181b6510ad009a437f31636fea2e31fdeb39664b3615bc2",
       "size": 1532
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/vanastore/soulspire.lua",
+      "targetPath": "vanacore/vanastore/soulspire.lua",
+      "sha256": "25d67a85c8cf93d5fa40a232cd1bde101471e71792939baffeba05cfc5de4975",
+      "size": 1053
     }
   ],
   "news": [
@@ -12627,8 +12634,8 @@
       "notes": "VanaCore v0.9.57-soulspire-native.36 Modern Native profile (zero-Ashita, ART-ICON-001 player & Echo native party Soul icons + 67 approved accessible crystal icons). Berserker sub 2H weapon tracks left hand when engaged and locks a rigid in-plane back-normal crossed-X delta to the main weapon when holstered for clip-free walk/run motion across Great Axes and Great Swords; Flintlock renders equipped Main and Sub guns independently. Includes the Warrior equipment eligibility update.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.54"
+    "manifestVersion": "2.2.3-testing.55"
   },
-  "version": "2.2.3-testing.54",
-  "notes": "Keep native Soul HUD capability updates out of player speech and coalesce zone synchronization."
+  "version": "2.2.3-testing.55",
+  "notes": "VanaStore 0.4.3 for native addons. Open with /store or /vanastore. The launcher verifies files directly from the pinned upstream release."
 }
