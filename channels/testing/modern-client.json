@@ -8,42 +8,42 @@
   "baseline": {
     "profile": "baseline",
     "version": "0.9.57",
-    "tag": "v0.9.57-soulspire-native.36",
-    "commitSha": "ca70ceb613faa3dfe6045955659ad770c754e1fd",
+    "tag": "v0.9.57-soulspire-native.37",
+    "commitSha": "0c1fefc4dc8c20486d5c408d72a7bc506256ca7e",
     "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.36/soulspirexi-client-experimental-0.9.57-ca70ceb613-win32.zip",
-    "packageSha256": "e66a48d79afe6fadf8ace9ba5a9ec47be74cd1cf94976159309bc4394dd7dae3",
-    "packageSize": 96541483,
+    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.37/soulspirexi-client-experimental-0.9.57-0c1fefc4dc-win32.zip",
+    "packageSha256": "5433dba9915a7161a7dcabfe46a77dc0ff989a139c813ed16330d299fb82ef6c",
+    "packageSize": 96544755,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "VanaCore v0.9.57-soulspire-native.36 clean Startup Baseline, with Soulspire addons and hooks disabled."
+    "notes": "VanaCore v0.9.57-soulspire-native.37 clean Startup Baseline (Goetist SSDSB candidate, addons/hooks disabled)."
   },
   "compat": {
     "profile": "compat",
     "version": "0.9.57",
-    "tag": "v0.9.57-soulspire-native.36",
-    "commitSha": "ca70ceb613faa3dfe6045955659ad770c754e1fd",
+    "tag": "v0.9.57-soulspire-native.37",
+    "commitSha": "0c1fefc4dc8c20486d5c408d72a7bc506256ca7e",
     "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.36/soulspirexi-client-experimental-0.9.57-ca70ceb613-win32.zip",
-    "packageSha256": "e66a48d79afe6fadf8ace9ba5a9ec47be74cd1cf94976159309bc4394dd7dae3",
-    "packageSize": 96541483,
+    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.37/soulspirexi-client-experimental-0.9.57-0c1fefc4dc-win32.zip",
+    "packageSha256": "5433dba9915a7161a7dcabfe46a77dc0ff989a139c813ed16330d299fb82ef6c",
+    "packageSize": 96544755,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "VanaCore v0.9.57-soulspire-native.36 compatibility profile (ART-ICON-001 native party Soul icons + 67 accessible crystal icons)."
+    "notes": "VanaCore v0.9.57-soulspire-native.37 compatibility profile with Goetist dynamic spellbook & Aether Draw support."
   },
   "native": {
     "profile": "native",
     "version": "0.9.57",
-    "tag": "v0.9.57-soulspire-native.36",
-    "commitSha": "ca70ceb613faa3dfe6045955659ad770c754e1fd",
+    "tag": "v0.9.57-soulspire-native.37",
+    "commitSha": "0c1fefc4dc8c20486d5c408d72a7bc506256ca7e",
     "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.36/soulspirexi-client-experimental-0.9.57-ca70ceb613-win32.zip",
-    "packageSha256": "e66a48d79afe6fadf8ace9ba5a9ec47be74cd1cf94976159309bc4394dd7dae3",
-    "packageSize": 96541483,
+    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.37/soulspirexi-client-experimental-0.9.57-0c1fefc4dc-win32.zip",
+    "packageSha256": "5433dba9915a7161a7dcabfe46a77dc0ff989a139c813ed16330d299fb82ef6c",
+    "packageSize": 96544755,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "VanaCore v0.9.57-soulspire-native.36 Modern Native profile (zero-Ashita, ART-ICON-001 player & Echo native party Soul icons + 67 approved accessible crystal icons). Berserker sub 2H weapon tracks left hand when engaged and locks a rigid in-plane back-normal crossed-X delta to the main weapon when holstered for clip-free walk/run motion across Great Axes and Great Swords; Flintlock renders equipped Main and Sub guns independently. Includes the Warrior equipment eligibility update.",
+    "notes": "VanaCore v0.9.57-soulspire-native.37 Modern Native profile (zero-Ashita) with Goetist SSDSB dynamic spellbook, gray prerequisite rows, dynamic MP cost display, macro resolution, and Aether Draw.",
     "independentFlintlockModels": true
   },
-  "manifestVersion": "2.2.3-testing.55"
+  "manifestVersion": "2.2.3-testing.56"
 }
