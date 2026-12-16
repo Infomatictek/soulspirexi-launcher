@@ -49,9 +49,6 @@ astromancer	spell	210	50	unlock
 astromancer	spell	212	50	unlock
 astromancer	spell	214	50	unlock
 astromancer	ability	587	10	unlock
-channeler	spell	164	10	unlock
-channeler	spell	247	30	unlock
-channeler	ability	785	10	unlock
 scarletweaver	spell	144	10	unlock
 scarletweaver	spell	149	10	unlock
 scarletweaver	spell	154	10	unlock
@@ -197,6 +194,12 @@ inquisitor	spell	363	1	hidden
 inquisitor	spell	364	1	hidden
 lifebinder	spell	363	1	hidden
 lifebinder	spell	364	1	hidden
+channeler	spell	57	10	unlock
+channeler	spell	164	10	unlock
+channeler	spell	165	10	unlock
+channeler	spell	166	20	unlock
+channeler	spell	247	10	unlock
+channeler	ability	785	10	unlock
 commander	ability	544	10	unlock
 commander	ability	1006	10	unlock
 commander	ability	1007	10	unlock

@@ -49,9 +49,6 @@ astromancer	spell	210	50	unlock
 astromancer	spell	212	50	unlock
 astromancer	spell	214	50	unlock
 astromancer	ability	587	10	unlock
-channeler	spell	164	10	unlock
-channeler	spell	247	30	unlock
-channeler	ability	785	10	unlock
 scarletweaver	spell	144	10	unlock
 scarletweaver	spell	149	10	unlock
 scarletweaver	spell	154	10	unlock
@@ -239,3 +236,9 @@ spartan	ability	1765	10	unlock
 spartan	ability	1766	10	unlock
 spartan	ability	1767	10	unlock
 spartan	ability	1768	10	unlock
+channeler	spell	57	10	unlock
+channeler	spell	164	10	unlock
+channeler	spell	165	10	unlock
+channeler	spell	166	20	unlock
+channeler	spell	247	10	unlock
+channeler	ability	785	10	unlock

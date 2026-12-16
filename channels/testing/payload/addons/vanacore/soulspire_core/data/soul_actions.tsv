@@ -26,9 +26,6 @@ astromancer	spell	210	Worldsplitter	Earth Ancient Magic against one enemy. Costs
 astromancer	spell	212	Thunderstar	Thunder Ancient Magic against one enemy. Costs 22% max MP. 18s shared recovery. Can trigger Astral Saturation.
 astromancer	spell	214	Tidal Cataclysm	Water Ancient Magic against one enemy. Costs 22% max MP. 18s shared recovery. Can trigger Astral Saturation.
 astromancer	ability	587	Gather Aether	Recover 10% of your maximum MP. 90s recast.
-channeler	spell	164	Conduit Bolt	Discharge a low-cost single-target arc. Costs 9 MP. 4s recast.
-channeler	spell	247	Aether Tap	Siphon MP from one enemy that has MP. Costs 10 MP. 60s recast.
-channeler	ability	785	Conduit Link	Channel for up to 8s to speed and discount one eligible party spell. Self-link discounts MP only. 24s recast.
 scarletweaver	spell	144	Searing Needle	Single-target flame stitch. Yin increases its damage. 3s recast.
 scarletweaver	spell	149	Rime Stitch	Single-target frost stitch. Yin increases its damage. 3s recast.
 scarletweaver	spell	154	Gale Needle	Single-target wind stitch. Yin increases its damage. 3s recast.
@@ -162,6 +159,12 @@ diviner	ability	857	Recall Meridian	Remove your corridor and end its bonuses imm
 diviner	ability	859	Meridian Shift	Move the anchor to your current position and keep the original expiry. 20s recast.
 diviner	spell	159	Ley Spark	Strike one enemy with earth magic. Costs 4 MP. 5s recast.
 diviner	spell	783	Lay Meridian	Anchor a point beneath you. Move 3-15 yalms away to form an accuracy corridor for your party. Costs 0 MP. 18s recast.
+channeler	spell	57	Accelerate	Grant standard support Haste (strongest-only, 180s). Refreshable while channeling. 10s recast.
+channeler	spell	164	Conduit Bolt	Discharge an instant-pace arcane bolt and briefly pause Arcane Torrent. 6s recast.
+channeler	spell	165	Arcane Torrent	Maintain a single-target arcane beam without blocking instant reactions. Cast again to stop. 2s recast.
+channeler	spell	166	Arcane Cascade	Maintain a multi-target arcane beam on up to 4 engaged foes without waking sleep. 2s recast.
+channeler	spell	247	Aether Siphon	Channel for 4s in combat to restore MP from any enemy. Cancelled by reactions (10s lock). 60s recast.
+channeler	ability	785	Conduit Link	Attune and trigger instant Living Conduit reactions without interrupting an active channel. 5s recast.
 commander	ability	544	Warcry	Raises attack, ranged attack and magic attack for nearby party members. Shares the battlefield command recast.
 commander	ability	1006	Martial Focus	Amplify your equipped weapon masteries.
 commander	ability	1007	Call to Arms	Maintain two commands for a short time.

@@ -297,6 +297,7 @@ BESPOKE.astromancer = function(kv)
     local recovery   = num(kv, 'recovery_cd')
     local saturation = num(kv, 'sat_rem')
     local aether     = num(kv, 'aether_cd')
+    local resolvePct = num(kv, 'resolve_pct')
     local weBonus    = kv and kv.we_bonus ~= nil and tonumber(kv.we_bonus) or nil
 
     local status
@@ -321,6 +322,9 @@ BESPOKE.astromancer = function(kv)
         end
     else
         status = 'UNCOMMITTED · MB +2'
+    end
+    if resolvePct > 0 then
+        status = string.format('%s · RES -%d%%', status, resolvePct)
     end
     if saturation > 0 then
         status = string.format('%s · SAT %ds', status, saturation)
@@ -349,63 +353,98 @@ BESPOKE.astromancer = function(kv)
 end
 
 BESPOKE.channeler = function(kv)
-    local link = num(kv, 'link_rem')
-    local casting = num(kv, 'casting') > 0
-    local recast = num(kv, 'link_cd')
+    local pri      = str(kv, 'primary')
+    if pri == '' then pri = 'preservation' end
+    local sec      = str(kv, 'secondary')
+    local sel      = str(kv, 'selected')
+    if sel == '' then sel = 'ally' end
+    local tor      = str(kv, 'torrent')
+    local rxCd     = num(kv, 'rx_cd')
+    local convRem  = num(kv, 'conv_rem')
+    local allyKind = str(kv, 'ally_kind')
+    local allyRem  = num(kv, 'ally_rem')
+    local enmKind  = str(kv, 'enemy_kind')
+    local enmRem   = num(kv, 'enemy_rem')
+
+    local shortCur = { destruction = 'DEST', restoration = 'REST', replenishment = 'REPL', preservation = 'PRES' }
+    local curTag = shortCur[pri] or pri:upper()
+    if sec ~= '' then
+        curTag = curTag .. '/' .. (shortCur[sec] or sec:upper())
+    end
+    local torTag = (tor == 'cascade' and 'CASC') or (tor == 'torrent' and 'TORR') or 'IDLE'
+    local cdTag  = rxCd > 0 and string.format('CD %ds', rxCd) or 'RX RDY'
+
+    -- Two stable event slots: zero stale display when rem <= 0
+    local aTxt = (allyRem > 0 and allyKind ~= '') and string.format('%s %ds', allyKind:upper():sub(1, 5), allyRem) or 'Quiet'
+    local eTxt = (enmRem > 0 and enmKind ~= '') and string.format('%s %ds', enmKind:upper():sub(1, 5), enmRem) or 'Quiet'
+    local aMark = (sel == 'ally') and '>' or ''
+    local eMark = (sel == 'enemy') and '>' or ''
+
+    local rightText = string.format('%sA:%s  %sE:%s  %s', aMark, aTxt, eMark, eTxt, cdTag)
+    local liveCount = ((allyRem > 0 and allyKind ~= '') and 1 or 0) + ((enmRem > 0 and enmKind ~= '') and 1 or 0)
+    local headerLabel = convRem > 0 and string.format('CONVERGENCE %ds', convRem) or string.format('%s · %s', curTag, torTag)
+
+    local bar
+    if convRem > 0 then
+        bar = timerBar('chn_conv', 'Absolute Convergence', convRem, 'Idle', 30)
+    elseif sel == 'enemy' and enmRem > 0 then
+        bar = timerBar('chn_enemy', 'Enemy: ' .. enmKind, enmRem, 'Quiet', 8)
+    elseif allyRem > 0 then
+        bar = timerBar('chn_ally', 'Ally: ' .. allyKind, allyRem, 'Quiet', 8)
+    elseif enmRem > 0 then
+        bar = timerBar('chn_enemy', 'Enemy: ' .. enmKind, enmRem, 'Quiet', 8)
+    else
+        bar = timerBar('chn_rx', 'Reaction Cooldown', rxCd, 'Ready', 5)
+    end
+
     return {
-        pips = pips('Conduit Link', (link > 0 or casting) and 1 or 0, 1, 'azure', casting,
-            casting and 'ALLY CASTING' or nil),
-        bar = link > 0 and timerBar('conduit', 'Conduit Link', link, 'Idle', 8)
-            or timerBar('conduit_cd', 'Conduit Recast', recast, 'Ready', 24),
+        pips = pips(headerLabel, liveCount, 2, convRem > 0 and 'gold' or 'violet', liveCount > 0 or convRem > 0, rightText),
+        bar  = bar,
     }
 end
 
 BESPOKE.necromancer = function(kv)
-    local mode   = str(kv, 'thrall_mode')
-    local role   = str(kv, 'thrall_role')
-    local hpp    = num(kv, 'thrall_hpp')
-    local mpp    = num(kv, 'thrall_mpp')
-    local pact   = num(kv, 'dark_pact') > 0
-    local reanim = num(kv, 'reanimate_ready') > 0
-    local reRem  = num(kv, 'reanimate_rem')
-    local ceCd   = num(kv, 'ce_cd')
-    local capCd  = num(kv, 'cap_cd')
-    local buffs  = str(kv, 'active_buffs')
-
-    local title, rText
-    if mode == 'dullahan' or mode == 'warrior' then
-        title = 'DULLAHAN [WARRIOR]'
-        rText = buffs ~= '' and buffs or (pact and 'DARK PACT' or 'ACTIVE')
-    elseif mode == 'corse' or mode == 'mage' then
-        title = string.format('CORSE [MAGE] MP %d%%', mpp)
-        rText = buffs ~= '' and buffs or (pact and 'DARK PACT' or 'ACTIVE')
-    elseif reanim then
-        title = string.format('REANIMATE READY (%ds)', reRem)
-        rText = 'CAST REANIMATE'
-    else
-        title = 'NO UNDEAD'
-        rText = ceCd > 0 and string.format('CE %ds', ceCd) or 'RAISE WARRIOR/MAGE'
+    local names = { 'WIGHT', 'LICH', 'CORSE', 'DULLAHAN', 'GRAVEHOUND', 'BHOOT', 'DRAUGAR', 'VAMPIRE' }
+    local short = { [2] = 'LIC', [3] = 'COR', [5] = 'HND', [7] = 'DRA' }
+    local mode = str(kv, 'thrall_mode'):upper()
+    local lead = names[num(kv, 'thrall_id')]
+    if mode == 'WARRIOR' then lead = 'DULLAHAN'
+    elseif mode == 'MAGE' then lead = 'CORSE'
+    elseif mode ~= '' and mode ~= 'NONE' then lead = mode end
+    local hp = num(kv, 'thrall_hpp')
+    local ready = not lead and num(kv, 'reanimate_ready') > 0
+    local rem = num(kv, 'reanimate_rem')
+    local orders = str(kv, 'orders'):upper()
+    local members = {}
+    for id, value in str(kv, 'sq'):gmatch('(%d+):(%d+)') do
+        local tag = short[tonumber(id)]
+        if tag and #members < 2 then
+            members[#members + 1] = ('%s %d%%'):format(tag, math.min(100, tonumber(value)))
+        end
     end
-
-    local barLabel = 'Undead HP'
-    if mode == 'dullahan' or mode == 'warrior' then
-        barLabel = capCd > 0 and string.format('Dullahan HP · DM %ds', capCd) or 'Dullahan HP'
-    elseif mode == 'corse' or mode == 'mage' then
-        barLabel = capCd > 0 and string.format('Corse HP · AA %ds', capCd) or 'Corse HP'
-    elseif reanim then
-        barLabel = string.format('Reanimate Window (%ds)', reRem)
+    local title = lead or (ready and 'REANIMATE READY' or 'NO UNDEAD')
+    local right = ready and ('%ds'):format(rem) or 'RAISE UNDEAD'
+    local label = ready and 'Reanimate' or 'Lead HP'
+    if lead then
+        right = orders ~= '' and orders or 'ACTIVE'
+        if lead == 'LICH' or lead == 'CORSE' then
+            label = ('HP / MP %d%%'):format(num(kv, 'thrall_mpp'))
+        end
+        if #members > 0 then
+            title = lead .. ' ' .. right
+            right = table.concat(members, '  ')
+        elseif orders ~= 'MUSTER' and str(kv, 'active_buffs') ~= '' then
+            title = lead .. ' ' .. right
+            right = str(kv, 'active_buffs')
+        end
     end
-
     return {
-        pips = badge(title, rText, role == 'warrior' or role == 'mage' or pact or reanim),
-        bar  = {
-            key   = 'thrall',
-            label = barLabel,
-            cur   = reanim and math.min(100, math.floor((reRem / 120) * 100)) or hpp,
-            max   = 100,
-            fmt   = 'pct',
-            idle  = 'Offline',
-            warn  = (hpp > 0 and hpp < 25) or reanim,
+        pips = badge(title, right, lead ~= nil or ready),
+        bar = {
+            key = 'thrall', label = label,
+            cur = ready and math.min(100, math.floor(rem * 100 / 120)) or hp,
+            max = 100, fmt = 'pct', idle = 'Offline',
+            warn = (hp > 0 and hp < 25) or ready,
         },
     }
 end

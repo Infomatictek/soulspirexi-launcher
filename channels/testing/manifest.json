@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.57",
+  "manifestVersion": "2.2.3-testing.58",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
-    "version": "Goetist v2 combat redesign & Astral Rebirth (patch 0110)",
+    "version": "Coordinated Goetist v2, Necromancer Legion, Channeler Living Conduit + Arcane Torrent SSAT, Global Healing, Echo AI & Wardrobes",
     "branch": "main",
-    "commit": "11b5ea1b56d233144c85acc2b1aeb6b77673dc83",
+    "commit": "92353dab9eab03e8c7ce4a5327836d41ce0263ce",
     "crystalJobsHooks": 27,
-    "notes": "Requires server patch 0110-goetist-redesign-astral-rebirth.patch, Goetist v2 Lua overrides, and paired VanaCore v0.9.57-soulspire-native.38 10-field SSDSB GoetistBook + Astral Rebirth support."
+    "notes": "Coordinated Testing release (Main @ 92353dab / PR #81) integrating Patches 0108-0117: Necromancer Legion & Lich/Corse ranged LOS recovery (0108-0109, 0117), Goetist Arcane Resolve (0111), Global Cure I-VI (0112), Echo positioning/healer AI + navmesh wide-arc fallback (0113, 0117), Channeler Living Conduit (0114-0115) + Arcane Torrent SSAT v1 (soulspire_arcane_torrent.cpp), !spec retirement, Gear Wardrobes + xi_test native C++ module linking (0116), Patchwork Light/Water/Dark >=60% automaton healing (0117), Bishop Lv10 MP sustainability, Spartan natural enmity, Lifebinder melee Pure Healer, paired VanaCore v0.9.57-soulspire-native.40 (soulspire_pose.lua), and Launcher 3 v3.0.0-testing.7."
   },
   "serverName": "SoulspireXI",
   "tagline": "Faerie Companions (Eos & Titania) • Job Specs • 4-Tier Weaponskill Talent Trees",
@@ -6499,15 +6499,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_soul_actions/data/soul_actions.tsv",
       "targetPath": "soulspire_soul_actions/data/soul_actions.tsv",
-      "sha256": "17dfbf077c40dd8e795f9a50d6dbb8a88ae147d3fdadb8a73f21aa6b7511db4a",
-      "size": 24097
+      "sha256": "77736e616f6718ac627f6db298dd474f669adb7f6e286ded44a17b658de540b0",
+      "size": 24544
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_soul_actions/data/visibility.tsv",
       "targetPath": "soulspire_soul_actions/data/visibility.tsv",
-      "sha256": "17bf81e1bffd860ef546083f05693f96243dedfdfa76540b7c6db4f06d98b115",
-      "size": 7663
+      "sha256": "bbdce5f84960b47a586dc9b18571641db22d409127052cee320c1126aace06e0",
+      "size": 7752
     },
     {
       "category": "addon",
@@ -9649,7 +9649,7 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/manifest.json",
       "targetPath": "vanacore/soulspire_core/cache/manifest.json",
-      "sha256": "f72bc7507cafec63347ea0c065b31f6dbf2111db1305ff201941479aa956f86b",
+      "sha256": "27d438d7ee533d1de60a858921ae188454431ac7ba7df88d50aea3da9269a861",
       "size": 1976
     },
     {
@@ -9686,6 +9686,13 @@
       "targetPath": "vanacore/soulspire_core/core/actions.lua",
       "sha256": "e8bc05d092f0343c8ea23dbccb1637e54398026f9215b303c39fbfff8ebd516c",
       "size": 10620
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/arcane_torrent.lua",
+      "targetPath": "vanacore/soulspire_core/core/arcane_torrent.lua",
+      "sha256": "2e4cd6a626ca9f2aa9569b313662a54b82fc0635da139c56ff0a589b858ede0a",
+      "size": 14771
     },
     {
       "category": "addon",
@@ -9864,45 +9871,45 @@
     },
     {
       "category": "addon",
-      "sourcePath": "addons/vanacore/soulspire_core/data/soul-companions.json",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-companions.json",
       "targetPath": "vanacore/soulspire_core/data/soul-companions.json",
-      "sha256": "77053bdc70cfcfdc3cc00240b439dfd2b445ae7b24761eee1c6e99a07268de1e",
-      "size": 34767
+      "sha256": "a62a65c954e40713f5443aa05fc5e3b3b825e0f34315f330111c2f20ecaecd22",
+      "size": 37334
     },
     {
       "category": "addon",
-      "sourcePath": "addons/vanacore/soulspire_core/data/soul-dynamic-spellbooks.json",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-dynamic-spellbooks.json",
       "targetPath": "vanacore/soulspire_core/data/soul-dynamic-spellbooks.json",
-      "sha256": "c1a9862d236402f717bf73d207d883eb9009145519a4688b624582937a2b58bc",
-      "size": 44749
+      "sha256": "9246ff44cf09f9413de6cd6e3d161ce83f09f445771639532238910060b411d1",
+      "size": 125458
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-identities.json",
       "targetPath": "vanacore/soulspire_core/data/soul-identities.json",
-      "sha256": "2a1227f7d3d19926ac5727a8f48dd465b62ca4d5773bf0d34f94996a8d02cb87",
+      "sha256": "caf8422e0aacb1d9b98aee1a7fb7a7ca56898f558f115698ac8ffcf1c6b98ece",
       "size": 6600
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-weapon-config.json",
       "targetPath": "vanacore/soulspire_core/data/soul-weapon-config.json",
-      "sha256": "397add25ea704b31828da841acaee1278dc4588ccb39cc1e6265d16337592068",
+      "sha256": "3a842115ee6405b208edf3ed6400870a3cc773e17c351fabfaf04931758b7940",
       "size": 12398
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_actions.tsv",
       "targetPath": "vanacore/soulspire_core/data/soul_actions.tsv",
-      "sha256": "17dfbf077c40dd8e795f9a50d6dbb8a88ae147d3fdadb8a73f21aa6b7511db4a",
-      "size": 24097
+      "sha256": "8bbe9413ad6ffcf3032b632bf138739212e79b0dbfae8830877fe1970d3e0cff",
+      "size": 24544
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/visibility.tsv",
       "targetPath": "vanacore/soulspire_core/data/visibility.tsv",
-      "sha256": "17bf81e1bffd860ef546083f05693f96243dedfdfa76540b7c6db4f06d98b115",
-      "size": 7663
+      "sha256": "344cb38a276b675d1da28c28b8e4a05ee01d047401a95703a72c280931a1accb",
+      "size": 7752
     },
     {
       "category": "addon",
@@ -9999,8 +10006,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/soulhud_layout.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_layout.lua",
-      "sha256": "e51899bbebe8094b98ce78f586ee09d986c58fed48c09536367c123e8827e9b6",
-      "size": 56782
+      "sha256": "f7341ee29c6bf07479261889d44726acc8945da9a2a1a28c93413c6d41137eed",
+      "size": 58886
     },
     {
       "category": "addon",
@@ -10041,8 +10048,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/soulhud_tips.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_tips.lua",
-      "sha256": "5e2a0e538b1d56dab1d17ab2c694bdb290dca75193b756a78ddfd3c747623efc",
-      "size": 104433
+      "sha256": "156b09b4d6f8b8bb1009419e2674b410986de269f51487ed35d44badafddaa4b",
+      "size": 104122
     },
     {
       "category": "addon",
@@ -10090,8 +10097,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulspire_core.lua",
       "targetPath": "vanacore/soulspire_core/soulspire_core.lua",
-      "sha256": "a15d54186ece2eaf11eeb97faa7e366575473fa584578c4e7b7bf7860b01c6ce",
-      "size": 44720
+      "sha256": "980b0ad1dacb1ee5cfaafca21a68e1e8f20b4d5c1ae18e4a12c6546e80ab6b6c",
+      "size": 45407
     },
     {
       "category": "addon",
@@ -12568,7 +12575,7 @@
   ],
   "registry": {
     "version": "2026.11.22-66-souls-approved",
-    "hash": "df10b23c8bd0d977",
+    "hash": "93e249fd96650c33",
     "idLockStatus": "locked",
     "nativeDllCompiledHash": "cf86aa59ff8d16c6",
     "nativeDllSha256": "e85092d753aabb50554ad7633435d3987b4179024e93c8dc7225e8f75c866e08",
@@ -12597,45 +12604,45 @@
     "baseline": {
       "profile": "baseline",
       "version": "0.9.57",
-      "tag": "v0.9.57-soulspire-native.38",
-      "commitSha": "849349f07260bc6cc1385234cb77ee4e2ffd3455",
+      "tag": "v0.9.57-soulspire-native.40",
+      "commitSha": "8bfdef22aad655e9d09fb17e868c2f3266391a4a",
       "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.38/soulspirexi-client-experimental-0.9.57-849349f072-win32.zip",
-      "packageSha256": "c9df5e364b99f02e1b7083931bdc69ddbc7db5cb9efe85a9658975b9c1fbd2c4",
-      "packageSize": 96548082,
+      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.40/soulspirexi-client-experimental-0.9.57-8bfdef22aa-win32.zip",
+      "packageSha256": "6325ec7263ee74cff1d658a06b9f7798f24718ce6fdc129971f0b8bba31d564e",
+      "packageSize": 96555151,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "VanaCore v0.9.57-soulspire-native.38 clean Startup Baseline (Goetist v2 SSDSB + Astral Rebirth candidate, addons/hooks disabled)."
+      "notes": "VanaCore v0.9.57-soulspire-native.40 clean Startup Baseline (Arcane Torrent SSAT + soulspire_pose.lua, Goetist Arcane Resolve, Channeler Living Conduit & actor-scoped Soul spell names, addons/hooks disabled)."
     },
     "compat": {
       "profile": "compat",
       "version": "0.9.57",
-      "tag": "v0.9.57-soulspire-native.38",
-      "commitSha": "849349f07260bc6cc1385234cb77ee4e2ffd3455",
+      "tag": "v0.9.57-soulspire-native.40",
+      "commitSha": "8bfdef22aad655e9d09fb17e868c2f3266391a4a",
       "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.38/soulspirexi-client-experimental-0.9.57-849349f072-win32.zip",
-      "packageSha256": "c9df5e364b99f02e1b7083931bdc69ddbc7db5cb9efe85a9658975b9c1fbd2c4",
-      "packageSize": 96548082,
+      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.40/soulspirexi-client-experimental-0.9.57-8bfdef22aa-win32.zip",
+      "packageSha256": "6325ec7263ee74cff1d658a06b9f7798f24718ce6fdc129971f0b8bba31d564e",
+      "packageSize": 96555151,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "VanaCore v0.9.57-soulspire-native.38 compatibility profile with Goetist v2 56-spell descriptions, Stage V damaging slots, and Astral Rebirth support."
+      "notes": "VanaCore v0.9.57-soulspire-native.40 compatibility profile with Arcane Torrent SSAT + soulspire_pose.lua, Goetist Arcane Resolve, Channeler Living Conduit descriptions, and actor-scoped Soul spell names."
     },
     "native": {
       "profile": "native",
       "version": "0.9.57",
-      "tag": "v0.9.57-soulspire-native.38",
-      "commitSha": "849349f07260bc6cc1385234cb77ee4e2ffd3455",
+      "tag": "v0.9.57-soulspire-native.40",
+      "commitSha": "8bfdef22aad655e9d09fb17e868c2f3266391a4a",
       "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.38/soulspirexi-client-experimental-0.9.57-849349f072-win32.zip",
-      "packageSha256": "c9df5e364b99f02e1b7083931bdc69ddbc7db5cb9efe85a9658975b9c1fbd2c4",
-      "packageSize": 96548082,
+      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.40/soulspirexi-client-experimental-0.9.57-8bfdef22aa-win32.zip",
+      "packageSha256": "6325ec7263ee74cff1d658a06b9f7798f24718ce6fdc129971f0b8bba31d564e",
+      "packageSize": 96555151,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "VanaCore v0.9.57-soulspire-native.38 Modern Native profile (zero-Ashita) with Goetist v2 56-spell dynamic descriptions, damaging Stage V progression, World Ender projected bonus, and Astral Rebirth cast-time & exhaustion sync.",
+      "notes": "VanaCore v0.9.57-soulspire-native.40 Modern Native profile (zero-Ashita) with integrated Arcane Torrent SSAT + actor-bound soulspire_pose.lua, Goetist Arcane Resolve cast/descriptions, Channeler Living Conduit [SSCHN] HUD/descriptions, and actor-scoped Soul spell names.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.57"
+    "manifestVersion": "2.2.3-testing.58"
   },
-  "version": "2.2.3-testing.57",
-  "notes": "Goetist v2 combat redesign & Astral Rebirth (patch 0110), paired VanaCore v0.9.57-soulspire-native.38 56-spell descriptions + exhaustion sync, and redesigned native Goetist HUD with fractional/next-tick recovery display. Compatible with Launcher 3 (v3.0.0-testing.2)."
+  "version": "2.2.3-testing.58",
+  "notes": "Coordinated Testing 2.2.3-testing.58 release (paired with server main @ 92353dab, Patches 0108-0117, VanaCore v0.9.57-soulspire-native.40, Launcher 3 v3.0.0-testing.7): Goetist Arcane Resolve, Necromancer Legion & Lich/Corse LOS recovery, Channeler Living Conduit & Arcane Torrent SSAT, Gear Wardrobes, Patchwork Light/Water/Dark >=60% automaton healing, Bishop Lv10 MP sustainability, Spartan natural enmity, Lifebinder frontline melee Pure Healer, Global Cure I-VI, and Echo 16y/17-18y backline positioning."
 }

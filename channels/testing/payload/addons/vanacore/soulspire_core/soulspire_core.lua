@@ -72,6 +72,7 @@ local IdentityMod    = load_mod('identity',       'core.identity')
 local ActionsMod     = load_mod('actions',        'core.actions')
 local FlintlockMod   = load_mod('flintlock',      'core.flintlock')
 local MobStatusMod   = load_mod('mob_status',     'core.mob_status')
+local Torrent        = load_mod('arcane_torrent', 'core.arcane_torrent')
 local SoulHudBridge  = load_mod('soulhud_bridge', 'core.soulhud_bridge')
 
 local CharacterMod   = load_mod('character',      'modules.character')
@@ -602,6 +603,9 @@ if type(vana) == 'table' and vana.events then
 
     vana.events.on('present', function()
         local now = native_clock()
+        if Torrent and not between_zones then
+            if not pcall(Torrent.present, now) then pcall(Torrent.reset) end
+        end
 
         -- Native main Commands menu activation (Hooks #28-#31: Status -> Soulspire -> Equipment)
         if vana.soulspire and type(vana.soulspire.consume_open_core) == 'function' then
@@ -672,6 +676,12 @@ if type(vana) == 'table' and vana.events then
         if type(e) ~= 'table' then return end
         local id, data, size = e.id, e.data, e.size
         local now = native_clock()
+        if id == 0x1FC and type(data) == 'string' and data:sub(5, 8) == 'SSAT' then
+            if Torrent and not between_zones and not e.injected and not e.blocked then
+                pcall(Torrent.receive, data, size, now)
+            end
+            return true
+        end
         if sf_actions then
             if type(sf_actions.handlePacketIn) == 'function' then
                 sf_actions.handlePacketIn(id, data, size)
@@ -740,6 +750,7 @@ if type(vana) == 'table' and vana.events then
             end
         end
         if id == 0x00A or id == 0x00B then
+            if Torrent then pcall(Torrent.reset) end
             -- Login can deliver load and zone-in together. A real zone-out
             -- always wins, including rapid re-entry into the same zone.
             if id == 0x00B then
@@ -972,16 +983,19 @@ if type(vana) == 'table' and vana.events then
     end)
 
     vana.events.on('zone_change', function()
+        if Torrent then pcall(Torrent.reset) end
         close_hub('zone_change')
     end)
 
     vana.events.on('logout', function()
+        if Torrent then pcall(Torrent.reset) end
         between_zones, last_zone_in = true, nil
         caps_sync_due_at, last_known_job = 0, 0
         close_hub('logout')
     end)
 
     vana.events.on('unload', function()
+        if Torrent then pcall(Torrent.reset) end
         close_hub('addon_unload')
         save_core_settings()
         if soulhud then soulhud:save() end
