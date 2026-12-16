@@ -433,7 +433,7 @@ article p {
 }
 @media (max-width: 820px) {
   .crest-art {
-    right: 4vw;
+    right: 5vw;
     width: min(33vw, 49vh, 280px);
   }
   header,
