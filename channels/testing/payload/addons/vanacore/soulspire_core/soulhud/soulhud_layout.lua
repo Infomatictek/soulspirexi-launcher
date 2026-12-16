@@ -240,33 +240,111 @@ end
 -- =============================================================================
 BESPOKE.astromancer = function(kv)
     local elements = { 'FIRE', 'ICE', 'WIND', 'EARTH', 'THUNDER', 'WATER' }
-    local element = elements[num(kv, 'element')]
-    local stage = num(kv, 'stage')
-    local charges = num(kv, 'charges')
-    local cont = num(kv, 'continuation')
-    local recovery = num(kv, 'recovery_cd')
+    local nextSpellNames = {
+        { 'Cinder', 'Ember', 'Wildfire', 'Inferno', 'Solar Flare', 'Supernova' },
+        { 'Rime', 'Frostbite', 'Glacier', 'Whiteout', 'Rimefall', 'Zero Point' },
+        { 'Gale', 'Squall', 'Cyclone', 'Tempest', 'Skybreak', 'Skyfall' },
+        { 'Pebble', 'Tremor', 'Rupture', 'Cataclysm', 'Earthrend', 'Worldsplit' },
+        { 'Spark', 'Arc Flash', 'Thunderbolt', 'Supercell', 'Thunderstar', 'Wrathbolt' },
+        { 'Ripple', 'Torrent', 'Deluge', 'Tsunami', 'Maelstrom', 'Abyssal Tide' },
+    }
+    local rbRem     = num(kv, 'rb_rem')
+    local rbPen     = num(kv, 'rb_pen')
+    local rbTick    = num(kv, 'rb_tick')
+    local rbSnap    = num(kv, 'rb_snap')
+    local rbGranted = num(kv, 'rb_granted')
+    local rbTotal   = num(kv, 'rb_total')
+    if rbRem > 0 then
+        local pen = rbPen > 0 and rbPen or 150
+        local totalMp = rbTotal > 0 and rbTotal or (rbSnap > 0 and math.floor(rbSnap * 50 / 100) or 0)
+        local tickText, rightText
+        if rbSnap > 0 and (rbSnap * 5) % 100 ~= 0 then
+            -- Fractional snapshot (e.g. 870 MaxMP -> 43.5/3s, alternating +43/+44 -> exact 435 MP total)
+            local rateFmt = ((rbSnap * 5) % 10 == 0) and string.format('%.1f', rbSnap * 0.05) or string.format('%.2f', rbSnap * 0.05)
+            local nextPart = rbTick > 0 and string.format(' · Next +%d', rbTick) or ''
+            local progPart = totalMp > 0 and string.format(' (%d/%d)', rbGranted, totalMp) or ''
+            tickText  = string.format('MP Recovery +%s / 3s%s%s', rateFmt, nextPart, progPart)
+            rightText = rbTick > 0 and string.format('Next +%d (%ds)', rbTick, rbRem) or string.format('+%s / 3s (%ds)', rateFmt, rbRem)
+        else
+            local exactTick = rbTick > 0 and rbTick or (rbSnap > 0 and math.floor(rbSnap * 5 / 100) or 0)
+            local progPart  = totalMp > 0 and string.format(' (%d/%d)', rbGranted, totalMp) or ''
+            tickText  = string.format('MP Recovery +%d / 3s%s', exactTick, progPart)
+            rightText = string.format('+%d / 3s (%ds)', exactTick, rbRem)
+        end
+        return {
+            pips = badge(string.format('ASTRAL REBIRTH — %ds', rbRem), string.format('Casting Time +%d%%', pen), true),
+            bar  = {
+                key       = 'rebirth',
+                label     = tickText,
+                cur       = rbRem,
+                max       = 30,
+                countdown = true,
+                fmt       = 'sec',
+                warn      = pen >= 150,
+                idle      = 'Ready',
+                right     = rightText,
+            },
+        }
+    end
+
+    local elemIdx    = num(kv, 'element')
+    local element    = elements[elemIdx]
+    local stage      = num(kv, 'stage')
+    local cont       = num(kv, 'continuation')
+    local level      = num(kv, 'level')
+    if level <= 0 then level = 75 end
+    local chainRem   = num(kv, 'chain_rem')
+    local recovery   = num(kv, 'recovery_cd')
     local saturation = num(kv, 'sat_rem')
-    local aether = num(kv, 'aether_cd')
+    local aether     = num(kv, 'aether_cd')
+    local weBonus    = kv and kv.we_bonus ~= nil and tonumber(kv.we_bonus) or nil
+
     local status
     if cont == 2 then
-        status = 'WORLD ENDER'
+        if weBonus ~= nil and weBonus >= 0 then
+            status = string.format('WORLD ENDER +%d%%', weBonus)
+        elseif weBonus ~= nil and weBonus < 0 then
+            status = 'WORLD ENDER · NEED 30% MP'
+        else
+            status = 'WORLD ENDER'
+        end
     elseif cont == 1 then
-        status = 'STARFALL'
+        status = 'STARFALL READY'
     elseif element then
-        status = charges > 0 and string.format('%s · CHG %d/3', element, charges) or element
+        local names = nextSpellNames[elemIdx]
+        local nextIdx = stage + 1
+        if nextIdx == 5 and level < 35 then nextIdx = 6 end
+        local nextName = names and names[nextIdx] or ''
+        status = nextName ~= '' and string.format('%s · NEXT %s', element, nextName) or element
+        if chainRem > 0 then
+            status = string.format('%s (%ds)', status, chainRem)
+        end
     else
-        status = 'UNCOMMITTED'
+        status = 'UNCOMMITTED · MB +2'
     end
     if saturation > 0 then
         status = string.format('%s · SAT %ds', status, saturation)
     end
-    local label = cont > 0 and 'Continuation' or (charges > 0 and 'Overchannel' or 'Elemental Stage')
-    local cur = cont > 0 and cont or (charges > 0 and charges or stage)
-    local maxP = cont > 0 and 2 or (charges > 0 and 3 or 4)
+
+    local maxStage = level >= 35 and 5 or 4
+    local label    = cont > 0 and 'Continuation' or 'Elemental Stage'
+    local cur      = cont > 0 and cont or math.min(stage, maxStage)
+    local maxP     = cont > 0 and 2 or maxStage
+
+    local bar
+    if cont > 0 and chainRem > 0 then
+        bar = timerBar('chain', cont == 2 and 'World Ender Window' or 'Starfall Window', chainRem, 'Idle', 30)
+    elseif recovery > 0 then
+        bar = timerBar('ancient', 'Finisher Recovery', recovery, 'Ready', 18)
+    elseif chainRem > 0 then
+        bar = timerBar('chain', 'Chain Timer', chainRem, 'Idle', 30)
+    else
+        bar = timerBar('aether', 'Aether Draw', aether, 'Ready', 90)
+    end
+
     return {
-        pips = pips(label, cur, maxP, cont > 0 and 'amber' or 'azure', cont > 0 or stage >= 4, status),
-        bar = recovery > 0 and timerBar('ancient', 'Finisher Recovery', recovery, 'Ready', 18)
-            or timerBar('aether', 'Aether Draw', aether, 'Ready', 90),
+        pips = pips(label, cur, maxP, cont > 0 and 'amber' or 'azure', cont > 0 or stage >= maxStage, status),
+        bar  = bar,
     }
 end
 

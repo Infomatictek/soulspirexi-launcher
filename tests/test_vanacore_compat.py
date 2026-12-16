@@ -275,7 +275,13 @@ class VanaCoreCompatibilityTests(unittest.TestCase):
                          "soulspirexi-client-experimental-0.9.57-ca70ceb613-win32.zip")
             mirror_37 = ("https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.37/"
                          "soulspirexi-client-experimental-0.9.57-0c1fefc4dc-win32.zip")
-            if prof["packageUrl"] == mirror_37:
+            mirror_38 = ("https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.38/"
+                         "soulspirexi-client-experimental-0.9.57-849349f072-win32.zip")
+            if prof["packageUrl"] == mirror_38:
+                self.assertEqual(prof["commitSha"], "849349f07260bc6cc1385234cb77ee4e2ffd3455")
+                self.assertEqual(prof["packageSha256"], "c9df5e364b99f02e1b7083931bdc69ddbc7db5cb9efe85a9658975b9c1fbd2c4")
+                self.assertEqual(prof["packageSize"], 96548082)
+            elif prof["packageUrl"] == mirror_37:
                 self.assertEqual(prof["commitSha"], "0c1fefc4dc8c20486d5c408d72a7bc506256ca7e")
                 self.assertEqual(prof["packageSha256"], "5433dba9915a7161a7dcabfe46a77dc0ff989a139c813ed16330d299fb82ef6c")
             elif prof["packageUrl"] == mirror_36:
@@ -286,6 +292,15 @@ class VanaCoreCompatibilityTests(unittest.TestCase):
                 self.assertEqual(prof["packageSha256"], "05028ea5499623a56eb1d0d8ced3b83bc9b7ba2e18f99ef608ba2c6d6813315d")
             else:
                 self.assertIn(prof["commitSha"], prof["packageUrl"])
+
+    def test_goetist_astral_rebirth_hud_fractional_and_exact_tick_display(self):
+        hud_path = REPO_ROOT / "channels" / "testing" / "payload" / "addons" / "vanacore" / "soulspire_core" / "soulhud" / "soulhud_layout.lua"
+        src = hud_path.read_text(encoding="utf-8")
+        self.assertIn("(rbSnap * 5) % 100 ~= 0", src)
+        self.assertIn("Next +%d", src)
+        self.assertIn("rb_granted", src)
+        self.assertIn("rb_total", src)
+        self.assertNotIn("Overchannel", src)
 
 
 if __name__ == "__main__":
