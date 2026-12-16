@@ -22,6 +22,7 @@ on:
         type: choice
         options:
           - "none"
+          - "testing"
           - "testing-core-ui"
           - "stable"
       release_tag:
@@ -109,7 +110,7 @@ jobs:
           echo "Changed files:"
           echo "$changed"
 
-          if echo "$changed" | grep -Eq '^(SoulspireLauncher/|SoulspireUpdater/|SoulspireLauncher\.Tests/|SoulspireLauncher\.sln|keys/|manifest\.json|channels/launcher-releases/|channels/payload-policy\.json|dat-overlay/|addons/|plugins/|soulspire_native/|scripts/|tests/|\.github/workflows/build-launcher\.yml)'; then
+          if echo "$changed" | grep -Eq '^(Launcher3/|SoulspireLauncher/|SoulspireUpdater/|SoulspireLauncher\.Tests/|SoulspireLauncher\.sln|keys/|manifest\.json|channels/launcher-releases/|channels/payload-policy\.json|dat-overlay/|addons/|plugins/|soulspire_native/|scripts/|tests/|\.github/workflows/build-launcher\.yml)'; then
             echo "should_build=true" >> "$GITHUB_OUTPUT"
           else
             echo "No launcher/client/manifest files changed; skipping redundant Windows launcher build."
@@ -170,6 +171,8 @@ jobs:
 
           if ("${{ github.ref }}" -like "refs/tags/v*") {
             $tag = $refName
+          } elseif ("${{ github.ref }}" -in @("refs/heads/feat/launcher-3-native", "refs/heads/feat/launcher-3-ffxi-setup", "refs/heads/feat/launcher-3-auto-update") -and !$dispatchTag) {
+            $tag = "v" + (Get-Content Launcher3/tauri.conf.json -Raw | ConvertFrom-Json).version
           } elseif ($dispatchTag -and $dispatchTag.StartsWith("v")) {
             $tag = $dispatchTag.Trim()
           } else {
@@ -199,7 +202,31 @@ jobs:
         shell: pwsh
         run: ./scripts/prepare-testing-48-rollback.ps1
 
+      - name: Build native launcher and verified updater pair
+        if: startsWith(steps.version.outputs.info_version, '3.')
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          if ("${{ steps.version.outputs.channel }}" -ne "testing" -or "${{ steps.version.outputs.info_version }}" -ne (Get-Content Launcher3/tauri.conf.json -Raw | ConvertFrom-Json).version) {
+            throw "Launcher 3 builds must match the Testing version in source."
+          }
+          ./Launcher3/build.ps1
+          cargo +stable-x86_64-pc-windows-msvc test --manifest-path Launcher3/Cargo.toml --release --locked
+          Invoke-WebRequest 'https://github.com/Infomatictek/soulspirexi-launcher/releases/download/v2.2.3-testing.55/SoulspireLauncher-win-x64.zip' -OutFile baseline.zip
+          if ((Get-FileHash baseline.zip).Hash -ne "c0ec72230557d133ad49b1f6264189c9984c3ad20083ac5e4bcb496f65b1e205") {
+            throw "Unexpected .55 baseline digest"
+          }
+          Expand-Archive baseline.zip baseline
+          $env:SOULSPIRE_CHECK_RETAIL_REGISTRY = '1'
+          $env:SOULSPIRE_PROBE_RETAIL = '1'
+          dotnet run --project Launcher3/checks -c Release -- baseline Launcher3/publish
+          New-Item -ItemType Directory -Force publish/SoulspireLauncher,publish/SoulspireUpdater
+          Copy-Item Launcher3/publish/SoulspireLauncher.exe publish/SoulspireLauncher/
+          Copy-Item Launcher3/publish/SoulspireUpdater.exe publish/SoulspireUpdater/
+
       - name: Bundle Flintlock model builder for native profiles
+        if: ${{ !startsWith(steps.version.outputs.info_version, '3.') }}
         shell: pwsh
         run: |
           python -m pip install "pyinstaller==6.16.0"
@@ -210,6 +237,7 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
 
       - name: Publish single-file Windows client launcher
+        if: ${{ !startsWith(steps.version.outputs.info_version, '3.') }}
         run: >
           dotnet publish SoulspireLauncher/SoulspireLauncher.csproj
           -c Release
@@ -223,6 +251,7 @@ jobs:
           -o publish/SoulspireLauncher
 
       - name: Publish standalone Windows updater helper (SoulspireUpdater.exe)
+        if: ${{ !startsWith(steps.version.outputs.info_version, '3.') }}
         run: >
           dotnet publish SoulspireUpdater/SoulspireUpdater.csproj
           -c Release
