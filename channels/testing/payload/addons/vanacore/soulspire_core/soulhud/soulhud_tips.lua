@@ -94,7 +94,7 @@ local SOULS = {
     chiweaver      = { w = 'Bare fists only', p = 'Empty-handed healer. Landing melee Chi bolts and ranged hand-to-hand weaponskills builds Chi Flow, which powers party-wide Chi Blast heals. Runs on zero MP.', scale = 'Runs purely on melee Chi Flow with zero MP. More Chi means stronger healing and more debuffs cleansed.' },
     blackbelt      = { w = 'Hand-to-Hand', p = 'Pure hand-to-hand striker. Gives up weapon variety for relentless kicks, Double Attack, crits and constant weaponskill flow.' },
     bishop         = { w = 'Club (+ Shield)', p = 'Proactive white mage. Cure healing and overhealing become Solace Ward barriers, and Banish, Holy or Club weaponskills stack Sacred Grace.' },
-    necromancer    = { w = 'Scythe', p = 'Commands undead thralls to tank and cast, drains life through weaponskills, and detonates thralls for burst damage.' },
+    necromancer    = { w = 'Scythe', p = 'Raise a single tank or lead a group of undead against one enemy. Give orders through the Magic menu.' },
     crimsonduelist = { w = '1H Sword, empty off-hand', p = 'Frontline duelist. Parries and ripostes, and gets tougher for every enfeeble on the enemy, backed by instant barriers.' },
     templar        = { w = 'Club + Shield', p = 'Holy frontliner healer. Single-target Cures splash to the whole party as heal-over-time, and melee hits pulse extra healing.' },
     aegistemplar   = { w = 'Club + Shield', p = 'Silver Aegis guardian. Intercepts damage for nearby allies and builds Zeal from blocks to power holy auras.' },
@@ -348,35 +348,31 @@ E.bishop = {
 
 E.necromancer = {
     pips = {
-        core  = 'Build: summon an Undead Warrior / Dullahan (Tank mode) to hold bosses and receive 100% of your single-target threat, or an Undead Mage / Corse (Caster mode) for party offense. Spend: command your thrall via Grim Reaping / Grim Incantations, or detonate it with Corpse Explosion.',
-        scale = 'While any thrall lives, Dark Pact grants you +8/12/16/20% Double Attack, +10/15/20/25 Store TP and +10/20/35/50 Accuracy, and Grim Conversion turns your Magic stats into melee Accuracy, Attack, Haste and Weaponskill Damage.',
+        core  = 'Choose a lead before battle. Wight, Bhoot, Vampire and Dullahan tank alone. Lich, Gravehound, Draugar and Corse can lead a Legion.',
+        scale = 'Muster Dead opens the follower list outside battle. Bind one different undead at level 20 and a second at 40. Each member deals less damage in a group.',
         live  = function(c)
-            local mode = str(c.kv, 'thrall_mode')
-            if mode == 'dullahan' or mode == 'warrior' then
-                return ('Tank Thrall (%s) active: Dark Pact is online, your single-target threat funnels to your thrall, and Cures on you forward 80%% to it.'):format(mode)
-            elseif mode == 'corse' or mode == 'mage' then
-                return ('Caster Thrall (%s) active: Dark Pact is online and Grim Incantations are unlocked.'):format(mode)
-            end
-            return 'No Undead Thrall summoned. Dark Pact is offline.'
+            if num(c.kv, 'thrall_id') <= 0 then return 'Raise Wight to tank or Lich to fight behind another tank.' end
+            if str(c.kv, 'orders') == 'muster' then return 'Bind a follower or cast Muster Dead again to return to commands.' end
+            if str(c.kv, 'sq') ~= '' then return 'LIC is Lich, COR is Corse, HND is Gravehound and DRA is Draugar. Each number shows that follower’s HP.' end
+            return 'The Magic menu shows the commands for your lead.'
         end,
         nxt   = function(c)
-            if num(c.kv, 'thrall_id') <= 0 then return 'Summon Undead Warrior/Dullahan to tank, or Undead Mage/Corse for caster support.' end
-            return 'Use Scythe weaponskills to drain life into you and your thrall.'
+            if str(c.kv, 'orders') == 'manual' then return 'Cast Grave Orders to resume Assist.' end
+            if str(c.kv, 'sq') ~= '' then return 'Use Legion Assault on the lead’s enemy when your followers are in range.' end
+            return 'Assist follows your battle target. Heel recalls your undead and switches to Manual.'
         end,
     },
     bar = {
-        core  = 'Tracks your active Undead Thrall\'s remaining HP%. Scythe weaponskills and Cures cast on you keep your Tank Thrall topped up.',
-        scale = 'Tank Thralls gain massive Max HP, -30% damage taken and AoE immunity.',
+        core  = 'Tracks lead HP. A Lich or Corse also shows MP. Reanimate can restore a naturally fallen lead.',
+        scale = 'Only the lead grants commands. Losing the lead releases every follower.',
         live  = function(c)
-            local id = num(c.kv, 'thrall_id')
-            local hpp = math.floor(num(c.kv, 'thrall_hpp'))
-            if id <= 0 then return 'No thrall is currently active.' end
-            return ('Thrall is at %d%% HP.'):format(hpp)
+            if num(c.kv, 'thrall_id') <= 0 then return 'No undead lead is active.' end
+            return ('Lead HP is %d%%.'):format(num(c.kv, 'thrall_hpp'))
         end,
         nxt   = function(c)
-            if num(c.kv, 'thrall_id') <= 0 then return 'Call an Undead Thrall to activate your companion bar.' end
-            if num(c.kv, 'thrall_hpp') < 50 then return 'Land a Scythe weaponskill or use Blood Saber / Bone Aegis to mend your thrall.' end
-            return 'Command your thrall with Grim Reaping or Grim Incantations.'
+            if num(c.kv, 'reanimate_ready') > 0 then return 'Cast Reanimate before the timer runs out.' end
+            if num(c.kv, 'thrall_id') <= 0 then return 'Use a Raise spell before the pull.' end
+            return 'Use a scythe weapon skill or Life Funnel to sustain your lead. Replace fallen followers between fights.'
         end,
     },
 }

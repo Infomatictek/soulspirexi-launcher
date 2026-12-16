@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.57",
+  "manifestVersion": "2.2.3-testing.58",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
-    "version": "Goetist v2 combat redesign & Astral Rebirth (patch 0110)",
-    "branch": "main",
-    "commit": "11b5ea1b56d233144c85acc2b1aeb6b77673dc83",
+    "version": "Coordinated Goetist v2, Necromancer Legion, Channeler Conduit, Global Healing & Echo AI",
+    "branch": "feat/overnight-blm-heal-ai-candidate",
+    "commit": "pending-final-integration",
     "crystalJobsHooks": 27,
-    "notes": "Requires server patch 0110-goetist-redesign-astral-rebirth.patch, Goetist v2 Lua overrides, and paired VanaCore v0.9.57-soulspire-native.38 10-field SSDSB GoetistBook + Astral Rebirth support."
+    "notes": "Coordinated Testing candidate integrating Necromancer Legion (0108-0109), Goetist Arcane Resolve, Global Cure I-VI, Echo positioning/healer AI, and Channeler Living Conduit."
   },
   "serverName": "SoulspireXI",
   "tagline": "Faerie Companions (Eos & Titania) • Job Specs • 4-Tier Weaponskill Talent Trees",
@@ -9871,10 +9871,10 @@
     },
     {
       "category": "addon",
-      "sourcePath": "addons/vanacore/soulspire_core/data/soul-dynamic-spellbooks.json",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-dynamic-spellbooks.json",
       "targetPath": "vanacore/soulspire_core/data/soul-dynamic-spellbooks.json",
-      "sha256": "c1a9862d236402f717bf73d207d883eb9009145519a4688b624582937a2b58bc",
-      "size": 44749
+      "sha256": "9246ff44cf09f9413de6cd6e3d161ce83f09f445771639532238910060b411d1",
+      "size": 125458
     },
     {
       "category": "addon",
@@ -9999,8 +9999,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/soulhud_layout.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_layout.lua",
-      "sha256": "e51899bbebe8094b98ce78f586ee09d986c58fed48c09536367c123e8827e9b6",
-      "size": 56782
+      "sha256": "553d0d6d62f62b96284347b6b1de0e78bc5544440ae9cbe88050aeb14f7a5787",
+      "size": 56797
     },
     {
       "category": "addon",
@@ -10041,8 +10041,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/soulhud_tips.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_tips.lua",
-      "sha256": "5e2a0e538b1d56dab1d17ab2c694bdb290dca75193b756a78ddfd3c747623efc",
-      "size": 104433
+      "sha256": "156b09b4d6f8b8bb1009419e2674b410986de269f51487ed35d44badafddaa4b",
+      "size": 104122
     },
     {
       "category": "addon",
@@ -12634,8 +12634,8 @@
       "notes": "VanaCore v0.9.57-soulspire-native.38 Modern Native profile (zero-Ashita) with Goetist v2 56-spell dynamic descriptions, damaging Stage V progression, World Ender projected bonus, and Astral Rebirth cast-time & exhaustion sync.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.57"
+    "manifestVersion": "2.2.3-testing.58"
   },
-  "version": "2.2.3-testing.57",
-  "notes": "Goetist v2 combat redesign & Astral Rebirth (patch 0110), paired VanaCore v0.9.57-soulspire-native.38 56-spell descriptions + exhaustion sync, and redesigned native Goetist HUD with fractional/next-tick recovery display. Compatible with Launcher 3 (v3.0.0-testing.2)."
+  "version": "2.2.3-testing.58",
+  "notes": "Coordinated Testing 2.2.3-testing.58 candidate: Goetist casting & Arcane Resolve, Necromancer Legion, Channeler Living Conduit, Global Cure I-VI, Echo 16y positioning & 20y support radii."
 }
