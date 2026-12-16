@@ -6,7 +6,7 @@
   "serverCompatibility": {
     "version": "Necromancer Legion (patch 0109)",
     "branch": "main",
-    "commit": "07661dfa276f2c1dfe03116147c00d087294d7f6",
+    "commit": "2d03d62478881c334c186436b3c4bf9bd1cb29f6",
     "crystalJobsHooks": 27,
     "notes": "Requires the paired Necromancer server and matching Legion spellbook. Retains Goetist support."
   },
