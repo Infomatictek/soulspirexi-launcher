@@ -159,10 +159,18 @@ internal static class RetailDownload
                 holds.Add(data);
                 if (!await Matches(data, parts[i], Token)) throw new InvalidDataException("Installer verification failed.");
             }
-            using var process = Process.Start(new ProcessStartInfo(holds[0].Name) { WorkingDirectory = dir, UseShellExecute = false })
-                ?? throw new IOException("Could not start the extractor.");
-            await process.WaitForExitAsync(Token);
-            if (process.ExitCode != 0) throw new IOException("Extraction did not finish.");
+            Token.ThrowIfCancellationRequested();
+            try
+            {
+                using var process = Process.Start(new ProcessStartInfo(holds[0].Name) { WorkingDirectory = dir, UseShellExecute = true })
+                    ?? throw new IOException("Could not start the extractor.");
+                await process.WaitForExitAsync(Token);
+                if (process.ExitCode != 0) throw new IOException("Extraction did not finish.");
+            }
+            catch (System.ComponentModel.Win32Exception e) when (e.NativeErrorCode == 1223)
+            {
+                throw new IOException("Windows approval was declined. Your downloads are saved.");
+            }
         }
         finally { foreach (var data in holds) data.Dispose(); }
     }

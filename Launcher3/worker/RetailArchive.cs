@@ -15,9 +15,12 @@ internal static class RetailArchive
     internal record Manifest(int FormatVersion, string Archive, string Compression, int BlockSize,
         long TotalCompressedSize, long TotalUncompressedSize, string ArchiveSha256, Volume[] Parts);
 
+    // Send the FFXIDownloader v1 compatibility token and our own product
+    // identity on both the manifest and every volume, including resumed GETs.
     static readonly HttpClient Client = new(new HttpClientHandler { AllowAutoRedirect = false })
     {
-        Timeout = TimeSpan.FromSeconds(45), MaxResponseContentBufferSize = 128 * 1024
+        Timeout = TimeSpan.FromSeconds(45), MaxResponseContentBufferSize = 128 * 1024,
+        DefaultRequestHeaders = { UserAgent = { new("FFXIDownloader", "1.0"), new("SoulspireXI", "3.0") } }
     };
 
     static Uri Origin(string region)
@@ -53,10 +56,35 @@ internal static class RetailArchive
     {
         using var request = new HttpRequestMessage(HttpMethod.Get,
             new Uri(Origin(region), $"manifest_{region.ToLowerInvariant()}.json"));
-        request.Headers.UserAgent.ParseAdd("SoulspireXI/3.0");
         using var reply = await Client.SendAsync(request, Token);
         reply.EnsureSuccessStatusCode();
         return Parse(region, await reply.Content.ReadAsByteArrayAsync(Token));
+    }
+
+    internal static async Task<Manifest?> SelectArchive(Func<Task<Manifest>> fetch)
+    {
+        try { return await fetch(); }
+        catch (HttpRequestException e) when (e.StatusCode is System.Net.HttpStatusCode.Forbidden
+            or System.Net.HttpStatusCode.NotFound or System.Net.HttpStatusCode.Gone)
+        {
+            // Only fall back on a missing/unavailable manifest. Never retry
+            // elsewhere on cancellation, TLS errors or failed verification.
+            return null;
+        }
+    }
+
+    internal static async Task ProbeHeader(string region, Manifest m, CancellationToken ct)
+    {
+        using var request = new HttpRequestMessage(HttpMethod.Get, new Uri(Origin(region), m.Parts[0].Name));
+        request.Headers.Range = new(0, 15);
+        using var reply = await Client.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, ct);
+        reply.EnsureSuccessStatusCode();
+        using var stream = await reply.Content.ReadAsStreamAsync(ct);
+        var header = new byte[16];
+        await stream.ReadExactlyAsync(header, ct);
+        if (!header.AsSpan(0,4).SequenceEqual("FXPK"u8) || BitConverter.ToInt32(header,4) != 1 ||
+            BitConverter.ToInt32(header,8) != m.BlockSize || BitConverter.ToInt32(header,12) != 0)
+            throw new InvalidDataException("Unexpected live FXPK header.");
     }
 
     internal static void Report(string stage, string progress, long completed = 0, long total = 0) =>
@@ -65,7 +93,21 @@ internal static class RetailArchive
     internal static async Task Install(string region, Func<string, Task> runSetup)
     {
         Report("download", "Checking available space and saved downloads…");
-        var m = await Fetch(region);
+        var m = await SelectArchive(() => Fetch(region));
+        if (m == null)
+        {
+            Report("download", "Using the earlier Square Enix download. Its extractor may ask for Windows approval.");
+            await RetailDownload.Download(region);
+            Checkpoint();
+            Report("extract", "Keep the default folder in the Square Enix extractor. Setup will follow automatically.");
+            await RetailDownload.Extract(region);
+            var setupPath = NativeSync.Safe(RetailDownload.Folder(region), $"FFXIFullSetup_{region}/FFXISetup.exe");
+            if (!File.Exists(setupPath))
+                throw new IOException("Setup was not found. If you changed folders, open FFXISetup.exe there, then choose Check again.");
+            Report("setup", "Install PlayOnline Viewer and FINAL FANTASY XI in Square Enix setup.");
+            await runSetup(setupPath);
+            return;
+        }
         string dir = NativeSync.Safe(RetailDownload.Folder(region), m.ArchiveSha256.ToLowerInvariant());
         Directory.CreateDirectory(dir);
         using var gate = File.Open(NativeSync.Safe(dir, "install.lock"), FileMode.OpenOrCreate, FileAccess.Write, FileShare.None);

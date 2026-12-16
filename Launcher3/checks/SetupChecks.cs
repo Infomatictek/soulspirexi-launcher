@@ -71,6 +71,22 @@ internal static class SetupChecks
         }
         catch (InvalidOperationException) { }
         Sample(root);
+        foreach (int status in new[] {403,404,410,500})
+        {
+            var code = (System.Net.HttpStatusCode)status;
+            try
+            {
+                var choice = await RetailArchive.SelectArchive(() => throw new HttpRequestException("fixture", null, code));
+                Assert(status != 500 && choice == null);
+            }
+            catch (HttpRequestException) when (status == 500) { }
+        }
+        try
+        {
+            await RetailArchive.SelectArchive(() => throw new InvalidDataException("bad manifest"));
+            throw new Exception("Invalid manifest fell back silently.");
+        }
+        catch (InvalidDataException) { }
         var query = RetailVersions.Request("EU","30261012_1",false);
         Assert(query.Length == 88 && query[12] == 7 && query.AsSpan(16,8).SequenceEqual("W20\00001"u8));
         Assert(RetailVersions.Request("JP","",true).AsSpan(16,8).SequenceEqual("W20\01000"u8));
@@ -106,8 +122,24 @@ internal static class SetupChecks
                 {
                     var archive = await RetailArchive.Fetch(region);
                     Console.WriteLine($"FXPK {region}: {archive.Parts.Length} volumes, {archive.TotalCompressedSize} bytes, {archive.ArchiveSha256}");
+                    using var headerDeadline = new CancellationTokenSource(TimeSpan.FromSeconds(10));
+                    await RetailArchive.ProbeHeader(region, archive, headerDeadline.Token);
+                    Console.WriteLine($"FXPK {region} header verified.");
                 }
-                catch (Exception ex) { Console.WriteLine($"FXPK {region} unavailable: {ex.Message}"); }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"FXPK {region} unavailable: {ex.Message}");
+                    try
+                    {
+                        using var client = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false }) { Timeout = TimeSpan.FromSeconds(10) };
+                        using var head = new HttpRequestMessage(HttpMethod.Head, RetailDownload.Source(region,0));
+                        using var firstVolume = await client.SendAsync(head);
+                        firstVolume.EnsureSuccessStatusCode();
+                        Assert(firstVolume.Content.Headers.ContentLength == RetailDownload.Parts(region)[0].Size);
+                        Console.WriteLine($"Earlier {region} installer first volume available.");
+                    }
+                    catch (Exception error) { Console.WriteLine($"Earlier {region} installer inconclusive: {error.Message}"); }
+                }
             }
         }
         Console.WriteLine("Split FXPK, Windows LZMS, TAR, installer integrity and retail version checks passed.");
