@@ -293,6 +293,15 @@ class VanaCoreCompatibilityTests(unittest.TestCase):
             else:
                 self.assertIn(prof["commitSha"], prof["packageUrl"])
 
+    def test_goetist_astral_rebirth_hud_fractional_and_exact_tick_display(self):
+        hud_path = REPO_ROOT / "channels" / "testing" / "payload" / "addons" / "vanacore" / "soulspire_core" / "soulhud" / "soulhud_layout.lua"
+        src = hud_path.read_text(encoding="utf-8")
+        self.assertIn("(rbSnap * 5) % 100 ~= 0", src)
+        self.assertIn("Next +%d", src)
+        self.assertIn("rb_granted", src)
+        self.assertIn("rb_total", src)
+        self.assertNotIn("Overchannel", src)
+
 
 if __name__ == "__main__":
     unittest.main()

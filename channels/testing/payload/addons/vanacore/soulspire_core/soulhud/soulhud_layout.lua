@@ -248,12 +248,29 @@ BESPOKE.astromancer = function(kv)
         { 'Spark', 'Arc Flash', 'Thunderbolt', 'Supercell', 'Thunderstar', 'Wrathbolt' },
         { 'Ripple', 'Torrent', 'Deluge', 'Tsunami', 'Maelstrom', 'Abyssal Tide' },
     }
-    local rbRem   = num(kv, 'rb_rem')
-    local rbPen   = num(kv, 'rb_pen')
-    local rbTick  = num(kv, 'rb_tick')
+    local rbRem     = num(kv, 'rb_rem')
+    local rbPen     = num(kv, 'rb_pen')
+    local rbTick    = num(kv, 'rb_tick')
+    local rbSnap    = num(kv, 'rb_snap')
+    local rbGranted = num(kv, 'rb_granted')
+    local rbTotal   = num(kv, 'rb_total')
     if rbRem > 0 then
         local pen = rbPen > 0 and rbPen or 150
-        local tickText = string.format('MP Recovery +%d / 3s', rbTick)
+        local totalMp = rbTotal > 0 and rbTotal or (rbSnap > 0 and math.floor(rbSnap * 50 / 100) or 0)
+        local tickText, rightText
+        if rbSnap > 0 and (rbSnap * 5) % 100 ~= 0 then
+            -- Fractional snapshot (e.g. 870 MaxMP -> 43.5/3s, alternating +43/+44 -> exact 435 MP total)
+            local rateFmt = ((rbSnap * 5) % 10 == 0) and string.format('%.1f', rbSnap * 0.05) or string.format('%.2f', rbSnap * 0.05)
+            local nextPart = rbTick > 0 and string.format(' · Next +%d', rbTick) or ''
+            local progPart = totalMp > 0 and string.format(' (%d/%d)', rbGranted, totalMp) or ''
+            tickText  = string.format('MP Recovery +%s / 3s%s%s', rateFmt, nextPart, progPart)
+            rightText = rbTick > 0 and string.format('Next +%d (%ds)', rbTick, rbRem) or string.format('+%s / 3s (%ds)', rateFmt, rbRem)
+        else
+            local exactTick = rbTick > 0 and rbTick or (rbSnap > 0 and math.floor(rbSnap * 5 / 100) or 0)
+            local progPart  = totalMp > 0 and string.format(' (%d/%d)', rbGranted, totalMp) or ''
+            tickText  = string.format('MP Recovery +%d / 3s%s', exactTick, progPart)
+            rightText = string.format('+%d / 3s (%ds)', exactTick, rbRem)
+        end
         return {
             pips = badge(string.format('ASTRAL REBIRTH — %ds', rbRem), string.format('Casting Time +%d%%', pen), true),
             bar  = {
@@ -265,7 +282,7 @@ BESPOKE.astromancer = function(kv)
                 fmt       = 'sec',
                 warn      = pen >= 150,
                 idle      = 'Ready',
-                right     = string.format('+%d / 3s (%ds)', rbTick, rbRem),
+                right     = rightText,
             },
         }
     end

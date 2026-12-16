@@ -5,8 +5,8 @@
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
     "version": "Goetist v2 combat redesign & Astral Rebirth (patch 0110)",
-    "branch": "feat/goetist-combat-redesign",
-    "commit": "7f112f02d298c25936f5e149ed0775fa89b1d468",
+    "branch": "main",
+    "commit": "9863a3f5552b6a75c02c1097ae3b3ade96d34345",
     "crystalJobsHooks": 27,
     "notes": "Requires server patch 0110-goetist-redesign-astral-rebirth.patch, Goetist v2 Lua overrides, and paired VanaCore v0.9.57-soulspire-native.38 10-field SSDSB GoetistBook + Astral Rebirth support."
   },
@@ -9999,8 +9999,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/soulhud_layout.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_layout.lua",
-      "sha256": "641584c3020a595fd31b1c72b8fabd512963ad1022dfd2726e20621de03906f9",
-      "size": 55520
+      "sha256": "e51899bbebe8094b98ce78f586ee09d986c58fed48c09536367c123e8827e9b6",
+      "size": 56782
     },
     {
       "category": "addon",
@@ -12637,5 +12637,5 @@
     "manifestVersion": "2.2.3-testing.57"
   },
   "version": "2.2.3-testing.57",
-  "notes": "Goetist v2 combat redesign & Astral Rebirth (patch 0110), paired VanaCore v0.9.57-soulspire-native.38 56-spell descriptions + exhaustion sync, and redesigned native Goetist HUD. The launcher executable remains on Testing .55."
+  "notes": "Goetist v2 combat redesign & Astral Rebirth (patch 0110), paired VanaCore v0.9.57-soulspire-native.38 56-spell descriptions + exhaustion sync, and redesigned native Goetist HUD with fractional/next-tick recovery display. Compatible with Launcher 3 (v3.0.0-testing.2)."
 }
