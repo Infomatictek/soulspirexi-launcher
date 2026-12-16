@@ -1,0 +1,81 @@
+using System.Security.Cryptography;
+using System.Text.Json;
+using SoulspireLauncher.Models;
+using SoulspireLauncher.Services;
+
+static void Require(bool ok, string message)
+{
+    if (!ok) throw new InvalidDataException(message);
+}
+static string Hash(string f) => LauncherPackageVerifier.ComputeSha256Hex(f);
+var temp = Directory.CreateTempSubdirectory("Soulspire-Checks-");
+try
+{
+    var root = temp.FullName;
+    await StartupChecks.Run();
+    if (args is ["--startup-checks"]) return;
+    await RetailChecks.Run(root);
+    if (args is ["--retail-checks"]) return;
+    var service = new SettingsService(root, root);
+    var s = LauncherSettings.CreateDefault(root);
+    s.Username = "Fixture";
+    s.RememberPassword = true;
+    var secret = Convert.ToHexString(RandomNumberGenerator.GetBytes(18));
+    service.Save(s, secret);
+    Require(!File.ReadAllText(service.SettingsPath).Contains(secret) && service.UnprotectPassword(service.Load()) == secret, "DPAPI round trip failed");
+
+    var offline = args.Length == 3 && args[2] == "--offline";
+    if (args.Length == 2 || offline)
+    {
+        var old = Path.GetFullPath(args[0]);
+        var candidate = Path.GetFullPath(args[1]);
+        string[] names = ["SoulspireLauncher.exe", "SoulspireUpdater.exe"];
+        foreach(var name in names) File.Copy(Path.Combine(old,name),Path.Combine(root,name));
+        var plan = new LauncherUpdatePlan
+        {
+            InstallRoot=root, TargetExePath=Path.Combine(root,names[0]), StagedExePath=Path.Combine(candidate,names[0]),
+            StagedUpdaterPath=Path.Combine(candidate,names[1]), CurrentVersion="2.2.3-testing.55",
+            TargetVersion="3.0.0-testing.5", Channel="testing"
+        };
+        plan.ExpectedExeSha256=Hash(plan.StagedExePath);
+        plan.ExpectedUpdaterSha256=Hash(plan.StagedUpdaterPath);
+        UpgradeChecks.Run(root, plan);
+        plan.ExpectedUpdaterSha256=new string('0',64);
+        Require(!LauncherInstallationService.ApplyStagedUpdate(plan).Success,"Tampered updater accepted");
+        plan.ExpectedUpdaterSha256=Hash(plan.StagedUpdaterPath);
+        // Deny replacement of the second file so recovery must finish a mixed pair.
+        using (File.Open(Path.Combine(root,names[1]),FileMode.Open,FileAccess.Read,FileShare.Read))
+        {
+            var interrupted=LauncherInstallationService.ApplyStagedUpdate(plan,maxLockRetries:1);
+            Require(!interrupted.Success && LauncherInstallationService.HasPendingReleasePair(root),"Missing interruption journal");
+            Require(Hash(Path.Combine(root,names[0]))==plan.ExpectedExeSha256,"First file not switched");
+            Require(Hash(Path.Combine(root,names[1]))==Hash(Path.Combine(old,names[1])),"Second file changed unexpectedly");
+        }
+        var recovery=LauncherInstallationService.GetVerifiedRecoveryUpdater(root);
+        Require(recovery!=null && Hash(recovery)==plan.ExpectedUpdaterSha256,"Missing verified recovery helper");
+        LauncherInstallationService.RecoverFromInterruptedUpdate(root);
+        Require(!LauncherInstallationService.HasPendingReleasePair(root),"Unfinished recovery");
+        foreach(var name in names) Require(Hash(Path.Combine(root,name))==Hash(Path.Combine(candidate,name)),"Installed pair mismatch");
+        Require(LauncherInstallationService.CanRollback(root,out _),"No verified rollback");
+        var result=LauncherInstallationService.RollbackToPrevious(root);
+        Require(result.Success,result.Message);
+        foreach(var name in names) Require(Hash(Path.Combine(root,name))==Hash(Path.Combine(old,name)),"Restored pair mismatch");
+        Require(service.UnprotectPassword(service.Load())==secret,"Settings changed on rollback");
+        Console.WriteLine("Bad updater rejected. Recovered interrupted pair and restored both original binaries byte-for-byte.");
+    }
+    if (offline) return;
+    var url="https://downloads.soulspirexi.com/channels/testing/";
+    using var http=new HttpClient(new HttpClientHandler{AllowAutoRedirect=false});
+    var bytes=await http.GetByteArrayAsync(url+"release-approval.json");
+    var key=LauncherPackageVerifier.LoadEmbeddedTrustedPublicKeyPem();
+    var approval=ReleaseApproval.Verify(bytes,"testing",key);
+    var manifest=await http.GetByteArrayAsync(url+"manifest.json");
+    var parsed=JsonSerializer.Deserialize<LauncherManifest>(manifest)!;
+    approval.RequireManifest(parsed,Convert.ToHexString(SHA256.HashData(manifest)),"3.0.0-testing.5");
+    bool rejected=false;
+    try{approval.RequireManifest(parsed,new string('0',64),"3.0.0-testing.5");}
+    catch(InvalidDataException){rejected=true;}
+    Require(rejected,"Tampered manifest accepted");
+    Console.WriteLine("DPAPI, signed approval and manifest tampering checks passed.");
+}
+finally { temp.Delete(true); }

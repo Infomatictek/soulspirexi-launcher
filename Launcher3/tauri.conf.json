@@ -1,0 +1,32 @@
+{
+  "productName": "SoulspireXI Launcher",
+  "version": "3.0.0-testing.5",
+  "identifier": "com.soulspirexi.launcher",
+  "build": {
+    "frontendDist": "dist"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "title": "SoulspireXI Launcher",
+        "additionalBrowserArgs": "--disable-accelerated-video-decode",
+        "width": 1120,
+        "height": 700,
+        "minWidth": 660,
+        "minHeight": 460,
+        "center": true,
+        "backgroundColor": "#071322"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; connect-src ipc: http://ipc.localhost; style-src 'self'; img-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'"
+    }
+  },
+  "bundle": {
+    "active": false,
+    "icon": [
+      "../SoulspireLauncher/Assets/app.ico"
+    ]
+  }
+}

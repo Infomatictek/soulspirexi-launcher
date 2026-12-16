@@ -11,7 +11,9 @@ internal static class Program
 {
     private static readonly JsonSerializerOptions JsonOptions = new() { PropertyNameCaseInsensitive = true };
 
-    public static int Main(string[] args)
+    public static int Main(string[] args) => Run(args, null);
+
+    internal static int Run(string[] args, Func<LauncherUpdatePlan, string, Action<string>, int>? apply)
     {
         string? mode = null;
         string? planPath = null;
@@ -49,7 +51,7 @@ internal static class Program
 
         if (string.Equals(mode, "apply", StringComparison.OrdinalIgnoreCase) && !string.IsNullOrWhiteSpace(planPath))
         {
-            return RunApply(planPath, parentPid);
+            return RunApply(planPath, parentPid, apply);
         }
 
         if (string.Equals(mode, "rollback", StringComparison.OrdinalIgnoreCase) && !string.IsNullOrWhiteSpace(installRootArg))
@@ -66,8 +68,8 @@ internal static class Program
                 WaitForProcessExit(parentPid, TimeSpan.FromSeconds(45), message => AppendLog(logFile, message));
                 var result = LauncherInstallationService.RecoverFromInterruptedUpdate(root);
                 AppendLog(logFile, result.Summary);
-                StartLauncher(Path.Combine(root, LauncherInstallationService.CanonicalLauncherExeName), string.Empty);
-                return 0;
+                return StartLauncher(Path.Combine(root, LauncherInstallationService.CanonicalLauncherExeName),
+                    string.Empty, message => AppendLog(logFile, message)) ? 0 : 1;
             }
             catch (Exception ex)
             {
@@ -79,7 +81,8 @@ internal static class Program
         return 2;
     }
 
-    private static int RunApply(string planPath, int cliParentPid)
+    private static int RunApply(string planPath, int cliParentPid,
+        Func<LauncherUpdatePlan, string, Action<string>, int>? apply)
     {
         LauncherUpdatePlan? plan;
         try
@@ -99,11 +102,16 @@ internal static class Program
         void Log(string message) => AppendLog(Path.Combine(installRoot, "logs", "updater.log"), message);
         WaitForProcessExit(cliParentPid > 0 ? cliParentPid : plan.ParentProcessId, TimeSpan.FromSeconds(45), Log);
 
+        // Only the 3.x entry point supplies the WebView2-aware apply handler.
+        if (apply is not null)
+            return apply(plan, installRoot, Log);
+
         var result = LauncherInstallationService.ApplyStagedUpdate(plan, log: Log);
         Log(result.Message);
         if (result.Success || result.RolledBack)
         {
-            StartLauncher(result.TargetExePath, result.Success ? plan.RestartArguments : "--update-failed");
+            if (!StartLauncher(result.TargetExePath, result.Success ? plan.RestartArguments : "--update-failed", Log))
+                return 1;
         }
 
         return result.Success ? 0 : 1;
@@ -120,8 +128,7 @@ internal static class Program
         if (!result.Success)
             return 1;
 
-        StartLauncher(result.TargetExePath, $"--rolled-back --updated-to \"{result.ActiveVersion}\"");
-        return 0;
+        return StartLauncher(result.TargetExePath, $"--rolled-back --updated-to \"{result.ActiveVersion}\"", Log) ? 0 : 1;
     }
 
     private static void WaitForProcessExit(int pid, TimeSpan timeout, Action<string> log)
@@ -153,21 +160,24 @@ internal static class Program
         Thread.Sleep(350);
     }
 
-    private static void StartLauncher(string exePath, string arguments)
+    private static bool StartLauncher(string exePath, string arguments, Action<string> log)
     {
         try
         {
-            Process.Start(new ProcessStartInfo
+            using var child = Process.Start(new ProcessStartInfo
             {
                 FileName = exePath,
                 Arguments = arguments,
                 WorkingDirectory = Path.GetDirectoryName(exePath) ?? string.Empty,
-                UseShellExecute = true
+                // This is a known executable. A hidden runner must not depend on Explorer.
+                UseShellExecute = false
             });
+            return child is not null;
         }
-        catch
+        catch (Exception ex)
         {
-            // Nothing more we can do if shell launch fails.
+            log($"Launcher restart failed: {ex.Message}");
+            return false;
         }
     }
 

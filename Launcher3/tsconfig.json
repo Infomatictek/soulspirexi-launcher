@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "strict": true,
+    "outDir": "dist",
+    "lib": ["DOM", "DOM.Iterable", "ES2022"]
+  },
+  "include": ["web/*.ts"]
+}

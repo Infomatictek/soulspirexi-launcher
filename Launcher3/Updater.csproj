@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Company>SoulspireXI</Company>
+    <Product>SoulspireXI Launcher Updater</Product>
+    <AssemblyName>SoulspireUpdater</AssemblyName>
+    <StartupObject>Launcher3.Worker</StartupObject>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Version>3.0.0-testing.5</Version>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <PublishSingleFile>true</PublishSingleFile>
+    <!-- The .55 launcher starts this binary hidden. A shared-runtime failure
+         would happen before our Main method could recover or show an error. -->
+    <SelfContained>true</SelfContained>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Checks" />
+    <Compile Include="worker/*.cs;../SoulspireUpdater/Program.cs;../SoulspireLauncher/Models/*.cs;../SoulspireLauncher/Services/*.cs" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="8.0.0" />
+    <EmbeddedResource Include="../keys/soulspire-launcher-release-v1.pub.pem" LogicalName="SoulspireLauncher.Resources.release-signing-public.pem" />
+    <EmbeddedResource Include="../scripts/build_flintlock_models.py;../scripts/flintlock_pair.py;worker/runtime.json" />
+  </ItemGroup>
+</Project>
