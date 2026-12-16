@@ -72,51 +72,61 @@
       </section>
       <div id="launch">
         <button id="play">PLAY</button
-        ><small id="version">Preview 5</small>
+        ><small id="version">Preview 6</small>
       </div>
     </footer>
     <dialog id="retail" aria-labelledby="retail-title">
       <div class="row">
-        <h2 id="retail-title">FINAL FANTASY XI</h2>
+        <h2 id="retail-title">Set up SoulspireXI</h2>
         <button data-close aria-label="Close FFXI setup">Close</button>
       </div>
+      <ol id="journey">
+        <li>1 · Download</li><li>2 · Unpack</li><li>3 · Install FFXI</li><li>4 · Connect</li>
+      </ol>
       <div class="row">
-        <label>Installation region
+        <label>Game region
           <select id="retail-region"><option>US</option><option>EU</option><option>JP</option></select>
         </label>
         <div id="retail-build"></div>
-        <button id="retail-detect">Detect folders</button>
       </div>
-      <label>Game folder<input id="retail-game" autocomplete="off" /></label>
-      <label>PlayOnline Viewer folder<input id="retail-pol" autocomplete="off" /></label>
-      <div class="row">
-        <button id="retail-scan">Check folders</button>
-        <button id="retail-profile">Use in settings</button>
-        <button id="retail-patch">Update via PlayOnline</button>
-      </div>
-      <details id="retail-get">
-        <summary>Download &amp; install FFXI</summary>
-        <p>Review the Square Enix agreement for this region. Agree on their page to get the official downloader. You can also try the five-part archive if it is still available. Choose one method.</p>
-        <button id="retail-license">Open Square Enix download page ↗</button>
-        <label><input type="checkbox" id="retail-agreed" /> I accepted the agreement for this region.</label>
-        <small id="retail-location"></small>
-        <div class="row">
-          <button id="retail-download" class="primary">Download / resume</button>
-          <button id="retail-extract">Extract</button>
-          <button id="retail-setup">Run setup</button>
-        </div>
-      </details>
-      <details>
-        <summary>Windows registration</summary>
-        <p id="retail-registered"></p>
-        <p>Repair sets the two installation paths above for all Windows users. Review the changes at the administrator prompt.</p>
-        <button id="retail-register">Repair registration…</button>
-      </details>
+      <section id="retail-get">
+        <p>Soulspire will download FINAL FANTASY XI, unpack it and open Square Enix setup. Install both PlayOnline Viewer and FINAL FANTASY XI there. Windows may ask for approval.</p>
+        <p>By choosing <b>Agree &amp; install</b>, you accept the
+          <button id="retail-license">Square Enix software license agreement</button> for this region.</p>
+      </section>
+      <p role="status" id="retail-message"></p>
+      <progress hidden id="retail-progress" aria-label="Setup progress" max="100"></progress>
+      <p id="retail-versions" aria-live="polite"></p>
       <div class="row actions">
-        <span role="status" id="retail-message"></span>
+        <button id="retail-detect">Check again</button>
         <button hidden id="retail-pause">Pause</button>
+        <button disabled id="retail-start" class="primary">Checking…</button>
       </div>
-      <progress hidden id="retail-progress" max="100"></progress>
+      <details id="retail-tools">
+        <summary>Existing installation and troubleshooting</summary>
+        <label>Game folder<input id="retail-game" autocomplete="off" /></label>
+        <label>PlayOnline Viewer folder<input id="retail-pol" autocomplete="off" /></label>
+        <div class="row">
+          <button id="retail-scan">Check folders</button>
+          <button id="retail-profile">Use in settings</button>
+          <button id="retail-patch">Open PlayOnline</button>
+        </div>
+        <details>
+          <summary>Earlier five-part installer</summary>
+          <small id="retail-location"></small>
+          <div class="row">
+            <button id="retail-download">Agree &amp; download</button>
+            <button id="retail-extract">Open extractor</button>
+            <button id="retail-setup">Run setup</button>
+          </div>
+        </details>
+        <details>
+          <summary>Windows registration</summary>
+          <p id="retail-registered"></p>
+          <p>Repair sets both paths for all Windows users. Review the administrator prompt.</p>
+          <button id="retail-register">Repair registration</button>
+        </details>
+      </details>
     </dialog>
     <dialog id="sheet">
       <form id="config">
@@ -247,12 +257,17 @@
     <dialog id="login">
       <form id="signIn">
         <h2>Play SoulspireXI</h2>
-        <label>Password for <span id="account"></span>
+        <label>SoulspireXI account
+          <input id="login-name" required maxlength="64" autocomplete="username" />
+        </label>
+        <label>Password
           <input id="once" type="password" required autocomplete="off" />
         </label>
+        <div role="status" id="login-status"></div>
+        <button id="signup" type="button">Create a SoulspireXI account</button>
         <div class="row actions">
-          <button type="button" data-close>Cancel</button>
-          <button class="primary">Play</button>
+          <button type="button" data-close>Cancel</button
+          ><button class="primary">Play</button>
         </div>
       </form>
     </dialog>

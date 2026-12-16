@@ -131,6 +131,29 @@ internal static class RetailInstall
             { WorkingDirectory = Path.GetDirectoryName(path)!, UseShellExecute = true });
     }
 
+    static async Task RunSetup(string path)
+    {
+        RequireIdle();
+        using var hold = File.OpenRead(path);
+        RequirePublisher(path);
+        Worker.Token.ThrowIfCancellationRequested();
+        try
+        {
+            using var setup = Process.Start(new ProcessStartInfo(path)
+            {
+                WorkingDirectory = Path.GetDirectoryName(path)!, UseShellExecute = true
+            }) ?? throw new IOException("Windows could not start Square Enix setup.");
+            // If Soulspire closes, never delete the files under an active installer.
+            await setup.WaitForExitAsync();
+            if (setup.ExitCode is not (0 or 3010))
+                throw new IOException($"Square Enix setup stopped ({setup.ExitCode}). Reopen setup to continue.");
+        }
+        catch (System.ComponentModel.Win32Exception e) when (e.NativeErrorCode == 1223)
+        {
+            throw new IOException("Windows approval was declined. The download is saved. Retry when ready.");
+        }
+    }
+
     static void RequireIdle()
     {
         foreach (var name in new[] { "pol", "polboot", "VanaCore", "FFXISetup" })
@@ -147,6 +170,22 @@ internal static class RetailInstall
         switch (op)
         {
             case "scan": break;
+            case "versions":
+                var pair = Scan(region, game, pol);
+                if (!pair.GameFound || !pair.ViewerFound)
+                    throw new IOException("Both client folders must be present to check versions.");
+                return await RetailVersions.Check(region, pair.GamePath, pair.PolPath);
+            case "signup":
+                Process.Start(new ProcessStartInfo("https://soulspirexi.com/register/") { UseShellExecute = true });
+                break;
+            case "install":
+                if (!options.TryGetProperty("agreed", out var accepted) || accepted.ValueKind != JsonValueKind.True)
+                    throw new InvalidOperationException("Review and accept the regional Square Enix agreement first.");
+                RequireIdle();
+                var existing = Scan(region, "", "");
+                if (existing.Registered) return existing;
+                await RetailArchive.Install(region, RunSetup);
+                return Scan(region, "", "");
             case "license":
                 var page = region == "JP" ? "ff11" : "ff11" + region.ToLowerInvariant();
                 Process.Start(new ProcessStartInfo($"https://www.playonline.com/{page}/download/media/install_win.html") { UseShellExecute = true });
@@ -162,8 +201,8 @@ internal static class RetailInstall
                 break;
             case "setup":
                 RequireIdle();
-                OpenSigned(NativeSync.Safe(RetailDownload.Folder(region), $"FFXIFullSetup_{region}/FFXISetup.exe"));
-                break;
+                await RunSetup(NativeSync.Safe(RetailDownload.Folder(region), $"FFXIFullSetup_{region}/FFXISetup.exe"));
+                return Scan(region, "", "");
             case "patch":
                 RequireIdle();
                 if (!Scan(region, game, pol).Registered) throw new IOException("Check the registered game folders first.");
