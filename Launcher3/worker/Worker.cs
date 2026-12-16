@@ -20,6 +20,8 @@ internal static class Worker
 
     public static int Main(string[] args)
     {
+        if (args is ["--register-retail", var region, var game, var pol])
+            return RetailInstall.Register(region, game, pol);
         if (args is not ["--worker"])
         {
             var status = SoulspireUpdater.Program.Run(args, Upgrade.Apply);
@@ -65,6 +67,7 @@ internal static class Worker
 
         Directory.CreateDirectory(r.Home);
         using var gate = File.Open(Path.Combine(r.Home, "launcher.lock"), FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None);
+        if (r.Action == "retail") return await RetailInstall.Run(r.Options);
         var store = new SettingsService(Root, r.Home);
         var fresh = !File.Exists(store.SettingsPath);
         if (!fresh) _ = JsonSerializer.Deserialize<LauncherSettings>(File.ReadAllText(store.SettingsPath), Json)

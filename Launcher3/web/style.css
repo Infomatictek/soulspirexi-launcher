@@ -97,6 +97,21 @@ i {
   background: #74edc6;
   box-shadow: 0 0 10px #65eacc;
 }
+#retail { width: min(650px, 94vw); }
+#retail label, #retail small { display: block; margin: 10px 0; }
+#retail details { border-top: 1px solid var(--line); padding: 13px 0; }
+#retail summary { cursor: pointer; color: var(--gold); }
+#retail :is(p,small,#retail-message,#retail-build) {
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--soft);
+}
+#retail .row { flex-wrap: wrap; }
+#retail .actions { margin-top: 0; }
+#retail-open, #retail button:not(.primary) { color: var(--gold); }
+#retail progress { margin-top: 12px; }
 #settings {
   border-left: 1px solid var(--line);
   padding: 2px 0 2px 18px;

@@ -28,6 +28,7 @@
         </svg>
         Settings
       </button>
+      <button id="retail-open" type="button">FFXI setup</button>
       <button id="cinematic-toggle" type="button" hidden>Pause cinematic</button>
     </header>
     <main>
@@ -71,9 +72,52 @@
       </section>
       <div id="launch">
         <button id="play">PLAY</button
-        ><small id="version">Preview 3</small>
+        ><small id="version">Preview 4</small>
       </div>
     </footer>
+    <dialog id="retail" aria-labelledby="retail-title">
+      <div class="row">
+        <h2 id="retail-title">FINAL FANTASY XI</h2>
+        <button data-close aria-label="Close FFXI setup">Close</button>
+      </div>
+      <div class="row">
+        <label>Installation region
+          <select id="retail-region"><option>US</option><option>EU</option><option>JP</option></select>
+        </label>
+        <div id="retail-build"></div>
+        <button id="retail-detect">Detect folders</button>
+      </div>
+      <label>Game folder<input id="retail-game" autocomplete="off" /></label>
+      <label>PlayOnline Viewer folder<input id="retail-pol" autocomplete="off" /></label>
+      <div class="row">
+        <button id="retail-scan">Check folders</button>
+        <button id="retail-profile">Use in settings</button>
+        <button id="retail-patch">Update via PlayOnline</button>
+      </div>
+      <details id="retail-get">
+        <summary>Download &amp; install FFXI</summary>
+        <p>Review the Square Enix agreement for this region. Agree on their page to get the official downloader. You can also try the five-part archive if it is still available. Choose one method.</p>
+        <button id="retail-license">Open Square Enix download page ↗</button>
+        <label><input type="checkbox" id="retail-agreed" /> I accepted the agreement for this region.</label>
+        <small id="retail-location"></small>
+        <div class="row">
+          <button id="retail-download" class="primary">Download / resume</button>
+          <button id="retail-extract">Extract</button>
+          <button id="retail-setup">Run setup</button>
+        </div>
+      </details>
+      <details>
+        <summary>Windows registration</summary>
+        <p id="retail-registered"></p>
+        <p>Repair sets the two installation paths above for all Windows users. Review the changes at the administrator prompt.</p>
+        <button id="retail-register">Repair registration…</button>
+      </details>
+      <div class="row actions">
+        <span role="status" id="retail-message"></span>
+        <button hidden id="retail-pause">Pause</button>
+      </div>
+      <progress hidden id="retail-progress" max="100"></progress>
+    </dialog>
     <dialog id="sheet">
       <form id="config">
         <div class="row">

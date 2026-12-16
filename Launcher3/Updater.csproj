@@ -6,7 +6,7 @@
     <AssemblyName>SoulspireUpdater</AssemblyName>
     <StartupObject>Launcher3.Worker</StartupObject>
     <TargetFramework>net8.0-windows</TargetFramework>
-    <Version>3.0.0-testing.3</Version>
+    <Version>3.0.0-testing.4</Version>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <PublishSingleFile>true</PublishSingleFile>
     <!-- The .55 launcher starts this binary hidden. A shared-runtime failure

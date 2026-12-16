@@ -10,6 +10,19 @@ For a packaged build, open the launcher with Windows animations enabled. Confirm
 
 ## Build and test
 
+### FFXI setup
+
+Choose **FFXI setup** and select the region of the Windows installation. **Detect folders** rereads that region's 32-bit install paths. **Check folders** inspects edited paths. The displayed build is a local patch.txt manifest label inferred from patch.cfg and the file size, not an online currency check. **Use in settings** fills the profile's FFXI folder for review. Save settings to persist it.
+
+* For fresh installations, review the regional Square Enix license page. The official downloader and interactive setup handle installation. The optional five-part download uses only the Square Enix CDN after explicit agreement, with three concurrent transfers, local resume and SHA-256 verification. Installer file lengths and digest reference: [Crystal Launcher 1.2.9](https://github.com/Offset437/FFXI-Crystal-Launcher/blob/6087c189d826faa9b98df9049de6e9a5234ae7db/src/installer.rs). No third-party launcher code or game data is bundled. Use the official downloader if those older archives change or disappear.
+* Extraction uses the verified part set. Keep the default extraction folder for **Run setup**. Complete both installers and then detect folders again. Windows setup and license prompts remain interactive.
+* **Update via PlayOnline** starts the registered Square Enix viewer. Use its Check Files or update flow and then check folders again. No retail credentials are collected. SoulspireXI repair stays separate.
+* **Repair registration** requests elevation and confirms the old and new machine-wide paths. It only writes 0001 and 1000 after checking the game files and Square Enix signatures. It refuses to displace a different working installation.
+
+Run `dotnet run --project checks -c Release -- --retail-checks` for offline checks. Set `SOULSPIRE_CHECK_RETAIL_REGISTRY=1` for the disposable HKCU test, `SOULSPIRE_PROBE_RETAIL=1` for HTTP metadata probes, or `SOULSPIRE_CHECK_INSTALLED_US=1` for a read-only check of an installed US client.
+
+### Building the launcher
+
 Use PowerShell 7, Node/npm, the .NET 8 SDK, Rust stable MSVC and Visual Studio C++ Build Tools. From this directory run the following commands.
 
 ```powershell
@@ -27,7 +40,7 @@ The last two checks contact the official Testing channel. The smoke test downloa
 * SoulspireUpdater is a short-lived, compressed, self-contained .NET 8 executable. It retains the release-pair transaction protocol and shares the existing trust, VanaStore integration, configuration and installation discovery code. Its worker accepts one JSON request on stdin. It exits when the operation finishes. No local server or resident helper runs.
 * The signed channel approval binds the exact manifest, immutable payload path and VanaCore archive. The included runtime inventory was derived from the hash-verified .36 archive. Subsequent approved archives supply their own inventories after SHA-256 verification. The launcher's allowlist excludes optional addons, alternate clients and player config. It reuses matching files from the native installation or old staging area.
 * Native addons, store policy, registry data and Pivot overlays are checked individually. Direct upstream VanaStore files use the existing pins. Repair stages changes and restores replaced files on commit errors. Interrupted operations can retry using complete verified cache entries. Pause holds a running transfer. An incomplete file restarts on retry.
-* The existing local model builder runs only when its input fingerprint changes. It uses a separately downloaded SHA-256-pinned 10,926,675-byte CPython 3.13.9 embeddable archive from python.org. Its generated game data and archive stay with the native game profile. Preview 3 plays the approved Crystal Transfer cut of the Silent Sundering once as a silent, local launcher background. It never blocks normal launcher controls, respects Windows reduced motion, and uses a local still if playback is unavailable. The header button can pause or replay it. The original source art and Windows app icon remain unchanged. This artwork is not a VanaCore game update and makes no in-game changes. There is no remote promotional campaign feed in this build.
+* The existing local model builder runs only when its input fingerprint changes. It uses a separately downloaded SHA-256-pinned 10,926,675-byte CPython 3.13.9 embeddable archive from python.org. Its generated game data and archive stay with the native game profile. Preview 4 plays the approved Crystal Transfer cut of the Silent Sundering once as a silent, local launcher background. It never blocks normal launcher controls, respects Windows reduced motion, and uses a local still if playback is unavailable. The header button can pause or replay it. The original source art and Windows app icon remain unchanged. This artwork is not a VanaCore game update and makes no in-game changes. There is no remote promotional campaign feed in this build.
 
 ## Upgrade recovery
 
@@ -37,7 +50,7 @@ For the local transaction checks without feed access, run `dotnet run --project 
 
 ## Migration and limits
 
-The first launch copies the 2.x roaming settings to the Default account under the SoulspireXI Launcher3 profile directory. The old settings remain available to 2.x. Use Settings to select a retail FFXI installation and the parent of the native folder. Fresh setup installs SoulspireXI and VanaCore alongside an existing licensed FFXI installation. It does not distribute retail FFXI.
+The first launch copies the 2.x roaming settings to the Default account under the SoulspireXI Launcher3 profile directory. The old settings remain available to 2.x. Use FFXI setup to prepare the retail installation and Settings to select the parent of the native folder. SoulspireXI and VanaCore install alongside FFXI.
 
 Only the approved native Production game path is enabled. Stable currently offers no approved native client. Classic Ashita, the compatibility engine, their plugins and standalone legacy addons remain accessible through the previous launcher. Staging relay and custom targets, per-user shortcut installation and diagnostic export have no equivalent controls here. Launcher updates are user initiated. Status reports lobby/search reachability, without a player count. Profile import and verified launcher rollback are separate from gameplay certification.
 
