@@ -170,7 +170,7 @@ async function refresh() {
     const data = await request<Data>("refresh");
     text("status", data.summaryText);
     $("refresh").classList.toggle("online", data.isOnline);
-    text("version", "Preview 2 · " + data.manifestVersion);
+    text("version", "Preview 3 · " + data.manifestVersion);
     const current = data.tag === "v0.9.57-soulspire-native.36";
     const summary =
       "Warriors get new equipment and status icons. Flintlock now displays each hand independently, and Berserker axes move with your character.";
@@ -207,7 +207,7 @@ async function load(save?: Record<string, unknown>) {
   $("prod").hidden = !model.serverTarget;
   $<HTMLInputElement>("prod").querySelector("input")!.checked = false;
   $("rollback").hidden = !model.rollback;
-  text("version", model.updateChannel ? "Testing · Preview 2" : "Stable · Preview 2");
+  text("version", model.updateChannel ? "Testing · Preview 3" : "Stable · Preview 3");
   text(
     "message",
     model.installed ? "VanaCore installed" : "Install VanaCore to get started",

@@ -1,6 +1,6 @@
 {
   "productName": "SoulspireXI Launcher",
-  "version": "3.0.0-testing.2",
+  "version": "3.0.0-testing.3",
   "identifier": "com.soulspirexi.launcher",
   "build": {
     "frontendDist": "dist"
@@ -10,6 +10,7 @@
     "windows": [
       {
         "title": "SoulspireXI Launcher",
+        "additionalBrowserArgs": "--disable-accelerated-video-decode",
         "width": 1120,
         "height": 700,
         "minWidth": 660,
