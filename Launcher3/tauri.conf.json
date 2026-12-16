@@ -1,6 +1,6 @@
 {
   "productName": "SoulspireXI Launcher",
-  "version": "3.0.0-testing.5",
+  "version": "3.0.0-testing.6",
   "identifier": "com.soulspirexi.launcher",
   "build": {
     "frontendDist": "dist"

@@ -4,14 +4,14 @@
   "manifestVersion": "2.2.3-testing.58",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
-    "version": "Coordinated Goetist v2, Necromancer Legion, Channeler Living Conduit, Patchwork Light/Water/Dark, Lifebinder Melee Pure Healer, Global Healing & Echo AI",
+    "version": "Coordinated Goetist v2, Necromancer Legion, Channeler Living Conduit + Arcane Torrent SSAT, Global Healing, Echo AI & Wardrobes",
     "branch": "feat/overnight-blm-heal-ai-candidate",
-    "commit": "c641e5c1",
+    "commit": "3fe8fffef4c221f25d95fe10e74ffcd3e1a17fbe",
     "crystalJobsHooks": 27,
-    "notes": "Coordinated Testing candidate (PR #81 @ c641e5c1) integrating Patches 0108-0115: Necromancer Legion, Goetist Arcane Resolve, Channeler Living Conduit (exact thresholds, Destruction +3% / Preservation -3%, Crisis <=25%/rearm >=50%), Patchwork Light/Water/Dark maneuvers, Lifebinder frontline melee Pure Healer (160% tier, Pulse 383), Global Cure I-VI, and 16y/17-18y backline Echo positioning."
+    "notes": "Coordinated Testing candidate integrating Necromancer Legion (0108-0109), Goetist Arcane Resolve (0111), Global Cure I-VI (0112), Echo positioning/healer AI (0113), Channeler Living Conduit (0114) + Arcane Torrent SSAT v1 (soulspire_arcane_torrent.cpp), !spec retirement, Wardrobes, paired VanaCore v0.9.57-soulspire-native.40 (soulspire_pose.lua), and Launcher 3 v3.0.0-testing.6."
   },
   "serverName": "SoulspireXI",
-  "tagline": "Faerie Companions (Eos & Titania) \u2022 Job Specs \u2022 4-Tier Weaponskill Talent Trees",
+  "tagline": "Faerie Companions (Eos & Titania) • Job Specs • 4-Tier Weaponskill Talent Trees",
   "defaultHost": "play.soulspirexi.com",
   "useHairpin": false,
   "ports": {
@@ -12604,41 +12604,41 @@
     "baseline": {
       "profile": "baseline",
       "version": "0.9.57",
-      "tag": "v0.9.57-soulspire-native.39",
-      "commitSha": "7288fcf4322029b15a36b4a36cc2285c9adc78c1",
+      "tag": "v0.9.57-soulspire-native.40",
+      "commitSha": "8bfdef22aad655e9d09fb17e868c2f3266391a4a",
       "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.39/soulspirexi-client-experimental-0.9.57-7288fcf432-win32.zip",
-      "packageSha256": "92296e9f4b2dba36e57d1afbc8e98e66a18f1965db8b92ac0f339fe3ffcc1e20",
-      "packageSize": 96550602,
+      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.40/soulspirexi-client-experimental-0.9.57-8bfdef22aa-win32.zip",
+      "packageSha256": "6325ec7263ee74cff1d658a06b9f7798f24718ce6fdc129971f0b8bba31d564e",
+      "packageSize": 96555151,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "VanaCore v0.9.57-soulspire-native.39 clean Startup Baseline (Goetist Arcane Resolve, Channeler Living Conduit & actor-scoped Soul spell names, addons/hooks disabled)."
+      "notes": "VanaCore v0.9.57-soulspire-native.40 clean Startup Baseline (Arcane Torrent SSAT + soulspire_pose.lua, Goetist Arcane Resolve, Channeler Living Conduit & actor-scoped Soul spell names, addons/hooks disabled)."
     },
     "compat": {
       "profile": "compat",
       "version": "0.9.57",
-      "tag": "v0.9.57-soulspire-native.39",
-      "commitSha": "7288fcf4322029b15a36b4a36cc2285c9adc78c1",
+      "tag": "v0.9.57-soulspire-native.40",
+      "commitSha": "8bfdef22aad655e9d09fb17e868c2f3266391a4a",
       "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.39/soulspirexi-client-experimental-0.9.57-7288fcf432-win32.zip",
-      "packageSha256": "92296e9f4b2dba36e57d1afbc8e98e66a18f1965db8b92ac0f339fe3ffcc1e20",
-      "packageSize": 96550602,
+      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.40/soulspirexi-client-experimental-0.9.57-8bfdef22aa-win32.zip",
+      "packageSha256": "6325ec7263ee74cff1d658a06b9f7798f24718ce6fdc129971f0b8bba31d564e",
+      "packageSize": 96555151,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "VanaCore v0.9.57-soulspire-native.39 compatibility profile with Goetist Arcane Resolve, Channeler Living Conduit descriptions, and actor-scoped Soul spell names."
+      "notes": "VanaCore v0.9.57-soulspire-native.40 compatibility profile with Arcane Torrent SSAT + soulspire_pose.lua, Goetist Arcane Resolve, Channeler Living Conduit descriptions, and actor-scoped Soul spell names."
     },
     "native": {
       "profile": "native",
       "version": "0.9.57",
-      "tag": "v0.9.57-soulspire-native.39",
-      "commitSha": "7288fcf4322029b15a36b4a36cc2285c9adc78c1",
+      "tag": "v0.9.57-soulspire-native.40",
+      "commitSha": "8bfdef22aad655e9d09fb17e868c2f3266391a4a",
       "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.39/soulspirexi-client-experimental-0.9.57-7288fcf432-win32.zip",
-      "packageSha256": "92296e9f4b2dba36e57d1afbc8e98e66a18f1965db8b92ac0f339fe3ffcc1e20",
-      "packageSize": 96550602,
+      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.40/soulspirexi-client-experimental-0.9.57-8bfdef22aa-win32.zip",
+      "packageSha256": "6325ec7263ee74cff1d658a06b9f7798f24718ce6fdc129971f0b8bba31d564e",
+      "packageSize": 96555151,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "VanaCore v0.9.57-soulspire-native.39 Modern Native profile (zero-Ashita) with Goetist Arcane Resolve cast/descriptions, Channeler Living Conduit [SSCHN] HUD/descriptions, and actor-scoped Soul spell names.",
+      "notes": "VanaCore v0.9.57-soulspire-native.40 Modern Native profile (zero-Ashita) with integrated Arcane Torrent SSAT + actor-bound soulspire_pose.lua, Goetist Arcane Resolve cast/descriptions, Channeler Living Conduit [SSCHN] HUD/descriptions, and actor-scoped Soul spell names.",
       "independentFlintlockModels": true
     },
     "manifestVersion": "2.2.3-testing.58"
