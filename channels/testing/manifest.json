@@ -6,7 +6,7 @@
   "serverCompatibility": {
     "version": "Coordinated Goetist v2, Necromancer Legion, Channeler Living Conduit + Arcane Torrent SSAT, Global Healing, Echo AI & Wardrobes",
     "branch": "feat/overnight-blm-heal-ai-candidate",
-    "commit": "3fe8fffef4c221f25d95fe10e74ffcd3e1a17fbe",
+    "commit": "1e3650abdbfb7cbe722c59c824377b5cad4393ac",
     "crystalJobsHooks": 27,
     "notes": "Coordinated Testing candidate integrating Necromancer Legion (0108-0109), Goetist Arcane Resolve (0111), Global Cure I-VI (0112), Echo positioning/healer AI (0113), Channeler Living Conduit (0114) + Arcane Torrent SSAT v1 (soulspire_arcane_torrent.cpp), !spec retirement, Wardrobes, paired VanaCore v0.9.57-soulspire-native.40 (soulspire_pose.lua), and Launcher 3 v3.0.0-testing.6."
   },
