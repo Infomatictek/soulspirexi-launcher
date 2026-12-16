@@ -4,11 +4,11 @@
   "manifestVersion": "2.2.3-testing.58",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
-    "version": "Coordinated Goetist v2, Necromancer Legion, Channeler Conduit, Global Healing & Echo AI",
+    "version": "Coordinated Goetist v2, Necromancer Legion, Channeler Living Conduit, Patchwork Light/Water/Dark, Lifebinder Melee Pure Healer, Global Healing & Echo AI",
     "branch": "feat/overnight-blm-heal-ai-candidate",
-    "commit": "c1c3b04f",
+    "commit": "c641e5c1",
     "crystalJobsHooks": 27,
-    "notes": "Coordinated Testing candidate integrating Necromancer Legion (0108-0109), Goetist Arcane Resolve, Global Cure I-VI, Echo positioning/healer AI, and Channeler Living Conduit."
+    "notes": "Coordinated Testing candidate (PR #81 @ c641e5c1) integrating Patches 0108-0115: Necromancer Legion, Goetist Arcane Resolve, Channeler Living Conduit (exact thresholds, Destruction +3% / Preservation -3%, Crisis <=25%/rearm >=50%), Patchwork Light/Water/Dark maneuvers, Lifebinder frontline melee Pure Healer (160% tier, Pulse 383), Global Cure I-VI, and 16y/17-18y backline Echo positioning."
   },
   "serverName": "SoulspireXI",
   "tagline": "Faerie Companions (Eos & Titania) \u2022 Job Specs \u2022 4-Tier Weaponskill Talent Trees",
@@ -12644,5 +12644,5 @@
     "manifestVersion": "2.2.3-testing.58"
   },
   "version": "2.2.3-testing.58",
-  "notes": "Coordinated Testing 2.2.3-testing.58 candidate: Goetist casting & Arcane Resolve, Necromancer Legion, Channeler Living Conduit, Global Cure I-VI, Echo 16y positioning & 20y support radii."
+  "notes": "Coordinated Testing 2.2.3-testing.58 candidate (paired with server PR #81 @ c641e5c1, Patches 0108-0115): Goetist Arcane Resolve, Necromancer Legion, Channeler Living Conduit, Patchwork Light/Water/Dark, Lifebinder frontline melee Pure Healer, Global Cure I-VI, and Echo 16y/17-18y backline positioning."
 }
