@@ -5,6 +5,8 @@ try {
   $env:RUSTUP_TOOLCHAIN='stable-x86_64-pc-windows-msvc'
   npm ci --ignore-scripts --no-audit --no-fund
   npm run build
+  node checks/retail-ui.mjs
+  node checks/cinematic.mjs
   Copy-Item web/*.html,web/*.css,web/sundering-poster.webp,web/sundering.webm dist/
   dotnet publish Updater.csproj -c Release -o publish
   cargo build --locked --release

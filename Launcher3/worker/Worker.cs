@@ -68,7 +68,25 @@ internal static class Worker
 
         Directory.CreateDirectory(r.Home);
         using var gate = File.Open(Path.Combine(r.Home, "launcher.lock"), FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None);
-        if (r.Action == "retail") return await RetailInstall.Run(r.Options);
+        string? retail = r.Action == "retail" ? r.Options.GetProperty("operation").GetString() : null;
+        bool useRetail = retail == "use";
+        bool saveAccount = retail == "account";
+        if (retail=="autopatch")
+        {
+            var region=r.Options.GetProperty("region").GetString()!;
+            var registered=RetailInstall.Scan(region,"","");
+            string? path=r.Options.GetProperty("gamePath").GetString();
+            if(!registered.Registered || !SettingsService.PathsEqual(registered.GamePath,path!))
+                throw new IOException("Check the registered folders before updating.");
+            bool? enable=r.Options.TryGetProperty("enable",out var pref)?pref.GetBoolean():null;
+            if(!RetailPatcher.Enabled(r.Home,region,registered,enable)) return new { skipped=true };
+            try { return await RetailPatcher.Apply(region,registered); }
+            catch(UnauthorizedAccessException)
+            {
+                throw new IOException("Windows blocked a write to the game folder. Use PlayOnline under FFXI setup or select a writable installation.");
+            }
+        }
+        if (r.Action == "retail" && !useRetail && !saveAccount) return await RetailInstall.Run(r.Options);
         var store = new SettingsService(Root, r.Home);
         var fresh = !File.Exists(store.SettingsPath);
         if (!fresh) _ = JsonSerializer.Deserialize<LauncherSettings>(File.ReadAllText(store.SettingsPath), Json)
@@ -96,6 +114,25 @@ internal static class Worker
         }
         s.ClientEngine = ModernNative;
         if (string.IsNullOrWhiteSpace(s.ModernClientPath)) s.ModernClientPath = Path.Combine(Root, "ModernClient");
+        if (saveAccount)
+        {
+            string name = r.Options.GetProperty("username").GetString()?.Trim() ?? "";
+            if (name.Length is 0 or > 64 || name.Any(char.IsControl) || name.Contains('"'))
+                throw new InvalidDataException("Check the SoulspireXI account name.");
+            if (!string.IsNullOrWhiteSpace(s.Username) && s.Username != name)
+                throw new IOException("The profile changed. Select it again before signing in.");
+            if (s.Username != name) s.EncryptedPasswordBase64 = "";
+            s.Username = name;
+        }
+        if (useRetail)
+        {
+            string region = r.Options.GetProperty("region").GetString()!;
+            var found = RetailInstall.Scan(region, "", "");
+            if (!found.Registered || !SettingsService.PathsEqual(found.GamePath, r.Options.GetProperty("gamePath").GetString()))
+                throw new IOException("The registered client changed. Check folders before continuing.");
+            s.FfxiPath = found.GamePath;
+            s.Language = region;
+        }
         if (r.Action == "save")
         {
             var edits = r.Options.Deserialize<LauncherSettings>(Json)!;
@@ -129,11 +166,14 @@ internal static class Worker
                 s.ServerTarget = ServerTargetMode.Production;
                 s.UseCustomServer = false;
             }
+        }
+        if (r.Action == "save" || useRetail || saveAccount)
+        {
             var temp = Directory.CreateTempSubdirectory("Soulspire-Profile-");
             try
             {
                 var staged = new SettingsService(Root, temp.FullName);
-                staged.Save(s, r.Password);
+                staged.Save(s, r.Action == "save" ? r.Password : null);
                 var local = store.SettingsPath + "." + Guid.NewGuid().ToString("N");
                 File.Copy(staged.SettingsPath, local);
                 File.Move(local, store.SettingsPath, true);
@@ -144,13 +184,16 @@ internal static class Worker
         var fallback = new LauncherManifest();
         var diag = new FfxiInstallDetector().Inspect(s, fallback);
         if (string.IsNullOrWhiteSpace(s.FfxiPath)) s.FfxiPath = diag.DetectedFfxiPath ?? "";
-        if (r.Action is "load" or "save")
+        if (useRetail || saveAccount || r.Action is "load" or "save")
             return new
             {
                 s.Username,
                 s.RememberPassword,
                 saved = s.EncryptedPasswordBase64.Length > 0,
                 s.FfxiPath,
+                gameInstalled = RetailInstall.Game(s.FfxiPath),
+                retailManaged = s.Language is "US" or "JP" or "EU" &&
+                    RetailPatcher.Enabled(r.Home,s.Language,RetailInstall.Scan(s.Language,s.FfxiPath,"")),
                 s.ModernClientPath,
                 s.WindowWidth,
                 s.WindowHeight,
@@ -199,6 +242,8 @@ internal static class Worker
             throw new InvalidOperationException("Use the previous launcher for custom or staging connections, or select Production in Settings.");
         if (System.Diagnostics.Process.GetProcessesByName("VanaCore").Length > 0 && r.Action != "verify")
             throw new IOException("Close VanaCore before updating this installation.");
+        if(r.Action=="play" && RetailPatcher.Pending(RetailInstall.Scan(s.Language,s.FfxiPath,"")))
+            throw new IOException("Reopen FFXI setup to restore the interrupted retail patch before playing.");
         var sync = new NativeSync(profile, s, Http);
         if (r.Action == "play" && !File.Exists(Path.Combine(s.FfxiPath, "FTABLE.DAT")))
             throw new IOException("Select the installed FINAL FANTASY XI folder in Settings.");

@@ -1,6 +1,6 @@
 [package]
 name = "soulspire-launcher"
-version = "3.0.0-testing.6"
+version = "3.0.0-testing.7"
 edition = "2021"
 build = "build.rs"
 

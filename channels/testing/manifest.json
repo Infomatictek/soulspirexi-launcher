@@ -5,10 +5,10 @@
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
     "version": "Coordinated Goetist v2, Necromancer Legion, Channeler Living Conduit + Arcane Torrent SSAT, Global Healing, Echo AI & Wardrobes",
-    "branch": "feat/overnight-blm-heal-ai-candidate",
-    "commit": "b8e5b017c8fd44b6d69e06accbb7514eb3e7283f",
+    "branch": "main",
+    "commit": "92353dab9eab03e8c7ce4a5327836d41ce0263ce",
     "crystalJobsHooks": 27,
-    "notes": "Coordinated Testing candidate (PR #81 @ b8e5b017) integrating Patches 0108-0117: Necromancer Legion & Lich/Corse ranged LOS recovery (0108-0109, 0117), Goetist Arcane Resolve (0111), Global Cure I-VI (0112), Echo positioning/healer AI + navmesh wide-arc fallback (0113, 0117), Channeler Living Conduit (0114-0115) + Arcane Torrent SSAT v1 (soulspire_arcane_torrent.cpp), !spec retirement, Gear Wardrobes + xi_test native C++ module linking (0116), Patchwork Light/Water/Dark >=60% automaton healing (0117), Bishop Lv10 MP sustainability, Spartan natural enmity, Lifebinder melee Pure Healer, paired VanaCore v0.9.57-soulspire-native.40 (soulspire_pose.lua), and Launcher 3 v3.0.0-testing.6."
+    "notes": "Coordinated Testing release (Main @ 92353dab / PR #81) integrating Patches 0108-0117: Necromancer Legion & Lich/Corse ranged LOS recovery (0108-0109, 0117), Goetist Arcane Resolve (0111), Global Cure I-VI (0112), Echo positioning/healer AI + navmesh wide-arc fallback (0113, 0117), Channeler Living Conduit (0114-0115) + Arcane Torrent SSAT v1 (soulspire_arcane_torrent.cpp), !spec retirement, Gear Wardrobes + xi_test native C++ module linking (0116), Patchwork Light/Water/Dark >=60% automaton healing (0117), Bishop Lv10 MP sustainability, Spartan natural enmity, Lifebinder melee Pure Healer, paired VanaCore v0.9.57-soulspire-native.40 (soulspire_pose.lua), and Launcher 3 v3.0.0-testing.7."
   },
   "serverName": "SoulspireXI",
   "tagline": "Faerie Companions (Eos & Titania) • Job Specs • 4-Tier Weaponskill Talent Trees",
@@ -12644,5 +12644,5 @@
     "manifestVersion": "2.2.3-testing.58"
   },
   "version": "2.2.3-testing.58",
-  "notes": "Coordinated Testing 2.2.3-testing.58 candidate (paired with server PR #81 @ b8e5b017, Patches 0108-0117, VanaCore v0.9.57-soulspire-native.40, Launcher 3 v3.0.0-testing.6): Goetist Arcane Resolve, Necromancer Legion & Lich/Corse LOS recovery, Channeler Living Conduit & Arcane Torrent SSAT, Gear Wardrobes, Patchwork Light/Water/Dark >=60% automaton healing, Bishop Lv10 MP sustainability, Spartan natural enmity, Lifebinder frontline melee Pure Healer, Global Cure I-VI, and Echo 16y/17-18y backline positioning."
+  "notes": "Coordinated Testing 2.2.3-testing.58 release (paired with server main @ 92353dab, Patches 0108-0117, VanaCore v0.9.57-soulspire-native.40, Launcher 3 v3.0.0-testing.7): Goetist Arcane Resolve, Necromancer Legion & Lich/Corse LOS recovery, Channeler Living Conduit & Arcane Torrent SSAT, Gear Wardrobes, Patchwork Light/Water/Dark >=60% automaton healing, Bishop Lv10 MP sustainability, Spartan natural enmity, Lifebinder frontline melee Pure Healer, Global Cure I-VI, and Echo 16y/17-18y backline positioning."
 }

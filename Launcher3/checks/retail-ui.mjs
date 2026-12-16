@@ -1,0 +1,73 @@
+// Exercise compiled setup + Play orchestration without running Windows Installer.
+import { readFileSync } from "node:fs";
+import { runInNewContext } from "node:vm";
+import assert from "node:assert/strict";
+import { setImmediate as tick } from "node:timers/promises";
+const app=readFileSync(new URL("../dist/app.js",import.meta.url),"utf8");
+const html=readFileSync(new URL("../web/index.html",import.meta.url),"utf8");
+for(const mode of ["new","wizard","blocked","optout","outdated","failed","current","offline","unmanaged"]){
+  const controls=new Map(), calls=[];
+  const node=id=>{
+    if(!controls.has(id)) controls.set(id,{
+      value:"",dataset:{},classList:{remove(){},add(){},toggle(){}},
+      click(){if(!this.disabled)this.onclick()},showModal(){this.open=true},close(){this.open=false},
+      focus(){},setAttribute(){},replaceChildren(){},removeAttribute(){},
+      querySelector:node,querySelectorAll(){return []},elements:{namedItem:node}
+    });
+    return controls.get(id);
+  };
+  const document={getElementById(id){assert.ok(html.includes('id="'+id+'"'),id);return node(id)},
+    querySelector:node,querySelectorAll(){return []},createElement:node};
+  const fresh=["new","wizard","blocked","optout"].includes(mode);
+  let installed=!fresh, managed=!fresh&&mode!=="unmanaged",tried=false;
+  const current={local:"30261204_0",remote:"30261204_0",status:"current"};
+  const __TAURI__={event:{listen(){}},core:{async invoke(cmd,p){
+    if(cmd==="profiles") return ["Default"];
+    const op=p.action==="retail"?p.options.operation:p.action;
+    calls.push(op);
+    switch(op){
+      case "load": return {saved:true,username:"test",language:"US",ffxiPath:installed?"C:\\Game":"",
+        installed,gameInstalled:installed,retailManaged:managed,updateChannel:1};
+      case "startup":case "refresh":case "use":case "sync":case "play": return {};
+      case "versions":
+        if(mode==="offline") throw Error("offline");
+        return {game:mode==="current"?current:{status:"different",local:"30261102_0",remote:current.remote},viewer:current};
+      case "autopatch":
+        assert.equal(p.password,"");
+        if(mode==="failed")throw Error("Checksum failed");
+        if(fresh) managed=p.options.enable;
+        return managed?{game:current,viewer:current}:{skipped:true};
+      case "install":
+        assert.equal(p.options.agreed,true);
+        assert.equal(p.options.quiet,mode!=="wizard");
+        if(mode==="blocked"&&!tried){tried=true;throw Error("Approval declined")}
+        installed=true;
+        break;
+      case "scan":break;
+      default:throw Error("Unexpected action "+op);
+    }
+    return {gamePath:installed?"C:\\Game":"",polPath:installed?"C:\\Viewer":"",registered:installed,viewerFound:installed,gameFound:installed};
+  }}};
+  runInNewContext(app,{document,window:{matchMedia:()=>({})},__TAURI__,Option:class{}});
+  await tick();
+  node("play").click();await tick();
+  if(fresh){
+    assert.equal(node("retail-start").textContent,"Agree & install");
+    assert(!calls.includes("install"));
+    node("retail-wizard").checked=mode==="wizard";
+    node("retail-auto").checked=mode!=="optout";
+    node("retail-start").click();await tick();
+    if(mode==="blocked"){
+      assert(!calls.includes("autopatch"));
+      node("retail-start").click();await tick();
+    }
+    assert.equal(node("retail-start").textContent,"Play",node("retail-message").textContent);
+    assert.equal(managed,mode!=="optout");
+    assert(calls.indexOf("autopatch")<calls.indexOf("sync"));
+    node("retail-start").click();await tick();
+  }
+  assert.equal(calls.includes("play"),mode!=="failed",mode+" "+calls);
+  assert.equal(calls.filter(x=>x==="autopatch").length,fresh||mode==="outdated"||mode==="failed"?1:0);
+  assert(!calls.includes("patch"));
+  console.log("Retail UI passed",mode);
+}
