@@ -139,6 +139,26 @@ internal static class VanaStoreBundle
         finally { if (Directory.Exists(temp)) Directory.Delete(temp,true); }
     }
 
+    // Only retire auto-load of the two original test packages once Core
+    // contains the effect. Leave the files, local edits and other addons alone.
+    static bool IsBundledPreview(string addons, string name)
+    {
+        if (!name.Equals("TorrentPreview", StringComparison.OrdinalIgnoreCase) ||
+            !File.Exists(Path.Combine(addons, "soulspire_core", "core", "arcane_torrent.lua")))
+            return false;
+
+        try
+        {
+            using var stream = File.OpenRead(Path.Combine(addons, name, "TorrentPreview.lua"));
+            if (stream.Length > 65536) return false;
+            var hash = Convert.ToHexString(SHA256.HashData(stream));
+            return hash is "26E413B8D9503C32F110AF9D2AE87104797E8B58FFD7A8F10E1EE0D1278D61DF"
+                        or "C26C0467C741FBDDA38E91E62DA23BD7609A81B3A62E0255FF3B3001B9369243";
+        }
+        catch (IOException) { return false; }
+        catch (UnauthorizedAccessException) { return false; }
+    }
+
     public static string RetainedLoads(string native, IEnumerable<string> lines)
     {
         var addons = Path.Combine(native,"addons","vanacore");
@@ -150,6 +170,7 @@ internal static class VanaStoreBundle
             var name = match.Groups[1].Value;
             if (!match.Success || name.StartsWith("soulspire",StringComparison.OrdinalIgnoreCase) ||
                 name.Contains("..") || name.EndsWith('.') || !File.Exists(Path.Combine(addons,name,".vcaddon.json"))) continue;
+            if (IsBundledPreview(addons, name)) continue;
             keep.Add("/addon load " + name + " vanacore" + Environment.NewLine);
         }
         return string.Concat(keep);
