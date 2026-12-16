@@ -39,6 +39,55 @@ const profile = $<HTMLSelectElement>("profile");
 const config = $<HTMLFormElement>("config");
 const secret = $<HTMLInputElement>("secret");
 const progressBar = $<HTMLProgressElement>("progress");
+function setupCinematic() {
+  const video = $<HTMLVideoElement>("cinematic");
+  const button = $<HTMLButtonElement>("cinematic-toggle");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const media = video.dataset.src;
+  if (!media) return;
+
+  const label = () =>
+    text("cinematic-toggle", video.ended ? "Replay cinematic" :
+      video.paused ? "Play cinematic" : "Pause cinematic");
+  const play = () => { void video.play().catch(label); };
+
+  video.muted = true;
+  video.addEventListener("play", label);
+  video.addEventListener("pause", label);
+  video.addEventListener("ended", label);
+  video.addEventListener("error", () => {
+    button.hidden = true;
+    video.hidden = true;
+  });
+  button.onclick = () => {
+    if (video.ended) video.currentTime = 0;
+    if (video.paused) play();
+    else video.pause();
+  };
+  const applyMotionPreference = () => {
+    if (reducedMotion.matches) {
+      button.hidden = true;
+      video.hidden = true;
+      video.pause();
+      if (video.hasAttribute("src")) {
+        video.removeAttribute("src");
+        video.load();
+      }
+      return;
+    }
+    video.hidden = false;
+    button.hidden = false;
+    if (!video.hasAttribute("src")) {
+      video.src = media;
+      play();
+    }
+    label();
+  };
+  reducedMotion.addEventListener("change", applyMotionPreference);
+  applyMotionPreference();
+}
+setupCinematic();
+
 const call = __TAURI__.core.invoke;
 let active = "Default",
   paused = false,
@@ -121,7 +170,7 @@ async function refresh() {
     const data = await request<Data>("refresh");
     text("status", data.summaryText);
     $("refresh").classList.toggle("online", data.isOnline);
-    text("version", "3.0.0-testing.1  ·  " + data.manifestVersion);
+    text("version", "Preview 2 · " + data.manifestVersion);
     const current = data.tag === "v0.9.57-soulspire-native.36";
     const summary =
       "Warriors get new equipment and status icons. Flintlock now displays each hand independently, and Berserker axes move with your character.";
@@ -158,7 +207,7 @@ async function load(save?: Record<string, unknown>) {
   $("prod").hidden = !model.serverTarget;
   $<HTMLInputElement>("prod").querySelector("input")!.checked = false;
   $("rollback").hidden = !model.rollback;
-  text("version", model.updateChannel ? "Testing" : "Stable");
+  text("version", model.updateChannel ? "Testing · Preview 2" : "Stable · Preview 2");
   text(
     "message",
     model.installed ? "VanaCore installed" : "Install VanaCore to get started",

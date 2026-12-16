@@ -8,6 +8,10 @@
     <script defer src="app.js"></script>
   </head>
   <body>
+    <div class="cinematic" aria-hidden="true">
+      <video id="cinematic" muted playsinline preload="none"
+        poster="sundering-poster.webp" data-src="sundering.webm"></video>
+    </div>
     <header>
       <button id="refresh" title="Refresh server status">
         <i></i><span id="status">Connecting…</span>
@@ -24,11 +28,9 @@
         </svg>
         Settings
       </button>
+      <button id="cinematic-toggle" type="button" hidden>Pause cinematic</button>
     </header>
     <main>
-      <div class="crest-art" aria-hidden="true">
-        <img src="soulspire-crest@2x.webp" width="512" height="512" alt="" />
-      </div>
       <section id="hero">
         <h1>S<span>OULSPIRE</span><em>XI</em></h1>
         <div class="rule">VANA<span>CORE</span></div>
@@ -69,7 +71,7 @@
       </section>
       <div id="launch">
         <button id="play">PLAY</button
-        ><small id="version">3.0.0-testing.1</small>
+        ><small id="version">Preview 2</small>
       </div>
     </footer>
     <dialog id="sheet">
