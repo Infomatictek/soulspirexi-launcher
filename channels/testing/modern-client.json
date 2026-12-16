@@ -13,7 +13,7 @@
     "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
     "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.37/soulspirexi-client-experimental-0.9.57-0c1fefc4dc-win32.zip",
     "packageSha256": "5433dba9915a7161a7dcabfe46a77dc0ff989a139c813ed16330d299fb82ef6c",
-    "packageSize": 96544755,
+    "packageSize": 96544601,
     "experimentalEligible": true,
     "clientVerified": false,
     "notes": "VanaCore v0.9.57-soulspire-native.37 clean Startup Baseline (Goetist SSDSB candidate, addons/hooks disabled)."
@@ -26,7 +26,7 @@
     "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
     "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.37/soulspirexi-client-experimental-0.9.57-0c1fefc4dc-win32.zip",
     "packageSha256": "5433dba9915a7161a7dcabfe46a77dc0ff989a139c813ed16330d299fb82ef6c",
-    "packageSize": 96544755,
+    "packageSize": 96544601,
     "experimentalEligible": true,
     "clientVerified": false,
     "notes": "VanaCore v0.9.57-soulspire-native.37 compatibility profile with Goetist dynamic spellbook & Aether Draw support."
@@ -39,7 +39,7 @@
     "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
     "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.37/soulspirexi-client-experimental-0.9.57-0c1fefc4dc-win32.zip",
     "packageSha256": "5433dba9915a7161a7dcabfe46a77dc0ff989a139c813ed16330d299fb82ef6c",
-    "packageSize": 96544755,
+    "packageSize": 96544601,
     "experimentalEligible": true,
     "clientVerified": false,
     "notes": "VanaCore v0.9.57-soulspire-native.37 Modern Native profile (zero-Ashita) with Goetist SSDSB dynamic spellbook, gray prerequisite rows, dynamic MP cost display, macro resolution, and Aether Draw.",

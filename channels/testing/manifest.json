@@ -5,8 +5,8 @@
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
     "version": "Goetist elemental progression (patch 0107)",
-    "branch": "feat/goetist75-testing",
-    "commit": "f96490b715dd44738c4a104f1510f14aef605e10",
+    "branch": "main",
+    "commit": "6eb38c74e67c5c4a1c158f9e1d0fbbf459df153c",
     "crystalJobsHooks": 27,
     "notes": "Requires server patch 0107-goetist-progression.patch, Goetist Lua overrides, and paired VanaCore v0.9.57-soulspire-native.37 SSDSB GoetistBook support."
   },
@@ -12602,7 +12602,7 @@
       "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
       "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.37/soulspirexi-client-experimental-0.9.57-0c1fefc4dc-win32.zip",
       "packageSha256": "5433dba9915a7161a7dcabfe46a77dc0ff989a139c813ed16330d299fb82ef6c",
-      "packageSize": 96544755,
+      "packageSize": 96544601,
       "experimentalEligible": true,
       "clientVerified": false,
       "notes": "VanaCore v0.9.57-soulspire-native.37 clean Startup Baseline (Goetist SSDSB candidate, addons/hooks disabled)."
@@ -12615,7 +12615,7 @@
       "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
       "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.37/soulspirexi-client-experimental-0.9.57-0c1fefc4dc-win32.zip",
       "packageSha256": "5433dba9915a7161a7dcabfe46a77dc0ff989a139c813ed16330d299fb82ef6c",
-      "packageSize": 96544755,
+      "packageSize": 96544601,
       "experimentalEligible": true,
       "clientVerified": false,
       "notes": "VanaCore v0.9.57-soulspire-native.37 compatibility profile with Goetist dynamic spellbook & Aether Draw support."
@@ -12628,7 +12628,7 @@
       "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
       "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.37/soulspirexi-client-experimental-0.9.57-0c1fefc4dc-win32.zip",
       "packageSha256": "5433dba9915a7161a7dcabfe46a77dc0ff989a139c813ed16330d299fb82ef6c",
-      "packageSize": 96544755,
+      "packageSize": 96544601,
       "experimentalEligible": true,
       "clientVerified": false,
       "notes": "VanaCore v0.9.57-soulspire-native.37 Modern Native profile (zero-Ashita) with Goetist SSDSB dynamic spellbook, gray prerequisite rows, dynamic MP cost display, macro resolution, and Aether Draw.",
@@ -12636,6 +12636,6 @@
     },
     "manifestVersion": "2.2.3-testing.56"
   },
-  "version": "2.2.3-testing.55",
-  "notes": "VanaStore 0.4.3 for native addons. Open with /store or /vanastore. The launcher verifies files directly from the pinned upstream release."
+  "version": "2.2.3-testing.56",
+  "notes": "Goetist elemental progression (patch 0107), paired VanaCore v0.9.57-soulspire-native.37 SSDSB support, and updated native Goetist HUD. The launcher executable remains on Testing .55."
 }
