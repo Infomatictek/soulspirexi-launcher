@@ -6,7 +6,7 @@
   "serverCompatibility": {
     "version": "Goetist v2 combat redesign & Astral Rebirth (patch 0110)",
     "branch": "main",
-    "commit": "9863a3f5552b6a75c02c1097ae3b3ade96d34345",
+    "commit": "11b5ea1b56d233144c85acc2b1aeb6b77673dc83",
     "crystalJobsHooks": 27,
     "notes": "Requires server patch 0110-goetist-redesign-astral-rebirth.patch, Goetist v2 Lua overrides, and paired VanaCore v0.9.57-soulspire-native.38 10-field SSDSB GoetistBook + Astral Rebirth support."
   },
