@@ -220,6 +220,9 @@ jobs:
           Expand-Archive baseline.zip baseline
           $env:SOULSPIRE_CHECK_RETAIL_REGISTRY = '1'
           $env:SOULSPIRE_PROBE_RETAIL = '1'
+          if ($env:GITHUB_REF -eq "refs/heads/feat/launcher-3-retail-patching") {
+            $env:SOULSPIRE_PATCH_SMOKE = '1'
+          }
           dotnet run --project Launcher3/checks -c Release -- baseline Launcher3/publish
           New-Item -ItemType Directory -Force publish/SoulspireLauncher,publish/SoulspireUpdater
           Copy-Item Launcher3/publish/SoulspireLauncher.exe publish/SoulspireLauncher/

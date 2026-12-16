@@ -90,10 +90,12 @@
         <div id="retail-build"></div>
       </div>
       <section id="retail-get">
-        <p>Soulspire will download FINAL FANTASY XI, unpack it and open Square Enix setup. Install both PlayOnline Viewer and FINAL FANTASY XI there. Windows may ask for approval.</p>
+        <p>Soulspire will download, install and update PlayOnline Viewer and FINAL FANTASY XI. Approve Windows Installer if prompted.</p>
         <p>By choosing <b>Agree &amp; install</b>, you accept the
-          <button id="retail-license">Square Enix software license agreement</button> for this region.</p>
+          <button id="retail-license">Square Enix software license agreement</button> for this region and installation of both products.</p>
+        <label><input id="retail-wizard" type="checkbox" /> Use the Square Enix wizard to review bundled terms or choose folders</label>
       </section>
+      <label id="retail-choice"><input type="checkbox" id="retail-auto" checked /> Keep FFXI and PlayOnline updated during setup and before Play. Replaced files are backed up.</label>
       <p role="status" id="retail-message"></p>
       <progress hidden id="retail-progress" aria-label="Setup progress" max="100"></progress>
       <p id="retail-versions" aria-live="polite"></p>

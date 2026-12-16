@@ -71,6 +71,21 @@ internal static class Worker
         string? retail = r.Action == "retail" ? r.Options.GetProperty("operation").GetString() : null;
         bool useRetail = retail == "use";
         bool saveAccount = retail == "account";
+        if (retail=="autopatch")
+        {
+            var region=r.Options.GetProperty("region").GetString()!;
+            var registered=RetailInstall.Scan(region,"","");
+            string? path=r.Options.GetProperty("gamePath").GetString();
+            if(!registered.Registered || !SettingsService.PathsEqual(registered.GamePath,path!))
+                throw new IOException("Check the registered folders before updating.");
+            bool? enable=r.Options.TryGetProperty("enable",out var pref)?pref.GetBoolean():null;
+            if(!RetailPatcher.Enabled(r.Home,region,registered,enable)) return new { skipped=true };
+            try { return await RetailPatcher.Apply(region,registered); }
+            catch(UnauthorizedAccessException)
+            {
+                throw new IOException("Windows blocked a write to the game folder. Use PlayOnline under FFXI setup or select a writable installation.");
+            }
+        }
         if (r.Action == "retail" && !useRetail && !saveAccount) return await RetailInstall.Run(r.Options);
         var store = new SettingsService(Root, r.Home);
         var fresh = !File.Exists(store.SettingsPath);
@@ -177,6 +192,8 @@ internal static class Worker
                 saved = s.EncryptedPasswordBase64.Length > 0,
                 s.FfxiPath,
                 gameInstalled = RetailInstall.Game(s.FfxiPath),
+                retailManaged = s.Language is "US" or "JP" or "EU" &&
+                    RetailPatcher.Enabled(r.Home,s.Language,RetailInstall.Scan(s.Language,s.FfxiPath,"")),
                 s.ModernClientPath,
                 s.WindowWidth,
                 s.WindowHeight,
@@ -225,6 +242,8 @@ internal static class Worker
             throw new InvalidOperationException("Use the previous launcher for custom or staging connections, or select Production in Settings.");
         if (System.Diagnostics.Process.GetProcessesByName("VanaCore").Length > 0 && r.Action != "verify")
             throw new IOException("Close VanaCore before updating this installation.");
+        if(r.Action=="play" && RetailPatcher.Pending(RetailInstall.Scan(s.Language,s.FfxiPath,"")))
+            throw new IOException("Reopen FFXI setup to restore the interrupted retail patch before playing.");
         var sync = new NativeSync(profile, s, Http);
         if (r.Action == "play" && !File.Exists(Path.Combine(s.FfxiPath, "FTABLE.DAT")))
             throw new IOException("Select the installed FINAL FANTASY XI folder in Settings.");

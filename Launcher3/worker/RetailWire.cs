@@ -125,6 +125,7 @@ internal sealed class RetailWire(string region, bool viewer) : IDisposable
     {
         var path=Encoding.Latin1.GetBytes(file.Remote);
         var raw=new byte[file.Packed];
+        int attempts=0;
         for(int start=0;start<raw.Length;)
         {
             ct.ThrowIfCancellationRequested();
@@ -165,5 +166,4 @@ internal sealed class RetailWire(string region, bool viewer) : IDisposable
         if(!file.Matches(plain)) throw new InvalidDataException("Retail file failed verification: "+file.Name);
         return plain;
     }
-    int attempts;
 }

@@ -21,6 +21,7 @@ type Settings = {
   rollback: boolean;
   installed: boolean;
   gameInstalled: boolean;
+  retailManaged: boolean;
   updateChannel: number;
   serverTarget: number;
 };
@@ -211,6 +212,7 @@ async function load(save?: Record<string, unknown>, initial = false) {
   $("rollback").hidden = !model.rollback;
   text("version", model.updateChannel ? "Testing · Preview 7" : "Stable · Preview 7");
   needsGame = !model.gameInstalled;
+  retailManaged = !!model.retailManaged;
   text("play", needsGame ? "SET UP" : "PLAY");
   text("message", needsGame ? "Set up FINAL FANTASY XI to join" :
     model.installed ? "VanaCore installed" : "Play will install SoulspireXI files");
@@ -260,7 +262,11 @@ function operation(action: string, login?: string) {
           (config.elements.namedItem("username") as HTMLInputElement).value = login;
         }
         text("message", "Checking game and viewer versions…");
-        const versions = await checkVersions(field("language"), field("ffxiPath"), "");
+        let versions = await checkVersions(field("language"), field("ffxiPath"), "");
+        if (retailManaged && needsPatch(versions)) {
+          text("message", "Updating FFXI and PlayOnline…");
+          versions = await updateRetail(field("language"), field("ffxiPath"), "", versions);
+        }
         const warning = needsPatch(versions) ? "Retail versions differ. See FFXI setup." :
           versions?.game.status === "current" && versions.viewer.status === "current" ? "Retail versions current" : "Retail version check unavailable";
         text("message", warning);
@@ -283,6 +289,8 @@ type RetailState = {
   gameFound: boolean; viewerFound: boolean; registered: boolean;
   previousGame: string; previousPol: string; cache: string; downloaded: boolean; extracted: boolean;
 };
+let retailManaged = false;
+const autoPatch = $<HTMLInputElement>("retail-auto");
 const retail = dialog("retail");
 const region = $<HTMLSelectElement>("retail-region");
 const gamePath = $<HTMLInputElement>("retail-game");
@@ -309,6 +317,16 @@ async function checkVersions(lang: string, game: string, pol: string, force = fa
     if (result.game.remote && result.viewer.remote) lastCheck = {key, game, lang, result, time: Date.now()};
     return result;
   } catch { return undefined; }
+}
+async function updateRetail(lang: string, game: string, pol: string, previous?: Versions, enable?: boolean) {
+  lastCheck = undefined;
+  const result = await request<Versions | {skipped: true}>("retail", {
+    operation: "autopatch", region:lang, gamePath:game, enable
+  });
+  if ("skipped" in result) return previous || await checkVersions(lang,game,pol,true);
+  if (result.game.remote && result.viewer.remote)
+    lastCheck = {key:JSON.stringify([lang,game,pol]), game,lang,time:Date.now(),result};
+  return result;
 }
 function versionText(pair?: Versions) {
   const label = (r: RecordVersion) => {
@@ -353,6 +371,7 @@ function showInstall(s: RetailState) {
   text("retail-location", "Uses about 7.8 GB before extraction. By choosing Agree & download, you accept the regional Square Enix agreement. The older extractor may need Windows approval.\n" + s.cache);
   next = s.registered ? "use" : s.extracted ? "setup" : "install";
   $("retail-get").hidden = next !== "install";
+  $("retail-choice").hidden = false;
   phase(s.registered ? "sync" : s.extracted ? "setup" : "download");
 }
 async function retailAction(operation: string, detect = false) {
@@ -382,6 +401,7 @@ async function retailAction(operation: string, detect = false) {
     if (operation !== "use") {
       const result = await request<RetailState>("retail", {
         operation, region: lang, agreed: installing || operation === "download",
+        quiet: installing && !$<HTMLInputElement>("retail-wizard").checked,
         gamePath: detect ? "" : gamePath.value, polPath: detect ? "" : polPath.value,
       });
       showInstall(result);
@@ -392,12 +412,14 @@ async function retailAction(operation: string, detect = false) {
       message("Saving the detected game and checking both versions…");
       await request("retail", {operation:"use", region:lang, gamePath:s.gamePath});
       await load(undefined, true);
-      const v = await checkVersions(lang, s.gamePath, s.polPath, operation !== "use");
+      message(autoPatch.checked ? "Checking for FFXI and PlayOnline updates…" : "Checking versions…");
+      const v = await updateRetail(lang, s.gamePath, s.polPath, undefined, autoPatch.checked);
       text("retail-versions", versionText(v));
       message("Installing VanaCore and SoulspireXI files…");
       await request("sync");
       await load(undefined, true);
       next = "play";
+      $("retail-choice").hidden = true;
       phase("ready");
       message(needsPatch(v) ? "SoulspireXI installed. Retail versions differ. Use PlayOnline for retail patches." :
         "SoulspireXI installed. Sign in with your server account.");
@@ -408,7 +430,7 @@ async function retailAction(operation: string, detect = false) {
       message("Checking retail versions…");
       const v = await checkVersions(lang, s.gamePath, s.polPath, true);
       text("retail-versions", versionText(v));
-      message(needsPatch(v) ? "Retail versions differ. Open PlayOnline under troubleshooting to apply retail patches." :
+      message(needsPatch(v) ? "An update is available. Keep automatic updates selected and choose Set up SoulspireXI." :
         "We’ll use this installation and sync the server files.");
     } else if (installing || operation === "setup") message("Setup closed before we found both components. Finish both installations, then check again.");
     else message(s.extracted ? "Setup files found. No download needed." :
@@ -445,6 +467,7 @@ function resetRetail(detect: boolean) {
 clientButton("open").onclick = () => {
   region.value = field("language") || "US";
   retail.showModal();
+  autoPatch.checked = true;
   resetRetail(false);
 };
 region.onchange = () => resetRetail(true);

@@ -99,13 +99,23 @@ internal static class RetailArchive
             Report("download", "Using the earlier Square Enix download. Its extractor may ask for Windows approval.");
             await RetailDownload.Download(region);
             Checkpoint();
-            Report("extract", "Keep the default folder in the Square Enix extractor. Setup will follow automatically.");
-            await RetailDownload.Extract(region);
-            var setupPath = NativeSync.Safe(RetailDownload.Folder(region), $"FFXIFullSetup_{region}/FFXISetup.exe");
-            if (!File.Exists(setupPath))
-                throw new IOException("Setup was not found. If you changed folders, open FFXISetup.exe there, then choose Check again.");
-            Report("setup", "Install PlayOnline Viewer and FINAL FANTASY XI in Square Enix setup.");
-            await runSetup(setupPath);
+            Report("extract", "Unpacking verified Square Enix media. Windows may ask for approval.");
+            string scratch=NativeSync.Safe(RetailDownload.Folder(region),"unpack-"+Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(scratch);
+            try
+            {
+                await RetailDownload.Extract(region,scratch);
+                string setupPath=NativeSync.Safe(scratch,$"FFXIFullSetup_{region}/FFXISetup.exe");
+                if(!File.Exists(setupPath)) setupPath=NativeSync.Safe(scratch,"FFXISetup.exe");
+                if(!File.Exists(setupPath))
+                    throw new IOException("The archive did not extract into the expected folder. Use Open extractor under troubleshooting.");
+                await runSetup(setupPath);
+            }
+            finally
+            {
+                try { Directory.Delete(scratch,true); }
+                catch(Exception e) when(e is IOException or UnauthorizedAccessException) { }
+            }
             return;
         }
         string dir = NativeSync.Safe(RetailDownload.Folder(region), m.ArchiveSha256.ToLowerInvariant());
@@ -146,7 +156,7 @@ internal static class RetailArchive
         {
             string setup = Extract(m, paths, stage.FullName);
             Token.ThrowIfCancellationRequested();
-            Report("setup", "In Square Enix setup, install PlayOnline Viewer and FINAL FANTASY XI. Windows may ask for approval.");
+            Report("setup", "Checking Square Enix setup. Windows may ask for approval.");
             await runSetup(setup);
         }
         finally

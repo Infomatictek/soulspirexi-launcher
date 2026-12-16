@@ -154,7 +154,7 @@ internal static class RetailInstall
         }
     }
 
-    static void RequireIdle()
+    internal static void RequireIdle()
     {
         foreach (var name in new[] { "pol", "polboot", "VanaCore", "FFXISetup" })
             if (Process.GetProcessesByName(name).Length != 0)
@@ -184,7 +184,8 @@ internal static class RetailInstall
                 RequireIdle();
                 var existing = Scan(region, "", "");
                 if (existing.Registered) return existing;
-                await RetailArchive.Install(region, RunSetup);
+                bool quiet=options.TryGetProperty("quiet",out var mode) && mode.ValueKind==JsonValueKind.True;
+                await RetailArchive.Install(region, quiet ? path=>QuietSetup.Install(region,path,RunSetup) : RunSetup);
                 return Scan(region, "", "");
             case "license":
                 var page = region == "JP" ? "ff11" : "ff11" + region.ToLowerInvariant();

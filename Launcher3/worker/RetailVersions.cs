@@ -22,16 +22,7 @@ internal static class RetailVersions
     internal static string? Decode(ReadOnlySpan<byte> encoded, ulong seed, bool viewer)
     {
         if (encoded.Length != 288) return null;
-        Span<byte> material = stackalloc byte[8];
-        WriteUInt32LittleEndian(material, BitOperations.RotateLeft((uint)(seed >> 32), 16));
-        WriteUInt32LittleEndian(material[4..], BitOperations.RotateLeft((uint)seed, 8));
-        material[0] += 69;
-        for (int n = 1; n < 8; n++)
-        {
-            int last = material[n-1];
-            material[n] = (byte)((material[n] + last - 44) ^ (last * 4) ^ 69);
-        }
-        ulong first = ReadUInt64LittleEndian(material), key = first;
+        ulong first = Initial(seed), key = first;
         Span<byte> data = stackalloc byte[288];
         uint check = 0;
         for (int pos = 0; pos < data.Length; pos += 8)
@@ -59,6 +50,47 @@ internal static class RetailVersions
         return Valid(stamp, viewer) ? stamp : null;
     }
 
+    static ulong Initial(ulong seed)
+    {
+        Span<byte> material = stackalloc byte[8];
+        WriteUInt32LittleEndian(material, BitOperations.RotateLeft((uint)(seed >> 32), 16));
+        WriteUInt32LittleEndian(material[4..], BitOperations.RotateLeft((uint)seed, 8));
+        material[0] += 69;
+        for (int n = 1; n < 8; n++)
+        {
+            int last = material[n-1];
+            material[n] = (byte)((material[n] + last - 44) ^ (last * 4) ^ 69);
+        }
+        return ReadUInt64LittleEndian(material);
+    }
+
+    // Inverse of Decode. Only commit after all corresponding files are verified.
+    internal static byte[] Record(string stamp,ulong seed,bool viewer)
+    {
+        if(!Valid(stamp,viewer)) throw new InvalidDataException("Unexpected retail version.");
+        var data=new byte[288];
+        Encoding.ASCII.GetBytes(stamp,data.AsSpan(24));
+        uint check=0;
+        for(int i=0;i<280;i+=4) check+=data[i];
+        WriteUInt32LittleEndian(data.AsSpan(280),280);
+        WriteUInt32LittleEndian(data.AsSpan(284),check);
+        ulong first=Initial(seed),key=first;
+        for(int pos=0;pos<data.Length;pos+=8)
+        {
+            if(pos==256) key=first;
+            int bias=960;
+            for(ulong k=key;k!=0;k>>=8) bias-=(byte)k;
+            ulong mask=(ulong)pos*0x40100401UL+0xa1652347UL;
+            ulong word=(BitOperations.RotateLeft(ReadUInt64LittleEndian(data.AsSpan(pos)),32)^mask^key)+key;
+            int prev=pos/8^69;
+            for(int i=pos;i<pos+8;i++,word>>=8)
+                prev=data[i]=(byte)(((byte)word-bias)^prev);
+            key*=5;
+        }
+        if(Decode(data,seed,viewer)!=stamp) throw new InvalidDataException("Could not verify retail record.");
+        return data;
+    }
+
     internal static string? Installed(string region, string root, bool viewer)
     {
         if (string.IsNullOrWhiteSpace(root) || File.Exists(NativeSync.Safe(root, ".xi-updater/transaction.json"))) return null;
@@ -70,14 +102,20 @@ internal static class RetailVersions
         reader.ReadExactly(bytes);
         ulong product = viewer ? 1000UL : 1UL;
         if (Decode(bytes, product, viewer) is string basic) return basic;
+        return Decode(bytes,Seed(region,viewer),viewer);
+    }
+
+    internal static ulong Seed(string region,bool viewer)
+    {
+        ulong product=viewer?1000UL:1UL;
         using var hive = RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, RegistryView.Registry32);
         using var key = hive.OpenSubKey(RetailInstall.Key(region).Replace("InstallFolder", "Interface"));
         if (key?.GetValue(viewer ? "1000" : "0001") is not string id || id.Length > 128 || id.Any(c => c > 127))
-            return null;
+            return product;
         Span<byte> seed = stackalloc byte[8];
         seed.Clear();
         for (int i = 0; i < id.Length; i++) seed[i % 8] += (byte)id[i];
-        return Decode(bytes, ReadUInt64LittleEndian(seed) + product, viewer);
+        return ReadUInt64LittleEndian(seed) + product;
     }
 
     internal static byte[] Request(string region, string stamp, bool viewer)
