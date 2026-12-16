@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.55",
+  "manifestVersion": "2.2.3-testing.56",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
-    "version": "Warrior status display (patch 0090)",
-    "branch": "fix/warrior-status-display",
-    "commit": "135c2aa59b64b070ec4e80f5751d4a01a7370240",
+    "version": "Goetist elemental progression (patch 0107)",
+    "branch": "main",
+    "commit": "6eb38c74e67c5c4a1c158f9e1d0fbbf459df153c",
     "crystalJobsHooks": 27,
-    "notes": "Requires independent Warrior status markers and display slots 640 through 660."
+    "notes": "Requires server patch 0107-goetist-progression.patch, Goetist Lua overrides, and paired VanaCore v0.9.57-soulspire-native.37 SSDSB GoetistBook support."
   },
   "serverName": "SoulspireXI",
   "tagline": "Faerie Companions (Eos & Titania) • Job Specs • 4-Tier Weaponskill Talent Trees",
@@ -9999,8 +9999,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/soulhud_layout.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_layout.lua",
-      "sha256": "e2a4c92e47e2a38ddb28891f8f69276b3d70117b7272d5bd599ce688254a85a8",
-      "size": 52467
+      "sha256": "e29ddf36873170d75e9db847f9a883bd72ac107bc96fe4f6e721dd5330220a8d",
+      "size": 53081
     },
     {
       "category": "addon",
@@ -12597,45 +12597,45 @@
     "baseline": {
       "profile": "baseline",
       "version": "0.9.57",
-      "tag": "v0.9.57-soulspire-native.36",
-      "commitSha": "ca70ceb613faa3dfe6045955659ad770c754e1fd",
+      "tag": "v0.9.57-soulspire-native.37",
+      "commitSha": "0c1fefc4dc8c20486d5c408d72a7bc506256ca7e",
       "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.36/soulspirexi-client-experimental-0.9.57-ca70ceb613-win32.zip",
-      "packageSha256": "e66a48d79afe6fadf8ace9ba5a9ec47be74cd1cf94976159309bc4394dd7dae3",
-      "packageSize": 96541483,
+      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.37/soulspirexi-client-experimental-0.9.57-0c1fefc4dc-win32.zip",
+      "packageSha256": "5433dba9915a7161a7dcabfe46a77dc0ff989a139c813ed16330d299fb82ef6c",
+      "packageSize": 96544601,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "VanaCore v0.9.57-soulspire-native.36 clean Startup Baseline, with Soulspire addons and hooks disabled."
+      "notes": "VanaCore v0.9.57-soulspire-native.37 clean Startup Baseline (Goetist SSDSB candidate, addons/hooks disabled)."
     },
     "compat": {
       "profile": "compat",
       "version": "0.9.57",
-      "tag": "v0.9.57-soulspire-native.36",
-      "commitSha": "ca70ceb613faa3dfe6045955659ad770c754e1fd",
+      "tag": "v0.9.57-soulspire-native.37",
+      "commitSha": "0c1fefc4dc8c20486d5c408d72a7bc506256ca7e",
       "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.36/soulspirexi-client-experimental-0.9.57-ca70ceb613-win32.zip",
-      "packageSha256": "e66a48d79afe6fadf8ace9ba5a9ec47be74cd1cf94976159309bc4394dd7dae3",
-      "packageSize": 96541483,
+      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.37/soulspirexi-client-experimental-0.9.57-0c1fefc4dc-win32.zip",
+      "packageSha256": "5433dba9915a7161a7dcabfe46a77dc0ff989a139c813ed16330d299fb82ef6c",
+      "packageSize": 96544601,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "VanaCore v0.9.57-soulspire-native.36 compatibility profile (ART-ICON-001 native party Soul icons + 67 accessible crystal icons)."
+      "notes": "VanaCore v0.9.57-soulspire-native.37 compatibility profile with Goetist dynamic spellbook & Aether Draw support."
     },
     "native": {
       "profile": "native",
       "version": "0.9.57",
-      "tag": "v0.9.57-soulspire-native.36",
-      "commitSha": "ca70ceb613faa3dfe6045955659ad770c754e1fd",
+      "tag": "v0.9.57-soulspire-native.37",
+      "commitSha": "0c1fefc4dc8c20486d5c408d72a7bc506256ca7e",
       "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.36/soulspirexi-client-experimental-0.9.57-ca70ceb613-win32.zip",
-      "packageSha256": "e66a48d79afe6fadf8ace9ba5a9ec47be74cd1cf94976159309bc4394dd7dae3",
-      "packageSize": 96541483,
+      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.37/soulspirexi-client-experimental-0.9.57-0c1fefc4dc-win32.zip",
+      "packageSha256": "5433dba9915a7161a7dcabfe46a77dc0ff989a139c813ed16330d299fb82ef6c",
+      "packageSize": 96544601,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "VanaCore v0.9.57-soulspire-native.36 Modern Native profile (zero-Ashita, ART-ICON-001 player & Echo native party Soul icons + 67 approved accessible crystal icons). Berserker sub 2H weapon tracks left hand when engaged and locks a rigid in-plane back-normal crossed-X delta to the main weapon when holstered for clip-free walk/run motion across Great Axes and Great Swords; Flintlock renders equipped Main and Sub guns independently. Includes the Warrior equipment eligibility update.",
+      "notes": "VanaCore v0.9.57-soulspire-native.37 Modern Native profile (zero-Ashita) with Goetist SSDSB dynamic spellbook, gray prerequisite rows, dynamic MP cost display, macro resolution, and Aether Draw.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.55"
+    "manifestVersion": "2.2.3-testing.56"
   },
-  "version": "2.2.3-testing.55",
-  "notes": "VanaStore 0.4.3 for native addons. Open with /store or /vanastore. The launcher verifies files directly from the pinned upstream release."
+  "version": "2.2.3-testing.56",
+  "notes": "Goetist elemental progression (patch 0107), paired VanaCore v0.9.57-soulspire-native.37 SSDSB support, and updated native Goetist HUD. The launcher executable remains on Testing .55."
 }

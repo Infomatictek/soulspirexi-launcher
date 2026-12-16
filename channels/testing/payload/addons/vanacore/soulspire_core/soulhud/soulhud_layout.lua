@@ -240,15 +240,33 @@ end
 -- =============================================================================
 BESPOKE.astromancer = function(kv)
     local elements = { 'FIRE', 'ICE', 'WIND', 'EARTH', 'THUNDER', 'WATER' }
-    local element = elements[num(kv, 'element')] or 'EARTH'
+    local element = elements[num(kv, 'element')]
+    local stage = num(kv, 'stage')
+    local charges = num(kv, 'charges')
+    local cont = num(kv, 'continuation')
     local recovery = num(kv, 'recovery_cd')
     local saturation = num(kv, 'sat_rem')
     local aether = num(kv, 'aether_cd')
-    local status = saturation > 0 and string.format('%s · SAT %ds', element, saturation) or element
+    local status
+    if cont == 2 then
+        status = 'WORLD ENDER'
+    elseif cont == 1 then
+        status = 'STARFALL'
+    elseif element then
+        status = charges > 0 and string.format('%s · CHG %d/3', element, charges) or element
+    else
+        status = 'UNCOMMITTED'
+    end
+    if saturation > 0 then
+        status = string.format('%s · SAT %ds', status, saturation)
+    end
+    local label = cont > 0 and 'Continuation' or (charges > 0 and 'Overchannel' or 'Elemental Stage')
+    local cur = cont > 0 and cont or (charges > 0 and charges or stage)
+    local maxP = cont > 0 and 2 or (charges > 0 and 3 or 4)
     return {
-        pips = pips('Ancient Magic', recovery == 0 and 1 or 0, 1, 'azure', recovery == 0 and saturation == 0, status),
-        bar = recovery > 0 and timerBar('ancient', 'Ancient Recovery', recovery, 'Ready', 18)
-            or timerBar('aether', 'Gather Aether', aether, 'Ready', 90),
+        pips = pips(label, cur, maxP, cont > 0 and 'amber' or 'azure', cont > 0 or stage >= 4, status),
+        bar = recovery > 0 and timerBar('ancient', 'Finisher Recovery', recovery, 'Ready', 18)
+            or timerBar('aether', 'Aether Draw', aether, 'Ready', 90),
     }
 end
 
