@@ -30,7 +30,7 @@ internal static class RetailPatcher
     internal static bool Pending(RetailInstall.State s) =>
         RetailTransaction.Pending(s.GamePath) || RetailTransaction.Pending(s.PolPath);
 
-    internal static async Task<RetailVersions.Pair> Apply(string region,RetailInstall.State state)
+    internal static async Task<RetailVersions.Pair> Apply(string region,RetailInstall.State state, Func<Task<SoulspireLauncher.Models.LauncherManifest>> approved)
     {
         if(!state.Registered) throw new IOException("Use the registered FFXI and PlayOnline folders to update.");
         RetailInstall.RequireIdle();
@@ -41,8 +41,25 @@ internal static class RetailPatcher
                 using var recover=new RetailTransaction(path);
             }
         var pair=await RetailVersions.Check(region,state.GamePath,state.PolPath);
-        var viewer=await Product(region,true,state.PolPath,pair.Viewer);
-        var game=await Product(region,false,state.GamePath,pair.Game);
+        if (pair.Game.Remote == null || pair.Viewer.Remote == null)
+            return pair;
+        if (!Newer(pair.Game.Remote,pair.Game.Local ?? "",false) && !Newer(pair.Viewer.Remote,pair.Viewer.Local ?? "",true))
+            return pair;
+        Report("sync","Checking game compatibility");
+        var manifest = await approved();
+        RetailCompatibility next;
+        try { next = RetailCompatibility.Select(manifest,region,pair.Game.Remote); }
+        catch (IOException) when (!string.IsNullOrEmpty(pair.Game.Local))
+        {
+            RetailCompatibility.Select(manifest,region,pair.Game.Local).Verify(state.GamePath);
+            Report("sync",RetailCompatibility.Hold);
+            return pair;
+        }
+        if (!string.IsNullOrEmpty(pair.Game.Local))
+            RetailCompatibility.Select(manifest,region,pair.Game.Local).Verify(state.GamePath);
+        Report("sync","Preparing game updates");
+        var viewer=await Product(region,true,state.PolPath,pair.Viewer,null);
+        var game=await Product(region,false,state.GamePath,pair.Game,next);
         return new(game,viewer);
     }
 
@@ -57,21 +74,21 @@ internal static class RetailPatcher
             ? a>b : string.CompareOrdinal(remote[9..],local[9..])>0;
     }
 
-    static async Task<RetailVersions.Result> Product(string region,bool viewer,string path,RetailVersions.Result v)
+    static async Task<RetailVersions.Result> Product(string region,bool viewer,string path,RetailVersions.Result v,RetailCompatibility? profile)
     {
         string product=viewer?"PlayOnline":"FFXI";
         if(v.Remote is not string stamp || v.Local is not string local || !Newer(stamp,local,viewer)) return v;
-        var pins=RetailPins.Find(region,viewer,stamp);
+        var pins=profile?.Pins ?? RetailPins.Find(region,viewer,stamp);
         if(pins==null) throw new IOException($"This {product} release is newer than the verified catalog. Update Soulspire or use PlayOnline.");
         Report("sync","Verifying the "+product+" update list…");
         using var wire=new RetailWire(region,viewer);
         var cfg=await wire.Catalog(Worker.Token);
-        return await StageAndCommit(region,viewer,path,local,stamp,pins,cfg);
+        return await StageAndCommit(region,viewer,path,local,stamp,pins,cfg,validate:profile==null ? null : () => profile.Verify(path));
     }
 
     internal static async Task<RetailVersions.Result> StageAndCommit(string region,bool viewer,string path,
         string local,string stamp,RetailPins pins,byte[] cfg,
-        Func<RetailCatalog.Entry,CancellationToken,Task<byte[]>>? fetch=null)
+        Func<RetailCatalog.Entry,CancellationToken,Task<byte[]>>? fetch=null, Action? validate=null)
     {
         if(!Newer(stamp,local,viewer)) throw new InvalidDataException("Refusing retail downgrade.");
         string product=viewer?"PlayOnline":"FFXI";
@@ -166,7 +183,7 @@ internal static class RetailPatcher
         names.Add("patch.cfg");
         names.Add("patch2.cfg");
         names.Add("patch.ver");
-        tx.Commit(names);
+        tx.Commit(names,validate:validate);
         return new(stamp,stamp,"current");
     }
 

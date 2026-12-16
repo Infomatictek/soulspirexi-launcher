@@ -128,6 +128,7 @@ internal sealed class NativeSync(string profile, LauncherSettings settings, Http
 
     public string ExecutableHash { get; private set; } = "";
     record Inventory(string Package, Dictionary<string, string> Files);
+    Dictionary<string,string> runtimeFiles = new();
     readonly Dictionary<string, string> changes = new(StringComparer.OrdinalIgnoreCase);
     async Task<int> Runtime(ManifestModernClientPackage pkg, bool verify)
     {
@@ -160,6 +161,7 @@ internal sealed class NativeSync(string profile, LauncherSettings settings, Http
                 throw new InvalidDataException("Incomplete VanaCore runtime.");
             inventory = new(pkg.PackageSha256, files);
         }
+        runtimeFiles = inventory.Files;
         ExecutableHash = inventory.Files["VanaCore.exe"];
         var missing = inventory.Files.Where(p => !Match(Safe(profile, p.Key), p.Value)).ToArray();
         if (verify || missing.Length == 0) return missing.Length;
@@ -182,6 +184,7 @@ internal sealed class NativeSync(string profile, LauncherSettings settings, Http
         Safe(profile, ".launcher3/sync.lock");
         Directory.CreateDirectory(cache);
         using var gate = File.Open(Path.Combine(cache, "sync.lock"), FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None);
+        using var transaction = new RetailTransaction(profile,native:true);
         Report("Verifying VanaCore", true);
         int pending = await Runtime(pkg, verify);
         var files = new Dictionary<string, ManifestFileEntry>(StringComparer.OrdinalIgnoreCase);
@@ -252,7 +255,12 @@ internal sealed class NativeSync(string profile, LauncherSettings settings, Http
                         File.WriteAllText(stagedState, JsonSerializer.Serialize(state));
                         changes[ModernClientInstallService.StateFileName] = stagedState;
                     }
-                    Commit();
+                    Commit(transaction, () =>
+                    {
+                        if (runtimeFiles.Any(p=>!Match(Safe(profile,p.Key),p.Value)) ||
+                            files.Any(p=>!p.Key.StartsWith(Store) && !Match(Safe(profile,p.Key),p.Value.Sha256)))
+                            throw new IOException("Compatibility update failed verification.");
+                    });
                     // Only discard our own duplicate staged files after a successful commit.
                     foreach (var (rel, entry) in files)
                     {
@@ -277,38 +285,21 @@ internal sealed class NativeSync(string profile, LauncherSettings settings, Http
         catch (UnauthorizedAccessException) { }
     }
 
-    void Commit()
+    void Commit(RetailTransaction transaction, Action validate)
     {
-        var history = "previous/" + Guid.NewGuid().ToString("N");
-        var applied = new Stack<(string path, string? backup)>();
-        try
+        if (changes.Count == 0) { validate(); return; }
+        long space = changes.Values.Sum(path => new FileInfo(path).Length) + (64L << 20);
+        if (new DriveInfo(profile).AvailableFreeSpace < space)
+            throw new IOException("Free disk space to apply the compatibility update.");
+        Report("Applying compatibility update", true);
+        foreach (var (name, source) in changes)
         {
-            foreach (var (rel, source) in changes)
-            {
-                var path = Safe(profile, rel);
-                var backup = Safe(cache, history + "/" + rel);
-                Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-                Directory.CreateDirectory(Path.GetDirectoryName(backup)!);
-                var temp = backup + ".new";
-                File.Copy(source, temp);
-                if (File.Exists(path))
-                {
-                    File.Replace(temp, path, backup);
-                    applied.Push((path, backup));
-                }
-                else
-                {
-                    File.Move(temp, path);
-                    applied.Push((path, null));
-                }
-            }
+            var stage = transaction.Stage(name);
+            var digest = Hash(source);
+            File.Copy(source, stage, true);
+            if (!Match(stage, digest)) throw new IOException("Compatibility package changed.");
         }
-        catch
-        {
-            while (applied.TryPop(out var pair))
-                if (pair.backup == null) File.Delete(pair.path); else File.Move(pair.backup, pair.path, true);
-            throw;
-        }
+        transaction.Commit(changes.Keys.ToArray(),validate:validate);
     }
 
     // Same fingerprint as scripts/build_flintlock_models.py. Unchanged installations

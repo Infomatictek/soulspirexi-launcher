@@ -112,6 +112,35 @@ internal static class AutoPatchChecks
         Assert(File.ReadAllBytes(PathOf("original.dat")).SequenceEqual(patch));
         Assert(File.ReadAllBytes(PathOf("ToolsUS/sample.dll")).SequenceEqual(patch));
         Assert(!File.Exists(PathOf("optional.dat")) && !File.Exists(PathOf("unchanged.dat")) && !File.Exists(PathOf("JP.dat")));
+        File.WriteAllText(PathOf("player.ini"),"personal");
+        using (var tx = new RetailTransaction(dir))
+        {
+            var record=JsonDocument.Parse(File.ReadAllBytes(Path.Combine(folder,"last.json")));
+            var original=Path.Combine(folder,"backup",record.RootElement.GetProperty("Id").GetString()!,"original.dat");
+            File.WriteAllText(original,"corrupt");
+            try { tx.Rollback(); throw new Exception("Damaged rollback accepted"); }
+            catch(IOException) { }
+            Assert(File.ReadAllBytes(PathOf("original.dat")).SequenceEqual(patch));
+            File.WriteAllText(original,"original");
+            tx.Rollback();
+            Assert(!File.Exists(PathOf("ToolsUS/sample.dll")) && !File.Exists(PathOf("patch.cfg")));
+            Assert(File.ReadAllText(PathOf("original.dat"))=="original" && File.ReadAllText(PathOf("player.ini"))=="personal");
+            Assert(File.ReadAllBytes(PathOf("patch.ver")).SequenceEqual(old));
+        }
+        using (var tx = new RetailTransaction(dir,native:true))
+        {
+            tx.Put("VanaCore.Core.dll","stub"u8.ToArray());
+            tx.Put(".soulspire-modern-state.json","{}"u8.ToArray());
+            try
+            {
+                tx.Commit(["VanaCore.Core.dll",".soulspire-modern-state.json"],validate:()=>throw new IOException("postcheck"));
+                throw new Exception("Postcheck was ignored");
+            }
+            catch(IOException e) when(e.Message=="postcheck") { }
+            Assert(!File.Exists(PathOf("VanaCore.Core.dll")) && !File.Exists(PathOf(".soulspire-modern-state.json")));
+        }
+        try { RetailCompatibility.Select(new(),"US",after); throw new Exception("Unsigned profile accepted"); }
+        catch(IOException e) when(e.Message==RetailCompatibility.Hold) { }
         Console.WriteLine("Quiet setup, patch staging, digests, rollback, restart recovery, version commit and region checks passed.");
     }
 }

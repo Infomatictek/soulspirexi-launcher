@@ -477,6 +477,20 @@ gamePath.oninput = polPath.oninput = retailControls;
 clientButton("detect").onclick = () => void retailAction("scan", true);
 for (const op of ["scan", "license", "download", "extract", "setup", "patch", "register"])
   clientButton(op).onclick = () => void retailAction(op);
+clientButton("recover").onclick = async () => {
+  if (retailBusy || busy || !window.confirm("Restore the last verified game backup and pause automatic patching?")) return;
+  retailBusy = true;
+  try {
+    text("retail-message", "Repairing installation");
+    const restored = await request<{message: string}>("retail", {
+      operation: "restore", region: region.value, gamePath: gamePath.value
+    });
+    autoPatch.checked = retailManaged = false;
+    lastCheck = undefined;
+    text("retail-message", restored.message);
+  } catch (e) { text("retail-message", String(e)); }
+  finally { retailBusy = false; }
+};
 clientButton("profile").onclick = () => {
   (config.elements.namedItem("ffxiPath") as HTMLInputElement).value = gamePath.value;
   retail.close();
