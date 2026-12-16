@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.56",
+  "manifestVersion": "2.2.3-testing.57",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
-    "version": "Goetist elemental progression (patch 0107)",
+    "version": "Necromancer Legion (patch 0109)",
     "branch": "main",
-    "commit": "6eb38c74e67c5c4a1c158f9e1d0fbbf459df153c",
+    "commit": "07661dfa276f2c1dfe03116147c00d087294d7f6",
     "crystalJobsHooks": 27,
-    "notes": "Requires server patch 0107-goetist-progression.patch, Goetist Lua overrides, and paired VanaCore v0.9.57-soulspire-native.37 SSDSB GoetistBook support."
+    "notes": "Requires the paired Necromancer server and matching Legion spellbook. Retains Goetist support."
   },
   "serverName": "SoulspireXI",
   "tagline": "Faerie Companions (Eos & Titania) • Job Specs • 4-Tier Weaponskill Talent Trees",
@@ -9871,10 +9871,10 @@
     },
     {
       "category": "addon",
-      "sourcePath": "addons/vanacore/soulspire_core/data/soul-dynamic-spellbooks.json",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-dynamic-spellbooks.json",
       "targetPath": "vanacore/soulspire_core/data/soul-dynamic-spellbooks.json",
-      "sha256": "c1a9862d236402f717bf73d207d883eb9009145519a4688b624582937a2b58bc",
-      "size": 44749
+      "sha256": "9246ff44cf09f9413de6cd6e3d161ce83f09f445771639532238910060b411d1",
+      "size": 125458
     },
     {
       "category": "addon",
@@ -9999,8 +9999,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/soulhud_layout.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_layout.lua",
-      "sha256": "e29ddf36873170d75e9db847f9a883bd72ac107bc96fe4f6e721dd5330220a8d",
-      "size": 53081
+      "sha256": "f03ca4dd0ae8b4829dd034b7934d6618320f9a5af9595342284a73f0ae673c4f",
+      "size": 53096
     },
     {
       "category": "addon",
@@ -10041,8 +10041,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/soulhud_tips.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_tips.lua",
-      "sha256": "5e2a0e538b1d56dab1d17ab2c694bdb290dca75193b756a78ddfd3c747623efc",
-      "size": 104433
+      "sha256": "156b09b4d6f8b8bb1009419e2674b410986de269f51487ed35d44badafddaa4b",
+      "size": 104122
     },
     {
       "category": "addon",
@@ -12634,8 +12634,8 @@
       "notes": "VanaCore v0.9.57-soulspire-native.37 Modern Native profile (zero-Ashita) with Goetist SSDSB dynamic spellbook, gray prerequisite rows, dynamic MP cost display, macro resolution, and Aether Draw.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.56"
+    "manifestVersion": "2.2.3-testing.57"
   },
-  "version": "2.2.3-testing.56",
-  "notes": "Goetist elemental progression (patch 0107), paired VanaCore v0.9.57-soulspire-native.37 SSDSB support, and updated native Goetist HUD. The launcher executable remains on Testing .55."
+  "version": "2.2.3-testing.57",
+  "notes": "Necromancer can raise eight undead. Damage leads can recruit followers with Muster Dead at levels 20 and 40. The HUD shows lead and follower health."
 }

@@ -456,13 +456,13 @@
       "kind": "stable_freeze_shadow",
       "category": "warrior_hud_lua",
       "promoteToBaseOnStableRelease": true,
-      "reason": "Warrior VanaCore HUD layout, tooltips, action row limits, and capability sync Lua for Testing .51/.52."
+      "reason": "Testing HUD for Warrior, Goetist and Necromancer with Legion follower health."
     },
     "addons/vanacore/soulspire_core/soulhud/soulhud_tips.lua": {
       "kind": "stable_freeze_shadow",
       "category": "warrior_hud_lua",
       "promoteToBaseOnStableRelease": true,
-      "reason": "Warrior VanaCore HUD layout, tooltips, action row limits, and capability sync Lua for Testing .51/.52."
+      "reason": "Testing HUD for Warrior, Goetist and Necromancer with Legion follower health."
     },
     "addons/vanacore/soulspire_core/soulhud/status_catalog.lua": {
       "kind": "stable_freeze_shadow",
@@ -529,6 +529,12 @@
       "category": "vanastore",
       "promoteToBaseOnStableRelease": false,
       "reason": "Native-only Testing store policy and protected addon names."
+    },
+    "addons/vanacore/soulspire_core/data/soul-dynamic-spellbooks.json": {
+      "kind": "stable_freeze_shadow",
+      "category": "necromancer_spellbook",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Necromancer leads and followers use expanded command data on Testing."
     }
   }
 }

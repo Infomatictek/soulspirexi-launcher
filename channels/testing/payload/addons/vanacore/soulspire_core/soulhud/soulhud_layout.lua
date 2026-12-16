@@ -283,51 +283,47 @@ BESPOKE.channeler = function(kv)
 end
 
 BESPOKE.necromancer = function(kv)
-    local mode   = str(kv, 'thrall_mode')
-    local role   = str(kv, 'thrall_role')
-    local hpp    = num(kv, 'thrall_hpp')
-    local mpp    = num(kv, 'thrall_mpp')
-    local pact   = num(kv, 'dark_pact') > 0
-    local reanim = num(kv, 'reanimate_ready') > 0
-    local reRem  = num(kv, 'reanimate_rem')
-    local ceCd   = num(kv, 'ce_cd')
-    local capCd  = num(kv, 'cap_cd')
-    local buffs  = str(kv, 'active_buffs')
-
-    local title, rText
-    if mode == 'dullahan' or mode == 'warrior' then
-        title = 'DULLAHAN [WARRIOR]'
-        rText = buffs ~= '' and buffs or (pact and 'DARK PACT' or 'ACTIVE')
-    elseif mode == 'corse' or mode == 'mage' then
-        title = string.format('CORSE [MAGE] MP %d%%', mpp)
-        rText = buffs ~= '' and buffs or (pact and 'DARK PACT' or 'ACTIVE')
-    elseif reanim then
-        title = string.format('REANIMATE READY (%ds)', reRem)
-        rText = 'CAST REANIMATE'
-    else
-        title = 'NO UNDEAD'
-        rText = ceCd > 0 and string.format('CE %ds', ceCd) or 'RAISE WARRIOR/MAGE'
+    local names = { 'WIGHT', 'LICH', 'CORSE', 'DULLAHAN', 'GRAVEHOUND', 'BHOOT', 'DRAUGAR', 'VAMPIRE' }
+    local short = { [2] = 'LIC', [3] = 'COR', [5] = 'HND', [7] = 'DRA' }
+    local mode = str(kv, 'thrall_mode'):upper()
+    local lead = names[num(kv, 'thrall_id')]
+    if mode == 'WARRIOR' then lead = 'DULLAHAN'
+    elseif mode == 'MAGE' then lead = 'CORSE'
+    elseif mode ~= '' and mode ~= 'NONE' then lead = mode end
+    local hp = num(kv, 'thrall_hpp')
+    local ready = not lead and num(kv, 'reanimate_ready') > 0
+    local rem = num(kv, 'reanimate_rem')
+    local orders = str(kv, 'orders'):upper()
+    local members = {}
+    for id, value in str(kv, 'sq'):gmatch('(%d+):(%d+)') do
+        local tag = short[tonumber(id)]
+        if tag and #members < 2 then
+            members[#members + 1] = ('%s %d%%'):format(tag, math.min(100, tonumber(value)))
+        end
     end
-
-    local barLabel = 'Undead HP'
-    if mode == 'dullahan' or mode == 'warrior' then
-        barLabel = capCd > 0 and string.format('Dullahan HP · DM %ds', capCd) or 'Dullahan HP'
-    elseif mode == 'corse' or mode == 'mage' then
-        barLabel = capCd > 0 and string.format('Corse HP · AA %ds', capCd) or 'Corse HP'
-    elseif reanim then
-        barLabel = string.format('Reanimate Window (%ds)', reRem)
+    local title = lead or (ready and 'REANIMATE READY' or 'NO UNDEAD')
+    local right = ready and ('%ds'):format(rem) or 'RAISE UNDEAD'
+    local label = ready and 'Reanimate' or 'Lead HP'
+    if lead then
+        right = orders ~= '' and orders or 'ACTIVE'
+        if lead == 'LICH' or lead == 'CORSE' then
+            label = ('HP / MP %d%%'):format(num(kv, 'thrall_mpp'))
+        end
+        if #members > 0 then
+            title = lead .. ' ' .. right
+            right = table.concat(members, '  ')
+        elseif orders ~= 'MUSTER' and str(kv, 'active_buffs') ~= '' then
+            title = lead .. ' ' .. right
+            right = str(kv, 'active_buffs')
+        end
     end
-
     return {
-        pips = badge(title, rText, role == 'warrior' or role == 'mage' or pact or reanim),
-        bar  = {
-            key   = 'thrall',
-            label = barLabel,
-            cur   = reanim and math.min(100, math.floor((reRem / 120) * 100)) or hpp,
-            max   = 100,
-            fmt   = 'pct',
-            idle  = 'Offline',
-            warn  = (hpp > 0 and hpp < 25) or reanim,
+        pips = badge(title, right, lead ~= nil or ready),
+        bar = {
+            key = 'thrall', label = label,
+            cur = ready and math.min(100, math.floor(rem * 100 / 120)) or hp,
+            max = 100, fmt = 'pct', idle = 'Offline',
+            warn = (hp > 0 and hp < 25) or ready,
         },
     }
 end
