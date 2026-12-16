@@ -297,6 +297,7 @@ BESPOKE.astromancer = function(kv)
     local recovery   = num(kv, 'recovery_cd')
     local saturation = num(kv, 'sat_rem')
     local aether     = num(kv, 'aether_cd')
+    local resolvePct = num(kv, 'resolve_pct')
     local weBonus    = kv and kv.we_bonus ~= nil and tonumber(kv.we_bonus) or nil
 
     local status
@@ -321,6 +322,9 @@ BESPOKE.astromancer = function(kv)
         end
     else
         status = 'UNCOMMITTED · MB +2'
+    end
+    if resolvePct > 0 then
+        status = string.format('%s · RES -%d%%', status, resolvePct)
     end
     if saturation > 0 then
         status = string.format('%s · SAT %ds', status, saturation)
@@ -349,14 +353,53 @@ BESPOKE.astromancer = function(kv)
 end
 
 BESPOKE.channeler = function(kv)
-    local link = num(kv, 'link_rem')
-    local casting = num(kv, 'casting') > 0
-    local recast = num(kv, 'link_cd')
+    local pri      = str(kv, 'primary')
+    if pri == '' then pri = 'preservation' end
+    local sec      = str(kv, 'secondary')
+    local sel      = str(kv, 'selected')
+    if sel == '' then sel = 'ally' end
+    local tor      = str(kv, 'torrent')
+    local rxCd     = num(kv, 'rx_cd')
+    local convRem  = num(kv, 'conv_rem')
+    local allyKind = str(kv, 'ally_kind')
+    local allyRem  = num(kv, 'ally_rem')
+    local enmKind  = str(kv, 'enemy_kind')
+    local enmRem   = num(kv, 'enemy_rem')
+
+    local shortCur = { destruction = 'DEST', restoration = 'REST', replenishment = 'REPL', preservation = 'PRES' }
+    local curTag = shortCur[pri] or pri:upper()
+    if sec ~= '' then
+        curTag = curTag .. '/' .. (shortCur[sec] or sec:upper())
+    end
+    local torTag = (tor == 'cascade' and 'CASC') or (tor == 'torrent' and 'TORR') or 'IDLE'
+    local cdTag  = rxCd > 0 and string.format('CD %ds', rxCd) or 'RX RDY'
+
+    -- Two stable event slots: zero stale display when rem <= 0
+    local aTxt = (allyRem > 0 and allyKind ~= '') and string.format('%s %ds', allyKind:upper():sub(1, 5), allyRem) or 'Quiet'
+    local eTxt = (enmRem > 0 and enmKind ~= '') and string.format('%s %ds', enmKind:upper():sub(1, 5), enmRem) or 'Quiet'
+    local aMark = (sel == 'ally') and '>' or ''
+    local eMark = (sel == 'enemy') and '>' or ''
+
+    local rightText = string.format('%sA:%s  %sE:%s  %s', aMark, aTxt, eMark, eTxt, cdTag)
+    local liveCount = ((allyRem > 0 and allyKind ~= '') and 1 or 0) + ((enmRem > 0 and enmKind ~= '') and 1 or 0)
+    local headerLabel = convRem > 0 and string.format('CONVERGENCE %ds', convRem) or string.format('%s · %s', curTag, torTag)
+
+    local bar
+    if convRem > 0 then
+        bar = timerBar('chn_conv', 'Absolute Convergence', convRem, 'Idle', 30)
+    elseif sel == 'enemy' and enmRem > 0 then
+        bar = timerBar('chn_enemy', 'Enemy: ' .. enmKind, enmRem, 'Quiet', 8)
+    elseif allyRem > 0 then
+        bar = timerBar('chn_ally', 'Ally: ' .. allyKind, allyRem, 'Quiet', 8)
+    elseif enmRem > 0 then
+        bar = timerBar('chn_enemy', 'Enemy: ' .. enmKind, enmRem, 'Quiet', 8)
+    else
+        bar = timerBar('chn_rx', 'Reaction Cooldown', rxCd, 'Ready', 5)
+    end
+
     return {
-        pips = pips('Conduit Link', (link > 0 or casting) and 1 or 0, 1, 'azure', casting,
-            casting and 'ALLY CASTING' or nil),
-        bar = link > 0 and timerBar('conduit', 'Conduit Link', link, 'Idle', 8)
-            or timerBar('conduit_cd', 'Conduit Recast', recast, 'Ready', 24),
+        pips = pips(headerLabel, liveCount, 2, convRem > 0 and 'gold' or 'violet', liveCount > 0 or convRem > 0, rightText),
+        bar  = bar,
     }
 end
 

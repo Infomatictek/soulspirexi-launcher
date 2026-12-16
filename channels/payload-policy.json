@@ -535,6 +535,12 @@
       "category": "necromancer_spellbook",
       "promoteToBaseOnStableRelease": true,
       "reason": "Necromancer leads and followers use expanded command data on Testing."
+    },
+    "addons/vanacore/soulspire_core/data/soul-companions.json": {
+      "kind": "stable_freeze_shadow",
+      "category": "testing_registry_sync",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Testing registry 93e249fd96650c33 explicit 66-Soul positioningProfile companion metadata (Stable frozen at cf86aa59ff8d16c6)."
     }
   }
 }

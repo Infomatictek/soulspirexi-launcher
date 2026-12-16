@@ -882,7 +882,7 @@
       "unlockLevel": 10
     },
     {
-      "description": "Quick Draw Fire shot that enhances Fire debuffs, applies Expose, trims party recasts, and steers the next Double-Up toward higher numbers (3–6) (2 charges, Lv. 10).",
+      "description": "Quick Draw Fire shot that enhances Fire debuffs, applies Expose, trims party recasts, and steers the next Double-Up toward higher numbers (3\u20136) (2 charges, Lv. 10).",
       "id": "cor_support_ability_fire-shot",
       "jobKey": "COR",
       "kind": "ability",
@@ -892,7 +892,7 @@
       "unlockLevel": 10
     },
     {
-      "description": "Immediately clears Bust, House Debt, and roll lock—or removes one active Phantom Roll (Lv. 10).",
+      "description": "Immediately clears Bust, House Debt, and roll lock\u2014or removes one active Phantom Roll (Lv. 10).",
       "id": "cor_support_ability_fold",
       "jobKey": "COR",
       "kind": "ability",
@@ -912,7 +912,7 @@
       "unlockLevel": 10
     },
     {
-      "description": "Quick Draw Ice shot that enhances Ice debuffs, applies Expose, trims party recasts, and steers the next Double-Up toward lower numbers (1–3) (2 charges, Lv. 10).",
+      "description": "Quick Draw Ice shot that enhances Ice debuffs, applies Expose, trims party recasts, and steers the next Double-Up toward lower numbers (1\u20133) (2 charges, Lv. 10).",
       "id": "cor_support_ability_ice-shot",
       "jobKey": "COR",
       "kind": "ability",
@@ -922,7 +922,7 @@
       "unlockLevel": 10
     },
     {
-      "description": "Quick Draw Light shot with Sleep/Light enhancement, Expose, party recast trim, and higher Double-Up steering (3–6) (2 charges, Lv. 10).",
+      "description": "Quick Draw Light shot with Sleep/Light enhancement, Expose, party recast trim, and higher Double-Up steering (3\u20136) (2 charges, Lv. 10).",
       "id": "cor_support_ability_light-shot",
       "jobKey": "COR",
       "kind": "ability",
@@ -962,7 +962,7 @@
       "unlockLevel": 10
     },
     {
-      "description": "Quick Draw Water shot that enhances Water debuffs, applies Expose, trims party recasts, and steers the next Double-Up toward lower numbers (1–3) (2 charges, Lv. 10).",
+      "description": "Quick Draw Water shot that enhances Water debuffs, applies Expose, trims party recasts, and steers the next Double-Up toward lower numbers (1\u20133) (2 charges, Lv. 10).",
       "id": "cor_support_ability_water-shot",
       "jobKey": "COR",
       "kind": "ability",
@@ -1092,7 +1092,7 @@
       "unlockLevel": 10
     },
     {
-      "description": "Toggle (5s recast): when active, replaces close-range melee swings so your Dancer throws their equipped Chakram at all ranges (0–20y).",
+      "description": "Toggle (5s recast): when active, replaces close-range melee swings so your Dancer throws their equipped Chakram at all ranges (0\u201320y).",
       "id": "dnc_dps_ability_throwing-stance",
       "jobKey": "DNC",
       "kind": "ability",
@@ -1917,7 +1917,7 @@
       "unlockLevel": 10
     },
     {
-      "description": "45s recast, 15y party AoE: consumes 0–3 Aether Cells for scaled party-and-pet healing, 2–3 debuff cleanses, and an immediate reset of your automaton's recasts.",
+      "description": "45s recast, 15y party AoE: consumes 0\u20133 Aether Cells for scaled party-and-pet healing, 2\u20133 debuff cleanses, and an immediate reset of your automaton's recasts.",
       "id": "pup_healer_ability_aether-overhaul",
       "jobKey": "PUP",
       "kind": "ability",
@@ -2545,7 +2545,7 @@
       "unlockLevel": 10
     },
     {
-      "description": "15s recast (Party, 12y AoE): restores party HP and applies per-Rune boons—Lux boosts healing and adds Regen, Unda cleanses debuffs, Tenebrae restores MP and grants Refresh, and elemental Runes grant Stoneskin.",
+      "description": "15s recast (Party, 12y AoE): restores party HP and applies per-Rune boons\u2014Lux boosts healing and adds Regen, Unda cleanses debuffs, Tenebrae restores MP and grants Refresh, and elemental Runes grant Stoneskin.",
       "id": "run_healer_ability_sacred-pulse",
       "jobKey": "RUN",
       "kind": "ability",
@@ -2845,7 +2845,7 @@
       "unlockLevel": 10
     },
     {
-      "description": "300s recast (Self): summons Titania, a Dark Arts faerie companion that enfeebles targets, casts Drain and Aspir, and unleashes elemental nukes (I–V).",
+      "description": "300s recast (Self): summons Titania, a Dark Arts faerie companion that enfeebles targets, casts Drain and Aspir, and unleashes elemental nukes (I\u2013V).",
       "id": "sch_dps_ability_call-titania",
       "jobKey": "SCH",
       "kind": "ability",
@@ -2855,7 +2855,7 @@
       "unlockLevel": 10
     },
     {
-      "description": "300s recast (Self): summons Eos, a Light Arts faerie companion that maintains stackable Regen (I–V) on the party and automatically casts -na spells and Erase.",
+      "description": "300s recast (Self): summons Eos, a Light Arts faerie companion that maintains stackable Regen (I\u2013V) on the party and automatically casts -na spells and Erase.",
       "id": "sch_healer_ability_call-eos",
       "jobKey": "SCH",
       "kind": "ability",
@@ -3226,6 +3226,96 @@
       "unlockLevel": 1
     },
     {
+      "description": "10s self-burst (25s recast) that substantially boosts Attack and Double Attack damage at the cost of lowered Defense. Potency grows as you level.",
+      "id": "war_dps_ability_bloodlust-surge",
+      "jobKey": "WAR",
+      "kind": "ability",
+      "name": "Bloodlust Surge",
+      "recast": "25s",
+      "soulId": "war_dps",
+      "unlockLevel": 10
+    },
+    {
+      "description": "Overstraining close-range physical cleave within 4y (20s recast) scaled by your weapon and Strength. Generates zero TP and inflicts non-lethal HP self-recoil.",
+      "id": "war_dps_ability_savage-cleave",
+      "jobKey": "WAR",
+      "kind": "ability",
+      "name": "Savage Cleave",
+      "recast": "20s",
+      "soulId": "war_dps",
+      "unlockLevel": 10
+    },
+    {
+      "description": "12s party rhythm within 10y (20s recast) that increases Subtle Blow, Conserve TP, and Cure Potency Received, growing stronger as you level.",
+      "id": "war_support_ability_battle-cadence",
+      "jobKey": "WAR",
+      "kind": "ability",
+      "name": "Battle Cadence",
+      "recast": "20s",
+      "soulId": "war_support",
+      "unlockLevel": 10
+    },
+    {
+      "description": "15s party ward within 10y (25s recast) granting a stacking Phalanx effect, Magic Defense, Status Resistance, and Knockback Resistance that strengthen as you level.",
+      "id": "war_support_ability_formation-bulwark",
+      "jobKey": "WAR",
+      "kind": "ability",
+      "name": "Formation: Bulwark",
+      "recast": "25s",
+      "soulId": "war_support",
+      "unlockLevel": 10
+    },
+    {
+      "description": "Party rescue within 12y (45s recast) that restores HP and TP, grants 12s of Movement Speed, and cleanses Slow/Bind (adding Weight/Paralysis at Lv. 30, DEF/MDEF Down at Lv. 50, and ATK/ACC Down at Lv. 70).",
+      "id": "war_support_ability_rallying-horn",
+      "jobKey": "WAR",
+      "kind": "ability",
+      "name": "Rallying Horn",
+      "recast": "45s",
+      "soulId": "war_support",
+      "unlockLevel": 10
+    },
+    {
+      "description": "Marks an enemy within 15y for 10s (20s recast), increasing Skillchain, Magic Burst, and Critical Hit damage taken and granting bonus TP to the skillchain closer. Potency grows as you level.",
+      "id": "war_support_ability_tactical-breach",
+      "jobKey": "WAR",
+      "kind": "ability",
+      "name": "Tactical Breach",
+      "recast": "20s",
+      "soulId": "war_support",
+      "unlockLevel": 10
+    },
+    {
+      "description": "Unlocked early at Lv. 10 on a 60s recast (45s duration, 10y party radius). Shares a specialized party benefit based on your single active Warrior stance (Berserk, Defender, Aggressor, Retaliation, or Restraint).",
+      "id": "war_support_ability_warcry",
+      "jobKey": "WAR",
+      "kind": "ability",
+      "name": "Warcry",
+      "recast": "60s",
+      "soulId": "war_support",
+      "unlockLevel": 10
+    },
+    {
+      "description": "Requires a Polearm (20s recast, 8y enemy range). High-enmity spear strike that Stuns for 2s (plus 5s Silence if interrupting a cast), inflicts Maim (Attack and Accuracy Down) for 15s, and grants +2 Grit (+4 during Defender or Mighty Strikes).",
+      "id": "war_tank_ability_impaling-thrust",
+      "jobKey": "WAR",
+      "kind": "ability",
+      "name": "Impaling Thrust",
+      "recast": "20s",
+      "soulId": "war_tank",
+      "unlockLevel": 10
+    },
+    {
+      "description": "Requires a Polearm and 2 Grit (35s recast, 12s duration, Self). Boosts Block Rate, Damage Taken reduction, Enmity, and Knockback Immunity, and arms 1 Heavy Brace that sharply reduces the next hit, fills Grit to 5, inflicts a 2s Stun and Exposed Guard, and adds a 4s Silence against spells.",
+      "id": "war_tank_ability_phalanx-ward",
+      "jobKey": "WAR",
+      "kind": "ability",
+      "name": "Phalanx Ward",
+      "recast": "35s (2 Grit)",
+      "soulId": "war_tank",
+      "unlockLevel": 10
+    },
+    {
       "actionId": 586,
       "description": "Empower your next damaging Zealot spell by 20%. Lasts up to 20s. 90s recast.",
       "id": "whm_dps_ability_586",
@@ -3237,7 +3327,7 @@
       "unlockLevel": 1
     },
     {
-      "description": "Unlocked early at Lv. 10 with instant recast (Self). Grants full spell-interruption protection and causes single-target Cure I–VI to apply Solace Ward (Stoneskin barrier plus 8s Damage Taken reduction).",
+      "description": "Unlocked early at Lv. 10 with instant recast (Self). Grants full spell-interruption protection and causes single-target Cure I\u2013VI to apply Solace Ward (Stoneskin barrier plus 8s Damage Taken reduction).",
       "id": "whm_healer_ability_afflatus-solace",
       "jobKey": "WHM",
       "kind": "ability",
@@ -4066,7 +4156,7 @@
       "unlockLevel": 1
     },
     {
-      "description": "0 MP, 18s recast: places a fixed meridian anchor at your current location for 30s (40s at Lv. 70+). Step 3–15y away to form an active accuracy corridor for party members along the line.",
+      "description": "0 MP, 18s recast: places a fixed meridian anchor at your current location for 30s (40s at Lv. 70+). Step 3\u201315y away to form an active accuracy corridor for party members along the line.",
       "id": "geo_support_spell_lay-meridian",
       "jobKey": "GEO",
       "kind": "spell",
@@ -5123,7 +5213,7 @@
       "unlockLevel": 1
     },
     {
-      "description": "Grants early Dual Wield, uninterruptible casting, and Chitin Carapace stacking (max 5, 15s) from designated physical Blue Magic—empowering defensive Blue Magic with extra potency and MP return at 3+ stacks.",
+      "description": "Grants early Dual Wield, uninterruptible casting, and Chitin Carapace stacking (max 5, 15s) from designated physical Blue Magic\u2014empowering defensive Blue Magic with extra potency and MP return at 3+ stacks.",
       "id": "blu_tank_trait_azure-carapace",
       "jobKey": "BLU",
       "kind": "trait",
@@ -5203,7 +5293,7 @@
       "unlockLevel": 1
     },
     {
-      "description": "Non-bust rolls (1–10) maintain a high Safe Standing baseline, while Lucky and XI hits trigger Overdrive potency, clear Bust, and pulse TP and MP to party members within 15y.",
+      "description": "Non-bust rolls (1\u201310) maintain a high Safe Standing baseline, while Lucky and XI hits trigger Overdrive potency, clear Bust, and pulse TP and MP to party members within 15y.",
       "id": "cor_support_trait_high-roller-stakes",
       "jobKey": "COR",
       "kind": "trait",
@@ -5243,7 +5333,7 @@
       "unlockLevel": 1
     },
     {
-      "description": "Dual Dagger Mastery enhances Dual Wield speed, Parry Rate, Subtle Blow, and Dagger/Parrying skills while enabling Fan Dance Rhythm—a Waltz-friendly defensive stance whose decaying mitigation is recharged by Dagger weapon skills.",
+      "description": "Dual Dagger Mastery enhances Dual Wield speed, Parry Rate, Subtle Blow, and Dagger/Parrying skills while enabling Fan Dance Rhythm\u2014a Waltz-friendly defensive stance whose decaying mitigation is recharged by Dagger weapon skills.",
       "id": "dnc_tank_trait_mirage-rhythm",
       "jobKey": "DNC",
       "kind": "trait",
@@ -5353,7 +5443,7 @@
       "unlockLevel": 1
     },
     {
-      "description": "Equips your automaton with built-in White Magic (Cure I–V, Erase, and status removal), full Overload Immunity, and Light/Water/Earth Maneuver directives backed by Hand-to-Hand Aether Cell generation.",
+      "description": "Equips your automaton with built-in White Magic (Cure I\u2013V, Erase, and status removal), full Overload Immunity, and Light/Water/Earth Maneuver directives backed by Hand-to-Hand Aether Cell generation.",
       "id": "pup_healer_trait_clockwork-medic",
       "jobKey": "PUP",
       "kind": "trait",
@@ -5503,6 +5593,36 @@
       "unlockLevel": 1
     },
     {
+      "description": "Amplifies Attack, Double Attack, Weapon Skill Damage, and the ferocity of Warrior's offensive abilities.",
+      "id": "war_dps_trait_berserker-s-fury",
+      "jobKey": "WAR",
+      "kind": "trait",
+      "name": "Berserker's Fury",
+      "recast": "",
+      "soulId": "war_dps",
+      "unlockLevel": 1
+    },
+    {
+      "description": "Unlocks short-cooldown tactical battle cries and single-stance Warcry sharing starting at Lv. 10.",
+      "id": "war_support_trait_commander-s-tactics",
+      "jobKey": "WAR",
+      "kind": "trait",
+      "name": "Commander's Tactics",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 1
+    },
+    {
+      "description": "Grants Polearm and Size-1 Buckler Mastery, Spartan's Grit damage-to-barrier conversion, charge-based Melee and Spell Brace deflection, and phalanx mitigation.",
+      "id": "war_tank_trait_spartan-s-phalanx",
+      "jobKey": "WAR",
+      "kind": "trait",
+      "name": "Spartan's Phalanx",
+      "recast": "",
+      "soulId": "war_tank",
+      "unlockLevel": 1
+    },
+    {
       "description": "Unlocks proactive Afflatus Solace at Lv. 10 so single-target Cures apply Solace Ward barriers and mitigation, and empowers Banish, Holy, and weapon skills to recover MP and build Sacred Grace stacks for party Regen.",
       "id": "whm_healer_trait_solace-conduit",
       "jobKey": "WHM",
@@ -5511,468 +5631,6 @@
       "recast": "",
       "soulId": "whm_healer",
       "unlockLevel": 1
-    },
-    {
-      "actionId": 544,
-      "description": "Raises attack, ranged attack and magic attack for nearby party members. Shares the battlefield command recast.",
-      "id": "war_support_ability_544",
-      "jobKey": "WAR",
-      "kind": "ability",
-      "name": "Warcry",
-      "recast": "30s",
-      "soulId": "war_support",
-      "unlockLevel": 10
-    },
-    {
-      "actionId": 1006,
-      "description": "Amplify your equipped weapon masteries.",
-      "id": "war_support_ability_1006",
-      "jobKey": "WAR",
-      "kind": "ability",
-      "name": "Martial Focus",
-      "recast": "300s",
-      "soulId": "war_support",
-      "unlockLevel": 10
-    },
-    {
-      "actionId": 1007,
-      "description": "Maintain two commands for a short time.",
-      "id": "war_support_ability_1007",
-      "jobKey": "WAR",
-      "kind": "ability",
-      "name": "Call to Arms",
-      "recast": "3600s",
-      "soulId": "war_support",
-      "unlockLevel": 10
-    },
-    {
-      "actionId": 1008,
-      "description": "Improve the party's accuracy.",
-      "id": "war_support_ability_1008",
-      "jobKey": "WAR",
-      "kind": "ability",
-      "name": "Strike True",
-      "recast": "30s",
-      "soulId": "war_support",
-      "unlockLevel": 20
-    },
-    {
-      "actionId": 1009,
-      "description": "Accelerate attacks and spellcasting.",
-      "id": "war_support_ability_1009",
-      "jobKey": "WAR",
-      "kind": "ability",
-      "name": "Press the Attack",
-      "recast": "30s",
-      "soulId": "war_support",
-      "unlockLevel": 30
-    },
-    {
-      "actionId": 908,
-      "description": "Enhances a continuous skillchain you open and an ally closes, including associated magic bursts. Recast: 60s.",
-      "id": "war_support_ability_908",
-      "jobKey": "WAR",
-      "kind": "ability",
-      "name": "Tactical Breach",
-      "recast": "60s",
-      "soulId": "war_support",
-      "unlockLevel": 30
-    },
-    {
-      "actionId": 1010,
-      "description": "Increase the party's Store TP.",
-      "id": "war_support_ability_1010",
-      "jobKey": "WAR",
-      "kind": "ability",
-      "name": "Rally",
-      "recast": "30s",
-      "soulId": "war_support",
-      "unlockLevel": 40
-    },
-    {
-      "actionId": 1011,
-      "description": "Protect wounded allies.",
-      "id": "war_support_ability_1011",
-      "jobKey": "WAR",
-      "kind": "ability",
-      "name": "Defy Adversity",
-      "recast": "30s",
-      "soulId": "war_support",
-      "unlockLevel": 50
-    },
-    {
-      "actionId": 1013,
-      "description": "Extend an eligible skillchain opening.",
-      "id": "war_support_ability_1013",
-      "jobKey": "WAR",
-      "kind": "ability",
-      "name": "Hold the Opening",
-      "recast": "30s",
-      "soulId": "war_support",
-      "unlockLevel": 50
-    },
-    {
-      "actionId": 1012,
-      "description": "Suppress debilitating effects.",
-      "id": "war_support_ability_1012",
-      "jobKey": "WAR",
-      "kind": "ability",
-      "name": "Fight Through It",
-      "recast": "30s",
-      "soulId": "war_support",
-      "unlockLevel": 60
-    },
-    {
-      "actionId": 1676,
-      "description": "Grants A+ proficiency progression with supported offensive weapon families.",
-      "id": "war_support_trait_140",
-      "jobKey": "WAR",
-      "kind": "trait",
-      "name": "Universal Mastery",
-      "recast": "",
-      "soulId": "war_support",
-      "unlockLevel": 10
-    },
-    {
-      "actionId": 1756,
-      "description": "Applies the mastery of each equipped, eligible weapon family.",
-      "id": "war_support_trait_220",
-      "jobKey": "WAR",
-      "kind": "trait",
-      "name": "Adaptive Mastery",
-      "recast": "",
-      "soulId": "war_support",
-      "unlockLevel": 10
-    },
-    {
-      "actionId": 1757,
-      "description": "Modifies weapon mastery bonuses according to your weapon configuration.",
-      "id": "war_support_trait_221",
-      "jobKey": "WAR",
-      "kind": "trait",
-      "name": "Martial Specialization",
-      "recast": "",
-      "soulId": "war_support",
-      "unlockLevel": 10
-    },
-    {
-      "actionId": 1554,
-      "description": "Allows two eligible one-handed weapons. Commander grants no innate delay reduction.",
-      "id": "war_support_trait_18",
-      "jobKey": "WAR",
-      "kind": "trait",
-      "name": "Dual Wield",
-      "recast": "",
-      "soulId": "war_support",
-      "unlockLevel": 10
-    },
-    {
-      "actionId": 1758,
-      "description": "Successful eligible combat actions refresh your active battlefield commands.",
-      "id": "war_support_trait_222",
-      "jobKey": "WAR",
-      "kind": "trait",
-      "name": "Commanding Authority",
-      "recast": "",
-      "soulId": "war_support",
-      "unlockLevel": 10
-    },
-    {
-      "actionId": 912,
-      "description": "Strengthens your attacks and lowers your defense.",
-      "id": "war_dps_ability_912",
-      "jobKey": "WAR",
-      "kind": "ability",
-      "name": "Bloodlust Surge",
-      "recast": "300s",
-      "soulId": "war_dps",
-      "unlockLevel": 10
-    },
-    {
-      "actionId": 913,
-      "description": "Strike one enemy and suffer nonlethal recoil.",
-      "id": "war_dps_ability_913",
-      "jobKey": "WAR",
-      "kind": "ability",
-      "name": "Savage Cleave",
-      "recast": "20s",
-      "soulId": "war_dps",
-      "unlockLevel": 10
-    },
-    {
-      "actionId": 1021,
-      "description": "Unleash a brief burst of relentless melee attacks.",
-      "id": "war_dps_ability_1021",
-      "jobKey": "WAR",
-      "kind": "ability",
-      "name": "Avatar of Rage",
-      "recast": "3600s",
-      "soulId": "war_dps",
-      "unlockLevel": 10
-    },
-    {
-      "actionId": 1022,
-      "description": "Increase your Double Attack chance.",
-      "id": "war_dps_ability_1022",
-      "jobKey": "WAR",
-      "kind": "ability",
-      "name": "Frenzy",
-      "recast": "180s",
-      "soulId": "war_dps",
-      "unlockLevel": 20
-    },
-    {
-      "actionId": 1003,
-      "description": "Missed swings improve subsequent accuracy.",
-      "id": "war_dps_ability_1003",
-      "jobKey": "WAR",
-      "kind": "ability",
-      "name": "Relentless Pursuit",
-      "recast": "300s",
-      "soulId": "war_dps",
-      "unlockLevel": 30
-    },
-    {
-      "actionId": 1004,
-      "description": "Additional Double Attack hits build momentum against one target.",
-      "id": "war_dps_ability_1004",
-      "jobKey": "WAR",
-      "kind": "ability",
-      "name": "Ruthless Momentum",
-      "recast": "180s",
-      "soulId": "war_dps",
-      "unlockLevel": 40
-    },
-    {
-      "actionId": 1005,
-      "description": "Retain damage bonuses earned at low HP. Additional Double Attack hits can ready Savage Cleave.",
-      "id": "war_dps_ability_1005",
-      "jobKey": "WAR",
-      "kind": "ability",
-      "name": "Executioner's Due",
-      "recast": "180s",
-      "soulId": "war_dps",
-      "unlockLevel": 50
-    },
-    {
-      "actionId": 1677,
-      "description": "Converts Triple and Quadruple Attack into Double Attack. Excess chance strengthens additional swings, which grant no TP.",
-      "id": "war_dps_trait_141",
-      "jobKey": "WAR",
-      "kind": "trait",
-      "name": "Unrelenting Assault",
-      "recast": "",
-      "soulId": "war_dps",
-      "unlockLevel": 10
-    },
-    {
-      "actionId": 1014,
-      "description": "Spend Grit to brace against incoming attacks.",
-      "id": "war_tank_ability_1014",
-      "jobKey": "WAR",
-      "kind": "ability",
-      "name": "Brace",
-      "recast": "15s",
-      "soulId": "war_tank",
-      "unlockLevel": 10
-    },
-    {
-      "actionId": 547,
-      "description": "Matches the enemy enmity leader with volatile enmity when behind, then adds rank-based volatile enmity. Recast: 30s.",
-      "id": "war_tank_ability_547",
-      "jobKey": "WAR",
-      "kind": "ability",
-      "name": "Provoke",
-      "recast": "30s",
-      "soulId": "war_tank",
-      "unlockLevel": 10
-    },
-    {
-      "actionId": 1015,
-      "description": "Hurl a javelin to establish threat.",
-      "id": "war_tank_ability_1015",
-      "jobKey": "WAR",
-      "kind": "ability",
-      "name": "Javelin Throw",
-      "recast": "30s",
-      "soulId": "war_tank",
-      "unlockLevel": 10
-    },
-    {
-      "actionId": 1020,
-      "description": "Stand against fatal damage under the protection of your shield.",
-      "id": "war_tank_ability_1020",
-      "jobKey": "WAR",
-      "kind": "ability",
-      "name": "With Your Shield",
-      "recast": "3600s",
-      "soulId": "war_tank",
-      "unlockLevel": 10
-    },
-    {
-      "actionId": 1016,
-      "description": "Strengthen shield absorption and reduce Grit costs.",
-      "id": "war_tank_ability_1016",
-      "jobKey": "WAR",
-      "kind": "ability",
-      "name": "Entrench",
-      "recast": "300s",
-      "soulId": "war_tank",
-      "unlockLevel": 20
-    },
-    {
-      "actionId": 1017,
-      "description": "Retaliate after incoming attacks and suppress enemy TP.",
-      "id": "war_tank_ability_1017",
-      "jobKey": "WAR",
-      "kind": "ability",
-      "name": "Suppressing Thrust",
-      "recast": "180s",
-      "soulId": "war_tank",
-      "unlockLevel": 30
-    },
-    {
-      "actionId": 1018,
-      "description": "Gain additional combat Grit as your HP falls.",
-      "id": "war_tank_ability_1018",
-      "jobKey": "WAR",
-      "kind": "ability",
-      "name": "Final Stand",
-      "recast": "180s",
-      "soulId": "war_tank",
-      "unlockLevel": 40
-    },
-    {
-      "actionId": 1019,
-      "description": "Strike with your shield and alternate empowered attacks and blocks.",
-      "id": "war_tank_ability_1019",
-      "jobKey": "WAR",
-      "kind": "ability",
-      "name": "Aspis Assault",
-      "recast": "120s",
-      "soulId": "war_tank",
-      "unlockLevel": 50
-    },
-    {
-      "actionId": 1678,
-      "description": "Unblocked eligible hits increase your chance to block subsequent attacks. Blocking resets the bonus.",
-      "id": "war_tank_trait_142",
-      "jobKey": "WAR",
-      "kind": "trait",
-      "name": "Unyielding Guard",
-      "recast": "",
-      "soulId": "war_tank",
-      "unlockLevel": 10
-    },
-    {
-      "actionId": 1759,
-      "description": "Successful shield blocks can trigger a retaliatory polearm strike.",
-      "id": "war_tank_trait_223",
-      "jobKey": "WAR",
-      "kind": "trait",
-      "name": "Counterguard",
-      "recast": "",
-      "soulId": "war_tank",
-      "unlockLevel": 10
-    },
-    {
-      "actionId": 1760,
-      "description": "Builds Grit through combat, up to 100.",
-      "id": "war_tank_trait_224",
-      "jobKey": "WAR",
-      "kind": "trait",
-      "name": "Combat Readiness",
-      "recast": "",
-      "soulId": "war_tank",
-      "unlockLevel": 10
-    },
-    {
-      "actionId": 1761,
-      "description": "Current Grit increases damage absorbed by successful shield blocks.",
-      "id": "war_tank_trait_225",
-      "jobKey": "WAR",
-      "kind": "trait",
-      "name": "Hardened Resolve",
-      "recast": "",
-      "soulId": "war_tank",
-      "unlockLevel": 10
-    },
-    {
-      "actionId": 1762,
-      "description": "Increases enmity generation.",
-      "id": "war_tank_trait_226",
-      "jobKey": "WAR",
-      "kind": "trait",
-      "name": "Martial Authority",
-      "recast": "",
-      "soulId": "war_tank",
-      "unlockLevel": 10
-    },
-    {
-      "actionId": 1763,
-      "description": "Reduces cumulative enmity lost.",
-      "id": "war_tank_trait_227",
-      "jobKey": "WAR",
-      "kind": "trait",
-      "name": "Unshakable Resolve",
-      "recast": "",
-      "soulId": "war_tank",
-      "unlockLevel": 10
-    },
-    {
-      "actionId": 1764,
-      "description": "Damage prevented by blocking generates additional enmity against the attacker.",
-      "id": "war_tank_trait_228",
-      "jobKey": "WAR",
-      "kind": "trait",
-      "name": "Shield Authority",
-      "recast": "",
-      "soulId": "war_tank",
-      "unlockLevel": 10
-    },
-    {
-      "actionId": 1765,
-      "description": "Allows reduced-effectiveness shield blocks against eligible magical attacks.",
-      "id": "war_tank_trait_229",
-      "jobKey": "WAR",
-      "kind": "trait",
-      "name": "Spellguard",
-      "recast": "",
-      "soulId": "war_tank",
-      "unlockLevel": 10
-    },
-    {
-      "actionId": 1766,
-      "description": "Gain Grit when struck by a damaging magical action.",
-      "id": "war_tank_trait_230",
-      "jobKey": "WAR",
-      "kind": "trait",
-      "name": "Weather the Storm",
-      "recast": "",
-      "soulId": "war_tank",
-      "unlockLevel": 10
-    },
-    {
-      "actionId": 1767,
-      "description": "Stores a portion of physical and magical damage prevented through shield blocks.",
-      "id": "war_tank_trait_231",
-      "jobKey": "WAR",
-      "kind": "trait",
-      "name": "Defensive Offense",
-      "recast": "",
-      "soulId": "war_tank",
-      "unlockLevel": 10
-    },
-    {
-      "actionId": 1768,
-      "description": "Increases maximum HP and healing received.",
-      "id": "war_tank_trait_232",
-      "jobKey": "WAR",
-      "kind": "trait",
-      "name": "Lasting Endurance",
-      "recast": "",
-      "soulId": "war_tank",
-      "unlockLevel": 10
     }
   ],
   "idLockStatus": "locked",

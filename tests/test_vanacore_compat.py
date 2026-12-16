@@ -277,7 +277,13 @@ class VanaCoreCompatibilityTests(unittest.TestCase):
                          "soulspirexi-client-experimental-0.9.57-0c1fefc4dc-win32.zip")
             mirror_38 = ("https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.38/"
                          "soulspirexi-client-experimental-0.9.57-849349f072-win32.zip")
-            if prof["packageUrl"] == mirror_38:
+            mirror_39 = ("https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.39/"
+                         "soulspirexi-client-experimental-0.9.57-7288fcf432-win32.zip")
+            if prof["packageUrl"] == mirror_39:
+                self.assertEqual(prof["commitSha"], "7288fcf4322029b15a36b4a36cc2285c9adc78c1")
+                self.assertEqual(prof["packageSha256"], "92296e9f4b2dba36e57d1afbc8e98e66a18f1965db8b92ac0f339fe3ffcc1e20")
+                self.assertEqual(prof["packageSize"], 96550602)
+            elif prof["packageUrl"] == mirror_38:
                 self.assertEqual(prof["commitSha"], "849349f07260bc6cc1385234cb77ee4e2ffd3455")
                 self.assertEqual(prof["packageSha256"], "c9df5e364b99f02e1b7083931bdc69ddbc7db5cb9efe85a9658975b9c1fbd2c4")
                 self.assertEqual(prof["packageSize"], 96548082)
@@ -300,7 +306,19 @@ class VanaCoreCompatibilityTests(unittest.TestCase):
         self.assertIn("Next +%d", src)
         self.assertIn("rb_granted", src)
         self.assertIn("rb_total", src)
+        self.assertIn("resolve_pct", src)
+        self.assertIn("RES -%d%%", src)
         self.assertNotIn("Overchannel", src)
+
+    def test_channeler_living_conduit_two_slot_hud(self):
+        hud_path = REPO_ROOT / "channels" / "testing" / "payload" / "addons" / "vanacore" / "soulspire_core" / "soulhud" / "soulhud_layout.lua"
+        src = hud_path.read_text(encoding="utf-8")
+        self.assertIn("ally_kind", src)
+        self.assertIn("enemy_kind", src)
+        self.assertIn("Absolute Convergence", src)
+        self.assertIn("TORR", src)
+        self.assertIn("CASC", src)
+        self.assertNotIn("Conduit Link", src)
 
 
 if __name__ == "__main__":

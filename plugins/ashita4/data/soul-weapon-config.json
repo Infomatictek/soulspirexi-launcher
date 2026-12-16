@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "registryVersion": "2026.11.22-66-souls-approved",
   "weaponConfigVersion": "2026.11.24-weapon-configs-v1",
-  "registryHash": "93e249fd96650c33",
-  "weaponConfigHash": "2677fd81ec0b56a7",
+  "registryHash": "cf86aa59ff8d16c6",
+  "weaponConfigHash": "85de194dbb914f94",
   "integrityFnv1a64": "34d02043c3e42863",
   "integrityFnv1a32": "aff5e203",
   "diagnostics": {
@@ -39,96 +39,6 @@
       "subItemId": 0,
       "presentationProfile": ""
     }
-  ],
-  "slotEligibility": [
-    [
-      1,
-      2,
-      10,
-      0,
-      0,
-      0
-    ],
-    [
-      1,
-      2,
-      10,
-      0,
-      1,
-      6
-    ],
-    [
-      1,
-      2,
-      10,
-      1,
-      0,
-      0
-    ],
-    [
-      1,
-      2,
-      10,
-      1,
-      1,
-      6
-    ],
-    [
-      1,
-      2,
-      10,
-      1,
-      1,
-      0
-    ],
-    [
-      1,
-      3,
-      10,
-      0,
-      0,
-      0
-    ],
-    [
-      1,
-      3,
-      10,
-      0,
-      1,
-      8
-    ],
-    [
-      1,
-      3,
-      10,
-      1,
-      0,
-      0
-    ],
-    [
-      1,
-      3,
-      10,
-      1,
-      1,
-      -9
-    ],
-    [
-      1,
-      3,
-      10,
-      1,
-      1,
-      0
-    ],
-    [
-      1,
-      3,
-      10,
-      1,
-      1,
-      -10
-    ]
   ],
   "appearanceMasks": [
     {
