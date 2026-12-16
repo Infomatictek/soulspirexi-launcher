@@ -6,7 +6,7 @@ This branch leaves 2.x, the signed feeds, the release key and both game manifest
 
 The launcher window uses software video decoding. With hardware decoding, WebView2 can fail on the first VP9 frame and leave only the poster visible. GPU compositing stays enabled. The setting belongs to this window and does not change game or system settings.
 
-For a packaged build, open the launcher with Windows animations enabled. Confirm the three spires fracture in sequence, the button changes to **Replay cinematic** after about 21 seconds, and replay and pause both work. With reduced motion enabled, expect the still background and no playback button.
+The launcher follows Windows animation preferences on first use. **Play cinematic** overrides reduced motion for this launcher and loops the video. **Pause cinematic** returns to the poster. Both choices persist on this PC. To restore automatic behavior, select **Settings → Launcher background → Follow Windows** and save. Check playback across the 21-second loop and after reopening. If decoding fails, the poster and retry control remain available.
 
 ## Build and test
 

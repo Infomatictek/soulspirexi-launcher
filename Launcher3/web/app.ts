@@ -49,45 +49,46 @@ function setupCinematic() {
   const media = video.dataset.src;
   if (!media) return;
 
-  const label = () =>
-    text("cinematic-toggle", video.ended ? "Replay cinematic" :
-      video.paused ? "Play cinematic" : "Pause cinematic");
-  const play = () => { void video.play().catch(label); };
-
-  video.muted = true;
-  video.addEventListener("play", label);
-  video.addEventListener("pause", label);
-  video.addEventListener("ended", label);
-  video.addEventListener("error", () => {
-    button.hidden = true;
+  const choice = $<HTMLSelectElement>("background-mode");
+  const key = "soulspire.background";
+  let mode = "system";
+  try {
+    const saved = localStorage.getItem(key);
+    if (saved === "video" || saved === "still") mode = saved;
+  } catch { /* Storage may be disabled in WebView2. */ }
+  let attempt = 0;
+  const label = () => text("cinematic-toggle",
+    video.paused || video.hidden ? "Play cinematic" : "Pause cinematic");
+  const fallback = () => {
     video.hidden = true;
-  });
-  button.onclick = () => {
-    if (video.ended) video.currentTime = 0;
-    if (video.paused) play();
-    else video.pause();
-  };
-  const applyMotionPreference = () => {
-    if (reducedMotion.matches) {
-      button.hidden = true;
-      video.hidden = true;
-      video.pause();
-      if (video.hasAttribute("src")) {
-        video.removeAttribute("src");
-        video.load();
-      }
-      return;
-    }
-    video.hidden = false;
-    button.hidden = false;
-    if (!video.hasAttribute("src")) {
-      video.src = media;
-      play();
-    }
+    video.pause();
     label();
   };
-  reducedMotion.addEventListener("change", applyMotionPreference);
-  applyMotionPreference();
+  video.muted = true;
+  video.loop = true;
+  button.hidden = false;
+  video.addEventListener("play", label);
+  video.addEventListener("pause", label);
+  video.addEventListener("error", fallback);
+  const apply = () => {
+    const token = ++attempt;
+    choice.value = mode;
+    if (mode === "still" || (mode === "system" && reducedMotion.matches)) return fallback();
+    video.hidden = false;
+    if (!video.hasAttribute("src") || video.error) video.src = media;
+    void video.play().catch(() => { if (token === attempt) fallback(); });
+    label();
+  };
+  const select = (value: string) => {
+    mode = value;
+    try { localStorage.setItem(key, mode); } catch { /* Session only. */ }
+    apply();
+  };
+  button.onclick = () => select(video.paused || video.hidden ? "video" : "still");
+  config.addEventListener("submit", () => select(choice.value));
+  dialog("sheet").addEventListener("close", () => { choice.value = mode; });
+  reducedMotion.addEventListener("change", () => { if (mode === "system") apply(); });
+  apply();
 }
 setupCinematic();
 
