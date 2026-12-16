@@ -155,6 +155,20 @@ public static partial class LauncherInstallationService
             (state.ActiveUpdaterSha256 is null ? !File.Exists(updater) : Matches(updater, state.ActiveUpdaterSha256));
     }
 
+    internal static bool CanRestartInstalledPair(string root)
+    {
+        try
+        {
+            using var installLock = LockInstallation(root);
+            return !HasPendingReleasePair(root) && LoadInstallState(root) is { } state &&
+                IsActivePairValid(root, state);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return false;
+        }
+    }
+
     private static string GetUpdaterBackupPath(string root) =>
         Path.Combine(root, RollbackFolderName, UpdaterBackupFileName);
 
@@ -362,16 +376,37 @@ public static partial class LauncherInstallationService
     public static LauncherApplyResult RollbackToPrevious(
         string installRoot, int maxLockRetries = 20, int retryDelayMs = 250, Action<string>? log = null)
     {
+        return RollbackCore(installRoot, maxLockRetries, retryDelayMs, log, null);
+    }
+
+    internal static LauncherApplyResult RollbackFailedStartup(string root, LauncherUpdatePlan plan, Action<string> log)
+        => RollbackCore(root, 20, 250, log, plan);
+
+    private static LauncherApplyResult RollbackCore(string installRoot, int maxLockRetries,
+        int retryDelayMs, Action<string>? log, LauncherUpdatePlan? failedStartup)
+    {
         var root = Path.GetFullPath(installRoot);
         var launcher = Path.Combine(root, CanonicalLauncherExeName);
         LauncherInstallState? state = null;
         try
         {
             using var installLock = LockInstallation(root);
-            if (HasPendingReleasePair(root))
-                CompletePendingPair(root, ReadPendingPair(root), maxLockRetries, retryDelayMs, log);
-
-            state = LoadInstallState(root);
+            if (failedStartup is not null)
+            {
+                // A delayed exit from one launch must never undo another transaction.
+                state = LoadInstallState(root);
+                if (HasPendingReleasePair(root) || state is not { PendingVerification: true } ||
+                    state.CurrentVersion != failedStartup.TargetVersion ||
+                    !string.Equals(state.ActiveExecutableSha256, failedStartup.ExpectedExeSha256, StringComparison.OrdinalIgnoreCase) ||
+                    !string.Equals(state.ActiveUpdaterSha256, failedStartup.ExpectedUpdaterSha256, StringComparison.OrdinalIgnoreCase))
+                    throw new InvalidDataException("Installation changed or startup was already verified. Automatic rollback skipped.");
+            }
+            else
+            {
+                if (HasPendingReleasePair(root))
+                    CompletePendingPair(root, ReadPendingPair(root), maxLockRetries, retryDelayMs, log);
+                state = LoadInstallState(root);
+            }
             if (state is null || !HasVerifiedBackup(root, state))
                 throw new InvalidDataException("No verified previous launcher and updater pair is available.");
 

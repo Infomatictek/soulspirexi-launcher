@@ -172,7 +172,7 @@ jobs:
           if ("${{ github.ref }}" -like "refs/tags/v*") {
             $tag = $refName
           } elseif ("${{ github.ref }}" -eq "refs/heads/feat/launcher-3-native" -and !$dispatchTag) {
-            $tag = "v3.0.0-testing.1"
+            $tag = "v3.0.0-testing.2"
           } elseif ($dispatchTag -and $dispatchTag.StartsWith("v")) {
             $tag = $dispatchTag.Trim()
           } else {

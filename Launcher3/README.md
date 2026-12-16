@@ -1,6 +1,6 @@
 # SoulspireXI Launcher 3.0 Testing candidate
 
-This branch leaves 2.x, the signed feeds, the release key and both game manifests in place. It targets Windows x64 with system WebView2 and the shared .NET 8 x64 runtime. A clean PC without those runtimes has no automatic bootstrap yet. Do not install the development ZIP over a live launcher pair.
+This branch leaves 2.x, the signed feeds, the release key and both game manifests in place. It targets Windows x64 with Microsoft Edge WebView2 Runtime. The updater bundles .NET 8 x64. No shared .NET runtime is required. Do not install the development ZIP over a live launcher pair.
 
 ## Build and test
 
@@ -18,10 +18,16 @@ The last two checks contact the official Testing channel. The smoke test downloa
 ## Components
 
 * Tauri 2 hosts a framework-free TypeScript interface. Rust isolates account profiles, checks the exact companion binary before starting it, serializes work, streams progress, handles pause/resume, unlocks Windows DPAPI credentials and starts the verified VanaCore executable with a private stdin pipe.
-* SoulspireUpdater is a short-lived, framework-dependent .NET 8 executable. It retains the release-pair transaction protocol and shares the existing trust, VanaStore integration, configuration and installation discovery code. Its worker accepts one JSON request on stdin. It exits when the operation finishes. No local server or resident helper runs.
+* SoulspireUpdater is a short-lived, compressed, self-contained .NET 8 executable. It retains the release-pair transaction protocol and shares the existing trust, VanaStore integration, configuration and installation discovery code. Its worker accepts one JSON request on stdin. It exits when the operation finishes. No local server or resident helper runs.
 * The signed channel approval binds the exact manifest, immutable payload path and VanaCore archive. The included runtime inventory was derived from the hash-verified .36 archive. Subsequent approved archives supply their own inventories after SHA-256 verification. The launcher's allowlist excludes optional addons, alternate clients and player config. It reuses matching files from the native installation or old staging area.
 * Native addons, store policy, registry data and Pivot overlays are checked individually. Direct upstream VanaStore files use the existing pins. Repair stages changes and restores replaced files on commit errors. Interrupted operations can retry using complete verified cache entries. Pause holds a running transfer. An incomplete file restarts on retry.
 * The existing local model builder runs only when its input fingerprint changes. It uses a separately downloaded SHA-256-pinned 10,926,675-byte CPython 3.13.9 embeddable archive from python.org. Its generated game data and archive stay with the native game profile. Preview 2 plays the approved Crystal Transfer cut of the Silent Sundering once as a silent, local launcher background. It never blocks normal launcher controls, respects Windows reduced motion, and uses a local still if playback is unavailable. The header button can pause or replay it. The original source art and Windows app icon remain unchanged. This artwork is not a VanaCore game update and makes no in-game changes. There is no remote promotional campaign feed in this build.
+
+## Upgrade recovery
+
+The staged 3.x updater checks for an installed machine or user WebView2 runtime and its browser executable before changing the pair. If absent, it leaves both files in place, tries to reopen the verified installed pair with `--update-failed` and displays a Windows warning. It does not install prerequisites. After a swap, a process creation failure or abnormal exit within 30 seconds triggers rollback only while that same release is still awaiting verification. A normal close or slow startup does not trigger rollback. Later UI initialization errors offer recovery through a native dialog and the hash-checked archived updater.
+
+For the local transaction checks without feed access, run `dotnet run --project checks -c Release -- <extracted-testing-55-folder> publish --offline`. The checks run the published worker with an empty .NET search root, simulate missing WebView2 and a failed startup, then exercise the real file transaction, interruption recovery and hash checks in a temporary directory. They do not start the game or confirm the WebView2 UI opened.
 
 ## Migration and limits
 

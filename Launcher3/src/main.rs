@@ -80,6 +80,7 @@ fn pause(session: State<Session>, paused: bool) -> Result<()> {
 }
 
 mod game;
+mod startup;
 // The installer can lose power between replacing the EXE and the updater.
 // Recover with the archived copy of this exact companion, never an unverified
 // neighbor or a path supplied by the local journal.
@@ -97,14 +98,14 @@ fn verified_worker(path: &std::path::Path) -> Result<File> {
     Ok(file)
 }
 
-fn recover(root: &std::path::Path) -> Result<()> {
+fn archived_updater(root: &std::path::Path, mode: &str) -> Result<()> {
     let archive = root
         .join("releases")
         .join(env!("CARGO_PKG_VERSION"))
         .join("SoulspireUpdater.exe");
     let _lock = verified_worker(&archive)?;
     Command::new(&archive)
-        .arg("--recover")
+        .arg(mode)
         .arg("--install-root")
         .arg(root)
         .arg("--parent-pid")
@@ -142,7 +143,7 @@ fn execute(
         if action != "load" {
             return Err("Restart the launcher to finish recovery.".into());
         }
-        recover(root)?;
+        archived_updater(root, "--recover")?;
         app.exit(0);
         return Ok(Value::Null);
     }
@@ -162,7 +163,7 @@ fn execute(
     drop(request);
     *session.control.lock().unwrap() = Some(input);
     let mut result =
-        Err("Updater unavailable. Check the .NET 8 x64 runtime and launcher pair.".into());
+        Err("Updater unavailable. Restore the signed launcher and updater together.".into());
     for line in BufReader::new(child.stdout.take().unwrap())
         .lines()
         .map_while(std::result::Result::ok)
@@ -213,11 +214,22 @@ async fn run(
 }
 
 fn main() {
-    tauri::Builder::default()
+    let result = tauri::Builder::default()
         .manage(Session::default())
         .invoke_handler(tauri::generate_handler![profiles, run, pause])
-        .run(tauri::generate_context!())
-        .expect("Cannot initialize WebView2");
+        .run(tauri::generate_context!());
+    if result.is_err() {
+        // On first start the staged runner owns automatic rollback.
+        if env::args_os().any(|arg| arg == "--just-updated") {
+            std::process::exit(1);
+        }
+        startup::offer_recovery(|| {
+            let exe = env::current_exe().map_err(io)?;
+            let root = exe.parent().ok_or("Invalid install path")?;
+            archived_updater(root, "--rollback")
+        });
+        std::process::exit(1);
+    }
 }
 #[cfg(test)]
 mod tests {

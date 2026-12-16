@@ -20,7 +20,13 @@ internal static class Worker
 
     public static int Main(string[] args)
     {
-        if (args is not ["--worker"]) return SoulspireUpdater.Program.Main(args);
+        if (args is not ["--worker"])
+        {
+            var status = SoulspireUpdater.Program.Run(args, Upgrade.Apply);
+            if (status != 0 && args.FirstOrDefault() is "--rollback" or "--recover")
+                Upgrade.Warn("Recovery could not finish or restart the launcher. See logs\\updater.log in the launcher folder.");
+            return status;
+        }
         Console.InputEncoding = Console.OutputEncoding = new UTF8Encoding(false);
         try
         {

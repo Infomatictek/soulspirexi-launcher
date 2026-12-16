@@ -20,7 +20,8 @@ try
     service.Save(s, secret);
     Require(!File.ReadAllText(service.SettingsPath).Contains(secret) && service.UnprotectPassword(service.Load()) == secret, "DPAPI round trip failed");
 
-    if (args.Length == 2)
+    var offline = args.Length == 3 && args[2] == "--offline";
+    if (args.Length == 2 || offline)
     {
         var old = Path.GetFullPath(args[0]);
         var candidate = Path.GetFullPath(args[1]);
@@ -30,9 +31,11 @@ try
         {
             InstallRoot=root, TargetExePath=Path.Combine(root,names[0]), StagedExePath=Path.Combine(candidate,names[0]),
             StagedUpdaterPath=Path.Combine(candidate,names[1]), CurrentVersion="2.2.3-testing.55",
-            TargetVersion="3.0.0-testing.1", Channel="testing"
+            TargetVersion="3.0.0-testing.2", Channel="testing"
         };
         plan.ExpectedExeSha256=Hash(plan.StagedExePath);
+        plan.ExpectedUpdaterSha256=Hash(plan.StagedUpdaterPath);
+        UpgradeChecks.Run(root, plan);
         plan.ExpectedUpdaterSha256=new string('0',64);
         Require(!LauncherInstallationService.ApplyStagedUpdate(plan).Success,"Tampered updater accepted");
         plan.ExpectedUpdaterSha256=Hash(plan.StagedUpdaterPath);
@@ -56,6 +59,7 @@ try
         Require(service.UnprotectPassword(service.Load())==secret,"Settings changed on rollback");
         Console.WriteLine("Bad updater rejected. Recovered interrupted pair and restored both original binaries byte-for-byte.");
     }
+    if (offline) return;
     var url="https://downloads.soulspirexi.com/channels/testing/";
     using var http=new HttpClient(new HttpClientHandler{AllowAutoRedirect=false});
     var bytes=await http.GetByteArrayAsync(url+"release-approval.json");
@@ -63,9 +67,9 @@ try
     var approval=ReleaseApproval.Verify(bytes,"testing",key);
     var manifest=await http.GetByteArrayAsync(url+"manifest.json");
     var parsed=JsonSerializer.Deserialize<LauncherManifest>(manifest)!;
-    approval.RequireManifest(parsed,Convert.ToHexString(SHA256.HashData(manifest)),"3.0.0-testing.1");
+    approval.RequireManifest(parsed,Convert.ToHexString(SHA256.HashData(manifest)),"3.0.0-testing.2");
     bool rejected=false;
-    try{approval.RequireManifest(parsed,new string('0',64),"3.0.0-testing.1");}
+    try{approval.RequireManifest(parsed,new string('0',64),"3.0.0-testing.2");}
     catch(InvalidDataException){rejected=true;}
     Require(rejected,"Tampered manifest accepted");
     Console.WriteLine("DPAPI, signed approval and manifest tampering checks passed.");
