@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.56",
+  "manifestVersion": "2.2.3-testing.57",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
-    "version": "Goetist elemental progression (patch 0107)",
-    "branch": "main",
-    "commit": "6eb38c74e67c5c4a1c158f9e1d0fbbf459df153c",
+    "version": "Goetist v2 combat redesign & Astral Rebirth (patch 0110)",
+    "branch": "feat/goetist-combat-redesign",
+    "commit": "e2f27eb1ce524a7118d537803781328dc1b3daca",
     "crystalJobsHooks": 27,
-    "notes": "Requires server patch 0107-goetist-progression.patch, Goetist Lua overrides, and paired VanaCore v0.9.57-soulspire-native.37 SSDSB GoetistBook support."
+    "notes": "Requires server patch 0110-goetist-redesign-astral-rebirth.patch, Goetist v2 Lua overrides, and paired VanaCore v0.9.57-soulspire-native.38 10-field SSDSB GoetistBook + Astral Rebirth support."
   },
   "serverName": "SoulspireXI",
   "tagline": "Faerie Companions (Eos & Titania) • Job Specs • 4-Tier Weaponskill Talent Trees",
@@ -9999,8 +9999,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/soulhud_layout.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_layout.lua",
-      "sha256": "e29ddf36873170d75e9db847f9a883bd72ac107bc96fe4f6e721dd5330220a8d",
-      "size": 53081
+      "sha256": "641584c3020a595fd31b1c72b8fabd512963ad1022dfd2726e20621de03906f9",
+      "size": 55520
     },
     {
       "category": "addon",
@@ -12597,45 +12597,45 @@
     "baseline": {
       "profile": "baseline",
       "version": "0.9.57",
-      "tag": "v0.9.57-soulspire-native.37",
-      "commitSha": "0c1fefc4dc8c20486d5c408d72a7bc506256ca7e",
+      "tag": "v0.9.57-soulspire-native.38",
+      "commitSha": "849349f07260bc6cc1385234cb77ee4e2ffd3455",
       "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.37/soulspirexi-client-experimental-0.9.57-0c1fefc4dc-win32.zip",
-      "packageSha256": "5433dba9915a7161a7dcabfe46a77dc0ff989a139c813ed16330d299fb82ef6c",
-      "packageSize": 96544601,
+      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.38/soulspirexi-client-experimental-0.9.57-849349f072-win32.zip",
+      "packageSha256": "c9df5e364b99f02e1b7083931bdc69ddbc7db5cb9efe85a9658975b9c1fbd2c4",
+      "packageSize": 96548082,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "VanaCore v0.9.57-soulspire-native.37 clean Startup Baseline (Goetist SSDSB candidate, addons/hooks disabled)."
+      "notes": "VanaCore v0.9.57-soulspire-native.38 clean Startup Baseline (Goetist v2 SSDSB + Astral Rebirth candidate, addons/hooks disabled)."
     },
     "compat": {
       "profile": "compat",
       "version": "0.9.57",
-      "tag": "v0.9.57-soulspire-native.37",
-      "commitSha": "0c1fefc4dc8c20486d5c408d72a7bc506256ca7e",
+      "tag": "v0.9.57-soulspire-native.38",
+      "commitSha": "849349f07260bc6cc1385234cb77ee4e2ffd3455",
       "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.37/soulspirexi-client-experimental-0.9.57-0c1fefc4dc-win32.zip",
-      "packageSha256": "5433dba9915a7161a7dcabfe46a77dc0ff989a139c813ed16330d299fb82ef6c",
-      "packageSize": 96544601,
+      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.38/soulspirexi-client-experimental-0.9.57-849349f072-win32.zip",
+      "packageSha256": "c9df5e364b99f02e1b7083931bdc69ddbc7db5cb9efe85a9658975b9c1fbd2c4",
+      "packageSize": 96548082,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "VanaCore v0.9.57-soulspire-native.37 compatibility profile with Goetist dynamic spellbook & Aether Draw support."
+      "notes": "VanaCore v0.9.57-soulspire-native.38 compatibility profile with Goetist v2 56-spell descriptions, Stage V damaging slots, and Astral Rebirth support."
     },
     "native": {
       "profile": "native",
       "version": "0.9.57",
-      "tag": "v0.9.57-soulspire-native.37",
-      "commitSha": "0c1fefc4dc8c20486d5c408d72a7bc506256ca7e",
+      "tag": "v0.9.57-soulspire-native.38",
+      "commitSha": "849349f07260bc6cc1385234cb77ee4e2ffd3455",
       "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.37/soulspirexi-client-experimental-0.9.57-0c1fefc4dc-win32.zip",
-      "packageSha256": "5433dba9915a7161a7dcabfe46a77dc0ff989a139c813ed16330d299fb82ef6c",
-      "packageSize": 96544601,
+      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.38/soulspirexi-client-experimental-0.9.57-849349f072-win32.zip",
+      "packageSha256": "c9df5e364b99f02e1b7083931bdc69ddbc7db5cb9efe85a9658975b9c1fbd2c4",
+      "packageSize": 96548082,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "VanaCore v0.9.57-soulspire-native.37 Modern Native profile (zero-Ashita) with Goetist SSDSB dynamic spellbook, gray prerequisite rows, dynamic MP cost display, macro resolution, and Aether Draw.",
+      "notes": "VanaCore v0.9.57-soulspire-native.38 Modern Native profile (zero-Ashita) with Goetist v2 56-spell dynamic descriptions, damaging Stage V progression, World Ender projected bonus, and Astral Rebirth cast-time & exhaustion sync.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.56"
+    "manifestVersion": "2.2.3-testing.57"
   },
-  "version": "2.2.3-testing.56",
-  "notes": "Goetist elemental progression (patch 0107), paired VanaCore v0.9.57-soulspire-native.37 SSDSB support, and updated native Goetist HUD. The launcher executable remains on Testing .55."
+  "version": "2.2.3-testing.57",
+  "notes": "Goetist v2 combat redesign & Astral Rebirth (patch 0110), paired VanaCore v0.9.57-soulspire-native.38 56-spell descriptions + exhaustion sync, and redesigned native Goetist HUD. The launcher executable remains on Testing .55."
 }
