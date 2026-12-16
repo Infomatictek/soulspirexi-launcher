@@ -162,3 +162,45 @@ diviner	ability	857	Recall Meridian	Remove your corridor and end its bonuses imm
 diviner	ability	859	Meridian Shift	Move the anchor to your current position and keep the original expiry. 20s recast.
 diviner	spell	159	Ley Spark	Strike one enemy with earth magic. Costs 4 MP. 5s recast.
 diviner	spell	783	Lay Meridian	Anchor a point beneath you. Move 3-15 yalms away to form an accuracy corridor for your party. Costs 0 MP. 18s recast.
+commander	ability	544	Warcry	Raises attack, ranged attack and magic attack for nearby party members. Shares the battlefield command recast.
+commander	ability	1006	Martial Focus	Amplify your equipped weapon masteries.
+commander	ability	1007	Call to Arms	Maintain two commands for a short time.
+commander	ability	1008	Strike True	Improve the party's accuracy.
+commander	ability	1009	Press the Attack	Accelerate attacks and spellcasting.
+commander	ability	908	Tactical Breach	Enhances a continuous skillchain you open and an ally closes, including associated magic bursts. Recast: 60s.
+commander	ability	1010	Rally	Increase the party's Store TP.
+commander	ability	1011	Defy Adversity	Protect wounded allies.
+commander	ability	1013	Hold the Opening	Extend an eligible skillchain opening.
+commander	ability	1012	Fight Through It	Suppress debilitating effects.
+commander	ability	1676	Universal Mastery	Grants A+ proficiency progression with supported offensive weapon families.
+commander	ability	1756	Adaptive Mastery	Applies the mastery of each equipped, eligible weapon family.
+commander	ability	1757	Martial Specialization	Modifies weapon mastery bonuses according to your weapon configuration.
+commander	ability	1554	Dual Wield	Allows two eligible one-handed weapons. Commander grants no innate delay reduction.
+commander	ability	1758	Commanding Authority	Successful eligible combat actions refresh your active battlefield commands.
+berserker	ability	912	Bloodlust Surge	Strengthens your attacks and lowers your defense.
+berserker	ability	913	Savage Cleave	Strike one enemy and suffer nonlethal recoil.
+berserker	ability	1021	Avatar of Rage	Unleash a brief burst of relentless melee attacks.
+berserker	ability	1022	Frenzy	Increase your Double Attack chance.
+berserker	ability	1003	Relentless Pursuit	Missed swings improve subsequent accuracy.
+berserker	ability	1004	Ruthless Momentum	Additional Double Attack hits build momentum against one target.
+berserker	ability	1005	Executioner's Due	Retain damage bonuses earned at low HP. Additional Double Attack hits can ready Savage Cleave.
+berserker	ability	1677	Unrelenting Assault	Converts Triple and Quadruple Attack into Double Attack. Excess chance strengthens additional swings, which grant no TP.
+spartan	ability	1014	Brace	Spend Grit to brace against incoming attacks.
+spartan	ability	547	Provoke	Matches the enemy enmity leader with volatile enmity when behind, then adds rank-based volatile enmity. Recast: 30s.
+spartan	ability	1015	Javelin Throw	Hurl a javelin to establish threat.
+spartan	ability	1020	With Your Shield	Stand against fatal damage under the protection of your shield.
+spartan	ability	1016	Entrench	Strengthen shield absorption and reduce Grit costs.
+spartan	ability	1017	Suppressing Thrust	Retaliate after incoming attacks and suppress enemy TP.
+spartan	ability	1018	Final Stand	Gain additional combat Grit as your HP falls.
+spartan	ability	1019	Aspis Assault	Strike with your shield and alternate empowered attacks and blocks.
+spartan	ability	1678	Unyielding Guard	Unblocked eligible hits increase your chance to block subsequent attacks. Blocking resets the bonus.
+spartan	ability	1759	Counterguard	Successful shield blocks can trigger a retaliatory polearm strike.
+spartan	ability	1760	Combat Readiness	Builds Grit through combat, up to 100.
+spartan	ability	1761	Hardened Resolve	Current Grit increases damage absorbed by successful shield blocks.
+spartan	ability	1762	Martial Authority	Increases enmity generation.
+spartan	ability	1763	Unshakable Resolve	Reduces cumulative enmity lost.
+spartan	ability	1764	Shield Authority	Damage prevented by blocking generates additional enmity against the attacker.
+spartan	ability	1765	Spellguard	Allows reduced-effectiveness shield blocks against eligible magical attacks.
+spartan	ability	1766	Weather the Storm	Gain Grit when struck by a damaging magical action.
+spartan	ability	1767	Defensive Offense	Stores a portion of physical and magical damage prevented through shield blocks.
+spartan	ability	1768	Lasting Endurance	Increases maximum HP and healing received.
