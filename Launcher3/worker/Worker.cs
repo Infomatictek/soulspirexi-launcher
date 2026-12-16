@@ -58,7 +58,8 @@ internal static class Worker
     static async Task<object> Run(Request r)
     {
         var launcher = Path.Combine(Root, "SoulspireLauncher.exe");
-        if (r.Action == "load" && (LauncherInstallationService.HasPendingReleasePair(Root) ||
+        // Only acknowledge the new pair once WebView2 has rendered the local profile.
+        if (r.Action == "startup" && (LauncherInstallationService.HasPendingReleasePair(Root) ||
             File.Exists(LauncherInstallationService.GetInstallStatePath(Root))))
             LauncherInstallationService.RecoverFromInterruptedUpdate(Root);
 
@@ -169,13 +170,12 @@ internal static class Worker
         var updater = new LauncherSelfUpdateService();
         if (r.Action == "rollback")
             return new { exit = updater.LaunchRollbackAndPrepareRestart(launcher, r.Parent) };
-        if (r.Action == "update")
+        if (r.Action is "startup" or "update")
         {
-            var check = await updater.CheckForUpdateAsync(fallback, s.UpdateChannel, Token);
-            if (check.ReleaseMetadata is null) throw new InvalidDataException("Signed launcher feed unavailable.");
-            if (!check.UpdateAvailable) return new { message = "No newer signed launcher available." };
-            var staged = await updater.DownloadAndVerifyUpdateAsync(check, cancellationToken: Token);
-            return new { exit = updater.LaunchStandaloneUpdaterAndPrepareRestart(staged, launcher, parentPid: r.Parent) };
+            bool automatic = r.Action == "startup";
+            if (automatic && r.Options.TryGetProperty("skip", out var skip) && skip.GetBoolean())
+                return new { message = "" };
+            return await StartupUpdate.Run(updater, s.UpdateChannel, launcher, r.Parent, automatic);
         }
         if (s.UpdateChannel != UpdateChannel.Testing)
             throw new InvalidOperationException("Stable has no signed native VanaCore package. Select Testing in Settings or use your previous launcher.");

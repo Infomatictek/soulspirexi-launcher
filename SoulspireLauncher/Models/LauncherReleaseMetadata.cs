@@ -135,6 +135,9 @@ public sealed class LauncherInstallState
     [JsonPropertyName("pendingVerification")]
     public bool PendingVerification { get; set; }
 
+    [JsonPropertyName("rolledBackFrom")]
+    public string? RolledBackFrom { get; set; }
+
     [JsonPropertyName("pendingTargetVersion")]
     public string? PendingTargetVersion { get; set; }
 

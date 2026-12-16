@@ -170,7 +170,7 @@ async function refresh() {
     const data = await request<Data>("refresh");
     text("status", data.summaryText);
     $("refresh").classList.toggle("online", data.isOnline);
-    text("version", "Preview 4 · " + data.manifestVersion);
+    text("version", "Preview 5 · " + data.manifestVersion);
     const current = data.tag === "v0.9.57-soulspire-native.36";
     const summary =
       "Warriors get new equipment and status icons. Flintlock now displays each hand independently, and Berserker axes move with your character.";
@@ -189,7 +189,7 @@ async function refresh() {
   }
 }
 let account = "", remembered = false;
-async function load(save?: Record<string, unknown>) {
+async function load(save?: Record<string, unknown>, initial = false) {
   const model = save
     ? await request<Settings>("save", save, secret.value)
     : await request<Settings>("load");
@@ -207,7 +207,7 @@ async function load(save?: Record<string, unknown>) {
   $("prod").hidden = !model.serverTarget;
   $<HTMLInputElement>("prod").querySelector("input")!.checked = false;
   $("rollback").hidden = !model.rollback;
-  text("version", model.updateChannel ? "Testing · Preview 4" : "Stable · Preview 4");
+  text("version", model.updateChannel ? "Testing · Preview 5" : "Stable · Preview 5");
   text(
     "message",
     model.installed ? "VanaCore installed" : "Install VanaCore to get started",
@@ -217,7 +217,7 @@ async function load(save?: Record<string, unknown>) {
     ...(await call<string[]>("profiles")).map((n) => new Option(n, n)),
   );
   profile.value = active;
-  await refresh();
+  if (!initial) await refresh();
 }
 const once = $<HTMLInputElement>("once");
 dialog("login").onclose = () => { once.value = ""; };
@@ -439,7 +439,7 @@ $<HTMLFormElement>("newProfile").onsubmit = (e) => {
   switchTo(name.value);
   name.value = "";
 };
-task("Opening profile…", async () => {
+async function initialize() {
   await __TAURI__.event.listen("transfer", ({ payload: p }) => {
     if (retailBusy) {
       if (!retailPaused) {
@@ -457,5 +457,38 @@ task("Opening profile…", async () => {
     progressBar.value = (100 * p.completed) / Math.max(1, p.total);
   });
   await call("profiles");
-  await load();
+  await load(undefined, true);
+}
+let startupChecked = false;
+task("Opening profile…", async () => {
+  try {
+    await initialize();
+  } catch (e) {
+    // The staged runner can restore the old pair on a local startup failure.
+    // A network failure below must never cause rollback.
+    await call("startup_failed").catch(() => {});
+    throw e;
+  }
+  const ready = $("message").textContent || "";
+  if (!startupChecked) {
+    startupChecked = true;
+    text("message", "Checking for launcher updates…");
+    progressBar.hidden = false;
+    progressBar.removeAttribute("value");
+    try {
+      const result = await request<{ exit?: boolean; message: string }>("startup");
+      text("message", result.message || ready);
+      if (result.exit) return;
+    } catch (e) {
+      text("message", "Launcher update skipped. Retry in Settings.");
+      $("message").title = String(e);
+    } finally {
+      progressBar.hidden = true;
+    }
+  }
+  try {
+    await refresh();
+  } catch {
+    text("status", "Status unavailable");
+  }
 });

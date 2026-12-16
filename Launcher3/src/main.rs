@@ -130,7 +130,7 @@ fn execute(
         .map_err(|_| "Another operation is running")?;
     if !matches!(
         action.as_str(),
-        "load" | "save" | "refresh" | "sync" | "play" | "verify" | "rollback" | "update" | "retail"
+        "load" | "save" | "refresh" | "sync" | "play" | "verify" | "rollback" | "update" | "retail" | "startup"
     ) {
         return Err("Unknown command".into());
     }
@@ -158,6 +158,11 @@ fn execute(
         .map_err(io)?;
     drop(file);
     let mut input = child.stdin.take().unwrap();
+    let options = if action == "startup" {
+        json!({"skip": skip_startup_update(env::args().skip(1))})
+    } else {
+        options
+    };
     let request = json!({"action":action,"home":home,"parent":std::process::id(),"options":options,"password":password});
     writeln!(input, "{request}").map_err(io)?;
     drop(request);
@@ -213,10 +218,21 @@ async fn run(
         .map_err(|e| e.to_string())?
 }
 
+fn skip_startup_update(args: impl Iterator<Item = String>) -> bool {
+    args.into_iter().any(|arg| matches!(arg.as_str(), "--just-updated" | "--rolled-back" | "--update-failed"))
+}
+
+#[tauri::command]
+fn startup_failed(app: AppHandle) {
+    if env::args_os().any(|arg| arg == "--just-updated") {
+        app.exit(1);
+    }
+}
+
 fn main() {
     let result = tauri::Builder::default()
         .manage(Session::default())
-        .invoke_handler(tauri::generate_handler![profiles, run, pause])
+        .invoke_handler(tauri::generate_handler![profiles, run, pause, startup_failed])
         .run(tauri::generate_context!());
     if result.is_err() {
         // On first start the staged runner owns automatic rollback.
@@ -234,6 +250,13 @@ fn main() {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn no_update_loop_on_restart() {
+        for flag in ["--just-updated", "--rolled-back", "--update-failed"] {
+            assert!(skip_startup_update([flag.to_string()].into_iter()));
+        }
+        assert!(!skip_startup_update(std::iter::empty()));
+    }
     #[test]
     fn isolated_profile_names() {
         assert!(valid("Alt-02"));

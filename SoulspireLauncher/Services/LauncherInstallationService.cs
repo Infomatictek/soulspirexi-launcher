@@ -428,6 +428,7 @@ public static partial class LauncherInstallationService
         var recoveryUpdater = state.ActiveUpdaterSha256 is null || string.IsNullOrWhiteSpace(state.CurrentReleaseDir)
             ? null : Path.Combine(state.CurrentReleaseDir, CanonicalUpdaterExeName);
         var recoverySha = state.ActiveUpdaterSha256;
+        state.RolledBackFrom = state.CurrentVersion;
         state.CurrentVersion = state.PreviousVersion ?? "previous";
         state.CurrentReleaseDir = Path.Combine(root, RollbackFolderName);
         state.ActiveExecutableSha256 = state.PreviousBackupSha256!;

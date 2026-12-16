@@ -96,12 +96,14 @@ internal static class UpgradeChecks
             return false;
         }) == 1 && restarts == 2 && warnings == 2, "Failed startup did not restore the old pair");
         CheckOriginal();
+        Require(LoadInstallState(root)?.RolledBackFrom == plan.TargetVersion, "Failed version not remembered");
         Console.WriteLine("Simulated startup failure restored both original binaries and requested a restart.");
 
         Require(RunApply(true, (_, _, watch) => watch) == 0 && warnings == 2, "Successful startup rejected");
         RecoverFromInterruptedUpdate(root);
         Require(!RollbackFailedStartup(root, plan, _ => { }).Success, "Late exit undid a verified launch");
         Require(RollbackToPrevious(root).Success, "Manual rollback unavailable");
+        Require(LoadInstallState(root)?.RolledBackFrom == plan.TargetVersion, "Manual rollback not retained");
         CheckOriginal();
         Console.WriteLine("Verified startup protected from delayed rollback. Manual rollback passed.");
     }

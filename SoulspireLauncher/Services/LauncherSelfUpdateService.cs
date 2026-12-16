@@ -488,8 +488,11 @@ public sealed class LauncherSelfUpdateService
     public async Task<LauncherUpdateCheckResult> CheckForUpdateAsync(
         LauncherManifest manifest,
         UpdateChannel channel = UpdateChannel.Stable,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default,
+        bool hostedOnly = false)
     {
+        if (hostedOnly && (!_requireSignature || channel is not (UpdateChannel.Stable or UpdateChannel.Testing)))
+            throw new InvalidDataException("Automatic updates require a signed Stable or Testing feed.");
         var currentVersion = GetCurrentVersion();
         var currentInfoVersion = GetCurrentInformationalVersion();
         var owner = string.IsNullOrWhiteSpace(manifest.Repo.Owner) ? "Infomatictek" : manifest.Repo.Owner.Trim();
@@ -504,7 +507,7 @@ public sealed class LauncherSelfUpdateService
         var feeds = channel is UpdateChannel.Stable or UpdateChannel.Testing
             ? new[] { $"https://downloads.soulspirexi.com/launcher/{GetChannelSlug(channel)}/latest.json", compatibilityFeed }
             : new[] { compatibilityFeed };
-        foreach (var channelFeedUrl in feeds)
+        foreach (var channelFeedUrl in hostedOnly ? feeds.Take(1) : feeds)
         {
             try
             {
@@ -532,6 +535,8 @@ public sealed class LauncherSelfUpdateService
                     {
                         var approval = await ReleaseApproval.FetchAsync(
                             _http, GetChannelSlug(channel), _trustedPublicKeyPem, feedTimeout.Token).ConfigureAwait(false);
+                        if (hostedOnly && approval is null)
+                            throw new InvalidDataException("Missing signed launcher approval.");
                         approval?.RequireLauncher(parsed.ReleaseMetadata!);
                     }
                     return parsed;
@@ -550,6 +555,8 @@ public sealed class LauncherSelfUpdateService
             }
         }
 
+        if (hostedOnly)
+            throw new HttpRequestException("The hosted update service is unavailable.");
         cts.CancelAfter(TimeSpan.FromSeconds(12));
         // 2. Fallback to GitHub Releases API (supports companion launcher-release.json asset;
         //    when RequireSignature=true, unsigned releases without a verified launcher-release.json fail closed).
@@ -1083,8 +1090,12 @@ public sealed class LauncherSelfUpdateService
         {
             var runnerCopy = Path.Combine(staged.StagingDirectory, "SoulspireUpdater-Runner.exe");
             File.Copy(trustedUpdaterSource, runnerCopy, overwrite: true);
-
-            Process.Start(new ProcessStartInfo
+            using var runnerLock = File.OpenRead(runnerCopy);
+            if (_requireSignature && !string.Equals(
+                    Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(runnerLock)),
+                    staged.VerifiedUpdaterSha256, StringComparison.OrdinalIgnoreCase))
+                throw new InvalidDataException("The updater runner did not match the signed release.");
+            using var runner = Process.Start(new ProcessStartInfo
             {
                 FileName = runnerCopy,
                 Arguments = $"--apply --plan \"{planPath}\" --parent-pid {(parentPid ?? Environment.ProcessId)}",
@@ -1092,7 +1103,7 @@ public sealed class LauncherSelfUpdateService
                 CreateNoWindow = true,
                 UseShellExecute = false,
                 WindowStyle = ProcessWindowStyle.Hidden
-            });
+            }) ?? throw new IOException("The verified updater did not start.");
             return true;
         }
 
