@@ -1,4 +1,5 @@
 type ProgressInfo = {
+  stage?: string;
   progress: string;
   completed: number;
   total: number;
@@ -19,6 +20,8 @@ type Settings = {
   saved: boolean;
   rollback: boolean;
   installed: boolean;
+  gameInstalled: boolean;
+  retailManaged: boolean;
   updateChannel: number;
   serverTarget: number;
 };
@@ -46,45 +49,46 @@ function setupCinematic() {
   const media = video.dataset.src;
   if (!media) return;
 
-  const label = () =>
-    text("cinematic-toggle", video.ended ? "Replay cinematic" :
-      video.paused ? "Play cinematic" : "Pause cinematic");
-  const play = () => { void video.play().catch(label); };
-
-  video.muted = true;
-  video.addEventListener("play", label);
-  video.addEventListener("pause", label);
-  video.addEventListener("ended", label);
-  video.addEventListener("error", () => {
-    button.hidden = true;
+  const choice = $<HTMLSelectElement>("background-mode");
+  const key = "soulspire.background";
+  let mode = "system";
+  try {
+    const saved = localStorage.getItem(key);
+    if (saved === "video" || saved === "still") mode = saved;
+  } catch { /* Storage may be disabled in WebView2. */ }
+  let attempt = 0;
+  const label = () => text("cinematic-toggle",
+    video.paused || video.hidden ? "Play cinematic" : "Pause cinematic");
+  const fallback = () => {
     video.hidden = true;
-  });
-  button.onclick = () => {
-    if (video.ended) video.currentTime = 0;
-    if (video.paused) play();
-    else video.pause();
-  };
-  const applyMotionPreference = () => {
-    if (reducedMotion.matches) {
-      button.hidden = true;
-      video.hidden = true;
-      video.pause();
-      if (video.hasAttribute("src")) {
-        video.removeAttribute("src");
-        video.load();
-      }
-      return;
-    }
-    video.hidden = false;
-    button.hidden = false;
-    if (!video.hasAttribute("src")) {
-      video.src = media;
-      play();
-    }
+    video.pause();
     label();
   };
-  reducedMotion.addEventListener("change", applyMotionPreference);
-  applyMotionPreference();
+  video.muted = true;
+  video.loop = true;
+  button.hidden = false;
+  video.addEventListener("play", label);
+  video.addEventListener("pause", label);
+  video.addEventListener("error", fallback);
+  const apply = () => {
+    const token = ++attempt;
+    choice.value = mode;
+    if (mode === "still" || (mode === "system" && reducedMotion.matches)) return fallback();
+    video.hidden = false;
+    if (!video.hasAttribute("src") || video.error) video.src = media;
+    void video.play().catch(() => { if (token === attempt) fallback(); });
+    label();
+  };
+  const select = (value: string) => {
+    mode = value;
+    try { localStorage.setItem(key, mode); } catch { /* Session only. */ }
+    apply();
+  };
+  button.onclick = () => select(video.paused || video.hidden ? "video" : "still");
+  config.addEventListener("submit", () => select(choice.value));
+  dialog("sheet").addEventListener("close", () => { choice.value = mode; });
+  reducedMotion.addEventListener("change", () => { if (mode === "system") apply(); });
+  apply();
 }
 setupCinematic();
 
@@ -170,7 +174,7 @@ async function refresh() {
     const data = await request<Data>("refresh");
     text("status", data.summaryText);
     $("refresh").classList.toggle("online", data.isOnline);
-    text("version", "Preview 5 · " + data.manifestVersion);
+    text("version", "Preview 7 · " + data.manifestVersion);
     const current = data.tag === "v0.9.57-soulspire-native.36";
     const summary =
       "Warriors get new equipment and status icons. Flintlock now displays each hand independently, and Berserker axes move with your character.";
@@ -207,12 +211,13 @@ async function load(save?: Record<string, unknown>, initial = false) {
   $("prod").hidden = !model.serverTarget;
   $<HTMLInputElement>("prod").querySelector("input")!.checked = false;
   $("rollback").hidden = !model.rollback;
-  text("version", model.updateChannel ? "Testing · Preview 5" : "Stable · Preview 5");
-  text(
-    "message",
-    model.installed ? "VanaCore installed" : "Install VanaCore to get started",
-  );
-  text("sync", model.installed ? "Sync / Repair" : "Install");
+  text("version", model.updateChannel ? "Testing · Preview 7" : "Stable · Preview 7");
+  needsGame = !model.gameInstalled;
+  retailManaged = !!model.retailManaged;
+  text("play", needsGame ? "SET UP" : "PLAY");
+  text("message", needsGame ? "Set up FINAL FANTASY XI to join" :
+    model.installed ? "VanaCore installed" : "Play will install SoulspireXI files");
+  text("sync", model.installed ? "Sync / Repair" : "Install VanaCore");
   profile.replaceChildren(
     ...(await call<string[]>("profiles")).map((n) => new Option(n, n)),
   );
@@ -220,29 +225,54 @@ async function load(save?: Record<string, unknown>, initial = false) {
   if (!initial) await refresh();
 }
 const once = $<HTMLInputElement>("once");
+const loginName = $<HTMLInputElement>("login-name");
 dialog("login").onclose = () => { once.value = ""; };
+$("signup").onclick = async () => {
+  try { await request("retail", {operation:"signup",region:field("language")}); }
+  catch (e) { text("login-status", String(e)); }
+};
+function launchGame() {
+  if (needsGame) { clientButton("open").click(); return; }
+  if (!account || (!remembered && !password)) {
+    loginName.value = account;
+    loginName.readOnly = !!account;
+    text("login-status", "");
+    dialog("login").showModal();
+    (account ? once : loginName).focus();
+    return;
+  }
+  operation("play");
+}
 $<HTMLFormElement>("signIn").onsubmit = (event) => {
   event.preventDefault();
+  const name = loginName.value.trim();
+  if (!name) { text("login-status","Enter your account name."); return; }
   password = once.value;
   dialog("login").close();
-  operation("play");
+  operation("play", name);
 };
-function operation(action: string) {
-  if (action === "play" && !account) {
-    text("message", "Save your account name in Settings before playing.");
-    dialog("sheet").showModal();
-    (config.elements.namedItem("username") as HTMLInputElement).focus();
-    return;
-  }
-  if (action === "play" && !remembered && !password) {
-    text("account", account);
-    dialog("login").showModal();
-    return;
-  }
+function operation(action: string, login?: string) {
   const transfer = ["play", "verify", "sync"].includes(action);
   task(
     "Checking signed release…",
     async () => {
+      if (action === "play") {
+        if (!account && login) {
+          await request("retail", {operation:"account", username:login});
+          account = login;
+          (config.elements.namedItem("username") as HTMLInputElement).value = login;
+        }
+        text("message", "Checking game and viewer versions…");
+        let versions = await checkVersions(field("language"), field("ffxiPath"), "");
+        if (retailManaged && needsPatch(versions)) {
+          text("message", "Updating FFXI and PlayOnline…");
+          versions = await updateRetail(field("language"), field("ffxiPath"), "", versions);
+        }
+        const warning = needsPatch(versions) ? "Retail versions differ. See FFXI setup." :
+          versions?.game.status === "current" && versions.viewer.status === "current" ? "Retail versions current" : "Retail version check unavailable";
+        text("message", warning);
+        $("version").title = versionText(versions);
+      }
       const r = await request<{ message: string }>(
         action,
         {},
@@ -260,61 +290,155 @@ type RetailState = {
   gameFound: boolean; viewerFound: boolean; registered: boolean;
   previousGame: string; previousPol: string; cache: string; downloaded: boolean; extracted: boolean;
 };
+let retailManaged = false;
+const autoPatch = $<HTMLInputElement>("retail-auto");
 const retail = dialog("retail");
 const region = $<HTMLSelectElement>("retail-region");
 const gamePath = $<HTMLInputElement>("retail-game");
 const polPath = $<HTMLInputElement>("retail-pol");
-const agreed = $<HTMLInputElement>("retail-agreed");
 const retailProgress = $<HTMLProgressElement>("retail-progress");
 const retailPause = $<HTMLButtonElement>("retail-pause");
-let scanned: RetailState | undefined;
-let retailBusy = false;
-let retailPaused = false;
 const clientButton = (id: string) => $<HTMLButtonElement>("retail-" + id);
+const start = clientButton("start");
+let scanned: RetailState | undefined;
+let retailBusy = false, retailPaused = false, needsGame = false;
+let next: "install" | "use" | "play" | "setup" | "scan" = "scan";
+type RecordVersion = { local?: string; remote?: string; status: string };
+type Versions = {game: RecordVersion; viewer: RecordVersion};
+const field = (key: string) => (config.elements.namedItem(key) as HTMLInputElement).value;
+let lastCheck: {key: string; game: string; lang: string; time: number; result: Versions} | undefined;
+
+async function checkVersions(lang: string, game: string, pol: string, force = false) {
+  const key = JSON.stringify([lang, game, pol]);
+  if (!force && lastCheck && Date.now() - lastCheck.time < 60000 &&
+    (lastCheck.key === key || (!pol && lastCheck.game === game && lastCheck.lang === lang)))
+    return lastCheck.result;
+  try {
+    const result = await request<Versions>("retail", {operation:"versions", region:lang, gamePath:game, polPath:pol});
+    if (result.game.remote && result.viewer.remote) lastCheck = {key, game, lang, result, time: Date.now()};
+    return result;
+  } catch { return undefined; }
+}
+async function updateRetail(lang: string, game: string, pol: string, previous?: Versions, enable?: boolean) {
+  lastCheck = undefined;
+  const result = await request<Versions | {skipped: true}>("retail", {
+    operation: "autopatch", region:lang, gamePath:game, enable
+  });
+  if ("skipped" in result) return previous || await checkVersions(lang,game,pol,true);
+  if (result.game.remote && result.viewer.remote)
+    lastCheck = {key:JSON.stringify([lang,game,pol]), game,lang,time:Date.now(),result};
+  return result;
+}
+function versionText(pair?: Versions) {
+  const label = (r: RecordVersion) => {
+    if (r.status === "current") return r.local + " · Current";
+    if (r.status === "fresh") return "Initial update needed · " + r.remote;
+    if (r.status === "different") return r.local + " · Available " + r.remote;
+    return (r.local ? r.local + " · " : "") + "Check unavailable";
+  };
+  return pair ? "FFXI  " + label(pair.game) + "\nPlayOnline  " + label(pair.viewer) : "Version check unavailable.";
+}
+function needsPatch(v?: Versions) {
+  return v && [v.game,v.viewer].some(r => r.status === "fresh" || r.status === "different");
+}
+function phase(stage: string) {
+  const step = ["download", "extract", "setup", "sync", "ready"].indexOf(stage);
+  $("journey").querySelectorAll("li").forEach((el,i) => {
+    el.classList.toggle("done", i < step);
+    el.classList.toggle("active", i === step);
+  });
+  retailPause.hidden = !retailBusy || stage !== "download";
+}
 function retailControls() {
   const valid = scanned && gamePath.value === scanned.gamePath && polPath.value === scanned.polPath;
   clientButton("register").disabled = !valid || !scanned?.gameFound || !scanned.viewerFound || scanned.registered;
   clientButton("patch").disabled = !valid || !scanned?.registered;
   clientButton("profile").disabled = !valid || !scanned?.gameFound;
-  clientButton("download").disabled = !agreed.checked;
   clientButton("extract").disabled = !scanned?.downloaded;
   clientButton("setup").disabled = !scanned?.extracted;
+  start.disabled = retailBusy || !valid;
+  start.textContent = retailBusy ? "Working…" : ({
+    install:"Agree & install", use:"Set up SoulspireXI", play:account ? "Play" : "Sign in & play",
+    setup:"Continue setup", scan:"Check installation"
+  })[next];
+}
+function showInstall(s: RetailState) {
+  scanned = s;
+  gamePath.value = s.gamePath;
+  polPath.value = s.polPath;
+  text("retail-build", s.registered ? "Game and viewer detected" : s.gameFound ? "Game found" : "New installation");
+  text("retail-registered", "Game · " + (s.previousGame || "Missing") +
+    "\nViewer · " + (s.previousPol || "Missing"));
+  text("retail-location", "Uses about 7.8 GB before extraction. By choosing Agree & download, you accept the regional Square Enix agreement. The older extractor may need Windows approval.\n" + s.cache);
+  next = s.registered ? "use" : s.extracted ? "setup" : "install";
+  $("retail-get").hidden = next !== "install";
+  $("retail-choice").hidden = false;
+  phase(s.registered ? "sync" : s.extracted ? "setup" : "download");
 }
 async function retailAction(operation: string, detect = false) {
   if (busy || retailBusy) return;
+  if (operation === "play") { retail.close(); launchGame(); return; }
+  if (operation === "patch" || operation === "register") lastCheck = undefined;
   retailBusy = true;
-  const running = operation === "download";
   const controls = retail.querySelectorAll<HTMLInputElement | HTMLButtonElement | HTMLSelectElement>("input,select,button");
   for (const el of controls) el.disabled = el !== retailPause;
+  const installing = operation === "install";
+  const lang = region.value;
   retailPaused = false;
-  retailProgress.hidden = retailPause.hidden = !running;
-  retailProgress.value = 0;
   retailPause.textContent = "Pause";
+  retailProgress.hidden = !["install","download","setup","use","extract"].includes(operation);
+  retailProgress.removeAttribute("value");
   const message = (s: string) => text("retail-message", s);
-  message(running ? "Checking saved downloads…" : operation === "extract" ?
-    "Verifying archives. Keep the default extraction folder." : "Checking installation…");
+  if (installing || operation === "download") phase("download");
+  if (installing || operation === "setup" || operation === "use") {
+    $<HTMLDetailsElement>("retail-tools").open = false;
+    $("retail-get").hidden = true;
+  }
+  start.textContent = "Working…";
+  text("retail-versions", "");
+  message(operation === "setup" ? "Finish Square Enix setup. Select the viewer and the game." :
+    operation === "extract" ? "Verifying archives. Keep the default extraction folder." : "Checking installation…");
   try {
-    scanned = await request<RetailState>("retail", {
-      operation, region: region.value, agreed: agreed.checked,
-      gamePath: detect ? "" : gamePath.value, polPath: detect ? "" : polPath.value,
-    });
-    gamePath.value = scanned.gamePath;
-    polPath.value = scanned.polPath;
-    text("retail-build", "FFXI manifest · " + (scanned.gameFound ? scanned.build : "Not found") +
-      "\nPlayOnline · " + (scanned.viewerFound ? scanned.polVersion : "Not found"));
-    text("retail-registered", "Game (0001) · " + (scanned.previousGame || "Missing") +
-      "\nViewer (1000) · " + (scanned.previousPol || "Missing"));
-    text("retail-location", "About 7.8 GB plus space for extraction and installation.\n" + scanned.cache);
-    if (!scanned.gameFound) $<HTMLDetailsElement>("retail-get").open = true;
-    if (running) message("All five archives verified. Choose Extract and keep the default folder.");
-    else if (operation === "extract") message(scanned.extracted ? "Choose Run setup to install the game and viewer." : "Open FFXISetup.exe in the folder you selected.");
-    else if (operation === "setup") message("Finish both installers, then choose Detect folders.");
-    else if (operation === "patch") message("In PlayOnline, use Check Files for FINAL FANTASY XI. When finished, check folders again.");
-    else if (operation === "license") message("Complete the agreement in your browser. After installation, choose Detect folders.");
-    else message(scanned.registered ? "Both folders match Windows registration." :
-      scanned.gameFound ? "Check the viewer folder and Windows registration." : "Choose a game folder or download the client.");
+    if (operation !== "use") {
+      const result = await request<RetailState>("retail", {
+        operation, region: lang, agreed: installing || operation === "download",
+        quiet: installing && !$<HTMLInputElement>("retail-wizard").checked,
+        gamePath: detect ? "" : gamePath.value, polPath: detect ? "" : polPath.value,
+      });
+      showInstall(result);
+    }
+    const s = scanned!;
+    if (s.registered && ["install","setup","use"].includes(operation)) {
+      phase("sync");
+      message("Saving the detected game and checking both versions…");
+      await request("retail", {operation:"use", region:lang, gamePath:s.gamePath});
+      await load(undefined, true);
+      message(autoPatch.checked ? "Checking for FFXI and PlayOnline updates…" : "Checking versions…");
+      const v = await updateRetail(lang, s.gamePath, s.polPath, undefined, autoPatch.checked);
+      text("retail-versions", versionText(v));
+      message("Installing VanaCore and SoulspireXI files…");
+      await request("sync");
+      await load(undefined, true);
+      next = "play";
+      $("retail-choice").hidden = true;
+      phase("ready");
+      message(needsPatch(v) ? "SoulspireXI installed. Retail versions differ. Use PlayOnline for retail patches." :
+        "SoulspireXI installed. Sign in with your server account.");
+    } else if (operation === "patch") message("Finish any updates in PlayOnline, then choose Check again.");
+    else if (operation === "download") message("Archives verified. Open the earlier extractor under troubleshooting.");
+    else if (operation === "extract") message(s.extracted ? "Ready to continue setup." : "Open FFXISetup.exe in the folder you selected.");
+    else if (s.registered) {
+      message("Checking retail versions…");
+      const v = await checkVersions(lang, s.gamePath, s.polPath, true);
+      text("retail-versions", versionText(v));
+      message(needsPatch(v) ? "An update is available. Keep automatic updates selected and choose Set up SoulspireXI." :
+        "We’ll use this installation and sync the server files.");
+    } else if (installing || operation === "setup") message("Setup closed before we found both components. Finish both installations, then check again.");
+    else message(s.extracted ? "Setup files found. No download needed." :
+      s.gameFound ? "Check the viewer and game folders under troubleshooting." : "Your download will resume if interrupted.");
   } catch (e) {
-    message(String(e));
+    if (scanned) showInstall(scanned);
+    message(String(e) + (installing ? " Retry to reuse saved files. The earlier installer is under troubleshooting." : ""));
   } finally {
     retailBusy = false;
     for (const el of controls) el.disabled = false;
@@ -331,22 +455,24 @@ retailPause.onclick = async () => {
   } catch (e) { text("retail-message", String(e)); }
 };
 function resetRetail(detect: boolean) {
-  agreed.checked = false;
   scanned = undefined;
-  gamePath.value = detect ? "" : (config.elements.namedItem("ffxiPath") as HTMLInputElement).value;
+  gamePath.value = detect ? "" : field("ffxiPath");
   polPath.value = "";
   text("retail-build", "");
   text("retail-registered", "");
   text("retail-location", "");
+  $("retail-get").hidden = true;
+  $<HTMLDetailsElement>("retail-tools").open = false;
   void retailAction("scan", detect);
 }
 clientButton("open").onclick = () => {
-  region.value = (config.elements.namedItem("language") as HTMLSelectElement).value || "US";
+  region.value = field("language") || "US";
   retail.showModal();
+  autoPatch.checked = true;
   resetRetail(false);
 };
 region.onchange = () => resetRetail(true);
-agreed.onchange = retailControls;
+start.onclick = () => void retailAction(next);
 gamePath.oninput = polPath.oninput = retailControls;
 clientButton("detect").onclick = () => void retailAction("scan", true);
 for (const op of ["scan", "license", "download", "extract", "setup", "patch", "register"])
@@ -387,7 +513,7 @@ $("pause").onclick = async () => {
 for (const action of ["verify", "sync", "play", "update"])
   $(action).onclick = () => {
     dialog("sheet").close();
-    operation(action);
+    if (action === "play") launchGame(); else operation(action);
   };
 $("rollback").onclick = () => {
   dialog("sheet").close();
@@ -444,7 +570,9 @@ async function initialize() {
     if (retailBusy) {
       if (!retailPaused) {
         text("retail-message", p.progress);
-        retailProgress.value = 100 * p.completed / Math.max(1, p.total);
+        if (p.stage) phase(p.stage);
+        if (p.total > 0) retailProgress.value = 100 * p.completed / p.total;
+        else retailProgress.removeAttribute("value");
       }
       return;
     }

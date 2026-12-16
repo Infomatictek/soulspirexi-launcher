@@ -111,7 +111,18 @@ i {
 #retail .row { flex-wrap: wrap; }
 #retail .actions { margin-top: 0; }
 #retail-open, #retail button:not(.primary) { color: var(--gold); }
-#retail progress { margin-top: 12px; }
+#retail progress { margin: 4px 0 12px; }
+#retail-license { display: inline; padding: 0; text-decoration: underline; }
+#retail-tools { margin-top: 14px; }
+#retail-versions { color: #92d9c7; }
+#retail-get p { margin: 8px 0; }
+#journey { display: grid; grid-template-columns: repeat(4,1fr); gap: 5px; padding: 0; list-style: none; }
+#journey li { border-top: 3px solid var(--line); color: var(--soft); padding-top: 6px; font-size: 13px; }
+#journey .active { color: var(--gold); border-color: var(--gold); }
+#journey .done { border-color: #74edc6; color: #74edc6; }
+#signup { color: var(--gold); margin-top: 10px; }
+#login-status { color: #ffa08e; }
+@media(max-height:550px){ #retail { padding: 13px 20px; } #journey { margin: 6px 0; } }
 #settings {
   border-left: 1px solid var(--line);
   padding: 2px 0 2px 18px;

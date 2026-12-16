@@ -6,7 +6,7 @@
     <AssemblyName>SoulspireUpdater</AssemblyName>
     <StartupObject>Launcher3.Worker</StartupObject>
     <TargetFramework>net8.0-windows</TargetFramework>
-    <Version>3.0.0-testing.5</Version>
+    <Version>3.0.0-testing.7</Version>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <PublishSingleFile>true</PublishSingleFile>
     <!-- The .55 launcher starts this binary hidden. A shared-runtime failure
@@ -23,6 +23,7 @@
     <InternalsVisibleTo Include="Checks" />
     <Compile Include="worker/*.cs;../SoulspireUpdater/Program.cs;../SoulspireLauncher/Models/*.cs;../SoulspireLauncher/Services/*.cs" />
     <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="8.0.0" />
+    <EmbeddedResource Include="worker/RetailPins.json" LogicalName="RetailPins.json" />
     <EmbeddedResource Include="../keys/soulspire-launcher-release-v1.pub.pem" LogicalName="SoulspireLauncher.Resources.release-signing-public.pem" />
     <EmbeddedResource Include="../scripts/build_flintlock_models.py;../scripts/flintlock_pair.py;worker/runtime.json" />
   </ItemGroup>

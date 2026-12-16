@@ -146,7 +146,25 @@ internal static class RetailDownload
                 files[i], parts[i], Advance, ct));
     }
 
-    internal static async Task Extract(string region)
+    internal static ProcessStartInfo Extractor(string archive,string? output,string sevenZip)
+    {
+        var dir=Path.GetDirectoryName(archive)!;
+        if(output!=null && File.Exists(sevenZip))
+            return new ProcessStartInfo(sevenZip)
+            {
+                WorkingDirectory=dir,UseShellExecute=false,CreateNoWindow=true,
+                ArgumentList={"x","-y","-bd","-o"+output,"--",archive}
+            };
+        var info=new ProcessStartInfo(archive) { WorkingDirectory=dir,UseShellExecute=true };
+        if(output!=null)
+        {
+            info.ArgumentList.Add("-s1");
+            info.ArgumentList.Add("-d"+output);
+        }
+        return info;
+    }
+
+    internal static async Task Extract(string region,string? output=null)
     {
         var parts = Parts(region);
         var dir = Folder(region);
@@ -159,10 +177,20 @@ internal static class RetailDownload
                 holds.Add(data);
                 if (!await Matches(data, parts[i], Token)) throw new InvalidDataException("Installer verification failed.");
             }
-            using var process = Process.Start(new ProcessStartInfo(holds[0].Name) { WorkingDirectory = dir, UseShellExecute = false })
-                ?? throw new IOException("Could not start the extractor.");
-            await process.WaitForExitAsync(Token);
-            if (process.ExitCode != 0) throw new IOException("Extraction did not finish.");
+            Token.ThrowIfCancellationRequested();
+            try
+            {
+                var sevenZip=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),"7-Zip","7z.exe");
+                using var process = Process.Start(Extractor(holds[0].Name,output,sevenZip))
+                    ?? throw new IOException("Could not start the extractor.");
+                await process.WaitForExitAsync();
+                Token.ThrowIfCancellationRequested();
+                if (process.ExitCode != 0) throw new IOException("Extraction did not finish.");
+            }
+            catch (System.ComponentModel.Win32Exception e) when (e.NativeErrorCode == 1223)
+            {
+                throw new IOException("Windows approval was declined. Your downloads are saved.");
+            }
         }
         finally { foreach (var data in holds) data.Dispose(); }
     }
