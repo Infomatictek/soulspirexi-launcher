@@ -194,6 +194,12 @@ inquisitor	spell	363	1	hidden
 inquisitor	spell	364	1	hidden
 lifebinder	spell	363	1	hidden
 lifebinder	spell	364	1	hidden
+channeler	spell	57	10	unlock
+channeler	spell	164	10	unlock
+channeler	spell	165	10	unlock
+channeler	spell	166	20	unlock
+channeler	spell	247	10	unlock
+channeler	ability	785	10	unlock
 commander	ability	544	10	unlock
 commander	ability	1006	10	unlock
 commander	ability	1007	10	unlock
@@ -236,9 +242,3 @@ spartan	ability	1765	10	unlock
 spartan	ability	1766	10	unlock
 spartan	ability	1767	10	unlock
 spartan	ability	1768	10	unlock
-channeler	spell	57	10	unlock
-channeler	spell	164	10	unlock
-channeler	spell	165	10	unlock
-channeler	spell	166	20	unlock
-channeler	spell	247	10	unlock
-channeler	ability	785	10	unlock

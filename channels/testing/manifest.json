@@ -9894,14 +9894,14 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_actions.tsv",
       "targetPath": "vanacore/soulspire_core/data/soul_actions.tsv",
-      "sha256": "77736e616f6718ac627f6db298dd474f669adb7f6e286ded44a17b658de540b0",
+      "sha256": "8bbe9413ad6ffcf3032b632bf138739212e79b0dbfae8830877fe1970d3e0cff",
       "size": 24544
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/visibility.tsv",
       "targetPath": "vanacore/soulspire_core/data/visibility.tsv",
-      "sha256": "bbdce5f84960b47a586dc9b18571641db22d409127052cee320c1126aace06e0",
+      "sha256": "344cb38a276b675d1da28c28b8e4a05ee01d047401a95703a72c280931a1accb",
       "size": 7752
     },
     {

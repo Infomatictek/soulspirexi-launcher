@@ -159,6 +159,12 @@ diviner	ability	857	Recall Meridian	Remove your corridor and end its bonuses imm
 diviner	ability	859	Meridian Shift	Move the anchor to your current position and keep the original expiry. 20s recast.
 diviner	spell	159	Ley Spark	Strike one enemy with earth magic. Costs 4 MP. 5s recast.
 diviner	spell	783	Lay Meridian	Anchor a point beneath you. Move 3-15 yalms away to form an accuracy corridor for your party. Costs 0 MP. 18s recast.
+channeler	spell	57	Accelerate	Grant standard support Haste (strongest-only, 180s). Refreshable while channeling. 10s recast.
+channeler	spell	164	Conduit Bolt	Discharge an instant-pace arcane bolt and briefly pause Arcane Torrent. 6s recast.
+channeler	spell	165	Arcane Torrent	Maintain a single-target arcane beam without blocking instant reactions. Cast again to stop. 2s recast.
+channeler	spell	166	Arcane Cascade	Maintain a multi-target arcane beam on up to 4 engaged foes without waking sleep. 2s recast.
+channeler	spell	247	Aether Siphon	Channel for 4s in combat to restore MP from any enemy. Cancelled by reactions (10s lock). 60s recast.
+channeler	ability	785	Conduit Link	Attune and trigger instant Living Conduit reactions without interrupting an active channel. 5s recast.
 commander	ability	544	Warcry	Raises attack, ranged attack and magic attack for nearby party members. Shares the battlefield command recast.
 commander	ability	1006	Martial Focus	Amplify your equipped weapon masteries.
 commander	ability	1007	Call to Arms	Maintain two commands for a short time.
@@ -201,9 +207,3 @@ spartan	ability	1765	Spellguard	Allows reduced-effectiveness shield blocks again
 spartan	ability	1766	Weather the Storm	Gain Grit when struck by a damaging magical action.
 spartan	ability	1767	Defensive Offense	Stores a portion of physical and magical damage prevented through shield blocks.
 spartan	ability	1768	Lasting Endurance	Increases maximum HP and healing received.
-channeler	spell	57	Accelerate	Grant standard support Haste (strongest-only, 180s). Refreshable while channeling. 10s recast.
-channeler	spell	164	Conduit Bolt	Discharge an instant-pace arcane bolt and briefly pause Arcane Torrent. 6s recast.
-channeler	spell	165	Arcane Torrent	Maintain a single-target arcane beam without blocking instant reactions. Cast again to stop. 2s recast.
-channeler	spell	166	Arcane Cascade	Maintain a multi-target arcane beam on up to 4 engaged foes without waking sleep. 2s recast.
-channeler	spell	247	Aether Siphon	Channel for 4s in combat to restore MP from any enemy. Cancelled by reactions (10s lock). 60s recast.
-channeler	ability	785	Conduit Link	Attune and trigger instant Living Conduit reactions without interrupting an active channel. 5s recast.
