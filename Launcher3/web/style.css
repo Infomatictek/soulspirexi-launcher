@@ -21,16 +21,14 @@ body {
   display: grid;
   grid-template-rows: auto 1fr auto;
   background:
-    linear-gradient(90deg, #020b18ed, #061126a8 30%, transparent 64%),
-    linear-gradient(0deg, #010913 0%, transparent 37%),
-    url(spire.webp) 74% top/cover;
+    radial-gradient(ellipse at 76% 46%, #162b39, transparent 52%),
+    linear-gradient(125deg, #071222 18%, #0b1a2b 65%, #071222);
 }
 header,
 footer,
 .row,
 nav,
 button,
-.crest,
 .rule {
   display: flex;
   align-items: center;
@@ -103,6 +101,8 @@ i {
   padding: 2px 0 2px 18px;
 }
 main {
+  position: relative;
+  isolation: isolate;
   min-height: 0;
   display: flex;
   flex-direction: column;
@@ -118,31 +118,40 @@ main {
   color: var(--gold);
   filter: drop-shadow(0 4px 10px #000);
 }
-.crest,
+.crest-art {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  right: 8vw;
+  top: 50%;
+  width: min(33vw, 53vh, 360px);
+  transform: translateY(-50%);
+  isolation: isolate;
+}
+.crest-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.crest-art::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -13%;
+  background: radial-gradient(ellipse, #68cced38, #e5be6e14 44%, transparent 68%);
+  opacity: 0.65;
+}
 .rule {
   justify-content: center;
 }
-.crest:before,
-.crest:after,
-.rule:before,
-.rule:after {
+.rule::before,
+.rule::after {
   content: "";
   height: 1px;
-  width: 30%;
   background: linear-gradient(90deg, transparent, #dcb775);
 }
-.crest:after,
-.rule:after {
+.rule::after {
   transform: rotate(180deg);
-}
-.crest svg {
-  width: clamp(54px, 10vh, 96px);
-  stroke-width: 1;
-  filter: drop-shadow(0 0 8px #57c5ff77);
-}
-.gem {
-  stroke: #dbffff;
-  fill: #349ec6;
 }
 h1 {
   font:
@@ -386,6 +395,14 @@ article p {
   dialog[open] {
     animation: enter 0.3s ease-out;
   }
+  .crest-art::before {
+    animation: crest-light 1.4s ease-out;
+  }
+  @keyframes crest-light {
+    from { opacity: 0.3; transform: scale(0.9); }
+    40% { opacity: 1; }
+    to { opacity: 0.65; transform: scale(1); }
+  }
   @keyframes enter {
     from {
       opacity: 0;
@@ -394,9 +411,6 @@ article p {
   }
 }
 @media (max-height: 590px) {
-  .crest svg {
-    width: 44px;
-  }
   h1 {
     font-size: 47px;
   }
@@ -418,8 +432,9 @@ article p {
   }
 }
 @media (max-width: 820px) {
-  body {
-    background-position: 74% top;
+  .crest-art {
+    right: 4vw;
+    width: min(33vw, 49vh, 280px);
   }
   header,
   footer {
