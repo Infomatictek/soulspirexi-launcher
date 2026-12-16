@@ -71,6 +71,7 @@ internal static class SetupChecks
         }
         catch (InvalidOperationException) { }
         Sample(root);
+        await CatalogChecks.Run();
         foreach (int status in new[] {403,404,410,500})
         {
             var code = (System.Net.HttpStatusCode)status;

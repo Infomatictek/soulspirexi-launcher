@@ -111,13 +111,24 @@ internal static class RetailVersions
     internal static async Task<string> Query(string region, bool viewer, string stamp, CancellationToken token)
     {
         var request = Request(region, stamp, viewer);
+        var (host,port) = Server(region,viewer);
+        return await Exchange(request,host,port,viewer,token);
+    }
+
+    internal static (string,int) Server(string region,bool viewer)
+    {
         string host = (viewer, region == "JP") switch
         {
             (true, true) => "pt004.pol.com", (true, false) => "pt008.pol.com",
             (false, true) => "pc001W20.pol.com", _ => "pc001W2U.pol.com"
         };
+        return (host,viewer ? 54000 : 53001);
+    }
+
+    static async Task<string> Exchange(byte[] request,string host,int port,bool viewer,CancellationToken token)
+    {
         using var client = new TcpClient();
-        await client.ConnectAsync(host, viewer ? 54000 : 53001, token);
+        await client.ConnectAsync(host, port, token);
         using var stream = client.GetStream();
         await stream.WriteAsync(request, token);
         var response = new byte[4096];

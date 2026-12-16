@@ -172,7 +172,7 @@ async function refresh() {
     const data = await request<Data>("refresh");
     text("status", data.summaryText);
     $("refresh").classList.toggle("online", data.isOnline);
-    text("version", "Preview 6 · " + data.manifestVersion);
+    text("version", "Preview 7 · " + data.manifestVersion);
     const current = data.tag === "v0.9.57-soulspire-native.36";
     const summary =
       "Warriors get new equipment and status icons. Flintlock now displays each hand independently, and Berserker axes move with your character.";
@@ -209,7 +209,7 @@ async function load(save?: Record<string, unknown>, initial = false) {
   $("prod").hidden = !model.serverTarget;
   $<HTMLInputElement>("prod").querySelector("input")!.checked = false;
   $("rollback").hidden = !model.rollback;
-  text("version", model.updateChannel ? "Testing · Preview 6" : "Stable · Preview 6");
+  text("version", model.updateChannel ? "Testing · Preview 7" : "Stable · Preview 7");
   needsGame = !model.gameInstalled;
   text("play", needsGame ? "SET UP" : "PLAY");
   text("message", needsGame ? "Set up FINAL FANTASY XI to join" :

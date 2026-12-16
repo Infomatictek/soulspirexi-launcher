@@ -36,7 +36,7 @@ try
         {
             InstallRoot=root, TargetExePath=Path.Combine(root,names[0]), StagedExePath=Path.Combine(candidate,names[0]),
             StagedUpdaterPath=Path.Combine(candidate,names[1]), CurrentVersion="2.2.3-testing.55",
-            TargetVersion="3.0.0-testing.6", Channel="testing"
+            TargetVersion="3.0.0-testing.7", Channel="testing"
         };
         plan.ExpectedExeSha256=Hash(plan.StagedExePath);
         plan.ExpectedUpdaterSha256=Hash(plan.StagedUpdaterPath);
@@ -72,9 +72,9 @@ try
     var approval=ReleaseApproval.Verify(bytes,"testing",key);
     var manifest=await http.GetByteArrayAsync(url+"manifest.json");
     var parsed=JsonSerializer.Deserialize<LauncherManifest>(manifest)!;
-    approval.RequireManifest(parsed,Convert.ToHexString(SHA256.HashData(manifest)),"3.0.0-testing.6");
+    approval.RequireManifest(parsed,Convert.ToHexString(SHA256.HashData(manifest)),"3.0.0-testing.7");
     bool rejected=false;
-    try{approval.RequireManifest(parsed,new string('0',64),"3.0.0-testing.6");}
+    try{approval.RequireManifest(parsed,new string('0',64),"3.0.0-testing.7");}
     catch(InvalidDataException){rejected=true;}
     Require(rejected,"Tampered manifest accepted");
     Console.WriteLine("DPAPI, signed approval and manifest tampering checks passed.");
