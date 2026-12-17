@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.59",
+  "manifestVersion": "2.2.3-testing.60",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
     "version": "Coordinated Goetist v2, Necromancer Legion, Channeler Living Conduit + Arcane Torrent SSAT, Global Healing, Echo AI & Wardrobes",
     "branch": "main",
     "commit": "92353dab9eab03e8c7ce4a5327836d41ce0263ce",
     "crystalJobsHooks": 27,
-    "notes": "Coordinated Testing release (Main @ 92353dab / PR #81) integrating Patches 0108-0117: Necromancer Legion & Lich/Corse ranged LOS recovery (0108-0109, 0117), Goetist Arcane Resolve (0111), Global Cure I-VI (0112), Echo positioning/healer AI + navmesh wide-arc fallback (0113, 0117), Channeler Living Conduit (0114-0115) + Arcane Torrent SSAT v1 (soulspire_arcane_torrent.cpp), !spec retirement, Gear Wardrobes + xi_test native C++ module linking (0116), Patchwork Light/Water/Dark >=60% automaton healing (0117), Bishop Lv10 MP sustainability, Spartan natural enmity, Lifebinder melee Pure Healer, paired VanaCore v0.9.57-soulspire-native.40 (soulspire_pose.lua), and Launcher 3 v3.0.0-testing.7."
+    "notes": "Coordinated Testing release (Main @ 92353dab / PR #81) integrating Patches 0108-0117: Necromancer Legion & Lich/Corse ranged LOS recovery (0108-0109, 0117), Goetist Arcane Resolve (0111), Global Cure I-VI (0112), Echo positioning/healer AI + navmesh wide-arc fallback (0113, 0117), Channeler Living Conduit (0114-0115) + Arcane Torrent SSAT v1 (soulspire_arcane_torrent.cpp), !spec retirement, Gear Wardrobes + xi_test native C++ module linking (0116), Patchwork Light/Water/Dark >=60% automaton healing (0117), Bishop Lv10 MP sustainability, Spartan natural enmity, Lifebinder melee Pure Healer, paired VanaCore v0.9.57-soulspire-native.41 (soulspire_pose.lua), and Launcher 3 v3.0.0-testing.7."
   },
   "serverName": "SoulspireXI",
   "tagline": "Faerie Companions (Eos & Titania) • Job Specs • 4-Tier Weaponskill Talent Trees",
@@ -12611,45 +12611,45 @@
     "baseline": {
       "profile": "baseline",
       "version": "0.9.57",
-      "tag": "v0.9.57-soulspire-native.40",
-      "commitSha": "8bfdef22aad655e9d09fb17e868c2f3266391a4a",
+      "tag": "v0.9.57-soulspire-native.41",
+      "commitSha": "e9a3067f6c276de8f8eeb4d80d7b392c525f6657",
       "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.40/soulspirexi-client-experimental-0.9.57-8bfdef22aa-win32.zip",
-      "packageSha256": "6325ec7263ee74cff1d658a06b9f7798f24718ce6fdc129971f0b8bba31d564e",
-      "packageSize": 96555151,
+      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.41/soulspirexi-client-experimental-0.9.57-e9a3067f6c-win32.zip",
+      "packageSha256": "047512f7ac33791336f41ee8db11c36ca32e1385c94eddc723dda17518e95fef",
+      "packageSize": 96558625,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "VanaCore v0.9.57-soulspire-native.40 clean Startup Baseline (Arcane Torrent SSAT + soulspire_pose.lua, Goetist Arcane Resolve, Channeler Living Conduit & actor-scoped Soul spell names, addons/hooks disabled)."
+      "notes": "VanaCore v0.9.57-soulspire-native.41 clean Startup Baseline (Arcane Torrent SSAT + soulspire_pose.lua, Goetist Arcane Resolve, Channeler Living Conduit & actor-scoped Soul spell names, addons/hooks disabled)."
     },
     "compat": {
       "profile": "compat",
       "version": "0.9.57",
-      "tag": "v0.9.57-soulspire-native.40",
-      "commitSha": "8bfdef22aad655e9d09fb17e868c2f3266391a4a",
+      "tag": "v0.9.57-soulspire-native.41",
+      "commitSha": "e9a3067f6c276de8f8eeb4d80d7b392c525f6657",
       "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.40/soulspirexi-client-experimental-0.9.57-8bfdef22aa-win32.zip",
-      "packageSha256": "6325ec7263ee74cff1d658a06b9f7798f24718ce6fdc129971f0b8bba31d564e",
-      "packageSize": 96555151,
+      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.41/soulspirexi-client-experimental-0.9.57-e9a3067f6c-win32.zip",
+      "packageSha256": "047512f7ac33791336f41ee8db11c36ca32e1385c94eddc723dda17518e95fef",
+      "packageSize": 96558625,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "VanaCore v0.9.57-soulspire-native.40 compatibility profile with Arcane Torrent SSAT + soulspire_pose.lua, Goetist Arcane Resolve, Channeler Living Conduit descriptions, and actor-scoped Soul spell names."
+      "notes": "VanaCore v0.9.57-soulspire-native.41 compatibility profile with Arcane Torrent SSAT + soulspire_pose.lua, Goetist Arcane Resolve, Channeler Living Conduit descriptions, and actor-scoped Soul spell names."
     },
     "native": {
       "profile": "native",
       "version": "0.9.57",
-      "tag": "v0.9.57-soulspire-native.40",
-      "commitSha": "8bfdef22aad655e9d09fb17e868c2f3266391a4a",
+      "tag": "v0.9.57-soulspire-native.41",
+      "commitSha": "e9a3067f6c276de8f8eeb4d80d7b392c525f6657",
       "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.40/soulspirexi-client-experimental-0.9.57-8bfdef22aa-win32.zip",
-      "packageSha256": "6325ec7263ee74cff1d658a06b9f7798f24718ce6fdc129971f0b8bba31d564e",
-      "packageSize": 96555151,
+      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.41/soulspirexi-client-experimental-0.9.57-e9a3067f6c-win32.zip",
+      "packageSha256": "047512f7ac33791336f41ee8db11c36ca32e1385c94eddc723dda17518e95fef",
+      "packageSize": 96558625,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Arcane Torrent now tracks the palms of all eight character models and resumes after movement. Use Soul Echo and Soul spell names from the Magic menu in /ma and /magic macros. Your English casting messages now show those names too. Existing retail spell macros still work.",
+      "notes": "The Soulspire entry returns between Status and Equipment on the Commands menu for the November and December FFXI builds. Open Soulspire, return to Commands, then select Equipment to check navigation.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.59"
+    "manifestVersion": "2.2.3-testing.60"
   },
-  "version": "2.2.3-testing.59",
-  "notes": "Arcane Torrent now tracks the palms of all eight character models and resumes after movement. Use Soul Echo and Soul spell names from the Magic menu in /ma and /magic macros. Your English casting messages now show those names too. Existing retail spell macros still work."
+  "version": "2.2.3-testing.60",
+  "notes": "The Soulspire entry returns between Status and Equipment on the Commands menu for the November and December FFXI builds. Open Soulspire, return to Commands, then select Equipment to check navigation."
 }
