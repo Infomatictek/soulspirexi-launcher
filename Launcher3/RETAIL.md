@@ -2,8 +2,10 @@
 
 Testing uses the existing signed approval and exact manifest byte digest. Add a
 `retailCompatibility` array to the final channel manifest before signing it.
-Export one row per supported installation from the private QA job. Keep both
-the old and new versions bound to the same tested package during migration.
+Publish exactly one current profile per region (US, EU and JP). An older
+install can upgrade using the signed target alone. The transaction verifies
+the destination before committing. Retired versions cannot launch, even
+after restoring a backup. Re-enable updates in FFXI setup to resume Play.
 An older feed without rows deliberately holds Play and game updates. Deploying
 this worker alone would block existing players. Stable still needs its own
 approved native release.

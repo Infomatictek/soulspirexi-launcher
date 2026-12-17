@@ -12,21 +12,18 @@ internal sealed record RetailCompatibility(int Schema, string Region, string Ver
     uint Timestamp, uint ImageSize, RetailPins Pins, Dictionary<string,string> Resources)
 {
     internal const string Hold = "Awaiting compatibility update";
-    internal static RetailCompatibility Select(LauncherManifest manifest, string region, string? version)
+    internal const string UpdateRequired = "Update FFXI through FFXI setup before playing.";
+    internal static RetailCompatibility Select(LauncherManifest manifest, string region, string? version, bool forPlay = false)
     {
         var entries = manifest.RetailCompatibility;
-        if (entries is not { ValueKind: JsonValueKind.Array } || !RetailVersions.Valid(version ?? "", false))
+        if (entries is not { ValueKind: JsonValueKind.Array })
             throw new IOException(Hold);
         var rows = entries.Value.Deserialize<RetailCompatibility[]>(new JsonSerializerOptions(JsonSerializerDefaults.Web))!;
         // A region has one approved gameplay target. Backups are recovery inputs only.
-        var matches = rows.Where(row => row.Region == region).ToArray();
+        var matches = rows.Where(row => row?.Region == region).ToArray();
         if (matches.Length != 1) throw new IOException(Hold);
-        if (matches[0].Version != version)
-            throw new IOException(RetailPatcher.Newer(matches[0].Version, version!, false)
-                ? "Update FFXI in FFXI setup before playing. Enable automatic updates or use PlayOnline."
-                : Hold);
         var p = matches[0];
-        if (p.Schema != 1 || string.IsNullOrWhiteSpace(p.Adapter) ||
+        if (!RetailVersions.Valid(p.Version ?? "", false) || p.Schema != 1 || string.IsNullOrWhiteSpace(p.Adapter) ||
             !LauncherPackageVerifier.IsValidSha256Hex(p.PackageSha256) ||
             !p.PackageSha256.Equals(manifest.ModernClient?.Native?.PackageSha256, StringComparison.OrdinalIgnoreCase) ||
             string.IsNullOrEmpty(p.RegistryHash) || p.RegistryHash != manifest.Registry?.Hash ||
@@ -35,6 +32,9 @@ internal sealed record RetailCompatibility(int Schema, string Region, string Ver
             !LauncherPackageVerifier.IsValidSha256Hex(p.Sha256) || p.Pins.Files.GetValueOrDefault("FFXiMain.dll") != p.Sha256 ||
             p.Resources == null || !new[]{"FTABLE.DAT","VTABLE.DAT","ROM/118/111.DAT"}.All(p.Resources.ContainsKey))
             throw new IOException(Hold);
+        if (p.Version != version)
+            throw new IOException(forPlay && version != null && RetailPatcher.Newer(p.Version!,version,false)
+                ? UpdateRequired : Hold);
         return p;
     }
 

@@ -107,6 +107,15 @@ internal static class AutoPatchChecks
         await Bad(patch,pins,cfg[..^1]);
         await Bad(patch,pins with {Files=new()},cfg);
         await Bad("damaged"u8.ToArray(),pins,cfg);
+        try
+        {
+            await RetailPatcher.StageAndCommit("US",false,dir,before,after,pins,cfg,
+                (_,_)=>Task.FromResult(patch),()=>throw new IOException("destination mismatch"));
+            throw new Exception("Rejected destination committed");
+        }
+        catch(IOException e) when(e.Message=="destination mismatch") { }
+        Assert(RetailVersions.Installed("US",dir,false)==before);
+        Assert(File.ReadAllText(PathOf("original.dat"))=="original" && !File.Exists(PathOf("ToolsUS/sample.dll")));
         await Apply(patch,pins,cfg);
         Assert(RetailVersions.Installed("US",dir,false)==after);
         Assert(File.ReadAllBytes(PathOf("original.dat")).SequenceEqual(patch));
@@ -157,14 +166,26 @@ internal static class AutoPatchChecks
             catch(IOException) { }
             try { RetailPatcher.UpdateTarget(feed,region,new("30270101_0",after,"different")); throw new Exception("Downgrade"); }
             catch(IOException) { }
-            foreach(var unsupported in new[]{before,"30270101_0"})
+            void ExpectBlocked(string? local, bool play, string message)
             {
-                try { RetailCompatibility.Select(feed,region,unsupported); throw new Exception("Unapproved play"); }
-                catch(IOException) { }
+                try { RetailCompatibility.Select(feed,region,local,play); throw new Exception("Unapproved version"); }
+                catch(IOException e) when(e.Message==message) { }
+            }
+            foreach (var source in new[]{"",before})
+            {
+                ExpectBlocked(source,true,RetailCompatibility.UpdateRequired);
+                ExpectBlocked(source,false,RetailCompatibility.Hold);
+            }
+            ExpectBlocked(null,true,RetailCompatibility.Hold);
+            ExpectBlocked("30270101_0",true,RetailCompatibility.Hold);
+            foreach (var invalid in new[]{current with {Version=null!},current with {Schema=2}})
+            {
+                feed.RetailCompatibility=JsonSerializer.SerializeToElement(new[]{invalid});
+                ExpectBlocked(before,true,RetailCompatibility.Hold);
             }
             feed.RetailCompatibility=JsonSerializer.SerializeToElement(new[]{current,current with {Version=before}});
-            try { RetailCompatibility.Select(feed,region,before); throw new Exception("Ambiguous gameplay target"); }
-            catch(IOException) { }
+            ExpectBlocked(after,true,RetailCompatibility.Hold);
+            ExpectBlocked(before,true,RetailCompatibility.Hold);
         }
         Console.WriteLine("Quiet setup, patch staging, digests, rollback, restart recovery, version commit and region checks passed.");
     }

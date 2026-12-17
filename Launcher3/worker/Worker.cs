@@ -272,7 +272,7 @@ internal static class Worker
                     Send(new { progress = "Repairing installation" });
                     using var recovery = new RetailTransaction(path);
                 }
-            compatibility = RetailCompatibility.Select(m,s.Language,RetailVersions.Installed(s.Language,s.FfxiPath,false));
+            compatibility = RetailCompatibility.Select(m,s.Language,RetailVersions.Installed(s.Language,s.FfxiPath,false),forPlay:true);
             Send(new { progress = "Verifying game files" });
             compatibility.Verify(s.FfxiPath);
         }
