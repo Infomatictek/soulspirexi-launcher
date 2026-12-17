@@ -22,6 +22,10 @@ public sealed class LauncherManifest
     [JsonPropertyName("serverCompatibility")]
     public ManifestServerCompatibility? ServerCompatibility { get; set; }
 
+    [JsonPropertyName("retailCompatibility")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public System.Text.Json.JsonElement? RetailCompatibility { get; set; }
+
     [JsonPropertyName("registry")]
     public ManifestRegistryMetadata? Registry { get; set; }
 

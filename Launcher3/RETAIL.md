@@ -1,0 +1,40 @@
+# Retail compatibility in Launcher 3
+
+Testing uses the existing signed approval and exact manifest byte digest. Add a
+`retailCompatibility` array to the final channel manifest before signing it.
+Export one row per supported installation from the private QA job. Keep both
+the old and new versions bound to the same tested package during migration.
+An older feed without rows deliberately holds Play and game updates. Deploying
+this worker alone would block existing players. Stable still needs its own
+approved native release.
+
+Each schema 1 row carries `region`, `version`, `adapter`, the native
+`packageSha256`, matching `registryHash` and `identityHash`, FFXiMain
+`sha256`, `size`, numeric PE `timestamp` and `imageSize`, the approved
+`pins` object from RetailPins.json and the `resources` dictionary. Use
+uppercase SHA-256 for game assets. The three required resource keys are
+FTABLE.DAT, VTABLE.DAT and ROM/118/111.DAT. Refresh release approval after
+any change. Never put the retail files themselves into the release.
+
+Automatic retail patching keeps the existing installation-specific opt-in.
+If the remote game has no approved profile but the installed one verifies,
+it stays in place. Each game, viewer and managed native transaction has
+its own lock, staging area, journal and changed-file backup. Play checks
+for interrupted updates and verifies the selected profile again after sync.
+Use Restore in FFXI setup to recover the last journaled game version. This
+pauses automatic patching. A mismatch stops recovery and preserves the
+journal for repair. A separate PlayOnline installation and updates made
+outside the launcher have their own recovery requirements.
+
+## Checks
+
+Run `Checks.exe --retail-checks` for fixtures. Run `Checks.exe --retail-replay
+BACKUP_GAME_FOLDER CURRENT_GAME_FOLDER` with a matching authorized US pair
+to rehearse the transition in a temporary tree. Both input paths are read-only.
+
+The private coordinator invokes `Checks.exe --retail-lab probe US GAME OUTPUT`
+for discovery. Its final two optional arguments are the reviewed catalog file
+and uppercase digest from the clean launcher checkout. Apply and rollback
+are limited to a marked isolated copy separate from the registered game.
+Never point these operations at an active profile. The lab is excluded from
+the player-facing update path.

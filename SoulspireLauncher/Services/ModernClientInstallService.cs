@@ -408,7 +408,6 @@ public sealed class ModernClientInstallService
         if (Directory.Exists(srcVanaCoreAddon))
         {
             var destVanaCoreAddon = Path.Combine(compatDir, "addons", "vanacore", "soulspire_core");
-            copied += CopyDirectoryContents(srcVanaCoreAddon, destVanaCoreAddon, preserveExistingSettings: true);
 
             var destDataDir = Path.Combine(destVanaCoreAddon, "data");
             Directory.CreateDirectory(destDataDir);
@@ -423,6 +422,8 @@ public sealed class ModernClientInstallService
                 File.Copy(srcIdentities, Path.Combine(destDataDir, "soul-identities.json"), overwrite: true);
                 copied++;
             }
+            // Native files take precedence over legacy fallback data and artwork.
+            copied += CopyDirectoryContents(srcVanaCoreAddon, destVanaCoreAddon, preserveExistingSettings: true);
         }
 
         // 3. Copy SoulspireXI Pivot DAT overlays into compat\pivot\
@@ -470,7 +471,6 @@ public sealed class ModernClientInstallService
         if (Directory.Exists(srcVanaCoreAddon))
         {
             var destVanaCoreAddon = Path.Combine(nativeDir, "addons", "vanacore", "soulspire_core");
-            copied += CopyDirectoryContents(srcVanaCoreAddon, destVanaCoreAddon, preserveExistingSettings: true);
 
             var destDataDir = Path.Combine(destVanaCoreAddon, "data");
             Directory.CreateDirectory(destDataDir);
@@ -483,6 +483,15 @@ public sealed class ModernClientInstallService
             if (File.Exists(srcIdentities))
             {
                 File.Copy(srcIdentities, Path.Combine(destDataDir, "soul-identities.json"), overwrite: true);
+                copied++;
+            }
+
+            foreach (var name in new[] { "soul-identities.json", "soul-weapon-config.json" })
+            {
+                var nativeSource = Path.Combine(srcVanaCoreAddon, "data", name);
+                if (!File.Exists(nativeSource)) continue;
+                Directory.CreateDirectory(Path.Combine(nativeDir, "data"));
+                File.Copy(nativeSource, Path.Combine(nativeDir, "data", name), overwrite: true);
                 copied++;
             }
 
@@ -501,6 +510,8 @@ public sealed class ModernClientInstallService
                     copied += CopyDirectoryContents(srcArt, Path.Combine(destAssets, destSub));
                 }
             }
+            // Native files take precedence over legacy fallback data and artwork.
+            copied += CopyDirectoryContents(srcVanaCoreAddon, destVanaCoreAddon, preserveExistingSettings: true);
         }
 
         // 3. Pivot DAT overlays (mandatory base soulspirexi + protected COR flintlock-akimbo-compact)

@@ -114,6 +114,9 @@ internal sealed class NativeSync(string profile, LauncherSettings settings, Http
                 if (p == "data/soul-identities.json") yield return Core + p;
                 break;
             case "addon":
+                if (p is "vanacore/soulspire_core/data/soul-identities.json" or
+                    "vanacore/soulspire_core/data/soul-weapon-config.json")
+                    yield return p["vanacore/soulspire_core/".Length..];
                 if (p.StartsWith("vanacore/soulspire_core/") || p.StartsWith("vanacore/vanastore/"))
                     yield return "addons/" + p;
                 foreach (var (from, to) in new[]{
@@ -126,19 +129,43 @@ internal sealed class NativeSync(string profile, LauncherSettings settings, Http
         }
     }
 
+    internal static Dictionary<string, ManifestFileEntry> ResolveFiles(IEnumerable<ManifestFileEntry> entries)
+    {
+        // Legacy data is a fallback only, regardless of manifest order.
+        var files = new Dictionary<string, ManifestFileEntry>(StringComparer.OrdinalIgnoreCase);
+        foreach (var entry in entries)
+        {
+            bool native = entry.Category == "addon" && entry.TargetPath.StartsWith("vanacore/soulspire_core/", StringComparison.Ordinal);
+            foreach (var dest in Destinations(entry))
+            {
+                if (native) files[dest] = entry;
+                else files.TryAdd(dest, entry);
+            }
+        }
+        return files;
+    }
+
     public string ExecutableHash { get; private set; } = "";
     record Inventory(string Package, Dictionary<string, string> Files);
+    Dictionary<string,string> runtimeFiles = new();
     readonly Dictionary<string, string> changes = new(StringComparer.OrdinalIgnoreCase);
-    async Task<int> Runtime(ManifestModernClientPackage pkg, bool verify)
+    internal async Task<int> Runtime(ManifestModernClientPackage pkg, bool verify)
     {
         using var resource = Resource("runtime.json");
         var inventory = JsonSerializer.Deserialize<Inventory>(resource, new JsonSerializerOptions(JsonSerializerDefaults.Web))!;
         if (!pkg.PackageSha256.Equals(inventory.Package, StringComparison.OrdinalIgnoreCase))
         {
             // New package inventories come only from a verified archive.
-            var cached = Safe(cache, "downloads/" + pkg.PackageSha256.ToLowerInvariant());
-            if (verify && !Match(cached, pkg.PackageSha256)) return 1;
-            var archiveFile = await Fetch(pkg.PackageUrl, pkg.PackageSha256, pkg.PackageSize);
+            var archiveFile = Safe(cache, "downloads/" + pkg.PackageSha256.ToLowerInvariant());
+            if (verify)
+            {
+                if (!Match(archiveFile, pkg.PackageSha256))
+                    throw new IOException("Runtime inventory unavailable. Run Sync / Repair before verifying this update.");
+            }
+            else
+            {
+                archiveFile = await Fetch(pkg.PackageUrl, pkg.PackageSha256, pkg.PackageSize);
+            }
             using var verified = ZipFile.OpenRead(archiveFile);
             var files = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
             long expanded = 0;
@@ -160,6 +187,7 @@ internal sealed class NativeSync(string profile, LauncherSettings settings, Http
                 throw new InvalidDataException("Incomplete VanaCore runtime.");
             inventory = new(pkg.PackageSha256, files);
         }
+        runtimeFiles = inventory.Files;
         ExecutableHash = inventory.Files["VanaCore.exe"];
         var missing = inventory.Files.Where(p => !Match(Safe(profile, p.Key), p.Value)).ToArray();
         if (verify || missing.Length == 0) return missing.Length;
@@ -182,12 +210,10 @@ internal sealed class NativeSync(string profile, LauncherSettings settings, Http
         Safe(profile, ".launcher3/sync.lock");
         Directory.CreateDirectory(cache);
         using var gate = File.Open(Path.Combine(cache, "sync.lock"), FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None);
+        using var transaction = new RetailTransaction(profile,native:true);
         Report("Verifying VanaCore", true);
         int pending = await Runtime(pkg, verify);
-        var files = new Dictionary<string, ManifestFileEntry>(StringComparer.OrdinalIgnoreCase);
-        foreach (var entry in ManifestUpdateService.EnumerateActiveFiles(manifest, settings))
-            foreach (var dest in Destinations(entry))
-                files[dest] = entry;
+        var files = ResolveFiles(ManifestUpdateService.EnumerateActiveFiles(manifest, settings));
         if (!files.ContainsKey(Core + "soulspire_core.lua") || !files.Values.Any(VanaStoreBundle.IsPolicy))
             throw new InvalidDataException("Missing protected addon or store policy.");
         total = files.Count;
@@ -252,7 +278,12 @@ internal sealed class NativeSync(string profile, LauncherSettings settings, Http
                         File.WriteAllText(stagedState, JsonSerializer.Serialize(state));
                         changes[ModernClientInstallService.StateFileName] = stagedState;
                     }
-                    Commit();
+                    Commit(transaction, () =>
+                    {
+                        if (runtimeFiles.Any(p=>!Match(Safe(profile,p.Key),p.Value)) ||
+                            files.Any(p=>!p.Key.StartsWith(Store) && !Match(Safe(profile,p.Key),p.Value.Sha256)))
+                            throw new IOException("Compatibility update failed verification.");
+                    });
                     // Only discard our own duplicate staged files after a successful commit.
                     foreach (var (rel, entry) in files)
                     {
@@ -277,38 +308,21 @@ internal sealed class NativeSync(string profile, LauncherSettings settings, Http
         catch (UnauthorizedAccessException) { }
     }
 
-    void Commit()
+    void Commit(RetailTransaction transaction, Action validate)
     {
-        var history = "previous/" + Guid.NewGuid().ToString("N");
-        var applied = new Stack<(string path, string? backup)>();
-        try
+        if (changes.Count == 0) { validate(); return; }
+        long space = changes.Values.Sum(path => new FileInfo(path).Length) + (64L << 20);
+        if (new DriveInfo(profile).AvailableFreeSpace < space)
+            throw new IOException("Free disk space to apply the compatibility update.");
+        Report("Applying compatibility update", true);
+        foreach (var (name, source) in changes)
         {
-            foreach (var (rel, source) in changes)
-            {
-                var path = Safe(profile, rel);
-                var backup = Safe(cache, history + "/" + rel);
-                Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-                Directory.CreateDirectory(Path.GetDirectoryName(backup)!);
-                var temp = backup + ".new";
-                File.Copy(source, temp);
-                if (File.Exists(path))
-                {
-                    File.Replace(temp, path, backup);
-                    applied.Push((path, backup));
-                }
-                else
-                {
-                    File.Move(temp, path);
-                    applied.Push((path, null));
-                }
-            }
+            var stage = transaction.Stage(name);
+            var digest = Hash(source);
+            File.Copy(source, stage, true);
+            if (!Match(stage, digest)) throw new IOException("Compatibility package changed.");
         }
-        catch
-        {
-            while (applied.TryPop(out var pair))
-                if (pair.backup == null) File.Delete(pair.path); else File.Move(pair.backup, pair.path, true);
-            throw;
-        }
+        transaction.Commit(changes.Keys.ToArray(),validate:validate);
     }
 
     // Same fingerprint as scripts/build_flintlock_models.py. Unchanged installations

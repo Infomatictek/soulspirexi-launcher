@@ -18,6 +18,18 @@ internal static class Worker
     internal static void Checkpoint() => Ready.Wait(Token);
     internal static void Send(object value) => Console.WriteLine(JsonSerializer.Serialize(value, Json));
 
+    internal static async Task<LauncherManifest> ApprovedManifest(LauncherSelfUpdateService updater)
+    {
+        var approval = await ReleaseApproval.FetchAsync(Http, "testing", updater.TrustedPublicKeyPem, Token)
+            ?? throw new InvalidDataException("Missing signed channel approval.");
+        var bytes = await Http.GetByteArrayAsync("https://downloads.soulspirexi.com/channels/testing/manifest.json", Token);
+        var m = JsonSerializer.Deserialize<LauncherManifest>(bytes, Json)!;
+        approval.RequireManifest(m, Convert.ToHexString(SHA256.HashData(bytes)), LauncherSelfUpdateService.GetCurrentInformationalVersion());
+        if (!ManifestUpdateService.ValidateManifestForChannel(m, UpdateChannel.Testing, out var reason))
+            throw new InvalidDataException(reason);
+        return m;
+    }
+
     public static int Main(string[] args)
     {
         if (args is ["--register-retail", var region, var game, var pol])
@@ -71,6 +83,18 @@ internal static class Worker
         string? retail = r.Action == "retail" ? r.Options.GetProperty("operation").GetString() : null;
         bool useRetail = retail == "use";
         bool saveAccount = retail == "account";
+        if (retail=="restore")
+        {
+            var region = r.Options.GetProperty("region").GetString()!;
+            var state = RetailInstall.Scan(region,"","");
+            if (!state.Registered || !SettingsService.PathsEqual(state.GamePath,r.Options.GetProperty("gamePath").GetString()!))
+                throw new IOException("Check the registered folders before repairing.");
+            RetailInstall.RequireIdle();
+            using var tx = new RetailTransaction(state.GamePath);
+            tx.Rollback();
+            RetailPatcher.Enabled(r.Home, region, state, false);
+            return new { message = "Previous game files restored. Automatic patching paused." };
+        }
         if (retail=="autopatch")
         {
             var region=r.Options.GetProperty("region").GetString()!;
@@ -80,7 +104,7 @@ internal static class Worker
                 throw new IOException("Check the registered folders before updating.");
             bool? enable=r.Options.TryGetProperty("enable",out var pref)?pref.GetBoolean():null;
             if(!RetailPatcher.Enabled(r.Home,region,registered,enable)) return new { skipped=true };
-            try { return await RetailPatcher.Apply(region,registered); }
+            try { return await RetailPatcher.Apply(region,registered, () => ApprovedManifest(new LauncherSelfUpdateService())); }
             catch(UnauthorizedAccessException)
             {
                 throw new IOException("Windows blocked a write to the game folder. Use PlayOnline under FFXI setup or select a writable installation.");
@@ -222,13 +246,7 @@ internal static class Worker
         }
         if (s.UpdateChannel != UpdateChannel.Testing)
             throw new InvalidOperationException("Stable has no signed native VanaCore package. Select Testing in Settings or use your previous launcher.");
-        var approval = await ReleaseApproval.FetchAsync(Http, "testing", updater.TrustedPublicKeyPem, Token)
-            ?? throw new InvalidDataException("Missing signed channel approval.");
-        var bytes = await Http.GetByteArrayAsync("https://downloads.soulspirexi.com/channels/testing/manifest.json", Token);
-        var m = JsonSerializer.Deserialize<LauncherManifest>(bytes, Json)!;
-        approval.RequireManifest(m, Convert.ToHexString(SHA256.HashData(bytes)), LauncherSelfUpdateService.GetCurrentInformationalVersion());
-        if (!ManifestUpdateService.ValidateManifestForChannel(m, s.UpdateChannel, out var reason))
-            throw new InvalidDataException(reason);
+        var m = await ApprovedManifest(updater);
         if (ModernClientConfigGenerator.ResolveEngineForLaunch(s, m) != ModernNative || m.ModernClient?.Native is not { } pkg)
             throw new InvalidDataException("Native VanaCore is unavailable on this channel.");
         var plan = StagingRelayService.ResolveConnectionPlan(s, m);
@@ -242,14 +260,31 @@ internal static class Worker
             throw new InvalidOperationException("Use the previous launcher for custom or staging connections, or select Production in Settings.");
         if (System.Diagnostics.Process.GetProcessesByName("VanaCore").Length > 0 && r.Action != "verify")
             throw new IOException("Close VanaCore before updating this installation.");
-        if(r.Action=="play" && RetailPatcher.Pending(RetailInstall.Scan(s.Language,s.FfxiPath,"")))
-            throw new IOException("Reopen FFXI setup to restore the interrupted retail patch before playing.");
+        RetailCompatibility? compatibility = null;
+        if (r.Action == "play")
+        {
+            Send(new { progress = "Checking game compatibility" });
+            var state = RetailInstall.Scan(s.Language,s.FfxiPath,"");
+            foreach (var path in new[]{s.FfxiPath,state.PolPath})
+                if (RetailTransaction.Pending(path))
+                {
+                    RetailInstall.RequireIdle();
+                    Send(new { progress = "Repairing installation" });
+                    using var recovery = new RetailTransaction(path);
+                }
+            compatibility = RetailCompatibility.Select(m,s.Language,RetailVersions.Installed(s.Language,s.FfxiPath,false));
+            Send(new { progress = "Verifying game files" });
+            compatibility.Verify(s.FfxiPath);
+        }
         var sync = new NativeSync(profile, s, Http);
         if (r.Action == "play" && !File.Exists(Path.Combine(s.FfxiPath, "FTABLE.DAT")))
             throw new IOException("Select the installed FINAL FANTASY XI folder in Settings.");
         var result = await sync.Apply(m, pkg, r.Action == "verify");
         if (r.Action != "play") return new { message = result };
         if (pkg.IndependentFlintlockModels) await sync.Models();
+        compatibility!.Verify(s.FfxiPath);
+        compatibility.VerifyIdentity(profile);
+        Send(new { progress = "Ready to play" });
         var ini = NativeConfig.Write(profile, s, plan.BootServerHost, diag.DetectedPolPath);
         var protectedPassword = string.IsNullOrEmpty(r.Password)
             ? (s.RememberPassword ? s.EncryptedPasswordBase64 : "")
