@@ -9691,8 +9691,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/arcane_torrent.lua",
       "targetPath": "vanacore/soulspire_core/core/arcane_torrent.lua",
-      "sha256": "2e4cd6a626ca9f2aa9569b313662a54b82fc0635da139c56ff0a589b858ede0a",
-      "size": 14771
+      "sha256": "321a984012be82a7d1904d6836bccb3b921848c18a9af56a21d7ba54d9957e11",
+      "size": 16309
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/spell_names.lua",
+      "targetPath": "vanacore/soulspire_core/core/spell_names.lua",
+      "sha256": "527ca88d351e7d807067054fb58249f07209fef02d0e3045d46926d8cebe7880",
+      "size": 6384
     },
     {
       "category": "addon",
@@ -10097,8 +10104,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulspire_core.lua",
       "targetPath": "vanacore/soulspire_core/soulspire_core.lua",
-      "sha256": "980b0ad1dacb1ee5cfaafca21a68e1e8f20b4d5c1ae18e4a12c6546e80ab6b6c",
-      "size": 45407
+      "sha256": "f1cb42949b5aa53dd3d448cd57a62f2bd0d28fc149cf882857c7db8c3e4addaa",
+      "size": 45527
     },
     {
       "category": "addon",

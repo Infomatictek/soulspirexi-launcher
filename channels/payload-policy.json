@@ -422,6 +422,12 @@
       "promoteToBaseOnStableRelease": true,
       "reason": "Warrior native menu/ability DATs and compiled action tables for Testing .51/.52 (frozen out of Stable 2.1.0)."
     },
+    "addons/vanacore/soulspire_core/core/spell_names.lua": {
+      "kind": "testing_only",
+      "category": "soul_spell_names",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Use the active spell and Soul Echo menu names in macros and local cast messages."
+    },
     "addons/vanacore/soulspire_core/core/arcane_torrent.lua": {
       "kind": "testing_only",
       "category": "channeler_torrent",

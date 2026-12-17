@@ -63,11 +63,11 @@ function M.receive(data,size,now)
         unpose(c)
         c.beat,c.opening=nil,false
     elseif c.state==2 then
-        c.started,c.attempted,c.opening=now,false,false
+        c.started,c.checkAt,c.attempts,c.opening=now,now,0,false
     end
     local advance=(ticks-c.ticks)%65536
     if state==1 and advance>0 and advance<32768 then c.beat=now end
-    c.state,c.seen,c.ticks=state,now,ticks
+    c.state,c.seen,c.ticks,c.waitForUpdate=state,now,ticks,false
 end
 
 local function finite(n)
@@ -90,57 +90,82 @@ local function resolve(cache,id,now)
     return e
 end
 
--- Forward, height, right for each palm. Elvaan males use a different
--- two-handed hold. Other races blend from the reach into the breathing loop.
+-- Entity race is a model ID (including sex). The controller plays the
+-- caster's own clips. Coordinates are forward, height, right for each
+-- palm in the sustained pose, never the viewer's or the opening pose.
+-- Mean palm centres from the held motion on each model. Both Tarutaru
+-- models share a skeleton. Elvaan M's ms2 puts a hand behind his head.
+local tarutaru={'ms2', .276,.508,.081, .280,.477,-.049}
 local hands={
-    {'ms2', .57,1.28,.11, .52,1.15,-.02},
-    {'ms2', .54,1.30,.09, .52,1.29,-.17},
-    {'ma0', .49,1.59,.03, .48,1.43,-.03},
-    {'ms2', .40,1.32,.11, .54,1.61,-.11},
-    {'ms2', .24,.50,.10, .24,.46,-.07},
-    {'ms2', .24,.50,.10, .24,.46,-.07},
-    {'ms2', .22,1.27,.05, .22,1.28,-.09},
-    {'ms2', 1.23,1.72,.06, 1.05,1.77,-.15},
+    [1]={'ms2', .633,1.320,.073, .581,1.175,.025},   -- Hume M
+    [2]={'ms2', .539,1.353,.069, .534,1.346,-.148},  -- Hume F
+    [3]={'ma0', .522,1.615,-.036, .524,1.453,.033},  -- Elvaan M
+    [4]={'ms2', .459,1.293,.121, .579,1.654,-.115},  -- Elvaan F
+    [5]=tarutaru, [6]=tarutaru,
+    [7]={'ms2', .256,1.315,.060, .253,1.329,-.099},  -- Mithra
+    [8]={'ms2', 1.254,1.789,-.007, 1.052,1.820,-.066}, -- Galka
 }
--- The optional VanaCore library creates an independent, actor-bound controller.
--- If absent, still show the ribbon. Never fall back to posing the viewer.
+
+-- Begin the hold while the intro still owns its tracks, even when the
+-- next background frame is 125ms away. Clip rates are keys per 1/30s.
+local function handoff(motion,now,deadline)
+    if now>=deadline then return true end
+    local rate,speed=motion.rate,motion.speed
+    local margin=1.6
+    if finite(rate) and finite(speed) then margin=max(margin,30*rate*speed*.18) end
+    return motion.frame>=motion.frames-1-margin
+end
+
+-- Never drive a replacement actor or a costume. After moving, wait for
+-- the same caster to settle before resuming the hold without a new reach.
+local function settle(c,me,now)
+    if c.controller then unpose(c) end
+    c.originX,c.originY,c.originZ=me.x,me.y,me.z
+    c.opening,c.attempts,c.checkAt=false,0,now+.5
+end
+
 local function advancePose(c,me,now)
-    if not c.attempted then
-        c.attempted=true
-        if not hands[me.race] or not finite(me.heading) then return end
+    if c.slot and (me.race~=c.race or me.index~=c.slot) then return unpose(c) end
+    if not hands[me.race] or not finite(me.heading) then return unpose(c) end
+    if c.originX and (me.x-c.originX)^2+(me.y-c.originY)^2+(me.z-c.originZ)^2>.01 then
+        return settle(c,me,now)
+    end
+    if now<c.checkAt or c.waitForUpdate then return end
+    if not c.controller then
         if poseLib==nil then
             local ok,value=pcall(require,'soulspire_pose')
             poseLib=ok and value or false
         end
-        if not poseLib then return end
-        local a=poseLib.new(c.id,me.index,me.race)
-        if not a then return end
-        c.controller=a
-        if not a.ready() or a.active() then return unpose(c) end
+        if not poseLib or (c.attempts or 0)>=5 then return end
+        -- A model can be partially loaded, or a prior hold may still
+        -- be fading. Limit retries and never stop another actor's track.
+        c.attempts,c.checkAt=(c.attempts or 0)+1,now+.2
+        c.race,c.slot,c.hold=me.race,me.index,hands[me.race][1]
+        c.originX,c.originY,c.originZ=me.x,me.y,me.z
+        local a=poseLib.new(c.id,c.slot,c.race)
+        if not a or not a.ready() or a.active() then return end
         local clips={}
         for _,row in ipairs(a.clips()) do clips[row[1]]=row[3] end
-        c.race,c.slot,c.hold=me.race,me.index,hands[me.race][1]
-        if not clips[c.hold] then return unpose(c) end
-        c.intro=c.opening and now-c.started<.25 and c.hold=='ms2' and clips.ms1 and clips.ms1>=10
+        if not clips[c.hold] then return end
+        c.controller=a
+        c.intro=c.opening and not c.drawn and now-c.started<.25 and c.hold=='ms2'
+            and clips.ms1 and clips.ms1>=10
         c.stem=c.intro and 'ms1' or c.hold
         local speed=c.intro and (clips.ms1<=15 and 1.05 or 2.05) or 1
         if not a.play(c.stem,not c.intro,speed) then return unpose(c) end
-        c.posed,c.checkAt,c.changeAt=true,now+.18,now+.84
-        c.originX,c.originY,c.originZ=me.x,me.y,me.z
-        if c.intro then c.started=now+.84 end
+        c.posed,c.checkAt,c.changeAt=true,now+.05,now+.84
         return
     end
-    if not c.controller then return end
-    if me.race~=c.race or me.index~=c.slot or not finite(me.heading)
-        or (me.x-c.originX)^2+(me.y-c.originY)^2+(me.z-c.originZ)^2>.01 then
-        return unpose(c)
-    end
-    if now<c.checkAt then return end
     local a=c.controller
     if not a.loaded() then return unpose(c) end
     local motion=a.now()
-    if not motion or motion.stem~=c.stem then return unpose(c) end
-    if c.intro and (now>=c.changeAt or motion.frame>=motion.frames-1.6) then
+    if not motion or motion.stem~=c.stem then
+        -- A normal attack can interrupt the loop. Require another server
+        -- update before attempting to take a new track after that action.
+        c.waitForUpdate=true
+        return settle(c,me,now)
+    end
+    if c.intro and handoff(motion,now,c.changeAt) then
         c.stem,c.intro,c.checkAt,c.started=c.hold,false,now+.18,now
         if not a.play(c.stem,true,1) then unpose(c) end
     else
@@ -176,6 +201,13 @@ local function endpoints(c,a,b)
     -- the nameplate. Preserve some near-side contact on very large mobs.
     local r=min(3.5,max(.30,b.hitbox_size or 1))
     local edge=min(r*.14,len*.12)/len
+    -- A Galka's reach can extend past the centre of a close target.
+    -- Move contact inside its hitbox rather than drawing backwards.
+    if c.posed then
+        local reach=((ax-a.x)*x+(ay-a.y)*y)/len
+        edge=min(edge,len-reach-.15)
+        if edge < -r then return end
+    end
     local h=min(2.20,max(.28,.63*r))
     return ax,ay,az,b.x-x*edge,b.y-y*edge,b.z-h
 end
@@ -328,9 +360,10 @@ end
 local function settings(now)
     if now<nextSettings then return end
     nextSettings=now+.5
+    -- The ribbon is an ImGui draw, independent of scene post-processing.
     local g=vana.graphics and vana.graphics.info and vana.graphics.info()
     gain=0
-    if not g or not g.active or not g.effects or (g.running~='d3d11' and g.running~='d3d12') then return end
+    if not g or not g.active or (g.running~='d3d11' and g.running~='d3d12') then return end
     local cfg=vana.config
     local opacity=cfg and cfg.get and cfg.get('graphics','soulspire.torrent','1')
     gain=max(0,min(1,tonumber(opacity) or 1))
@@ -339,7 +372,7 @@ end
 local function render(c,now,viewer,cameraBusy)
     if gain<=0 then
         unpose(c)
-        c.attempted=false
+        c.attempts=0
         return
     end
     local a,b=resolve(c.source,c.id,now),resolve(c.dest,c.target,now)
@@ -347,16 +380,14 @@ local function render(c,now,viewer,cameraBusy)
         if c.controller then unpose(c) end
         return
     end
-    -- A game action or movement owns the animation until a new channel.
-    -- The link itself remains server-driven even when the pose yields.
-    if cameraBusy or (a.status~=0 and a.status~=1) then
-        if c.controller then unpose(c) end
+    if cameraBusy or (a.status~=0 and a.status~=1) or (a.costume_id or 0)~=0 then
+        settle(c,a,now)
     elseif not pcall(advancePose,c,a,now) then
         unpose(c)
     end
-    if now<=c.started then return end
+    if c.intro or now<=c.started then return end
     local detail=(viewer==c.id or count<=4) and 54 or count<=12 and 22 or 12
-    ribbon(c,a,b,now-c.started,c.beat and now-c.beat or 99,detail,gain)
+    if ribbon(c,a,b,now-c.started,c.beat and now-c.beat or 99,detail,gain) then c.drawn=true end
 end
 
 function M.present(now)

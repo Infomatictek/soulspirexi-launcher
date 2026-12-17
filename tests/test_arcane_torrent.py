@@ -55,7 +55,7 @@ local function controller(id,slot,race)
     function c.loaded() return c.ready() end
     function c.clips()
         local clips={{'ms2',12,40},{'ma0',15,40}}
-        if intro then table.insert(clips,{'ms1',11,14}) end
+        if intro then table.insert(clips,{'ms1',11,race==2 and 13 or 31}) end
         return noclips and {} or clips
     end
     function c.active() return not closed and poses[id]~=nil end
@@ -63,7 +63,8 @@ local function controller(id,slot,race)
         assert(not closed and (stem=='ms1' or stem=='ms2' or stem=='ma0'))
         if refuse then return false end
         plays=plays+1
-        poses[id]={stem=stem,loop=loop,frame=0,frames=stem=='ms1' and 14 or 40}
+        poses[id]={stem=stem,loop=loop,frame=0,speed=speed,rate=race==2 and .4 or .5,
+                   frames=stem=='ms1' and (race==2 and 13 or 31) or 40}
         return true
     end
     function c.now() return poses[id] end
@@ -84,12 +85,13 @@ vana={
     },
     camera={state=function() return {on=free} end},
     config={get=function() return opacity or '1' end},
-    graphics={info=function() return {active=true,effects=true,running=render} end},
+    graphics={info=function() return {active=true,effects=not low_load,running=render} end},
     ui={screen=function() return 1920,1080 end},
     time={clock=function() return now end},
     imgui={GetBackgroundDrawList=function() return dl end},
     world={
         to_screen=function(x,y,z)
+            if projections then table.insert(projections,{x,y,z}) end
             if no_camera then return nil end
             return 250+x*80,720+(z-y)*80,10
         end,
@@ -149,6 +151,148 @@ class ArcaneTorrentTests(unittest.TestCase):
         self.receive(1.5, snapshot(2, ticks=1))
         self.assertTrue(self.show(1.8))
         self.assertEqual(self.g.plays, 2)
+        self.g.me.x += .5
+        self.show(1.9)
+        self.show(2.2)
+        self.assertIsNone(self.g.poses[ME])
+        self.show(2.5)
+        self.assertEqual(self.g.poses[ME].stem, "ms2")
+        self.assertTrue(self.g.poses[ME].loop)
+
+    def test_action_yields_until_next_snapshot_and_costumes_never_pose(self):
+        self.g.me.race, self.g.me.status = 8, 1
+        self.receive(0, snapshot(1))
+        self.show(.1)
+        self.g.poses[ME] = None
+        self.show(.4)
+        self.show(1.1)
+        self.assertIsNone(self.g.poses[ME])
+        self.receive(1.2, snapshot(2, ticks=1))
+        self.show(1.3)
+        self.assertEqual(self.g.poses[ME].stem, 'ms2')
+        self.g.me.costume_id = 123
+        self.show(1.4)
+        self.show(2.7)
+        self.assertIsNone(self.g.poses[ME])
+
+    def test_fading_track_or_missing_clips_on_resume(self):
+        for race, hold in ((3,'ma0'), (8,'ms2')):
+            for flag in ('refuse','noclips'):
+                self.fx.reset()
+                self.g.me.race = race
+                self.receive(0, snapshot(1))
+                self.show(.1)
+                self.receive(.5, snapshot(2, phase=2))
+                self.assertIsNone(self.g.poses[ME])
+                self.g[flag] = True
+                self.receive(.6, snapshot(3))
+                self.show(.7)
+                self.assertIsNone(self.g.poses[ME])
+                self.g[flag] = False
+                self.show(1)
+                self.assertEqual(self.g.poses[ME].stem, hold)
+
+    def test_late_model_never_rewinds_to_reach_or_projects_backwards(self):
+        self.g.me.race, self.g.intro = 0, True
+        self.receive(0, snapshot(1))
+        self.assertTrue(self.show(.05))
+        self.g.me.race = 8
+        self.assertTrue(self.show(.15))
+        self.assertEqual(self.g.poses[ME].stem, 'ms2')
+        self.g.mob.x, self.g.mob.y = .8, 0
+        self.g.projections = self.lua.table()
+        self.show(.35)
+        self.assertGreater(self.g.projections[2][1], self.g.projections[1][1])
+
+    def test_model_pose_and_palm_origin_for_caster_and_observer(self):
+        self.g.render, self.g.low_load = "d3d11", True
+        # Expected midpoint between the model's right and left palms, in
+        # forward/height/right. Tarutaru male and female share motion data.
+        expected = {
+            1: ("ms2", .607, 1.2475, .049),
+            2: ("ms2", .5365, 1.3495, -.0395),
+            3: ("ma0", .523, 1.534, -.0015),
+            4: ("ms2", .519, 1.4735, .003),
+            5: ("ms2", .278, .4925, .016),
+            6: ("ms2", .278, .4925, .016),
+            7: ("ms2", .2545, 1.322, -.0195),
+            8: ("ms2", 1.153, 1.8045, -.0365),
+        }
+        for actor, entity in ((ME, self.g.me), (ALLY, self.g.ally)):
+            for model, (hold, forward, height, right) in expected.items():
+                with self.subTest(model=model, actor=actor):
+                    self.fx.reset()
+                    entity.race, entity.heading = model, 0
+                    self.g.intro = True
+                    self.receive(0, snapshot(1, caster=actor))
+                    self.show(.01)
+                    if hold == 'ms2':
+                        self.assertEqual(self.g.poses[actor].stem, 'ms1')
+                        self.show(.90)
+                    self.assertEqual(self.g.poses[actor].stem, hold)
+                    self.assertTrue(self.g.poses[actor].loop)
+                    self.g.projections = self.lua.table()
+                    self.assertTrue(self.show(1.2))
+                    origin = self.g.projections[1]
+                    self.assertAlmostEqual(origin[1], entity.x + forward)
+                    self.assertAlmostEqual(origin[2], entity.y - right)
+                    self.assertAlmostEqual(origin[3], entity.z - height)
+                    self.assertIsNone(self.g.poses[ALLY if actor == ME else ME])
+                    self.receive(1.3, snapshot(2, caster=actor, phase=0, target=0))
+                    self.assertIsNone(self.g.poses[actor])
+
+    def test_reach_hands_off_before_expiry_on_slow_background_frame(self):
+        for model in (1, 2):
+            self.fx.reset()
+            self.g.me.race, self.g.intro = model, True
+            self.receive(0, snapshot(1))
+            self.show(.01)
+            pose = self.g.poses[ME]
+            pose.frame = pose.frames - 1 - .12 * 30 * pose.rate * pose.speed
+            self.show(.83)  # the next 8 FPS frame would miss the one-shot
+            self.assertEqual(self.g.poses[ME].stem, 'ms2')
+
+    def test_delayed_actor_model_and_non_pc_model(self):
+        self.g.me.race = 0
+        self.receive(0, snapshot(7))
+        self.show(.01)
+        self.assertEqual(self.g.plays, 0)
+        self.g.me.race, self.g.busy = 8, True
+        self.show(.2)
+        self.assertEqual(self.g.plays, 0)
+        self.g.busy = False
+        self.show(.4)
+        self.assertIsNotNone(self.g.poses[ME])
+        self.g.me.race = 2
+        self.show(.5)
+        self.assertIsNone(self.g.poses[ME])
+        self.assertEqual(self.g.plays, 1)
+
+    def test_manual_preview_has_an_isolated_target_and_releases_the_actor(self):
+        self.g.addon = self.lua.table(path=str(MODULE.parent.parent))
+        self.lua.execute("""
+            handlers, messages = {}, {}
+            vana.events={on=function(name,f) handlers[name]=f end}
+            vana.log=function(s) table.insert(messages,s) end
+        """)
+        self.lua.execute((ROOT / 'tests/qa_torrent_preview.lua').read_bytes())
+        self.assertTrue(self.g.handlers.command(self.lua.table(command='/qatorrent')))
+        self.g.quads = self.g.rings = 0
+        for t in (.01, 1.5, 2, 3.5, 4, 5.5):
+            self.g.now = t
+            self.g.handlers.present()
+        self.assertGreater(self.g.quads, 0)
+        self.assertIn('motion ms2', self.g.messages[4])
+        self.assertIsNone(self.g.vana.game.entity(65534))
+        for _ in range(2):
+            self.assertTrue(self.g.handlers.command(self.lua.table(command=' /QATORRENT ')))
+            self.g.handlers.present()
+            self.g.now += 1.4
+            self.g.handlers.present()
+            self.assertIn('tick 0 motion ms2', self.g.messages[len(self.g.messages)])
+        self.g.now += 6.1
+        self.g.handlers.present()
+        self.assertIsNone(self.g.poses[ME])
 
     def test_contact_ripples_are_paid_tick_driven(self):
         self.receive(0, snapshot(1, ticks=65535))
