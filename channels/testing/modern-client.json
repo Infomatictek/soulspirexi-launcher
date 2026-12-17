@@ -42,8 +42,8 @@
     "packageSize": 96555151,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "VanaCore v0.9.57-soulspire-native.40 Modern Native profile (zero-Ashita) with integrated Arcane Torrent SSAT + actor-bound soulspire_pose.lua, Goetist Arcane Resolve cast/descriptions, Channeler Living Conduit [SSCHN] HUD/descriptions, and actor-scoped Soul spell names.",
+    "notes": "Arcane Torrent now tracks the palms of all eight character models and resumes after movement. Use Soul Echo and Soul spell names from the Magic menu in /ma and /magic macros. Your English casting messages now show those names too. Existing retail spell macros still work.",
     "independentFlintlockModels": true
   },
-  "manifestVersion": "2.2.3-testing.58"
+  "manifestVersion": "2.2.3-testing.59"
 }
