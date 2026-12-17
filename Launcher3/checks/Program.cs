@@ -12,6 +12,8 @@ var temp = Directory.CreateTempSubdirectory("Soulspire-Checks-");
 try
 {
     var root = temp.FullName;
+    NativeDataChecks.Run(root);
+    if (args is ["--native-data-checks"]) return;
     if (args is ["--retail-replay",var previous,var current]) { await RetailLab.Replay(root,previous,current); return; }
     if (args is ["--retail-lab",var action,var region,var game,var output]) { await RetailLab.Run(action,region,game,output); return; }
     if (args is ["--retail-lab",var mode,var market,var isolated,var report,var catalogs,var sha])

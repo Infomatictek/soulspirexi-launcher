@@ -470,7 +470,7 @@ public sealed class ModernClientInstallService
         if (Directory.Exists(srcVanaCoreAddon))
         {
             var destVanaCoreAddon = Path.Combine(nativeDir, "addons", "vanacore", "soulspire_core");
-            copied += CopyDirectoryContents(srcVanaCoreAddon, destVanaCoreAddon, preserveExistingSettings: true);
+
 
             var destDataDir = Path.Combine(destVanaCoreAddon, "data");
             Directory.CreateDirectory(destDataDir);
@@ -483,6 +483,17 @@ public sealed class ModernClientInstallService
             if (File.Exists(srcIdentities))
             {
                 File.Copy(srcIdentities, Path.Combine(destDataDir, "soul-identities.json"), overwrite: true);
+                copied++;
+            }
+
+            // Apply native files last so legacy data only fills gaps.
+            copied += CopyDirectoryContents(srcVanaCoreAddon, destVanaCoreAddon, preserveExistingSettings: true);
+            foreach (var name in new[] { "soul-identities.json", "soul-weapon-config.json" })
+            {
+                var nativeSource = Path.Combine(srcVanaCoreAddon, "data", name);
+                if (!File.Exists(nativeSource)) continue;
+                Directory.CreateDirectory(Path.Combine(nativeDir, "data"));
+                File.Copy(nativeSource, Path.Combine(nativeDir, "data", name), overwrite: true);
                 copied++;
             }
 

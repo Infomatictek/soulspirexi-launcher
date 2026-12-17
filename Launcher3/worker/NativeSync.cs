@@ -114,6 +114,9 @@ internal sealed class NativeSync(string profile, LauncherSettings settings, Http
                 if (p == "data/soul-identities.json") yield return Core + p;
                 break;
             case "addon":
+                if (p is "vanacore/soulspire_core/data/soul-identities.json" or
+                    "vanacore/soulspire_core/data/soul-weapon-config.json")
+                    yield return p["vanacore/soulspire_core/".Length..];
                 if (p.StartsWith("vanacore/soulspire_core/") || p.StartsWith("vanacore/vanastore/"))
                     yield return "addons/" + p;
                 foreach (var (from, to) in new[]{
@@ -124,6 +127,22 @@ internal sealed class NativeSync(string profile, LauncherSettings settings, Http
                     if (p.StartsWith(from)) yield return Core + to + p[from.Length..];
                 break;
         }
+    }
+
+    internal static Dictionary<string, ManifestFileEntry> ResolveFiles(IEnumerable<ManifestFileEntry> entries)
+    {
+        // Legacy data is a fallback only, regardless of manifest order.
+        var files = new Dictionary<string, ManifestFileEntry>(StringComparer.OrdinalIgnoreCase);
+        foreach (var entry in entries)
+        {
+            bool native = entry.Category == "addon" && entry.TargetPath.StartsWith("vanacore/soulspire_core/", StringComparison.Ordinal);
+            foreach (var dest in Destinations(entry))
+            {
+                if (native) files[dest] = entry;
+                else files.TryAdd(dest, entry);
+            }
+        }
+        return files;
     }
 
     public string ExecutableHash { get; private set; } = "";
@@ -137,8 +156,6 @@ internal sealed class NativeSync(string profile, LauncherSettings settings, Http
         if (!pkg.PackageSha256.Equals(inventory.Package, StringComparison.OrdinalIgnoreCase))
         {
             // New package inventories come only from a verified archive.
-            var cached = Safe(cache, "downloads/" + pkg.PackageSha256.ToLowerInvariant());
-            if (verify && !Match(cached, pkg.PackageSha256)) return 1;
             var archiveFile = await Fetch(pkg.PackageUrl, pkg.PackageSha256, pkg.PackageSize);
             using var verified = ZipFile.OpenRead(archiveFile);
             var files = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
@@ -187,10 +204,7 @@ internal sealed class NativeSync(string profile, LauncherSettings settings, Http
         using var transaction = new RetailTransaction(profile,native:true);
         Report("Verifying VanaCore", true);
         int pending = await Runtime(pkg, verify);
-        var files = new Dictionary<string, ManifestFileEntry>(StringComparer.OrdinalIgnoreCase);
-        foreach (var entry in ManifestUpdateService.EnumerateActiveFiles(manifest, settings))
-            foreach (var dest in Destinations(entry))
-                files[dest] = entry;
+        var files = ResolveFiles(ManifestUpdateService.EnumerateActiveFiles(manifest, settings));
         if (!files.ContainsKey(Core + "soulspire_core.lua") || !files.Values.Any(VanaStoreBundle.IsPolicy))
             throw new InvalidDataException("Missing protected addon or store policy.");
         total = files.Count;
