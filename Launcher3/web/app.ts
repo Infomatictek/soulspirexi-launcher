@@ -174,15 +174,12 @@ async function refresh() {
     const data = await request<Data>("refresh");
     text("status", data.summaryText);
     $("refresh").classList.toggle("online", data.isOnline);
-    text("version", "Preview 7 · " + data.manifestVersion);
-    const current = data.tag === "v0.9.57-soulspire-native.36";
-    const summary =
-      "Warriors get new equipment and status icons. Flintlock now displays each hand independently, and Berserker axes move with your character.";
+    text("version", "Preview 8 · " + data.manifestVersion);
     patch = [
       {
         date: "VANACORE  /  " + data.tag,
-        title: current ? "Warrior & Flintlock" : "VanaCore update",
-        body: current ? summary + "\n\n" + data.notes : data.notes,
+        title: "VanaCore update",
+        body: data.notes,
       },
     ];
     stories = data.news;
@@ -211,7 +208,7 @@ async function load(save?: Record<string, unknown>, initial = false) {
   $("prod").hidden = !model.serverTarget;
   $<HTMLInputElement>("prod").querySelector("input")!.checked = false;
   $("rollback").hidden = !model.rollback;
-  text("version", model.updateChannel ? "Testing · Preview 7" : "Stable · Preview 7");
+  text("version", model.updateChannel ? "Testing · Preview 8" : "Stable · Preview 8");
   needsGame = !model.gameInstalled;
   retailManaged = !!model.retailManaged;
   text("play", needsGame ? "SET UP" : "PLAY");
