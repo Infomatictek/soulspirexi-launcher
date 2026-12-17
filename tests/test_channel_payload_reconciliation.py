@@ -135,11 +135,13 @@ class ChannelPayloadReconciliationTests(unittest.TestCase):
 
             vana_core = tmp_path / "testing_1" / "addons" / "vanacore" / "soulspire_core"
             scaling_test = REPO_ROOT / "tests" / "menu_scaling.lua"
+            keyboard_test = REPO_ROOT / "tests" / "menu_keyboard.lua"
             if LuaRuntime is not None:
                 prev_cwd = os.getcwd()
                 try:
                     os.chdir(vana_core)
                     LuaRuntime().execute(f"dofile({str(scaling_test)!r})")
+                    LuaRuntime().execute(f"dofile({str(keyboard_test)!r})")
                     os.chdir(core_dir)
                     for test_path in tests:
                         LuaRuntime().execute(f"dofile({str(test_path.relative_to(core_dir))!r})")
@@ -149,7 +151,7 @@ class ChannelPayloadReconciliationTests(unittest.TestCase):
                 luajit_bin = shutil.which("luajit")
                 if not luajit_bin:
                     self.skipTest("luajit/lupa not installed in this environment")
-                cases = [(vana_core, scaling_test)] + [(core_dir, path.relative_to(core_dir)) for path in tests]
+                cases = [(vana_core, scaling_test), (vana_core, keyboard_test)] + [(core_dir, path.relative_to(core_dir)) for path in tests]
                 for cwd, test_path in cases:
                     proc = subprocess.run(
                         [luajit_bin, str(test_path)],

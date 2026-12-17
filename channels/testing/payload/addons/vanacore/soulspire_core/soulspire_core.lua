@@ -840,12 +840,18 @@ if type(vana) == 'table' and vana.events then
     end)
 
     -- Keyboard navigation while Core Hub is open (respects chat & ImGui text inputs)
-    vana.events.on('key', function(e)
-        if type(e) ~= 'table' or not focus or not focus:is_hub_open() then return false end
+    vana.events.on('key', function(key, lparam, blocked)
+        if not focus or not focus:is_hub_open() then return false end
+        -- Native key events are positional. Also support the table form used by adapters.
+        local event = type(key) == 'table' and key
+        if event then
+            if event.down == false or event.blocked then return false end
+            key, lparam = event.wparam, event.lparam
+        end
+        -- Win32 bit 31 marks release, whether LPARAM arrived signed or unsigned.
+        if blocked or (tonumber(lparam) or 0) % 0x100000000 >= 0x80000000 then return false end
         if is_chat_or_text_active() then return false end
-        local vk = tonumber(e.wparam) or 0
-        local is_down = (e.down == true) or ((tonumber(e.lparam) or 0) >= 0)
-        if not is_down then return false end
+        local vk = tonumber(key) or 0
         local vk_to_action = {
             [0x1B] = 'cancel',      -- VK_ESCAPE
             [0x08] = 'cancel',      -- VK_BACK
@@ -869,7 +875,7 @@ if type(vana) == 'table' and vana.events then
         if act then
             if input then input.last_device = 'keyboard' end
             dispatch_ui_action(act, 'keyboard')
-            e.blocked = true
+            if event then event.blocked = true end
             return true
         end
         return false
