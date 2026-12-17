@@ -141,6 +141,31 @@ internal static class AutoPatchChecks
         }
         try { RetailCompatibility.Select(new(),"US",after); throw new Exception("Unsigned profile accepted"); }
         catch(IOException e) when(e.Message==RetailCompatibility.Hold) { }
+        var bundle = new string('A',64);
+        foreach (var region in new[] { "US", "EU", "JP" })
+        {
+            var targetPins = RetailPins.Find(region,false,after)!;
+            var current = new RetailCompatibility(1,region,after,"dec26",bundle,"test","test",
+                targetPins.Files["FFXiMain.dll"],1,1,1,targetPins,new() {
+                    ["FTABLE.DAT"]=bundle, ["VTABLE.DAT"]=bundle, ["ROM/118/111.DAT"]=bundle });
+            var feed = new SoulspireLauncher.Models.LauncherManifest {
+                Registry=new(){Hash="test"},ModernClient=new(){Native=new(){PackageSha256=bundle}},
+                RetailCompatibility=JsonSerializer.SerializeToElement(new[]{current}) };
+            foreach (var source in new[]{"",before,after})
+                Assert(RetailPatcher.UpdateTarget(feed,region,new(source,after,"different")).Version == after);
+            try { RetailPatcher.UpdateTarget(feed,region,new(after,"30270101_0","different")); throw new Exception("Unknown update"); }
+            catch(IOException) { }
+            try { RetailPatcher.UpdateTarget(feed,region,new("30270101_0",after,"different")); throw new Exception("Downgrade"); }
+            catch(IOException) { }
+            foreach(var unsupported in new[]{before,"30270101_0"})
+            {
+                try { RetailCompatibility.Select(feed,region,unsupported); throw new Exception("Unapproved play"); }
+                catch(IOException) { }
+            }
+            feed.RetailCompatibility=JsonSerializer.SerializeToElement(new[]{current,current with {Version=before}});
+            try { RetailCompatibility.Select(feed,region,before); throw new Exception("Ambiguous gameplay target"); }
+            catch(IOException) { }
+        }
         Console.WriteLine("Quiet setup, patch staging, digests, rollback, restart recovery, version commit and region checks passed.");
     }
 }

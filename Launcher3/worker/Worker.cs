@@ -93,7 +93,7 @@ internal static class Worker
             using var tx = new RetailTransaction(state.GamePath);
             tx.Rollback();
             RetailPatcher.Enabled(r.Home, region, state, false);
-            return new { message = "Previous game files restored. Automatic patching paused." };
+            return new { message = "Files restored for recovery. Automatic updates paused. Update FFXI in setup before playing." };
         }
         if (retail=="autopatch")
         {

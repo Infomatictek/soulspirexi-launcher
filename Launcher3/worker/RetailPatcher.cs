@@ -48,19 +48,29 @@ internal static class RetailPatcher
         Report("sync","Checking game compatibility");
         var manifest = await approved();
         RetailCompatibility next;
-        try { next = RetailCompatibility.Select(manifest,region,pair.Game.Remote); }
+        try { next = UpdateTarget(manifest,region,pair.Game); }
         catch (IOException) when (!string.IsNullOrEmpty(pair.Game.Local))
         {
             RetailCompatibility.Select(manifest,region,pair.Game.Local).Verify(state.GamePath);
             Report("sync",RetailCompatibility.Hold);
             return pair;
         }
-        if (!string.IsNullOrEmpty(pair.Game.Local))
-            RetailCompatibility.Select(manifest,region,pair.Game.Local).Verify(state.GamePath);
+        // An older install is only a source for the patch transaction. Product
+        // verifies the entire signed destination profile before committing it.
+        if (pair.Game.Local == next.Version) next.Verify(state.GamePath);
         Report("sync","Preparing game updates");
         var viewer=await Product(region,true,state.PolPath,pair.Viewer,null);
         var game=await Product(region,false,state.GamePath,pair.Game,next);
         return new(game,viewer);
+    }
+
+    internal static RetailCompatibility UpdateTarget(SoulspireLauncher.Models.LauncherManifest manifest,
+        string region, RetailVersions.Result game)
+    {
+        var target = RetailCompatibility.Select(manifest,region,game.Remote);
+        if (game.Local == null || (game.Local != target.Version && !Newer(target.Version,game.Local,false)))
+            throw new IOException(RetailCompatibility.Hold);
+        return target;
     }
 
     internal static bool Newer(string remote,string local,bool viewer)

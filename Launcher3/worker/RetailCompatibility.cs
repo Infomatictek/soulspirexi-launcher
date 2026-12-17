@@ -18,8 +18,13 @@ internal sealed record RetailCompatibility(int Schema, string Region, string Ver
         if (entries is not { ValueKind: JsonValueKind.Array } || !RetailVersions.Valid(version ?? "", false))
             throw new IOException(Hold);
         var rows = entries.Value.Deserialize<RetailCompatibility[]>(new JsonSerializerOptions(JsonSerializerDefaults.Web))!;
-        var matches = rows.Where(row => row.Region == region && row.Version == version).ToArray();
+        // A region has one approved gameplay target. Backups are recovery inputs only.
+        var matches = rows.Where(row => row.Region == region).ToArray();
         if (matches.Length != 1) throw new IOException(Hold);
+        if (matches[0].Version != version)
+            throw new IOException(RetailPatcher.Newer(matches[0].Version, version!, false)
+                ? "Update FFXI in FFXI setup before playing. Enable automatic updates or use PlayOnline."
+                : Hold);
         var p = matches[0];
         if (p.Schema != 1 || string.IsNullOrWhiteSpace(p.Adapter) ||
             !LauncherPackageVerifier.IsValidSha256Hex(p.PackageSha256) ||
