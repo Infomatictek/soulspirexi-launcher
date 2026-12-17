@@ -50,8 +50,8 @@ class ChannelPayloadReconciliationTests(unittest.TestCase):
         errors = pkg.verify_channel_policy(REPO_ROOT)
         self.assertEqual(errors, [])
         report = pkg.diff_report(REPO_ROOT)
-        self.assertEqual(report["totalOverrides"], 91)
-        self.assertEqual(report["stableFreezeShadows"], 25)
+        self.assertEqual(report["totalOverrides"], 92)
+        self.assertEqual(report["stableFreezeShadows"], 26)
         self.assertEqual(report["testingOnly"], 66)
 
     def test_rejects_undeclared_overlay_file(self) -> None:
@@ -120,7 +120,7 @@ class ChannelPayloadReconciliationTests(unittest.TestCase):
             t1 = pkg.assemble_channel(REPO_ROOT, "testing", tmp_path / "testing_1")
             t2 = pkg.assemble_channel(REPO_ROOT, "testing", tmp_path / "testing_2")
             self.assertEqual(t1["fileCount"], 1507)
-            self.assertEqual(t1["overriddenCount"], 91)
+            self.assertEqual(t1["overriddenCount"], 92)
             self.assertEqual(t1["treeSha256"], t2["treeSha256"])
             self.assertNotEqual(s1["treeSha256"], t1["treeSha256"])
 
@@ -133,9 +133,13 @@ class ChannelPayloadReconciliationTests(unittest.TestCase):
             except ImportError:
                 LuaRuntime = None
 
+            vana_core = tmp_path / "testing_1" / "addons" / "vanacore" / "soulspire_core"
+            scaling_test = REPO_ROOT / "tests" / "menu_scaling.lua"
             if LuaRuntime is not None:
                 prev_cwd = os.getcwd()
                 try:
+                    os.chdir(vana_core)
+                    LuaRuntime().execute(f"dofile({str(scaling_test)!r})")
                     os.chdir(core_dir)
                     for test_path in tests:
                         LuaRuntime().execute(f"dofile({str(test_path.relative_to(core_dir))!r})")
@@ -145,6 +149,7 @@ class ChannelPayloadReconciliationTests(unittest.TestCase):
                 luajit_bin = shutil.which("luajit")
                 if not luajit_bin:
                     self.skipTest("luajit/lupa not installed in this environment")
+                subprocess.run([luajit_bin, str(scaling_test)], cwd=vana_core, check=True)
                 for test_path in tests:
                     proc = subprocess.run(
                         [luajit_bin, str(test_path.relative_to(core_dir))],

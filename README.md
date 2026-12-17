@@ -17,6 +17,8 @@ Distributable Windows client launcher (`SoulspireLauncher.exe`) for **SoulspireX
 3. Run `SoulspireLauncher.exe` and click **PLAY SOULSPIREXI**.
 4. On first login, leave **Auto-login** unchecked to create your account inside the `xiloader` console.
 
+In Testing, the VanaCore Soulspire menu adjusts as you resize the game window. Open the gear menu (`*`) and use **UI Scale** to adjust the automatic size. At 100%, the menu keeps its original proportions at 1080p.
+
 ## For Server Hosts
 
 To distribute the launcher pre-configured for your server IP/hostname, place an `soulspire-server.json` file next to `SoulspireLauncher.exe` (you can generate one directly from **Graphics & Settings -> Export Shareable soulspire-server.json** inside the launcher):

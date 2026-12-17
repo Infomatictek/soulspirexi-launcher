@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.59",
+  "manifestVersion": "2.2.3-testing.61",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
     "version": "Coordinated Goetist v2, Necromancer Legion, Channeler Living Conduit + Arcane Torrent SSAT, Global Healing, Echo AI & Wardrobes",
@@ -9738,10 +9738,10 @@
     },
     {
       "category": "addon",
-      "sourcePath": "addons/vanacore/soulspire_core/core/foundations.lua",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/foundations.lua",
       "targetPath": "vanacore/soulspire_core/core/foundations.lua",
-      "sha256": "5787fc9c0d991027fe25e583c926b471f49aba11218380a6ab6eb4433e4d47ad",
-      "size": 61100
+      "sha256": "3fbf7bbd10363145ea5c0d9ae855fd652c87b2ae861d61d3acb461833522971e",
+      "size": 61641
     },
     {
       "category": "addon",
@@ -12645,11 +12645,11 @@
       "packageSize": 96555151,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Arcane Torrent now tracks the palms of all eight character models and resumes after movement. Use Soul Echo and Soul spell names from the Magic menu in /ma and /magic macros. Your English casting messages now show those names too. Existing retail spell macros still work.",
+      "notes": "The Soulspire menu scales with your game window. Use UI Scale to adjust the automatic size. Arcane Torrent now tracks the palms of all eight character models and resumes after movement. Use Soul Echo and Soul spell names from the Magic menu in /ma and /magic macros. Your English casting messages now show those names too. Existing retail spell macros still work.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.59"
+    "manifestVersion": "2.2.3-testing.61"
   },
-  "version": "2.2.3-testing.59",
-  "notes": "Arcane Torrent now tracks the palms of all eight character models and resumes after movement. Use Soul Echo and Soul spell names from the Magic menu in /ma and /magic macros. Your English casting messages now show those names too. Existing retail spell macros still work."
+  "version": "2.2.3-testing.61",
+  "notes": "The Soulspire menu scales with your game window. Use UI Scale to adjust the automatic size. Arcane Torrent now tracks the palms of all eight character models and resumes after movement. Use Soul Echo and Soul spell names from the Magic menu in /ma and /magic macros. Your English casting messages now show those names too. Existing retail spell macros still work."
 }
