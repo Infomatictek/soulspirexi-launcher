@@ -1,7 +1,13 @@
 -- Exercise the registered handler and real focus stack on the assembled native addon.
 local handlers, io_state, world = {}, {}, {}
 addon = {}
+local held, reason
 vana = {
+    soulspire = {
+        enabled = function() return true end,
+        acquire_ui_input = function() held = true end,
+        release_ui_input = function(_, why) held, reason = false, why end,
+    },
     events = { on = function(name, handler) handlers[name] = handler end },
     imgui = { GetIO = function() return io_state end },
     game = { world = function() return world end },
@@ -11,6 +17,7 @@ handlers.load()
 local key = handlers.key
 local function open()
     assert(handlers.command({command = '/soulspire'}))
+    assert(held)
 end
 assert(not key(27, 1, false))
 open()
@@ -30,3 +37,14 @@ assert(not key({wparam = 27, down = false}))
 local event = {wparam = 8, down = true}
 assert(key(event) and event.blocked)
 assert(not key(27, 1, false), 'Back should close Core')
+assert(not held and reason == 'keyboard_close')
+open()
+assert(not key(0x09, 0x200F0001, false))
+assert(not key(0x1B, 0x20010001, false))
+assert(not key(0x0D, 0x201C0001, false))
+assert(not key(0x5A, 1, false))
+assert(key(0x59, 0x00150001, false)) -- Help
+assert(key(0x59, 0x40150001, false)) -- held, must not toggle back
+assert(key(27, 0x00010001, false) and held) -- dismiss Help only
+assert(key(27, 0x40010001, false) and held)
+assert(key(8, 0x000E0001, false) and not held)

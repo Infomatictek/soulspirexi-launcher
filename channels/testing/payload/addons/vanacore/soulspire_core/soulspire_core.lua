@@ -204,6 +204,7 @@ local function dispatch_ui_action(act, source)
     local handled = focus:handle_action(act, nil) == true
     runtime_diag.last_action_reached = handled
     if not focus:is_hub_open() then
+        if input then input:reset() end
         release_native_ui_input((source or 'ui') .. '_close')
     end
     return handled
@@ -848,8 +849,9 @@ if type(vana) == 'table' and vana.events then
             if event.down == false or event.blocked then return false end
             key, lparam = event.wparam, event.lparam
         end
-        -- Win32 bit 31 marks release, whether LPARAM arrived signed or unsigned.
-        if blocked or (tonumber(lparam) or 0) % 0x100000000 >= 0x80000000 then return false end
+        -- Win32 LPARAM can arrive signed or unsigned. Leave releases and Alt shortcuts alone.
+        local flags = (tonumber(lparam) or 0) % 0x100000000
+        if blocked or flags >= 0x80000000 or flags % 0x40000000 >= 0x20000000 then return false end
         if is_chat_or_text_active() then return false end
         local vk = tonumber(key) or 0
         local vk_to_action = {
@@ -873,9 +875,13 @@ if type(vana) == 'table' and vana.events then
         }
         local act = vk_to_action[vk]
         if act then
+            if event then event.blocked = true end
+            -- Consume held keys without repeating confirmations or dismissing multiple panels.
+            local arrow = vk >= 0x25 and vk <= 0x28
+            if flags >= 0x40000000 and not arrow then return true end
+            if input and input:_confirm_guarded(act) then return true end
             if input then input.last_device = 'keyboard' end
             dispatch_ui_action(act, 'keyboard')
-            if event then event.blocked = true end
             return true
         end
         return false
