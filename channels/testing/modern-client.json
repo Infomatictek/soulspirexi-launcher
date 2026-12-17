@@ -42,8 +42,8 @@
     "packageSize": 96558735,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Open Commands and select Soulspire between Status and Equipment. The Soulspire menu scales with your game window. Use UI Scale to adjust the automatic size. Arcane Torrent now tracks the palms of all eight character models and resumes after movement. Use Soul Echo and Soul spell names from the Magic menu in /ma and /magic macros. Your English casting messages now show those names too. Existing retail spell macros still work.",
+    "notes": "Compact Soulforge drawers now fit the full Details and Arsenal labels. Open Commands and select Soulspire between Status and Equipment. The Soulspire menu scales with your game window. Use UI Scale to adjust the automatic size. Arcane Torrent now tracks the palms of all eight character models and resumes after movement. Use Soul Echo and Soul spell names from the Magic menu in /ma and /magic macros. Your English casting messages now show those names too. Existing retail spell macros still work.",
     "independentFlintlockModels": true
   },
-  "manifestVersion": "2.2.3-testing.61"
+  "manifestVersion": "2.2.3-testing.62"
 }

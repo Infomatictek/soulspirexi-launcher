@@ -72,3 +72,32 @@ dimensions.x, dimensions.y = math.huge, 1080
 frame(2560, 1440, 4/3)
 vana.ui.screen = function() error('no screen') end
 frame(1920, 1080, 1)
+
+-- At 900x540 the old 54px drawer buttons left only 42px for the active label.
+-- Exercise the actual banner and its text fitting with a wider native font.
+local F = require('core.foundations')
+local drawn, boxes, cursor = {}, {}
+package.loaded.imgui = {
+    GetWindowDrawList = function() return nil end,
+    CalcTextSize = function(label) return { #label * 6.25, 12 } end,
+    SetCursorScreenPos = function(p) cursor = p end,
+    InvisibleButton = function(id, wh) boxes[id] = { x = cursor[1], w = wh[1] } end,
+}
+local forge = require('soulforge.soulforge_ui')
+local banner
+for i = 1, 32 do
+    local name, fn = debug.getupvalue(forge.drawEmbedded, i)
+    if name == 'drawSoulforgeBanner' then banner = fn; break end
+end
+F.drawShadowText = function(_, _, _, _, text) drawn[text] = true end
+local anchor
+for _, active in ipairs({'inspector', 'arsenal', 'closed'}) do
+    drawn, boxes = {}, {}
+    banner({ui = {drawerOpen = active}}, {}, {mode = 'focused', uiScale = 0.75}, 0, 0, 872, 48)
+    assert(drawn[active == 'inspector' and 'DETAILS*' or 'DETAILS'])
+    assert(drawn[active == 'arsenal' and 'ARSENAL*' or 'ARSENAL'])
+    local left, right = boxes['##sf_emb_tog_ars'], boxes['##sf_emb_tog_insp']
+    assert(left.x + left.w < right.x and right.x + right.w < 872)
+    anchor = anchor or left.x
+    assert(left.x == anchor and drawn['THE SOULFORGE'])
+end

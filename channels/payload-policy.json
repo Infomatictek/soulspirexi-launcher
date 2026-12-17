@@ -559,6 +559,12 @@
       "category": "testing_registry_sync",
       "promoteToBaseOnStableRelease": true,
       "reason": "Testing registry 93e249fd96650c33 explicit 66-Soul positioningProfile companion metadata (Stable frozen at cf86aa59ff8d16c6)."
+    },
+    "addons/vanacore/soulspire_core/soulforge/soulforge_ui.lua": {
+      "kind": "stable_freeze_shadow",
+      "category": "menu_scaling",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Fit active Soulforge drawer labels in compact windows."
     }
   }
 }
