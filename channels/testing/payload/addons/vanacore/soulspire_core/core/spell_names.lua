@@ -102,8 +102,12 @@ local function spell_field(plain, me)
     if plain:find('^You cannot use ') then
         return 'You cannot use ', plain:match('^You cannot use (.-) in this area%.')
     end
-    local head, name = plain:match('^(.-is out of range%.%s*Unable to cast )(.+)%.$')
+    -- The game can deliver message 313 with a native break or as two lines.
+    local head, name = plain:match('^(.-is out of range%.[%s\007]*Unable to cast )(.+)%.$')
     if head then return head, name end
+    if plain:find('^Unable to cast ') then
+        return 'Unable to cast ', plain:match('^Unable to cast (.+)%.$')
+    end
     return '', plain:match('^(.-) cannot be cast on ')
 end
 

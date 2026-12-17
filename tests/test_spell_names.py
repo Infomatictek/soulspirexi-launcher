@@ -136,7 +136,6 @@ class SpellNamesTests(unittest.TestCase):
             ('Qagalka casts D. Shantotto.', f'Qagalka casts {self.g.actions[934]}.'),
             ('You cannot use Curilla in this area.', 'You cannot use Bishop in this area.'),
             ('Thunder II cannot be cast on the hare.', 'Arcane Torrent cannot be cast on the hare.'),
-            ('Hare is out of range.\nUnable to cast Aspir.', 'Hare is out of range.\nUnable to cast Aether Siphon.'),
             ('Qagalka cannot cast Curilla.', 'Qagalka cannot cast Bishop.'),
             ("Qagalka's Aspir has no effect on the hare.", "Qagalka's Aether Siphon has no effect on the hare."),
         ):
@@ -144,6 +143,12 @@ class SpellNamesTests(unittest.TestCase):
         self.g.actions[164] = 'Static Spark'
         self.assertEqual(self.transform(self.names.incoming, 'Qagalka casts Thunder.'),
                          'Qagalka casts Static Spark.')
+
+    def test_range_error_preserves_native_line_break_or_split_line(self):
+        for prefix in ('Hare is out of range.\n', 'Hare is out of range.\x07', ''):
+            with self.subTest(prefix=prefix):
+                self.assertEqual(self.transform(self.names.incoming, prefix + 'Unable to cast Aspir.', mode=123),
+                                 prefix + 'Unable to cast Aether Siphon.')
 
     def test_exclude_other_casters_statuses_and_player_text(self):
         for msg in ('Dhira casts Haste.', 'The Orcish Mesmerizer casts Thunder.',

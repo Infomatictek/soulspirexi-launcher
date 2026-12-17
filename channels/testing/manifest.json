@@ -9691,15 +9691,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/arcane_torrent.lua",
       "targetPath": "vanacore/soulspire_core/core/arcane_torrent.lua",
-      "sha256": "321a984012be82a7d1904d6836bccb3b921848c18a9af56a21d7ba54d9957e11",
-      "size": 16309
+      "sha256": "d437d5542515436248adbb3ed93a55790244b6b57a5b025336c24ecec5d096fb",
+      "size": 16523
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/spell_names.lua",
       "targetPath": "vanacore/soulspire_core/core/spell_names.lua",
-      "sha256": "527ca88d351e7d807067054fb58249f07209fef02d0e3045d46926d8cebe7880",
-      "size": 6384
+      "sha256": "9c474dfc4111d9347bb6ffb8bd64bf86b1172eb0f6f1182149f918d4ea6245ab",
+      "size": 6591
     },
     {
       "category": "addon",

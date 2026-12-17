@@ -192,17 +192,44 @@ class ArcaneTorrentTests(unittest.TestCase):
                 self.show(1)
                 self.assertEqual(self.g.poses[ME].stem, hold)
 
-    def test_late_model_never_rewinds_to_reach_or_projects_backwards(self):
+    def test_failed_handoff_retries_hold_without_replaying_reach(self):
+        self.g.me.race, self.g.intro = 8, True
+        self.receive(0, snapshot(1))
+        self.show(.01)
+        self.assertEqual(self.g.poses[ME].stem, 'ms1')
+        self.g.refuse = True
+        self.show(.86)
+        self.assertIsNone(self.g.poses[ME])
+        self.g.refuse = False
+        self.assertTrue(self.show(1.05))
+        self.assertEqual(self.g.poses[ME].stem, 'ms2')
+
+    def test_late_model_never_rewinds_to_reach(self):
         self.g.me.race, self.g.intro = 0, True
         self.receive(0, snapshot(1))
         self.assertTrue(self.show(.05))
         self.g.me.race = 8
         self.assertTrue(self.show(.15))
         self.assertEqual(self.g.poses[ME].stem, 'ms2')
-        self.g.mob.x, self.g.mob.y = .8, 0
+    def test_galka_close_contact_stays_ahead_of_palms_and_inside_hitbox(self):
+        self.g.me.race = 8
+        self.g.mob.y, self.g.mob.hitbox_size = 0, 1
+        self.receive(0, snapshot(1))
+        for distance in (.5, .6, .7, .8, 1.1, 1.3, 1.6, 9):
+            with self.subTest(distance=distance):
+                self.g.mob.x = distance
+                self.g.projections = self.lua.table()
+                self.assertTrue(self.show(.35))
+                origin, contact = self.g.projections[1][1], self.g.projections[2][1]
+                self.assertGreaterEqual(contact - origin, .15 - 1e-6)
+                self.assertLessEqual(abs(contact - distance), self.g.mob.hitbox_size)
+                if distance >= 1.6:
+                    self.assertAlmostEqual(contact, distance - .14)
+        # The target is now too small to contain a forward strike.
+        self.g.mob.x, self.g.mob.hitbox_size = .6, .3
         self.g.projections = self.lua.table()
-        self.show(.35)
-        self.assertGreater(self.g.projections[2][1], self.g.projections[1][1])
+        self.assertFalse(self.show(.45))
+        self.assertEqual(len(self.g.projections), 0)
 
     def test_model_pose_and_palm_origin_for_caster_and_observer(self):
         self.g.render, self.g.low_load = "d3d11", True

@@ -148,11 +148,13 @@ local function advancePose(c,me,now)
         for _,row in ipairs(a.clips()) do clips[row[1]]=row[3] end
         if not clips[c.hold] then return end
         c.controller=a
-        c.intro=c.opening and not c.drawn and now-c.started<.25 and c.hold=='ms2'
+        c.intro=c.opening and not c.reached and not c.drawn and now-c.started<.25 and c.hold=='ms2'
             and clips.ms1 and clips.ms1>=10
         c.stem=c.intro and 'ms1' or c.hold
         local speed=c.intro and (clips.ms1<=15 and 1.05 or 2.05) or 1
         if not a.play(c.stem,not c.intro,speed) then return unpose(c) end
+        -- The beam clock restarts at handoff. Retry only the hold if it fails.
+        if c.intro then c.reached=true end
         c.posed,c.checkAt,c.changeAt=true,now+.05,now+.84
         return
     end
@@ -187,6 +189,8 @@ local function endpoints(c,a,b)
     local x,y=b.x-a.x,b.y-a.y
     local len=sqrt(x*x+y*y)
     if len<=0.45 or len*len+(a.z-b.z)^2>400 or abs(a.z-b.z)>18 then return end
+    -- Unit direction keeps reach, contact offset and hitbox in yalms.
+    x,y=x/len,y/len
     local ax,ay,az
     if c.posed then
         local p=hands[c.race]
@@ -195,16 +199,16 @@ local function endpoints(c,a,b)
         ax,ay,az=(rx+lx)/2,(ry+ly)/2,(rz+lz)/2
     else
         local ht=(a.race==5 or a.race==6) and .46 or a.race==8 and 1.08 or .79
-        ax,ay,az=a.x+.12*x/len,a.y+.12*y/len,a.z-ht
+        ax,ay,az=a.x+.12*x,a.y+.12*y,a.z-ht
     end
     -- The hitbox is a radius, so bias the strike toward the body, below
     -- the nameplate. Preserve some near-side contact on very large mobs.
     local r=min(3.5,max(.30,b.hitbox_size or 1))
-    local edge=min(r*.14,len*.12)/len
+    local edge=min(r*.14,len*.12)
     -- A Galka's reach can extend past the centre of a close target.
     -- Move contact inside its hitbox rather than drawing backwards.
     if c.posed then
-        local reach=((ax-a.x)*x+(ay-a.y)*y)/len
+        local reach=(ax-a.x)*x+(ay-a.y)*y
         edge=min(edge,len-reach-.15)
         if edge < -r then return end
     end
