@@ -9978,8 +9978,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulforge/soulforge_ui.lua",
       "targetPath": "vanacore/soulspire_core/soulforge/soulforge_ui.lua",
-      "sha256": "c6240fcd3ab5bc904a4d90ef3f766a089bc01a561c5938e69488daa6419f3697",
-      "size": 100765
+      "sha256": "392029822acb0cda0a96a76d017130093daba47b2cb7bd7df4e31c6a4cce4b0c",
+      "size": 100904
     },
     {
       "category": "addon",

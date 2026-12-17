@@ -501,6 +501,34 @@ local function drawSoulforgeBanner(state, action, L, x, y, w, h, nav, standalone
         dl:AddQuad({ clX, medY - 7 * s }, { clX + 6 * s, medY }, { clX, medY + 7 * s }, { clX - 6 * s, medY }, F.u32.soul_gold_bright, 1.4)
     end
 
+    local rx = x + w - 16 * s
+    if standalone then
+        local closeW = math.floor(58 * s)
+        local btnH = math.floor(26 * s)
+        local btnY = y + math.floor((h - btnH) * 0.5)
+        rx = rx - closeW
+        if F.drawActionButton(imgui, dl, '##sf_close', rx, btnY, closeW, btnH, 'CLOSE', 'neutral', { fontScale = 0.80 * s }) then
+            UI.resetTransientState(state)
+            state.open[1] = false
+        end
+        rx = rx - 10 * s
+    end
+
+    local tpBlockW = math.floor(114 * s)
+    local tpX = rx - tpBlockW
+    local divX = tpX - 12 * s
+    local fontScale = 0.74 * s
+    local dBtnW, leftEdge
+    local identityEnd = x + w
+    if L.mode == 'focused' then
+        -- Reserve both active labels so toggling a drawer never moves the hit boxes.
+        local detailsW = F.measureText(imgui, 'DETAILS*', fontScale)
+        local arsenalW = F.measureText(imgui, 'ARSENAL*', fontScale)
+        dBtnW = math.max(math.floor(72 * s), math.ceil(math.max(detailsW, arsenalW)) + 12)
+        leftEdge = divX - 2 * dBtnW - 12 * s
+        identityEnd = leftEdge - 4 * s
+    end
+
     local idX = medX + medR + (L.mode == 'focused' and 12 * s or 26 * s)
     local actualLvl = math.max(1, tonumber(state.jobLevel) or (nav and nav.identity and tonumber(nav.identity.actual_level)) or 1)
     local effLvl = math.max(1, tonumber(state.effectiveLevel) or (nav and nav.identity and tonumber(nav.identity.effective_level)) or actualLvl)
@@ -510,7 +538,7 @@ local function drawSoulforgeBanner(state, action, L, x, y, w, h, nav, standalone
         and string.format('%s  Lv.%d (Sync %d)', jobKey, effLvl, actualLvl)
         or string.format('%s  Lv.%d', jobKey, actualLvl)
     F.drawShadowText(imgui, dl, idX, y + (L.mode == 'focused' and 10 or 12) * s,
-        F.fitText(imgui, jobLabel, math.floor(w * 0.27), (L.mode == 'focused' and 1.02 or 1.24) * s),
+        F.fitText(imgui, jobLabel, math.min(math.floor(w * 0.27), identityEnd - idX), (L.mode == 'focused' and 1.02 or 1.24) * s),
         isSynced and F.u32.aether_cyan or F.u32.white, (L.mode == 'focused' and 1.02 or 1.24) * s, 'l')
 
     local specDisplay = tostring(state.specName or (nav and nav.identity and nav.identity.soul_name) or 'Base')
@@ -520,7 +548,7 @@ local function drawSoulforgeBanner(state, action, L, x, y, w, h, nav, standalone
         dl:AddCircleFilled({ idX + 7 * s, soulRowY + 8 * s }, 2.6 * s, F.u32.white, 8)
     end
     F.drawShadowText(imgui, dl, idX + 18 * s, soulRowY,
-        F.fitText(imgui, 'Soul: ' .. specDisplay, math.floor(w * 0.24), 0.94 * s),
+        F.fitText(imgui, 'Soul: ' .. specDisplay, math.min(math.floor(w * 0.24), identityEnd - idX - 18 * s), 0.94 * s),
         F.u32.crystal_violet_bright, 0.94 * s, 'l')
 
     if L.mode ~= 'focused' and h >= 82 * s then
@@ -555,21 +583,6 @@ local function drawSoulforgeBanner(state, action, L, x, y, w, h, nav, standalone
     end
 
     -- Far Right: Cleanly separated Talent Points block + Mastery Slots (X / 4) diamond sockets
-    local rx = x + w - 16 * s
-    if standalone then
-        local closeW = math.floor(58 * s)
-        local btnH = math.floor(26 * s)
-        local btnY = y + math.floor((h - btnH) * 0.5)
-        rx = rx - closeW
-        if F.drawActionButton(imgui, dl, '##sf_close', rx, btnY, closeW, btnH, 'CLOSE', 'neutral', { fontScale = 0.80 * s }) then
-            UI.resetTransientState(state)
-            state.open[1] = false
-        end
-        rx = rx - 10 * s
-    end
-
-    local tpBlockW = math.floor(114 * s)
-    local tpX = rx - tpBlockW
     F.drawShadowText(imgui, dl, tpX + tpBlockW * 0.5, y + 10 * s, 'Talent Points', F.u32.soul_gold_bright, 0.88 * s, 'c')
     local starCy = y + h * 0.62
     if F.drawCrystalStar then
@@ -579,7 +592,6 @@ local function drawSoulforgeBanner(state, action, L, x, y, w, h, nav, standalone
         avail > 0 and F.u32.white or F.u32.text_muted, 1.66 * s, 'l')
 
     -- Vertical gilded divider between Talent Points and Mastery Slots
-    local divX = tpX - 12 * s
     if dl and dl.AddLine then
         dl:AddLine({ divX, y + 12 * s }, { divX, y + h - 12 * s }, F.abgr(F.rgba.soul_gold_dim, 0.68), 1.2)
     end
@@ -616,13 +628,6 @@ local function drawSoulforgeBanner(state, action, L, x, y, w, h, nav, standalone
             end
         end
     else
-        -- Focused 720p drawer toggles
-        -- Reserve both active labels up front so toggling a drawer never moves the hit boxes.
-        local fontScale = 0.74 * s
-        local detailsW = F.measureText(imgui, 'DETAILS*', fontScale)
-        local arsenalW = F.measureText(imgui, 'ARSENAL*', fontScale)
-        local dBtnW = math.max(math.floor(72 * s), math.ceil(math.max(detailsW, arsenalW)) + 12)
-        local leftEdge = divX - 2 * dBtnW - 12 * s
         local titleW = F.measureText(imgui, 'THE SOULFORGE', 1.14 * s)
         if midX + titleW * 0.5 + 4 * s <= leftEdge then
             F.drawShadowText(imgui, dl, midX, y + 16 * s, 'THE SOULFORGE', F.u32.soul_gold_bright, 1.14 * s, 'c')

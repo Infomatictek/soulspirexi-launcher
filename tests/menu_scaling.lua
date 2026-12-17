@@ -77,9 +77,11 @@ frame(1920, 1080, 1)
 -- Exercise the actual banner and its text fitting with a wider native font.
 local F = require('core.foundations')
 local drawn, boxes, cursor = {}, {}
+local fontScale = 1
 package.loaded.imgui = {
     GetWindowDrawList = function() return nil end,
-    CalcTextSize = function(label) return { #label * 6.25, 12 } end,
+    SetWindowFontScale = function(s) fontScale = s end,
+    CalcTextSize = function(label) return #label * 12 * fontScale, 14 * fontScale end,
     SetCursorScreenPos = function(p) cursor = p end,
     InvisibleButton = function(id, wh) boxes[id] = { x = cursor[1], w = wh[1] } end,
 }
@@ -89,15 +91,29 @@ for i = 1, 32 do
     local name, fn = debug.getupvalue(forge.drawEmbedded, i)
     if name == 'drawSoulforgeBanner' then banner = fn; break end
 end
-F.drawShadowText = function(_, _, _, _, text) drawn[text] = true end
-local anchor
-for _, active in ipairs({'inspector', 'arsenal', 'closed'}) do
-    drawn, boxes = {}, {}
-    banner({ui = {drawerOpen = active}}, {}, {mode = 'focused', uiScale = 0.75}, 0, 0, 872, 48)
-    assert(drawn[active == 'inspector' and 'DETAILS*' or 'DETAILS'])
-    assert(drawn[active == 'arsenal' and 'ARSENAL*' or 'ARSENAL'])
-    local left, right = boxes['##sf_emb_tog_ars'], boxes['##sf_emb_tog_insp']
-    assert(left.x + left.w < right.x and right.x + right.w < 872)
-    anchor = anchor or left.x
-    assert(left.x == anchor and drawn['THE SOULFORGE'])
+local identityRight
+F.drawShadowText = function(api, _, x, _, text, _, scale)
+    drawn[text] = true
+    if text:match('^WAR') or text:match('^Soul:') then
+        identityRight = math.max(identityRight, x + F.measureText(api, text, scale))
+    end
+end
+for _, case in ipairs({{900, 540, 1}, {640, 480, 1.5}}) do
+    local layout = F.computeViewportLayout(unpack(case))
+    local w, s = layout.innerW, layout.uiScale
+    local anchor
+    for _, active in ipairs({'inspector', 'arsenal', false}) do
+        drawn, boxes, identityRight = {}, {}, 0
+        local state = {ui = {drawerOpen = active or nil}, jobKey = 'WAR', jobLevel = 99,
+            effectiveLevel = 75, specName = 'Channeler'}
+        banner(state, {}, layout, 0, 0, w, math.floor(64 * s))
+        assert(drawn[active == 'inspector' and 'DETAILS*' or 'DETAILS'])
+        assert(drawn[active == 'arsenal' and 'ARSENAL*' or 'ARSENAL'])
+        local left, right = boxes['##sf_emb_tog_ars'], boxes['##sf_emb_tog_insp']
+        assert(identityRight > 0 and identityRight < left.x)
+        assert(left.x + left.w < right.x and right.x + right.w < w - 28*s - math.floor(114*s))
+        anchor = anchor or left.x
+        assert(left.x == anchor)
+        assert((drawn['THE SOULFORGE'] == true) == (case[1] == 900))
+    end
 end
