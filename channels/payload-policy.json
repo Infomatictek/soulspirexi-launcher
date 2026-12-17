@@ -440,6 +440,12 @@
       "promoteToBaseOnStableRelease": true,
       "reason": "Warrior VanaCore HUD layout, tooltips, action row limits, and capability sync Lua for Testing .51/.52."
     },
+    "addons/vanacore/soulspire_core/core/foundations.lua": {
+      "kind": "stable_freeze_shadow",
+      "category": "menu_scaling",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Scale the Soulspire menu to the live VanaCore viewport."
+    },
     "addons/vanacore/soulspire_core/data/soul-identities.json": {
       "kind": "stable_freeze_shadow",
       "category": "testing_registry_sync",
