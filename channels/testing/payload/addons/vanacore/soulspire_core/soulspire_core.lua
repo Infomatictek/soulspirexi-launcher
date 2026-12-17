@@ -260,6 +260,8 @@ local function open_hub(module_id, from_native_menu)
     if ui then ui:request_window_focus() end
     acquire_native_ui_input()
     if input and type(input.arm_open_guard) == 'function' then
+        -- A pad callback can record ownership after closing, then miss the release while closed.
+        input:reset()
         input:arm_open_guard(0.22)
     end
     if sf_actions and sf_state and (not sf_state.synced or #(sf_state.catalog or {}) == 0) then
@@ -643,7 +645,7 @@ if type(vana) == 'table' and vana.events then
                 end, true)
             end
         elseif ui_input_held then
-            release_native_ui_input('hub_closed')
+            close_hub('hub_closed')
         end
 
         local imgui = vana.imgui
@@ -670,7 +672,7 @@ if type(vana) == 'table' and vana.events then
             if hub_open and ui then
                 ui:draw_hub()
                 if not focus:is_hub_open() then
-                    release_native_ui_input('ui_closed')
+                    close_hub('ui_closed')
                 end
             end
         end

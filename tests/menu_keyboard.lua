@@ -2,7 +2,9 @@
 local handlers, io_state, world = {}, {}, {}
 addon = {}
 local held, reason
+local now = 1
 vana = {
+    time = { clock = function() return now end },
     soulspire = {
         enabled = function() return true end,
         acquire_ui_input = function() held = true end,
@@ -12,7 +14,7 @@ vana = {
     imgui = { GetIO = function() return io_state end },
     game = { world = function() return world end },
 }
-dofile('soulspire_core.lua')
+local core = dofile('soulspire_core.lua')
 handlers.load()
 local key = handlers.key
 local function open()
@@ -48,3 +50,31 @@ assert(key(0x59, 0x40150001, false)) -- held, must not toggle back
 assert(key(27, 0x00010001, false) and held) -- dismiss Help only
 assert(key(27, 0x40010001, false) and held)
 assert(key(8, 0x000E0001, false) and not held)
+open()
+local state = core.get_state()
+local count = state.runtime_diag.actions_dispatched
+local enter = {wparam = 13, down = true}
+assert(key(enter) and enter.blocked)
+assert(key(32, 1, false))
+assert(state.runtime_diag.actions_dispatched == count)
+now = now + 0.3
+assert(not key(9, 0x600F0001, false))
+assert(key(13, 0x401C0001, false))
+assert(state.runtime_diag.actions_dispatched == count)
+assert(key(0x28, 0x41500001, false))
+assert(state.runtime_diag.actions_dispatched == count + 1)
+assert(key(13, 1, false))
+assert(state.runtime_diag.actions_dispatched == count + 2)
+core.close_hub()
+for i = 1, 2 do
+    open()
+    handlers.xinput_button({button = 13, state = 1})
+    assert(not held, 'B should close Core on every reopen')
+    handlers.xinput_button({button = 13, state = 0})
+end
+open()
+handlers.xinput_button({button = 1, state = 1})
+assert(next(state.input.pad_owner))
+assert(key(27, 1, false) and not held)
+assert(not next(state.input.pad_owner) and not next(state.input.repeat_state))
+assert(state.input.confirm_guard_until == 0)
