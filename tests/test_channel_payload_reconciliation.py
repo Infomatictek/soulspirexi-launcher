@@ -149,11 +149,11 @@ class ChannelPayloadReconciliationTests(unittest.TestCase):
                 luajit_bin = shutil.which("luajit")
                 if not luajit_bin:
                     self.skipTest("luajit/lupa not installed in this environment")
-                subprocess.run([luajit_bin, str(scaling_test)], cwd=vana_core, check=True)
-                for test_path in tests:
+                cases = [(vana_core, scaling_test)] + [(core_dir, path.relative_to(core_dir)) for path in tests]
+                for cwd, test_path in cases:
                     proc = subprocess.run(
-                        [luajit_bin, str(test_path.relative_to(core_dir))],
-                        cwd=str(core_dir),
+                        [luajit_bin, str(test_path)],
+                        cwd=cwd,
                         capture_output=True,
                         text=True,
                         check=False,

@@ -257,6 +257,7 @@ end
 
 local function validSize(w, h)
     return type(w) == 'number' and type(h) == 'number' and w >= 1 and h >= 1
+        and w < math.huge and h < math.huge
 end
 
 function F.getViewportSize(imgui)
@@ -272,7 +273,9 @@ function F.getViewportSize(imgui)
     if vana and vana.ui and vana.ui.screen then
         -- The first pair is the overlay size. The game buffer can differ.
         local ok, w, h = pcall(vana.ui.screen)
-        if ok and validSize(w, h) then return w, h end
+        if ok and validSize(w, h) then
+            return math.floor(w + 0.5), math.floor(h + 0.5)
+        end
     end
     return 1920, 1080
 end

@@ -9740,8 +9740,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/foundations.lua",
       "targetPath": "vanacore/soulspire_core/core/foundations.lua",
-      "sha256": "3fbf7bbd10363145ea5c0d9ae855fd652c87b2ae861d61d3acb461833522971e",
-      "size": 61641
+      "sha256": "f30d08f0ae38259bb049aa8b6d4b7e97014071629eb5200ad6f26fdf95b68bcb",
+      "size": 61741
     },
     {
       "category": "addon",
