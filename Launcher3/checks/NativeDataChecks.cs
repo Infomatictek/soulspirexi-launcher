@@ -30,10 +30,35 @@ internal static class NativeDataChecks
                 File.WriteAllText(file, entry == native ? "current" : "stale");
             }
         }
+        const string icon = "assets/status_icons/640.png";
+        foreach (var addon in new[] { "vanacore/soulspire_core", "soulspire_soulhud" })
+        {
+            var path = Path.Combine(source, "addons", addon, icon);
+            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+            File.WriteAllText(path, addon.StartsWith("vanacore") ? "current" : "stale");
+        }
+        var compat = Path.Combine(root, "compat");
+        ModernClientInstallService.SyncCompatibilityOverlayFromAshita(source, compat);
         ModernClientInstallService.SyncNativeOverlayFromAshita(source, profile);
+        if (File.ReadAllText(Path.Combine(profile, "addons/vanacore/soulspire_core", icon)) != "current")
+            throw new Exception("Legacy artwork overwrote native icon");
         foreach (var name in new[] { "soul-identities.json", "soul-weapon-config.json", "soul_actions.tsv", "visibility.tsv" })
-            if (File.ReadAllText(Path.Combine(profile, "addons", core, name)) != "current" ||
+            if (File.ReadAllText(Path.Combine(compat, "addons", core, name)) != "current" ||
+                File.ReadAllText(Path.Combine(profile, "addons", core, name)) != "current" ||
                 (name.EndsWith(".json") && File.ReadAllText(Path.Combine(profile, "data", name)) != "current"))
                 throw new Exception("Incorrect overlay for " + name);
+        File.Delete(Path.Combine(source, "addons", core, "visibility.tsv"));
+        ModernClientInstallService.SyncNativeOverlayFromAshita(source, profile);
+        if (File.ReadAllText(Path.Combine(profile, "addons", core, "visibility.tsv")) != "stale")
+            throw new Exception("Missing legacy fallback");
+
+        using var http = new HttpClient();
+        var sync = new NativeSync(profile, LauncherSettings.CreateDefault(root), http);
+        try
+        {
+            sync.Runtime(new() { PackageSha256 = new string('A', 64) }, true).GetAwaiter().GetResult();
+            throw new Exception("Missing runtime inventory was reported as verified");
+        }
+        catch (IOException error) when (error.Message.StartsWith("Runtime inventory unavailable")) { }
     }
 }

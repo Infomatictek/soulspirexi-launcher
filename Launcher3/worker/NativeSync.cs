@@ -149,14 +149,23 @@ internal sealed class NativeSync(string profile, LauncherSettings settings, Http
     record Inventory(string Package, Dictionary<string, string> Files);
     Dictionary<string,string> runtimeFiles = new();
     readonly Dictionary<string, string> changes = new(StringComparer.OrdinalIgnoreCase);
-    async Task<int> Runtime(ManifestModernClientPackage pkg, bool verify)
+    internal async Task<int> Runtime(ManifestModernClientPackage pkg, bool verify)
     {
         using var resource = Resource("runtime.json");
         var inventory = JsonSerializer.Deserialize<Inventory>(resource, new JsonSerializerOptions(JsonSerializerDefaults.Web))!;
         if (!pkg.PackageSha256.Equals(inventory.Package, StringComparison.OrdinalIgnoreCase))
         {
             // New package inventories come only from a verified archive.
-            var archiveFile = await Fetch(pkg.PackageUrl, pkg.PackageSha256, pkg.PackageSize);
+            var archiveFile = Safe(cache, "downloads/" + pkg.PackageSha256.ToLowerInvariant());
+            if (verify)
+            {
+                if (!Match(archiveFile, pkg.PackageSha256))
+                    throw new IOException("Runtime inventory unavailable. Run Sync / Repair before verifying this update.");
+            }
+            else
+            {
+                archiveFile = await Fetch(pkg.PackageUrl, pkg.PackageSha256, pkg.PackageSize);
+            }
             using var verified = ZipFile.OpenRead(archiveFile);
             var files = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
             long expanded = 0;
