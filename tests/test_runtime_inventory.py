@@ -12,6 +12,7 @@ class RuntimeInventoryTests(unittest.TestCase):
         self.assertEqual(testing["native"]["packageSha256"].upper(), inventory["package"])
         manifest = json.loads((ROOT / "channels/testing/manifest.json").read_text())
         self.assertEqual(manifest["modernClient"]["native"], testing["native"])
+        self.assertEqual(manifest["notes"], testing["native"]["notes"])
         self.assertEqual(manifest["version"], manifest["manifestVersion"])
         self.assertEqual(manifest["manifestVersion"], testing["manifestVersion"])
         for profile in ("baseline", "compat"):

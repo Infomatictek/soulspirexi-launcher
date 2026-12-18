@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.63",
+  "manifestVersion": "2.2.3-testing.64",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
-    "version": "Coordinated Goetist v2, Necromancer Legion, Channeler Living Conduit + Arcane Torrent SSAT, Global Healing, Echo AI & Wardrobes",
+    "version": "Native Soul Job Abilities and Channeler single-target beams",
     "branch": "main",
-    "commit": "92353dab9eab03e8c7ce4a5327836d41ce0263ce",
+    "commit": "40e00bae4a1ad7b0bfc068157ca37b6a3063ff55",
     "crystalJobsHooks": 27,
-    "notes": "Coordinated Testing release (Main @ 92353dab / PR #81) integrating Patches 0108-0117: Necromancer Legion & Lich/Corse ranged LOS recovery (0108-0109, 0117), Goetist Arcane Resolve (0111), Global Cure I-VI (0112), Echo positioning/healer AI + navmesh wide-arc fallback (0113, 0117), Channeler Living Conduit (0114-0115) + Arcane Torrent SSAT v1 (soulspire_arcane_torrent.cpp), !spec retirement, Gear Wardrobes + xi_test native C++ module linking (0116), Patchwork Light/Water/Dark >=60% automaton healing (0117), Bishop Lv10 MP sustainability, Spartan natural enmity, Lifebinder melee Pure Healer, paired VanaCore v0.9.57-soulspire-native.41 (retail menu compatibility and soulspire_pose.lua), and Launcher 3 Testing Previews 7 and 8."
+    "notes": "Requires Main with patch 0118 for native Channeler, Goetist, Magus and Scholar actions. Beam colors use SSAT v2 and the renderer also supports v1. VanaCore native.41 and the December retail profiles are unchanged."
   },
   "serverName": "SoulspireXI",
   "tagline": "Faerie Companions (Eos & Titania) • Job Specs • 4-Tier Weaponskill Talent Trees",
@@ -45,7 +45,7 @@
       "category": "dat",
       "sourcePath": "channels/testing/payload/dat-overlay/ROM/118/114.DAT",
       "targetPath": "ROM/118/114.DAT",
-      "sha256": "1ae3fe6922e9944f135a7e213c74aee6c686e5efcd05802a74b4e164f639a8d5",
+      "sha256": "37a673191ed0b1d9897f6029f64b1a44354ef36f55d5151a647a39c782554112",
       "size": 403280
     },
     {
@@ -66,7 +66,7 @@
       "category": "dat",
       "sourcePath": "channels/testing/payload/dat-overlay/ROM/181/72.DAT",
       "targetPath": "ROM/181/72.DAT",
-      "sha256": "004a029ed111438329bbb82b98787ccf261904a485c4c415c32f45197e1f95b1",
+      "sha256": "bccc507e8a9aec31518457ca2968b7d3b30dfc7c4fb91b13ec8d12d173582665",
       "size": 471104
     },
     {
@@ -80,7 +80,7 @@
       "category": "dat",
       "sourcePath": "channels/testing/payload/dat-overlay/ROM/181/74.DAT",
       "targetPath": "ROM/181/74.DAT",
-      "sha256": "fe5d20340c6e3620821b20e2e773751c9f61cde95553c6b53f07d521fca77ae0",
+      "sha256": "61ca9856feb82817b7f7e955de2af918ee27161c9e83a1de69ecd1a2af325f4a",
       "size": 1507392
     },
     {
@@ -9635,8 +9635,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/abilities.json",
       "targetPath": "vanacore/soulspire_core/cache/abilities.json",
-      "sha256": "9b5da8d43bb5af326d99fe281f6dc713ec8933abb49cd87542298cd4531af3ca",
-      "size": 202844
+      "sha256": "5963567c8fe957ea29d1516693d7bdb86cc156e0c882015c545a56fbd71fe3e3",
+      "size": 210526
     },
     {
       "category": "addon",
@@ -9649,7 +9649,7 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/manifest.json",
       "targetPath": "vanacore/soulspire_core/cache/manifest.json",
-      "sha256": "27d438d7ee533d1de60a858921ae188454431ac7ba7df88d50aea3da9269a861",
+      "sha256": "b922c1a4fa031066c98868993250febf17bd979f7a585296932c9b6ead468b08",
       "size": 1976
     },
     {
@@ -9691,8 +9691,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/arcane_torrent.lua",
       "targetPath": "vanacore/soulspire_core/core/arcane_torrent.lua",
-      "sha256": "d437d5542515436248adbb3ed93a55790244b6b57a5b025336c24ecec5d096fb",
-      "size": 16523
+      "sha256": "bbcce07f50aadca22c4510675e053c95d3744e8719d8bed151d28297e447d802",
+      "size": 17437
     },
     {
       "category": "addon",
@@ -9880,7 +9880,7 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-companions.json",
       "targetPath": "vanacore/soulspire_core/data/soul-companions.json",
-      "sha256": "a62a65c954e40713f5443aa05fc5e3b3b825e0f34315f330111c2f20ecaecd22",
+      "sha256": "365bb692eedba7547bcfe921879af3c2a06c91c2d52d165cb0c698e1c40a0dcb",
       "size": 37334
     },
     {
@@ -9908,15 +9908,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_actions.tsv",
       "targetPath": "vanacore/soulspire_core/data/soul_actions.tsv",
-      "sha256": "8bbe9413ad6ffcf3032b632bf138739212e79b0dbfae8830877fe1970d3e0cff",
-      "size": 24544
+      "sha256": "9b0db7293555d69f0d25aeed56525f8fdfe523472d2fd53e5888d0e32ea02298",
+      "size": 26929
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/visibility.tsv",
       "targetPath": "vanacore/soulspire_core/data/visibility.tsv",
-      "sha256": "344cb38a276b675d1da28c28b8e4a05ee01d047401a95703a72c280931a1accb",
-      "size": 7752
+      "sha256": "d76df1cb3c805bc1b3700147b0be038683637df02a6aaa82b41a06bb8d6a8f29",
+      "size": 8446
     },
     {
       "category": "addon",
@@ -10013,8 +10013,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/soulhud_layout.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_layout.lua",
-      "sha256": "f7341ee29c6bf07479261889d44726acc8945da9a2a1a28c93413c6d41137eed",
-      "size": 58886
+      "sha256": "1fd7997a1c8a07a34247d36d67db6a5886cea7136b5cfebbdcc8847e3c9147bf",
+      "size": 58737
     },
     {
       "category": "addon",
@@ -12645,13 +12645,13 @@
       "packageSize": 96558735,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Preview 8 verifies the December FFXI update before Play. If your installation is older, enable automatic updates in FFXI setup or update through PlayOnline. Compact Soulforge drawers now fit the full Details and Arsenal labels. Open Commands and select Soulspire between Status and Equipment. The Soulspire menu scales with your game window. Use UI Scale to adjust the automatic size. Arcane Torrent now tracks the palms of all eight character models and resumes after movement. Use Soul Echo and Soul spell names from the Magic menu in /ma and /magic macros. Your English casting messages now show those names too. Existing retail spell macros still work.",
+      "notes": "Channeler now uses Job Abilities. Cast Arcane Torrent for damage or Arcane Cascade for support. Both hit one enemy. Your party buff starts and stops with the beam. Change it with Torrent Current. When the HUD shows A, target a party member. For E, target the enemy that triggered it. Use a Current such as Restoration to react without changing the buff. Cascade echoes eligible support once on its next paid pulse. If your December FFXI files are missing, update through PlayOnline.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.63"
+    "manifestVersion": "2.2.3-testing.64"
   },
-  "version": "2.2.3-testing.63",
-  "notes": "Preview 8 verifies the December FFXI update before Play. If your installation is older, enable automatic updates in FFXI setup or update through PlayOnline. Compact Soulforge drawers now fit the full Details and Arsenal labels. Open Commands and select Soulspire between Status and Equipment. The Soulspire menu scales with your game window. Use UI Scale to adjust the automatic size. Arcane Torrent now tracks the palms of all eight character models and resumes after movement. Use Soul Echo and Soul spell names from the Magic menu in /ma and /magic macros. Your English casting messages now show those names too. Existing retail spell macros still work.",
+  "version": "2.2.3-testing.64",
+  "notes": "Channeler now uses Job Abilities. Cast Arcane Torrent for damage or Arcane Cascade for support. Both hit one enemy. Your party buff starts and stops with the beam. Change it with Torrent Current. When the HUD shows A, target a party member. For E, target the enemy that triggered it. Use a Current such as Restoration to react without changing the buff. Cascade echoes eligible support once on its next paid pulse. If your December FFXI files are missing, update through PlayOnline.",
   "retailCompatibility": [
     {
       "schema": 1,
