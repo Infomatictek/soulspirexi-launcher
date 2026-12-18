@@ -411,21 +411,24 @@ def build_testing_manifest(
                 testing_manifest["registry"]["nativeDllSha256"] = str(entry.get("sha256") or "")
                 break
 
-    # Preserve or inject explicit experimental modernClient descriptor (never sets clientVerified=true from CI).
-    if modern_client_json is not None and modern_client_json.is_file():
-        modern_cfg = json.loads(modern_client_json.read_text(encoding="utf-8"))
-        testing_manifest["modernClient"] = modern_cfg
-    else:
-        existing_testing_path = testing_dir / "manifest.json"
-        if existing_testing_path.is_file():
-            try:
-                existing_testing = json.loads(existing_testing_path.read_text(encoding="utf-8"))
-                if isinstance(existing_testing, dict) and isinstance(existing_testing.get("modernClient"), dict):
-                    testing_manifest["modernClient"] = existing_testing["modernClient"]
-            except json.JSONDecodeError:
-                pass
-
+    # Compatibility belongs to the Testing package, never inherit Stable's profiles.
     out_path = testing_dir / "manifest.json"
+    previous = json.loads(out_path.read_text(encoding="utf-8")) if out_path.is_file() else {}
+    if modern_client_json is not None and modern_client_json.is_file():
+        testing_manifest["modernClient"] = json.loads(modern_client_json.read_text(encoding="utf-8"))
+    elif isinstance(previous.get("modernClient"), dict):
+        testing_manifest["modernClient"] = previous["modernClient"]
+    testing_manifest.pop("retailCompatibility", None)
+    if "retailCompatibility" in previous:
+        rows = previous["retailCompatibility"]
+        package = testing_manifest["modernClient"]["native"]["packageSha256"]
+        registry = testing_manifest["registry"]["hash"]
+        if (len(rows) != 3 or {r["region"] for r in rows} != {"US", "EU", "JP"}
+                or any(r["packageSha256"].lower() != package.lower()
+                       or r["identityHash"] != registry or r["registryHash"] != registry for r in rows)):
+            raise ValueError("Refresh Testing retail compatibility before changing package or registry")
+        testing_manifest["retailCompatibility"] = rows
+
     out_path.write_text(json.dumps(testing_manifest, indent=2) + "\n", encoding="utf-8", newline="\n")
     return out_path
 

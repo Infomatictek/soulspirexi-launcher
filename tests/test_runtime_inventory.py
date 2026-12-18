@@ -23,3 +23,28 @@ class RuntimeInventoryTests(unittest.TestCase):
             self.assertRegex(path, r"^(addons/vanacore/(vana|libs)/|fonts/|licenses/|dlss/|[^/]+[.](exe|dll|txt|md)$)")
         for file in ("VanaCore.exe", "VanaCore.Core.dll", "LuaCore.dll", "dlss/VanaCore.Dlss.exe", "SHA256SUMS.txt", "addons/vanacore/libs/soulspire_pose.lua"):
             self.assertRegex(inventory["files"][file], r"^[0-9A-F]{64}$")
+
+    def test_current_testing_retail_profiles(self):
+        feed = json.loads((ROOT / "channels/testing/manifest.json").read_bytes())
+        catalogs = json.loads((ROOT / "Launcher3/worker/RetailPins.json").read_bytes())
+        rows = feed["retailCompatibility"]
+        self.assertEqual(feed["channel"], "testing")
+        self.assertCountEqual([row["region"] for row in rows], ["US", "EU", "JP"])
+        identity = next(e for e in feed["files"] if e["targetPath"] == "vanacore/soulspire_core/data/soul-identities.json")
+        data = json.loads((ROOT / identity["sourcePath"]).read_bytes())
+        self.assertEqual(len(data["souls"]), 66)
+        self.assertEqual(data["registryHash"], feed["registry"]["hash"])
+        for row in rows:
+            market = "JP" if row["region"] == "JP" else "US"
+            self.assertEqual(row["schema"], 1)
+            self.assertRegex(row["version"], r"^3[0-9]{7}_[0-9]{1,10}$")
+            self.assertEqual(row["pins"], catalogs[market + "-game-" + row["version"]])
+            self.assertEqual(row["sha256"], row["pins"]["Files"]["FFXiMain.dll"])
+            self.assertEqual(row["identityHash"], data["registryHash"])
+            self.assertEqual(row["registryHash"], data["registryHash"])
+            self.assertEqual(row["packageSha256"], feed["modernClient"]["native"]["packageSha256"])
+            self.assertTrue(row["adapter"].strip())
+            for field in ("size", "timestamp", "imageSize"):
+                self.assertGreater(row[field], 0)
+            for name in ("FTABLE.DAT", "VTABLE.DAT", "ROM/118/111.DAT"):
+                self.assertRegex(row["resources"][name], r"^[0-9A-F]{64}$")

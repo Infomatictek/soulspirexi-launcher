@@ -13,7 +13,12 @@ try
 {
     var root = temp.FullName;
     NativeDataChecks.Run(root);
+    if (args is ["--testing-profile", var feed]) { TestingProfileChecks.Run(feed); return; }
+    if (args is ["--testing-profile", var path, var area, var install]) { TestingProfileChecks.Run(path, area, install); return; }
     if (args is ["--native-data-checks"]) return;
+    if (args.FirstOrDefault() == "--testing-profile") throw new ArgumentException("Expected manifest [region game-directory]");
+    if (args.Length == 2 && args[0] == "baseline") TestingProfileChecks.Run("channels/testing/manifest.json");
+    var launcherVersion = LauncherSelfUpdateService.GetCurrentInformationalVersion();
     if (args is ["--retail-replay",var previous,var current]) { await RetailLab.Replay(root,previous,current); return; }
     if (args is ["--retail-lab",var action,var region,var game,var output]) { await RetailLab.Run(action,region,game,output); return; }
     if (args is ["--retail-lab",var mode,var market,var isolated,var report,var catalogs,var sha])
@@ -45,7 +50,7 @@ try
         {
             InstallRoot=root, TargetExePath=Path.Combine(root,names[0]), StagedExePath=Path.Combine(candidate,names[0]),
             StagedUpdaterPath=Path.Combine(candidate,names[1]), CurrentVersion="2.2.3-testing.55",
-            TargetVersion="3.0.0-testing.7", Channel="testing"
+            TargetVersion=launcherVersion, Channel="testing"
         };
         plan.ExpectedExeSha256=Hash(plan.StagedExePath);
         plan.ExpectedUpdaterSha256=Hash(plan.StagedUpdaterPath);
@@ -81,9 +86,9 @@ try
     var approval=ReleaseApproval.Verify(bytes,"testing",key);
     var manifest=await http.GetByteArrayAsync(url+"manifest.json");
     var parsed=JsonSerializer.Deserialize<LauncherManifest>(manifest)!;
-    approval.RequireManifest(parsed,Convert.ToHexString(SHA256.HashData(manifest)),"3.0.0-testing.7");
+    approval.RequireManifest(parsed,Convert.ToHexString(SHA256.HashData(manifest)),launcherVersion);
     bool rejected=false;
-    try{approval.RequireManifest(parsed,new string('0',64),"3.0.0-testing.7");}
+    try{approval.RequireManifest(parsed,new string('0',64),launcherVersion);}
     catch(InvalidDataException){rejected=true;}
     Require(rejected,"Tampered manifest accepted");
     Console.WriteLine("DPAPI, signed approval and manifest tampering checks passed.");

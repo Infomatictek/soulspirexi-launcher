@@ -424,6 +424,17 @@ class TestingChannelPublishTests(unittest.TestCase):
                 repo_branch="main",
             )
 
+            path = tmp_repo / "channels/testing/manifest.json"
+            prev = json.loads(path.read_text(encoding="utf-8"))
+            stable = json.loads((tmp_repo / "manifest.json").read_text(encoding="utf-8"))
+            stable.setdefault("registry", {})["hash"] = "fixture"
+            (tmp_repo / "manifest.json").write_text(json.dumps(stable), encoding="utf-8")
+            prev["modernClient"] = {"native": {"packageSha256": "a" * 64}}
+            prev["retailCompatibility"] = [
+                dict(region=r, packageSha256="a" * 64, registryHash="fixture", identityHash="fixture")
+                for r in ("US", "EU", "JP")]
+            path.write_text(json.dumps(prev), encoding="utf-8")
+
             # Downgrade (2.2.0-testing.19 <= 2.2.2-testing.1) MUST be rejected
             with self.assertRaisesRegex(ValueError, "non-monotonic"):
                 publish_testing.build_testing_manifest(
@@ -455,6 +466,7 @@ class TestingChannelPublishTests(unittest.TestCase):
                 repo_branch="main",
             )
             data = json.loads(out.read_text(encoding="utf-8"))
+            self.assertEqual(data["retailCompatibility"], prev["retailCompatibility"])
             self.assertEqual(data["manifestVersion"], "2.2.2-testing.2")
             self.assertEqual(data["repo"]["branch"], "main")
 

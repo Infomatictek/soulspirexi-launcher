@@ -40,3 +40,24 @@ and uppercase digest from the clean launcher checkout. Apply and rollback
 are limited to a marked isolated copy separate from the registered game.
 Never point these operations at an active profile. The lab is excluded from
 the player-facing update path.
+
+## Testing launcher release
+
+Run `Checks.exe --testing-profile channels/testing/manifest.json` against
+the proposed feed. Every CI run checks the profile data and registry identity.
+Launcher 3 Windows builds also use the worker's Play and updater selection
+paths for all three regions and compares the program inventory to the
+embedded catalogs. On the Windows QA client, append the installed region
+and game directory to verify the PE headers, program files and resources
+on disk. Record which installation was exercised. Matching catalogs do
+not establish a live test in another region.
+
+For a launcher update retaining the same native client, registry and
+payload, also verify the signed CI package, startup, upgrade, recovery,
+current client login, hooks, menu navigation and clean shutdown. Compare
+the published manifest and approval signatures and exact file hashes
+before activating the launcher. Keep the preceding generation available
+for rollback and require the Testing owner's approval for the launcher.
+
+The gameplay matrix, controller coverage and visual certification keep
+their own results. This check grants no gameplay or Stable certification.
