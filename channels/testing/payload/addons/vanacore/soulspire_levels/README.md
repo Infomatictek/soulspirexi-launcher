@@ -1,0 +1,16 @@
+# Soulspire Monster Levels
+
+Enable soulspire_levels in /vana > Addons. The number in the circle is the monster's effective level. Its color shows how the server rates the fight for your current level, including level sync. Use /moblevels labels to show a short grade beside the circle. Use /moblevels legend for the color key in chat. Use /moblevels off or /moblevels on to hide or show badges.
+
+| Color | Grade | Difficulty |
+|---|---|---|
+| Slate | TW | Too weak to be worthwhile |
+| Blue | IEP | Incredibly easy prey |
+| Cyan | EP | Easy prey |
+| Green | DC | Decent challenge |
+| Gold | EM | Even match |
+| Orange | T | Tough |
+| Red | VT | Very tough |
+| Violet | IT | Incredibly tough |
+
+With the server update, nearby monsters refresh automatically every two seconds, up to the nearest 30 eligible monsters within 50 yalms. Only names drawn by the game can show badges. Hidden levels and impossible-to-gauge enemies stay unmarked. On an older server, use /check to show an eligible target's badge for up to 30 seconds. The add-on never sends checks or targets enemies.

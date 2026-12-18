@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.65",
+  "manifestVersion": "2.2.3-testing.66",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
     "version": "Native Soul Job Abilities and Channeler single-target beams",
@@ -10656,6 +10656,20 @@
     },
     {
       "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_levels/README.md",
+      "targetPath": "vanacore/soulspire_levels/README.md",
+      "sha256": "45ea0f90131d9e5bc5b14a09d25532edd1adc1d00b7607a5db54492657ba609c",
+      "size": 1076
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_levels/soulspire_levels.lua",
+      "targetPath": "vanacore/soulspire_levels/soulspire_levels.lua",
+      "sha256": "eb0096f70c6795de6399a069765fc9d2898ff70295bce6102a3a0dfbd13b3e59",
+      "size": 5973
+    },
+    {
+      "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/vanastore/soulspire.lua",
       "targetPath": "vanacore/vanastore/soulspire.lua",
       "sha256": "25d67a85c8cf93d5fa40a232cd1bde101471e71792939baffeba05cfc5de4975",
@@ -12722,13 +12736,13 @@
       "packageSize": 96558735,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Choose Soulspire Check, Guide, Status, Meter and Loadouts individually in /vana > Addons with the updated launcher. Use /check, /md, /ke, /metrics or /og. Loadouts can compare armor combinations and swap saved action sets with opt-in auto mode. Extended scouting requires the matching server update.",
+      "notes": "Enable Soulspire Levels independently in /vana > Addons for round, difficulty-colored monster level badges. Use /moblevels legend or /moblevels labels. Automatic nearby badges require the matching server update. Individual /check results also work.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.65"
+    "manifestVersion": "2.2.3-testing.66"
   },
-  "version": "2.2.3-testing.65",
-  "notes": "Choose Soulspire Check, Guide, Status, Meter and Loadouts individually in /vana > Addons with the updated launcher. Use /check, /md, /ke, /metrics or /og. Loadouts can compare armor combinations and swap saved action sets with opt-in auto mode. Extended scouting requires the matching server update.",
+  "version": "2.2.3-testing.66",
+  "notes": "Enable Soulspire Levels independently in /vana > Addons for round, difficulty-colored monster level badges. Use /moblevels legend or /moblevels labels. Automatic nearby badges require the matching server update. Individual /check results also work.",
   "retailCompatibility": [
     {
       "schema": 1,

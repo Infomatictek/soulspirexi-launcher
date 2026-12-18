@@ -631,6 +631,18 @@
       "category": "native_utilities",
       "promoteToBaseOnStableRelease": true,
       "reason": "Optional, individually loadable VanaCore utility and in-game help."
+    },
+    "addons/vanacore/soulspire_levels/README.md": {
+      "kind": "testing_only",
+      "category": "native_utilities",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Optional, individually loadable VanaCore utility and in-game help."
+    },
+    "addons/vanacore/soulspire_levels/soulspire_levels.lua": {
+      "kind": "testing_only",
+      "category": "native_utilities",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Optional, individually loadable VanaCore utility and in-game help."
     }
   }
 }

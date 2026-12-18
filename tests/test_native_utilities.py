@@ -11,7 +11,7 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "channels/testing/payload/addons/vanacore"
-NAMES = ("check", "guide", "status", "meter", "loadouts")
+NAMES = ("check", "guide", "status", "meter", "loadouts", "levels")
 MOB = 0x01003001
 
 HOST = r"""
@@ -618,3 +618,106 @@ class Utilities(unittest.TestCase):
             chat('/og equip test')
             assert(#sent==1 and lines[#lines]:find('Invalid armor slot'))
         """)
+
+    def setup_levels(self):
+        self.load("levels")
+        self.lua.execute("""
+            circles={}
+            local draw=vana.imgui.GetBackgroundDrawList()
+            draw.AddCircleFilled=function(_,p,r,c) circles[#circles+1]={x=p[1],y=p[2],r=r,color=c} end
+            local entity=vana.game.entity
+            x=100
+            vana.game.entity=function(i)
+                local mob=entity(i)
+                if mob then
+                    mob.name_x,mob.name_top,mob.name_bottom=x,200,216
+                    if dead then mob.hpp=0 end
+                    if newId then mob.id=newId end
+                end
+                return mob
+            end
+        """)
+
+    @staticmethod
+    def levels_packet(rows, owner=100, level=75):
+        header=struct.pack("<I4sBBBBI",0,b"SSML",1,level,len(rows),0,owner)
+        return header+b"".join(struct.pack("<IHBB",*row) for row in rows)
+
+    def test_level_badge_all_server_grades_and_labels(self):
+        self.setup_levels()
+        self.g.chat("/moblevels labels")
+        colors=set()
+        for rank,grade in enumerate(("TW","IEP","EP","DC","EM","T","VT","IT")):
+            self.assertTrue(self.g.packet(0x1FE,self.levels_packet([(MOB,42,101,rank)])))
+            self.assertEqual(self.g.frame(),"101|"+grade)
+            circle=self.g.circles[len(self.g.circles)]
+            self.assertLess(circle.x,80)
+            self.assertEqual(circle.y,208)
+            self.assertGreater(circle.r,10)
+            colors.add(circle.color)
+        self.assertEqual(len(colors),8)
+        self.assertTrue(self.g.chat("/moblevels legend"))
+        self.assertIn("Incredibly tough",self.g.lines[len(self.g.lines)])
+        self.assertEqual(len(self.g.sent),0)
+
+    def test_multiple_badges_camera_movement_visibility_and_expiry(self):
+        self.setup_levels()
+        data=self.levels_packet([(MOB,42,75,4),(222,43,66,2)])
+        self.g.packet(0x1FE,data)
+        self.assertEqual(set(self.g.frame().split("|")),{"75","66"})
+        self.g.x=None
+        self.assertEqual(self.g.frame(),"")
+        self.g.x=20
+        self.assertIn("75",self.g.frame())
+        self.assertGreater(self.g.circles[len(self.g.circles)].x,40)
+        self.g.packet(0x1FE,self.levels_packet([(222,43,66,2)]))
+        self.assertEqual(self.g.frame(),"66")
+        self.g.now=7
+        self.assertEqual(self.g.frame(),"")
+        self.g.packet(0x1FE,data)
+        self.g.level=76
+        self.assertEqual(self.g.frame(),"")
+        self.g.level=75
+        self.g.packet(0x1FE,data)
+        self.g.emit("zone_out")
+        self.assertEqual(self.g.frame(),"")
+
+    def test_badge_fallback_hidden_reused_and_disabled(self):
+        self.setup_levels()
+        def check(msg):
+            self.g.packet(0x029,struct.pack("<IIIIIIHH",0,100,MOB,77,69,42<<16,msg,0))
+        check(174)
+        self.assertEqual(self.g.frame(),"77")
+        check(249)
+        self.assertEqual(self.g.frame(),"")
+        check(170)
+        self.g.newId=333
+        self.assertEqual(self.g.frame(),"")
+        self.g.newId=None
+        self.assertEqual(self.g.frame(),"")
+        check(178)
+        self.g.dead=True
+        self.assertEqual(self.g.frame(),"")
+        self.g.dead=False
+        self.assertTrue(self.g.chat("/moblevels off"))
+        check(174)
+        self.g.packet(0x1FE,self.levels_packet([(MOB,42,75,4)]))
+        self.g.chat("/moblevels on")
+        self.assertEqual(self.g.frame(),"")
+        self.assertFalse(self.g.chat("/md"))
+        self.assertEqual(len(self.g.sent),0)
+
+    def test_badge_rejects_malformed_foreign_and_unrelated_data(self):
+        self.setup_levels()
+        rows=[(MOB,42,76,5)]
+        data=self.levels_packet(rows)
+        for size in range(len(data)):
+            self.g.packet(0x1FE,data[:size])
+        for bad in (self.levels_packet(rows,owner=101),self.levels_packet(rows,level=76),
+                    self.levels_packet(rows*31),self.levels_packet([(MOB,42,0,4)]),
+                    self.levels_packet([(MOB,42,90,8)]),data+b"junk"):
+            self.g.packet(0x1FE,bad)
+        self.g.packet(0x1FE,data,True)
+        self.g.packet(0x1FE,data,False,True)
+        self.assertFalse(self.g.packet(0x1FE,data.replace(b"SSML",b"SSKE")))
+        self.assertEqual(self.g.frame(),"")
