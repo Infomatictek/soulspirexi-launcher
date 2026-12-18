@@ -162,13 +162,19 @@ internal static class VanaStoreBundle
     public static string RetainedLoads(string native, IEnumerable<string> lines)
     {
         var addons = Path.Combine(native,"addons","vanacore");
-        if (!File.Exists(Path.Combine(addons,"vanastore",".soulspire-store"))) return "";
+        var hasStore = File.Exists(Path.Combine(addons,"vanastore",".soulspire-store"));
         var keep = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (var line in lines)
         {
             var match = Regex.Match(line, @"^/addon load ([A-Za-z0-9_-][A-Za-z0-9_.-]{0,63}) vanacore$", RegexOptions.IgnoreCase);
             var name = match.Groups[1].Value;
-            if (!match.Success || name.StartsWith("soulspire",StringComparison.OrdinalIgnoreCase) ||
+            if (!match.Success) continue;
+            if (NativeUtilities.IsInstalled(addons, name))
+            {
+                keep.Add("/addon load " + name + " vanacore" + Environment.NewLine);
+                continue;
+            }
+            if (!hasStore || name.StartsWith("soulspire",StringComparison.OrdinalIgnoreCase) ||
                 name.Contains("..") || name.EndsWith('.') || !File.Exists(Path.Combine(addons,name,".vcaddon.json"))) continue;
             if (IsBundledPreview(addons, name)) continue;
             keep.Add("/addon load " + name + " vanacore" + Environment.NewLine);

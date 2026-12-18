@@ -117,7 +117,8 @@ internal sealed class NativeSync(string profile, LauncherSettings settings, Http
                 if (p is "vanacore/soulspire_core/data/soul-identities.json" or
                     "vanacore/soulspire_core/data/soul-weapon-config.json")
                     yield return p["vanacore/soulspire_core/".Length..];
-                if (p.StartsWith("vanacore/soulspire_core/") || p.StartsWith("vanacore/vanastore/"))
+                if (p.StartsWith("vanacore/soulspire_core/") || p.StartsWith("vanacore/vanastore/") ||
+                    NativeUtilities.Paths.Contains(p, StringComparer.Ordinal))
                     yield return "addons/" + p;
                 foreach (var (from, to) in new[]{
                     ("soulspire_soul_actions/data/","data/"),

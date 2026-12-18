@@ -42,8 +42,8 @@
     "packageSize": 96558735,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Channeler now uses Job Abilities. Cast Arcane Torrent for damage or Arcane Cascade for support. Both hit one enemy. Your party buff starts and stops with the beam. Change it with Torrent Current. When the HUD shows A, target a party member. For E, target the enemy that triggered it. Use a Current such as Restoration to react without changing the buff. Cascade echoes eligible support once on its next paid pulse. If your December FFXI files are missing, update through PlayOnline.",
+    "notes": "Choose Soulspire Check, Guide, Status, Meter and Loadouts individually in /vana > Addons with the updated launcher. Use /check, /md, /ke, /metrics or /og. Loadouts can compare armor combinations and swap saved action sets with opt-in auto mode. Extended scouting requires the matching server update.",
     "independentFlintlockModels": true
   },
-  "manifestVersion": "2.2.3-testing.64"
+  "manifestVersion": "2.2.3-testing.65"
 }
