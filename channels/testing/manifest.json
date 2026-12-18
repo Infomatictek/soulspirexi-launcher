@@ -9822,10 +9822,10 @@
     },
     {
       "category": "addon",
-      "sourcePath": "addons/vanacore/soulspire_core/core/soulhud_bridge.lua",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/soulhud_bridge.lua",
       "targetPath": "vanacore/soulspire_core/core/soulhud_bridge.lua",
-      "sha256": "a9548e95ae145c52d28bfd30ba4517a5e47c766cec0a6411ac18116e5467aa53",
-      "size": 20587
+      "sha256": "39423418142dae7da0c3ef68798ed172aed345dc1c1c200d2e48b8ffa306caf9",
+      "size": 20763
     },
     {
       "category": "addon",
@@ -9934,10 +9934,10 @@
     },
     {
       "category": "addon",
-      "sourcePath": "addons/vanacore/soulspire_core/modules/character.lua",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/modules/character.lua",
       "targetPath": "vanacore/soulspire_core/modules/character.lua",
-      "sha256": "18740786d5fa59f8910a9d03d8c705b18d35236ff32d657d23746692161bf5d9",
-      "size": 51193
+      "sha256": "405907e616c5c4c79045770667a5b701a006fc410b8137d24968230c6e3009de",
+      "size": 52432
     },
     {
       "category": "addon",
