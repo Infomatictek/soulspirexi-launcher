@@ -52,7 +52,7 @@ vana.events.on('command',function(e)
 end)
 
 vana.events.on('packet_in',function(e)
-    if visibility.receive(e) then return end
+    if visibility.receive(e) then return true end
     if e.id ~= 0x1FE or e.injected or e.blocked or not prefs.data.visible or vana.game.zoning() then return end
     local data = e.data
     if type(data) ~= 'string' or #data < 16 or #data ~= e.size or data:byte(9) ~= 1 then return end

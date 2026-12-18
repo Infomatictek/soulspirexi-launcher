@@ -46,7 +46,7 @@ vana.events.on('zone_change',reset)
 vana.events.on('logout',reset)
 
 vana.events.on('packet_in', function(e)
-    if visibility.receive(e) then return end
+    if visibility.receive(e) then return true end
     if (e.id ~= 0x1FE and e.id ~= 0x029) or e.injected or e.blocked or vana.game.zoning() then return end
     local data = e.data
     if e.id == 0x029 then

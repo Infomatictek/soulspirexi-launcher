@@ -35,7 +35,7 @@ vana.events.on('zone_change',reset)
 vana.events.on('logout',reset)
 
 vana.events.on('packet_in',function(e)
-    if prefs.data.visible and not e.blocked and visibility.receive(e) then return true end
+    if visibility.receive(e) then return true end
 end)
 
 local function draw(index,mob,entry)
@@ -71,22 +71,30 @@ end
 vana.events.on('present',function()
     local entries=prefs.data.visible and visibility.current()
     if not entries then removePlates() return end
+    -- Only the selected target gets a badge beyond the nearest page.
+    local target=vana.game.target()
+    local function wanted(index,entry)
+        return entry and entry.lv>0 and (not entry.extra or
+            (target and target.active and target.index==index and target.id==entry.id))
+    end
     for index,plate in pairs(plates) do
-        if not entries[index] then
+        if not wanted(index,entries[index]) then
             visibility.destroy(plate)
             plates[index]=nil
         end
     end
     for index,entry in pairs(entries) do
-        local mob=vana.game.entity(index)
-        if not mob or mob.id~=entry.id or not mob.is_monster or mob.hpp<=0 then
-            entries[index]=nil
-            visibility.destroy(plates[index])
-            plates[index]=nil
-        elseif entry.lv>0 and visibility.visible(mob,entries) and vana.world.attach and vana.world.update then
-            draw(index,mob,entry)
-        elseif plates[index] then
-            visibility.show(plates[index],false)
+        if wanted(index,entry) then
+            local mob=vana.game.entity(index)
+            if not mob or mob.id~=entry.id or not mob.is_monster or mob.hpp<=0 then
+                entries[index]=nil
+                visibility.destroy(plates[index])
+                plates[index]=nil
+            elseif visibility.visible(mob,entries) and vana.world.attach and vana.world.update then
+                draw(index,mob,entry)
+            elseif plates[index] then
+                visibility.show(plates[index],false)
+            end
         end
     end
 end)

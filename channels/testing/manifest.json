@@ -9691,8 +9691,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/monster_visibility.lua",
       "targetPath": "vanacore/soulspire_core/core/monster_visibility.lua",
-      "sha256": "073b480bd019c653f8f0189ae074767489088342470ca8852256a09a47d50402",
-      "size": 3445
+      "sha256": "05d717f09b3370a7b19bfc2a5373e523dccf7439094b44662e6cf552bcef84fd",
+      "size": 4266
     },
     {
       "category": "addon",
@@ -10111,8 +10111,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulspire_core.lua",
       "targetPath": "vanacore/soulspire_core/soulspire_core.lua",
-      "sha256": "4d603c4fb208f3c064d8a4603c1b1abc3c347ea33ab99a32434e5ad49a94305d",
-      "size": 46401
+      "sha256": "f7ddf51570896c1f2fddc7ac653f0217deac8cd03cc1b71b3c13980f7cdbac80",
+      "size": 46676
     },
     {
       "category": "addon",
@@ -10595,8 +10595,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_check/soulspire_check.lua",
       "targetPath": "vanacore/soulspire_check/soulspire_check.lua",
-      "sha256": "272d8629dde3ea39a6daf84ac309336cd4b069ddcecfbf885693b402620e3b94",
-      "size": 1338
+      "sha256": "8b6cfd09c6d487e98fb223fe7b4dc3ab438ea4d6a0f561f50a7473248497d75b",
+      "size": 1343
     },
     {
       "category": "addon",
@@ -10609,8 +10609,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_guide/soulspire_guide.lua",
       "targetPath": "vanacore/soulspire_guide/soulspire_guide.lua",
-      "sha256": "b7852a17c064e0d3bb48459d9bf8c2b80422fd0d5d3086f6d79a34b918681273",
-      "size": 4213
+      "sha256": "c53940ca1c2f71f4a7d5c691c1ed4354a06935f454ee5e20933fa34399b875ab",
+      "size": 4218
     },
     {
       "category": "addon",
@@ -10623,8 +10623,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_status/soulspire_status.lua",
       "targetPath": "vanacore/soulspire_status/soulspire_status.lua",
-      "sha256": "2aad2516284359e259a8e801c9d628d87eaa1900f0a4c1148fbf67897736630d",
-      "size": 4695
+      "sha256": "cf7bc1654368015a6d080325596e9cd2dc920b55dfed7e4f2bf4a086b85bec35",
+      "size": 4700
     },
     {
       "category": "addon",
@@ -10665,15 +10665,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_levels/README.md",
       "targetPath": "vanacore/soulspire_levels/README.md",
-      "sha256": "580d43752f445447aea980ec04ca853f69f5df57ce848b4402a552cf9aeae724",
-      "size": 1170
+      "sha256": "ab8a7ecfd0982f735bc9ba6a145eda1eee4f00866e8eab050aeef5e01750e2dc",
+      "size": 1238
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_levels/soulspire_levels.lua",
       "targetPath": "vanacore/soulspire_levels/soulspire_levels.lua",
-      "sha256": "da5dfd58b1fc8ea153c295581d5b027ae404ba1e6d5550aae83cbcf30d0c5ddd",
-      "size": 4573
+      "sha256": "53da6c6fbb96700b7099e1437c7514b75e6a7d8ae2a70b0d5b78aa9b5023812a",
+      "size": 4920
     },
     {
       "category": "addon",
