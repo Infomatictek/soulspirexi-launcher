@@ -130,7 +130,7 @@ fn execute(
         .map_err(|_| "Another operation is running")?;
     if !matches!(
         action.as_str(),
-        "load" | "save" | "refresh" | "sync" | "play" | "verify" | "rollback" | "update" | "retail" | "startup"
+        "load" | "save" | "refresh" | "sync" | "play" | "verify" | "rollback" | "update" | "retail" | "startup" | "play-update"
     ) {
         return Err("Unknown command".into());
     }

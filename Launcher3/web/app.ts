@@ -228,8 +228,24 @@ $("signup").onclick = async () => {
   try { await request("retail", {operation:"signup",region:field("language")}); }
   catch (e) { text("login-status", String(e)); }
 };
-function launchGame() {
+async function launchGame() {
   if (needsGame) { clientButton("open").click(); return; }
+  if (busy) return;
+  let restarting = false;
+  await task("Checking for launcher updates…", async () => {
+    progressBar.hidden = false;
+    progressBar.removeAttribute("value");
+    try {
+      const result = await request<{ exit?: boolean; message: string }>("play-update");
+      restarting = !!result.exit;
+      text("message", result.message || "Launcher is up to date.");
+    } catch (e) {
+      // A failed discovery must not block the existing signed game checks.
+      text("message", "Launcher update skipped. Retry in Settings.");
+      $("message").title = String(e);
+    }
+  });
+  if (restarting) return;
   if (!account || (!remembered && !password)) {
     loginName.value = account;
     loginName.readOnly = !!account;

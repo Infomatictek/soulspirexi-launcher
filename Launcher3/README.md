@@ -57,7 +57,7 @@ Use a disposable Windows snapshot. Check both a fresh account and an older regis
 
 ## Upgrade recovery
 
-On normal startup the launcher loads the Default profile, confirms local UI initialization and checks the selected channel once before refreshing server status. The automatic check requires both the signed hosted feed and its matching signed release approval. It never falls back to an unpublished GitHub build. If the check times out, the installed launcher remains usable. A newer eligible version downloads automatically, verifies the ZIP and both executables and starts the verified updater to replace the pair and restart.
+On normal startup the launcher loads the Default profile, confirms local UI initialization and checks the selected channel once before refreshing server status. Pressing **Play** checks the selected profile’s launcher channel again before sign-in and retail patching. If an update restarts the launcher, press **Play** again after it opens. The automatic check requires both the signed hosted feed and its matching signed release approval. It never falls back to an unpublished GitHub build. If the check times out, the installed launcher remains usable. A newer eligible version downloads automatically, verifies the ZIP and both executables and starts the verified updater to replace the pair and restart.
 
 Post-update, failure and rollback restarts skip the automatic check. After rollback, the same target and older releases stay on hold until a newer release appears or the user explicitly retries in Settings. Registry repair, FFXI download and game updates remain separate actions.
 

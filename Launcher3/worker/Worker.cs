@@ -255,10 +255,10 @@ internal static class Worker
         var updater = new LauncherSelfUpdateService();
         if (r.Action == "rollback")
             return new { exit = updater.LaunchRollbackAndPrepareRestart(launcher, r.Parent) };
-        if (r.Action is "startup" or "update")
+        if (r.Action is "startup" or "play-update" or "update")
         {
-            bool automatic = r.Action == "startup";
-            if (automatic && r.Options.TryGetProperty("skip", out var skip) && skip.GetBoolean())
+            bool automatic = r.Action != "update";
+            if (r.Action == "startup" && r.Options.TryGetProperty("skip", out var skip) && skip.GetBoolean())
                 return new { message = "" };
             return await StartupUpdate.Run(updater, s.UpdateChannel, launcher, r.Parent, automatic);
         }

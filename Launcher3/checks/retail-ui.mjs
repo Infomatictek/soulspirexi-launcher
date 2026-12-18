@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { setImmediate as tick } from "node:timers/promises";
 const app=readFileSync(new URL("../dist/app.js",import.meta.url),"utf8");
 const html=readFileSync(new URL("../web/index.html",import.meta.url),"utf8");
-for(const mode of ["new","wizard","blocked","optout","outdated","failed","current","offline","unmanaged"]){
+for(const mode of ["new","wizard","blocked","optout","outdated","failed","current","offline","unmanaged","restarting","unavailable","login"]){
   const controls=new Map(), calls=[];
   const node=id=>{
     if(!controls.has(id)) controls.set(id,{
@@ -26,12 +26,16 @@ for(const mode of ["new","wizard","blocked","optout","outdated","failed","curren
     const op=p.action==="retail"?p.options.operation:p.action;
     calls.push(op);
     switch(op){
-      case "load": return {saved:true,username:"test",language:"US",ffxiPath:installed?"C:\\Game":"",
+      case "load": return {saved:mode!=="login",username:"test",language:"US",ffxiPath:installed?"C:\\Game":"",
         installed,gameInstalled:installed,retailManaged:managed,updateChannel:1};
+      case "play-update":
+        assert.equal(p.password,"");
+        if(mode==="unavailable") throw Error("Feed unavailable");
+        return {exit:mode==="restarting"};
       case "startup":case "refresh":case "use":case "sync":case "play": return {};
       case "versions":
         if(mode==="offline") throw Error("offline");
-        return {game:mode==="current"?current:{status:"different",local:"30261102_0",remote:current.remote},viewer:current};
+        return {game:mode==="current"||mode==="unavailable"?current:{status:"different",local:"30261102_0",remote:current.remote},viewer:current};
       case "autopatch":
         assert.equal(p.password,"");
         if(mode==="failed")throw Error("Checksum failed");
@@ -66,6 +70,13 @@ for(const mode of ["new","wizard","blocked","optout","outdated","failed","curren
     assert(calls.indexOf("autopatch")<calls.indexOf("sync"));
     node("retail-start").click();await tick();
   }
+  assert.equal(calls.filter(x=>x==="play-update").length,1);
+  if(mode==="restarting" || mode==="login"){
+    assert.equal(node("login").open===true,mode==="login");
+    assert(!calls.includes("play") && !calls.includes("versions"));
+    continue;
+  }
+  if(!fresh) assert(calls.indexOf("play-update")<calls.lastIndexOf("versions"));
   assert.equal(calls.includes("play"),mode!=="failed",mode+" "+calls);
   assert.equal(calls.filter(x=>x==="autopatch").length,fresh||mode==="outdated"||mode==="failed"?1:0);
   assert(!calls.includes("patch"));
