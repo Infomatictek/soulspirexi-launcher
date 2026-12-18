@@ -28,12 +28,24 @@ local function integer(data,i)
     local a,b,c,d = data:byte(i,i+3)
     return a+256*b+65536*c+16777216*d
 end
--- Header, "SSAT", version, phase, paid ticks, caster, resolved mob, serial.
+-- ImGui colors are packed BGR. Keep the v1 violet for a rolling upgrade.
+-- Each caster has its own palette, including palms, impact and the paid pulse.
+local palettes = {
+    [0]={0xff0490,0xff0ba0,0xf638e9,0xff45fa,0xf626eb,0xff79ff,0xffedff},
+    [1]={0x082aff,0x1043ff,0x1c74ff,0x28bdff,0x165bff,0x75dfff,0xe1f8ff}, -- Destruction
+    [2]={0x56c409,0x59db10,0x80f331,0xa3ff63,0x77ef24,0xb5ff8a,0xeaffef}, -- Restoration
+    [3]={0xef2078,0xff2c92,0xff5db7,0xff6ae3,0xfc41a0,0xff98e1,0xffecfc}, -- Replenishment
+    [4]={0xff560b,0xff7310,0xffb031,0xffe35e,0xff9b28,0xffed8e,0xfffce9}, -- Preservation
+}
+-- Header, "SSAT", version, phase, paid ticks, caster, resolved mob, serial, v2 Current.
+
 -- Keep a short history after stops to reject delayed or duplicate snapshots.
 function M.receive(data,size,now)
-    if type(data)~='string' or #data~=24 or (size and size~=24)
-        or data:sub(5,8)~='SSAT' or data:byte(9)~=1 then return end
-    local state,lo,hi = data:byte(10,12)
+    if type(data)~='string' or (size and size~=#data) or data:sub(5,8)~='SSAT' then return end
+    local version,state,lo,hi = data:byte(9,12)
+    if not ((version==1 and #data==24) or (version==2 and #data==28)) then return end
+    local current = version==2 and integer(data,25) or 0
+    if version==2 and (current>4 or (state==0)~=(current==0)) then return end
     local ticks,id,target,seq = lo+256*hi,integer(data,13),integer(data,17),integer(data,21)
     if state>2 or id==0 or id==target or (state==0)~=(target==0) then return end
     if now>=nextSweep then
@@ -59,6 +71,7 @@ function M.receive(data,size,now)
         count=count+1
         casts[id]=c
     end
+    c.colors=palettes[current]
     if state==2 then
         unpose(c)
         c.beat,c.opening=nil,false
@@ -218,13 +231,13 @@ end
 local function tint(c,a)
     return c+16777216*math.floor(255*min(1,max(0,a))+0.5)
 end
-local function knot(dl,pt,r,g)
-    dl:AddCircleFilled(pt,r*2.1,tint(0xff109a,0.12*g),16)
-    dl:AddCircleFilled(pt,r*1.28,tint(0xff38ce,0.26*g),16)
-    dl:AddCircleFilled(pt,r*0.76,tint(0xff70ff,0.75*g),16)
-    dl:AddCircleFilled(pt,r*0.36,tint(0xffdfff,0.96*g),12)
+local function knot(colors,dl,pt,r,g)
+    dl:AddCircleFilled(pt,r*2.1,tint(colors[1],0.12*g),16)
+    dl:AddCircleFilled(pt,r*1.28,tint(colors[2],0.26*g),16)
+    dl:AddCircleFilled(pt,r*0.76,tint(colors[6],0.75*g),16)
+    dl:AddCircleFilled(pt,r*0.36,tint(colors[7],0.96*g),12)
 end
--- Two faint channels of light meet at the existing violet core.
+-- Two channels of light meet at the same core.
 local function palms(c,dl,a,point,k,gain,t)
     if not c.posed then return end
     local p=hands[c.race]
@@ -233,16 +246,16 @@ local function palms(c,dl,a,point,k,gain,t)
         if px and py then
             local pt={px,py}
             local r=max(1.65,min(14,k*.071))
-            dl:AddLine(pt,point,tint(0xfa38de,.25*gain),r*1.75)
-            dl:AddLine(pt,point,tint(0xffbfff,.82*gain),max(.85,r*.35))
-            knot(dl,pt,r,gain*(.68+.11*sin(t*5+i)))
+            dl:AddLine(pt,point,tint(c.colors[3],.25*gain),r*1.75)
+            dl:AddLine(pt,point,tint(c.colors[6],.82*gain),max(.85,r*.35))
+            knot(c.colors,dl,pt,r,gain*(.68+.11*sin(t*5+i)))
         end
     end
 end
 
 -- A short contact ripple on arrival, then one at the head of each
 -- server-confirmed pulse. Nothing is left behind on the ground.
-local function impact(dl,point,k,elapsed,gain,t,beat,opening)
+local function impact(colors,dl,point,k,elapsed,gain,t,beat,opening)
     local age=opening and elapsed-.19 or 99
     if beat>=1/2.2 and beat<1 then age=beat-1/2.2 end
     if age<0 or age>=.38 then return end
@@ -250,15 +263,15 @@ local function impact(dl,point,k,elapsed,gain,t,beat,opening)
     local strength=(1-u)^2*gain
     local rad=max(4,min(37,k*.27))
     local size=rad*(.28+.87*(1-(1-u)^3))
-    dl:AddCircle(point,size,tint(0xff9eff,.69*strength),24,max(.85,rad*.075))
-    dl:AddCircleFilled(point,rad*.53,tint(0xffeaff,.49*strength),18)
+    dl:AddCircle(point,size,tint(colors[6],.69*strength),24,max(.85,rad*.075))
+    dl:AddCircleFilled(point,rad*.53,tint(colors[7],.49*strength),18)
     for i=0,5 do
         local phi=i*tau/6+t*.42
         local dist=size*(1.10+.18*cos(i*4.7))
         local dx,dy=cos(phi)*dist,sin(phi)*dist
         local pt={point[1]+dx,point[2]+dy-rad*.32*u}
-        dl:AddLine({pt[1]-.26*dx,pt[2]-.26*dy},pt,tint(0xff94f7,.75*strength),max(1,rad*.065))
-        dl:AddCircleFilled(pt,max(.78,rad*.069),tint(0xffeeff,.95*strength),7)
+        dl:AddLine({pt[1]-.26*dx,pt[2]-.26*dy},pt,tint(colors[6],.75*strength),max(1,rad*.065))
+        dl:AddCircleFilled(pt,max(.78,rad*.069),tint(colors[7],.95*strength),7)
     end
 end
 
@@ -337,27 +350,27 @@ local function ribbon(c,a,b,elapsed,beat,detail,alpha)
             prev=row
         end
     end
-    layer(1,0xff0490,0.095)
-    layer(3,0xff0ba0,0.23)
-    layer(5,0xf638e9,0.72)
-    layer(7,0xff45fa,0.61)
-    layer(9,0xf626eb,0.62)
-    layer(11,0xff79ff,0.91)
-    layer(13,0xffedff,0.90)
+    layer(1,c.colors[1],0.095)
+    layer(3,c.colors[2],0.23)
+    layer(5,c.colors[3],0.72)
+    layer(7,c.colors[4],0.61)
+    layer(9,c.colors[5],0.62)
+    layer(11,c.colors[6],0.91)
+    layer(13,c.colors[7],0.90)
     for i=0,14,(detail<24 and 3 or 1) do
         local u=((i+0.5+t*7.5)%15)/15
         if u<=reach then
             local row=samples[1+math.floor(n*u/max(reach,0.0001))]
             local d=row.k*4*u*(1-u)*0.22*sin(26*u-t*tau)
             local point={row.pt[1]+nx*d,row.pt[2]+ny*d}
-            dl:AddCircleFilled(point,max(0.85,row.k*0.016),tint(0xffacff,0.85*gain),8)
+            dl:AddCircleFilled(point,max(0.85,row.k*0.016),tint(c.colors[6],0.85*gain),8)
         end
     end
     first,last=samples[1],samples[n+1]
     palms(c,dl,a,first.pt,first.k,gain,t)
-    knot(dl,first.pt,max(2,first.k*0.095),gain*(0.91+0.12*sin(t*tau)))
-    knot(dl,last.pt,max(2,last.k*0.105),gain*reach)
-    impact(dl,last.pt,last.k,elapsed,gain,t,beat,c.opening)
+    knot(c.colors,dl,first.pt,max(2,first.k*0.095),gain*(0.91+0.12*sin(t*tau)))
+    knot(c.colors,dl,last.pt,max(2,last.k*0.105),gain*reach)
+    impact(c.colors,dl,last.pt,last.k,elapsed,gain,t,beat,c.opening)
     return true
 end
 

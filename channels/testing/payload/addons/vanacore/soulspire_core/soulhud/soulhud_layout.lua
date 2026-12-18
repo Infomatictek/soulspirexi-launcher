@@ -356,8 +356,6 @@ BESPOKE.channeler = function(kv)
     local pri      = str(kv, 'primary')
     if pri == '' then pri = 'preservation' end
     local sec      = str(kv, 'secondary')
-    local sel      = str(kv, 'selected')
-    if sel == '' then sel = 'ally' end
     local tor      = str(kv, 'torrent')
     local rxCd     = num(kv, 'rx_cd')
     local convRem  = num(kv, 'conv_rem')
@@ -372,33 +370,31 @@ BESPOKE.channeler = function(kv)
         curTag = curTag .. '/' .. (shortCur[sec] or sec:upper())
     end
     local torTag = (tor == 'cascade' and 'CASC') or (tor == 'torrent' and 'TORR') or 'IDLE'
+    if tor == 'cascade' and num(kv, 'echo') > 0 then torTag = 'ECHO' end
     local cdTag  = rxCd > 0 and string.format('CD %ds', rxCd) or 'RX RDY'
 
     -- Two stable event slots: zero stale display when rem <= 0
     local aTxt = (allyRem > 0 and allyKind ~= '') and string.format('%s %ds', allyKind:upper():sub(1, 5), allyRem) or 'Quiet'
     local eTxt = (enmRem > 0 and enmKind ~= '') and string.format('%s %ds', enmKind:upper():sub(1, 5), enmRem) or 'Quiet'
-    local aMark = (sel == 'ally') and '>' or ''
-    local eMark = (sel == 'enemy') and '>' or ''
 
-    local rightText = string.format('%sA:%s  %sE:%s  %s', aMark, aTxt, eMark, eTxt, cdTag)
+    local rightText = string.format('A:%s  E:%s  %s', aTxt, eTxt, cdTag)
     local liveCount = ((allyRem > 0 and allyKind ~= '') and 1 or 0) + ((enmRem > 0 and enmKind ~= '') and 1 or 0)
-    local headerLabel = convRem > 0 and string.format('CONVERGENCE %ds', convRem) or string.format('%s · %s', curTag, torTag)
+    local headerLabel = torTag=='IDLE' and ('OFF · '..curTag) or (torTag..' · '..curTag)
+    local gem = ({destruction='crimson',restoration='emerald',replenishment='violet',preservation='azure'})[pri] or 'violet'
 
     local bar
     if convRem > 0 then
         bar = timerBar('chn_conv', 'Absolute Convergence', convRem, 'Idle', 30)
-    elseif sel == 'enemy' and enmRem > 0 then
+    elseif enmRem > 0 and (allyRem <= 0 or enmRem < allyRem) then
         bar = timerBar('chn_enemy', 'Enemy: ' .. enmKind, enmRem, 'Quiet', 8)
     elseif allyRem > 0 then
         bar = timerBar('chn_ally', 'Ally: ' .. allyKind, allyRem, 'Quiet', 8)
-    elseif enmRem > 0 then
-        bar = timerBar('chn_enemy', 'Enemy: ' .. enmKind, enmRem, 'Quiet', 8)
     else
         bar = timerBar('chn_rx', 'Reaction Cooldown', rxCd, 'Ready', 5)
     end
 
     return {
-        pips = pips(headerLabel, liveCount, 2, convRem > 0 and 'gold' or 'violet', liveCount > 0 or convRem > 0, rightText),
+        pips = pips(headerLabel, liveCount, 2, gem, liveCount > 0 or convRem > 0, rightText),
         bar  = bar,
     }
 end

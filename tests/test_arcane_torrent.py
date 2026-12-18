@@ -21,6 +21,11 @@ def snapshot(seq, phase=1, caster=ME, target=MOB, ticks=0, magic=b"SSAT", versio
                        caster, target, seq)
 
 
+def current_snapshot(seq, current, phase=1):
+    return struct.pack("<HH4sBBHIIII", 0x0FFC, 27, b"SSAT", 2, phase, 0,
+                       ME, MOB if phase else 0, seq, current)
+
+
 MOCKS = r"""
 now,zone,plays,offs,render = 0,88,0,0,'d3d12'
 poses,by_slot,by_id = {},{},{}
@@ -42,6 +47,7 @@ function dl:AddQuadFilled(a,b,c,d,col)
         assert(math.abs(pt[1])<4000 and math.abs(pt[2])<4000)
     end
     quads=quads+1
+    if colors then colors[col % 16777216] = true end
     tip=(b[1]+c[1])*.5
 end
 function dl:AddLine(a,b,col,w) assert(w>0) end
@@ -134,6 +140,30 @@ class ArcaneTorrentTests(unittest.TestCase):
                 self.receive(0, packet, size)
                 self.assertFalse(self.show(0.5))
                 self.assertEqual(self.g.plays, 0)
+
+    def test_beam_current_changes_during_rollout_and_rejects_invalid_colors(self):
+        self.receive(0, snapshot(1))
+        self.assertTrue(self.show(.6))
+        plays = self.g.plays
+        for current, color in enumerate((0x082aff, 0x56c409, 0xef2078, 0xff560b), 1):
+            seq = current + 1
+            self.receive(current, current_snapshot(seq, 0))
+            self.receive(current, current_snapshot(seq, 5))
+            self.receive(current, current_snapshot(seq, current))
+            self.g.colors = self.lua.table()
+            self.assertTrue(self.show(current + .4))
+            self.assertTrue(self.g.colors[color])
+            self.assertEqual(self.g.plays, plays)
+        self.receive(5, current_snapshot(6, 4, phase=2))
+        self.assertFalse(self.show(5.1))
+        self.receive(6, current_snapshot(7, 4))
+        self.assertTrue(self.show(6.5))
+        self.receive(7, current_snapshot(8, 4, phase=0))
+        self.assertTrue(self.show(7.1))
+        self.receive(7.2, current_snapshot(8, 0, phase=0))
+        self.assertFalse(self.show(7.3))
+        self.receive(8, snapshot(9))
+        self.assertTrue(self.show(8.5))
 
     def test_reach_then_loop_and_yield_to_movement(self):
         self.g.intro = True
