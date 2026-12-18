@@ -7,7 +7,7 @@ internal static class NativeUtilities
 {
     static readonly string[] Names =
     [
-        "soulspire_check", "soulspire_guide", "soulspire_status", "soulspire_meter", "soulspire_loadouts"
+        "soulspire_check", "soulspire_guide", "soulspire_status", "soulspire_meter", "soulspire_loadouts", "soulspire_levels"
     ];
 
     internal static IEnumerable<string> Paths =>

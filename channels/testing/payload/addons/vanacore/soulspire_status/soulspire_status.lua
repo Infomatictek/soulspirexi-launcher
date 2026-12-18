@@ -1,7 +1,9 @@
 addon.name = 'soulspire_status'
 addon.author = 'SoulspireXI'
-addon.version = '1.0.0'
+addon.version = '1.1.0'
 addon.desc = 'Float enemy HP and timed effects over the target. /ke'
+
+local visibility=dofile(addon.path..'/../soulspire_core/core/monster_visibility.lua')
 
 local function word(s, i)
     return s:byte(i) + 256 * s:byte(i + 1)
@@ -27,11 +29,19 @@ if addon.path then
     if ok and type(data) == 'table' then catalog = data.byEffectId or {} end
 end
 
-local snapshot
-local function clear() snapshot = nil end
-vana.events.on('zone_out',clear)
-vana.events.on('zone_change',clear)
-vana.events.on('logout',clear)
+local snapshot,plate
+local function clear()
+    visibility.destroy(plate)
+    plate,snapshot=nil,nil
+end
+vana.events.on('unload',clear)
+local function reset()
+    clear()
+    visibility.reset()
+end
+vana.events.on('zone_out',reset)
+vana.events.on('zone_change',reset)
+vana.events.on('logout',reset)
 vana.events.on('command',function(e)
     local cmd = e.command:lower()
     if cmd ~= '/ke' and cmd ~= '/kazenoeye' then return false end
@@ -42,6 +52,7 @@ vana.events.on('command',function(e)
 end)
 
 vana.events.on('packet_in',function(e)
+    if visibility.receive(e) then return true end
     if e.id ~= 0x1FE or e.injected or e.blocked or not prefs.data.visible or vana.game.zoning() then return end
     local data = e.data
     if type(data) ~= 'string' or #data < 16 or #data ~= e.size or data:byte(9) ~= 1 then return end
@@ -66,10 +77,20 @@ vana.events.on('packet_in',function(e)
 end)
 
 vana.events.on('present',function()
-    if not prefs.data.visible or vana.game.zoning() then return end
+    if not prefs.data.visible or vana.game.zoning() then clear() return end
     local e = target()
     if not e then clear() return end
-    local ui, now = vana.imgui, vana.time.clock()
+    local entries=visibility.current()
+    if not entries then
+        visibility.destroy(plate)
+        plate=nil
+        return
+    end
+    if not visibility.visible(e,entries) or not vana.world.attach then
+        if plate then visibility.show(plate,false) end
+        return
+    end
+    local now=vana.time.clock()
     local lines = { ('HP  %d%%'):format(e.hpp) }
     if snapshot and snapshot.id == e.id and snapshot.expires > now then
         local active = {}
@@ -84,17 +105,20 @@ vana.events.on('present',function()
         end
         if #active > 8 then lines[#lines+1] = ('+%d more'):format(#active-8) end
     end
-    local width, step = 164, ui.GetTextLineHeightWithSpacing()
-    for _, line in ipairs(lines) do width = math.max(width, ui.CalcTextSize(line)+24) end
-    local sw, sh = vana.ui.screen()
-    local height = #lines*step+18
-    local x = math.max(0, math.min(sw-width, (e.name_x or sw/2)-width/2))
-    local y = math.max(0, math.min(sh-height, e.name_top and e.name_top-height-6 or sh*0.12))
-    local dl = ui.GetBackgroundDrawList()
-    dl:AddRectFilled({x,y}, {x+width,y+height}, 0xDB21170F, 6)
-    dl:AddRectFilled({x+8,y+height-8}, {x+width-8,y+height-4}, 0xFF443931, 2)
-    dl:AddRectFilled({x+8,y+height-8}, {x+8+(width-16)*e.hpp/100,y+height-4}, 0xFF7772F5, 2)
-    for i, line in ipairs(lines) do
-        dl:AddText({x+12,y+6+(i-1)*step}, i==1 and 0xFF94DEFF or 0xFFF6F2E9, line)
+    local text=table.concat(lines,'\n')
+    if plate and plate.id==e.id and plate.text==text and plate.index==e.index then
+        visibility.show(plate,true)
+        return
     end
+    visibility.destroy(plate)
+    plate={id=e.id,index=e.index,text=text}
+    local function box(kind,x,y,options)
+        return visibility.attach(plate,e.index,'above',x,y,kind,options)
+    end
+    local label=box('text',0,-16,{text=text,size=15,color='#E9F2F6',padding=6,background='#0F1721DB'})
+    local width=math.max(144,label.width)
+    local fill=math.max(1,math.floor(width*e.hpp/100))
+    box('rect',0,-10,{width=width,height=5,color='#313944',radius=2})
+    box('rect',(fill-width)/2,-10,{width=fill,height=5,color='#F57277',radius=2})
+    visibility.show(plate,true)
 end)

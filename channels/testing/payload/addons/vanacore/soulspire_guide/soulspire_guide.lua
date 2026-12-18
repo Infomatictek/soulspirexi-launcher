@@ -1,7 +1,9 @@
 addon.name = 'soulspire_guide'
 addon.author = 'SoulspireXI'
-addon.version = '1.0.0'
+addon.version = '1.1.0'
 addon.desc = 'Show target details and live monster scouting reports. /mobdb or /md'
+
+local visibility=dofile(addon.path..'/../soulspire_core/core/monster_visibility.lua')
 
 local elements = { 'Fire', 'Ice', 'Wind', 'Earth', 'Thunder', 'Water', 'Light', 'Dark' }
 local function word(s, i)
@@ -35,11 +37,16 @@ end
 local prefs = vana.settings.register({defaults={visible=true}})
 local report, check
 local function clear() report, check = nil, nil end
-vana.events.on('zone_out',clear)
-vana.events.on('zone_change',clear)
-vana.events.on('logout',clear)
+local function reset()
+    clear()
+    visibility.reset()
+end
+vana.events.on('zone_out',reset)
+vana.events.on('zone_change',reset)
+vana.events.on('logout',reset)
 
 vana.events.on('packet_in', function(e)
+    if visibility.receive(e) then return true end
     if (e.id ~= 0x1FE and e.id ~= 0x029) or e.injected or e.blocked or vana.game.zoning() then return end
     local data = e.data
     if e.id == 0x029 then
@@ -76,6 +83,7 @@ vana.events.on('present',function()
     if not prefs.data.visible or vana.game.zoning() then return end
     local mob = target()
     if not mob then clear() return end
+    if not visibility.visible(mob,visibility.current()) then return end
     local focus = mob.target_index > 0 and vana.game.entity(mob.target_index)
     local state = focus and focus.is_pc and ('Targets ' .. focus.name) or (mob.claimed and 'Claimed' or 'Unclaimed')
     local title = ('%s   %.1fy   %s'):format(mob.name, mob.distance_yalms, state)

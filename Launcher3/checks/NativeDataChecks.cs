@@ -70,14 +70,14 @@ internal static class NativeDataChecks
                 throw new Exception("Missing utility in native overlay");
             if (path.EndsWith(".lua")) enabled.Add("/addon load " + Path.GetFileNameWithoutExtension(path) + " vanacore");
         }
-        if (enabled.Count != 5) throw new Exception("Expected five optional utilities");
+        if (enabled.Count != 6) throw new Exception("Expected six optional utilities");
         foreach (var disabled in enabled)
         {
             var chosen = enabled.Where(line => line != disabled).ToArray();
             var retained = VanaStoreBundle.RetainedLoads(profile, chosen.Concat(chosen).Concat(
                 ["/addon load soulspire_core vanacore", "/addon load soulspire_other vanacore", "/addon load soulspire_meter ashita"]));
             var lines = retained.Split(Environment.NewLine, StringSplitOptions.RemoveEmptyEntries);
-            if (lines.Length != 4 || !chosen.ToHashSet().SetEquals(lines) ||
+            if (lines.Length != chosen.Length || !chosen.ToHashSet().SetEquals(lines) ||
                 VanaStoreBundle.RetainedLoads(profile, lines) != retained)
                 throw new Exception("Independent boot selection lost for " + disabled);
         }
