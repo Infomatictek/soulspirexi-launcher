@@ -8,42 +8,42 @@
   "baseline": {
     "profile": "baseline",
     "version": "0.9.57",
-    "tag": "v0.9.57-soulspire-native.44",
-    "commitSha": "8b7ad2a95d99ca5f9f648ac83382620a9b0fac5d",
+    "tag": "v0.9.57-soulspire-native.45",
+    "commitSha": "07a0a55ef1b9ea3199432560eb6fc717817f77a3",
     "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.44/soulspirexi-client-experimental-0.9.57-8b7ad2a95d-win32.zip",
-    "packageSha256": "e500d0d6b6d81521d30ba01c41dc9df7cf1177612e5204868abe60d5836a9f17",
-    "packageSize": 96561740,
+    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.45/soulspirexi-client-experimental-0.9.57-07a0a55ef1-win32.zip",
+    "packageSha256": "7afb0e299bcdc707256520c718b0a97b6b087a6a80063afea5c3f3698dc543e3",
+    "packageSize": 96568195,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Soul Sanctum shows individual soul levels and catch-up rates for enrolled testers on compatible servers. Restart the game after updating."
+    "notes": "Penitent White Mages can fire single-target staff shots from up to 13 yalms. Inspect a supported staff and press Ctrl+F8 to toggle its Soul preview. Restart the game after updating."
   },
   "compat": {
     "profile": "compat",
     "version": "0.9.57",
-    "tag": "v0.9.57-soulspire-native.44",
-    "commitSha": "8b7ad2a95d99ca5f9f648ac83382620a9b0fac5d",
+    "tag": "v0.9.57-soulspire-native.45",
+    "commitSha": "07a0a55ef1b9ea3199432560eb6fc717817f77a3",
     "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.44/soulspirexi-client-experimental-0.9.57-8b7ad2a95d-win32.zip",
-    "packageSha256": "e500d0d6b6d81521d30ba01c41dc9df7cf1177612e5204868abe60d5836a9f17",
-    "packageSize": 96561740,
+    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.45/soulspirexi-client-experimental-0.9.57-07a0a55ef1-win32.zip",
+    "packageSha256": "7afb0e299bcdc707256520c718b0a97b6b087a6a80063afea5c3f3698dc543e3",
+    "packageSize": 96568195,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Soul Sanctum shows individual soul levels and catch-up rates for enrolled testers on compatible servers. Restart the game after updating."
+    "notes": "Penitent White Mages can fire single-target staff shots from up to 13 yalms. Inspect a supported staff and press Ctrl+F8 to toggle its Soul preview. Restart the game after updating."
   },
   "native": {
     "profile": "native",
     "version": "0.9.57",
-    "tag": "v0.9.57-soulspire-native.44",
-    "commitSha": "8b7ad2a95d99ca5f9f648ac83382620a9b0fac5d",
+    "tag": "v0.9.57-soulspire-native.45",
+    "commitSha": "07a0a55ef1b9ea3199432560eb6fc717817f77a3",
     "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.44/soulspirexi-client-experimental-0.9.57-8b7ad2a95d-win32.zip",
-    "packageSha256": "e500d0d6b6d81521d30ba01c41dc9df7cf1177612e5204868abe60d5836a9f17",
-    "packageSize": 96561740,
+    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.45/soulspirexi-client-experimental-0.9.57-07a0a55ef1-win32.zip",
+    "packageSha256": "7afb0e299bcdc707256520c718b0a97b6b087a6a80063afea5c3f3698dc543e3",
+    "packageSize": 96568195,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Soul Sanctum shows individual soul levels and catch-up rates for enrolled testers on compatible servers. Restart the game after updating.",
+    "notes": "Penitent White Mages can fire single-target staff shots from up to 13 yalms. Inspect a supported staff and press Ctrl+F8 to toggle its Soul preview. Restart the game after updating.",
     "independentFlintlockModels": true
   },
-  "manifestVersion": "2.2.3-testing.71"
+  "manifestVersion": "2.2.3-testing.72"
 }
