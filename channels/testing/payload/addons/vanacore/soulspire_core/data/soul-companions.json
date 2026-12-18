@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "registryVersion": "2026.11.22-66-souls-approved",
-  "companionHash": "9311b7fb16262a10",
+  "companionHash": "838e317b96c338b7",
   "trustSpellBaseId": 896,
   "trustSpellLastSoulId": 961,
   "trustSpellMaxId": 1023,
@@ -662,14 +662,14 @@
       "branchId": 3,
       "canonicalKey": "nightblade",
       "internalKey": "nightblade",
-      "displayName": "Fūin",
-      "abbreviation": "FUI",
+      "displayName": "Shadowseal",
+      "abbreviation": "SHS",
       "roleCategory": "support",
       "positioningProfile": "melee",
       "iconAsset": "assets/crystals/nightblade.png",
       "iconId": 22,
       "iconIdV2": 1014,
-      "description": "Fūin (NIN Support) - React to enemy telegraphs with a seal that disrupts one hostile spell or weakens one physical move."
+      "description": "Shadowseal (NIN Support) - React to enemy telegraphs with a seal that disrupts one hostile spell or weakens one..."
     },
     {
       "spellId": 935,

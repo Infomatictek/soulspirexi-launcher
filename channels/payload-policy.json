@@ -558,7 +558,7 @@
       "kind": "stable_freeze_shadow",
       "category": "testing_registry_sync",
       "promoteToBaseOnStableRelease": true,
-      "reason": "Testing registry 93e249fd96650c33 explicit 66-Soul positioningProfile companion metadata (Stable frozen at cf86aa59ff8d16c6)."
+      "reason": "Testing registry 6e1f5eb511fb2643 with Shadowseal and 66-Soul positioningProfile companion metadata (Stable frozen at cf86aa59ff8d16c6)."
     },
     "addons/vanacore/soulspire_core/soulforge/soulforge_ui.lua": {
       "kind": "stable_freeze_shadow",
@@ -649,6 +649,90 @@
       "category": "native_utilities",
       "promoteToBaseOnStableRelease": true,
       "reason": "Shared camera visibility and depth-tested name attachments for native monster utilities."
+    },
+    "addons/ashita4/crystalsocket/soul_registry_generated.lua": {
+      "kind": "stable_freeze_shadow",
+      "category": "soul_identity",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Shadowseal presentation for Ninja Support in Testing."
+    },
+    "addons/ashita4/soulspire_core/core/soul_registry_generated.lua": {
+      "kind": "stable_freeze_shadow",
+      "category": "soul_identity",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Shadowseal presentation for Ninja Support in Testing."
+    },
+    "addons/ashita4/soulspire_soul_actions/soul_registry_generated.lua": {
+      "kind": "stable_freeze_shadow",
+      "category": "soul_identity",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Shadowseal presentation for Ninja Support in Testing."
+    },
+    "addons/ashita4/soulspire_soulhud/soulhud_roster.lua": {
+      "kind": "stable_freeze_shadow",
+      "category": "soul_identity",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Shadowseal presentation for Ninja Support in Testing."
+    },
+    "addons/ashita4/soulspire_soulhud/soulhud_roster_generated.lua": {
+      "kind": "stable_freeze_shadow",
+      "category": "soul_identity",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Shadowseal presentation for Ninja Support in Testing."
+    },
+    "addons/ashita4/soulspire_talents/soul_registry_generated.lua": {
+      "kind": "stable_freeze_shadow",
+      "category": "soul_identity",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Shadowseal presentation for Ninja Support in Testing."
+    },
+    "addons/ashita4/soulspire_talents/soulforge_state.lua": {
+      "kind": "stable_freeze_shadow",
+      "category": "soul_identity",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Shadowseal presentation for Ninja Support in Testing."
+    },
+    "addons/vanacore/soulspire_core/core/data_service.lua": {
+      "kind": "stable_freeze_shadow",
+      "category": "soul_identity",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Shadowseal presentation for Ninja Support in Testing."
+    },
+    "addons/vanacore/soulspire_core/core/soul_registry_generated.lua": {
+      "kind": "stable_freeze_shadow",
+      "category": "soul_identity",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Shadowseal presentation for Ninja Support in Testing."
+    },
+    "addons/vanacore/soulspire_core/soulhud/soulhud_roster.lua": {
+      "kind": "stable_freeze_shadow",
+      "category": "soul_identity",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Shadowseal presentation for Ninja Support in Testing."
+    },
+    "addons/vanacore/soulspire_core/soulhud/soulhud_roster_generated.lua": {
+      "kind": "stable_freeze_shadow",
+      "category": "soul_identity",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Shadowseal presentation for Ninja Support in Testing."
+    },
+    "addons/ashita4/soulspire_core/cache/souls.json": {
+      "kind": "stable_freeze_shadow",
+      "category": "soul_identity",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Shadowseal presentation for Ninja Support in Testing."
+    },
+    "addons/ashita4/soulspire_core/cache/manifest.json": {
+      "kind": "stable_freeze_shadow",
+      "category": "soul_identity",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Shadowseal presentation for Ninja Support in Testing."
+    },
+    "addons/vanacore/soulspire_core/cache/souls.json": {
+      "kind": "stable_freeze_shadow",
+      "category": "soul_identity",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Shadowseal presentation for Ninja Support in Testing."
     }
   }
 }

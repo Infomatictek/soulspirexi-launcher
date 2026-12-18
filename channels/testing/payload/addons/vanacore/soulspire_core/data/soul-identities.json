@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "registryVersion": "2026.11.22-66-souls-approved",
-  "registryHash": "93e249fd96650c33",
-  "integrityFnv1a64": "14127306521c790c",
+  "registryHash": "6e1f5eb511fb2643",
+  "integrityFnv1a64": "e68c49eaa45b32f1",
   "soulCount": 66,
   "souls": [
     {
@@ -236,8 +236,8 @@
     {
       "jobId": 13,
       "branch": 3,
-      "name": "Fuin",
-      "abbr": "FUI"
+      "name": "Shadowseal",
+      "abbr": "SHS"
     },
     {
       "jobId": 14,
