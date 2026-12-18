@@ -643,6 +643,12 @@
       "category": "native_utilities",
       "promoteToBaseOnStableRelease": true,
       "reason": "Optional, individually loadable VanaCore utility and in-game help."
+    },
+    "addons/vanacore/soulspire_core/core/monster_visibility.lua": {
+      "kind": "testing_only",
+      "category": "native_utilities",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Shared camera visibility and depth-tested name attachments for native monster utilities."
     }
   }
 }

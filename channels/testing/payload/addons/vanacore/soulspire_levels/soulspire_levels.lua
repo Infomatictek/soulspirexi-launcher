@@ -1,25 +1,33 @@
 addon.name = 'soulspire_levels'
 addon.author = 'SoulspireXI'
-addon.version = '1.0.0'
+addon.version = '1.1.0'
 addon.desc = 'Show the server level and difficulty beside visible monster names. /moblevels'
 
--- ImGui packed colors are AABBGGRR. Use dark lettering on light fills.
-local dark, white = 0xFF20150D, 0xFFFFFFFF
+local visibility=dofile(addon.path..'/../soulspire_core/core/monster_visibility.lua')
+
+-- Native widget colors are AARRGGBB. Use dark lettering on light fills.
+local dark, white = 0xFF0D1520, 0xFFFFFFFF
 local ranks = {
-    [0] = {'TW',  'Too weak to be worthwhile', 'Slate',  0xFF706359, white},
-    [1] = {'IEP', 'Incredibly easy prey',      'Blue',   0xFF963D1D, white},
-    [2] = {'EP',  'Easy prey',                 'Cyan',   0xFFF8DA65, dark},
-    [3] = {'DC',  'Decent challenge',          'Green',  0xFF91DE66, dark},
-    [4] = {'EM',  'Even match',                'Gold',   0xFF54D6FF, dark},
-    [5] = {'T',   'Tough',                     'Orange', 0xFF4794FF, dark},
-    [6] = {'VT',  'Very tough',                'Red',    0xFF3032C3, white},
-    [7] = {'IT',  'Incredibly tough',          'Violet', 0xFFC12F79, white},
+    [0] = {'TW',  'Too weak to be worthwhile', 'Slate',  0xFF596370, white},
+    [1] = {'IEP', 'Incredibly easy prey',      'Blue',   0xFF1D3D96, white},
+    [2] = {'EP',  'Easy prey',                 'Cyan',   0xFF65DAF8, dark},
+    [3] = {'DC',  'Decent challenge',          'Green',  0xFF66DE91, dark},
+    [4] = {'EM',  'Even match',                'Gold',   0xFFFFD654, dark},
+    [5] = {'T',   'Tough',                     'Orange', 0xFFFF9447, dark},
+    [6] = {'VT',  'Very tough',                'Red',    0xFFC33230, white},
+    [7] = {'IT',  'Incredibly tough',          'Violet', 0xFF792FC1, white},
 }
 local prefs=vana.settings.register({defaults={visible=true,labels=false}})
 local entries, owner, zone, level = {}, nil, nil, nil
+local plates={}
 local function reset()
+    for index,plate in pairs(plates) do
+        visibility.destroy(plate)
+        plates[index]=nil
+    end
     entries,owner,zone,level={},nil,nil,nil
 end
+vana.events.on('unload',reset)
 vana.events.on('zone_out',reset)
 vana.events.on('zone_change',reset)
 vana.events.on('logout',reset)
@@ -32,7 +40,8 @@ local function ready()
         return false
     end
     if id~=owner or area~=zone or lv~=level then
-        entries,owner,zone,level={},id,area,lv
+        reset()
+        owner,zone,level=id,area,lv
     end
     return true
 end
@@ -78,44 +87,55 @@ vana.events.on('packet_in',function(e)
     end
 end)
 
-local function draw(ui,dl,mob,entry,sw,sh)
-    local top,bottom=mob.name_top,mob.name_bottom
-    if not mob.name_x or not top or not bottom or bottom<=top then return end
-    local name=vana.encoding.from_shift_jis(mob.name) or mob.name
-    local text=tostring(entry.lv)
-    local tw,th=ui.CalcTextSize(text)
-    local nw,nh=ui.CalcTextSize(name)
-    local r=math.ceil(math.max(tw,th)*0.5)+4
-    local grade=ranks[entry.rank]
-    local tag=prefs.data.labels and grade[1] or nil
-    local extra=tag and ui.CalcTextSize(tag)+10 or 0
-    -- name_x is the center, not the left edge. Account for game font scale.
-    local gap=math.ceil(nw*math.max(1,(bottom-top)/math.max(1,nh))/2)+6+r
-    local x,y=math.floor(mob.name_x-gap),math.floor((top+bottom)/2)
-    local side=-1
-    if x-r-extra<2 then x,side=math.ceil(mob.name_x+gap),1 end
-    if y-r<2 or y+r>sh-2 or x+r+extra>sw-2 or x-r<2 then return end
-    dl:AddCircleFilled({x,y},r+2,0xEF130D08,32)
-    dl:AddCircleFilled({x,y},r,grade[4],32)
-    dl:AddText({math.floor(x-tw/2),math.floor(y-th/2)},grade[5],text)
-    if tag then
-        local left=side<0 and x-r-extra-2 or x+r+2
-        dl:AddRectFilled({left,y-th/2-2},{left+extra,y+th/2+2},0xEF130D08,4)
-        dl:AddText({left+5,math.floor(y-th/2)},white,tag)
+local function draw(index,mob,entry)
+    local tag=prefs.data.labels
+    local side=mob.name_x<100 and 'right' or 'left'
+    local plate=plates[index]
+    if plate and plate.id==entry.id and plate.rank==entry.rank and plate.lv==entry.lv
+        and plate.side==side and plate.tag==tag then
+        visibility.show(plate,true)
+        return
     end
+    visibility.destroy(plate)
+    plate={id=entry.id,rank=entry.rank,lv=entry.lv,side=side,tag=tag}
+    plates[index]=plate
+    local grade=ranks[entry.rank]
+    local sign=side=='left' and -1 or 1
+    local function box(kind,offset,options)
+        return visibility.attach(plate,index,side,sign*offset,0,kind,options)
+    end
+    local diameter=entry.lv>=100 and 34 or 28
+    box('rect',4,{width=diameter+4,height=diameter+4,radius=diameter/2+2,color='#080D13EF'})
+    box('rect',6,{width=diameter,height=diameter,radius=diameter/2,color=grade[4]})
+    local number=box('text',6,{text=tostring(entry.lv),bold=true,size=15,padding=0,
+        background='#00000000',color=grade[5]})
+    vana.world.update(number,{x=sign*(6+(diameter-number.width)/2)})
+    if tag then
+        box('text',diameter+10,{text=grade[1],bold=true,size=13,padding=3,
+            background='#080D13EF',color=white})
+    end
+    visibility.show(plate,true)
 end
 
 vana.events.on('present',function()
-    if not ready() or not next(entries) then return end
-    local ui,now=vana.imgui,vana.time.clock()
-    local dl=ui.GetBackgroundDrawList()
-    local sw,sh=vana.ui.screen()
+    if not ready() then return end
+    local now=vana.time.clock()
+    for index,plate in pairs(plates) do
+        if not entries[index] then
+            visibility.destroy(plate)
+            plates[index]=nil
+        end
+    end
     for index,entry in pairs(entries) do
         local mob=vana.game.entity(index)
         if now>=entry.expires or not mob or mob.id~=entry.id or not mob.is_monster or mob.hpp<=0 then
             entries[index]=nil
-        elseif mob.valid_target then
-            draw(ui,dl,mob,entry,sw,sh)
+            visibility.destroy(plates[index])
+            plates[index]=nil
+        elseif visibility.visible(mob) and vana.world.attach and vana.world.update then
+            draw(index,mob,entry)
+        elseif plates[index] then
+            visibility.show(plates[index],false)
         end
     end
 end)

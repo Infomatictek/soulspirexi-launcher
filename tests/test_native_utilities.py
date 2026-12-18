@@ -25,9 +25,23 @@ function outgoing(data,injected,blocked,modified)
     return emit('packet_out',{id=0x01a,data=data,size=#data,injected=injected,blocked=blocked,data_modified=modified})
 end
 function log(text) lines[#lines+1]=text end
+widgets, clearSight = {}, true
+local function createBox(options)
+    assert(options.visible==false,'a world widget was created on screen')
+    options.width=options.width or #(options.text or '')*8
+    function options:destroy() self.visible=false self.destroyed=true end
+    widgets[#widgets+1]=options
+    return options
+end
 function frame()
     lines={}
     emit('present')
+    for _,box in ipairs(widgets) do
+        if box.visible then
+            assert(not box.destroyed and box.attached and box.attached.walls==true)
+            if box.text then log((box.text:gsub('\n','|'))) end
+        end
+    end
     return table.concat(lines,'|')
 end
 eq, bag = {}, {capacity=5}
@@ -44,7 +58,22 @@ local ui={SetNextWindowPos=noop, SetNextWindowSize=noop, Begin=function() return
     GetTextLineHeightWithSpacing=function() return 18 end, Button=noop,SmallButton=noop,
     InputText=noop,SameLine=noop,Separator=noop,ProgressBar=noop}
 vana={
-    imgui=ui, ui={screen=function() return 1920,1080 end},
+    world={
+        visible=function(a,b,c)
+            assert(a==5 and b==7 and c==-3.5)
+            return clearSight
+        end,
+        attach=function(box,index,options)
+            assert(not box.visible and options.walls==true)
+            box.attached=options
+            box.index=index
+        end,
+        update=function(box,options)
+            assert(box.attached)
+            for key,value in pairs(options) do box.attached[key]=value end
+        end,
+    },
+    imgui=ui, ui={rect=createBox,text=createBox,screen=function() return 1920,1080 end},
     settings={register=function(o)
         store={data=o.defaults,ready=true,save=function() return true end}
         return store end},
@@ -66,7 +95,7 @@ vana={
         zoning=function() return zoning end,
         target=function() return {active=target>0,index=target,id=target==42 and 0x01003001 or 222} end,
         entity=function(i)
-            if i==42 or i==43 then return {name='Crab',id=i==42 and 0x01003001 or 222,is_monster=true,
+            if i==42 or i==43 then return {name='Crab',index=i,x=5,y=7,z=-3,name_x=100,name_top=200,name_bottom=216,id=i==42 and 0x01003001 or 222,is_monster=true,
                 hpp=73,valid_target=true,target_index=0,distance_yalms=5.2} end end,
         equipment=function() return eq end,
         item=function(id) return {name='Helmet',level=20,slots=mask or (id==800 and 24576 or 16),jobs=2,races=510} end,
@@ -622,9 +651,6 @@ class Utilities(unittest.TestCase):
     def setup_levels(self):
         self.load("levels")
         self.lua.execute("""
-            circles={}
-            local draw=vana.imgui.GetBackgroundDrawList()
-            draw.AddCircleFilled=function(_,p,r,c) circles[#circles+1]={x=p[1],y=p[2],r=r,color=c} end
             local entity=vana.game.entity
             x=100
             vana.game.entity=function(i)
@@ -650,10 +676,11 @@ class Utilities(unittest.TestCase):
         for rank,grade in enumerate(("TW","IEP","EP","DC","EM","T","VT","IT")):
             self.assertTrue(self.g.packet(0x1FE,self.levels_packet([(MOB,42,101,rank)])))
             self.assertEqual(self.g.frame(),"101|"+grade)
-            circle=self.g.circles[len(self.g.circles)]
-            self.assertLess(circle.x,80)
-            self.assertEqual(circle.y,208)
-            self.assertGreater(circle.r,10)
+            circle=self.g.widgets[len(self.g.widgets)-2]
+            self.assertEqual(circle.attached.side,'left')
+            self.assertEqual(circle.index,42)
+            self.assertEqual(circle.width,circle.radius*2)
+            self.assertEqual(circle.height,circle.width)
             colors.add(circle.color)
         self.assertEqual(len(colors),8)
         self.assertTrue(self.g.chat("/moblevels legend"))
@@ -669,7 +696,7 @@ class Utilities(unittest.TestCase):
         self.assertEqual(self.g.frame(),"")
         self.g.x=20
         self.assertIn("75",self.g.frame())
-        self.assertGreater(self.g.circles[len(self.g.circles)].x,40)
+        self.assertEqual(self.g.widgets[len(self.g.widgets)].attached.side,'right')
         self.g.packet(0x1FE,self.levels_packet([(222,43,66,2)]))
         self.assertEqual(self.g.frame(),"66")
         self.g.now=7
@@ -721,3 +748,78 @@ class Utilities(unittest.TestCase):
         self.g.packet(0x1FE,data,False,True)
         self.assertFalse(self.g.packet(0x1FE,data.replace(b"SSML",b"SSKE")))
         self.assertEqual(self.g.frame(),"")
+
+    def test_wall_occlusion_hides_and_restores_without_new_packet(self):
+        for addon in ("levels","guide","status"):
+            with self.subTest(addon=addon):
+                self.load(addon)
+                self.g.packet(0x1FE,self.levels_packet([(MOB,42,75,4)]))
+                self.g.packet(0x1FE,struct.pack("<I4sBBBBIHHI",0,b"SSKE",1,1,1,0,MOB,2,2,4000))
+                self.g.packet(0x1FE,struct.pack("<I4sBBBBIBBH",0,b"SSFG",1,15,18,3,MOB,129,0,42))
+                visible=self.g.frame()
+                self.assertIn({"levels":"75","guide":"Links","status":"Sleep"}[addon],visible)
+                count=len(self.g.widgets)
+                if addon!="guide":
+                    self.assertGreaterEqual(count,3)
+                for hidden in (False,None):
+                    self.g.clearSight=hidden
+                    self.assertEqual(self.g.frame(),"")
+                self.g.clearSight=True
+                self.assertEqual(self.g.frame(),visible)
+                self.assertEqual(len(self.g.widgets),count)
+                self.g.vana.world.visible=None
+                self.assertEqual(self.g.frame(),"")
+                self.g.emit("unload")
+                self.lua.execute("for _,box in ipairs(widgets) do assert(box.destroyed) end")
+
+    def test_occluded_check_never_adds_information(self):
+        self.load("check")
+        check=struct.pack("<IIIIIIHH",0,100,MOB,16,65,42<<16,174,0)
+        for hidden in (False,None):
+            self.g.clearSight=hidden
+            self.assertFalse(self.g.packet(0x029,check))
+        self.assertEqual(len(self.g.lines),0)
+        self.g.clearSight=True
+        self.g.packet(0x029,check)
+        self.assertEqual(len(self.g.lines),1)
+
+    def test_no_overlay_fallback_for_missing_name_or_unavailable_depth(self):
+        for addon in ("levels","guide","status"):
+            with self.subTest(addon=addon):
+                self.load(addon)
+                self.g.packet(0x1FE,self.levels_packet([(MOB,42,75,4)]))
+                self.lua.execute("""
+                    local entity=vana.game.entity
+                    vana.game.entity=function(i)
+                        local mob=entity(i)
+                        if mob then mob.name_x=nil end
+                        return mob
+                    end
+                    assert(frame()=='' and #widgets==0)
+                    vana.game.entity=entity
+                """)
+                if addon!="guide":
+                    self.g.vana.world.attach=None
+                    self.assertEqual(self.g.frame(),"")
+                    self.assertEqual(len(self.g.widgets),0)
+
+    def test_depth_widgets_reset_on_disable_zone_and_target_loss(self):
+        for addon,command in (("levels","/moblevels off"),("status","/ke")):
+            for reason in ("zone_out","logout","command","zoning"):
+                with self.subTest(addon=addon, reason=reason):
+                    self.load(addon)
+                    self.g.packet(0x1FE,self.levels_packet([(MOB,42,75,4)]))
+                    self.assertTrue(self.g.frame())
+                    if reason=="command":
+                        self.g.chat(command)
+                    elif reason=="zoning":
+                        self.g.zoning=True
+                        self.g.frame()
+                    else:
+                        self.g.emit(reason)
+                    self.lua.execute("for _,box in ipairs(widgets) do assert(box.destroyed) end")
+        self.load("status")
+        self.assertTrue(self.g.frame())
+        self.g.target=0
+        self.assertEqual(self.g.frame(),"")
+        self.lua.execute("for _,box in ipairs(widgets) do assert(box.destroyed) end")
