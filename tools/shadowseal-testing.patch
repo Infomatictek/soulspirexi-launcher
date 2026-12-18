@@ -1,0 +1,209 @@
+diff --git a/addons/ashita4/crystalsocket/soul_registry_generated.lua b/addons/ashita4/crystalsocket/soul_registry_generated.lua
+index 6e4b0df..f15fa7b 100644
+--- a/addons/ashita4/crystalsocket/soul_registry_generated.lua
++++ b/addons/ashita4/crystalsocket/soul_registry_generated.lua
+@@ -46,3 +46,3 @@ local entries = {
+     { id = 'nin_tank', jobId = 13, jobKey = 'NIN', branchId = 2, internalKey = 'kagemusha', canonicalKey = 'kagemusha', roleCategory = 'tank', displayName = 'Kagemusha', abbreviation = 'KGM', roleLabel = 'Shadow & Ninjutsu Tank', icon = 'onyx_tome', legacyAliases = {  } },
+-    { id = 'nin_support', jobId = 13, jobKey = 'NIN', branchId = 3, internalKey = 'nightblade', canonicalKey = 'nightblade', roleCategory = 'support', displayName = 'Fūin', abbreviation = 'FUI', roleLabel = 'Support', icon = 'nightblade', legacyAliases = {  } },
++    { id = 'nin_support', jobId = 13, jobKey = 'NIN', branchId = 3, internalKey = 'nightblade', canonicalKey = 'nightblade', roleCategory = 'support', displayName = 'Shadowseal', abbreviation = 'SHS', roleLabel = 'Support', icon = 'nightblade', legacyAliases = {  } },
+     { id = 'drg_dps', jobId = 14, jobKey = 'DRG', branchId = 1, internalKey = 'lancer', canonicalKey = 'lancer', roleCategory = 'dps', displayName = 'Highlancer', abbreviation = 'HLC', roleLabel = 'Damage', icon = 'lancer', legacyAliases = {  } },
+diff --git a/addons/ashita4/soulspire_core/cache/manifest.json b/addons/ashita4/soulspire_core/cache/manifest.json
+index 94e7852..3f16636 100644
+--- a/addons/ashita4/soulspire_core/cache/manifest.json
++++ b/addons/ashita4/soulspire_core/cache/manifest.json
+@@ -33,4 +33,4 @@
+       "schemaVersion": 1,
+-      "sha256": "ec23edd88050b2bbdc4bc8db150fb5be0f680903ce79d7692cc0df672ca4d6ef",
+-      "size": 128976
++      "sha256": "05b2369fe876cf3c652acab79f25a7587f5090d9b13c8d3f2fb00d99ab684cd2",
++      "size": 128977
+     },
+diff --git a/addons/ashita4/soulspire_core/cache/souls.json b/addons/ashita4/soulspire_core/cache/souls.json
+index 985ca49..f356555 100644
+--- a/addons/ashita4/soulspire_core/cache/souls.json
++++ b/addons/ashita4/soulspire_core/cache/souls.json
+@@ -1458,3 +1458,3 @@
+     {
+-      "abbreviation": "FUI",
++      "abbreviation": "SHS",
+       "abilityIds": [],
+@@ -1464,3 +1464,3 @@
+       "canonicalKey": "nightblade",
+-      "displayName": "F\u016bin",
++      "displayName": "Shadowseal",
+       "highlights": [
+diff --git a/addons/ashita4/soulspire_core/core/soul_registry_generated.lua b/addons/ashita4/soulspire_core/core/soul_registry_generated.lua
+index 6e4b0df..f15fa7b 100644
+--- a/addons/ashita4/soulspire_core/core/soul_registry_generated.lua
++++ b/addons/ashita4/soulspire_core/core/soul_registry_generated.lua
+@@ -46,3 +46,3 @@ local entries = {
+     { id = 'nin_tank', jobId = 13, jobKey = 'NIN', branchId = 2, internalKey = 'kagemusha', canonicalKey = 'kagemusha', roleCategory = 'tank', displayName = 'Kagemusha', abbreviation = 'KGM', roleLabel = 'Shadow & Ninjutsu Tank', icon = 'onyx_tome', legacyAliases = {  } },
+-    { id = 'nin_support', jobId = 13, jobKey = 'NIN', branchId = 3, internalKey = 'nightblade', canonicalKey = 'nightblade', roleCategory = 'support', displayName = 'Fūin', abbreviation = 'FUI', roleLabel = 'Support', icon = 'nightblade', legacyAliases = {  } },
++    { id = 'nin_support', jobId = 13, jobKey = 'NIN', branchId = 3, internalKey = 'nightblade', canonicalKey = 'nightblade', roleCategory = 'support', displayName = 'Shadowseal', abbreviation = 'SHS', roleLabel = 'Support', icon = 'nightblade', legacyAliases = {  } },
+     { id = 'drg_dps', jobId = 14, jobKey = 'DRG', branchId = 1, internalKey = 'lancer', canonicalKey = 'lancer', roleCategory = 'dps', displayName = 'Highlancer', abbreviation = 'HLC', roleLabel = 'Damage', icon = 'lancer', legacyAliases = {  } },
+diff --git a/addons/ashita4/soulspire_soul_actions/soul_registry_generated.lua b/addons/ashita4/soulspire_soul_actions/soul_registry_generated.lua
+index 6e4b0df..f15fa7b 100644
+--- a/addons/ashita4/soulspire_soul_actions/soul_registry_generated.lua
++++ b/addons/ashita4/soulspire_soul_actions/soul_registry_generated.lua
+@@ -46,3 +46,3 @@ local entries = {
+     { id = 'nin_tank', jobId = 13, jobKey = 'NIN', branchId = 2, internalKey = 'kagemusha', canonicalKey = 'kagemusha', roleCategory = 'tank', displayName = 'Kagemusha', abbreviation = 'KGM', roleLabel = 'Shadow & Ninjutsu Tank', icon = 'onyx_tome', legacyAliases = {  } },
+-    { id = 'nin_support', jobId = 13, jobKey = 'NIN', branchId = 3, internalKey = 'nightblade', canonicalKey = 'nightblade', roleCategory = 'support', displayName = 'Fūin', abbreviation = 'FUI', roleLabel = 'Support', icon = 'nightblade', legacyAliases = {  } },
++    { id = 'nin_support', jobId = 13, jobKey = 'NIN', branchId = 3, internalKey = 'nightblade', canonicalKey = 'nightblade', roleCategory = 'support', displayName = 'Shadowseal', abbreviation = 'SHS', roleLabel = 'Support', icon = 'nightblade', legacyAliases = {  } },
+     { id = 'drg_dps', jobId = 14, jobKey = 'DRG', branchId = 1, internalKey = 'lancer', canonicalKey = 'lancer', roleCategory = 'dps', displayName = 'Highlancer', abbreviation = 'HLC', roleLabel = 'Damage', icon = 'lancer', legacyAliases = {  } },
+diff --git a/addons/ashita4/soulspire_soulhud/soulhud_roster.lua b/addons/ashita4/soulspire_soulhud/soulhud_roster.lua
+index 0728e3f..c4d5127 100644
+--- a/addons/ashita4/soulspire_soulhud/soulhud_roster.lua
++++ b/addons/ashita4/soulspire_soulhud/soulhud_roster.lua
+@@ -27,3 +27,3 @@ local list = {
+     { 'warlord', 'Warlord', 'WRL', 'support' }, { 'kurogane', 'Shinobi', 'KRG', 'damage' },
+-    { 'kagemusha', 'Kagemusha', 'KGM', 'tank' }, { 'nightblade', 'Nightblade', 'NGB', 'support' },
++    { 'kagemusha', 'Kagemusha', 'KGM', 'tank' }, { 'nightblade', 'Shadowseal', 'SHS', 'support' },
+     { 'lancer', 'Lancer', 'LNC', 'damage' }, { 'skyborn', 'Skyborn', 'SKY', 'tank' },
+diff --git a/addons/ashita4/soulspire_soulhud/soulhud_roster_generated.lua b/addons/ashita4/soulspire_soulhud/soulhud_roster_generated.lua
+index 2ef60f6..f1627d9 100644
+--- a/addons/ashita4/soulspire_soulhud/soulhud_roster_generated.lua
++++ b/addons/ashita4/soulspire_soulhud/soulhud_roster_generated.lua
+@@ -86,4 +86,4 @@ return {
+     { key = 'nin_tank', id = 'nin_tank', name = 'Kagemusha', abr = 'KGM', role = 'tank', primary = false },
+-    { key = 'nightblade', id = 'nin_support', name = 'Fūin', abr = 'FUI', role = 'support', primary = true },
+-    { key = 'nin_support', id = 'nin_support', name = 'Fūin', abr = 'FUI', role = 'support', primary = false },
++    { key = 'nightblade', id = 'nin_support', name = 'Shadowseal', abr = 'SHS', role = 'support', primary = true },
++    { key = 'nin_support', id = 'nin_support', name = 'Shadowseal', abr = 'SHS', role = 'support', primary = false },
+     { key = 'lancer', id = 'drg_dps', name = 'Highlancer', abr = 'HLC', role = 'damage', primary = true },
+diff --git a/addons/ashita4/soulspire_talents/soul_registry_generated.lua b/addons/ashita4/soulspire_talents/soul_registry_generated.lua
+index 6e4b0df..f15fa7b 100644
+--- a/addons/ashita4/soulspire_talents/soul_registry_generated.lua
++++ b/addons/ashita4/soulspire_talents/soul_registry_generated.lua
+@@ -46,3 +46,3 @@ local entries = {
+     { id = 'nin_tank', jobId = 13, jobKey = 'NIN', branchId = 2, internalKey = 'kagemusha', canonicalKey = 'kagemusha', roleCategory = 'tank', displayName = 'Kagemusha', abbreviation = 'KGM', roleLabel = 'Shadow & Ninjutsu Tank', icon = 'onyx_tome', legacyAliases = {  } },
+-    { id = 'nin_support', jobId = 13, jobKey = 'NIN', branchId = 3, internalKey = 'nightblade', canonicalKey = 'nightblade', roleCategory = 'support', displayName = 'Fūin', abbreviation = 'FUI', roleLabel = 'Support', icon = 'nightblade', legacyAliases = {  } },
++    { id = 'nin_support', jobId = 13, jobKey = 'NIN', branchId = 3, internalKey = 'nightblade', canonicalKey = 'nightblade', roleCategory = 'support', displayName = 'Shadowseal', abbreviation = 'SHS', roleLabel = 'Support', icon = 'nightblade', legacyAliases = {  } },
+     { id = 'drg_dps', jobId = 14, jobKey = 'DRG', branchId = 1, internalKey = 'lancer', canonicalKey = 'lancer', roleCategory = 'dps', displayName = 'Highlancer', abbreviation = 'HLC', roleLabel = 'Damage', icon = 'lancer', legacyAliases = {  } },
+diff --git a/addons/ashita4/soulspire_talents/soulforge_state.lua b/addons/ashita4/soulspire_talents/soulforge_state.lua
+index 105099a..768368c 100644
+--- a/addons/ashita4/soulspire_talents/soulforge_state.lua
++++ b/addons/ashita4/soulspire_talents/soulforge_state.lua
+@@ -103,3 +103,3 @@ local SOUL_ELIGIBLE_SKILLS = {
+     ronin = { 10 }, warlord = { 10 }, imperialarcher = { 10, 25 },
+-    shinobi = { 9 }, kagemusha = { 9 }, kurogane = { 9 }, nightblade = { 9 }, fuin = { 9 },
++    shinobi = { 9 }, kagemusha = { 9 }, kurogane = { 9 }, nightblade = { 9 }, shadowseal = { 9 }, fuin = { 9 },
+     lancer = { 8 }, skyborn = { 8 }, wyvernheart = { 8 },
+diff --git a/addons/vanacore/soulspire_core/cache/manifest.json b/addons/vanacore/soulspire_core/cache/manifest.json
+index 94e7852..3f16636 100644
+--- a/addons/vanacore/soulspire_core/cache/manifest.json
++++ b/addons/vanacore/soulspire_core/cache/manifest.json
+@@ -33,4 +33,4 @@
+       "schemaVersion": 1,
+-      "sha256": "ec23edd88050b2bbdc4bc8db150fb5be0f680903ce79d7692cc0df672ca4d6ef",
+-      "size": 128976
++      "sha256": "05b2369fe876cf3c652acab79f25a7587f5090d9b13c8d3f2fb00d99ab684cd2",
++      "size": 128977
+     },
+diff --git a/addons/vanacore/soulspire_core/cache/souls.json b/addons/vanacore/soulspire_core/cache/souls.json
+index 985ca49..f356555 100644
+--- a/addons/vanacore/soulspire_core/cache/souls.json
++++ b/addons/vanacore/soulspire_core/cache/souls.json
+@@ -1458,3 +1458,3 @@
+     {
+-      "abbreviation": "FUI",
++      "abbreviation": "SHS",
+       "abilityIds": [],
+@@ -1464,3 +1464,3 @@
+       "canonicalKey": "nightblade",
+-      "displayName": "F\u016bin",
++      "displayName": "Shadowseal",
+       "highlights": [
+diff --git a/addons/vanacore/soulspire_core/core/data_service.lua b/addons/vanacore/soulspire_core/core/data_service.lua
+index 40707d8..67a37a0 100644
+--- a/addons/vanacore/soulspire_core/core/data_service.lua
++++ b/addons/vanacore/soulspire_core/core/data_service.lua
+@@ -1252,2 +1252,3 @@ DataService.SOUL_ELIGIBLE_SKILLS = {
+     fuin           = { 9 },
++    shadowseal     = { 9 },
+     -- DRG
+diff --git a/addons/vanacore/soulspire_core/core/soul_registry_generated.lua b/addons/vanacore/soulspire_core/core/soul_registry_generated.lua
+index 6e4b0df..f15fa7b 100644
+--- a/addons/vanacore/soulspire_core/core/soul_registry_generated.lua
++++ b/addons/vanacore/soulspire_core/core/soul_registry_generated.lua
+@@ -46,3 +46,3 @@ local entries = {
+     { id = 'nin_tank', jobId = 13, jobKey = 'NIN', branchId = 2, internalKey = 'kagemusha', canonicalKey = 'kagemusha', roleCategory = 'tank', displayName = 'Kagemusha', abbreviation = 'KGM', roleLabel = 'Shadow & Ninjutsu Tank', icon = 'onyx_tome', legacyAliases = {  } },
+-    { id = 'nin_support', jobId = 13, jobKey = 'NIN', branchId = 3, internalKey = 'nightblade', canonicalKey = 'nightblade', roleCategory = 'support', displayName = 'Fūin', abbreviation = 'FUI', roleLabel = 'Support', icon = 'nightblade', legacyAliases = {  } },
++    { id = 'nin_support', jobId = 13, jobKey = 'NIN', branchId = 3, internalKey = 'nightblade', canonicalKey = 'nightblade', roleCategory = 'support', displayName = 'Shadowseal', abbreviation = 'SHS', roleLabel = 'Support', icon = 'nightblade', legacyAliases = {  } },
+     { id = 'drg_dps', jobId = 14, jobKey = 'DRG', branchId = 1, internalKey = 'lancer', canonicalKey = 'lancer', roleCategory = 'dps', displayName = 'Highlancer', abbreviation = 'HLC', roleLabel = 'Damage', icon = 'lancer', legacyAliases = {  } },
+diff --git a/addons/vanacore/soulspire_core/soulhud/soulhud_roster.lua b/addons/vanacore/soulspire_core/soulhud/soulhud_roster.lua
+index 0728e3f..c4d5127 100644
+--- a/addons/vanacore/soulspire_core/soulhud/soulhud_roster.lua
++++ b/addons/vanacore/soulspire_core/soulhud/soulhud_roster.lua
+@@ -27,3 +27,3 @@ local list = {
+     { 'warlord', 'Warlord', 'WRL', 'support' }, { 'kurogane', 'Shinobi', 'KRG', 'damage' },
+-    { 'kagemusha', 'Kagemusha', 'KGM', 'tank' }, { 'nightblade', 'Nightblade', 'NGB', 'support' },
++    { 'kagemusha', 'Kagemusha', 'KGM', 'tank' }, { 'nightblade', 'Shadowseal', 'SHS', 'support' },
+     { 'lancer', 'Lancer', 'LNC', 'damage' }, { 'skyborn', 'Skyborn', 'SKY', 'tank' },
+diff --git a/addons/vanacore/soulspire_core/soulhud/soulhud_roster_generated.lua b/addons/vanacore/soulspire_core/soulhud/soulhud_roster_generated.lua
+index 2ef60f6..f1627d9 100644
+--- a/addons/vanacore/soulspire_core/soulhud/soulhud_roster_generated.lua
++++ b/addons/vanacore/soulspire_core/soulhud/soulhud_roster_generated.lua
+@@ -86,4 +86,4 @@ return {
+     { key = 'nin_tank', id = 'nin_tank', name = 'Kagemusha', abr = 'KGM', role = 'tank', primary = false },
+-    { key = 'nightblade', id = 'nin_support', name = 'Fūin', abr = 'FUI', role = 'support', primary = true },
+-    { key = 'nin_support', id = 'nin_support', name = 'Fūin', abr = 'FUI', role = 'support', primary = false },
++    { key = 'nightblade', id = 'nin_support', name = 'Shadowseal', abr = 'SHS', role = 'support', primary = true },
++    { key = 'nin_support', id = 'nin_support', name = 'Shadowseal', abr = 'SHS', role = 'support', primary = false },
+     { key = 'lancer', id = 'drg_dps', name = 'Highlancer', abr = 'HLC', role = 'damage', primary = true },
+diff --git a/channels/testing/payload/addons/vanacore/soulspire_core/data/soul-companions.json b/channels/testing/payload/addons/vanacore/soulspire_core/data/soul-companions.json
+index ed1efc5..7fe9d65 100644
+--- a/channels/testing/payload/addons/vanacore/soulspire_core/data/soul-companions.json
++++ b/channels/testing/payload/addons/vanacore/soulspire_core/data/soul-companions.json
+@@ -3,3 +3,3 @@
+   "registryVersion": "2026.11.22-66-souls-approved",
+-  "companionHash": "9311b7fb16262a10",
++  "companionHash": "84dc0a43fdeaddaf",
+   "trustSpellBaseId": 896,
+@@ -664,4 +664,4 @@
+       "internalKey": "nightblade",
+-      "displayName": "Fūin",
+-      "abbreviation": "FUI",
++      "displayName": "Shadowseal",
++      "abbreviation": "SHS",
+       "roleCategory": "support",
+@@ -671,3 +671,3 @@
+       "iconIdV2": 1014,
+-      "description": "Fūin (NIN Support) - React to enemy telegraphs with a seal that disrupts one hostile spell or weakens one physical move."
++      "description": "Shadowseal (NIN Support) - React to enemy telegraphs with a seal that disrupts one hostile spell or weakens one..."
+     },
+diff --git a/channels/testing/payload/addons/vanacore/soulspire_core/data/soul-identities.json b/channels/testing/payload/addons/vanacore/soulspire_core/data/soul-identities.json
+index f73d23a..5783620 100644
+--- a/channels/testing/payload/addons/vanacore/soulspire_core/data/soul-identities.json
++++ b/channels/testing/payload/addons/vanacore/soulspire_core/data/soul-identities.json
+@@ -3,4 +3,4 @@
+   "registryVersion": "2026.11.22-66-souls-approved",
+-  "registryHash": "93e249fd96650c33",
+-  "integrityFnv1a64": "14127306521c790c",
++  "registryHash": "6e1f5eb511fb2643",
++  "integrityFnv1a64": "e68c49eaa45b32f1",
+   "soulCount": 66,
+@@ -238,4 +238,4 @@
+       "branch": 3,
+-      "name": "Fuin",
+-      "abbr": "FUI"
++      "name": "Shadowseal",
++      "abbr": "SHS"
+     },
+diff --git a/channels/testing/payload/plugins/ashita4/data/soul-identities.json b/channels/testing/payload/plugins/ashita4/data/soul-identities.json
+index c4cafe7..5783620 100644
+--- a/channels/testing/payload/plugins/ashita4/data/soul-identities.json
++++ b/channels/testing/payload/plugins/ashita4/data/soul-identities.json
+@@ -3,4 +3,4 @@
+   "registryVersion": "2026.11.22-66-souls-approved",
+-  "registryHash": "df10b23c8bd0d977",
+-  "integrityFnv1a64": "14127306521c790c",
++  "registryHash": "6e1f5eb511fb2643",
++  "integrityFnv1a64": "e68c49eaa45b32f1",
+   "soulCount": 66,
+@@ -238,4 +238,4 @@
+       "branch": 3,
+-      "name": "Fuin",
+-      "abbr": "FUI"
++      "name": "Shadowseal",
++      "abbr": "SHS"
+     },

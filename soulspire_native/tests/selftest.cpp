@@ -1579,7 +1579,8 @@ static void runtime_identity_and_config_checks() {
     publish_runtime_identity_snapshot(t1);
     assert(std::strcmp(label_for(4, 1, false), "GOE") == 0);
     assert(std::strcmp(label_for(4, 1, true), "Goetist") == 0);
-    assert(std::strcmp(label_for(13, 3, true), "Fuin") == 0);
+    assert(std::strcmp(label_for(13, 3, true), "Shadowseal") == 0);
+    assert(std::strcmp(label_for(13, 3, false), "SHS") == 0);
 
     SoulspireNativeIdentityDiagnostics idiag{};
     assert(SoulspireNativeGetIdentityDiagnostics(&idiag, sizeof(idiag)) == 0);
