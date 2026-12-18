@@ -36,9 +36,11 @@ class TestingChannelPublishTests(unittest.TestCase):
                 tmp_repo / "channels" / "testing" / "payload",
             )
 
-            # Seed minimal valid Stable manifest.json pointing at crystalsocket files
+            # The Testing cache overlay shares unchanged packages with Stable.
+            cache = Path("addons/ashita4/soulspire_core/cache")
+            shutil.copytree(REPO_ROOT / cache, tmp_repo / cache)
             stable_files = []
-            for p in sorted((tmp_repo / "addons" / "ashita4" / "crystalsocket").rglob("*")):
+            for p in sorted((tmp_repo / "addons" / "ashita4").rglob("*")):
                 if not p.is_file():
                     continue
                 digest, size = publish_testing.sha256_file(p)
@@ -106,6 +108,8 @@ class TestingChannelPublishTests(unittest.TestCase):
                 by_target["soulspire_native.dll"]["sourcePath"],
             )
 
+            cache_entry = by_target["soulspire_core/cache/manifest.json"]
+            self.assertEqual(testing_data["clientDataCache"]["manifestSha256"], cache_entry["sha256"])
             # Both Stable and Testing manifests pass strict read-only verifier
             self.assertEqual([], verify_manifest.verify_manifest(tmp_repo, manifest_path=stable_path))
             self.assertEqual([], verify_manifest.verify_manifest(tmp_repo, manifest_path=out_path))

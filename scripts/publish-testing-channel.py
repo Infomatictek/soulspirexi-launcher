@@ -403,6 +403,20 @@ def build_testing_manifest(
 
     testing_manifest["files"] = merged_files
 
+    # Refresh the inherited cache summary from the effective Testing manifest.
+    for entry in merged_files:
+        if entry.get("targetPath") == "soulspire_core/cache/manifest.json":
+            cache = json.loads((repo_root / str(entry["sourcePath"])).read_bytes())
+            testing_manifest["clientDataCache"] = {
+                key: cache[key] for key in ("schemaVersion", "protocolVersion", "contentVersion",
+                                            "contentHash", "registryHash")
+            }
+            testing_manifest["clientDataCache"].update(
+                manifestTargetPath=entry["targetPath"], manifestSha256=entry["sha256"],
+                packageCount=len(cache["packages"]),
+            )
+            break
+
     # Always synchronize registry.nativeDllSha256 with the final effective soulspire_native.dll entry
     # (including pre-staged Testing overrides under channels/testing/payload/plugins/ashita4/).
     if isinstance(testing_manifest.get("registry"), dict):

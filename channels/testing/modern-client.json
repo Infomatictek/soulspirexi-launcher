@@ -16,7 +16,7 @@
     "packageSize": 96561740,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "VanaCore v0.9.57-soulspire-native.44 clean Startup Baseline (Arcane Torrent SSAT + soulspire_pose.lua, Goetist Arcane Resolve, Channeler Living Conduit & actor-scoped Soul spell names, addons/hooks disabled). Includes November and December retail compatibility."
+    "notes": "Fūin (FUI) is now Shadowseal (SHS), the Ninja support Soul. Your unlocks, progression, abilities and equipment are unchanged. Restart the game after updating."
   },
   "compat": {
     "profile": "compat",
@@ -29,7 +29,7 @@
     "packageSize": 96561740,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "VanaCore v0.9.57-soulspire-native.44 compatibility profile with Arcane Torrent SSAT + soulspire_pose.lua, Goetist Arcane Resolve, Channeler Living Conduit descriptions, and actor-scoped Soul spell names. Includes November and December retail compatibility."
+    "notes": "Fūin (FUI) is now Shadowseal (SHS), the Ninja support Soul. Your unlocks, progression, abilities and equipment are unchanged. Restart the game after updating."
   },
   "native": {
     "profile": "native",
@@ -42,7 +42,7 @@
     "packageSize": 96561740,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Restart the game after updating. Channeler’s Torrent Current menu now shows Destruction, Restoration, Replenishment and Preservation in full. Existing macros still use the full Attune names. Channeler can cast through the Magic list from level 10. Arcane Cascade unlocks at 20. Open Job Abilities → Torrent Current and pick a Current to change your beam buff. Use the four targeted Current abilities for reactions. The combat log now uses each party Echo’s own spell names when its identity is known. Preview 11 keeps the optional utilities under /vana → Addons. Check, Field Guide, Enemy Status and Monster Levels need the server visibility update to show monster information.",
+    "notes": "Fūin (FUI) is now Shadowseal (SHS), the Ninja support Soul. Your unlocks, progression, abilities and equipment are unchanged. Restart the game after updating.",
     "independentFlintlockModels": true
   },
   "manifestVersion": "2.2.3-testing.70"
