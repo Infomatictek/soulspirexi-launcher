@@ -223,6 +223,10 @@ channeler	ability	780	Arcane Severance	End the active beam for immediate damage.
 channeler	ability	802	Perfect Transmission	Bring your secondary Current to full strength for 15s while channeling.
 channeler	ability	806	Absolute Convergence	For 30s, reactions cost no MP, recover in 3s and Channel uses all four Currents.
 channeler	ability	811	Torrent Current	Choose the party buff your beam delivers. Switch while channeling without restarting it.
+channeler	ability	520	Attune Destruction	Orange beam. Boost party damage. Only active during Torrent or Cascade.
+channeler	ability	525	Attune Restoration	Green beam. Heal the party over time. Only active during Torrent or Cascade.
+channeler	ability	527	Attune Replenishment	Violet beam. Restore party MP and TP over time. Only active during Torrent or Cascade.
+channeler	ability	827	Attune Preservation	Blue beam. Reduce damage taken by the party. Only active during Torrent or Cascade.
 channeler	ability	812	Dual Attunement	Choose a different secondary Current. Shares the Torrent Current cooldown.
 channeler	ability	1023	Direct Conduit	Choose a party recipient for the next Enemy support reaction or Confluence within 8s.
 astromancer	ability	818	Abandon Chain	Drop a pending continuation so you can start a new elemental chain.

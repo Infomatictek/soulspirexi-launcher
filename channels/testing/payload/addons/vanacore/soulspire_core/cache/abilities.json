@@ -6109,6 +6109,50 @@
       "unlockLevel": 10
     },
     {
+      "actionId": 520,
+      "description": "Orange beam. Boost party damage. Only active during Torrent or Cascade.",
+      "id": "blm_support_ability_520",
+      "jobKey": "BLM",
+      "kind": "ability",
+      "name": "Attune Destruction",
+      "recast": "8s",
+      "soulId": "blm_support",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 525,
+      "description": "Green beam. Heal the party over time. Only active during Torrent or Cascade.",
+      "id": "blm_support_ability_525",
+      "jobKey": "BLM",
+      "kind": "ability",
+      "name": "Attune Restoration",
+      "recast": "8s",
+      "soulId": "blm_support",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 527,
+      "description": "Violet beam. Restore party MP and TP over time. Only active during Torrent or Cascade.",
+      "id": "blm_support_ability_527",
+      "jobKey": "BLM",
+      "kind": "ability",
+      "name": "Attune Replenishment",
+      "recast": "8s",
+      "soulId": "blm_support",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 827,
+      "description": "Blue beam. Reduce damage taken by the party. Only active during Torrent or Cascade.",
+      "id": "blm_support_ability_827",
+      "jobKey": "BLM",
+      "kind": "ability",
+      "name": "Attune Preservation",
+      "recast": "8s",
+      "soulId": "blm_support",
+      "unlockLevel": 10
+    },
+    {
       "actionId": 812,
       "description": "Choose a different secondary Current. Shares the Torrent Current cooldown.",
       "id": "blm_support_ability_812",
