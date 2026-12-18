@@ -36,9 +36,9 @@
   "files": [
     {
       "category": "dat",
-      "sourcePath": "dat-overlay/ROM/118/108.DAT",
+      "sourcePath": "channels/testing/payload/dat-overlay/ROM/118/108.DAT",
       "targetPath": "ROM/118/108.DAT",
-      "sha256": "6ce62bf235a798a68ddd8faecbe1b0c34e813682b9a17a2d5a8a389bf8887d2d",
+      "sha256": "c46f329fd873bfc2df7d7bfd4b3c28f4f35d2c272b31be84b20726789a13f020",
       "size": 34078720
     },
     {
