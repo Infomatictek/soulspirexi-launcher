@@ -10637,8 +10637,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_loadouts/README.md",
       "targetPath": "vanacore/soulspire_loadouts/README.md",
-      "sha256": "f2094ffacef6c6f622bee836ceea7a9b8b31df7329a361029dcd3e28a976bcb8",
-      "size": 2828
+      "sha256": "3bbe58aaf6c650343bc8e58868c0e3e62b44a1eb81e1d48c39cfa12a4ac3cdc3",
+      "size": 3063
     },
     {
       "category": "addon",
@@ -10651,8 +10651,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_loadouts/soulspire_loadouts.lua",
       "targetPath": "vanacore/soulspire_loadouts/soulspire_loadouts.lua",
-      "sha256": "d6bd37223394b5e984a3ea16996fb1adf484acb5d027d86da4189eb92122bd87",
-      "size": 28736
+      "sha256": "74d6fd203226cc4b20c3764c9545c542c30ba6016d80839255c66974c251d048",
+      "size": 31204
     },
     {
       "category": "addon",

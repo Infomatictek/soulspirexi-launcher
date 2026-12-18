@@ -18,7 +18,7 @@ local profiles = {
     weaponskill={STR=3, DEX=2, ATT=1, ACC=1, ALL_WSDMG_ALL_HITS=5, ALL_WSDMG_FIRST_HIT=4},
     ranged={AGI=2, RATT=1, RACC=1, STORETP=2, SNAPSHOT=3},
     magic={INT=2, MATT=3, MACC=1, FASTCAST=2, MP=0.1},
-    defense={DEF=1, VIT=2, HP=0.1, DMG=-1, DMGPHYS=-1, DMGMAGIC=-1},
+    defense={DEF=1, VIT=2, HP=0.1, DMG=0, DMGPHYS=-0.05, DMGMAGIC=-0.05},
     healing={MND=2, CURE_POTENCY=3, FASTCAST=2, MP=0.1, REFRESH=5},
 }
 
@@ -142,9 +142,26 @@ local function item_id(key)
     return type(key)=='string' and tonumber(key:match('^(%d+)%-'))
 end
 
--- Resolve the entire request before sending anything. Zero is used only for
--- restoring an empty slot. A nil entry always leaves that slot alone.
+-- Explicitly clear armor slots covered by a multi-slot piece, even if
+-- they were already empty at save time. Never clear a protected weapon.
+local function covered_slots(set)
+    for slot=4,15 do
+        local id=item_id(set[slot])
+        if id then
+            local mask=restricted(id)
+            for other=4,15 do
+                if has(mask,other) and not set[other] then set[other]=0 end
+            end
+        end
+    end
+end
+
+-- Resolve the entire request before sending anything. Zero means clear.
+-- A nil entry always leaves that slot alone.
 local function prepare(set, force)
+    for slot in pairs(set) do
+        if not slots[slot] then return nil,'Invalid armor slot in saved set.' end
+    end
     local current,bags,refs = worn()
     if not current then return nil,'Equipment is still loading.' end
     local p, wanted, changes, available, occupied = player(), {}, {}, {}, {}
@@ -185,10 +202,19 @@ local function prepare(set, force)
         if key and (force or key ~= (current[slot] or 0)) then
             local match = key==0 and {0,0} or available[slot] or (available[key] and table.remove(available[key]))
             if not match then return nil,'Missing exact item for '..slots[slot]..'. No changes sent.' end
-            changes[#changes+1] = string.char(match[2],slot,match[1],0)
+            -- The server processes entries in order and rejects a ring or
+            -- earring still worn on the opposite side. Free the later slot
+            -- first for a crossing pair. The earlier slot changes first.
+            local source=refs[match[1]*256+match[2]]
+            if source and source>slot then
+                table.insert(changes,1,string.char(0,source,0,0))
+            end
+            local entry=string.char(match[2],slot,match[1],0)
+            if key==0 then table.insert(changes,1,entry) else changes[#changes+1]=entry end
         end
     end
     local body
+    if #changes>16 then return nil,'Too many equipment changes.' end
     if #changes > 0 then
         body = string.char(#changes,0,0,0)..table.concat(changes)..string.rep('\0',64-#changes*4)
     end
@@ -218,7 +244,7 @@ local function score(stats,weights)
     for stat,weight in pairs(weights) do
         local value = stats[stat] or 0
         if stat=='DMGPHYS' or stat=='DMGMAGIC' then
-            value = math.max(-500,value+(stats.DMG or 0))
+            value = math.max(-5000,value+(stats.DMG or 0))
         elseif stat=='DMG' then value = 0
         elseif caps[stat] then value = math.min(value,caps[stat]) end
         points = points + weight*value
@@ -317,20 +343,30 @@ local function suggest(profile, include_storage)
         local pool={}
         if not current[slot] then table.insert(choices[slot],false) end
         for _,state in ipairs(beam) do
-            for _,piece in ipairs(choices[slot]) do
+            local options=choices[slot]
+            for _,prev in pairs(state.pieces) do
+                if has(prev.restrict,slot) then options={false} break end
+            end
+            for _,piece in ipairs(options) do
                 step()
                 local pieces,ok={},true
+                local moves,changes=state.moves,state.changes
                 for s,prev in pairs(state.pieces) do
-                    if piece and (prev.uid==piece.uid or has(piece.restrict,s) or has(prev.restrict,slot)) then
-                        ok=false break
-                    end
-                    pieces[s]=prev
+                    if piece and prev.uid==piece.uid then ok=false break end
+                    if piece and has(piece.restrict,s) then
+                        if s<4 then ok=false break end
+                        -- A later piece can replace earlier armor (e.g. a
+                        -- cloak covers the head). Re-score without that armor.
+                        if prev.storage then moves=moves-1 end
+                        if not baseline.pieces[s] then changes=changes-1
+                        elseif prev==baseline.pieces[s] then changes=changes+1 end
+                    else pieces[s]=prev end
                 end
                 if ok then
                     serial=serial+1
                     if piece then pieces[slot]=piece end
-                    local nextState={pieces=pieces,order=serial,moves=state.moves+(piece and piece.storage and 1 or 0),
-                        changes=state.changes+((piece or nil)==baseline.pieces[slot] and 0 or 1)}
+                    local nextState={pieces=pieces,order=serial,moves=moves+(piece and piece.storage and 1 or 0),
+                        changes=changes+((piece or nil)==baseline.pieces[slot] and 0 or 1)}
                     evaluate(nextState)
                     pool[#pool+1]=nextState
                     if #pool>=128 then
@@ -359,6 +395,10 @@ local function suggest(profile, include_storage)
             lines[#lines+1]=slots[slot]..'  '..c.name..suffix
         end
     end
+    covered_slots(result)
+    for slot=4,15 do
+        if result[slot]==0 then lines[#lines+1]=slots[slot]..'  Clear (covered)' end
+    end
     if not next(result) then return nil,'No matching suggestions.' end
     return result,table.concat(lines,'\n')
 end
@@ -370,10 +410,14 @@ local function bits(data, pos, width)
 end
 
 local phases = {[3]='precast',[7]='weaponskill',[9]='ability',[16]='ranged'}
-local finishes = {[2]='ranged',[3]='weaponskill',[4]='precast',[6]='ability',[14]='ability',[15]='ability'}
+-- Jump and several other abilities share the weapon skill result category.
+local finishes = {
+    ranged={[2]=true}, weaponskill={[3]=true}, precast={[4]=true},
+    ability={[3]=true,[6]=true,[14]=true,[15]=true},
+}
 local interrupts = {[7]='weaponskill',[8]='precast',[12]='ranged'}
 local errors={}
-for _,id in ipairs({4,16,18,29,34,47,49,84,87,88,89,190,191,192,216,218,313}) do errors[id]=true end
+for _,id in ipairs({4,5,16,18,29,34,47,49,78,84,87,88,89,190,191,192,216,217,218,313,328}) do errors[id]=true end
 
 local function context(store)
     if not store or not store.ready or vana.game.zoning() then return end
@@ -450,7 +494,13 @@ function M.new(store)
         local pre=sets[phase..'_'..id] or sets[phase]
         local mid=phase=='precast' and (sets['midcast_'..id] or sets.midcast)
         if not pre and not mid then return false end
-        local request,why=prepare(pre or {})
+        local force=false
+        if self.check and self.check.key==key then
+            for slot,piece in pairs(pre or {}) do
+                if self.check.set[slot] and self.check.set[slot]~=piece then force=true break end
+            end
+        end
+        local request,why=prepare(pre or {},force)
         if not request then warn(why) return false end
         local action={phase=phase,id=id,target=target,before=request.before,touched={},
             mid=mid,deadline=vana.time.clock()+6}
@@ -481,14 +531,18 @@ function M.new(store)
         if not stance then return end
         local d=e.data
         if e.id==0x029 then
-            if #d==28 and bits(d,32,32)==actor and errors[bits(d,192,15)] then finish(sets,key,stance) end
+            if #d==28 and bits(d,32,32)==actor and errors[bits(d,192,15)] then
+                local target=bits(d,64,32)
+                if target==actor or target==action.target or target==0 then finish(sets,key,stance) end
+            end
             return
         end
         if #d<34 or bits(d,40,32)~=actor or bits(d,72,6)==0 or bits(d,182,4)==0 then return end
         local cat,arg=bits(d,82,4),bits(d,86,16)
         if interrupts[cat]==action.phase and arg==0x7073 then
+            if cat==8 and bits(d,213,17)~=action.id then return end
             finish(sets,key,stance)
-        elseif finishes[cat]==action.phase and (action.phase=='ranged' or arg==action.id) then
+        elseif finishes[action.phase][cat] and (action.phase=='ranged' or arg==action.id) then
             finish(sets,key,stance)
         elseif cat==8 and arg==0x6163 and action.phase=='precast' and not action.started
             and bits(d,150,32)==action.target and bits(d,213,17)==action.id then
@@ -554,6 +608,7 @@ function M.new(store)
             local current=worn()
             if not current then return 'Equipment is still loading.' end
             local set=armor(current)
+            covered_slots(set)
             if not next(set) then return 'No armor equipped.' end
             sets[name]=set
         elseif op=='savebuild' then
