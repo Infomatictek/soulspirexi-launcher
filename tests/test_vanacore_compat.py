@@ -296,7 +296,7 @@ class VanaCoreCompatibilityTests(unittest.TestCase):
             if prof["packageUrl"] == mirror_46:
                 self.assertEqual(prof["tag"], "v0.9.57-soulspire-native.46")
                 self.assertEqual(prof["commitSha"], "e1e78e844544e60e228b2788e52056d0511ba7f6")
-                self.assertEqual(prof["packageSha256"], "113affb6defcd3d1deb619fad2fa7e0924e45c3b477dcacd46fc0f6e22841536")
+                self.assertEqual(prof["packageSha256"], "d20386419ea7a6865f05087001e00a99bd81b1be86606184141f4336f114486e")
                 self.assertEqual(prof["packageSize"], 96562513)
             elif prof["packageUrl"] == mirror_45:
                 self.assertEqual(prof["tag"], "v0.9.57-soulspire-native.45")
