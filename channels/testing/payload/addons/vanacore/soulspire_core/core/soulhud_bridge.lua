@@ -308,6 +308,7 @@ function M:refresh(now)
             if type(snap.kv) == 'table' and next(snap.kv) ~= nil then
                 if snap_ms ~= st.updated or next(st.kv) == nil then
                     st.kv = snap.kv
+                    self.pending_progression_key = snap.kv.sp1 and snap.soul_key or nil
                     self.sync_at = ts
                     if self.buffstrip_mod and self.buffstrip_mod.applyKv then
                         self.buffstrip_mod.applyKv(st.kv, ts)
@@ -323,6 +324,13 @@ function M:refresh(now)
         local id = vana.soulspire.identity()
         if type(id) == 'table' and id.known then
             st.job = tonumber(id.job) or st.job
+            -- The cached HUD lacks a job ID. Pair it only with matching native identity.
+            local key = self.pending_progression_key
+            if key and key ~= '' and key == id.soul_key and
+                self.character_mod and self.character_mod.observe_progression then
+                self.character_mod:observe_progression(id.job, st.kv.sp1)
+                self.pending_progression_key = nil
+            end
             st.branch = tonumber(id.branch) or st.branch
             st.level = tonumber(id.effective_level) or st.level
             st.full_name = id.full_name

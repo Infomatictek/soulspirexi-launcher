@@ -70,6 +70,17 @@ function Character:_cache_ready()
     return self.data_service ~= nil and self.data_service:is_cache_usable()
 end
 
+function Character:_meets_socket_level(snap, entry)
+    if entry.branch == 0 then return true end
+    local info = self.player_info
+    local earned = tonumber(info.actual_lvl) or 0
+    if earned <= 0 then earned = tonumber(snap.current_lvl) or 0 end
+    if earned <= 0 then earned = tonumber(info.main_lvl) or 0 end
+    local effective = tonumber(info.effective_lvl) or 0
+    local level = (self.progression or effective <= 0) and earned or effective
+    return level >= (tonumber(entry.req_level) or 1)
+end
+
 function Character:_can_socket(snap)
     if not snap or not snap.loaded or snap.pending then return false end
     if self:_cache_ready() then
@@ -574,7 +585,7 @@ function Character:on_action(action)
             local target = self.confirm_entry
             self.region = 'crystals'
             self.confirm_entry = nil
-            if self.confirm_btn == 1 and target then
+            if self.confirm_btn == 1 and target and self:_meets_socket_level(snap, target) then
                 self:select_branch(target.branch)
             end
             return true
@@ -594,7 +605,7 @@ function Character:on_action(action)
         return true
     elseif action == 'confirm' then
         local e = entries[self.selected_idx]
-        if e and self:_can_socket(snap) and e.owned and not e.active then
+        if e and self:_can_socket(snap) and self:_meets_socket_level(snap, e) and e.owned and not e.active then
             self.confirm_entry = e
             self.region = 'confirm_socket'
             self.confirm_btn = 1
@@ -887,9 +898,7 @@ function Character:draw(imgui, dl, F, L, x, y, w, h, ctx)
         local ry = rowStartY + (i - 1) * (rowH + rowGap)
         local isSel = (i == self.selected_idx)
         imgui.SetCursorScreenPos({ midPanelX + pad, ry })
-        local effLvl = tonumber(snap.effective_level) or 0
-        local reqLvl = tonumber(e.req_level) or 1
-        local levelOk = (e.branch == 0) or (effLvl == 0) or (effLvl >= reqLvl)
+        local levelOk = self:_meets_socket_level(snap, e)
         if imgui.InvisibleButton('##ch_soul_' .. tostring(e.branch), { rowW, rowH }) then
             self.selected_idx = i
             self.region = 'crystals'
@@ -1051,9 +1060,8 @@ function Character:draw(imgui, dl, F, L, x, y, w, h, ctx)
 
         local actBtnH = math.floor(42 * s)
         local actY = bodyY + bodyH - pad - actBtnH
-        local focusedEffLvl = tonumber(snap.effective_level) or 0
         local focusedReqLvl = tonumber(focused.req_level) or 1
-        local focusedLevelOk = (focused.branch == 0) or (focusedEffLvl == 0) or (focusedEffLvl >= focusedReqLvl)
+        local focusedLevelOk = self:_meets_socket_level(snap, focused)
         if modalActive and self.confirm_entry then
             local cH = math.floor(76 * s)
             local cTop = bodyY + bodyH - pad - cH

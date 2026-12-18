@@ -16,7 +16,7 @@
     "packageSize": 96561740,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Fūin (FUI) is now Shadowseal (SHS), the Ninja support Soul. Your unlocks, progression, abilities and equipment are unchanged. Restart the game after updating."
+    "notes": "Soul Sanctum shows individual soul levels and catch-up rates for enrolled testers on compatible servers. Restart the game after updating."
   },
   "compat": {
     "profile": "compat",
@@ -29,7 +29,7 @@
     "packageSize": 96561740,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Fūin (FUI) is now Shadowseal (SHS), the Ninja support Soul. Your unlocks, progression, abilities and equipment are unchanged. Restart the game after updating."
+    "notes": "Soul Sanctum shows individual soul levels and catch-up rates for enrolled testers on compatible servers. Restart the game after updating."
   },
   "native": {
     "profile": "native",
@@ -42,8 +42,8 @@
     "packageSize": 96561740,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Fūin (FUI) is now Shadowseal (SHS), the Ninja support Soul. Your unlocks, progression, abilities and equipment are unchanged. Restart the game after updating.",
+    "notes": "Soul Sanctum shows individual soul levels and catch-up rates for enrolled testers on compatible servers. Restart the game after updating.",
     "independentFlintlockModels": true
   },
-  "manifestVersion": "2.2.3-testing.70"
+  "manifestVersion": "2.2.3-testing.71"
 }
