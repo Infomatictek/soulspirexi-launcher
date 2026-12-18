@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.64",
+  "manifestVersion": "2.2.3-testing.65",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
     "version": "Native Soul Job Abilities and Channeler single-target beams",
@@ -10579,6 +10579,76 @@
     },
     {
       "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_check/README.md",
+      "targetPath": "vanacore/soulspire_check/README.md",
+      "sha256": "86cedb3c0d086311e1ce1918e321d8925b6fdb9039eeb1201a34671dd966068e",
+      "size": 288
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_check/soulspire_check.lua",
+      "targetPath": "vanacore/soulspire_check/soulspire_check.lua",
+      "sha256": "41c94eb6e7a7816ada6d21bc2fe03a2907fecd9229f69e5fd786a109f9da7ae0",
+      "size": 1054
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_guide/README.md",
+      "targetPath": "vanacore/soulspire_guide/README.md",
+      "sha256": "7d990868a461b400596dcbefc0265d0fc6c54b969f9ac2cbbbaa5d55e57b4254",
+      "size": 506
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_guide/soulspire_guide.lua",
+      "targetPath": "vanacore/soulspire_guide/soulspire_guide.lua",
+      "sha256": "e0838b36072894748b29953ad7aef15a40daf85f99ce7f5548b458a607ca81c2",
+      "size": 3947
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_status/README.md",
+      "targetPath": "vanacore/soulspire_status/README.md",
+      "sha256": "3da6f9ad1a6444e263203c40daa2af4647041d79443ac5035a92a186b11d0c9a",
+      "size": 335
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_status/soulspire_status.lua",
+      "targetPath": "vanacore/soulspire_status/soulspire_status.lua",
+      "sha256": "06d12000413b5ec44bcc6f0c0c0ecf1df571929ee67bea7848f8f0f8cdccc72b",
+      "size": 4144
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_meter/README.md",
+      "targetPath": "vanacore/soulspire_meter/README.md",
+      "sha256": "8303dc63f9a43dc71967b9c0b160378545987349ac41c9bd6f23653c729a7758",
+      "size": 566
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_meter/soulspire_meter.lua",
+      "targetPath": "vanacore/soulspire_meter/soulspire_meter.lua",
+      "sha256": "43ac0cca7d86c0707ae70a92772142a9d5c556acce36c82e0088dc9a25914dc3",
+      "size": 5672
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_loadouts/README.md",
+      "targetPath": "vanacore/soulspire_loadouts/README.md",
+      "sha256": "fcf873cd81755d41e04452ccc199b787a1b1b3ca6ca088096bfc03184a9124b7",
+      "size": 926
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_loadouts/soulspire_loadouts.lua",
+      "targetPath": "vanacore/soulspire_loadouts/soulspire_loadouts.lua",
+      "sha256": "0a60348e884d614aaba29411c6da83b33a6bb29b36a6ef4d93df43b15fd12434",
+      "size": 11617
+    },
+    {
+      "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/vanastore/soulspire.lua",
       "targetPath": "vanacore/vanastore/soulspire.lua",
       "sha256": "25d67a85c8cf93d5fa40a232cd1bde101471e71792939baffeba05cfc5de4975",
@@ -12645,13 +12715,13 @@
       "packageSize": 96558735,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Channeler now uses Job Abilities. Cast Arcane Torrent for damage or Arcane Cascade for support. Both hit one enemy. Your party buff starts and stops with the beam. Change it with Torrent Current. When the HUD shows A, target a party member. For E, target the enemy that triggered it. Use a Current such as Restoration to react without changing the buff. Cascade echoes eligible support once on its next paid pulse. If your December FFXI files are missing, update through PlayOnline.",
+      "notes": "Choose Soulspire Check, Guide, Status, Meter and Loadouts individually in /vana > Addons with the updated launcher. Use /check, /md, /ke, /metrics or /og. Extended scouting requires the matching server update.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.64"
+    "manifestVersion": "2.2.3-testing.65"
   },
-  "version": "2.2.3-testing.64",
-  "notes": "Channeler now uses Job Abilities. Cast Arcane Torrent for damage or Arcane Cascade for support. Both hit one enemy. Your party buff starts and stops with the beam. Change it with Torrent Current. When the HUD shows A, target a party member. For E, target the enemy that triggered it. Use a Current such as Restoration to react without changing the buff. Cascade echoes eligible support once on its next paid pulse. If your December FFXI files are missing, update through PlayOnline.",
+  "version": "2.2.3-testing.65",
+  "notes": "Choose Soulspire Check, Guide, Status, Meter and Loadouts individually in /vana > Addons with the updated launcher. Use /check, /md, /ke, /metrics or /og. Extended scouting requires the matching server update.",
   "retailCompatibility": [
     {
       "schema": 1,

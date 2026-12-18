@@ -1,0 +1,26 @@
+addon.name = 'soulspire_check'
+addon.author = 'SoulspireXI'
+addon.version = '1.0.0'
+addon.desc = 'Add exact level, evasion and defense to your own monster checks.'
+
+local function word(s, i)
+    return s:byte(i) + 256 * s:byte(i + 1)
+end
+
+local function uint(s, i)
+    return word(s, i) + 65536 * word(s, i + 2)
+end
+
+
+vana.events.on('packet_in', function(e)
+    if e.id ~= 0x029 or e.injected or e.blocked or vana.game.zoning() then return end
+    local data = e.data
+    if type(data) ~= 'string' or #data ~= 28 or e.size ~= 28 then return end
+    local message = word(data,25) % 32768
+    if message < 170 or message > 178 or uint(data,5) ~= vana.game.self() then return end
+    local mob, level = vana.game.entity(word(data,23)), uint(data,13)
+    if not mob or not mob.is_monster or mob.id ~= uint(data,9) or level < 1 or level > 255 then return end
+    local rating = { 'high', 'even', 'low' }
+    local n = message-170
+    vana.chat.write(('%s   Lv %d   EVA %s   DEF %s'):format(mob.name, level, rating[1+math.floor(n/3)], rating[1+n%3]),106)
+end)

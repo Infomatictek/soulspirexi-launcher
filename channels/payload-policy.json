@@ -565,6 +565,66 @@
       "category": "menu_scaling",
       "promoteToBaseOnStableRelease": true,
       "reason": "Fit active Soulforge drawer labels in compact windows."
+    },
+    "addons/vanacore/soulspire_check/README.md": {
+      "kind": "testing_only",
+      "category": "native_utilities",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Optional, individually loadable VanaCore utility and in-game help."
+    },
+    "addons/vanacore/soulspire_check/soulspire_check.lua": {
+      "kind": "testing_only",
+      "category": "native_utilities",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Optional, individually loadable VanaCore utility and in-game help."
+    },
+    "addons/vanacore/soulspire_guide/README.md": {
+      "kind": "testing_only",
+      "category": "native_utilities",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Optional, individually loadable VanaCore utility and in-game help."
+    },
+    "addons/vanacore/soulspire_guide/soulspire_guide.lua": {
+      "kind": "testing_only",
+      "category": "native_utilities",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Optional, individually loadable VanaCore utility and in-game help."
+    },
+    "addons/vanacore/soulspire_status/README.md": {
+      "kind": "testing_only",
+      "category": "native_utilities",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Optional, individually loadable VanaCore utility and in-game help."
+    },
+    "addons/vanacore/soulspire_status/soulspire_status.lua": {
+      "kind": "testing_only",
+      "category": "native_utilities",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Optional, individually loadable VanaCore utility and in-game help."
+    },
+    "addons/vanacore/soulspire_meter/README.md": {
+      "kind": "testing_only",
+      "category": "native_utilities",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Optional, individually loadable VanaCore utility and in-game help."
+    },
+    "addons/vanacore/soulspire_meter/soulspire_meter.lua": {
+      "kind": "testing_only",
+      "category": "native_utilities",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Optional, individually loadable VanaCore utility and in-game help."
+    },
+    "addons/vanacore/soulspire_loadouts/README.md": {
+      "kind": "testing_only",
+      "category": "native_utilities",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Optional, individually loadable VanaCore utility and in-game help."
+    },
+    "addons/vanacore/soulspire_loadouts/soulspire_loadouts.lua": {
+      "kind": "testing_only",
+      "category": "native_utilities",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Optional, individually loadable VanaCore utility and in-game help."
     }
   }
 }
