@@ -9691,8 +9691,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/monster_visibility.lua",
       "targetPath": "vanacore/soulspire_core/core/monster_visibility.lua",
-      "sha256": "07d8d639fe990020de2f0edc664a2ecf18f8d834426c36b9d267ba8bcb39f554",
-      "size": 1252
+      "sha256": "073b480bd019c653f8f0189ae074767489088342470ca8852256a09a47d50402",
+      "size": 3445
     },
     {
       "category": "addon",
@@ -10588,43 +10588,43 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_check/README.md",
       "targetPath": "vanacore/soulspire_check/README.md",
-      "sha256": "b6b3eee6aa15dae03f98c619015654fb404094c9444ec2984883b56092d206a2",
-      "size": 345
+      "sha256": "8f7c855ea5fcc77ca29f668dc7ec3df69c22b05ddaf1cf92884f1b7d5c721f38",
+      "size": 461
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_check/soulspire_check.lua",
       "targetPath": "vanacore/soulspire_check/soulspire_check.lua",
-      "sha256": "da7768abd6ee342c924297ef08e566ea1f646b9493ab7899e29e0973c8043166",
-      "size": 1139
+      "sha256": "272d8629dde3ea39a6daf84ac309336cd4b069ddcecfbf885693b402620e3b94",
+      "size": 1338
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_guide/README.md",
       "targetPath": "vanacore/soulspire_guide/README.md",
-      "sha256": "157bdae10e87dfa520cfdcc5a28898bec9c41c94ef9905121d86ac24d26cecdb",
-      "size": 587
+      "sha256": "ce175072a717b21d3fd4a0db3daf2dc2b08bc45b061eaecd994888f9d2937223",
+      "size": 703
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_guide/soulspire_guide.lua",
       "targetPath": "vanacore/soulspire_guide/soulspire_guide.lua",
-      "sha256": "b1d18c135d9b451b8024030d154674c7384404338204c5067c03128bf19d0137",
-      "size": 4085
+      "sha256": "b7852a17c064e0d3bb48459d9bf8c2b80422fd0d5d3086f6d79a34b918681273",
+      "size": 4213
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_status/README.md",
       "targetPath": "vanacore/soulspire_status/README.md",
-      "sha256": "f54e591513256fc0e47f29ffcb80e6a3adb297f4e9336eb9c7698f3293fd5f48",
-      "size": 406
+      "sha256": "da4ea4782995411c8939e9645eac9ceb9b01210cccfa63584172667c487c5f46",
+      "size": 522
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_status/soulspire_status.lua",
       "targetPath": "vanacore/soulspire_status/soulspire_status.lua",
-      "sha256": "4e8eddd2d785ef1c44eb5722d5c5d323f4f5ec3933579cf54e2f69984c7885d9",
-      "size": 4442
+      "sha256": "2aad2516284359e259a8e801c9d628d87eaa1900f0a4c1148fbf67897736630d",
+      "size": 4695
     },
     {
       "category": "addon",
@@ -10665,15 +10665,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_levels/README.md",
       "targetPath": "vanacore/soulspire_levels/README.md",
-      "sha256": "792afb79a7e1826c2355adba3d948c5db47b0d25aa53c5902398464bcecd0f17",
-      "size": 1151
+      "sha256": "580d43752f445447aea980ec04ca853f69f5df57ce848b4402a552cf9aeae724",
+      "size": 1170
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_levels/soulspire_levels.lua",
       "targetPath": "vanacore/soulspire_levels/soulspire_levels.lua",
-      "sha256": "5773cec67b8c318919795958e6322ce70789b0629b21b8860f7dfd160fb8471d",
-      "size": 6490
+      "sha256": "da5dfd58b1fc8ea153c295581d5b027ae404ba1e6d5550aae83cbcf30d0c5ddd",
+      "size": 4573
     },
     {
       "category": "addon",
@@ -12743,13 +12743,13 @@
       "packageSize": 96558735,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Enable Soulspire Levels independently in /vana > Addons for round, difficulty-colored monster level badges. Use /moblevels legend or /moblevels labels. Automatic nearby badges require the matching server update. Individual /check results also work.",
+      "notes": "Enable Soulspire Levels independently in /vana > Addons for round, difficulty-colored monster level badges. Use /moblevels legend or /moblevels labels. Monster displays require the matching server visibility update and a clear camera view.",
       "independentFlintlockModels": true
     },
     "manifestVersion": "2.2.3-testing.66"
   },
   "version": "2.2.3-testing.66",
-  "notes": "Enable Soulspire Levels independently in /vana > Addons for round, difficulty-colored monster level badges. Use /moblevels legend or /moblevels labels. Automatic nearby badges require the matching server update. Individual /check results also work.",
+  "notes": "Enable Soulspire Levels independently in /vana > Addons for round, difficulty-colored monster level badges. Use /moblevels legend or /moblevels labels. Monster displays require the matching server visibility update and a clear camera view.",
   "retailCompatibility": [
     {
       "schema": 1,

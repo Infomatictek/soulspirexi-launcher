@@ -18,73 +18,24 @@ local ranks = {
     [7] = {'IT',  'Incredibly tough',          'Violet', 0xFF792FC1, white},
 }
 local prefs=vana.settings.register({defaults={visible=true,labels=false}})
-local entries, owner, zone, level = {}, nil, nil, nil
 local plates={}
-local function reset()
+local function removePlates()
     for index,plate in pairs(plates) do
         visibility.destroy(plate)
         plates[index]=nil
     end
-    entries,owner,zone,level={},nil,nil,nil
+end
+local function reset()
+    removePlates()
+    visibility.reset()
 end
 vana.events.on('unload',reset)
 vana.events.on('zone_out',reset)
 vana.events.on('zone_change',reset)
 vana.events.on('logout',reset)
 
-local function ready()
-    if not prefs.data.visible or vana.game.zoning() then reset() return false end
-    local id,area,_,lv,status=vana.game.self()
-    if not id or id==0 or not lv or lv==0 or status==2 or status==3 or status==4 then
-        reset()
-        return false
-    end
-    if id~=owner or area~=zone or lv~=level then
-        reset()
-        owner,zone,level=id,area,lv
-    end
-    return true
-end
-
-local function word(d,i)
-    return d:byte(i)+256*d:byte(i+1)
-end
-local function uint(d,i)
-    return word(d,i)+65536*word(d,i+2)
-end
-
 vana.events.on('packet_in',function(e)
-    if e.injected or e.blocked or (e.id~=0x1FE and e.id~=0x029) then return end
-    local d=e.data
-    if type(d)~='string' or e.size~=#d then return end
-    if e.id==0x1FE then
-        if d:sub(5,8)~='SSML' then return end
-        if not ready() or #d<16 or d:byte(9)~=1 or d:byte(10)~=level or uint(d,13)~=owner then return true end
-        local n=d:byte(11)
-        if n>30 or #d~=16+8*n then return true end
-        local fresh,expires={},vana.time.clock()+5
-        for i=17,#d,8 do
-            local id,index,lv,rank=uint(d,i),word(d,i+4),d:byte(i+6),d:byte(i+7)
-            if id~=0 and index>0 and lv>0 and ranks[rank] then
-                fresh[index]={id=id,lv=lv,rank=rank,expires=expires}
-            end
-        end
-        entries=fresh
-        return true
-    end
-    -- Normal /check carries the same level and grade (64..71). Never
-    -- issue automatic checks or infer difficulty from the level difference.
-    if #d~=28 or not ready() or uint(d,5)~=owner then return end
-    local msg,index,id=word(d,25)%32768,word(d,23),uint(d,9)
-    if msg==249 then
-        if entries[index] and entries[index].id==id then entries[index]=nil end
-    elseif msg>=170 and msg<=178 and index>0 then
-        local lv,rank=uint(d,13),uint(d,17)-64
-        local mob=vana.game.entity(index)
-        if mob and mob.id==id and mob.is_monster and lv>0 and lv<=255 and ranks[rank] then
-            entries[index]={id=id,lv=lv,rank=rank,expires=vana.time.clock()+30}
-        end
-    end
+    if prefs.data.visible and not e.blocked and visibility.receive(e) then return true end
 end)
 
 local function draw(index,mob,entry)
@@ -118,8 +69,8 @@ local function draw(index,mob,entry)
 end
 
 vana.events.on('present',function()
-    if not ready() then return end
-    local now=vana.time.clock()
+    local entries=prefs.data.visible and visibility.current()
+    if not entries then removePlates() return end
     for index,plate in pairs(plates) do
         if not entries[index] then
             visibility.destroy(plate)
@@ -128,11 +79,11 @@ vana.events.on('present',function()
     end
     for index,entry in pairs(entries) do
         local mob=vana.game.entity(index)
-        if now>=entry.expires or not mob or mob.id~=entry.id or not mob.is_monster or mob.hpp<=0 then
+        if not mob or mob.id~=entry.id or not mob.is_monster or mob.hpp<=0 then
             entries[index]=nil
             visibility.destroy(plates[index])
             plates[index]=nil
-        elseif visibility.visible(mob) and vana.world.attach and vana.world.update then
+        elseif entry.lv>0 and visibility.visible(mob,entries) and vana.world.attach and vana.world.update then
             draw(index,mob,entry)
         elseif plates[index] then
             visibility.show(plates[index],false)

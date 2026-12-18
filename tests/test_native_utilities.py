@@ -73,7 +73,12 @@ vana={
             for key,value in pairs(options) do box.attached[key]=value end
         end,
     },
-    imgui=ui, ui={rect=createBox,text=createBox,screen=function() return 1920,1080 end},
+    gameui={hidden=function(k) assert(k=='nameplates') return namesHidden end},
+    config={get=function(section,key,default)
+        assert(section=='graphics' and key=='nameplates.hidemonsters')
+        return monstersHidden or default
+    end},
+    imgui=ui, ui={interface_hidden=function() return uiHidden or false end,rect=createBox,text=createBox,screen=function() return 1920,1080 end},
     settings={register=function(o)
         store={data=o.defaults,ready=true,save=function() return true end}
         return store end},
@@ -87,7 +92,7 @@ vana={
     soulspire={identity=function() return {known=true,character_id=100,job=1,branch=soul} end},
     gamedata={status_effects={[2]={name='Sleep'}},item_stats=function(slot) return {mods={STR=5}} end},
     game={
-        self=function() return 100,22,1,level or 75,0,0,stance,42,500,50,200,60,50 end,
+        self=function() return 100,22,1,level or 75,subjob or 0,0,stance,42,500,50,200,60,50 end,
         player=function() return {su_level=1,buffs={33}} end,
         entity_by_id=function() return {race=1} end,
         pet=function() return nil end,
@@ -165,8 +170,12 @@ class Utilities(unittest.TestCase):
         self.lua.execute((BASE / stem / (stem+".lua")).read_text())
         self.assertEqual(self.g.addon.name, stem)
 
+    def sight(self, blocked=False):
+        self.g.packet(0x1FE,self.levels_packet([(MOB,42,75,4)]),False,blocked)
+
     def test_check_own_results_and_hidden(self):
         self.load("check")
+        self.sight()
         for msg, actor, index in ((249,100,42),(170,200,42),(171,100,43),(174,100,42),(178,100,42)):
             data = struct.pack("<IIIIIIHH",0,actor,MOB,16,65,index << 16,msg,0)
             self.g.packet(0x029,data,True)
@@ -178,6 +187,7 @@ class Utilities(unittest.TestCase):
 
     def test_guide_without_checker(self):
         self.load("guide")
+        self.sight()
         data=struct.pack("<I4sBBBBIBBH",0,b"SSFG",1,15,18,3,MOB,129,0,42)
         self.g.packet(0x1FE,data[:-1])
         self.assertNotIn("Links",self.g.frame())
@@ -190,12 +200,15 @@ class Utilities(unittest.TestCase):
         self.assertIn("Impossible to gauge",self.g.frame())
         self.assertNotIn("Weak to",self.g.frame())
         self.g.emit("zone_change")
+        self.assertEqual(self.g.frame(),"")
+        self.sight()
         self.assertIn("/check",self.g.frame())
         self.g.chat("/md")
         self.assertEqual(self.g.frame(),"")
 
     def test_status_counts_down_and_clears(self):
         self.load("status")
+        self.sight()
         for tag in (b"SSKE",b"OXKE"):
             packet=struct.pack("<I4sBBBBIHHIHHI",0,tag,1,1,2,0,MOB,2,2,2500,24,815,0xffffffff)
             self.g.packet(0x1FE,packet[:-2])
@@ -203,11 +216,13 @@ class Utilities(unittest.TestCase):
             self.g.packet(0x1FE,packet)
             self.assertIn("HP  73%|Sleep 3s     Tactical Breach",self.g.frame())
             self.g.now+=3
+            self.sight()
             self.assertEqual(self.g.frame(),"HP  73%|Tactical Breach")
             self.g.packet(0x1FE,struct.pack("<I4sBBBBI",0,tag,1,2,0,0,MOB))
             self.assertEqual(self.g.frame(),"HP  73%")
         self.g.packet(0x1FE,packet)
         self.g.now+=8
+        self.sight()
         self.assertEqual(self.g.frame(),"HP  73%")
         self.g.chat("/ke")
         self.assertEqual(self.g.frame(),"")
@@ -709,30 +724,84 @@ class Utilities(unittest.TestCase):
         self.g.emit("zone_out")
         self.assertEqual(self.g.frame(),"")
 
-    def test_badge_fallback_hidden_reused_and_disabled(self):
+    def test_badge_hidden_reused_and_disabled(self):
         self.setup_levels()
-        def check(msg):
-            self.g.packet(0x029,struct.pack("<IIIIIIHH",0,100,MOB,77,69,42<<16,msg,0))
-        check(174)
-        self.assertEqual(self.g.frame(),"77")
-        check(249)
+        self.sight()
+        self.assertEqual(self.g.frame(),"75")
+        self.g.packet(0x1FE,self.levels_packet([(MOB,42,0,255)]))
         self.assertEqual(self.g.frame(),"")
-        check(170)
+        self.sight()
         self.g.newId=333
         self.assertEqual(self.g.frame(),"")
         self.g.newId=None
         self.assertEqual(self.g.frame(),"")
-        check(178)
+        self.sight()
         self.g.dead=True
         self.assertEqual(self.g.frame(),"")
         self.g.dead=False
         self.assertTrue(self.g.chat("/moblevels off"))
-        check(174)
-        self.g.packet(0x1FE,self.levels_packet([(MOB,42,75,4)]))
+        self.sight()
         self.g.chat("/moblevels on")
         self.assertEqual(self.g.frame(),"")
         self.assertFalse(self.g.chat("/md"))
         self.assertEqual(len(self.g.sent),0)
+
+    def test_subjob_is_independent_of_death_and_events(self):
+        self.setup_levels()
+        for value in (2,3,4):
+            self.g.subjob=value
+            self.sight()
+            self.assertEqual(self.g.frame(),"75")
+            self.g.subjob=1
+            self.g.stance=value
+            self.assertEqual(self.g.frame(),"")
+            self.sight()
+            self.g.stance=0
+            self.assertEqual(self.g.frame(),"")
+
+    def test_player_sight_required_even_with_clear_camera_and_ordinary_check(self):
+        for addon in ("levels","guide","status","check"):
+            with self.subTest(addon=addon):
+                self.load(addon)
+                def output():
+                    view=self.g.frame()
+                    self.g.packet(0x029,struct.pack("<IIIIIIHH",0,100,MOB,75,68,42<<16,174,0))
+                    return bool(view or len(self.g.lines))
+                self.assertFalse(output())
+                self.sight(blocked=addon!="levels")
+                self.assertTrue(output())
+                self.g.packet(0x1FE,self.levels_packet([]),False,addon!="levels")
+                self.assertFalse(output())
+                self.sight()
+                self.assertTrue(output())
+                self.g.now+=6
+                self.assertFalse(output())
+                self.sight()
+                self.g.emit("zone_change")
+                self.assertFalse(output())
+
+    def test_hidden_names_override_cached_anchors(self):
+        for addon in ("levels","guide","status","check"):
+            with self.subTest(addon=addon):
+                self.load(addon)
+                self.sight()
+                for flag,value in (("uiHidden",True),("namesHidden","other addon"),("monstersHidden","1")):
+                    if addon!="check":
+                        self.assertTrue(self.g.frame())
+                    self.g[flag]=value
+                    self.assertEqual(self.g.frame(),"")
+                    self.g.packet(0x029,struct.pack("<IIIIIIHH",0,100,MOB,75,68,42<<16,174,0))
+                    self.assertEqual(len(self.g.lines),0)
+                    self.lua.execute("for _,box in ipairs(widgets) do assert(box.destroyed) end")
+                    self.g[flag]=None
+                if addon!="check":
+                    self.assertTrue(self.g.frame())
+
+    def test_ungaugeable_target_keeps_status_and_guide_without_badge(self):
+        for addon in ("levels","guide","status"):
+            self.load(addon)
+            self.g.packet(0x1FE,self.levels_packet([(MOB,42,0,255)]))
+            self.assertEqual(bool(self.g.frame()),addon!="levels")
 
     def test_badge_rejects_malformed_foreign_and_unrelated_data(self):
         self.setup_levels()
@@ -774,6 +843,7 @@ class Utilities(unittest.TestCase):
 
     def test_occluded_check_never_adds_information(self):
         self.load("check")
+        self.sight()
         check=struct.pack("<IIIIIIHH",0,100,MOB,16,65,42<<16,174,0)
         for hidden in (False,None):
             self.g.clearSight=hidden
@@ -819,6 +889,7 @@ class Utilities(unittest.TestCase):
                         self.g.emit(reason)
                     self.lua.execute("for _,box in ipairs(widgets) do assert(box.destroyed) end")
         self.load("status")
+        self.sight()
         self.assertTrue(self.g.frame())
         self.g.target=0
         self.assertEqual(self.g.frame(),"")

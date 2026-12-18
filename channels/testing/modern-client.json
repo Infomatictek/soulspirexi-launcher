@@ -42,7 +42,7 @@
     "packageSize": 96558735,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Enable Soulspire Levels independently in /vana > Addons for round, difficulty-colored monster level badges. Use /moblevels legend or /moblevels labels. Automatic nearby badges require the matching server update. Individual /check results also work.",
+    "notes": "Enable Soulspire Levels independently in /vana > Addons for round, difficulty-colored monster level badges. Use /moblevels legend or /moblevels labels. Monster displays require the matching server visibility update and a clear camera view.",
     "independentFlintlockModels": true
   },
   "manifestVersion": "2.2.3-testing.66"

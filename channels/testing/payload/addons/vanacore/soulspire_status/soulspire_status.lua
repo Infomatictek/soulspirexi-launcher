@@ -35,9 +35,13 @@ local function clear()
     plate,snapshot=nil,nil
 end
 vana.events.on('unload',clear)
-vana.events.on('zone_out',clear)
-vana.events.on('zone_change',clear)
-vana.events.on('logout',clear)
+local function reset()
+    clear()
+    visibility.reset()
+end
+vana.events.on('zone_out',reset)
+vana.events.on('zone_change',reset)
+vana.events.on('logout',reset)
 vana.events.on('command',function(e)
     local cmd = e.command:lower()
     if cmd ~= '/ke' and cmd ~= '/kazenoeye' then return false end
@@ -48,6 +52,7 @@ vana.events.on('command',function(e)
 end)
 
 vana.events.on('packet_in',function(e)
+    if visibility.receive(e) then return end
     if e.id ~= 0x1FE or e.injected or e.blocked or not prefs.data.visible or vana.game.zoning() then return end
     local data = e.data
     if type(data) ~= 'string' or #data < 16 or #data ~= e.size or data:byte(9) ~= 1 then return end
@@ -75,7 +80,13 @@ vana.events.on('present',function()
     if not prefs.data.visible or vana.game.zoning() then clear() return end
     local e = target()
     if not e then clear() return end
-    if not visibility.visible(e) or not vana.world.attach then
+    local entries=visibility.current()
+    if not entries then
+        visibility.destroy(plate)
+        plate=nil
+        return
+    end
+    if not visibility.visible(e,entries) or not vana.world.attach then
         if plate then visibility.show(plate,false) end
         return
     end
