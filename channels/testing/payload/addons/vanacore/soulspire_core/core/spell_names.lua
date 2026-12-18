@@ -70,8 +70,23 @@ function M.outgoing(e)
     if original then e.message_modified = prefix .. '"' .. original .. '"' .. tail end
 end
 
--- Match only the local caster. Another Soul (or a mob) may use the
--- same underlying spell ID for a completely different spell.
+-- The caster owns the spell name. Never apply the local book to an Echo.
+-- Require a unique, active party member and a matching server identity.
+local function echo_name(actor, spell)
+    if not vana.soulspire.echo_spell_name or not vana.game.party then return end
+    local party = vana.game.party()
+    local member
+    for _, row in pairs(party and party.members or {}) do
+        if row.active and row.name == actor then
+            if member then return end
+            member = row
+        end
+    end
+    if member and type(member.id) == 'number' and member.id > 0 then
+        return vana.soulspire.echo_spell_name(member.id, spell, actor)
+    end
+end
+
 local phrases = {
     ' casts ', ' starts casting ', ' cannot cast ', ' leads the casting of ',
     ' does not have enough MP to cast ', ' lacks the ninja tools to cast ',
@@ -81,18 +96,20 @@ local phrases = {
 -- Find the exact field rather than substituting a word globally. Retail
 -- names can contain punctuation (D. Shantotto) and tier suffixes.
 local function spell_field(plain, me)
-    local actor = plain:match('^(%a+)')
-    if actor == me or actor == 'You' then
+    local actor = plain:match('^(%a+%d*)')
+    if actor then
+        local echo
+        if actor ~= me and actor ~= 'You' then echo = actor end
         for _, phrase in ipairs(phrases) do
             local head = actor .. phrase
             if plain:sub(1, #head) == head then
                 local body = plain:sub(#head + 1)
-                if phrase == "'s " then return head, body:match('^(.-) has no effect') end
+                if phrase == "'s " then return head, body:match('^(.-) has no effect'), echo end
                 local name = body:match('^(.-) on ')
-                if name and by_name[name:lower()] then return head, name end
+                if name and by_name[name:lower()] then return head, name, echo end
                 for stop in body:gmatch('()[.,]') do
                     name = body:sub(1, stop - 1)
-                    if by_name[name:lower()] then return head, name end
+                    if by_name[name:lower()] then return head, name, echo end
                 end
                 return
             end
@@ -123,11 +140,17 @@ function M.incoming(e)
     local me = id and id ~= 0 and vana.game.entity_by_id(id)
     if not me or not me.name or me.name == '' then return end
     local plain = line:gsub(controls, '')
-    local head, name = spell_field(plain, me.name)
+    local head, name, echo = spell_field(plain, me.name)
     local spell = name and by_name[name:lower()]
-    if not spell or vana.soulspire.decide_visibility(SPELL, spell) ~= 'show' then return end
-    local row = vana.soulspire.lookup_action(SPELL, spell)
-    if not row or row.name == '' or row.name == name then return end
+    if not spell then return end
+    local label
+    if echo then
+        label = echo_name(echo, spell)
+    elseif vana.soulspire.decide_visibility(SPELL, spell) == 'show' then
+        local row = vana.soulspire.lookup_action(SPELL, spell)
+        label = row and row.name
+    end
+    if not label or label == '' or label == name then return end
 
     -- Walk past the actor and colour/name codes to the actual spell
     -- field, even when the actor has the same name as the spell.
@@ -143,7 +166,7 @@ function M.incoming(e)
         end
     end
     if line:sub(start, start+#name-1) == name then
-        e.message_modified = line:sub(1,start-1) .. row.name .. line:sub(start+#name)
+        e.message_modified = line:sub(1,start-1) .. label .. line:sub(start+#name)
     end
 end
 return M

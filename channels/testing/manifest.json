@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.65",
+  "manifestVersion": "2.2.3-testing.66",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
-    "version": "Native Soul Job Abilities and Channeler single-target beams",
+    "version": "Channeler casting, Torrent Current submenu and Echo spell names",
     "branch": "main",
-    "commit": "40e00bae4a1ad7b0bfc068157ca37b6a3063ff55",
+    "commit": "28476eaef842d5d5797d92bd34b97fdb46680c23",
     "crystalJobsHooks": 27,
-    "notes": "Requires Main with patch 0118 for native Channeler, Goetist, Magus and Scholar actions. Beam colors use SSAT v2 and the renderer also supports v1. VanaCore native.41 and the December retail profiles are unchanged."
+    "notes": "Requires the matching Main update for all four Torrent Current choices. Sync Testing and restart the game before testing. Keep Launcher 3 Testing Preview 10 or newer for optional utilities."
   },
   "serverName": "SoulspireXI",
   "tagline": "Faerie Companions (Eos & Titania) • Job Specs • 4-Tier Weaponskill Talent Trees",
@@ -45,7 +45,7 @@
       "category": "dat",
       "sourcePath": "channels/testing/payload/dat-overlay/ROM/118/114.DAT",
       "targetPath": "ROM/118/114.DAT",
-      "sha256": "37a673191ed0b1d9897f6029f64b1a44354ef36f55d5151a647a39c782554112",
+      "sha256": "af5c84122f64866acf895cd6d4779b07bd0785106b780b85e47755e8ff9cb65f",
       "size": 403280
     },
     {
@@ -66,7 +66,7 @@
       "category": "dat",
       "sourcePath": "channels/testing/payload/dat-overlay/ROM/181/72.DAT",
       "targetPath": "ROM/181/72.DAT",
-      "sha256": "bccc507e8a9aec31518457ca2968b7d3b30dfc7c4fb91b13ec8d12d173582665",
+      "sha256": "3b433788fdac0f372015de0c0c21f671273fab18eefc2a31e3a4340fa88beae1",
       "size": 471104
     },
     {
@@ -80,7 +80,7 @@
       "category": "dat",
       "sourcePath": "channels/testing/payload/dat-overlay/ROM/181/74.DAT",
       "targetPath": "ROM/181/74.DAT",
-      "sha256": "61ca9856feb82817b7f7e955de2af918ee27161c9e83a1de69ecd1a2af325f4a",
+      "sha256": "93abf213c6d6a130ec87efd195ffd2ff33e555ddbab5db2ba8c1be1053fa7382",
       "size": 1507392
     },
     {
@@ -9635,8 +9635,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/abilities.json",
       "targetPath": "vanacore/soulspire_core/cache/abilities.json",
-      "sha256": "5963567c8fe957ea29d1516693d7bdb86cc156e0c882015c545a56fbd71fe3e3",
-      "size": 210526
+      "sha256": "7f6fd5e7d2f12b28ac134b054710a2481944a7289979c74bd1285c2dce5e2dec",
+      "size": 211889
     },
     {
       "category": "addon",
@@ -9649,7 +9649,7 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/manifest.json",
       "targetPath": "vanacore/soulspire_core/cache/manifest.json",
-      "sha256": "b922c1a4fa031066c98868993250febf17bd979f7a585296932c9b6ead468b08",
+      "sha256": "bbe0b9dafded73c09765d6a26c9255140e52077ca8f745850c3ce465a1f37c63",
       "size": 1976
     },
     {
@@ -9698,8 +9698,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/spell_names.lua",
       "targetPath": "vanacore/soulspire_core/core/spell_names.lua",
-      "sha256": "9c474dfc4111d9347bb6ffb8bd64bf86b1172eb0f6f1182149f918d4ea6245ab",
-      "size": 6591
+      "sha256": "105f67b8873b44f6b0bfe260e23f049697420bfe026dd6b67f42abba84c90948",
+      "size": 7333
     },
     {
       "category": "addon",
@@ -9908,15 +9908,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_actions.tsv",
       "targetPath": "vanacore/soulspire_core/data/soul_actions.tsv",
-      "sha256": "9b0db7293555d69f0d25aeed56525f8fdfe523472d2fd53e5888d0e32ea02298",
-      "size": 26929
+      "sha256": "8678ffe622f1ed73b4eacd857776b25975e22a19fb93250c90eb54f31cdaa60c",
+      "size": 27416
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/visibility.tsv",
       "targetPath": "vanacore/soulspire_core/data/visibility.tsv",
-      "sha256": "d76df1cb3c805bc1b3700147b0be038683637df02a6aaa82b41a06bb8d6a8f29",
-      "size": 8446
+      "sha256": "15dfc164a6418f5f8dea30a44a9e048e53591b5a4a27888666b79f951d095019",
+      "size": 8574
     },
     {
       "category": "addon",
@@ -12688,54 +12688,54 @@
     "baseline": {
       "profile": "baseline",
       "version": "0.9.57",
-      "tag": "v0.9.57-soulspire-native.41",
-      "commitSha": "499039fdbf742094d55334fa9ca2b96d249d2dcf",
+      "tag": "v0.9.57-soulspire-native.42",
+      "commitSha": "4c4133b21c26bec5cf7eb30ed78459c7fc27400d",
       "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.41/soulspirexi-client-experimental-0.9.57-499039fdbf-win32.zip",
-      "packageSha256": "8f6bf36655b66c1e63d776817a895f6680c84a7c5a90b1e542552b4a75b14a8a",
-      "packageSize": 96558735,
+      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.42/soulspirexi-client-experimental-0.9.57-4c4133b21c-win32.zip",
+      "packageSha256": "b3fcbbad097f2290204daab92eae12964524eea6e0b6f2825e06de4ee7557567",
+      "packageSize": 96560301,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "VanaCore v0.9.57-soulspire-native.41 clean Startup Baseline (Arcane Torrent SSAT + soulspire_pose.lua, Goetist Arcane Resolve, Channeler Living Conduit & actor-scoped Soul spell names, addons/hooks disabled). Includes November and December retail compatibility."
+      "notes": "VanaCore v0.9.57-soulspire-native.42 clean Startup Baseline (Arcane Torrent SSAT + soulspire_pose.lua, Goetist Arcane Resolve, Channeler Living Conduit & actor-scoped Soul spell names, addons/hooks disabled). Includes November and December retail compatibility."
     },
     "compat": {
       "profile": "compat",
       "version": "0.9.57",
-      "tag": "v0.9.57-soulspire-native.41",
-      "commitSha": "499039fdbf742094d55334fa9ca2b96d249d2dcf",
+      "tag": "v0.9.57-soulspire-native.42",
+      "commitSha": "4c4133b21c26bec5cf7eb30ed78459c7fc27400d",
       "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.41/soulspirexi-client-experimental-0.9.57-499039fdbf-win32.zip",
-      "packageSha256": "8f6bf36655b66c1e63d776817a895f6680c84a7c5a90b1e542552b4a75b14a8a",
-      "packageSize": 96558735,
+      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.42/soulspirexi-client-experimental-0.9.57-4c4133b21c-win32.zip",
+      "packageSha256": "b3fcbbad097f2290204daab92eae12964524eea6e0b6f2825e06de4ee7557567",
+      "packageSize": 96560301,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "VanaCore v0.9.57-soulspire-native.41 compatibility profile with Arcane Torrent SSAT + soulspire_pose.lua, Goetist Arcane Resolve, Channeler Living Conduit descriptions, and actor-scoped Soul spell names. Includes November and December retail compatibility."
+      "notes": "VanaCore v0.9.57-soulspire-native.42 compatibility profile with Arcane Torrent SSAT + soulspire_pose.lua, Goetist Arcane Resolve, Channeler Living Conduit descriptions, and actor-scoped Soul spell names. Includes November and December retail compatibility."
     },
     "native": {
       "profile": "native",
       "version": "0.9.57",
-      "tag": "v0.9.57-soulspire-native.41",
-      "commitSha": "499039fdbf742094d55334fa9ca2b96d249d2dcf",
+      "tag": "v0.9.57-soulspire-native.42",
+      "commitSha": "4c4133b21c26bec5cf7eb30ed78459c7fc27400d",
       "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.41/soulspirexi-client-experimental-0.9.57-499039fdbf-win32.zip",
-      "packageSha256": "8f6bf36655b66c1e63d776817a895f6680c84a7c5a90b1e542552b4a75b14a8a",
-      "packageSize": 96558735,
+      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.42/soulspirexi-client-experimental-0.9.57-4c4133b21c-win32.zip",
+      "packageSha256": "b3fcbbad097f2290204daab92eae12964524eea6e0b6f2825e06de4ee7557567",
+      "packageSize": 96560301,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Choose Soulspire Check, Guide, Status, Meter and Loadouts individually in /vana > Addons with the updated launcher. Use /check, /md, /ke, /metrics or /og. Loadouts can compare armor combinations and swap saved action sets with opt-in auto mode. Extended scouting requires the matching server update.",
+      "notes": "Channeler can cast through the Magic list from level 10. Arcane Cascade unlocks at 20. Open Job Abilities → Torrent Current and pick an Attune option to change your beam buff. Use the four targeted Current abilities for reactions. The combat log now uses each party Echo’s own spell names when its identity is known. Preview 10 also adds optional Check, Guide, Status, Meter and Loadouts in /vana → Addons.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.65"
+    "manifestVersion": "2.2.3-testing.66"
   },
-  "version": "2.2.3-testing.65",
-  "notes": "Choose Soulspire Check, Guide, Status, Meter and Loadouts individually in /vana > Addons with the updated launcher. Use /check, /md, /ke, /metrics or /og. Loadouts can compare armor combinations and swap saved action sets with opt-in auto mode. Extended scouting requires the matching server update.",
+  "version": "2.2.3-testing.66",
+  "notes": "Channeler can cast through the Magic list from level 10. Arcane Cascade unlocks at 20. Open Job Abilities → Torrent Current and pick an Attune option to change your beam buff. Use the four targeted Current abilities for reactions. The combat log now uses each party Echo’s own spell names when its identity is known. Preview 10 also adds optional Check, Guide, Status, Meter and Loadouts in /vana → Addons.",
   "retailCompatibility": [
     {
       "schema": 1,
       "region": "US",
       "version": "30261204_0",
       "adapter": "dec26",
-      "packageSha256": "8f6bf36655b66c1e63d776817a895f6680c84a7c5a90b1e542552b4a75b14a8a",
+      "packageSha256": "b3fcbbad097f2290204daab92eae12964524eea6e0b6f2825e06de4ee7557567",
       "registryHash": "93e249fd96650c33",
       "identityHash": "93e249fd96650c33",
       "sha256": "B450DD1FE70208AF15B3FFB4E39B1F30F5FCCEB44229647CC4A3EE45A9A9758C",
@@ -12796,7 +12796,7 @@
       "region": "EU",
       "version": "30261204_0",
       "adapter": "dec26",
-      "packageSha256": "8f6bf36655b66c1e63d776817a895f6680c84a7c5a90b1e542552b4a75b14a8a",
+      "packageSha256": "b3fcbbad097f2290204daab92eae12964524eea6e0b6f2825e06de4ee7557567",
       "registryHash": "93e249fd96650c33",
       "identityHash": "93e249fd96650c33",
       "sha256": "B450DD1FE70208AF15B3FFB4E39B1F30F5FCCEB44229647CC4A3EE45A9A9758C",
@@ -12857,7 +12857,7 @@
       "region": "JP",
       "version": "30261204_0",
       "adapter": "dec26",
-      "packageSha256": "8f6bf36655b66c1e63d776817a895f6680c84a7c5a90b1e542552b4a75b14a8a",
+      "packageSha256": "b3fcbbad097f2290204daab92eae12964524eea6e0b6f2825e06de4ee7557567",
       "registryHash": "93e249fd96650c33",
       "identityHash": "93e249fd96650c33",
       "sha256": "B450DD1FE70208AF15B3FFB4E39B1F30F5FCCEB44229647CC4A3EE45A9A9758C",

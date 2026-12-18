@@ -93,6 +93,41 @@ class SpellNamesTests(unittest.TestCase):
         self.assertEqual(self.transform(self.names.incoming, prefix + 'Aspir' + suffix),
                          prefix + 'Aether Siphon' + suffix)
 
+    def test_party_echo_casts_resolve_against_the_caster_only(self):
+        self.lua.execute("""
+            roster = {
+                {active=true, name="Onyx", id=15728641},
+                {active=true, name="Devereaux", id=15728642},
+                {active=true, name="Player", id=542},
+            }
+            vana.game.party=function() return {members=roster} end
+            vana.soulspire.echo_spell_name=function(id,spell,name)
+                if id==15728641 and name=="Onyx" and spell==205 then return "Supernova" end
+                if id==15728643 and name=="Onyx2" and spell==205 then return "Supernova" end
+                if id==15728642 and name=="Devereaux" then
+                    return ({[577]="Razor Heel", [597]="Briar Hammer"})[spell]
+                end
+            end
+        """)
+        for caster, spell, label in (("Onyx", 205, "Supernova"), ("Devereaux", 577, "Razor Heel"),
+                                     ("Devereaux", 597, "Briar Hammer")):
+            retail = self.g.spells[spell].en
+            for line in (f"{caster} starts casting {retail} on the Goblin.",
+                         f"{caster} casts {retail}.",
+                         f"{caster}'s {retail} has no effect on the Goblin."):
+                self.assertEqual(self.transform(self.names.incoming, line), line.replace(retail, label))
+        for who in ("Player", "Onyx", "The Goblin"):
+            line = f"{who} casts Thunder."
+            self.assertEqual(self.transform(self.names.incoming, line), line)
+        line = "Onyx casts Flare II."
+        self.lua.execute('roster[4]={active=true, name="Onyx", id=99}')
+        self.assertEqual(self.transform(self.names.incoming, line), line)
+        self.lua.execute('roster[4]={active=true, name="Onyx2", id=15728643}')
+        self.assertEqual(self.transform(self.names.incoming, "Onyx2 casts Flare II."), "Onyx2 casts Supernova.")
+        self.assertEqual(self.transform(self.names.incoming, "Onyx3 casts Flare II."), "Onyx3 casts Flare II.")
+        self.lua.execute('roster[4]=nil; roster[1].active=false')
+        self.assertEqual(self.transform(self.names.incoming, line), line)
+
     def test_echo_and_static_spell_macros(self):
         for cmd, expected in (
             ('/ma "Martyr" <me>', '/ma "Shikaree Z" <me>'),
