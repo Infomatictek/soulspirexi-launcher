@@ -22,7 +22,8 @@ internal static class XInputRuntime
             using var image = new PEReader(stream);
             var headers = image.PEHeaders;
             return headers.CoffHeader.Machine == Machine.I386 && headers.PEHeader?.Magic == PEMagic.PE32 &&
-                headers.IsDll && headers.PEHeader.ExportTableDirectory.Size > 0;
+                headers.IsDll && headers.PEHeader.ExportTableDirectory is { Size: > 0, RelativeVirtualAddress: > 0 } exports &&
+                headers.TryGetDirectoryOffset(exports, out var offset) && offset >= 0 && offset <= stream.Length - exports.Size;
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or BadImageFormatException)
         {

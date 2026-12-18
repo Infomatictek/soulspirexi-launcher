@@ -164,7 +164,14 @@ internal static class RetailInstall
     internal static async Task<object> Run(JsonElement options)
     {
         string Read(string key) => options.TryGetProperty(key, out var p) ? p.GetString()?.Trim() ?? "" : "";
-        string region = Read("region"), op = Read("operation");
+        string op = Read("operation");
+        if (op == "directx-status") return new { ready = XInputRuntime.Installed() };
+        if (op == "directx")
+        {
+            Process.Start(new ProcessStartInfo("https://www.microsoft.com/en-us/download/details.aspx?id=35") { UseShellExecute = true });
+            return new { opened = true };
+        }
+        string region = Read("region");
         _ = Key(region);
         string game = Read("gamePath"), pol = Read("polPath");
         switch (op)
@@ -175,9 +182,6 @@ internal static class RetailInstall
                 if (!pair.GameFound || !pair.ViewerFound)
                     throw new IOException("Both client folders must be present to check versions.");
                 return await RetailVersions.Check(region, pair.GamePath, pair.PolPath);
-            case "directx":
-                Process.Start(new ProcessStartInfo("https://www.microsoft.com/en-us/download/details.aspx?id=35") { UseShellExecute = true });
-                return new { opened = true };
             case "signup":
                 Process.Start(new ProcessStartInfo("https://soulspirexi.com/register/") { UseShellExecute = true });
                 break;

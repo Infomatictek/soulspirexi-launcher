@@ -16,6 +16,8 @@ internal static class ControllerChecks
         var s = new LauncherSettings { Username = "test", PadMode = "0,0,0,0,0,0" };
         var defaults = Controller.Defaults;
         Require(XInputRuntime.Enabled(defaults) &&
+            !XInputRuntime.Enabled(defaults with { Mode = "" }) &&
+            !XInputRuntime.Enabled(defaults with { Mode = "1,1" }) &&
             !XInputRuntime.Enabled(defaults with { DisableDetection = true }) &&
             !XInputRuntime.Enabled(defaults with { Mode = "0,0,0,0,1,1" }) &&
             !XInputRuntime.Enabled(defaults with { Mode = "1,0,0,1,1,0" }), "Runtime prompt scope");
@@ -23,6 +25,36 @@ internal static class ControllerChecks
         Require(!XInputRuntime.IsX86Library(missing), "Missing runtime reported installed");
         File.WriteAllText(missing, "not a Windows DLL");
         Require(!XInputRuntime.IsX86Library(missing), "Broken runtime reported installed");
+        // Minimal PE headers with one section. Never load or execute these fixtures.
+        bool Probe(bool x64 = false, bool dll = true, int exportRva = 0x1000, int size = 40)
+        {
+            var bytes = new byte[1024];
+            using var writer = new BinaryWriter(new MemoryStream(bytes));
+            void At(int offset, int value)
+            {
+                writer.Seek(offset, SeekOrigin.Begin);
+                writer.Write(value);
+            }
+            At(0, 0x5a4d);
+            At(0x3c, 128);
+            At(128, 0x4550);
+            At(132, (1 << 16) | (x64 ? 0x8664 : 0x14c));
+            int optional = x64 ? 240 : 224;
+            At(148, optional | ((dll ? 0x2002 : 2) << 16));
+            At(152, x64 ? 0x20b : 0x10b);
+            int section = 152 + optional;
+            At(section - 132, 16);
+            At(section - 128, exportRva);
+            At(section - 124, size);
+            At(section + 8, 512);
+            At(section + 12, 0x1000);
+            At(section + 16, 512);
+            At(section + 20, 512);
+            File.WriteAllBytes(missing, bytes);
+            return XInputRuntime.IsX86Library(missing);
+        }
+        Require(Probe() && !Probe(x64: true) && !Probe(dll: false) && !Probe(exportRva: 0) &&
+            !Probe(size: 0) && !Probe(size: 513), "Runtime PE architecture or export bounds check failed");
         if (OperatingSystem.IsWindows())
         {
             Require(XInputRuntime.IsX86Library(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.SystemX86),

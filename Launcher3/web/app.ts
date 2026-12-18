@@ -244,6 +244,7 @@ function checkRuntime() {
 }
 function openRuntimeHelp(play: boolean) {
   dx.returnValue = "";
+  $("dx-cancel").hidden = !play;
   text("dx-status", "");
   text("dx-later", play ? "Continue without fixing" : "Back");
   dx.onclose = () => {
@@ -253,21 +254,33 @@ function openRuntimeHelp(play: boolean) {
 }
 $("retail-dx").onclick = $("pad-dx").onclick = () => openRuntimeHelp(false);
 $("dx-later").onclick = () => dx.close("continue");
-$("dx-open").onclick = async () => {
+let dxBusy = false;
+dx.oncancel = e => { if (dxBusy) e.preventDefault(); };
+async function runtimeAction(work: () => Promise<void>) {
+  if (dxBusy) return;
+  const buttons = dx.querySelectorAll("button");
+  dxBusy = true;
+  buttons.forEach(button => button.disabled = true);
   try {
-    await request("retail", { operation: "directx", region: field("language") });
-    text("dx-status", "After installation, choose Check again.");
-  } catch (e) { text("dx-status", String(e)); }
-};
-$("dx-check").onclick = async () => {
-  try {
-    const status = await checkRuntime();
-    showRuntimeStatus(status.ready);
-    text("dx-status", status.ready ? "XInput 1.3 found. Restart FFXI if it is already running." :
-      "Still missing. Finish Microsoft’s setup and check again.");
-    if (status.ready) text("dx-later", "Continue");
-  } catch (e) { text("dx-status", String(e)); }
-};
+    await work();
+  } catch (e) {
+    text("dx-status", String(e));
+  } finally {
+    dxBusy = false;
+    buttons.forEach(button => button.disabled = false);
+  }
+}
+$("dx-open").onclick = () => runtimeAction(async () => {
+  await request("retail", { operation: "directx" });
+  text("dx-status", "After installation, choose Check again.");
+});
+$("dx-check").onclick = () => runtimeAction(async () => {
+  const { ready } = await request<{ ready: boolean }>("retail", { operation: "directx-status" });
+  showRuntimeStatus(ready);
+  text("dx-status", ready ? "XInput 1.3 found. Restart FFXI if it is already running." :
+    "Still missing. Finish Microsoft’s setup and check again.");
+  if (!$("dx-cancel").hidden) text("dx-later", ready ? "Continue" : "Continue without fixing");
+});
 async function launchGame() {
   if (needsGame) { clientButton("open").click(); return; }
   if (busy) return;

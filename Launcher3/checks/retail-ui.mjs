@@ -5,14 +5,14 @@ import assert from "node:assert/strict";
 import { setImmediate as tick } from "node:timers/promises";
 const app=readFileSync(new URL("../dist/app.js",import.meta.url),"utf8");
 const html=readFileSync(new URL("../web/index.html",import.meta.url),"utf8");
-for(const mode of ["new","wizard","blocked","optout","outdated","failed","current","offline","unmanaged","restarting","unavailable","login","missing","bypass"]){
+for(const mode of ["new","wizard","blocked","optout","outdated","failed","current","offline","unmanaged","restarting","unavailable","login","missing","bypass","keyboard","cancel","checkError","firstLogin"]){
   const controls=new Map(), calls=[];
   const node=id=>{
     if(!controls.has(id)) controls.set(id,{
       value:"",dataset:{},classList:{remove(){},add(){},toggle(){}},
       click(){if(!this.disabled)this.onclick()},showModal(){this.open=true},close(result=""){this.open=false;this.returnValue=result;this.onclose?.()},
       focus(){},setAttribute(){},replaceChildren(){},removeAttribute(){},
-      querySelector:node,querySelectorAll(){return []},elements:{namedItem:node}
+      querySelector:node,querySelectorAll(){return id==="directx"?["dx-open","dx-check","dx-later","dx-cancel"].map(node):[]},elements:{namedItem:node}
     });
     return controls.get(id);
   };
@@ -20,20 +20,22 @@ for(const mode of ["new","wizard","blocked","optout","outdated","failed","curren
     querySelector:node,querySelectorAll(){return []},createElement:node};
   const fresh=["new","wizard","blocked","optout"].includes(mode);
   let installed=!fresh, managed=!fresh&&mode!=="unmanaged",tried=false;
-  let ready = mode !== "missing" && mode !== "bypass";
+  let ready = !["missing","bypass","keyboard","cancel","firstLogin"].includes(mode);
   const current={local:"30261204_0",remote:"30261204_0",status:"current"};
   const __TAURI__={event:{listen(){}},core:{async invoke(cmd,p){
     if(cmd==="profiles") return ["Default"];
     const op=p.action==="retail"?p.options.operation:p.action;
     calls.push(op);
     switch(op){
-      case "directx": ready = true; return {opened:true};
+      case "directx-status": return {ready};
+      case "directx": assert.equal(p.options.region,undefined); ready = true; return {opened:true};
       case "load":
         if(p.options.checkXInput) {
           assert.equal(p.password, "");
-          return {ready, warn:!ready};
+          if(mode==="checkError") throw Error("Unavailable");
+          return {ready, warn:!ready && mode!=="keyboard"};
         }
-        return {xinputReady:ready,saved:mode!=="login" && mode!=="restarting",username:"test",language:"US",ffxiPath:installed?"C:\\Game":"",
+        return {xinputReady:ready,saved:mode!=="firstLogin" && mode!=="login" && mode!=="restarting",username:"test",language:"US",ffxiPath:installed?"C:\\Game":"",
         installed,gameInstalled:installed,retailManaged:managed,updateChannel:1};
       case "play-update":
         assert.equal(p.password,"");
@@ -42,7 +44,7 @@ for(const mode of ["new","wizard","blocked","optout","outdated","failed","curren
       case "startup":case "refresh":case "use":case "sync":case "play": return {};
       case "versions":
         if(mode==="offline") throw Error("offline");
-        return {game:mode==="current"||mode==="unavailable"||mode==="missing"||mode==="bypass"?current:{status:"different",local:"30261102_0",remote:current.remote},viewer:current};
+        return {game:["current","unavailable","missing","bypass","keyboard","checkError"].includes(mode)?current:{status:"different",local:"30261102_0",remote:current.remote},viewer:current};
       case "autopatch":
         assert.equal(p.password,"");
         if(mode==="failed")throw Error("Checksum failed");
@@ -62,15 +64,40 @@ for(const mode of ["new","wizard","blocked","optout","outdated","failed","curren
   runInNewContext(app,{document,window:{matchMedia:()=>({})},__TAURI__,Option:class{}});
   await tick();
   node("play").click();await tick();
-  if(!ready){
+  if(ready || mode==="keyboard"){
+    assert(!node("directx").open);
+    assert.equal(node("pad-dx").hidden,ready);
+    assert.equal(node("retail-dx").hidden,ready);
+  } else {
     assert(node("directx").open && !calls.includes("play"));
     assert.equal(node("pad-dx").hidden,false);
     if(mode==="missing"){
+      const pending=node("dx-check").onclick();
+      assert(node("dx-later").disabled && node("dx-cancel").disabled);
+      node("dx-later").click(); node("dx-open").click();
+      let prevented=false;
+      node("directx").oncancel({preventDefault(){prevented=true}});
+      assert(prevented);
+      await pending;
+      assert(!calls.includes("directx") && !calls.includes("play"));
+      assert.match(node("dx-status").textContent,/Still missing/);
       await node("dx-open").onclick();
       await node("dx-check").onclick();
       assert(node("pad-dx").hidden && node("retail-dx").hidden);
     }
+    if(mode==="cancel"){
+      node("directx").close(); await tick();
+      assert(!calls.includes("play") && !node("login").open);
+      node("pad-dx").click();
+      assert(node("dx-cancel").hidden);
+      await node("dx-open").onclick(); await node("dx-check").onclick();
+      assert.equal(node("dx-later").textContent,"Back");
+      node("dx-later").click(); await tick();
+      assert(!calls.includes("play"));
+      continue;
+    }
     node("dx-later").click(); await tick();
+    if(mode==="firstLogin"){assert(node("login").open && !calls.includes("play"));continue;}
     assert.equal(calls.includes("directx"),mode==="missing");
   }
   if(fresh){
