@@ -11,7 +11,8 @@ internal static class NativeUtilities
     ];
 
     internal static IEnumerable<string> Paths =>
-        Names.SelectMany(name => new[] { $"vanacore/{name}/{name}.lua", $"vanacore/{name}/README.md" });
+        Names.SelectMany(name => new[] { $"vanacore/{name}/{name}.lua", $"vanacore/{name}/README.md" })
+            .Append("vanacore/soulspire_loadouts/armor.json");
 
     internal static bool IsInstalled(string addons, string name) =>
         Names.Contains(name, StringComparer.OrdinalIgnoreCase) &&

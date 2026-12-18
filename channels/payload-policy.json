@@ -625,6 +625,12 @@
       "category": "native_utilities",
       "promoteToBaseOnStableRelease": true,
       "reason": "Optional, individually loadable VanaCore utility and in-game help."
+    },
+    "addons/vanacore/soulspire_loadouts/armor.json": {
+      "kind": "testing_only",
+      "category": "native_utilities",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Optional, individually loadable VanaCore utility and in-game help."
     }
   }
 }

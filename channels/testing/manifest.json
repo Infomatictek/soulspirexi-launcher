@@ -10616,8 +10616,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_status/soulspire_status.lua",
       "targetPath": "vanacore/soulspire_status/soulspire_status.lua",
-      "sha256": "06d12000413b5ec44bcc6f0c0c0ecf1df571929ee67bea7848f8f0f8cdccc72b",
-      "size": 4144
+      "sha256": "18bce116070fb8899e7c968a0a48199954649a5004f72f7c42bac5ef78927558",
+      "size": 4177
     },
     {
       "category": "addon",
@@ -10637,15 +10637,22 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_loadouts/README.md",
       "targetPath": "vanacore/soulspire_loadouts/README.md",
-      "sha256": "fcf873cd81755d41e04452ccc199b787a1b1b3ca6ca088096bfc03184a9124b7",
-      "size": 926
+      "sha256": "f2094ffacef6c6f622bee836ceea7a9b8b31df7329a361029dcd3e28a976bcb8",
+      "size": 2828
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_loadouts/armor.json",
+      "targetPath": "vanacore/soulspire_loadouts/armor.json",
+      "sha256": "034a0af02a84b6604df16097098f50f9f42529726e4a58a04fdeba30a2f1b1a9",
+      "size": 560652
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_loadouts/soulspire_loadouts.lua",
       "targetPath": "vanacore/soulspire_loadouts/soulspire_loadouts.lua",
-      "sha256": "0a60348e884d614aaba29411c6da83b33a6bb29b36a6ef4d93df43b15fd12434",
-      "size": 11617
+      "sha256": "d6bd37223394b5e984a3ea16996fb1adf484acb5d027d86da4189eb92122bd87",
+      "size": 28736
     },
     {
       "category": "addon",
@@ -12715,13 +12722,13 @@
       "packageSize": 96558735,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Choose Soulspire Check, Guide, Status, Meter and Loadouts individually in /vana > Addons with the updated launcher. Use /check, /md, /ke, /metrics or /og. Extended scouting requires the matching server update.",
+      "notes": "Choose Soulspire Check, Guide, Status, Meter and Loadouts individually in /vana > Addons with the updated launcher. Use /check, /md, /ke, /metrics or /og. Loadouts can compare armor combinations and swap saved action sets with opt-in auto mode. Extended scouting requires the matching server update.",
       "independentFlintlockModels": true
     },
     "manifestVersion": "2.2.3-testing.65"
   },
   "version": "2.2.3-testing.65",
-  "notes": "Choose Soulspire Check, Guide, Status, Meter and Loadouts individually in /vana > Addons with the updated launcher. Use /check, /md, /ke, /metrics or /og. Extended scouting requires the matching server update.",
+  "notes": "Choose Soulspire Check, Guide, Status, Meter and Loadouts individually in /vana > Addons with the updated launcher. Use /check, /md, /ke, /metrics or /og. Loadouts can compare armor combinations and swap saved action sets with opt-in auto mode. Extended scouting requires the matching server update.",
   "retailCompatibility": [
     {
       "schema": 1,

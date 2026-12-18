@@ -57,7 +57,7 @@ vana.events.on('packet_in',function(e)
     local list = {id=id, expires=now+7}
     for i=17,#data,8 do
         local effect, ms = word(data,i+2), uint(data,i+4)
-        local entry = catalog[effect] or (vana.gamedata and vana.gamedata.status_effects[effect])
+        local entry = catalog[effect] or (vana.gamedata and vana.gamedata.status_effects and vana.gamedata.status_effects[effect])
         local expiry
         if ms ~= 4294967295 then expiry = now + ms/1000 end
         list[#list+1] = {label=entry and entry.name or ('Effect ' .. effect), expires=expiry}

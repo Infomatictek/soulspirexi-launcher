@@ -21,6 +21,9 @@ function chat(cmd) return emit('command',{command=cmd}) end
 function packet(id, data, injected, blocked)
     return emit('packet_in',{id=id,data=data,size=#data,injected=injected,blocked=blocked})
 end
+function outgoing(data,injected,blocked,modified)
+    return emit('packet_out',{id=0x01a,data=data,size=#data,injected=injected,blocked=blocked,data_modified=modified})
+end
 function log(text) lines[#lines+1]=text end
 function frame()
     lines={}
@@ -49,11 +52,15 @@ vana={
     chat={write=log}, encoding={from_shift_jis=function(s) return s end},
     time={clock=function() return now end},
     packets={inject=function(incoming,id,data)
-        assert(not incoming and id==0x051 and #data==72) sent[#sent+1]=data end},
+        assert(not incoming and ((id==0x051 and #data==72) or (id==0x01A and #data==28)))
+        if fail==id then return false end
+        sent[#sent+1]=data end},
     soulspire={identity=function() return {known=true,character_id=100,job=1,branch=soul} end},
     gamedata={status_effects={[2]={name='Sleep'}},item_stats=function(slot) return {mods={STR=5}} end},
     game={
-        self=function() return 100,22,1,75,0,0,stance end,
+        self=function() return 100,22,1,level or 75,0,0,stance,42,500,50,200,60,50 end,
+        player=function() return {su_level=1,buffs={33}} end,
+        entity_by_id=function() return {race=1} end,
         pet=function() return nil end,
         party=function() return {members={{id=100,name='A',active=true},{id=200,name='B',active=true}}} end,
         zoning=function() return zoning end,
@@ -62,7 +69,7 @@ vana={
             if i==42 or i==43 then return {name='Crab',id=i==42 and 0x01003001 or 222,is_monster=true,
                 hpp=73,valid_target=true,target_index=0,distance_yalms=5.2} end end,
         equipment=function() return eq end,
-        item=function(id) return {name='Helmet',level=20,slots=16,jobs=2} end,
+        item=function(id) return {name='Helmet',level=20,slots=mask or (id==800 and 24576 or 16),jobs=2,races=510} end,
         container=function(id) if id==0 then return bag end end
     }
 }
@@ -224,8 +231,249 @@ class Utilities(unittest.TestCase):
             frame()
             assert(#sent==2)
             chat('/og build melee')
-            assert(frame():find('Helmet') and #sent==2)
+            assert(frame():find('Head  Helmet') and #sent==2)
             zoning=true
             chat('/og equip idle')
             assert(#sent==2)
+        """)
+
+    def test_armor_slot_labels_and_client_item_layouts(self):
+        self.load("loadouts")
+        self.lua.execute("""
+            local labels = {'Head','Body','Hands','Legs','Feet','Neck','Waist','Left ear','Right ear','Left ring','Right ring','Back'}
+            eq[4].index=0
+            for _, width in ipairs({24,28}) do
+                for i, label in ipairs(labels) do
+                    local slot=i+3
+                    mask=2^slot
+                    bag[1]=item(500,0)
+                    bag[1].extra=string.rep('a',width-1)..'b'
+                    eq[slot].index=1
+                    chat('/og save test')
+                    eq[slot].index=0
+                    bag[3],bag[1]=bag[1],nil
+                    bag[2].extra=string.rep('a',width)
+                    chat('/og equip test')
+                    assert(sent[#sent]:sub(9,12)==string.char(3,slot,0,0))
+                    bag[3]=nil
+                    local n=#sent
+                    chat('/og equip test')
+                    assert(#sent==n and lines[#lines]:find('Missing exact item for '..label..'%.'))
+                end
+            end
+        """)
+
+    def test_ring_pair_and_missing_item_are_atomic(self):
+        self.load("loadouts")
+        self.lua.execute("""
+            bag[3],bag[4]=item(800,2),item(800,2)
+            eq[13].index,eq[14].index=3,4
+            chat('/og save pair')
+            eq[4].index,eq[13].index=0,0
+            bag[3]=nil
+            chat('/og equip pair')
+            assert(#sent==0)
+            bag[3]=item(800,2)
+            chat('/og equip pair')
+            assert(#sent==1 and sent[1]:byte(5)==2)
+            assert(sent[1]:sub(9,16)==string.char(1,4,0,0,3,13,0,0))
+        """)
+
+    def test_optimizer_scores_combined_caps_sets_augments_and_filters(self):
+        self.load("loadouts")
+        self.lua.execute("""
+            bag.capacity=13
+            for i=1,12 do bag[i]=item(i,0) end
+            local bonuses={{items={2,4},least=2,most=2,bonuses={STR={30}}}}
+            vana.game.item=function(id)
+                return {name='gear'..id,level=id==5 and 80 or 30,slots=(id==3 or id==4) and 32 or 16,
+                    jobs=id==6 and 4 or 2, races=id==7 and 4 or 2, superior_level=id==8 and 2 or 0}
+            end
+            vana.gamedata.items={[9]={rslot=1}}
+            eq[0].index=10
+            vana.gamedata.item_stats=function(item)
+                local id=item.id
+                if id==10 then return {mods={HASTE_GEAR=2500}} end
+                if id==1 then return {mods={HASTE_GEAR=100}} end
+                if id==2 or id==4 then return {mods={},sets=bonuses,augments={DEX=3}} end
+                if id==3 then return {mods={STR=12}} end
+                if id==11 then return {mods={STR=1},latents={{condition=0,param=40,value=100,mod='STR'}}} end
+                if id==12 then return {mods={},latents={{condition=13,param=33,value=20,mod='STR'}}} end
+                return {mods={STR=900}}
+            end
+            chat('/og build melee')
+            local output=frame()
+            assert(output:find('161.00 suggested') and output:find('Head  gear2') and output:find('Body  gear4'),output)
+            chat('/og savebuild precast')
+            assert(#sent==0)
+            chat('/og equip precast')
+            assert(sent[1]:sub(9,16)==string.char(2,4,0,0,4,5,0,0))
+            bag[4]=nil
+            chat('/og build melee')
+            assert(frame():find('Head  gear12'))
+            level=25
+            chat('/og apply')
+            assert(#sent==1 and lines[#lines]:find('fresh'))
+        """)
+
+    def test_storage_is_preview_only_and_search_yields(self):
+        self.load("loadouts")
+        self.lua.execute("""
+            bag.capacity=81
+            for i=1,80 do bag[i]=item(800,i) end
+            eq[4].index=0
+            vana.game.container=function(id)
+                if id==0 then return bag end
+                if id==1 then return {capacity=2,item(500,1)} end
+            end
+            chat('/og upgrades melee')
+            assert(frame():find('Scoring'))
+            for i=1,120 do frame() end
+            assert(frame():find('bag 1'))
+            chat('/og apply')
+            chat('/og savebuild idle')
+            chat('/og equip idle')
+            assert(#sent==0)
+            chat('/og build melee')
+            for i=1,120 do frame() end
+            chat('/og apply')
+            assert(#sent==1 and sent[1]:byte(5)==2 and sent[1]:byte(9)~=sent[1]:byte(13))
+        """)
+
+    @staticmethod
+    def request(kind=3, number=12):
+        return struct.pack("<IIHHI12x", 0, MOB, 42, kind, number)
+
+    def result(self, kind, number, actor=100, target=MOB, param=12):
+        bits = (actor<<40 | 1<<72 | kind<<82 | number<<86 | target<<150 | 1<<182 | param<<213)
+        self.g.packet(0x028, bits.to_bytes(36,"little"))
+
+    def setup_actions(self):
+        self.load("loadouts")
+        self.lua.execute("""
+            bag[3]=item(500,2)
+            eq[4].index=2
+            for _,name in ipairs({'precast','weaponskill','ability','ranged'}) do chat('/og save '..name) end
+            eq[4].index=3
+            chat('/og save midcast_12')
+            eq[4].index=1
+        """)
+        self.assertFalse(self.g.outgoing(self.request()))
+        self.g.chat("/og auto on")
+        self.g.frame()
+
+    def test_cast_order_confirmation_and_restore_before_gear_echo(self):
+        self.setup_actions()
+        cast=self.request()
+        for ignored in ((cast,True),(cast,False,True),(cast,False,False,cast[::-1]),(cast[:-1],)):
+            self.assertFalse(self.g.outgoing(*ignored))
+        self.assertTrue(self.g.outgoing(cast))
+        self.assertFalse(self.g.outgoing(cast))
+        self.lua.execute("assert(#sent==2 and sent[1]:byte(9)==2 and #sent[2]==28)")
+        self.assertEqual(self.g.sent[2].encode(),cast)
+        self.result(8,0x6163,actor=99)
+        self.result(8,0x6163,param=13)
+        self.result(8,0x6163,target=123)
+        self.assertEqual(len(self.g.sent),2)
+        self.result(8,0x6163)
+        self.result(8,0x6163)
+        self.result(4,11)
+        self.lua.execute("assert(#sent==3 and sent[3]:byte(9)==3)")
+        self.result(4,12)
+        self.result(4,12)
+        self.lua.execute("assert(#sent==4 and sent[4]:byte(9)==1)")
+
+    def test_action_finish_interrupt_failure_and_missing_confirmation(self):
+        for kind,cat,arg in ((3,8,0x7073),(7,3,12),(9,6,12),(16,2,0)):
+            with self.subTest(kind=kind):
+                self.setup_actions()
+                self.assertTrue(self.g.outgoing(self.request(kind)))
+                self.lua.execute("eq[4].index=2")
+                self.result(cat,arg)
+                self.lua.execute("assert(#sent==3 and sent[3]:byte(9)==1)")
+                self.g.now=5
+                self.assertIn("Unconfirmed",self.g.frame())
+                self.g.now=20
+                self.assertNotIn("Unconfirmed",self.g.frame())
+                self.assertEqual(len(self.g.sent),3)
+        self.setup_actions()
+        self.g.outgoing(self.request())
+        self.g.packet(0x029,struct.pack("<IIIIIIHH",0,100,MOB,0,0,0,18,0))
+        self.assertEqual(len(self.g.sent),3)
+
+    def test_timeout_unequips_originally_empty_slot_and_stops_on_zone(self):
+        self.setup_actions()
+        self.lua.execute("eq[4].index=0")
+        self.assertTrue(self.g.outgoing(self.request()))
+        self.g.now=9
+        self.assertIn("timed out",self.g.frame())
+        self.lua.execute("assert(#sent==3 and sent[3]:sub(9,12)==string.char(0,4,0,0))")
+        self.assertTrue(self.g.outgoing(self.request()))
+        self.g.emit("zone_out")
+        self.result(4,12)
+        self.g.now=35
+        self.g.frame()
+        self.assertEqual(len(self.g.sent),5)
+
+    def test_fail_open_and_disarm(self):
+        self.setup_actions()
+        self.g.fail=0x051
+        self.assertFalse(self.g.outgoing(self.request()))
+        self.g.fail=None
+        self.lua.execute("bag[2]=nil")
+        self.assertFalse(self.g.outgoing(self.request()))
+        self.assertEqual(len(self.g.sent),0)
+        self.lua.execute("bag[2]=item(500,1)")
+        self.g.fail=0x01a
+        self.assertFalse(self.g.outgoing(self.request()))
+        self.assertEqual(len(self.g.sent),1)
+        self.result(4,12)
+        self.assertEqual(len(self.g.sent),2)
+        self.g.chat("/og dress")
+        self.assertFalse(self.g.outgoing(self.request()))
+        self.g.chat("/og auto on")
+        self.g.soul=2
+        self.assertFalse(self.g.outgoing(self.request()))
+        self.assertEqual(len(self.g.sent),2)
+
+    def test_minimal_client_uses_packaged_stats_without_native_catalog(self):
+        def numeric_keys(pairs):
+            return {int(k) if k.isdigit() else k: v for k, v in pairs}
+
+        self.lua = LuaRuntime(unpack_returned_tuples=True)
+        self.lua.execute(HOST)
+        self.g = self.lua.globals()
+        folder = BASE / "soulspire_loadouts"
+        self.g.addon = self.lua.table(path=str(folder))
+        self.g.decode = lambda text: self.lua.table_from(
+            json.loads(text, object_pairs_hook=numeric_keys), recursive=True)
+        self.lua.execute("vana.json={decode=decode}; vana.gamedata=nil")
+        self.lua.execute((folder/"soulspire_loadouts.lua").read_text())
+        self.lua.execute("""
+            bag[1]=item(12448,0)
+            bag[2]=item(16092,0)
+            bag[2].extra=string.char(2,0,25,8)..string.rep(string.char(0),24)
+            chat('/og build melee')
+            local view=frame()
+            assert(view:find('27.00 suggested') and view:find('ATT 2'),view)
+            chat('/og apply')
+            assert(#sent==1 and sent[1]:byte(9)==2)
+        """)
+
+    def test_server_haste_rules_and_fast_cast_limit(self):
+        self.load("loadouts")
+        self.lua.execute("""
+            bag[3]=item(501,0)
+            eq[0].index=3
+            vana.gamedata.item_stats=function(piece)
+            if piece.id==501 then return {mods={HASTE_GEAR=2500,FASTCAST=80}} end
+            if piece.extra:byte(1)==1 then return {mods={HASTE_GEAR=300,FASTCAST=20}} end
+            return {mods={MP=50}}
+            end
+            chat('/og build melee')
+            assert(frame():find('140.00 suggested'))
+            chat('/og build precast')
+            assert(frame():find('805.00 suggested'))
+            chat('/og apply')
+            assert(#sent==0)
         """)
