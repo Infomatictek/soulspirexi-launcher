@@ -75,6 +75,20 @@
         ><small id="version">Preview 9</small>
       </div>
     </footer>
+    <dialog id="directx" aria-labelledby="directx-title">
+      <h2 id="directx-title">Set up controller support</h2>
+      <p>FFXI needs Microsoft’s 32-bit XInput 1.3 component. Windows can see your controller even when this component is missing.</p>
+      <p>On Microsoft’s page, choose Download, run dxwebsetup.exe and finish setup. Then choose Check again. Your button assignments will stay the same.</p>
+      <p id="dx-status" role="status"></p>
+      <div class="row">
+        <button id="dx-open" class="primary">Get DirectX from Microsoft</button>
+        <button id="dx-check">Check again</button>
+      </div>
+      <div class="row actions">
+        <button id="dx-later">Continue without fixing</button>
+        <button data-close>Cancel</button>
+      </div>
+    </dialog>
     <dialog id="retail" aria-labelledby="retail-title">
       <div class="row">
         <h2 id="retail-title">Set up SoulspireXI</h2>
@@ -97,6 +111,7 @@
       </section>
       <label id="retail-choice"><input type="checkbox" id="retail-auto" checked /> Keep FFXI and PlayOnline updated during setup and before Play. Replaced files are backed up.</label>
       <p role="status" id="retail-message"></p>
+      <button id="retail-dx" hidden>Missing Xbox controller support · Set up DirectX</button>
       <progress hidden id="retail-progress" aria-label="Setup progress" max="100"></progress>
       <p id="retail-versions" aria-live="polite"></p>
       <div class="row actions">
@@ -235,6 +250,7 @@
         </div>
         <details id="controller">
           <summary>Controller settings</summary>
+          <button type="button" id="pad-dx" hidden>Missing XInput support · Set up DirectX</button>
           <p id="pad-source" role="status"></p>
           <div class="row">
             <button type="button" id="pad-import">Import from FFXI</button>

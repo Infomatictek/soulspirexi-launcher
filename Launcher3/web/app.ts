@@ -16,6 +16,7 @@ type Data = {
   summaryText: string;
 };
 type Settings = {
+  xinputReady: boolean;
   username: string;
   saved: boolean;
   rollback: boolean;
@@ -198,6 +199,7 @@ async function load(save?: Record<string, unknown>, initial = false) {
   const model = save
     ? await request<Settings>("save", save, secret.value)
     : await request<Settings>("load");
+  showRuntimeStatus(model.xinputReady);
   account = model.username;
   remembered = model.saved;
   if (save) password = model.saved ? "" : secret.value;
@@ -232,9 +234,44 @@ $("signup").onclick = async () => {
   try { await request("retail", {operation:"signup",region:field("language")}); }
   catch (e) { text("login-status", String(e)); }
 };
+type RuntimeStatus = { ready: boolean; warn: boolean };
+const dx = dialog("directx");
+function showRuntimeStatus(ready: boolean) {
+  $("retail-dx").hidden = $("pad-dx").hidden = ready !== false;
+}
+function checkRuntime() {
+  return request<RuntimeStatus>("load", { checkXInput: true });
+}
+function openRuntimeHelp(play: boolean) {
+  dx.returnValue = "";
+  text("dx-status", "");
+  text("dx-later", play ? "Continue without fixing" : "Back");
+  dx.onclose = () => {
+    if (play && dx.returnValue === "continue") signInOrPlay();
+  };
+  dx.showModal();
+}
+$("retail-dx").onclick = $("pad-dx").onclick = () => openRuntimeHelp(false);
+$("dx-later").onclick = () => dx.close("continue");
+$("dx-open").onclick = async () => {
+  try {
+    await request("retail", { operation: "directx", region: field("language") });
+    text("dx-status", "After installation, choose Check again.");
+  } catch (e) { text("dx-status", String(e)); }
+};
+$("dx-check").onclick = async () => {
+  try {
+    const status = await checkRuntime();
+    showRuntimeStatus(status.ready);
+    text("dx-status", status.ready ? "XInput 1.3 found. Restart FFXI if it is already running." :
+      "Still missing. Finish Microsoft’s setup and check again.");
+    if (status.ready) text("dx-later", "Continue");
+  } catch (e) { text("dx-status", String(e)); }
+};
 async function launchGame() {
   if (needsGame) { clientButton("open").click(); return; }
   if (busy) return;
+  let warn = false;
   await task("Checking for launcher updates…", async () => {
     progressBar.hidden = false;
     progressBar.removeAttribute("value");
@@ -247,8 +284,19 @@ async function launchGame() {
       text("message", "Launcher update skipped. Retry in Settings.");
       $("message").title = String(e);
     }
+    if (!restarting) {
+      try {
+        const status = await checkRuntime();
+        showRuntimeStatus(status.ready);
+        warn = status.warn;
+      } catch { /* Optional controller checks must not block sign-in. */ }
+    }
   });
   if (restarting) return;
+  if (warn) openRuntimeHelp(true);
+  else signInOrPlay();
+}
+function signInOrPlay() {
   if (!account || (!remembered && !password)) {
     loginName.value = account;
     loginName.readOnly = !!account;
@@ -604,6 +652,7 @@ const padPanel = $<HTMLDetailsElement>("controller");
 const padReset = $<HTMLButtonElement>("pad-reset");
 const padFields = ["username", "modernClientPath", "language", "ffxiPath"];
 function scanning(active: boolean) {
+  $<HTMLButtonElement>("pad-dx").disabled = active;
   padImport.disabled = active;
   padReset.disabled = active || !controller;
   $("pad-flags").inert = $("pad-buttons").inert = active;

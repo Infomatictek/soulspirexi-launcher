@@ -15,6 +15,21 @@ internal static class ControllerChecks
         Directory.CreateDirectory(profile);
         var s = new LauncherSettings { Username = "test", PadMode = "0,0,0,0,0,0" };
         var defaults = Controller.Defaults;
+        Require(XInputRuntime.Enabled(defaults) &&
+            !XInputRuntime.Enabled(defaults with { DisableDetection = true }) &&
+            !XInputRuntime.Enabled(defaults with { Mode = "0,0,0,0,1,1" }) &&
+            !XInputRuntime.Enabled(defaults with { Mode = "1,0,0,1,1,0" }), "Runtime prompt scope");
+        var missing = Path.Combine(root, "missing-xinput.dll");
+        Require(!XInputRuntime.IsX86Library(missing), "Missing runtime reported installed");
+        File.WriteAllText(missing, "not a Windows DLL");
+        Require(!XInputRuntime.IsX86Library(missing), "Broken runtime reported installed");
+        if (OperatingSystem.IsWindows())
+        {
+            Require(XInputRuntime.IsX86Library(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.SystemX86),
+                "xinput1_4.dll")), "Could not recognize a 32-bit DLL");
+            Require(!XInputRuntime.IsX86Library(Path.Combine(Environment.SystemDirectory, "xinput1_4.dll")),
+                "Accepted a 64-bit DLL");
+        }
         var map = defaults.Buttons.Replace("8,9,13", "4,5,11");
         const string guid = "{11111111-2222-3333-4444-555555555555}";
         var external = new FfxiGamepadConfig("1,1,0,0,0,0", map, defaults.Buttons, guid, "FFXI");

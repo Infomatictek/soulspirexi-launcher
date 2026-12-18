@@ -12,6 +12,8 @@ The launcher follows Windows animation preferences on first use. **Play cinemati
 
 ### Controller settings
 
+Setup and Controller settings show a DirectX setup link if Windows lacks the 32-bit XInput 1.3 library FFXI expects. Play also checks when an XInput controller is connected and enabled. A controller can respond in VanaCore’s test even when FFXI cannot use it. Choose **Get DirectX from Microsoft**, run the web installer, then **Check again**. Restart the game if it was open. Keyboard and DirectInput users can continue without installing it. The check examines the system DLL’s architecture and export directory without loading it. It cannot diagnose every damaged installation.
+
 Open **Settings → Controller settings** to see the active source. On first Play with no account bindings, the launcher reads FFXI's Windows settings, then looks for missing values in an existing Ashita boot profile and migrated launcher settings. It never writes to the Windows registry for controller setup. Without a saved layout, VanaCore uses its defaults.
 
 * **Import from FFXI** scans again, including Ashita. Review the source, XInput or DirectInput button assignments, vibration and background input. Leave **Disable controller detection** off to play with a controller. Use **Restore defaults** to remove a stale device selection and return to the XInput layout.

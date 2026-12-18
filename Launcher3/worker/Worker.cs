@@ -224,12 +224,16 @@ internal static class Worker
         }
         if (r.Action == "save" || useRetail || saveAccount) SaveProfile(r.Action == "save" ? r.Password : null);
         var profile = ModernClientConfigGenerator.ResolveProfileDirectory(s.ModernClientPath, ModernNative);
+        if (r.Action == "load" && r.Options.ValueKind == JsonValueKind.Object &&
+            r.Options.TryGetProperty("checkXInput", out var check) && check.GetBoolean())
+            return XInputRuntime.Check(profile, s);
         var fallback = new LauncherManifest();
         var diag = new FfxiInstallDetector().Inspect(s, fallback);
         if (string.IsNullOrWhiteSpace(s.FfxiPath)) s.FfxiPath = diag.DetectedFfxiPath ?? "";
         if (useRetail || saveAccount || r.Action is "load" or "save")
             return new
             {
+                xinputReady = XInputRuntime.Installed(),
                 s.Username,
                 s.RememberPassword,
                 saved = s.EncryptedPasswordBase64.Length > 0,

@@ -5,12 +5,12 @@ import assert from "node:assert/strict";
 import { setImmediate as tick } from "node:timers/promises";
 const app=readFileSync(new URL("../dist/app.js",import.meta.url),"utf8");
 const html=readFileSync(new URL("../web/index.html",import.meta.url),"utf8");
-for(const mode of ["new","wizard","blocked","optout","outdated","failed","current","offline","unmanaged","restarting","unavailable","login"]){
+for(const mode of ["new","wizard","blocked","optout","outdated","failed","current","offline","unmanaged","restarting","unavailable","login","missing","bypass"]){
   const controls=new Map(), calls=[];
   const node=id=>{
     if(!controls.has(id)) controls.set(id,{
       value:"",dataset:{},classList:{remove(){},add(){},toggle(){}},
-      click(){if(!this.disabled)this.onclick()},showModal(){this.open=true},close(){this.open=false},
+      click(){if(!this.disabled)this.onclick()},showModal(){this.open=true},close(result=""){this.open=false;this.returnValue=result;this.onclose?.()},
       focus(){},setAttribute(){},replaceChildren(){},removeAttribute(){},
       querySelector:node,querySelectorAll(){return []},elements:{namedItem:node}
     });
@@ -20,13 +20,20 @@ for(const mode of ["new","wizard","blocked","optout","outdated","failed","curren
     querySelector:node,querySelectorAll(){return []},createElement:node};
   const fresh=["new","wizard","blocked","optout"].includes(mode);
   let installed=!fresh, managed=!fresh&&mode!=="unmanaged",tried=false;
+  let ready = mode !== "missing" && mode !== "bypass";
   const current={local:"30261204_0",remote:"30261204_0",status:"current"};
   const __TAURI__={event:{listen(){}},core:{async invoke(cmd,p){
     if(cmd==="profiles") return ["Default"];
     const op=p.action==="retail"?p.options.operation:p.action;
     calls.push(op);
     switch(op){
-      case "load": return {saved:mode!=="login" && mode!=="restarting",username:"test",language:"US",ffxiPath:installed?"C:\\Game":"",
+      case "directx": ready = true; return {opened:true};
+      case "load":
+        if(p.options.checkXInput) {
+          assert.equal(p.password, "");
+          return {ready, warn:!ready};
+        }
+        return {xinputReady:ready,saved:mode!=="login" && mode!=="restarting",username:"test",language:"US",ffxiPath:installed?"C:\\Game":"",
         installed,gameInstalled:installed,retailManaged:managed,updateChannel:1};
       case "play-update":
         assert.equal(p.password,"");
@@ -35,7 +42,7 @@ for(const mode of ["new","wizard","blocked","optout","outdated","failed","curren
       case "startup":case "refresh":case "use":case "sync":case "play": return {};
       case "versions":
         if(mode==="offline") throw Error("offline");
-        return {game:mode==="current"||mode==="unavailable"?current:{status:"different",local:"30261102_0",remote:current.remote},viewer:current};
+        return {game:mode==="current"||mode==="unavailable"||mode==="missing"||mode==="bypass"?current:{status:"different",local:"30261102_0",remote:current.remote},viewer:current};
       case "autopatch":
         assert.equal(p.password,"");
         if(mode==="failed")throw Error("Checksum failed");
@@ -55,6 +62,17 @@ for(const mode of ["new","wizard","blocked","optout","outdated","failed","curren
   runInNewContext(app,{document,window:{matchMedia:()=>({})},__TAURI__,Option:class{}});
   await tick();
   node("play").click();await tick();
+  if(!ready){
+    assert(node("directx").open && !calls.includes("play"));
+    assert.equal(node("pad-dx").hidden,false);
+    if(mode==="missing"){
+      await node("dx-open").onclick();
+      await node("dx-check").onclick();
+      assert(node("pad-dx").hidden && node("retail-dx").hidden);
+    }
+    node("dx-later").click(); await tick();
+    assert.equal(calls.includes("directx"),mode==="missing");
+  }
   if(fresh){
     assert.equal(node("retail-start").textContent,"Agree & install");
     assert(!calls.includes("install"));
