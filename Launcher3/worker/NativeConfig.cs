@@ -19,7 +19,7 @@ internal static class NativeConfig
         {
             if (old.Length > 0) File.WriteAllText(Path.Combine(scratch.FullName, name), old);
             var pending = settings.PendingController;
-            var pad = Controller.Resolve(settings, old);
+            var pad = Controller.Resolve(settings, old, forWrite: true);
             new ModernClientConfigGenerator().WriteAllConfigs(scratch.FullName, settings, ClientEngineMode.ModernNative,
                 host, pol, settings.FfxiPath, pad);
             var generated = File.ReadAllText(Path.Combine(scratch.FullName, name));
@@ -30,7 +30,19 @@ internal static class NativeConfig
             if (pad.PadSin == null) sections["ffxi"].Remove("gamepad.buttons");
             if (pad.PadGuid == null) sections["ffxi"].Remove("gamepad.guid");
             if (pad.PadExSin == null) sections["ffxi"].Remove("gamepad.buttons_ex");
+            // Detection belongs to the account INI once it exists. The 2.x flag only seeds a new account.
+            if (sections.TryGetValue("input", out var input)) input.Remove("gamepad.disableenumeration");
+            if (pending?.DisableDetection ?? (old.Length == 0 && settings.GamepadDisableEnumeration))
+            {
+                if (input == null) sections["input"] = input = new(StringComparer.OrdinalIgnoreCase);
+                input["gamepad.disableenumeration"] = "1";
+            }
             var extra = SettingsImportService.ParseIni(old);
+            if (pending != null && extra.TryGetValue("gamepads", out var devices))
+            {
+                var prefix = Controller.DevicePrefix(pending.Guid);
+                foreach (var field in new[] { "mode", "buttons", "buttons_ex" }) devices.Remove(prefix + field);
+            }
             foreach (var (section, pairs) in extra)
             {
                 if (section.ToLowerInvariant() is "pivot.order" or "server" or "addons" or "login") continue;

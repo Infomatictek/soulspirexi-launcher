@@ -491,7 +491,7 @@ clientButton("recover").onclick = async () => {
 clientButton("profile").onclick = () => {
   (config.elements.namedItem("ffxiPath") as HTMLInputElement).value = gamePath.value;
   retail.close();
-  dialog("sheet").showModal();
+  openSettings();
   (config.elements.namedItem("ffxiPath") as HTMLInputElement).focus();
 };
 $("news").onclick = () => {
@@ -582,26 +582,32 @@ function renderPad(layout: Layout, source: string) {
 
 const padPanel = $<HTMLDetailsElement>("controller");
 const padReset = $<HTMLButtonElement>("pad-reset");
+const padFields = ["username", "modernClientPath", "language", "ffxiPath"];
+function scanning(active: boolean) {
+  padImport.disabled = active;
+  padReset.disabled = active || !controller;
+  $("pad-flags").inert = $("pad-buttons").inert = active;
+  for (const id of ["update", "rollback"]) $<HTMLButtonElement>(id).disabled = active;
+}
 async function scanController(importing: boolean) {
   const session = padSession;
-  padImport.disabled = padReset.disabled = true;
-  $("pad-flags").inert = $("pad-buttons").inert = true;
+  scanning(true);
   text("pad-source", "Checking controller settings…");
   try {
-    const preview = await request<ControllerPreview>("load", { controller: true });
+    const context = Object.fromEntries(padFields.map(key => [key, field(key).trim()]));
+    const preview = await request<ControllerPreview>("load", { controller: true, ...context });
     if (session !== padSession) return;
     controller = preview;
     if (!importing) renderPad({ ...preview.layout }, preview.source);
     else if (preview.detected) renderPad(draft = preview.detected, "Imported from " + preview.importSource);
-    else text("pad-source", "No usable FFXI or Ashita controller settings found. Your layout is unchanged.");
+    else {
+      if (!$("pad-flags").childElementCount) renderPad({ ...preview.layout }, preview.source);
+      text("pad-source", "No usable FFXI or Ashita controller settings found. Your layout is unchanged.");
+    }
   } catch (e) {
     if (session === padSession) text("pad-source", String(e));
   } finally {
-    if (session === padSession) {
-      $("pad-flags").inert = $("pad-buttons").inert = false;
-      padImport.disabled = false;
-      padReset.disabled = !controller;
-    }
+    if (session === padSession) scanning(false);
   }
 }
 padPanel.ontoggle = () => {
@@ -611,14 +617,21 @@ padImport.onclick = () => scanController(true);
 padReset.onclick = () => {
   if (controller) renderPad(draft = { ...controller.defaults }, "VanaCore defaults");
 };
-$("settings").onclick = () => {
+function resetControllerPanel() {
+  padSession++;
   controller = draft = undefined;
   padPanel.open = false;
-  padImport.disabled = false;
-  padReset.disabled = true;
+  scanning(false);
   for (const id of ["pad-source", "pad-warning", "pad-buttons", "pad-flags"]) $(id).replaceChildren();
+}
+for (const key of padFields) {
+  (config.elements.namedItem(key) as HTMLInputElement).oninput = resetControllerPanel;
+}
+function openSettings() {
+  resetControllerPanel();
   dialog("sheet").showModal();
-};
+}
+$("settings").onclick = openSettings;
 $("add").onclick = () => dialog("prompt").showModal();
 $("refresh").onclick = () =>
   task("Refreshing…", async () => {
@@ -671,7 +684,7 @@ config.onsubmit = (e) => {
   task("Saving settings…", () => load(data));
 };
 dialog("sheet").onclose = () => {
-  padSession++;
+  resetControllerPanel();
   if (dialog("sheet").returnValue !== "save") secret.value = "";
   dialog("sheet").returnValue = "";
 };

@@ -157,14 +157,18 @@ internal static class Worker
             s.FfxiPath = found.GamePath;
             s.Language = region;
         }
-        if (r.Action == "save")
+        bool previewController = r.Action == "load" && r.Options.ValueKind == JsonValueKind.Object &&
+            r.Options.TryGetProperty("controller", out var preview) && preview.GetBoolean();
+        if (r.Action == "save" || previewController)
         {
             var edits = r.Options.Deserialize<LauncherSettings>(Json)!;
             if (string.IsNullOrWhiteSpace(edits.ModernClientPath) || edits.Username.Any(char.IsControl) || edits.Username.Contains('"') || edits.Username.Length > 64 ||
-                edits.Language is not ("US" or "EU" or "JP") || !Enum.IsDefined(edits.WindowMode) ||
+                edits.Language is not ("US" or "EU" or "JP"))
+                throw new InvalidDataException("Check the account, region and VanaCore folder.");
+            if (!previewController && (!Enum.IsDefined(edits.WindowMode) ||
                 edits.UpdateChannel is not (UpdateChannel.Testing or UpdateChannel.Stable) ||
                 edits.WindowWidth is < 640 or > 16384 || edits.WindowHeight is < 480 or > 16384 ||
-                edits.MenuWidth is < 640 or > 16384 || edits.MenuHeight is < 480 or > 16384)
+                edits.MenuWidth is < 640 or > 16384 || edits.MenuHeight is < 480 or > 16384))
                 throw new InvalidDataException("Check account, display and channel values.");
             foreach (var path in new[] { edits.ModernClientPath, edits.FfxiPath })
                 if (path.Length > 0 && (!Path.IsPathFullyQualified(path) || path.StartsWith(@"\\") || path.Any(char.IsControl)))
@@ -172,24 +176,30 @@ internal static class Worker
             if (edits.Username != s.Username)
             {
                 s.EncryptedPasswordBase64 = "";
-                if (s.Username.Length > 0) s.PendingController = null;
+                if (s.Username.Length > 0)
+                {
+                    s.PendingController = null;
+                    s.GamepadDisableEnumeration = false;
+                }
             }
+            s.Username = edits.Username;
+            s.FfxiPath = edits.FfxiPath;
+            s.ModernClientPath = edits.ModernClientPath;
+            s.Language = edits.Language;
+            if (previewController)
+                return Controller.Preview(ModernClientConfigGenerator.ResolveProfileDirectory(s.ModernClientPath, ModernNative), s);
             if (edits.PendingController is { } controller)
             {
                 s.PendingController = Controller.Validate(controller);
-                s.GamepadDisableEnumeration = controller.DisableDetection;
+                s.GamepadDisableEnumeration = false;
             }
-            s.Username = edits.Username;
             s.RememberPassword = edits.RememberPassword;
-            s.FfxiPath = edits.FfxiPath;
-            s.ModernClientPath = edits.ModernClientPath;
             s.UpdateChannel = edits.UpdateChannel;
             s.WindowMode = edits.WindowMode;
             s.WindowWidth = edits.WindowWidth;
             s.WindowHeight = edits.WindowHeight;
             s.MenuWidth = edits.MenuWidth;
             s.MenuHeight = edits.MenuHeight;
-            s.Language = edits.Language;
             s.ModernClientUseD3D11Fallback = edits.ModernClientUseD3D11Fallback;
             s.HardwareMouse = edits.HardwareMouse;
             s.AutoCloseOnLaunch = edits.AutoCloseOnLaunch;
@@ -214,9 +224,6 @@ internal static class Worker
         }
         if (r.Action == "save" || useRetail || saveAccount) SaveProfile(r.Action == "save" ? r.Password : null);
         var profile = ModernClientConfigGenerator.ResolveProfileDirectory(s.ModernClientPath, ModernNative);
-        if (r.Action == "load" && r.Options.ValueKind == JsonValueKind.Object &&
-            r.Options.TryGetProperty("controller", out var preview) && preview.GetBoolean())
-            return Controller.Preview(profile, s);
         var fallback = new LauncherManifest();
         var diag = new FfxiInstallDetector().Inspect(s, fallback);
         if (string.IsNullOrWhiteSpace(s.FfxiPath)) s.FfxiPath = diag.DetectedFfxiPath ?? "";
