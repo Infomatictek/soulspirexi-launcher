@@ -96,6 +96,7 @@ const call = __TAURI__.core.invoke;
 let active = "Default",
   paused = false,
   busy = false,
+  restarting = false,
   news = false,
   retry: () => void;
 let stories: Announcement[] = [],
@@ -137,6 +138,7 @@ async function task(
 ) {
   if (busy) return;
   busy = true;
+  $("message").title = "";
   text("message", label);
   $("retry").hidden = true;
   paused = false;
@@ -158,8 +160,10 @@ async function task(
     retry = () => task(label, work, transfer);
     $("retry").hidden = false;
   } finally {
-    busy = false;
-    controls.forEach((n) => (n.disabled = false));
+    if (!restarting) {
+      busy = false;
+      controls.forEach((n) => (n.disabled = false));
+    }
     $("sync").hidden = $("verify").hidden = false;
     progressBar.hidden = $("pause").hidden = true;
   }
@@ -231,7 +235,6 @@ $("signup").onclick = async () => {
 async function launchGame() {
   if (needsGame) { clientButton("open").click(); return; }
   if (busy) return;
-  let restarting = false;
   await task("Checking for launcher updates…", async () => {
     progressBar.hidden = false;
     progressBar.removeAttribute("value");
@@ -286,11 +289,12 @@ function operation(action: string, login?: string) {
         text("message", warning);
         $("version").title = versionText(versions);
       }
-      const r = await request<{ message: string }>(
+      const r = await request<{ message: string; exit?: boolean }>(
         action,
         {},
         action === "play" ? password : "",
       );
+      restarting = !!r.exit;
       if (action === "play") password = "";
       text("message", r.message);
       if (action === "sync") text("sync", "Sync / Repair");
@@ -764,7 +768,7 @@ task("Opening profile…", async () => {
     try {
       const result = await request<{ exit?: boolean; message: string }>("startup");
       text("message", result.message || ready);
-      if (result.exit) return;
+      if (result.exit) { restarting = true; return; }
     } catch (e) {
       text("message", "Launcher update skipped. Retry in Settings.");
       $("message").title = String(e);

@@ -26,7 +26,7 @@ for(const mode of ["new","wizard","blocked","optout","outdated","failed","curren
     const op=p.action==="retail"?p.options.operation:p.action;
     calls.push(op);
     switch(op){
-      case "load": return {saved:mode!=="login",username:"test",language:"US",ffxiPath:installed?"C:\\Game":"",
+      case "load": return {saved:mode!=="login" && mode!=="restarting",username:"test",language:"US",ffxiPath:installed?"C:\\Game":"",
         installed,gameInstalled:installed,retailManaged:managed,updateChannel:1};
       case "play-update":
         assert.equal(p.password,"");
@@ -74,6 +74,15 @@ for(const mode of ["new","wizard","blocked","optout","outdated","failed","curren
   if(mode==="restarting" || mode==="login"){
     assert.equal(node("login").open===true,mode==="login");
     assert(!calls.includes("play") && !calls.includes("versions"));
+    if(mode==="restarting"){
+      const before = calls.length;
+      for (const id of ["play","sync","verify","settings"]) {
+        assert.equal(node(id).disabled,true);
+        node(id).click();
+      }
+      await tick();
+      assert.equal(calls.length,before);
+    }
     continue;
   }
   if(!fresh) assert(calls.indexOf("play-update")<calls.lastIndexOf("versions"));

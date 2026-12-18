@@ -258,8 +258,8 @@ internal static class Worker
         if (r.Action is "startup" or "play-update" or "update")
         {
             bool automatic = r.Action != "update";
-            if (r.Action == "startup" && r.Options.TryGetProperty("skip", out var skip) && skip.GetBoolean())
-                return new { message = "" };
+            if (automatic && r.Options.TryGetProperty("skip", out var skip) && skip.GetBoolean())
+                return new { message = r.Action == "startup" ? "" : "Update failed earlier. Retry in Settings." };
             return await StartupUpdate.Run(updater, s.UpdateChannel, launcher, r.Parent, automatic);
         }
         if (s.UpdateChannel != UpdateChannel.Testing)
