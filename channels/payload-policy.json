@@ -494,6 +494,12 @@
       "promoteToBaseOnStableRelease": true,
       "reason": "Warrior VanaCore HUD layout, tooltips, action row limits, and capability sync Lua for Testing .51/.52."
     },
+    "dat-overlay/ROM/118/108.DAT": {
+      "kind": "stable_freeze_shadow",
+      "category": "penitent_staff_descriptions",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Testing .73 appends Penitent effects to the native weapon descriptions on every Soul."
+    },
     "dat-overlay/ROM/118/114.DAT": {
       "kind": "stable_freeze_shadow",
       "category": "warrior_native_menu_data",
