@@ -1568,6 +1568,9 @@ static void commands_menu_checks() {
     menu_manager_instance = nullptr;
 }
 
+// The published Stable fixtures are pinned independently of the compiled fallback.
+static constexpr char kStableFixtureHash[] = "cf86aa59ff8d16c6";
+
 static void runtime_identity_and_config_checks() {
     static char raw_buf[kMaxIdentityFileBytes + 1]{};
     size_t raw_len = 0;
@@ -1575,12 +1578,14 @@ static void runtime_identity_and_config_checks() {
     static RuntimeIdentityTable t1{};
     assert(parse_runtime_identity_json(raw_buf, raw_len, t1));
     assert(t1.active && t1.soul_count == 66 && t1.schema_version == 1);
-    assert(std::strcmp(t1.registry_hash, kRegistryHash) == 0);
+    assert(std::strcmp(t1.registry_hash, kStableFixtureHash) == 0);
     publish_runtime_identity_snapshot(t1);
     assert(std::strcmp(label_for(4, 1, false), "GOE") == 0);
     assert(std::strcmp(label_for(4, 1, true), "Goetist") == 0);
-    assert(std::strcmp(label_for(13, 3, true), "Shadowseal") == 0);
-    assert(std::strcmp(label_for(13, 3, false), "SHS") == 0);
+    assert(std::strcmp(label_for(13, 3, true), "Fuin") == 0);
+    assert(std::strcmp(label_for(13, 3, false), "FUI") == 0);
+    assert(std::strcmp(generated_label_for(13, 3, true), "Shadowseal") == 0);
+    assert(std::strcmp(generated_label_for(13, 3, false), "SHS") == 0);
 
     SoulspireNativeIdentityDiagnostics idiag{};
     assert(SoulspireNativeGetIdentityDiagnostics(&idiag, sizeof(idiag)) == 0);
@@ -1655,7 +1660,7 @@ static void weapon_presentation_checks() {
     assert(!wc_json.empty());
 
     ParsedWeaponConfig parsed{};
-    assert(parse_weapon_config_json(wc_json.data(), wc_json.size(), kRegistryHash, parsed));
+    assert(parse_weapon_config_json(wc_json.data(), wc_json.size(), kStableFixtureHash, parsed));
     assert(parsed.valid && parsed.status == WEAPON_CFG_RUNTIME_LOADED);
     assert(parsed.native_rules.size() >= 2u);
     assert(parsed.bindings.size() >= 2u);
@@ -1673,14 +1678,14 @@ static void weapon_presentation_checks() {
         const size_t pos = tampered.find("\"minEffectiveLevel\": 10");
         assert(pos != std::string::npos);
         tampered.replace(pos, 23, "\"minEffectiveLevel\": 11");
-        assert(!parse_weapon_config_json(tampered.data(), tampered.size(), kRegistryHash, bad));
+        assert(!parse_weapon_config_json(tampered.data(), tampered.size(), kStableFixtureHash, bad));
         assert(bad.status == WEAPON_CFG_BAD_INTEGRITY);
 
         std::string bad_schema = wc_json;
         const size_t spos = bad_schema.find("\"schemaVersion\": 1");
         assert(spos != std::string::npos);
         bad_schema.replace(spos, 18, "\"schemaVersion\": 9");
-        assert(!parse_weapon_config_json(bad_schema.data(), bad_schema.size(), kRegistryHash, bad));
+        assert(!parse_weapon_config_json(bad_schema.data(), bad_schema.size(), kStableFixtureHash, bad));
         assert(bad.status == WEAPON_CFG_BAD_SCHEMA);
     }
 

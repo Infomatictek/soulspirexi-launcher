@@ -468,9 +468,23 @@ def verify_manifest(repo_root: Path, manifest_path: Path | None = None) -> list[
                 )
 
     # 8. Verify client data cache manifest & package SHA-256 parity when cache is present
-    cache_dir = repo_root / "addons" / "ashita4" / "soulspire_core" / "cache"
-    cache_manifest_path = cache_dir / "manifest.json"
-    if cache_manifest_path.is_file():
+    # Stable publishes the Ashita cache summary. Testing also ships VanaCore overrides.
+    hosts = ["ashita4"]
+    if declared_channel == "testing" and any(
+        src.startswith(allowed_testing_prefix + "addons/vanacore/soulspire_core/cache/")
+        for src in manifest_sources
+    ):
+        hosts.append("vanacore")
+    for host in hosts:
+        def cache_source(filename: str) -> Path:
+            logical = f"addons/{host}/soulspire_core/cache/{filename}"
+            if declared_channel == "testing" and allowed_testing_prefix + logical in manifest_sources:
+                return repo_root / allowed_testing_prefix / logical
+            return repo_root / logical
+
+        cache_manifest_path = cache_source("manifest.json")
+        if not cache_manifest_path.is_file():
+            continue
         try:
             cache_m = json.loads(cache_manifest_path.read_text(encoding="utf-8"))
         except Exception as exc:
@@ -483,7 +497,7 @@ def verify_manifest(repo_root: Path, manifest_path: Path | None = None) -> list[
             else:
                 for pkg_name, pkg_info in sorted(pkgs.items()):
                     fname = str((pkg_info or {}).get("file") or f"{pkg_name}.json")
-                    fpath = cache_dir / fname
+                    fpath = cache_source(fname)
                     if not fpath.is_file():
                         errors.append(f"Missing client cache package file: {fpath.relative_to(repo_root).as_posix()}")
                         continue
@@ -497,7 +511,8 @@ def verify_manifest(repo_root: Path, manifest_path: Path | None = None) -> list[
                     rel_src = fpath.relative_to(repo_root).as_posix()
                     if rel_src not in manifest_sources:
                         errors.append(f"Client cache package missing from launcher manifest: {rel_src}")
-            cdc = manifest.get("clientDataCache")
+            # The launcher summary describes the Ashita cache only.
+            cdc = manifest.get("clientDataCache") if host == "ashita4" else None
             if isinstance(cdc, dict):
                 disk_m_sha = hashlib.sha256(cache_manifest_path.read_bytes()).hexdigest()
                 if cdc.get("manifestSha256") != disk_m_sha:

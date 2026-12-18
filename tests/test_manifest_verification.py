@@ -60,6 +60,35 @@ def _make_valid_repo(tmp: Path) -> tuple[Path, dict]:
 
 
 class ManifestVerificationTests(unittest.TestCase):
+    def test_testing_cache_resolves_manifest_and_package_overrides(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            path, manifest = _make_valid_repo(root)
+            manifest["channel"] = "testing"
+            cache = "addons/vanacore/soulspire_core/cache/"
+            base = root / cache
+            base.mkdir(parents=True)
+            (base / "souls.json").write_bytes(b"old")
+            data = b'{"displayName":"Shadowseal"}'
+            info = {"file": "souls.json", "size": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+
+            def add_override(filename, payload):
+                source = "channels/testing/payload/" + cache + filename
+                target = root / source
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(payload)
+                manifest["files"].append({
+                    "category": "addon", "sourcePath": source, "targetPath": "cache/" + filename,
+                    "size": len(payload), "sha256": hashlib.sha256(payload).hexdigest(),
+                })
+                path.write_text(json.dumps(manifest))
+
+            add_override("manifest.json", json.dumps({"packages": {"souls": info}}).encode())
+            errors = verifier.verify_manifest(root)
+            self.assertTrue(any("Client cache integrity mismatch" in e for e in errors), errors)
+            add_override("souls.json", data)
+            self.assertEqual(verifier.verify_manifest(root), [])
+
     def test_real_repo_manifest_passes(self):
         errors = verifier.verify_manifest(REPO_ROOT)
         self.assertEqual(errors, [])
