@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.66",
+  "manifestVersion": "2.2.3-testing.67",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
     "version": "Channeler casting, Torrent Current submenu and Echo spell names",
     "branch": "main",
     "commit": "28476eaef842d5d5797d92bd34b97fdb46680c23",
     "crystalJobsHooks": 27,
-    "notes": "Requires the matching Main update for all four Torrent Current choices. Sync Testing and restart the game before testing. Keep Launcher 3 Testing Preview 10 or newer for optional utilities."
+    "notes": "Requires the matching Main update for all four Torrent Current choices. Sync Testing and restart the game before testing. Use Launcher 3 Testing Preview 11 or newer for optional utilities."
   },
   "serverName": "SoulspireXI",
   "tagline": "Faerie Companions (Eos & Titania) • Job Specs • 4-Tier Weaponskill Talent Trees",
@@ -9689,6 +9689,13 @@
     },
     {
       "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/monster_visibility.lua",
+      "targetPath": "vanacore/soulspire_core/core/monster_visibility.lua",
+      "sha256": "05d717f09b3370a7b19bfc2a5373e523dccf7439094b44662e6cf552bcef84fd",
+      "size": 4266
+    },
+    {
+      "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/arcane_torrent.lua",
       "targetPath": "vanacore/soulspire_core/core/arcane_torrent.lua",
       "sha256": "bbcce07f50aadca22c4510675e053c95d3744e8719d8bed151d28297e447d802",
@@ -10104,8 +10111,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulspire_core.lua",
       "targetPath": "vanacore/soulspire_core/soulspire_core.lua",
-      "sha256": "4d603c4fb208f3c064d8a4603c1b1abc3c347ea33ab99a32434e5ad49a94305d",
-      "size": 46401
+      "sha256": "f7ddf51570896c1f2fddc7ac653f0217deac8cd03cc1b71b3c13980f7cdbac80",
+      "size": 46676
     },
     {
       "category": "addon",
@@ -10581,43 +10588,43 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_check/README.md",
       "targetPath": "vanacore/soulspire_check/README.md",
-      "sha256": "86cedb3c0d086311e1ce1918e321d8925b6fdb9039eeb1201a34671dd966068e",
-      "size": 288
+      "sha256": "8f7c855ea5fcc77ca29f668dc7ec3df69c22b05ddaf1cf92884f1b7d5c721f38",
+      "size": 461
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_check/soulspire_check.lua",
       "targetPath": "vanacore/soulspire_check/soulspire_check.lua",
-      "sha256": "41c94eb6e7a7816ada6d21bc2fe03a2907fecd9229f69e5fd786a109f9da7ae0",
-      "size": 1054
+      "sha256": "8b6cfd09c6d487e98fb223fe7b4dc3ab438ea4d6a0f561f50a7473248497d75b",
+      "size": 1343
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_guide/README.md",
       "targetPath": "vanacore/soulspire_guide/README.md",
-      "sha256": "7d990868a461b400596dcbefc0265d0fc6c54b969f9ac2cbbbaa5d55e57b4254",
-      "size": 506
+      "sha256": "ce175072a717b21d3fd4a0db3daf2dc2b08bc45b061eaecd994888f9d2937223",
+      "size": 703
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_guide/soulspire_guide.lua",
       "targetPath": "vanacore/soulspire_guide/soulspire_guide.lua",
-      "sha256": "e0838b36072894748b29953ad7aef15a40daf85f99ce7f5548b458a607ca81c2",
-      "size": 3947
+      "sha256": "c53940ca1c2f71f4a7d5c691c1ed4354a06935f454ee5e20933fa34399b875ab",
+      "size": 4218
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_status/README.md",
       "targetPath": "vanacore/soulspire_status/README.md",
-      "sha256": "3da6f9ad1a6444e263203c40daa2af4647041d79443ac5035a92a186b11d0c9a",
-      "size": 335
+      "sha256": "da4ea4782995411c8939e9645eac9ceb9b01210cccfa63584172667c487c5f46",
+      "size": 522
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_status/soulspire_status.lua",
       "targetPath": "vanacore/soulspire_status/soulspire_status.lua",
-      "sha256": "18bce116070fb8899e7c968a0a48199954649a5004f72f7c42bac5ef78927558",
-      "size": 4177
+      "sha256": "cf7bc1654368015a6d080325596e9cd2dc920b55dfed7e4f2bf4a086b85bec35",
+      "size": 4700
     },
     {
       "category": "addon",
@@ -10653,6 +10660,20 @@
       "targetPath": "vanacore/soulspire_loadouts/soulspire_loadouts.lua",
       "sha256": "74d6fd203226cc4b20c3764c9545c542c30ba6016d80839255c66974c251d048",
       "size": 31204
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_levels/README.md",
+      "targetPath": "vanacore/soulspire_levels/README.md",
+      "sha256": "ab8a7ecfd0982f735bc9ba6a145eda1eee4f00866e8eab050aeef5e01750e2dc",
+      "size": 1238
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_levels/soulspire_levels.lua",
+      "targetPath": "vanacore/soulspire_levels/soulspire_levels.lua",
+      "sha256": "53da6c6fbb96700b7099e1437c7514b75e6a7d8ae2a70b0d5b78aa9b5023812a",
+      "size": 4920
     },
     {
       "category": "addon",
@@ -12722,13 +12743,13 @@
       "packageSize": 96560301,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Channeler can cast through the Magic list from level 10. Arcane Cascade unlocks at 20. Open Job Abilities → Torrent Current and pick an Attune option to change your beam buff. Use the four targeted Current abilities for reactions. The combat log now uses each party Echo’s own spell names when its identity is known. Preview 10 also adds optional Check, Guide, Status, Meter and Loadouts in /vana → Addons.",
+      "notes": "Channeler can cast through the Magic list from level 10. Arcane Cascade unlocks at 20. Open Job Abilities → Torrent Current and pick an Attune option to change your beam buff. Use the four targeted Current abilities for reactions. The combat log now uses each party Echo’s own spell names when its identity is known. Preview 11 keeps the optional utilities under /vana → Addons. Check, Field Guide, Enemy Status and Monster Levels need the server visibility update to show monster information.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.66"
+    "manifestVersion": "2.2.3-testing.67"
   },
-  "version": "2.2.3-testing.66",
-  "notes": "Channeler can cast through the Magic list from level 10. Arcane Cascade unlocks at 20. Open Job Abilities → Torrent Current and pick an Attune option to change your beam buff. Use the four targeted Current abilities for reactions. The combat log now uses each party Echo’s own spell names when its identity is known. Preview 10 also adds optional Check, Guide, Status, Meter and Loadouts in /vana → Addons.",
+  "version": "2.2.3-testing.67",
+  "notes": "Channeler can cast through the Magic list from level 10. Arcane Cascade unlocks at 20. Open Job Abilities → Torrent Current and pick an Attune option to change your beam buff. Use the four targeted Current abilities for reactions. The combat log now uses each party Echo’s own spell names when its identity is known. Preview 11 keeps the optional utilities under /vana → Addons. Check, Field Guide, Enemy Status and Monster Levels need the server visibility update to show monster information.",
   "retailCompatibility": [
     {
       "schema": 1,

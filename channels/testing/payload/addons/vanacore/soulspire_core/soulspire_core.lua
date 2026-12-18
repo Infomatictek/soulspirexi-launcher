@@ -681,6 +681,11 @@ if type(vana) == 'table' and vana.events then
     vana.events.on('packet_in', function(e)
         if type(e) ~= 'table' then return end
         local id, data, size = e.id, e.data, e.size
+        -- Keep private sight updates out of the game even with all optional
+        -- displays off. VanaCore forwards the original bytes to each add-on.
+        if id == 0x1FE and type(data) == 'string' and data:sub(5, 8) == 'SSML' then
+            return true
+        end
         local now = native_clock()
         if id == 0x1FC and type(data) == 'string' and data:sub(5, 8) == 'SSAT' then
             if Torrent and not between_zones and not e.injected and not e.blocked then

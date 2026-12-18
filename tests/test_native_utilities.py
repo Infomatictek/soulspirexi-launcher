@@ -11,7 +11,7 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "channels/testing/payload/addons/vanacore"
-NAMES = ("check", "guide", "status", "meter", "loadouts")
+NAMES = ("check", "guide", "status", "meter", "loadouts", "levels")
 MOB = 0x01003001
 
 HOST = r"""
@@ -25,9 +25,23 @@ function outgoing(data,injected,blocked,modified)
     return emit('packet_out',{id=0x01a,data=data,size=#data,injected=injected,blocked=blocked,data_modified=modified})
 end
 function log(text) lines[#lines+1]=text end
+widgets, clearSight = {}, true
+local function createBox(options)
+    assert(options.visible==false,'a world widget was created on screen')
+    options.width=options.width or #(options.text or '')*8
+    function options:destroy() self.visible=false self.destroyed=true end
+    widgets[#widgets+1]=options
+    return options
+end
 function frame()
     lines={}
     emit('present')
+    for _,box in ipairs(widgets) do
+        if box.visible then
+            assert(not box.destroyed and box.attached and box.attached.walls==true)
+            if box.text then log((box.text:gsub('\n','|'))) end
+        end
+    end
     return table.concat(lines,'|')
 end
 eq, bag = {}, {capacity=5}
@@ -44,7 +58,28 @@ local ui={SetNextWindowPos=noop, SetNextWindowSize=noop, Begin=function() return
     GetTextLineHeightWithSpacing=function() return 18 end, Button=noop,SmallButton=noop,
     InputText=noop,SameLine=noop,Separator=noop,ProgressBar=noop}
 vana={
-    imgui=ui, ui={screen=function() return 1920,1080 end},
+    world={
+        visible=function(a,b,c)
+            assert(a==5 and b==7 and c==-3.5)
+            return clearSight
+        end,
+        attach=function(box,index,options)
+            assert(not box.visible and options.walls==true)
+            box.attached=options
+            box.index=index
+        end,
+        update=function(box,options)
+            assert(box.attached)
+            for key,value in pairs(options) do box.attached[key]=value end
+        end,
+    },
+    gameui={hidden=function(k) assert(k=='nameplates') return namesHidden end},
+    config={get=function(section,key,default)
+        assert(section=='graphics' and key=='nameplates.hidemonsters')
+        reads=(reads or 0)+1
+        return monstersHidden or default
+    end},
+    imgui=ui, ui={interface_hidden=function() return uiHidden or false end,rect=createBox,text=createBox,screen=function() return 1920,1080 end},
     settings={register=function(o)
         store={data=o.defaults,ready=true,save=function() return true end}
         return store end},
@@ -58,7 +93,7 @@ vana={
     soulspire={identity=function() return {known=true,character_id=100,job=1,branch=soul} end},
     gamedata={status_effects={[2]={name='Sleep'}},item_stats=function(slot) return {mods={STR=5}} end},
     game={
-        self=function() return 100,22,1,level or 75,0,0,stance,42,500,50,200,60,50 end,
+        self=function() return 100,22,1,level or 75,subjob or 0,0,stance,42,500,50,200,60,50 end,
         player=function() return {su_level=1,buffs={33}} end,
         entity_by_id=function() return {race=1} end,
         pet=function() return nil end,
@@ -66,7 +101,7 @@ vana={
         zoning=function() return zoning end,
         target=function() return {active=target>0,index=target,id=target==42 and 0x01003001 or 222} end,
         entity=function(i)
-            if i==42 or i==43 then return {name='Crab',id=i==42 and 0x01003001 or 222,is_monster=true,
+            if i==42 or i==43 then return {name='Crab',index=i,x=5,y=7,z=-3,name_x=100,name_top=200,name_bottom=216,id=i==42 and 0x01003001 or 222,is_monster=true,
                 hpp=73,valid_target=true,target_index=0,distance_yalms=5.2} end end,
         equipment=function() return eq end,
         item=function(id) return {name='Helmet',level=20,slots=mask or (id==800 and 24576 or 16),jobs=2,races=510} end,
@@ -136,8 +171,12 @@ class Utilities(unittest.TestCase):
         self.lua.execute((BASE / stem / (stem+".lua")).read_text())
         self.assertEqual(self.g.addon.name, stem)
 
+    def sight(self, blocked=False):
+        self.g.packet(0x1FE,self.levels_packet([(MOB,42,75,4)]),False,blocked)
+
     def test_check_own_results_and_hidden(self):
         self.load("check")
+        self.sight()
         for msg, actor, index in ((249,100,42),(170,200,42),(171,100,43),(174,100,42),(178,100,42)):
             data = struct.pack("<IIIIIIHH",0,actor,MOB,16,65,index << 16,msg,0)
             self.g.packet(0x029,data,True)
@@ -149,6 +188,7 @@ class Utilities(unittest.TestCase):
 
     def test_guide_without_checker(self):
         self.load("guide")
+        self.sight()
         data=struct.pack("<I4sBBBBIBBH",0,b"SSFG",1,15,18,3,MOB,129,0,42)
         self.g.packet(0x1FE,data[:-1])
         self.assertNotIn("Links",self.g.frame())
@@ -161,12 +201,15 @@ class Utilities(unittest.TestCase):
         self.assertIn("Impossible to gauge",self.g.frame())
         self.assertNotIn("Weak to",self.g.frame())
         self.g.emit("zone_change")
+        self.assertEqual(self.g.frame(),"")
+        self.sight()
         self.assertIn("/check",self.g.frame())
         self.g.chat("/md")
         self.assertEqual(self.g.frame(),"")
 
     def test_status_counts_down_and_clears(self):
         self.load("status")
+        self.sight()
         for tag in (b"SSKE",b"OXKE"):
             packet=struct.pack("<I4sBBBBIHHIHHI",0,tag,1,1,2,0,MOB,2,2,2500,24,815,0xffffffff)
             self.g.packet(0x1FE,packet[:-2])
@@ -174,11 +217,13 @@ class Utilities(unittest.TestCase):
             self.g.packet(0x1FE,packet)
             self.assertIn("HP  73%|Sleep 3s     Tactical Breach",self.g.frame())
             self.g.now+=3
+            self.sight()
             self.assertEqual(self.g.frame(),"HP  73%|Tactical Breach")
             self.g.packet(0x1FE,struct.pack("<I4sBBBBI",0,tag,1,2,0,0,MOB))
             self.assertEqual(self.g.frame(),"HP  73%")
         self.g.packet(0x1FE,packet)
         self.g.now+=8
+        self.sight()
         self.assertEqual(self.g.frame(),"HP  73%")
         self.g.chat("/ke")
         self.assertEqual(self.g.frame(),"")
@@ -618,3 +663,331 @@ class Utilities(unittest.TestCase):
             chat('/og equip test')
             assert(#sent==1 and lines[#lines]:find('Invalid armor slot'))
         """)
+
+    def setup_levels(self):
+        self.load("levels")
+        self.lua.execute("""
+            local entity=vana.game.entity
+            x=100
+            vana.game.entity=function(i)
+                local mob=entity(i)
+                if mob then
+                    mob.name_x,mob.name_top,mob.name_bottom=x,200,216
+                    if dead then mob.hpp=0 end
+                    if newId then mob.id=newId end
+                end
+                return mob
+            end
+        """)
+
+    @staticmethod
+    def levels_packet(rows, owner=100, level=75, page=0):
+        header=struct.pack("<I4sBBBBI",0,b"SSML",1,level,len(rows),page,owner)
+        return header+b"".join(struct.pack("<IHBB",*row) for row in rows)
+
+    def test_level_badge_all_server_grades_and_labels(self):
+        self.setup_levels()
+        self.g.chat("/moblevels labels")
+        colors=set()
+        for rank,grade in enumerate(("TW","IEP","EP","DC","EM","T","VT","IT")):
+            self.assertTrue(self.g.packet(0x1FE,self.levels_packet([(MOB,42,101,rank)])))
+            self.assertEqual(self.g.frame(),"101|"+grade)
+            circle=self.g.widgets[len(self.g.widgets)-2]
+            self.assertEqual(circle.attached.side,'left')
+            self.assertEqual(circle.index,42)
+            self.assertEqual(circle.width,circle.radius*2)
+            self.assertEqual(circle.height,circle.width)
+            colors.add(circle.color)
+        self.assertEqual(len(colors),8)
+        self.assertTrue(self.g.chat("/moblevels legend"))
+        self.assertIn("Incredibly tough",self.g.lines[len(self.g.lines)])
+        self.assertEqual(len(self.g.sent),0)
+
+    def test_multiple_badges_camera_movement_visibility_and_expiry(self):
+        self.setup_levels()
+        data=self.levels_packet([(MOB,42,75,4),(222,43,66,2)])
+        self.g.packet(0x1FE,data)
+        self.assertEqual(set(self.g.frame().split("|")),{"75","66"})
+        self.g.x=None
+        self.assertEqual(self.g.frame(),"")
+        self.g.x=20
+        self.assertIn("75",self.g.frame())
+        self.assertEqual(self.g.widgets[len(self.g.widgets)].attached.side,'right')
+        self.g.packet(0x1FE,self.levels_packet([(222,43,66,2)]))
+        self.assertEqual(self.g.frame(),"66")
+        self.g.now=7
+        self.assertEqual(self.g.frame(),"")
+        self.g.packet(0x1FE,data)
+        self.g.level=76
+        self.assertEqual(self.g.frame(),"")
+        self.g.level=75
+        self.g.packet(0x1FE,data)
+        self.g.emit("zone_out")
+        self.assertEqual(self.g.frame(),"")
+
+    def test_badge_hidden_reused_and_disabled(self):
+        self.setup_levels()
+        self.sight()
+        self.assertEqual(self.g.frame(),"75")
+        self.g.packet(0x1FE,self.levels_packet([(MOB,42,0,255)]))
+        self.assertEqual(self.g.frame(),"")
+        self.sight()
+        self.g.newId=333
+        self.assertEqual(self.g.frame(),"")
+        self.g.newId=None
+        self.assertEqual(self.g.frame(),"")
+        self.sight()
+        self.g.dead=True
+        self.assertEqual(self.g.frame(),"")
+        self.g.dead=False
+        self.assertTrue(self.g.chat("/moblevels off"))
+        self.sight()
+        self.g.chat("/moblevels on")
+        self.assertEqual(self.g.frame(),"")
+        self.assertFalse(self.g.chat("/md"))
+        self.assertEqual(len(self.g.sent),0)
+
+    def test_subjob_is_independent_of_death_and_events(self):
+        self.setup_levels()
+        for value in (2,3,4):
+            self.g.subjob=value
+            self.sight()
+            self.assertEqual(self.g.frame(),"75")
+            self.g.subjob=1
+            self.g.stance=value
+            self.assertEqual(self.g.frame(),"")
+            self.sight()
+            self.g.stance=0
+            self.assertEqual(self.g.frame(),"")
+
+    def test_player_sight_required_even_with_clear_camera_and_ordinary_check(self):
+        for addon in ("levels","guide","status","check"):
+            with self.subTest(addon=addon):
+                self.load(addon)
+                def output():
+                    view=self.g.frame()
+                    self.g.packet(0x029,struct.pack("<IIIIIIHH",0,100,MOB,75,68,42<<16,174,0))
+                    return bool(view or len(self.g.lines))
+                self.assertFalse(output())
+                self.sight(blocked=addon!="levels")
+                self.assertTrue(output())
+                self.g.packet(0x1FE,self.levels_packet([]),False,addon!="levels")
+                self.assertFalse(output())
+                self.sight()
+                self.assertTrue(output())
+                self.g.now+=6
+                self.assertFalse(output())
+                self.sight()
+                self.g.emit("zone_change")
+                self.assertFalse(output())
+
+    def test_hidden_names_override_cached_anchors(self):
+        for addon in ("levels","guide","status","check"):
+            with self.subTest(addon=addon):
+                self.load(addon)
+                self.sight()
+                for flag,value in (("uiHidden",True),("namesHidden","other addon"),("monstersHidden","1")):
+                    if addon!="check":
+                        self.assertTrue(self.g.frame())
+                    self.g[flag]=value
+                    if flag=="monstersHidden": self.g.now+=0.21
+                    self.assertEqual(self.g.frame(),"")
+                    self.g.packet(0x029,struct.pack("<IIIIIIHH",0,100,MOB,75,68,42<<16,174,0))
+                    self.assertEqual(len(self.g.lines),0)
+                    self.lua.execute("for _,box in ipairs(widgets) do assert(box.destroyed) end")
+                    self.g[flag]=None
+                    if flag=="monstersHidden": self.g.now+=0.21
+                if addon!="check":
+                    self.assertTrue(self.g.frame())
+
+    def test_ungaugeable_target_keeps_status_and_guide_without_badge(self):
+        for addon in ("levels","guide","status"):
+            self.load(addon)
+            self.g.packet(0x1FE,self.levels_packet([(MOB,42,0,255)]))
+            self.assertEqual(bool(self.g.frame()),addon!="levels")
+
+    def test_badge_rejects_malformed_foreign_and_unrelated_data(self):
+        self.setup_levels()
+        rows=[(MOB,42,76,5)]
+        data=self.levels_packet(rows)
+        for size in range(len(data)):
+            self.g.packet(0x1FE,data[:size])
+        for bad in (self.levels_packet(rows,owner=101),self.levels_packet(rows,level=76),
+                    self.levels_packet(rows*31),self.levels_packet([(MOB,42,0,4)]),
+                    self.levels_packet([(MOB,42,90,8)]),data+b"junk"):
+            self.g.packet(0x1FE,bad)
+        self.g.packet(0x1FE,data,True)
+        self.assertFalse(self.g.packet(0x1FE,data.replace(b"SSML",b"SSKE")))
+        self.assertEqual(self.g.frame(),"")
+
+    def test_private_sight_in_all_load_orders_and_with_levels_off(self):
+        for order in (("levels","guide","status","check"),("check","status","guide","levels"),
+                      ("guide","check","status"),("status","guide","check")):
+            with self.subTest(order=order):
+                addons={}
+                for name in order:
+                    app=Utilities()
+                    app.load(name)
+                    addons[name]=app.g
+                def send(rows):
+                    blocked=False
+                    for g in addons.values():
+                        result=g.packet(0x1FE,self.levels_packet(rows),False,blocked)
+                        self.assertTrue(result)
+                        blocked=blocked or result
+                def verify():
+                    self.assertIn("Crab",addons["guide"].frame())
+                    self.assertIn("HP",addons["status"].frame())
+                    g=addons["check"]
+                    g.frame()
+                    g.packet(0x029,struct.pack("<IIIIIIHH",0,100,MOB,75,68,42<<16,174,0))
+                    self.assertIn("Lv 75",g.lines[1])
+                send([(MOB,42,75,4)])
+                verify()
+                if "levels" in addons:
+                    self.assertEqual(addons["levels"].frame(),"75")
+                    addons["levels"].chat("/moblevels off")
+                send([])
+                for g in addons.values():
+                    self.assertEqual(g.frame(),"")
+                send([(MOB,42,75,4)])
+                verify()
+                if "levels" in addons:
+                    self.assertEqual(addons["levels"].frame(),"")
+
+    def test_crowd_continuation_needs_matching_live_first_page(self):
+        crowd=[(MOB+i,100+i,77,5) for i in range(1,31)]
+        tail=self.levels_packet([(MOB,42,75,4),(222,43,76,5)],page=128+7)
+        for addon in ("levels","guide","status","check"):
+            with self.subTest(addon=addon):
+                self.load(addon)
+                def output():
+                    line=self.g.frame()
+                    if addon!="check":
+                        return line
+                    self.g.packet(0x029,struct.pack("<IIIIIIHH",0,100,MOB,75,68,42<<16,174,0))
+                    return self.g.lines[1] or ""
+                self.g.packet(0x1FE,tail)
+                self.assertFalse(output())
+                self.g.packet(0x1FE,self.levels_packet(crowd,page=6))
+                self.g.packet(0x1FE,tail)
+                self.assertFalse(output())
+                self.g.packet(0x1FE,self.levels_packet(crowd,page=7))
+                self.g.packet(0x1FE,tail)
+                self.assertTrue(output())
+                if addon=="levels":
+                    self.assertEqual(output(),"75")
+                    self.g.target=43
+                    self.assertEqual(output(),"76")
+                    self.g.target=42
+                self.g.clearSight=False
+                self.assertFalse(output())
+                self.g.clearSight=True
+                self.g.packet(0x1FE,self.levels_packet([],page=8))
+                self.g.packet(0x1FE,tail)
+                self.assertFalse(output())
+                self.g.packet(0x1FE,self.levels_packet(crowd,page=7))
+                self.g.now+=6
+                self.g.packet(0x1FE,tail)
+                self.assertFalse(output())
+
+    def test_graphics_polling_is_bounded_and_missing_bindings_fail_closed(self):
+        for missing in ("ui.interface_hidden","gameui.hidden","config.get"):
+            self.setup_levels()
+            self.sight()
+            for frame in range(120):
+                self.g.now=1+frame/120
+                self.assertEqual(self.g.frame(),"75")
+            self.assertLessEqual(self.g.reads,5)
+            self.lua.execute("vana."+missing+"=nil")
+            self.assertEqual(self.g.frame(),"")
+
+    def test_effect_clear_precedes_last_sight_withdrawal(self):
+        self.load("status")
+        self.sight()
+        self.g.packet(0x1FE,struct.pack("<I4sBBBBIHHI",0,b"OXKE",1,1,1,0,MOB,2,2,10000))
+        self.assertIn("Sleep",self.g.frame())
+        self.g.now+=0.2
+        self.g.packet(0x1FE,struct.pack("<I4sBBBBI",0,b"OXKE",1,2,0,0,MOB))
+        self.assertEqual(self.g.frame(),"HP  73%")
+        self.g.packet(0x1FE,self.levels_packet([]))
+        self.assertEqual(self.g.frame(),"")
+        self.sight()
+        self.assertEqual(self.g.frame(),"HP  73%")
+
+    def test_wall_occlusion_hides_and_restores_without_new_packet(self):
+        for addon in ("levels","guide","status"):
+            with self.subTest(addon=addon):
+                self.load(addon)
+                self.g.packet(0x1FE,self.levels_packet([(MOB,42,75,4)]))
+                self.g.packet(0x1FE,struct.pack("<I4sBBBBIHHI",0,b"SSKE",1,1,1,0,MOB,2,2,4000))
+                self.g.packet(0x1FE,struct.pack("<I4sBBBBIBBH",0,b"SSFG",1,15,18,3,MOB,129,0,42))
+                visible=self.g.frame()
+                self.assertIn({"levels":"75","guide":"Links","status":"Sleep"}[addon],visible)
+                count=len(self.g.widgets)
+                if addon!="guide":
+                    self.assertGreaterEqual(count,3)
+                for hidden in (False,None):
+                    self.g.clearSight=hidden
+                    self.assertEqual(self.g.frame(),"")
+                self.g.clearSight=True
+                self.assertEqual(self.g.frame(),visible)
+                self.assertEqual(len(self.g.widgets),count)
+                self.g.vana.world.visible=None
+                self.assertEqual(self.g.frame(),"")
+                self.g.emit("unload")
+                self.lua.execute("for _,box in ipairs(widgets) do assert(box.destroyed) end")
+
+    def test_occluded_check_never_adds_information(self):
+        self.load("check")
+        self.sight()
+        check=struct.pack("<IIIIIIHH",0,100,MOB,16,65,42<<16,174,0)
+        for hidden in (False,None):
+            self.g.clearSight=hidden
+            self.assertFalse(self.g.packet(0x029,check))
+        self.assertEqual(len(self.g.lines),0)
+        self.g.clearSight=True
+        self.g.packet(0x029,check)
+        self.assertEqual(len(self.g.lines),1)
+
+    def test_no_overlay_fallback_for_missing_name_or_unavailable_depth(self):
+        for addon in ("levels","guide","status"):
+            with self.subTest(addon=addon):
+                self.load(addon)
+                self.g.packet(0x1FE,self.levels_packet([(MOB,42,75,4)]))
+                self.lua.execute("""
+                    local entity=vana.game.entity
+                    vana.game.entity=function(i)
+                        local mob=entity(i)
+                        if mob then mob.name_x=nil end
+                        return mob
+                    end
+                    assert(frame()=='' and #widgets==0)
+                    vana.game.entity=entity
+                """)
+                if addon!="guide":
+                    self.g.vana.world.attach=None
+                    self.assertEqual(self.g.frame(),"")
+                    self.assertEqual(len(self.g.widgets),0)
+
+    def test_depth_widgets_reset_on_disable_zone_and_target_loss(self):
+        for addon,command in (("levels","/moblevels off"),("status","/ke")):
+            for reason in ("zone_out","logout","command","zoning"):
+                with self.subTest(addon=addon, reason=reason):
+                    self.load(addon)
+                    self.g.packet(0x1FE,self.levels_packet([(MOB,42,75,4)]))
+                    self.assertTrue(self.g.frame())
+                    if reason=="command":
+                        self.g.chat(command)
+                    elif reason=="zoning":
+                        self.g.zoning=True
+                        self.g.frame()
+                    else:
+                        self.g.emit(reason)
+                    self.lua.execute("for _,box in ipairs(widgets) do assert(box.destroyed) end")
+        self.load("status")
+        self.sight()
+        self.assertTrue(self.g.frame())
+        self.g.target=0
+        self.assertEqual(self.g.frame(),"")
+        self.lua.execute("for _,box in ipairs(widgets) do assert(box.destroyed) end")
