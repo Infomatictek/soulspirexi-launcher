@@ -12,6 +12,8 @@ var temp = Directory.CreateTempSubdirectory("Soulspire-Checks-");
 try
 {
     var root = temp.FullName;
+    ControllerChecks.Run(root);
+    if (args is ["--controller-checks"]) return;
     NativeDataChecks.Run(root);
     if (args is ["--testing-profile", var feed]) { TestingProfileChecks.Run(feed); return; }
     if (args is ["--testing-profile", var path, var area, var install]) { TestingProfileChecks.Run(path, area, install); return; }

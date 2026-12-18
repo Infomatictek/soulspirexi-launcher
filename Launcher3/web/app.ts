@@ -503,7 +503,122 @@ $("patch").onclick = () => {
   render();
 };
 $("read").onclick = () => dialog("details").showModal();
-$("settings").onclick = () => dialog("sheet").showModal();
+type Layout = {
+  mode: string;
+  buttons: string;
+  extended: string | null;
+  guid: string | null;
+  disableDetection: boolean;
+};
+type ControllerPreview = {
+  layout: Layout;
+  defaults: Layout;
+  source: string;
+  detected: Layout | null;
+  importSource: string;
+};
+let controller: ControllerPreview | undefined;
+let draft: Layout | undefined;
+let padSession = 0;
+const padImport = $<HTMLButtonElement>("pad-import");
+const flags = ["Enable controller", "Vibration", "Sliders", "Hat switches",
+  "Allow background input", "XInput", "Disable controller detection"];
+// FFXI padsin000 indices. Preserve stick axes, directional pairs and reserved slots.
+const assignments: [number, string][] = [
+  [7, "Confirm"], [5, "Cancel"], [6, "Main menu"], [8, "Active window"],
+  [0, "Auto-run"], [4, "Heal / lock target"], [1, "Ctrl macros"], [3, "Alt macros"],
+  [2, "Change view"], [9, "Show / hide interface"], [10, "Stick controls menu"],
+  [11, "Stick controls camera"], [12, "Logout window"], [25, "Screenshot"],
+];
+const xButtons = ["B", "X", "Y", "A", "D-pad right", "D-pad left", "D-pad up", "D-pad down",
+  "LB", "LT", "Left stick click", "RB", "RT", "Right stick click", "Start", "Back"];
+
+function renderPad(layout: Layout, source: string) {
+  text("pad-source", source);
+  const mode = layout.mode.split(",").map(Number);
+  const buttons = layout.buttons.split(",").map(Number);
+  function warn() {
+    text("pad-warning", layout.disableDetection ? "Detection is off. No controller will work." :
+      !mode[0] ? "Controller input is off." : "");
+  }
+  warn();
+  $("pad-flags").replaceChildren(...flags.map((name, i) => {
+    const label = document.createElement("label");
+    const box = document.createElement("input");
+    box.type = "checkbox";
+    box.checked = i === 6 ? layout.disableDetection : !!mode[i];
+    box.onchange = () => {
+      if (i === 6) layout.disableDetection = box.checked;
+      else mode[i] = Number(box.checked);
+      layout.mode = mode.join(",");
+      draft = layout;
+      if (i === 5) renderButtons();
+      warn();
+    };
+    label.append(box, " " + name);
+    return label;
+  }));
+  function renderButtons() {
+    $("pad-buttons").replaceChildren(...assignments.map(([index, name]) => {
+      const label = document.createElement("label");
+      const select = document.createElement("select");
+      select.add(new Option("Unassigned", "-1"));
+      const choices = mode[5] ? xButtons : Array.from({length: 128}, (_, n) => "Button " + (n + 1));
+      choices.forEach((button, n) => select.add(new Option(button, String(n))));
+      const value = buttons[index];
+      if (value < -1 || value >= choices.length) select.add(new Option("Custom " + value, String(value)));
+      select.value = String(value);
+      select.onchange = () => {
+        buttons[index] = Number(select.value);
+        layout.buttons = buttons.join(",");
+        draft = layout;
+      };
+      label.append(name, select);
+      return label;
+    }));
+  }
+  renderButtons();
+}
+
+const padPanel = $<HTMLDetailsElement>("controller");
+const padReset = $<HTMLButtonElement>("pad-reset");
+async function scanController(importing: boolean) {
+  const session = padSession;
+  padImport.disabled = padReset.disabled = true;
+  $("pad-flags").inert = $("pad-buttons").inert = true;
+  text("pad-source", "Checking controller settings…");
+  try {
+    const preview = await request<ControllerPreview>("load", { controller: true });
+    if (session !== padSession) return;
+    controller = preview;
+    if (!importing) renderPad({ ...preview.layout }, preview.source);
+    else if (preview.detected) renderPad(draft = preview.detected, "Imported from " + preview.importSource);
+    else text("pad-source", "No usable FFXI or Ashita controller settings found. Your layout is unchanged.");
+  } catch (e) {
+    if (session === padSession) text("pad-source", String(e));
+  } finally {
+    if (session === padSession) {
+      $("pad-flags").inert = $("pad-buttons").inert = false;
+      padImport.disabled = false;
+      padReset.disabled = !controller;
+    }
+  }
+}
+padPanel.ontoggle = () => {
+  if (padPanel.open && !controller && !padImport.disabled) scanController(false);
+};
+padImport.onclick = () => scanController(true);
+padReset.onclick = () => {
+  if (controller) renderPad(draft = { ...controller.defaults }, "VanaCore defaults");
+};
+$("settings").onclick = () => {
+  controller = draft = undefined;
+  padPanel.open = false;
+  padImport.disabled = false;
+  padReset.disabled = true;
+  for (const id of ["pad-source", "pad-warning", "pad-buttons", "pad-flags"]) $(id).replaceChildren();
+  dialog("sheet").showModal();
+};
 $("add").onclick = () => dialog("prompt").showModal();
 $("refresh").onclick = () =>
   task("Refreshing…", async () => {
@@ -539,6 +654,7 @@ document
   .forEach((btn) => (btn.onclick = () => btn.closest("dialog")!.close()));
 config.onsubmit = (e) => {
   e.preventDefault();
+  if (padImport.disabled) return;
   const data: Record<string, unknown> = {};
   for (const el of config.querySelectorAll<HTMLInputElement>(
     "input[name],select[name]",
@@ -550,10 +666,12 @@ config.onsubmit = (e) => {
           ? Number(el.value)
           : el.value.trim();
   }
+  if (draft) data.pendingController = draft;
   dialog("sheet").close("save");
   task("Saving settings…", () => load(data));
 };
 dialog("sheet").onclose = () => {
+  padSession++;
   if (dialog("sheet").returnValue !== "save") secret.value = "";
   dialog("sheet").returnValue = "";
 };

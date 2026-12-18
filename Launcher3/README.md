@@ -10,6 +10,14 @@ The launcher follows Windows animation preferences on first use. **Play cinemati
 
 ## Build and test
 
+### Controller settings
+
+Open **Settings → Controller settings** to see the active source. On first Play with no account bindings, the launcher reads FFXI's Windows settings, then looks for missing values in an existing Ashita boot profile and migrated launcher settings. It never writes to the Windows registry for controller setup. Without a saved layout, VanaCore uses its defaults.
+
+* **Import from FFXI** scans again, including Ashita. Review the source, XInput or DirectInput button assignments, vibration and background input. Leave **Disable controller detection** off to play with a controller. Use **Restore defaults** to remove a stale device selection and return to the XInput layout.
+* **Save settings** queues edits for the next Play. Closing without saving discards controller edits. Once applied, later in-game changes take priority. Stick axes, the extended map and device selection are preserved when editing individual buttons.
+* For an offline check run `dotnet run --project checks -c Release -- --controller-checks`. On Windows, compare a fresh account against FFXI Pad Config, test Confirm and Cancel with an attached controller, then change a setting in `/vana` and relaunch. Check a second account independently.
+
 ### FFXI setup
 
 Choose **Set up**, select the game region, review the linked agreement and choose **Agree & install**. The launcher verifies and extracts the download, checks the Square Enix setup publisher, and installs missing PlayOnline Viewer and FFXI components in that order. Windows may request approval for extraction and each MSI. Quiet setup uses Windows Installer with no automatic restart and requests a writable game location under the player's Local AppData. Choose **Use the Square Enix wizard** to see bundled license screens and choose folders. Unknown package layouts use the wizard. After a restart or cancellation, open setup again. Verified downloads are reusable.

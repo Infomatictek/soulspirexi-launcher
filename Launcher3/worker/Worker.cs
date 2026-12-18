@@ -169,7 +169,16 @@ internal static class Worker
             foreach (var path in new[] { edits.ModernClientPath, edits.FfxiPath })
                 if (path.Length > 0 && (!Path.IsPathFullyQualified(path) || path.StartsWith(@"\\") || path.Any(char.IsControl)))
                     throw new InvalidDataException("Choose an absolute local folder.");
-            if (edits.Username != s.Username) s.EncryptedPasswordBase64 = "";
+            if (edits.Username != s.Username)
+            {
+                s.EncryptedPasswordBase64 = "";
+                if (s.Username.Length > 0) s.PendingController = null;
+            }
+            if (edits.PendingController is { } controller)
+            {
+                s.PendingController = Controller.Validate(controller);
+                s.GamepadDisableEnumeration = controller.DisableDetection;
+            }
             s.Username = edits.Username;
             s.RememberPassword = edits.RememberPassword;
             s.FfxiPath = edits.FfxiPath;
@@ -182,7 +191,6 @@ internal static class Worker
             s.MenuHeight = edits.MenuHeight;
             s.Language = edits.Language;
             s.ModernClientUseD3D11Fallback = edits.ModernClientUseD3D11Fallback;
-            s.GamepadDisableEnumeration = edits.GamepadDisableEnumeration;
             s.HardwareMouse = edits.HardwareMouse;
             s.AutoCloseOnLaunch = edits.AutoCloseOnLaunch;
             if (r.Options.TryGetProperty("production", out var production) && production.GetBoolean())
@@ -191,20 +199,24 @@ internal static class Worker
                 s.UseCustomServer = false;
             }
         }
-        if (r.Action == "save" || useRetail || saveAccount)
+        void SaveProfile(string? password)
         {
             var temp = Directory.CreateTempSubdirectory("Soulspire-Profile-");
             try
             {
                 var staged = new SettingsService(Root, temp.FullName);
-                staged.Save(s, r.Action == "save" ? r.Password : null);
+                staged.Save(s, password);
                 var local = store.SettingsPath + "." + Guid.NewGuid().ToString("N");
                 File.Copy(staged.SettingsPath, local);
                 File.Move(local, store.SettingsPath, true);
             }
             finally { temp.Delete(true); }
         }
+        if (r.Action == "save" || useRetail || saveAccount) SaveProfile(r.Action == "save" ? r.Password : null);
         var profile = ModernClientConfigGenerator.ResolveProfileDirectory(s.ModernClientPath, ModernNative);
+        if (r.Action == "load" && r.Options.ValueKind == JsonValueKind.Object &&
+            r.Options.TryGetProperty("controller", out var preview) && preview.GetBoolean())
+            return Controller.Preview(profile, s);
         var fallback = new LauncherManifest();
         var diag = new FfxiInstallDetector().Inspect(s, fallback);
         if (string.IsNullOrWhiteSpace(s.FfxiPath)) s.FfxiPath = diag.DetectedFfxiPath ?? "";
@@ -226,7 +238,6 @@ internal static class Worker
                 s.WindowMode,
                 s.ModernClientUseD3D11Fallback,
                 s.Language,
-                s.GamepadDisableEnumeration,
                 s.HardwareMouse,
                 s.AutoCloseOnLaunch,
                 s.UpdateChannel,
@@ -286,6 +297,11 @@ internal static class Worker
         compatibility.VerifyIdentity(profile);
         Send(new { progress = "Ready to play" });
         var ini = NativeConfig.Write(profile, s, plan.BootServerHost, diag.DetectedPolPath);
+        if (s.PendingController != null)
+        {
+            s.PendingController = null;
+            SaveProfile(null);
+        }
         var protectedPassword = string.IsNullOrEmpty(r.Password)
             ? (s.RememberPassword ? s.EncryptedPasswordBase64 : "")
             : Convert.ToBase64String(ProtectedData.Protect(Encoding.UTF8.GetBytes(r.Password), null, DataProtectionScope.CurrentUser));
