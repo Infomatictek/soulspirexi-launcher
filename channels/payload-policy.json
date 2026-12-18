@@ -733,6 +733,18 @@
       "category": "soul_identity",
       "promoteToBaseOnStableRelease": true,
       "reason": "Shadowseal presentation for Ninja Support in Testing."
+    },
+    "addons/vanacore/soulspire_core/core/soulhud_bridge.lua": {
+      "kind": "stable_freeze_shadow",
+      "category": "soul_progression",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Read optional per-soul progression from the private HUD in Soul Sanctum."
+    },
+    "addons/vanacore/soulspire_core/modules/character.lua": {
+      "kind": "stable_freeze_shadow",
+      "category": "soul_progression",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Read optional per-soul progression from the private HUD in Soul Sanctum."
     }
   }
 }
