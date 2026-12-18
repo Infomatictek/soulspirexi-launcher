@@ -157,32 +157,50 @@ internal static class Worker
             s.FfxiPath = found.GamePath;
             s.Language = region;
         }
-        if (r.Action == "save")
+        bool previewController = r.Action == "load" && r.Options.ValueKind == JsonValueKind.Object &&
+            r.Options.TryGetProperty("controller", out var preview) && preview.GetBoolean();
+        if (r.Action == "save" || previewController)
         {
             var edits = r.Options.Deserialize<LauncherSettings>(Json)!;
             if (string.IsNullOrWhiteSpace(edits.ModernClientPath) || edits.Username.Any(char.IsControl) || edits.Username.Contains('"') || edits.Username.Length > 64 ||
-                edits.Language is not ("US" or "EU" or "JP") || !Enum.IsDefined(edits.WindowMode) ||
+                edits.Language is not ("US" or "EU" or "JP"))
+                throw new InvalidDataException("Check the account, region and VanaCore folder.");
+            if (!previewController && (!Enum.IsDefined(edits.WindowMode) ||
                 edits.UpdateChannel is not (UpdateChannel.Testing or UpdateChannel.Stable) ||
                 edits.WindowWidth is < 640 or > 16384 || edits.WindowHeight is < 480 or > 16384 ||
-                edits.MenuWidth is < 640 or > 16384 || edits.MenuHeight is < 480 or > 16384)
+                edits.MenuWidth is < 640 or > 16384 || edits.MenuHeight is < 480 or > 16384))
                 throw new InvalidDataException("Check account, display and channel values.");
             foreach (var path in new[] { edits.ModernClientPath, edits.FfxiPath })
                 if (path.Length > 0 && (!Path.IsPathFullyQualified(path) || path.StartsWith(@"\\") || path.Any(char.IsControl)))
                     throw new InvalidDataException("Choose an absolute local folder.");
-            if (edits.Username != s.Username) s.EncryptedPasswordBase64 = "";
+            if (edits.Username != s.Username)
+            {
+                s.EncryptedPasswordBase64 = "";
+                if (s.Username.Length > 0)
+                {
+                    s.PendingController = null;
+                    s.GamepadDisableEnumeration = false;
+                }
+            }
             s.Username = edits.Username;
-            s.RememberPassword = edits.RememberPassword;
             s.FfxiPath = edits.FfxiPath;
             s.ModernClientPath = edits.ModernClientPath;
+            s.Language = edits.Language;
+            if (previewController)
+                return Controller.Preview(ModernClientConfigGenerator.ResolveProfileDirectory(s.ModernClientPath, ModernNative), s);
+            if (edits.PendingController is { } controller)
+            {
+                s.PendingController = Controller.Validate(controller);
+                s.GamepadDisableEnumeration = false;
+            }
+            s.RememberPassword = edits.RememberPassword;
             s.UpdateChannel = edits.UpdateChannel;
             s.WindowMode = edits.WindowMode;
             s.WindowWidth = edits.WindowWidth;
             s.WindowHeight = edits.WindowHeight;
             s.MenuWidth = edits.MenuWidth;
             s.MenuHeight = edits.MenuHeight;
-            s.Language = edits.Language;
             s.ModernClientUseD3D11Fallback = edits.ModernClientUseD3D11Fallback;
-            s.GamepadDisableEnumeration = edits.GamepadDisableEnumeration;
             s.HardwareMouse = edits.HardwareMouse;
             s.AutoCloseOnLaunch = edits.AutoCloseOnLaunch;
             if (r.Options.TryGetProperty("production", out var production) && production.GetBoolean())
@@ -191,19 +209,20 @@ internal static class Worker
                 s.UseCustomServer = false;
             }
         }
-        if (r.Action == "save" || useRetail || saveAccount)
+        void SaveProfile(string? password)
         {
             var temp = Directory.CreateTempSubdirectory("Soulspire-Profile-");
             try
             {
                 var staged = new SettingsService(Root, temp.FullName);
-                staged.Save(s, r.Action == "save" ? r.Password : null);
+                staged.Save(s, password);
                 var local = store.SettingsPath + "." + Guid.NewGuid().ToString("N");
                 File.Copy(staged.SettingsPath, local);
                 File.Move(local, store.SettingsPath, true);
             }
             finally { temp.Delete(true); }
         }
+        if (r.Action == "save" || useRetail || saveAccount) SaveProfile(r.Action == "save" ? r.Password : null);
         var profile = ModernClientConfigGenerator.ResolveProfileDirectory(s.ModernClientPath, ModernNative);
         var fallback = new LauncherManifest();
         var diag = new FfxiInstallDetector().Inspect(s, fallback);
@@ -226,7 +245,6 @@ internal static class Worker
                 s.WindowMode,
                 s.ModernClientUseD3D11Fallback,
                 s.Language,
-                s.GamepadDisableEnumeration,
                 s.HardwareMouse,
                 s.AutoCloseOnLaunch,
                 s.UpdateChannel,
@@ -237,11 +255,11 @@ internal static class Worker
         var updater = new LauncherSelfUpdateService();
         if (r.Action == "rollback")
             return new { exit = updater.LaunchRollbackAndPrepareRestart(launcher, r.Parent) };
-        if (r.Action is "startup" or "update")
+        if (r.Action is "startup" or "play-update" or "update")
         {
-            bool automatic = r.Action == "startup";
+            bool automatic = r.Action != "update";
             if (automatic && r.Options.TryGetProperty("skip", out var skip) && skip.GetBoolean())
-                return new { message = "" };
+                return new { message = r.Action == "startup" ? "" : "Update failed earlier. Retry in Settings." };
             return await StartupUpdate.Run(updater, s.UpdateChannel, launcher, r.Parent, automatic);
         }
         if (s.UpdateChannel != UpdateChannel.Testing)
@@ -286,6 +304,11 @@ internal static class Worker
         compatibility.VerifyIdentity(profile);
         Send(new { progress = "Ready to play" });
         var ini = NativeConfig.Write(profile, s, plan.BootServerHost, diag.DetectedPolPath);
+        if (s.PendingController != null)
+        {
+            s.PendingController = null;
+            SaveProfile(null);
+        }
         var protectedPassword = string.IsNullOrEmpty(r.Password)
             ? (s.RememberPassword ? s.EncryptedPasswordBase64 : "")
             : Convert.ToBase64String(ProtectedData.Protect(Encoding.UTF8.GetBytes(r.Password), null, DataProtectionScope.CurrentUser));

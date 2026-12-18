@@ -18,17 +18,46 @@ internal static class NativeConfig
         try
         {
             if (old.Length > 0) File.WriteAllText(Path.Combine(scratch.FullName, name), old);
-            new ModernClientConfigGenerator().WriteAllConfigs(scratch.FullName, settings, ClientEngineMode.ModernNative, host, pol, settings.FfxiPath);
+            var pending = settings.PendingController;
+            var pad = Controller.Resolve(settings, old, forWrite: true);
+            new ModernClientConfigGenerator().WriteAllConfigs(scratch.FullName, settings, ClientEngineMode.ModernNative,
+                host, pol, settings.FfxiPath, pad);
             var generated = File.ReadAllText(Path.Combine(scratch.FullName, name));
             var sections = SettingsImportService.ParseIni(generated);
+            // The shared 2.x generator fills missing fields from legacy settings.
+            // Keep only values selected by this account's controller resolver.
+            if (pad.PadMode == null) sections["ffxi"].Remove("gamepad.mode");
+            if (pad.PadSin == null) sections["ffxi"].Remove("gamepad.buttons");
+            if (pad.PadGuid == null) sections["ffxi"].Remove("gamepad.guid");
+            if (pad.PadExSin == null) sections["ffxi"].Remove("gamepad.buttons_ex");
+            // Detection belongs to the account INI once it exists. The 2.x flag only seeds a new account.
+            if (sections.TryGetValue("input", out var input)) input.Remove("gamepad.disableenumeration");
+            if (pending?.DisableDetection ?? (old.Length == 0 && settings.GamepadDisableEnumeration))
+            {
+                if (input == null) sections["input"] = input = new(StringComparer.OrdinalIgnoreCase);
+                input["gamepad.disableenumeration"] = "1";
+            }
             var extra = SettingsImportService.ParseIni(old);
+            if (pending != null && extra.TryGetValue("gamepads", out var devices))
+            {
+                var prefix = Controller.DevicePrefix(pending.Guid);
+                foreach (var field in new[] { "mode", "buttons", "buttons_ex" }) devices.Remove(prefix + field);
+            }
             foreach (var (section, pairs) in extra)
             {
                 if (section.ToLowerInvariant() is "pivot.order" or "server" or "addons" or "login") continue;
                 if (!sections.TryGetValue(section, out var values)) sections[section] = values = new(StringComparer.OrdinalIgnoreCase);
                 foreach (var (key, value) in pairs)
                 {
-                    if (key.ToLowerInvariant() is "password" or "bootloader" or "retail" or "gamepad.disableenumeration") continue;
+                    if (key.ToLowerInvariant() is "password" or "bootloader" or "retail") continue;
+                    if (pending != null)
+                    {
+                        var k = key.ToLowerInvariant();
+                        if (section.Equals("input", StringComparison.OrdinalIgnoreCase) && k is "gamepad.disable" or "gamepad.disableenumeration") continue;
+                        if (section.Equals("ffxi", StringComparison.OrdinalIgnoreCase) && k is "gamepad.guid" or "gamepad.buttons_ex") continue;
+                        if (section.Equals("ffxi.registry", StringComparison.OrdinalIgnoreCase) &&
+                            k is "padmode000" or "padsin000" or "padexsin000" or "padguid000") continue;
+                    }
                     values.TryAdd(key, value);
                 }
             }
@@ -39,7 +68,7 @@ internal static class NativeConfig
                 foreach (var (key, value) in pairs) merged.AppendLine($"{key}={value}");
                 merged.AppendLine();
             }
-            var commands = File.ReadAllText(Path.Combine(scratch.FullName, "scripts", "boot.txt")) +
+            var commands = File.ReadAllText(Path.Combine(scratch.FullName, ModernClientConfigGenerator.BootScriptRelativePath)) +
                 VanaStoreBundle.RetainedLoads(profile, script.Split('\n').Select(l => l.TrimEnd('\r')));
             Replace(ini, merged.ToString());
             Replace(boot, commands);

@@ -2,6 +2,8 @@ using System.IO;
 
 namespace SoulspireLauncher.Models;
 
+public sealed record ControllerLayout(string Mode, string Buttons, string? Extended, string? Guid, bool DisableDetection);
+
 public enum ClientEngineMode
 {
     Classic = 0,
@@ -210,6 +212,7 @@ public sealed class LauncherSettings
     public bool KeyboardBlockBindsDuringInput { get; set; } = true;
     public bool KeyboardWindowsKeyEnabled { get; set; }
 
+    public ControllerLayout? PendingController { get; set; }
     public bool GamepadAllowBackground { get; set; } = true;
     public bool GamepadDisableEnumeration { get; set; }
     public bool UseCustomGamepadConfig { get; set; }

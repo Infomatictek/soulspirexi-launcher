@@ -481,3 +481,14 @@ article p {
     font-size: 14px;
   }
 }
+#controller {
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+#controller summary { color: var(--gold); cursor: pointer; }
+#controller p { font-size: 14px; color: var(--soft); overflow-wrap: anywhere; }
+#controller .row { flex-wrap: wrap; }
+#controller .grid { grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); }
+#controller #pad-warning { color: var(--gold); }
+#pad-buttons { margin-top: 12px; }

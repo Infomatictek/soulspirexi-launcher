@@ -220,7 +220,7 @@ public sealed class SettingsImportService
     /// Non-destructively reads the player's existing FFXI gamepad settings (padmode000, padsin000,
     /// padexsin000, padguid000) without mutating any Windows registry key or resetting user settings.
     /// </summary>
-    public FfxiGamepadConfig ReadBestExistingGamepadConfig(LauncherSettings settings)
+    public FfxiGamepadConfig ReadBestExistingGamepadConfig(LauncherSettings settings, bool includeSaved = true)
     {
         string? padMode = null;
         string? padSin = null;
@@ -258,7 +258,7 @@ public sealed class SettingsImportService
         }
 
         // 1. Real Windows Registry: UAC VirtualStore first, then HKLM WOW6432Node, then HKLM 64-bit (read-only).
-        foreach (var (keyPath, region) in FfxiVirtualStoreRegistryKeys)
+        foreach (var (keyPath, region) in FfxiVirtualStoreRegistryKeys.OrderByDescending(k => k.Region == settings.Language))
         {
             if (TryReadRegistryDict(RegistryHive.CurrentUser, RegistryView.Default, keyPath, out var dict))
             {
@@ -269,7 +269,7 @@ public sealed class SettingsImportService
         foreach (var view in new[] { RegistryView.Registry32, RegistryView.Registry64 })
         {
             var viewLabel = view == RegistryView.Registry32 ? "HKLM WOW6432Node" : "HKLM 64-bit";
-            foreach (var (keyPath, region) in FfxiConfigRegistryKeys)
+            foreach (var (keyPath, region) in FfxiConfigRegistryKeys.OrderByDescending(k => k.Region == settings.Language))
             {
                 if (TryReadRegistryDict(RegistryHive.LocalMachine, view, keyPath, out var dict))
                 {
@@ -302,7 +302,7 @@ public sealed class SettingsImportService
         if (!string.IsNullOrWhiteSpace(settings.PadSin)) settingsDict["padsin000"] = settings.PadSin;
         if (!string.IsNullOrWhiteSpace(settings.PadExSin)) settingsDict["padexsin000"] = settings.PadExSin;
         if (!string.IsNullOrWhiteSpace(settings.PadGuid)) settingsDict["padguid000"] = settings.PadGuid;
-        if (settingsDict.Count > 0)
+        if (includeSaved && settingsDict.Count > 0)
         {
             MergeFromDict(settingsDict, "LauncherSettings");
         }

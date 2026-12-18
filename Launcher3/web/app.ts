@@ -96,6 +96,7 @@ const call = __TAURI__.core.invoke;
 let active = "Default",
   paused = false,
   busy = false,
+  restarting = false,
   news = false,
   retry: () => void;
 let stories: Announcement[] = [],
@@ -137,6 +138,7 @@ async function task(
 ) {
   if (busy) return;
   busy = true;
+  $("message").title = "";
   text("message", label);
   $("retry").hidden = true;
   paused = false;
@@ -158,8 +160,10 @@ async function task(
     retry = () => task(label, work, transfer);
     $("retry").hidden = false;
   } finally {
-    busy = false;
-    controls.forEach((n) => (n.disabled = false));
+    if (!restarting) {
+      busy = false;
+      controls.forEach((n) => (n.disabled = false));
+    }
     $("sync").hidden = $("verify").hidden = false;
     progressBar.hidden = $("pause").hidden = true;
   }
@@ -174,7 +178,7 @@ async function refresh() {
     const data = await request<Data>("refresh");
     text("status", data.summaryText);
     $("refresh").classList.toggle("online", data.isOnline);
-    text("version", "Preview 8 · " + data.manifestVersion);
+    text("version", "Preview 9 · " + data.manifestVersion);
     patch = [
       {
         date: "VANACORE  /  " + data.tag,
@@ -208,7 +212,7 @@ async function load(save?: Record<string, unknown>, initial = false) {
   $("prod").hidden = !model.serverTarget;
   $<HTMLInputElement>("prod").querySelector("input")!.checked = false;
   $("rollback").hidden = !model.rollback;
-  text("version", model.updateChannel ? "Testing · Preview 8" : "Stable · Preview 8");
+  text("version", model.updateChannel ? "Testing · Preview 9" : "Stable · Preview 9");
   needsGame = !model.gameInstalled;
   retailManaged = !!model.retailManaged;
   text("play", needsGame ? "SET UP" : "PLAY");
@@ -228,8 +232,23 @@ $("signup").onclick = async () => {
   try { await request("retail", {operation:"signup",region:field("language")}); }
   catch (e) { text("login-status", String(e)); }
 };
-function launchGame() {
+async function launchGame() {
   if (needsGame) { clientButton("open").click(); return; }
+  if (busy) return;
+  await task("Checking for launcher updates…", async () => {
+    progressBar.hidden = false;
+    progressBar.removeAttribute("value");
+    try {
+      const result = await request<{ exit?: boolean; message: string }>("play-update");
+      restarting = !!result.exit;
+      text("message", result.message || "Launcher is up to date.");
+    } catch (e) {
+      // A failed discovery must not block the existing signed game checks.
+      text("message", "Launcher update skipped. Retry in Settings.");
+      $("message").title = String(e);
+    }
+  });
+  if (restarting) return;
   if (!account || (!remembered && !password)) {
     loginName.value = account;
     loginName.readOnly = !!account;
@@ -270,11 +289,12 @@ function operation(action: string, login?: string) {
         text("message", warning);
         $("version").title = versionText(versions);
       }
-      const r = await request<{ message: string }>(
+      const r = await request<{ message: string; exit?: boolean }>(
         action,
         {},
         action === "play" ? password : "",
       );
+      restarting = !!r.exit;
       if (action === "play") password = "";
       text("message", r.message);
       if (action === "sync") text("sync", "Sync / Repair");
@@ -491,7 +511,7 @@ clientButton("recover").onclick = async () => {
 clientButton("profile").onclick = () => {
   (config.elements.namedItem("ffxiPath") as HTMLInputElement).value = gamePath.value;
   retail.close();
-  dialog("sheet").showModal();
+  openSettings();
   (config.elements.namedItem("ffxiPath") as HTMLInputElement).focus();
 };
 $("news").onclick = () => {
@@ -503,7 +523,135 @@ $("patch").onclick = () => {
   render();
 };
 $("read").onclick = () => dialog("details").showModal();
-$("settings").onclick = () => dialog("sheet").showModal();
+type Layout = {
+  mode: string;
+  buttons: string;
+  extended: string | null;
+  guid: string | null;
+  disableDetection: boolean;
+};
+type ControllerPreview = {
+  layout: Layout;
+  defaults: Layout;
+  source: string;
+  detected: Layout | null;
+  importSource: string;
+};
+let controller: ControllerPreview | undefined;
+let draft: Layout | undefined;
+let padSession = 0;
+const padImport = $<HTMLButtonElement>("pad-import");
+const flags = ["Enable controller", "Vibration", "Sliders", "Hat switches",
+  "Allow background input", "XInput", "Disable controller detection"];
+// FFXI padsin000 indices. Preserve stick axes, directional pairs and reserved slots.
+const assignments: [number, string][] = [
+  [7, "Confirm"], [5, "Cancel"], [6, "Main menu"], [8, "Active window"],
+  [0, "Auto-run"], [4, "Heal / lock target"], [1, "Ctrl macros"], [3, "Alt macros"],
+  [2, "Change view"], [9, "Show / hide interface"], [10, "Stick controls menu"],
+  [11, "Stick controls camera"], [12, "Logout window"], [25, "Screenshot"],
+];
+const xButtons = ["B", "X", "Y", "A", "D-pad right", "D-pad left", "D-pad up", "D-pad down",
+  "LB", "LT", "Left stick click", "RB", "RT", "Right stick click", "Start", "Back"];
+
+function renderPad(layout: Layout, source: string) {
+  text("pad-source", source);
+  const mode = layout.mode.split(",").map(Number);
+  const buttons = layout.buttons.split(",").map(Number);
+  function warn() {
+    text("pad-warning", layout.disableDetection ? "Detection is off. No controller will work." :
+      !mode[0] ? "Controller input is off." : "");
+  }
+  warn();
+  $("pad-flags").replaceChildren(...flags.map((name, i) => {
+    const label = document.createElement("label");
+    const box = document.createElement("input");
+    box.type = "checkbox";
+    box.checked = i === 6 ? layout.disableDetection : !!mode[i];
+    box.onchange = () => {
+      if (i === 6) layout.disableDetection = box.checked;
+      else mode[i] = Number(box.checked);
+      layout.mode = mode.join(",");
+      draft = layout;
+      if (i === 5) renderButtons();
+      warn();
+    };
+    label.append(box, " " + name);
+    return label;
+  }));
+  function renderButtons() {
+    $("pad-buttons").replaceChildren(...assignments.map(([index, name]) => {
+      const label = document.createElement("label");
+      const select = document.createElement("select");
+      select.add(new Option("Unassigned", "-1"));
+      const choices = mode[5] ? xButtons : Array.from({length: 128}, (_, n) => "Button " + (n + 1));
+      choices.forEach((button, n) => select.add(new Option(button, String(n))));
+      const value = buttons[index];
+      if (value < -1 || value >= choices.length) select.add(new Option("Custom " + value, String(value)));
+      select.value = String(value);
+      select.onchange = () => {
+        buttons[index] = Number(select.value);
+        layout.buttons = buttons.join(",");
+        draft = layout;
+      };
+      label.append(name, select);
+      return label;
+    }));
+  }
+  renderButtons();
+}
+
+const padPanel = $<HTMLDetailsElement>("controller");
+const padReset = $<HTMLButtonElement>("pad-reset");
+const padFields = ["username", "modernClientPath", "language", "ffxiPath"];
+function scanning(active: boolean) {
+  padImport.disabled = active;
+  padReset.disabled = active || !controller;
+  $("pad-flags").inert = $("pad-buttons").inert = active;
+  for (const id of ["update", "rollback"]) $<HTMLButtonElement>(id).disabled = active;
+}
+async function scanController(importing: boolean) {
+  const session = padSession;
+  scanning(true);
+  text("pad-source", "Checking controller settings…");
+  try {
+    const context = Object.fromEntries(padFields.map(key => [key, field(key).trim()]));
+    const preview = await request<ControllerPreview>("load", { controller: true, ...context });
+    if (session !== padSession) return;
+    controller = preview;
+    if (!importing) renderPad({ ...preview.layout }, preview.source);
+    else if (preview.detected) renderPad(draft = preview.detected, "Imported from " + preview.importSource);
+    else {
+      if (!$("pad-flags").childElementCount) renderPad({ ...preview.layout }, preview.source);
+      text("pad-source", "No usable FFXI or Ashita controller settings found. Your layout is unchanged.");
+    }
+  } catch (e) {
+    if (session === padSession) text("pad-source", String(e));
+  } finally {
+    if (session === padSession) scanning(false);
+  }
+}
+padPanel.ontoggle = () => {
+  if (padPanel.open && !controller && !padImport.disabled) scanController(false);
+};
+padImport.onclick = () => scanController(true);
+padReset.onclick = () => {
+  if (controller) renderPad(draft = { ...controller.defaults }, "VanaCore defaults");
+};
+function resetControllerPanel() {
+  padSession++;
+  controller = draft = undefined;
+  padPanel.open = false;
+  scanning(false);
+  for (const id of ["pad-source", "pad-warning", "pad-buttons", "pad-flags"]) $(id).replaceChildren();
+}
+for (const key of padFields) {
+  (config.elements.namedItem(key) as HTMLInputElement).oninput = resetControllerPanel;
+}
+function openSettings() {
+  resetControllerPanel();
+  dialog("sheet").showModal();
+}
+$("settings").onclick = openSettings;
 $("add").onclick = () => dialog("prompt").showModal();
 $("refresh").onclick = () =>
   task("Refreshing…", async () => {
@@ -539,6 +687,7 @@ document
   .forEach((btn) => (btn.onclick = () => btn.closest("dialog")!.close()));
 config.onsubmit = (e) => {
   e.preventDefault();
+  if (padImport.disabled) return;
   const data: Record<string, unknown> = {};
   for (const el of config.querySelectorAll<HTMLInputElement>(
     "input[name],select[name]",
@@ -550,10 +699,12 @@ config.onsubmit = (e) => {
           ? Number(el.value)
           : el.value.trim();
   }
+  if (draft) data.pendingController = draft;
   dialog("sheet").close("save");
   task("Saving settings…", () => load(data));
 };
 dialog("sheet").onclose = () => {
+  resetControllerPanel();
   if (dialog("sheet").returnValue !== "save") secret.value = "";
   dialog("sheet").returnValue = "";
 };
@@ -617,7 +768,7 @@ task("Opening profile…", async () => {
     try {
       const result = await request<{ exit?: boolean; message: string }>("startup");
       text("message", result.message || ready);
-      if (result.exit) return;
+      if (result.exit) { restarting = true; return; }
     } catch (e) {
       text("message", "Launcher update skipped. Retry in Settings.");
       $("message").title = String(e);

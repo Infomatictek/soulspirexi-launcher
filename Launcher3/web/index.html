@@ -72,7 +72,7 @@
       </section>
       <div id="launch">
         <button id="play">PLAY</button
-        ><small id="version">Preview 8</small>
+        ><small id="version">Preview 9</small>
       </div>
     </footer>
     <dialog id="retail" aria-labelledby="retail-title">
@@ -218,10 +218,6 @@
             Direct3D 11 fallback</label
           >
           <label
-            ><input type="checkbox" name="gamepadDisableEnumeration" /> Disable
-            gamepad detection</label
-          >
-          <label
             ><input type="checkbox" name="autoCloseOnLaunch" /> Close after
             Play</label
           >
@@ -237,6 +233,23 @@
             Production</label
           >
         </div>
+        <details id="controller">
+          <summary>Controller settings</summary>
+          <p id="pad-source" role="status"></p>
+          <div class="row">
+            <button type="button" id="pad-import">Import from FFXI</button>
+            <button type="button" id="pad-reset">Restore defaults</button>
+          </div>
+          <p>New accounts automatically use FFXI or Ashita settings when available.
+            Save changes to apply them on your next Play.</p>
+          <div class="grid" id="pad-flags"></div>
+          <p id="pad-warning" role="status"></p>
+          <details>
+            <summary>Button assignments</summary>
+            <p>Changing input type keeps the same button numbers. Check your assignments after switching.</p>
+            <div class="grid" id="pad-buttons"></div>
+          </details>
+        </details>
         <div class="row actions">
           <button id="update" type="button">Update launcher</button
           ><button id="rollback" type="button">Roll back</button

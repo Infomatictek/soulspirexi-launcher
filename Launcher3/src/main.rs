@@ -130,7 +130,7 @@ fn execute(
         .map_err(|_| "Another operation is running")?;
     if !matches!(
         action.as_str(),
-        "load" | "save" | "refresh" | "sync" | "play" | "verify" | "rollback" | "update" | "retail" | "startup"
+        "load" | "save" | "refresh" | "sync" | "play" | "verify" | "rollback" | "update" | "retail" | "startup" | "play-update"
     ) {
         return Err("Unknown command".into());
     }
@@ -158,8 +158,8 @@ fn execute(
         .map_err(io)?;
     drop(file);
     let mut input = child.stdin.take().unwrap();
-    let options = if action == "startup" {
-        json!({"skip": skip_startup_update(env::args().skip(1))})
+    let options = if matches!(action.as_str(), "startup" | "play-update") {
+        json!({"skip": skip_automatic_update(&action, env::args().skip(1))})
     } else {
         options
     };
@@ -218,8 +218,11 @@ async fn run(
         .map_err(|e| e.to_string())?
 }
 
-fn skip_startup_update(args: impl Iterator<Item = String>) -> bool {
-    args.into_iter().any(|arg| matches!(arg.as_str(), "--just-updated" | "--rolled-back" | "--update-failed"))
+fn skip_automatic_update(action: &str, mut args: impl Iterator<Item = String>) -> bool {
+    args.any(|arg| {
+        arg == "--update-failed"
+            || (action == "startup" && matches!(arg.as_str(), "--just-updated" | "--rolled-back"))
+    })
 }
 
 #[tauri::command]
@@ -253,9 +256,14 @@ mod tests {
     #[test]
     fn no_update_loop_on_restart() {
         for flag in ["--just-updated", "--rolled-back", "--update-failed"] {
-            assert!(skip_startup_update([flag.to_string()].into_iter()));
+            assert!(skip_automatic_update("startup", [flag.to_string()].into_iter()));
+            assert_eq!(
+                skip_automatic_update("play-update", [flag.to_string()].into_iter()),
+                flag == "--update-failed"
+            );
         }
-        assert!(!skip_startup_update(std::iter::empty()));
+        assert!(!skip_automatic_update("startup", std::iter::empty()));
+        assert!(!skip_automatic_update("play-update", std::iter::empty()));
     }
     #[test]
     fn isolated_profile_names() {
