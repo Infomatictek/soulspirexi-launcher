@@ -22,10 +22,10 @@ class WhiteMageContent(unittest.TestCase):
         catalog = {(r["soulId"], r["kind"], r["actionId"]): r for r in entries
                    if r["soulId"] in SOULS.values() and "actionId" in r}
         actions = list(table("soul_actions.tsv"))
-        self.assertEqual(len(actions), 78)
+        self.assertEqual(len(actions), 86)
         self.assertEqual(set(catalog), set(dict(actions)))
         visible = dict(table("visibility.tsv"))
-        self.assertEqual(len(visible), 32)
+        self.assertEqual(len(visible), 40)
         for key, label in actions:
             row = catalog[key]
             self.assertEqual(label, [row["name"], row["description"]])

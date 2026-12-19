@@ -1,0 +1,70 @@
+-- Native menu selection uses the ID. English macros and the local battle log
+-- still pass through the retail name parser, including its formatting bytes.
+local M = {}
+local ok, resources = pcall(require, 'windower.res.weapon_skills')
+local WS = 3
+
+local function active()
+    local api = vana.soulspire
+    local who = api.enabled() and api.identity()
+    return who and who.known and who.job == 3 and (who.branch == 1 or who.branch == 2)
+end
+
+local function resolve(name, outgoing)
+    local api = vana.soulspire
+    for id = 160, 183 do
+        local retail = resources[id]
+        if retail and (outgoing or retail.en == name) then
+            local row = api.lookup_action(WS, id)
+            if row and (not outgoing or row.name:lower() == name:lower()) and api.decide_visibility(WS, id) == 'show' then
+                return outgoing and retail.en or row.name
+            end
+        end
+    end
+end
+
+function M.outgoing(e)
+    if e.blocked or type(e.message_modified) ~= 'string' then return end
+    local prefix, verb, args = e.message_modified:match('^(%s*/(%a+)%s+)(.+)$')
+    if not verb or (verb:lower() ~= 'ws' and verb:lower() ~= 'weaponskill') or not active() then return end
+    local name, tail = args:match('^"([^"]+)"(.*)$')
+    if not name then name, tail = args:match('^([^%s"]+)(.*)$') end
+    if not name or (tail ~= '' and not tail:match('^%s')) then return end
+    local original = resolve(name, true)
+    if original then e.message_modified = prefix .. '"' .. original .. '"' .. tail end
+end
+
+function M.incoming(e)
+    local line = e.message_modified
+    local mode = (e.mode or 0) % 256
+    if e.blocked or e.injected or type(line) ~= 'string' or mode < 16 or mode >= 200 then return end
+    local plain = line:gsub('[\030\031\127].', '')
+    local actor, verb, body = plain:match('^(%a+%d*) (%a+) (.+)$')
+    if not ({uses=true,use=true,readies=true,ready=true})[verb] or not active() then return end
+    local id = vana.game.self()
+    local me = id and id ~= 0 and vana.game.entity_by_id(id)
+    if not me or (actor ~= me.name and actor ~= 'You') then return end
+    local field = body:match('^[^.,!\r\n]*')
+    local name = field:match('^(.-) on ') or field
+    local label = resolve(name, false)
+    if not label then return end
+    local pos, left = 1, #actor + #verb + 2
+    while pos <= #line do
+        local b = line:byte(pos)
+        if b == 30 or b == 31 or b == 127 then pos = pos + 2
+        elseif left == 0 then break
+        else left, pos = left - 1, pos + 1 end
+    end
+    if line:sub(pos, pos+#name-1) == name then
+        e.message_modified = line:sub(1,pos-1) .. label .. line:sub(pos+#name)
+    end
+end
+
+function M.register()
+    local api = vana.soulspire
+    if not ok or not api or not api.enabled or not api.identity or not api.lookup_action or
+        not api.decide_visibility or not vana.game or not vana.game.self or not vana.game.entity_by_id then return end
+    vana.events.on('text_out', M.outgoing)
+    vana.events.on('text_in', M.incoming)
+end
+return M

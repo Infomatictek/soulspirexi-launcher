@@ -308,3 +308,19 @@ bishop	spell	109	Vigil Ward	Club and shield required. Spend 40 MP to shield one 
 bishop	spell	113	Chapel Ward	Club and shield required. Spend 30 MP to shield party members within 16 yalms of you for up to 20 seconds.
 bishop	ability	757	Afflatus Solace	Back-line wards and automatic divine damage. Shared ten-minute recast. Requires no enmity.
 bishop	ability	758	Afflatus Misery	Mirrored wards, club strikes and Battle-Hardened Soul. Shared ten-minute recast. Requires no enmity.
+bishop	weaponskill	160	Chime	Strike and ward the ally under attack. Extra TP strengthens the ward.
+bishop	weaponskill	161	Vespers	Strike and heal the ally with the lowest HP%. Extra TP improves healing.
+bishop	weaponskill	162	Rebuke	Weaken the next hit this foe deals. Extra TP reduces more damage.
+bishop	weaponskill	165	Keystone	Mend your most depleted ward. Extra TP restores more capacity.
+bishop	weaponskill	166	White Ash	Cleanse a warded ally and mend their ward. TP boosts repair.
+bishop	weaponskill	167	Matins	Your next ward is instant and free. Extra TP extends the ready window.
+bishop	weaponskill	168	Reliquary	Deal bonus damage for hits your wards absorbed. Extra TP boosts damage.
+bishop	weaponskill	169	High Mass	Ward the ally under attack. If it breaks, heal them. TP boosts both.
+zealot	weaponskill	176	Lux Bolt	Fire a strong shot. Empower adds damage for MP. TP boosts damage.
+zealot	weaponskill	177	Tithe Shot	Turn damage dealt into MP in either stance. TP improves recovery.
+zealot	weaponskill	178	Triptych	Three shots. Each can trigger on-hit effects. TP boosts damage.
+zealot	weaponskill	179	Glass Drill	Pierce magic defense for this shot. Extra TP increases penetration.
+zealot	weaponskill	180	Siege Psalm	Fire one heavy shot. Slower staves hit harder. TP boosts damage.
+zealot	weaponskill	181	Sundial	Fire a shot and hasten your next staff attack. TP advances it further.
+zealot	weaponskill	182	Sunspot	Mark for 10s. Your shots fuel a final hit. TP raises its damage cap.
+zealot	weaponskill	183	High Noon	Fire a shot. Hits harder as the foe loses HP. TP boosts damage.

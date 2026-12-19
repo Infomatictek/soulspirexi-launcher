@@ -751,6 +751,12 @@
       "category": "soul_progression",
       "promoteToBaseOnStableRelease": true,
       "reason": "Read optional per-soul progression from the private HUD in Soul Sanctum."
+    },
+    "addons/vanacore/soulspire_core/core/weapon_names.lua": {
+      "kind": "testing_only",
+      "category": "whm_weapon_names",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Translate current White Mage weapon skill macros and local combat lines."
     }
   }
 }

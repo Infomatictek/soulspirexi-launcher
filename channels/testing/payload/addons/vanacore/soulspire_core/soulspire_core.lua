@@ -73,6 +73,7 @@ local ActionsMod     = load_mod('actions',        'core.actions')
 local FlintlockMod   = load_mod('flintlock',      'core.flintlock')
 local MobStatusMod   = load_mod('mob_status',     'core.mob_status')
 local SpellNames     = load_mod('spell_names',    'core.spell_names')
+local WeaponNames    = load_mod('weapon_names',   'core.weapon_names')
 local Torrent        = load_mod('arcane_torrent', 'core.arcane_torrent')
 local SoulHudBridge  = load_mod('soulhud_bridge', 'core.soulhud_bridge')
 
@@ -606,6 +607,7 @@ if type(vana) == 'table' and vana.events then
     end)
 
     if SpellNames then SpellNames.register() end
+    if WeaponNames then WeaponNames.register() end
 
     vana.events.on('present', function()
         local now = native_clock()
