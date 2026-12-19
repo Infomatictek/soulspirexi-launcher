@@ -8,42 +8,42 @@
   "baseline": {
     "profile": "baseline",
     "version": "0.9.57",
-    "tag": "v0.9.57-soulspire-native.47",
-    "commitSha": "30c33b8a0e0c76bbb28fdc06b88e95cc758fad4d",
+    "tag": "v0.9.57-soulspire-native.48",
+    "commitSha": "3ee2a5cf231f24d088fe099964dcecc1fda84706",
     "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.47/soulspirexi-client-experimental-0.9.57-30c33b8a0e-win32.zip",
-    "packageSha256": "b92968bfae5deae355f8dec6dcb44552e03ba410f5edc3de8bfeba5489b5be4a",
-    "packageSize": 96565719,
+    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.48/soulspirexi-client-experimental-0.9.57-3ee2a5cf23-win32.zip",
+    "packageSha256": "47abf3003fabf8eba6948f9a775b42d491c6e2e2a7d8fc59966d9de4e34c3183",
+    "packageSize": 96566245,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Sync Testing with the game closed, then restart VanaCore. Bishop wards and custom spells now use Soul unlock levels in the Magic menu. Intercessor actions have individual help and use their own names in the English combat log."
+    "notes": "Sync Testing with the game closed and restart VanaCore. White Mage now has eight Bishop club and shield skills and eight Penitent staff skills. Matins makes your next successful ward instant and free."
   },
   "compat": {
     "profile": "compat",
     "version": "0.9.57",
-    "tag": "v0.9.57-soulspire-native.47",
-    "commitSha": "30c33b8a0e0c76bbb28fdc06b88e95cc758fad4d",
+    "tag": "v0.9.57-soulspire-native.48",
+    "commitSha": "3ee2a5cf231f24d088fe099964dcecc1fda84706",
     "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.47/soulspirexi-client-experimental-0.9.57-30c33b8a0e-win32.zip",
-    "packageSha256": "b92968bfae5deae355f8dec6dcb44552e03ba410f5edc3de8bfeba5489b5be4a",
-    "packageSize": 96565719,
+    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.48/soulspirexi-client-experimental-0.9.57-3ee2a5cf23-win32.zip",
+    "packageSha256": "47abf3003fabf8eba6948f9a775b42d491c6e2e2a7d8fc59966d9de4e34c3183",
+    "packageSize": 96566245,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Sync Testing with the game closed, then restart VanaCore. Bishop wards and custom spells now use Soul unlock levels in the Magic menu. Intercessor actions have individual help and use their own names in the English combat log."
+    "notes": "Sync Testing with the game closed and restart VanaCore. White Mage now has eight Bishop club and shield skills and eight Penitent staff skills. Matins makes your next successful ward instant and free."
   },
   "native": {
     "profile": "native",
     "version": "0.9.57",
-    "tag": "v0.9.57-soulspire-native.47",
-    "commitSha": "30c33b8a0e0c76bbb28fdc06b88e95cc758fad4d",
+    "tag": "v0.9.57-soulspire-native.48",
+    "commitSha": "3ee2a5cf231f24d088fe099964dcecc1fda84706",
     "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.47/soulspirexi-client-experimental-0.9.57-30c33b8a0e-win32.zip",
-    "packageSha256": "b92968bfae5deae355f8dec6dcb44552e03ba410f5edc3de8bfeba5489b5be4a",
-    "packageSize": 96565719,
+    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.48/soulspirexi-client-experimental-0.9.57-3ee2a5cf23-win32.zip",
+    "packageSha256": "47abf3003fabf8eba6948f9a775b42d491c6e2e2a7d8fc59966d9de4e34c3183",
+    "packageSize": 96566245,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Sync Testing with the game closed, then restart VanaCore. Bishop wards and custom spells now use Soul unlock levels in the Magic menu. Intercessor actions have individual help and use their own names in the English combat log.",
+    "notes": "Sync Testing with the game closed and restart VanaCore. White Mage now has eight Bishop club and shield skills and eight Penitent staff skills. Matins makes your next successful ward instant and free.",
     "independentFlintlockModels": true
   },
-  "manifestVersion": "2.2.3-testing.75"
+  "manifestVersion": "2.2.3-testing.76"
 }
