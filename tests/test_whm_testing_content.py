@@ -29,6 +29,7 @@ class WhiteMageContent(unittest.TestCase):
         for key, label in actions:
             row = catalog[key]
             self.assertEqual(label, [row["name"], row["description"]])
+            self.assertLessEqual(len(label[1].encode("ascii")), 120, label[0])
             # Only server packet 0x0AC knows which Covenant or Sin page is open.
             if key[:2] == ("whm_support", "ability"):
                 self.assertNotIn(key, visible)
@@ -38,6 +39,29 @@ class WhiteMageContent(unittest.TestCase):
             key = ("whm_healer", "ability", code)
             self.assertEqual(catalog[key]["name"], name)
             self.assertEqual(visible[key], ["10", "unlock"])
+
+    def test_intercessor_help_explains_the_cost_and_recipient(self):
+        help_by_name = {name: desc for (soul, kind, _), (name, desc) in table("soul_actions.tsv")
+                        if (soul, kind) == ("whm_support", "ability")}
+        self.assertEqual(len(set(help_by_name.values())), 46)
+        for pledge, stat in zip(("Strength", "Wisdom", "Vitality", "Spirit", "Precision", "Endurance",
+                                 "Faith", "Devotion", "Swiftness"),
+                                ("STR", "INT", "VIT", "MND", "DEX", "DEF", "Magic Accuracy",
+                                 "Magic Attack Bonus", "AGI")):
+            help_text = help_by_name["Pledge " + pledge]
+            self.assertIn(stat, help_text)
+            self.assertIn("80%", help_text)
+        self.assertIn("another living party member or Echo within 16 yalms", help_by_name["Confirm Pledge"])
+
+        for percent in (10, 20, 30):
+            self.assertIn(f"{percent}% of your selected stat", help_by_name[f"Offer {percent}%"])
+
+    def test_ward_help_explains_equipment_and_mp(self):
+        wards = {name: desc for (soul, kind, _), (name, desc) in table("soul_actions.tsv")
+                 if (soul, kind) == ("whm_healer", "spell")}
+        for ward, cost in (("Vigil Ward", 40), ("Chapel Ward", 30)):
+            self.assertIn("Club and shield", wards[ward])
+            self.assertIn(f"{cost} MP", wards[ward])
 
     def test_character_screen_references_current_kit(self):
         souls = json.loads((CORE / "cache/souls.json").read_bytes())["souls"]

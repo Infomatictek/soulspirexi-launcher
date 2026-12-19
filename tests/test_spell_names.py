@@ -23,12 +23,20 @@ class SpellNamesTests(unittest.TestCase):
             handlers = {}
             actions, hidden, spells = {},{[166]=true},{}
             package.loaded['windower.res.spells'] = spells
+            active = {known=true, job=3, branch=3, effective_level=10}
+            labels = {}
+            package.loaded['windower.res.job_abilities'] = {
+                [31]={en="Berserk"}, [83]={en="Convert"}, [84]={en="Accomplice"},
+                [249]={en="Innin"}, [255]={en="Divine Emblem"},
+            }
             vana = {
                 events={on=function(name,fn) handlers[name]=fn end},
                 soulspire = {
                     enabled=function() return enabled end,
                     companions_enabled=function() return echoes end,
+                    identity=function() return active end,
                     lookup_action=function(k,id)
+                        if k==2 then return labels[id] and {name=labels[id]} end
                         assert(k==1)
                         if actions[id] and (id<896 or echoes) then return {name=actions[id]} end
                     end,
@@ -50,6 +58,9 @@ class SpellNamesTests(unittest.TestCase):
             }
         """)
         for line in (CORE / 'data/soul_actions.tsv').read_text().splitlines():
+            if line.startswith('valkyrie\tability\t'):
+                _, _, action_id, name, *_ = line.split('\t')
+                self.g.labels[int(action_id)] = name
             if line.startswith('channeler\tspell\t'):
                 _, _, spell_id, name, *_ = line.split('\t')
                 self.g.actions[int(spell_id)] = name
@@ -72,6 +83,42 @@ class SpellNamesTests(unittest.TestCase):
         event = self.lua.table(message_modified=text, mode=mode, **flags)
         self.assertIsNone(fn(event))
         return event.message_modified
+
+    def test_intercessor_menu_actions_use_local_names_in_combat(self):
+        incoming = self.g.handlers.text_in
+        for donor, label in [('Convert', 'Offer 30%'), ('Berserk', 'Divine Covenant'),
+                             ('Divine Emblem', 'Return to Actions'), ('Innin', 'Establish')]:
+            self.assertEqual(self.transform(incoming, f'Qagalka uses {donor}.'), f'Qagalka uses {label}.')
+        self.assertEqual(self.transform(incoming, 'You use Accomplice on Ally.'),
+                         'You use Confirm Pledge on Ally.')
+        prefix, suffix = '\x7f\xfcQagalka\x7f\xfb uses \x1e\x03', '\x1e\x01.'
+        self.assertEqual(self.transform(incoming, prefix+'Convert'+suffix), prefix+'Offer 30%'+suffix)
+
+    def test_rewrite_only_the_ability_in_a_multiline_log_entry(self):
+        incoming = self.g.handlers.text_in
+        self.g.character = 'Convert'
+        for sep in (' ', '\n', '\r\n'):
+            tail = '.' + sep + 'No effect on Convert.'
+            self.assertEqual(self.transform(incoming, 'Convert uses Convert'+tail, mode=101),
+                             'Convert uses Offer 30%'+tail)
+        self.g.enabled = False
+        text = 'Convert uses Convert.'
+        self.assertEqual(self.transform(incoming, text, mode=101), text)
+
+    def test_ability_names_do_not_cross_jobs_or_actors(self):
+        incoming = self.names.incoming
+        msg = 'Qagalka uses Convert.'
+        for text in ('Party uses Convert.', 'Qagalka uses Provoke.', 'Qagalka says Qagalka uses Convert.'):
+            self.assertEqual(self.transform(incoming, text), text)
+        for kw in ({'mode': 1}, {'mode': 200}, {'mode': 212}, {'mode': 214}, {'injected': True}, {'blocked': True}):
+            self.assertEqual(self.transform(incoming, msg, **kw), msg)
+        for key, wrong in [('job', 5), ('branch', 1), ('effective_level', 9), ('known', False)]:
+            prev = self.g.active[key]
+            self.g.active[key] = wrong
+            self.assertEqual(self.transform(incoming, msg), msg)
+            self.g.active[key] = prev
+        self.lua.execute('vana.soulspire.identity = nil')
+        self.assertEqual(self.transform(incoming, msg), msg)
 
     def test_registered_callbacks_and_partial_client(self):
         self.assertEqual(self.transform(self.g.handlers.text_out, '/ma "Martyr" <me>', mode=2),

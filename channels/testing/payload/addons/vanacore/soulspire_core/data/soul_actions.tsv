@@ -230,52 +230,52 @@ astromancer	ability	818	Abandon Chain	Drop a pending continuation so you can sta
 magus	ability	819	Restore Spells	Restore your baseline Blue Magic set while alive and out of combat.
 medic	ability	820	Dismiss Faerie	Release your summoned Eos or Titania.
 sage	ability	820	Dismiss Faerie	Release your summoned Eos or Titania.
-valkyrie	ability	543	Divine Covenant	Open the Covenant choices in Job Abilities.
-valkyrie	ability	785	Blood Offering	Spend HP to replenish an ally's MP.
-valkyrie	ability	787	Absolve	Remove an ailment and take its Sin.
-valkyrie	ability	545	Self-Punishment	Choose one Sin to accept at reduced strength.
-valkyrie	ability	546	Purification	Choose a personal Sin to remove.
-valkyrie	ability	548	Confession	Spend a Sin to recover your MP.
-valkyrie	ability	549	Blood Covenant	Improve the next exchange of HP for MP.
-valkyrie	ability	550	Redemption	Consume a Sin to recover your own HP.
-valkyrie	ability	551	Mass Absolution	Take eligible ailments from nearby party members.
-valkyrie	ability	591	Greater Offering	Sacrifice more HP for a larger MP gift.
-valkyrie	ability	552	Burden of Heaven	Increase your next MP gift at the cost of a Sin.
-valkyrie	ability	554	Original Sin	Accept the first Sin you do not carry.
-valkyrie	ability	555	Final Confession	Release all Sins for personal recovery.
-valkyrie	ability	556	Seraphim	Empower sacrifices for thirty seconds.
-valkyrie	ability	560	Pledge Strength	Choose an attribute to share.
-valkyrie	ability	561	Pledge Wisdom	Choose an attribute to share.
-valkyrie	ability	563	Pledge Vitality	Choose an attribute to share.
-valkyrie	ability	568	Pledge Spirit	Choose an attribute to share.
-valkyrie	ability	570	Pledge Precision	Choose an attribute to share.
-valkyrie	ability	571	Pledge Endurance	Choose an attribute to share.
-valkyrie	ability	572	Pledge Faith	Choose an attribute to share.
-valkyrie	ability	574	Pledge Devotion	Choose an attribute to share.
-valkyrie	ability	575	Pledge Swiftness	Choose an attribute to share.
-valkyrie	ability	587	Offer 10%	Select a commitment and review the projected cost.
-valkyrie	ability	588	Offer 20%	Select a commitment and review the projected cost.
-valkyrie	ability	595	Offer 30%	Select a commitment and review the projected cost.
-valkyrie	ability	598	Offer 40%	Select a commitment and review the projected cost.
-valkyrie	ability	606	Offer 50%	Select a commitment and review the projected cost.
-valkyrie	ability	607	Offer 60%	Select a commitment and review the projected cost.
-valkyrie	ability	685	Wrath	Lose attack for stronger divine damage.
-valkyrie	ability	686	Pride	Lose defense to protect nearby allies.
-valkyrie	ability	736	Greed	Lose Refresh to collect more overflow.
-valkyrie	ability	738	Envy	Slow spear swings to strengthen Covenants.
-valkyrie	ability	739	Gluttony	Lose HP over time for better MP gifts.
-valkyrie	ability	741	Sloth	Lose accuracy for greater spear skill potency.
-valkyrie	ability	742	Lust	Spend more MP to strengthen magical support.
-valkyrie	ability	745	Transfer 5%	Select the MP share for Soul Transfer.
-valkyrie	ability	759	Transfer 10%	Select the MP share for Soul Transfer.
-valkyrie	ability	760	Transfer 20%	Select the MP share for Soul Transfer.
-valkyrie	ability	761	Establish	Manage the current Covenant.
-valkyrie	ability	764	Adjust Intensity	Manage the current Covenant.
-valkyrie	ability	765	Replace	Manage the current Covenant.
-valkyrie	ability	766	Reclaim	Manage the current Covenant.
-valkyrie	ability	767	Return to Actions	Cancel the current selection.
-valkyrie	ability	768	Transfer Amount	Choose the amount sent by Soul Transfer.
-valkyrie	ability	596	Confirm Pledge	Select a party member to receive the previewed pledge.
+valkyrie	ability	543	Divine Covenant	Lend part of one stat to another party member or Echo. Choose Establish, a stat, then an amount.
+valkyrie	ability	785	Blood Offering	Spend 10% of max HP to restore an ally's MP. Choose another member within 16 yalms who is missing MP.
+valkyrie	ability	787	Absolve	Remove one ailment from another party member within 16 yalms. You take the matching Sin and need a free slot.
+valkyrie	ability	545	Self-Punishment	Choose a Sin to take at half strength. Both its penalty and benefit are reduced.
+valkyrie	ability	546	Purification	Choose a Sin you carry to remove its penalty and benefit, freeing one Sin slot.
+valkyrie	ability	548	Confession	Remove one of your Sins and recover 10% of max MP.
+valkyrie	ability	549	Blood Covenant	Boost your next MP gift by 35%. Replaces any other one-use boost.
+valkyrie	ability	550	Redemption	Remove one of your Sins and recover 20% of max HP.
+valkyrie	ability	551	Mass Absolution	Take one eligible ailment from each nearby ally as a Sin. Only new Sin families fit in free slots.
+valkyrie	ability	591	Greater Offering	Spend 20% of max HP to restore an ally's MP. Choose another member within 16 yalms who is missing MP.
+valkyrie	ability	552	Burden of Heaven	Take a new Sin and boost your next MP gift by 45%. Requires a free Sin slot.
+valkyrie	ability	554	Original Sin	Take the first Sin you do not carry at full strength. Requires a free Sin slot.
+valkyrie	ability	555	Final Confession	Remove all your Sins. Each restores 1/15 of max HP and 4% of max MP.
+valkyrie	ability	556	Seraphim	Boost MP gifts by 25% for 30 seconds. Stacks with your next one-use boost.
+valkyrie	ability	560	Pledge Strength	Lend STR (Strength). You lose the chosen amount and your ally gains 80% of it before bonuses.
+valkyrie	ability	561	Pledge Wisdom	Lend INT (Intelligence). You lose the chosen amount and your ally gains 80% of it before bonuses.
+valkyrie	ability	563	Pledge Vitality	Lend VIT (Vitality). You lose the chosen amount and your ally gains 80% of it before bonuses.
+valkyrie	ability	568	Pledge Spirit	Lend MND (Mind). You lose the chosen amount and your ally gains 80% of it before bonuses.
+valkyrie	ability	570	Pledge Precision	Lend DEX (Dexterity). You lose the chosen amount and your ally gains 80% of it before bonuses.
+valkyrie	ability	571	Pledge Endurance	Lend DEF (Defense). You lose the chosen amount and your ally gains 80% of it before bonuses.
+valkyrie	ability	572	Pledge Faith	Lend Magic Accuracy. You lose the chosen amount and your ally gains 80% of it before bonuses.
+valkyrie	ability	574	Pledge Devotion	Lend Magic Attack Bonus. You lose the chosen amount and your ally gains 80% of it before bonuses.
+valkyrie	ability	575	Pledge Swiftness	Lend AGI (Agility). You lose the chosen amount and your ally gains 80% of it before bonuses.
+valkyrie	ability	587	Offer 10%	Preview giving up 10% of your selected stat. Check the exact cost and ally bonus before you confirm.
+valkyrie	ability	588	Offer 20%	Preview giving up 20% of your selected stat. Check the exact cost and ally bonus before you confirm.
+valkyrie	ability	595	Offer 30%	Preview giving up 30% of your selected stat. Check the exact cost and ally bonus before you confirm.
+valkyrie	ability	598	Offer 40%	Preview giving up 40% of your selected stat. Check the exact cost and ally bonus before you confirm.
+valkyrie	ability	606	Offer 50%	Preview giving up 50% of your selected stat. Check the exact cost and ally bonus before you confirm.
+valkyrie	ability	607	Offer 60%	Preview giving up 60% of your selected stat. Check the exact cost and ally bonus before you confirm.
+valkyrie	ability	685	Wrath	Wrath lowers Attack and strengthens Light spells. Choose it in Purification to remove both effects.
+valkyrie	ability	686	Pride	Pride lowers your Defense and grants Defense Up to nearby allies.
+valkyrie	ability	736	Greed	Greed lowers Refresh and increases the share of excess HP, MP and TP you collect.
+valkyrie	ability	738	Envy	Envy slows your spear attacks and increases the stat bonus your Covenants give allies.
+valkyrie	ability	739	Gluttony	Gluttony drains your HP over time and increases MP restored by your gifts.
+valkyrie	ability	741	Sloth	Sloth lowers Accuracy and increases the damage of your spear techniques.
+valkyrie	ability	742	Lust	Lust makes White Magic cost more MP and strengthens your support buffs.
+valkyrie	ability	745	Transfer 5%	Set Soul Transfer to spend 5% of your max MP per cast. Selecting this option costs no MP.
+valkyrie	ability	759	Transfer 10%	Set Soul Transfer to spend 10% of your max MP per cast. Selecting this option costs no MP.
+valkyrie	ability	760	Transfer 20%	Set Soul Transfer to spend 20% of your max MP per cast. Selecting this option costs no MP.
+valkyrie	ability	761	Establish	Start a new pledge. Choose a stat and amount, then confirm on another party member or Echo within 16 yalms.
+valkyrie	ability	764	Adjust Intensity	Choose an active pledge, pick a new percentage and confirm the recipient. The new amount replaces the old one.
+valkyrie	ability	765	Replace	Choose an active pledge to replace, then a new stat, amount and recipient. The old pledge ends on confirmation.
+valkyrie	ability	766	Reclaim	Choose an active pledge to end it immediately. Regain your stat and remove the ally's bonus.
+valkyrie	ability	767	Return to Actions	Cancel this selection and return to Job Abilities. Existing pledges stay active.
+valkyrie	ability	768	Transfer Amount	Choose how much of your max MP to spend each time you cast Soul Transfer. The default is 5%.
+valkyrie	ability	596	Confirm Pledge	Apply the previewed cost and bonus. Target another living party member or Echo within 16 yalms. Self is invalid.
 valkyrie	spell	109	Soul Transfer	Spend some of your MP to replenish another member.
 valkyrie	spell	57	Celestial Celerity	Grant magical haste to one ally.
 valkyrie	spell	23	Sin Harvest	Strike with Light and accept a Sin.
@@ -304,7 +304,7 @@ valkyrie	weaponskill	116	Lance of Absolution	Light magic. Reduce magic evasion.
 valkyrie	weaponskill	117	Divine Reckoning	Light hybrid. Gain power for each active Covenant.
 valkyrie	weaponskill	118	Fallen Star	Light magic. Spend all Sins on a damaging hit for greater power.
 valkyrie	weaponskill	119	Heavenfall	Light hybrid. Strengthen active Covenants for 15 seconds.
-bishop	spell	109	Vigil Ward	Place a barrier on an ally. Solace distributes protection. Misery mirrors it.
-bishop	spell	113	Chapel Ward	Barrier party members within 16 yalms of the caster.
+bishop	spell	109	Vigil Ward	Club and shield required. Spend 40 MP to shield one ally within 16 yalms. Solace shares it. Misery mirrors it.
+bishop	spell	113	Chapel Ward	Club and shield required. Spend 30 MP to shield party members within 16 yalms of you for up to 20 seconds.
 bishop	ability	757	Afflatus Solace	Back-line wards and automatic divine damage. Shared ten-minute recast. Requires no enmity.
 bishop	ability	758	Afflatus Misery	Mirrored wards, club strikes and Battle-Hardened Soul. Shared ten-minute recast. Requires no enmity.

@@ -15,6 +15,19 @@ if ok and type(spells) == 'table' then
     end
 end
 
+-- The combat log uses unshifted job ability IDs. Keep a separate name
+-- index so a spell and an ability with the same name cannot cross over.
+local ok_ja, abilities = pcall(require, 'windower.res.job_abilities')
+local by_ability = {}
+if ok_ja and type(abilities) == 'table' then
+    for id, row in pairs(abilities) do
+        if type(id) == 'number' and type(row) == 'table' and type(row.en) == 'string' then
+            local name = row.en:lower()
+            if by_ability[name] == nil then by_ability[name] = id else by_ability[name] = false end
+        end
+    end
+end
+
 -- Older native builds may only implement part of this API. Leave
 -- retail parsing intact if the matching runtime is not installed.
 function M.register()
@@ -128,31 +141,50 @@ local function spell_field(plain, me)
     return '', plain:match('^(.-) cannot be cast on ')
 end
 
+local function local_ability(plain, me)
+    local actor, verb, body = plain:match('^(%a+%d*) (uses?) (.+)$')
+    if not actor or (actor ~= me and actor ~= 'You') then return end
+    local identity = vana.soulspire.identity and vana.soulspire.identity()
+    if not identity or not identity.known or identity.job ~= 3 or identity.branch ~= 3
+        or (identity.effective_level or 0) < 10 then return end
+    -- A following sentence can contain 'on' (for example, No effect on ...).
+    local field = body:match('^[^.,!\r\n]*')
+    local name = field:match('^(.-) on ') or field
+    local id = by_ability[name:lower()]
+    if not id then return end
+    -- Native 0x0AC manages the submenu. There is no static visibility row.
+    local action = vana.soulspire.lookup_action(2, id + 512)
+    if action then return actor .. ' ' .. verb .. ' ', name, action.name end
+end
+
 local controls = '[\030\031\127].'
 function M.incoming(e)
     local line = e.message_modified
     local mode = (e.mode or 0) % 256
     if e.blocked or e.injected or type(line) ~= 'string' or mode < 16 or mode >= 200
         or (not line:find('cast', 1, true) and not line:find(' has no effect', 1, true)
-            and not line:find(' cannot use ', 1, true))
+            and not line:find(' use ', 1, true) and not line:find(' uses ', 1, true))
         or not vana.soulspire.enabled() then return end
     local id = vana.game.self()
     local me = id and id ~= 0 and vana.game.entity_by_id(id)
     if not me or not me.name or me.name == '' then return end
     local plain = line:gsub(controls, '')
-    local head, name, echo = spell_field(plain, me.name)
-    local spell = name and by_name[name:lower()]
-    if not spell then return end
-    local label
-    if echo then
-        label = echo_name(echo, spell)
-    elseif vana.soulspire.decide_visibility(SPELL, spell) == 'show' then
-        local row = vana.soulspire.lookup_action(SPELL, spell)
-        label = row and row.name
+    local head, name, label = local_ability(plain, me.name)
+    if not head then
+        local echo
+        head, name, echo = spell_field(plain, me.name)
+        local spell = name and by_name[name:lower()]
+        if not spell then return end
+        if echo then
+            label = echo_name(echo, spell)
+        elseif vana.soulspire.decide_visibility(SPELL, spell) == 'show' then
+            local row = vana.soulspire.lookup_action(SPELL, spell)
+            label = row and row.name
+        end
     end
     if not label or label == '' or label == name then return end
 
-    -- Walk past the actor and colour/name codes to the actual spell
+    -- Walk past the actor and colour/name codes to the actual action
     -- field, even when the actor has the same name as the spell.
     local start, visible = 1, 0
     while start <= #line do
