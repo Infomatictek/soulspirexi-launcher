@@ -1,5 +1,5 @@
 {
-  "contentVersion": "2026.11.22-66-souls-approved+cf86aa59.59e26a02047c",
+  "contentVersion": "2026.11.22-66-souls-approved+6e1f5eb5.192c8fd5d21c",
   "entitiesVersion": "2026.11.22-phase4-complete",
   "entries": [
     {
@@ -3231,12 +3231,12 @@
       "jobKey": "WHM",
       "kind": "ability",
       "name": "Devotion",
-      "recast": "600s*",
+      "recast": "15s",
       "soulId": "whm_healer",
       "unlockLevel": 10
     },
     {
-      "description": "25s recast, 15y party AoE. Wraps nearby allies in an HP barrier with Damage Taken reduction and Magic Evasion, and causes your next eligible Cure, Erase, or Esuna to splash across the party.",
+      "description": "25s recast, 16y party AoE. Wraps nearby allies in an HP barrier with Damage Taken reduction and Magic Evasion, and causes your next eligible Cure, Erase, or Esuna to splash across the party.",
       "id": "whm_healer_ability_divine-veil",
       "jobKey": "WHM",
       "kind": "ability",
@@ -3251,12 +3251,12 @@
       "jobKey": "WHM",
       "kind": "ability",
       "name": "Martyr",
-      "recast": "600s*",
+      "recast": "15s",
       "soulId": "whm_healer",
       "unlockLevel": 10
     },
     {
-      "description": "20s recast, 15y party AoE. Delivers an instant AoE heal, cleanses up to 3 debuffs, and grants 1 Sacred Grace stack.",
+      "description": "20s recast, 16y party AoE. Delivers an instant AoE heal, cleanses up to 3 debuffs, and grants 1 Sacred Grace stack.",
       "id": "whm_healer_ability_sanctuary-pulse",
       "jobKey": "WHM",
       "kind": "ability",
@@ -7082,7 +7082,7 @@
   "idLockStatus": "locked",
   "minCoreSchemaVersion": 1,
   "packageId": "abilities",
-  "registryHash": "cf86aa59ff8d16c6",
+  "registryHash": "6e1f5eb511fb2643",
   "registryVersion": "2026.11.22-66-souls-approved",
   "schemaVersion": 1
 }

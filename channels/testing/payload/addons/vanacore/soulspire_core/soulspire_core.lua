@@ -749,7 +749,11 @@ if type(vana) == 'table' and vana.events then
             if new_job >= 1 and new_job <= 22 and new_job ~= last_known_job then
                 local prev_job = last_known_job
                 last_known_job = new_job
-                if actions and new_job ~= 1 then actions:sync_row_limit(nil) end
+                if actions then
+                    -- The HUD can identify the new Soul before character stats arrive.
+                    local active = identity and identity:active()
+                    actions:sync_row_limit(active and active.job == new_job and active or nil)
+                end
                 if prev_job > 0 and not between_zones then
                     if sf_actions and type(sf_actions.invalidate) == 'function' then
                         sf_actions.invalidate('job_change')

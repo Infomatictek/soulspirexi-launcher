@@ -49,7 +49,7 @@ local list = {
     { effectId = 857, iconId = 609, name = 'Chitin Carapace', tooltip = 'Hardened chitinous plating reduces physical damage taken.', isDebuff = false, soulKey = 'azurebastion', isShared = false },
     { effectId = 858, iconId = 610, name = 'Azure Surge', tooltip = 'Blue magic energy surges, boosting spell and physical power.', isDebuff = false, soulKey = 'azurebastion', isShared = false },
     { effectId = 859, iconId = 613, name = 'Diamond Shell', tooltip = 'Crystalline shell provides formidable damage mitigation.', isDebuff = false, soulKey = 'azurebastion', isShared = false },
-    { effectId = 860, iconId = 614, name = 'Solace Ward', tooltip = 'Gentle ward reduces damage taken and aids recovery.', isDebuff = false, soulKey = 'medic', isShared = false },
+    { effectId = 860, iconId = 614, name = 'Bishop Ward', tooltip = 'Absorbs incoming damage and reduces damage taken by 8%.', isDebuff = false, soulKey = 'bishop', isShared = false },
     { effectId = 861, iconId = 616, name = 'Sacred Grace', tooltip = 'Sacred grace enhances Cure potency and MP efficiency.', isDebuff = false, soulKey = 'medic', isShared = false },
     { effectId = 862, iconId = 618, name = 'Divine Veil', tooltip = 'Protective veil shields the party from magic and harm.', isDebuff = false, soulKey = 'medic', isShared = false },
     { effectId = 863, iconId = 620, name = 'Light\'s Grace', tooltip = 'Holy light enhances healing and defensive resolve.', isDebuff = false, soulKey = 'lightbringer', isShared = false },

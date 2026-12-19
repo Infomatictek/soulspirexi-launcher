@@ -329,7 +329,7 @@ E.valkyrie = {
 
 E.bishop = {
     pips = {
-        core  = 'Build: casting Banish, Holy or landing a Club/Staff weaponskill grants +1 Sacred Grace (up to 3) and restores 6% Max MP. Spend: at 3 stacks, your next Curaga, Esuna or Auspice consumes Sacred Grace to pulse a 15y party Regen.',
+        core  = 'Casting Banish or Holy or landing a Club weaponskill grants 1 Sacred Grace and restores 6% Max MP. At 3 stacks your next Curaga, Esuna or Auspice spends them to grant Regen to party members within 16 yalms.',
         scale = 'Vigil Ward spreads protection in Solace and mirrors it in Misery. Chapel Ward protects allies within 16 yalms. Ordinary Cures grant no ward.',
         live  = function(c)
             local g = math.floor(num(c.kv, 'grace'))
@@ -345,7 +345,7 @@ E.bishop = {
     },
     bar = {
         core  = 'Divine Veil wraps the party in Stoneskin + -12% damage taken and makes your next single-target Cure or Erase splash across the whole party.',
-        scale = 'Barrier size and Sanctuary Pulse healing scale off your Max HP, MND and Cure Potency.',
+        scale = 'Vigil and Chapel Wards scale with level, Healing Magic skill, MND and Cure Potency. Each ward absorbs up to 35% of target Max HP for up to 20 seconds.',
         live  = function(c)
             local v = num(c.kv, 'veil_rem')
             if v > 0 then return ('Divine Veil is active for %s: your next Cure or Erase splashes to the whole party!'):format(secs(v)) end
@@ -357,6 +357,7 @@ E.bishop = {
         end,
         nxt   = function(c)
             if num(c.kv, 'veil_rem') > 0 then return 'Cast a high-tier single-target Cure or Erase now to splash it party-wide.' end
+            if num(c.kv, 'ward_rem') > 0 then return 'Use Vigil Ward for one ally or Chapel Ward for the party when protection runs out.' end
             return 'Use Divine Veil before heavy AoE damage.'
         end,
     },
