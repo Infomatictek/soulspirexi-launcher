@@ -147,7 +147,9 @@ local function local_ability(plain, me)
     local identity = vana.soulspire.identity and vana.soulspire.identity()
     if not identity or not identity.known or identity.job ~= 3 or identity.branch ~= 3
         or (identity.effective_level or 0) < 10 then return end
-    local name = body:match('^(.-) on ') or body:match('^(.-)[.,!]') or body
+    -- A following sentence can contain 'on' (for example, No effect on ...).
+    local field = body:match('^[^.,!\r\n]*')
+    local name = field:match('^(.-) on ') or field
     local id = by_ability[name:lower()]
     if not id then return end
     -- Native 0x0AC manages the submenu. There is no static visibility row.
