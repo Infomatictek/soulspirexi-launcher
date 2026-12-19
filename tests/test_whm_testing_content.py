@@ -39,6 +39,19 @@ class WhiteMageContent(unittest.TestCase):
             self.assertEqual(catalog[key]["name"], name)
             self.assertEqual(visible[key], ["10", "unlock"])
 
+    def test_intercessor_help_explains_the_cost_and_recipient(self):
+        help_by_name = {name: desc for (soul, kind, _), (name, desc) in table("soul_actions.tsv")
+                        if (soul, kind) == ("whm_support", "ability")}
+        self.assertEqual(len(set(help_by_name.values())), 46)
+        for pledge, stat in zip(("Strength", "Wisdom", "Vitality", "Spirit", "Precision", "Endurance",
+                                 "Faith", "Devotion", "Swiftness"),
+                                ("STR", "INT", "VIT", "MND", "DEX", "DEF", "Magic Accuracy",
+                                 "Magic Attack Bonus", "AGI")):
+            help_text = help_by_name["Pledge " + pledge]
+            self.assertIn(stat, help_text)
+            self.assertIn("80%", help_text)
+        self.assertIn("another living party member or Echo within 16 yalms", help_by_name["Confirm Pledge"])
+
     def test_character_screen_references_current_kit(self):
         souls = json.loads((CORE / "cache/souls.json").read_bytes())["souls"]
         entries = json.loads((CORE / "cache/abilities.json").read_bytes())["entries"]

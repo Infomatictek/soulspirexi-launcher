@@ -6222,7 +6222,7 @@
     },
     {
       "actionId": 543,
-      "description": "Open the Covenant choices in Job Abilities.",
+      "description": "Lend part of one stat to another party member or Echo. Choose Establish, a stat, then an amount.",
       "id": "whm_support_ability_543",
       "jobKey": "WHM",
       "kind": "ability",
@@ -6233,7 +6233,7 @@
     },
     {
       "actionId": 785,
-      "description": "Spend HP to replenish an ally's MP.",
+      "description": "Spend 10% of max HP to restore an ally's MP. Choose another member within 16 yalms who is missing MP.",
       "id": "whm_support_ability_785",
       "jobKey": "WHM",
       "kind": "ability",
@@ -6244,7 +6244,7 @@
     },
     {
       "actionId": 787,
-      "description": "Remove an ailment and take its Sin.",
+      "description": "Remove one ailment from another party member within 16 yalms. You take the matching Sin and need a free slot.",
       "id": "whm_support_ability_787",
       "jobKey": "WHM",
       "kind": "ability",
@@ -6255,7 +6255,7 @@
     },
     {
       "actionId": 545,
-      "description": "Choose one Sin to accept at reduced strength.",
+      "description": "Choose a Sin to take at half strength. Both its penalty and benefit are reduced.",
       "id": "whm_support_ability_545",
       "jobKey": "WHM",
       "kind": "ability",
@@ -6266,7 +6266,7 @@
     },
     {
       "actionId": 546,
-      "description": "Choose a personal Sin to remove.",
+      "description": "Choose a Sin you carry to remove its penalty and benefit, freeing one Sin slot.",
       "id": "whm_support_ability_546",
       "jobKey": "WHM",
       "kind": "ability",
@@ -6277,7 +6277,7 @@
     },
     {
       "actionId": 548,
-      "description": "Spend a Sin to recover your MP.",
+      "description": "Remove one of your Sins and recover 10% of max MP.",
       "id": "whm_support_ability_548",
       "jobKey": "WHM",
       "kind": "ability",
@@ -6288,7 +6288,7 @@
     },
     {
       "actionId": 549,
-      "description": "Improve the next exchange of HP for MP.",
+      "description": "Boost your next MP gift by 35%. Replaces any other one-use boost.",
       "id": "whm_support_ability_549",
       "jobKey": "WHM",
       "kind": "ability",
@@ -6299,7 +6299,7 @@
     },
     {
       "actionId": 550,
-      "description": "Consume a Sin to recover your own HP.",
+      "description": "Remove one of your Sins and recover 20% of max HP.",
       "id": "whm_support_ability_550",
       "jobKey": "WHM",
       "kind": "ability",
@@ -6310,7 +6310,7 @@
     },
     {
       "actionId": 551,
-      "description": "Take eligible ailments from nearby party members.",
+      "description": "Take one eligible ailment from each nearby ally as a Sin. Only new Sin families fit in free slots.",
       "id": "whm_support_ability_551",
       "jobKey": "WHM",
       "kind": "ability",
@@ -6321,7 +6321,7 @@
     },
     {
       "actionId": 591,
-      "description": "Sacrifice more HP for a larger MP gift.",
+      "description": "Spend 20% of max HP to restore an ally's MP. Choose another member within 16 yalms who is missing MP.",
       "id": "whm_support_ability_591",
       "jobKey": "WHM",
       "kind": "ability",
@@ -6332,7 +6332,7 @@
     },
     {
       "actionId": 552,
-      "description": "Increase your next MP gift at the cost of a Sin.",
+      "description": "Take a new Sin and boost your next MP gift by 45%. Requires a free Sin slot.",
       "id": "whm_support_ability_552",
       "jobKey": "WHM",
       "kind": "ability",
@@ -6343,7 +6343,7 @@
     },
     {
       "actionId": 554,
-      "description": "Accept the first Sin you do not carry.",
+      "description": "Take the first Sin you do not carry at full strength. Requires a free Sin slot.",
       "id": "whm_support_ability_554",
       "jobKey": "WHM",
       "kind": "ability",
@@ -6354,7 +6354,7 @@
     },
     {
       "actionId": 555,
-      "description": "Release all Sins for personal recovery.",
+      "description": "Remove all your Sins. Each restores 1/15 of max HP and 4% of max MP.",
       "id": "whm_support_ability_555",
       "jobKey": "WHM",
       "kind": "ability",
@@ -6365,7 +6365,7 @@
     },
     {
       "actionId": 556,
-      "description": "Empower sacrifices for thirty seconds.",
+      "description": "Boost MP gifts by 25% for 30 seconds. Stacks with your next one-use boost.",
       "id": "whm_support_ability_556",
       "jobKey": "WHM",
       "kind": "ability",
@@ -6376,7 +6376,7 @@
     },
     {
       "actionId": 560,
-      "description": "Choose an attribute to share.",
+      "description": "Lend STR (Strength). You lose the chosen amount and your ally gains 80% of it before bonuses.",
       "id": "whm_support_ability_560",
       "jobKey": "WHM",
       "kind": "ability",
@@ -6387,7 +6387,7 @@
     },
     {
       "actionId": 561,
-      "description": "Choose an attribute to share.",
+      "description": "Lend INT (Intelligence). You lose the chosen amount and your ally gains 80% of it before bonuses.",
       "id": "whm_support_ability_561",
       "jobKey": "WHM",
       "kind": "ability",
@@ -6398,7 +6398,7 @@
     },
     {
       "actionId": 563,
-      "description": "Choose an attribute to share.",
+      "description": "Lend VIT (Vitality). You lose the chosen amount and your ally gains 80% of it before bonuses.",
       "id": "whm_support_ability_563",
       "jobKey": "WHM",
       "kind": "ability",
@@ -6409,7 +6409,7 @@
     },
     {
       "actionId": 568,
-      "description": "Choose an attribute to share.",
+      "description": "Lend MND (Mind). You lose the chosen amount and your ally gains 80% of it before bonuses.",
       "id": "whm_support_ability_568",
       "jobKey": "WHM",
       "kind": "ability",
@@ -6420,7 +6420,7 @@
     },
     {
       "actionId": 570,
-      "description": "Choose an attribute to share.",
+      "description": "Lend DEX (Dexterity). You lose the chosen amount and your ally gains 80% of it before bonuses.",
       "id": "whm_support_ability_570",
       "jobKey": "WHM",
       "kind": "ability",
@@ -6431,7 +6431,7 @@
     },
     {
       "actionId": 571,
-      "description": "Choose an attribute to share.",
+      "description": "Lend DEF (Defense). You lose the chosen amount and your ally gains 80% of it before bonuses.",
       "id": "whm_support_ability_571",
       "jobKey": "WHM",
       "kind": "ability",
@@ -6442,7 +6442,7 @@
     },
     {
       "actionId": 572,
-      "description": "Choose an attribute to share.",
+      "description": "Lend Magic Accuracy. You lose the chosen amount and your ally gains 80% of it before bonuses.",
       "id": "whm_support_ability_572",
       "jobKey": "WHM",
       "kind": "ability",
@@ -6453,7 +6453,7 @@
     },
     {
       "actionId": 574,
-      "description": "Choose an attribute to share.",
+      "description": "Lend Magic Attack Bonus. You lose the chosen amount and your ally gains 80% of it before bonuses.",
       "id": "whm_support_ability_574",
       "jobKey": "WHM",
       "kind": "ability",
@@ -6464,7 +6464,7 @@
     },
     {
       "actionId": 575,
-      "description": "Choose an attribute to share.",
+      "description": "Lend AGI (Agility). You lose the chosen amount and your ally gains 80% of it before bonuses.",
       "id": "whm_support_ability_575",
       "jobKey": "WHM",
       "kind": "ability",
@@ -6475,7 +6475,7 @@
     },
     {
       "actionId": 587,
-      "description": "Select a commitment and review the projected cost.",
+      "description": "Preview giving up 10% of your selected stat. Check the exact cost and ally bonus before you confirm.",
       "id": "whm_support_ability_587",
       "jobKey": "WHM",
       "kind": "ability",
@@ -6486,7 +6486,7 @@
     },
     {
       "actionId": 588,
-      "description": "Select a commitment and review the projected cost.",
+      "description": "Preview giving up 20% of your selected stat. Check the exact cost and ally bonus before you confirm.",
       "id": "whm_support_ability_588",
       "jobKey": "WHM",
       "kind": "ability",
@@ -6497,7 +6497,7 @@
     },
     {
       "actionId": 595,
-      "description": "Select a commitment and review the projected cost.",
+      "description": "Preview giving up 30% of your selected stat. Check the exact cost and ally bonus before you confirm.",
       "id": "whm_support_ability_595",
       "jobKey": "WHM",
       "kind": "ability",
@@ -6508,7 +6508,7 @@
     },
     {
       "actionId": 598,
-      "description": "Select a commitment and review the projected cost.",
+      "description": "Preview giving up 40% of your selected stat. Check the exact cost and ally bonus before you confirm.",
       "id": "whm_support_ability_598",
       "jobKey": "WHM",
       "kind": "ability",
@@ -6519,7 +6519,7 @@
     },
     {
       "actionId": 606,
-      "description": "Select a commitment and review the projected cost.",
+      "description": "Preview giving up 50% of your selected stat. Check the exact cost and ally bonus before you confirm.",
       "id": "whm_support_ability_606",
       "jobKey": "WHM",
       "kind": "ability",
@@ -6530,7 +6530,7 @@
     },
     {
       "actionId": 607,
-      "description": "Select a commitment and review the projected cost.",
+      "description": "Preview giving up 60% of your selected stat. Check the exact cost and ally bonus before you confirm.",
       "id": "whm_support_ability_607",
       "jobKey": "WHM",
       "kind": "ability",
@@ -6541,7 +6541,7 @@
     },
     {
       "actionId": 685,
-      "description": "Lose attack for stronger divine damage.",
+      "description": "Wrath lowers Attack and strengthens Light spells. Choose it in Purification to remove both effects.",
       "id": "whm_support_ability_685",
       "jobKey": "WHM",
       "kind": "ability",
@@ -6552,7 +6552,7 @@
     },
     {
       "actionId": 686,
-      "description": "Lose defense to protect nearby allies.",
+      "description": "Pride lowers your Defense and grants Defense Up to nearby allies.",
       "id": "whm_support_ability_686",
       "jobKey": "WHM",
       "kind": "ability",
@@ -6563,7 +6563,7 @@
     },
     {
       "actionId": 736,
-      "description": "Lose Refresh to collect more overflow.",
+      "description": "Greed lowers Refresh and increases the share of excess HP, MP and TP you collect.",
       "id": "whm_support_ability_736",
       "jobKey": "WHM",
       "kind": "ability",
@@ -6574,7 +6574,7 @@
     },
     {
       "actionId": 738,
-      "description": "Slow spear swings to strengthen Covenants.",
+      "description": "Envy slows your spear attacks and increases the stat bonus your Covenants give allies.",
       "id": "whm_support_ability_738",
       "jobKey": "WHM",
       "kind": "ability",
@@ -6585,7 +6585,7 @@
     },
     {
       "actionId": 739,
-      "description": "Lose HP over time for better MP gifts.",
+      "description": "Gluttony drains your HP over time and increases MP restored by your gifts.",
       "id": "whm_support_ability_739",
       "jobKey": "WHM",
       "kind": "ability",
@@ -6596,7 +6596,7 @@
     },
     {
       "actionId": 741,
-      "description": "Lose accuracy for greater spear skill potency.",
+      "description": "Sloth lowers Accuracy and increases the damage of your spear techniques.",
       "id": "whm_support_ability_741",
       "jobKey": "WHM",
       "kind": "ability",
@@ -6607,7 +6607,7 @@
     },
     {
       "actionId": 742,
-      "description": "Spend more MP to strengthen magical support.",
+      "description": "Lust makes White Magic cost more MP and strengthens your support buffs.",
       "id": "whm_support_ability_742",
       "jobKey": "WHM",
       "kind": "ability",
@@ -6618,7 +6618,7 @@
     },
     {
       "actionId": 745,
-      "description": "Select the MP share for Soul Transfer.",
+      "description": "Set Soul Transfer to spend 5% of your max MP per cast. Selecting this option costs no MP.",
       "id": "whm_support_ability_745",
       "jobKey": "WHM",
       "kind": "ability",
@@ -6629,7 +6629,7 @@
     },
     {
       "actionId": 759,
-      "description": "Select the MP share for Soul Transfer.",
+      "description": "Set Soul Transfer to spend 10% of your max MP per cast. Selecting this option costs no MP.",
       "id": "whm_support_ability_759",
       "jobKey": "WHM",
       "kind": "ability",
@@ -6640,7 +6640,7 @@
     },
     {
       "actionId": 760,
-      "description": "Select the MP share for Soul Transfer.",
+      "description": "Set Soul Transfer to spend 20% of your max MP per cast. Selecting this option costs no MP.",
       "id": "whm_support_ability_760",
       "jobKey": "WHM",
       "kind": "ability",
@@ -6651,7 +6651,7 @@
     },
     {
       "actionId": 761,
-      "description": "Manage the current Covenant.",
+      "description": "Start a new pledge. Choose a stat and amount, then confirm on another party member or Echo within 16 yalms.",
       "id": "whm_support_ability_761",
       "jobKey": "WHM",
       "kind": "ability",
@@ -6662,7 +6662,7 @@
     },
     {
       "actionId": 764,
-      "description": "Manage the current Covenant.",
+      "description": "Choose an active pledge, pick a new percentage and confirm the recipient. The new amount replaces the old one.",
       "id": "whm_support_ability_764",
       "jobKey": "WHM",
       "kind": "ability",
@@ -6673,7 +6673,7 @@
     },
     {
       "actionId": 765,
-      "description": "Manage the current Covenant.",
+      "description": "Choose an active pledge to replace, then a new stat, amount and recipient. The old pledge ends on confirmation.",
       "id": "whm_support_ability_765",
       "jobKey": "WHM",
       "kind": "ability",
@@ -6684,7 +6684,7 @@
     },
     {
       "actionId": 766,
-      "description": "Manage the current Covenant.",
+      "description": "Choose an active pledge to end it immediately. Regain your stat and remove the ally's bonus.",
       "id": "whm_support_ability_766",
       "jobKey": "WHM",
       "kind": "ability",
@@ -6695,7 +6695,7 @@
     },
     {
       "actionId": 767,
-      "description": "Cancel the current selection.",
+      "description": "Cancel this selection and return to Job Abilities. Existing pledges stay active.",
       "id": "whm_support_ability_767",
       "jobKey": "WHM",
       "kind": "ability",
@@ -6706,7 +6706,7 @@
     },
     {
       "actionId": 768,
-      "description": "Choose the amount sent by Soul Transfer.",
+      "description": "Choose how much of your max MP to spend each time you cast Soul Transfer. The default is 5%.",
       "id": "whm_support_ability_768",
       "jobKey": "WHM",
       "kind": "ability",
@@ -6717,7 +6717,7 @@
     },
     {
       "actionId": 596,
-      "description": "Select a party member to receive the previewed pledge.",
+      "description": "Apply the previewed cost and bonus. Target another living party member or Echo within 16 yalms. Self is invalid.",
       "id": "whm_support_ability_596",
       "jobKey": "WHM",
       "kind": "ability",
@@ -7036,7 +7036,7 @@
     },
     {
       "actionId": 109,
-      "description": "Place a barrier on an ally. Solace distributes protection. Misery mirrors it.",
+      "description": "Club and shield required. Spend 40 MP to shield one ally within 16 yalms. Solace shares it. Misery mirrors it.",
       "id": "whm_healer_spell_109",
       "jobKey": "WHM",
       "kind": "spell",
@@ -7047,7 +7047,7 @@
     },
     {
       "actionId": 113,
-      "description": "Barrier party members within 16 yalms of the caster.",
+      "description": "Club and shield required. Spend 30 MP to shield party members within 16 yalms of you for up to 20 seconds.",
       "id": "whm_healer_spell_113",
       "jobKey": "WHM",
       "kind": "spell",

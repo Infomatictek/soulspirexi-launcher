@@ -8,42 +8,42 @@
   "baseline": {
     "profile": "baseline",
     "version": "0.9.57",
-    "tag": "v0.9.57-soulspire-native.46",
-    "commitSha": "e1e78e844544e60e228b2788e52056d0511ba7f6",
+    "tag": "v0.9.57-soulspire-native.47",
+    "commitSha": "e98f5b14606a01729adc01cf6696c30bd21c56e2",
     "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.46/soulspirexi-client-experimental-0.9.57-e1e78e8445-win32.zip",
-    "packageSha256": "d20386419ea7a6865f05087001e00a99bd81b1be86606184141f4336f114486e",
-    "packageSize": 96562513,
+    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.47/soulspirexi-client-experimental-0.9.57-e98f5b1460-win32.zip",
+    "packageSha256": "e79bc92a667bd0067a23369e0f970b5f56aa468a0825c9eb1d2baf16047d1200",
+    "packageSize": 96565188,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Bishop gains ranged Solace and melee Misery at level 10. Intercessor gains Divine Covenant, seven Sins and eight spear techniques. Close the game, sync Testing, then restart VanaCore."
+    "notes": "Sync Testing with the game closed, then restart VanaCore. Bishop wards and custom spells now use Soul unlock levels in the Magic menu. Intercessor actions have individual help and use their own names in the English combat log."
   },
   "compat": {
     "profile": "compat",
     "version": "0.9.57",
-    "tag": "v0.9.57-soulspire-native.46",
-    "commitSha": "e1e78e844544e60e228b2788e52056d0511ba7f6",
+    "tag": "v0.9.57-soulspire-native.47",
+    "commitSha": "e98f5b14606a01729adc01cf6696c30bd21c56e2",
     "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.46/soulspirexi-client-experimental-0.9.57-e1e78e8445-win32.zip",
-    "packageSha256": "d20386419ea7a6865f05087001e00a99bd81b1be86606184141f4336f114486e",
-    "packageSize": 96562513,
+    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.47/soulspirexi-client-experimental-0.9.57-e98f5b1460-win32.zip",
+    "packageSha256": "e79bc92a667bd0067a23369e0f970b5f56aa468a0825c9eb1d2baf16047d1200",
+    "packageSize": 96565188,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Bishop gains ranged Solace and melee Misery at level 10. Intercessor gains Divine Covenant, seven Sins and eight spear techniques. Close the game, sync Testing, then restart VanaCore."
+    "notes": "Sync Testing with the game closed, then restart VanaCore. Bishop wards and custom spells now use Soul unlock levels in the Magic menu. Intercessor actions have individual help and use their own names in the English combat log."
   },
   "native": {
     "profile": "native",
     "version": "0.9.57",
-    "tag": "v0.9.57-soulspire-native.46",
-    "commitSha": "e1e78e844544e60e228b2788e52056d0511ba7f6",
+    "tag": "v0.9.57-soulspire-native.47",
+    "commitSha": "e98f5b14606a01729adc01cf6696c30bd21c56e2",
     "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.46/soulspirexi-client-experimental-0.9.57-e1e78e8445-win32.zip",
-    "packageSha256": "d20386419ea7a6865f05087001e00a99bd81b1be86606184141f4336f114486e",
-    "packageSize": 96562513,
+    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.47/soulspirexi-client-experimental-0.9.57-e98f5b1460-win32.zip",
+    "packageSha256": "e79bc92a667bd0067a23369e0f970b5f56aa468a0825c9eb1d2baf16047d1200",
+    "packageSize": 96565188,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Bishop gains ranged Solace and melee Misery at level 10. Intercessor gains Divine Covenant, seven Sins and eight spear techniques. Close the game, sync Testing, then restart VanaCore.",
+    "notes": "Sync Testing with the game closed, then restart VanaCore. Bishop wards and custom spells now use Soul unlock levels in the Magic menu. Intercessor actions have individual help and use their own names in the English combat log.",
     "independentFlintlockModels": true
   },
-  "manifestVersion": "2.2.3-testing.74"
+  "manifestVersion": "2.2.3-testing.75"
 }

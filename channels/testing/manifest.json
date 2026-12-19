@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.74",
+  "manifestVersion": "2.2.3-testing.75",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
-    "version": "main-whm-0127",
+    "version": "main-whm-0128",
     "branch": "main",
-    "commit": "2910cf0aa625577c44f502b750201923b7907d23",
+    "commit": "db4c8e6070b5e891706784291990e132cecd174b",
     "crystalJobsHooks": 27,
-    "notes": "White Mage stances, wards, Covenants and spear techniques require the paired Main server and Testing .74 content."
+    "notes": "Bishop and Intercessor ability failure messages require the paired Main server. Confirm Pledge needs another living party member or Echo within 16 yalms."
   },
   "serverName": "SoulspireXI",
   "tagline": "Faerie Companions (Eos & Titania) • Job Specs • 4-Tier Weaponskill Talent Trees",
@@ -9635,8 +9635,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/abilities.json",
       "targetPath": "vanacore/soulspire_core/cache/abilities.json",
-      "sha256": "f5b150c63b5fb98b99fceb7cb042c501393d595e7929c394a427fcd6f924cbb3",
-      "size": 232841
+      "sha256": "8753e96010709e0d9f8aa41d77789eb4d19504d3996c582968dc19144370a63c",
+      "size": 235272
     },
     {
       "category": "addon",
@@ -9649,7 +9649,7 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/manifest.json",
       "targetPath": "vanacore/soulspire_core/cache/manifest.json",
-      "sha256": "2c035ddb4354aa36943adf8f34b0180ec67f734eefea2f7b50e3dbae00e526e6",
+      "sha256": "1ed69c89ed661e9fb7bb63260fd0334e256af4aad1497eeb53a1db7c1a13cb9f",
       "size": 1976
     },
     {
@@ -9705,8 +9705,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/spell_names.lua",
       "targetPath": "vanacore/soulspire_core/core/spell_names.lua",
-      "sha256": "105f67b8873b44f6b0bfe260e23f049697420bfe026dd6b67f42abba84c90948",
-      "size": 7333
+      "sha256": "22587811c249363df469479a85aa8929bab0d4a82e2011bd568ee5a009bf5948",
+      "size": 8832
     },
     {
       "category": "addon",
@@ -9915,8 +9915,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_actions.tsv",
       "targetPath": "vanacore/soulspire_core/data/soul_actions.tsv",
-      "sha256": "3f99aa5c55ef39a53fe7431778628d6a520e1e9dbed142d997ce047dfece60de",
-      "size": 32971
+      "sha256": "f0c6aef2386663cd7dc70ff38074a657aa2e7da7d8b029fcf4b13ed199e9757b",
+      "size": 35402
     },
     {
       "category": "addon",
@@ -12709,54 +12709,54 @@
     "baseline": {
       "profile": "baseline",
       "version": "0.9.57",
-      "tag": "v0.9.57-soulspire-native.46",
-      "commitSha": "e1e78e844544e60e228b2788e52056d0511ba7f6",
+      "tag": "v0.9.57-soulspire-native.47",
+      "commitSha": "e98f5b14606a01729adc01cf6696c30bd21c56e2",
       "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.46/soulspirexi-client-experimental-0.9.57-e1e78e8445-win32.zip",
-      "packageSha256": "d20386419ea7a6865f05087001e00a99bd81b1be86606184141f4336f114486e",
-      "packageSize": 96562513,
+      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.47/soulspirexi-client-experimental-0.9.57-e98f5b1460-win32.zip",
+      "packageSha256": "e79bc92a667bd0067a23369e0f970b5f56aa468a0825c9eb1d2baf16047d1200",
+      "packageSize": 96565188,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Bishop gains ranged Solace and melee Misery at level 10. Intercessor gains Divine Covenant, seven Sins and eight spear techniques. Close the game, sync Testing, then restart VanaCore."
+      "notes": "Sync Testing with the game closed, then restart VanaCore. Bishop wards and custom spells now use Soul unlock levels in the Magic menu. Intercessor actions have individual help and use their own names in the English combat log."
     },
     "compat": {
       "profile": "compat",
       "version": "0.9.57",
-      "tag": "v0.9.57-soulspire-native.46",
-      "commitSha": "e1e78e844544e60e228b2788e52056d0511ba7f6",
+      "tag": "v0.9.57-soulspire-native.47",
+      "commitSha": "e98f5b14606a01729adc01cf6696c30bd21c56e2",
       "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.46/soulspirexi-client-experimental-0.9.57-e1e78e8445-win32.zip",
-      "packageSha256": "d20386419ea7a6865f05087001e00a99bd81b1be86606184141f4336f114486e",
-      "packageSize": 96562513,
+      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.47/soulspirexi-client-experimental-0.9.57-e98f5b1460-win32.zip",
+      "packageSha256": "e79bc92a667bd0067a23369e0f970b5f56aa468a0825c9eb1d2baf16047d1200",
+      "packageSize": 96565188,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Bishop gains ranged Solace and melee Misery at level 10. Intercessor gains Divine Covenant, seven Sins and eight spear techniques. Close the game, sync Testing, then restart VanaCore."
+      "notes": "Sync Testing with the game closed, then restart VanaCore. Bishop wards and custom spells now use Soul unlock levels in the Magic menu. Intercessor actions have individual help and use their own names in the English combat log."
     },
     "native": {
       "profile": "native",
       "version": "0.9.57",
-      "tag": "v0.9.57-soulspire-native.46",
-      "commitSha": "e1e78e844544e60e228b2788e52056d0511ba7f6",
+      "tag": "v0.9.57-soulspire-native.47",
+      "commitSha": "e98f5b14606a01729adc01cf6696c30bd21c56e2",
       "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.46/soulspirexi-client-experimental-0.9.57-e1e78e8445-win32.zip",
-      "packageSha256": "d20386419ea7a6865f05087001e00a99bd81b1be86606184141f4336f114486e",
-      "packageSize": 96562513,
+      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.47/soulspirexi-client-experimental-0.9.57-e98f5b1460-win32.zip",
+      "packageSha256": "e79bc92a667bd0067a23369e0f970b5f56aa468a0825c9eb1d2baf16047d1200",
+      "packageSize": 96565188,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Bishop gains ranged Solace and melee Misery at level 10. Intercessor gains Divine Covenant, seven Sins and eight spear techniques. Close the game, sync Testing, then restart VanaCore.",
+      "notes": "Sync Testing with the game closed, then restart VanaCore. Bishop wards and custom spells now use Soul unlock levels in the Magic menu. Intercessor actions have individual help and use their own names in the English combat log.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.74"
+    "manifestVersion": "2.2.3-testing.75"
   },
-  "version": "2.2.3-testing.74",
-  "notes": "Bishop gains ranged Solace and melee Misery at level 10. Intercessor gains Divine Covenant, seven Sins and eight spear techniques. Close the game, sync Testing, then restart VanaCore.",
+  "version": "2.2.3-testing.75",
+  "notes": "Sync Testing with the game closed, then restart VanaCore. Bishop wards and custom spells now use Soul unlock levels in the Magic menu. Intercessor actions have individual help and use their own names in the English combat log.",
   "retailCompatibility": [
     {
       "schema": 1,
       "region": "US",
       "version": "30261204_0",
       "adapter": "dec26",
-      "packageSha256": "d20386419ea7a6865f05087001e00a99bd81b1be86606184141f4336f114486e",
+      "packageSha256": "e79bc92a667bd0067a23369e0f970b5f56aa468a0825c9eb1d2baf16047d1200",
       "registryHash": "6e1f5eb511fb2643",
       "identityHash": "6e1f5eb511fb2643",
       "sha256": "B450DD1FE70208AF15B3FFB4E39B1F30F5FCCEB44229647CC4A3EE45A9A9758C",
@@ -12817,7 +12817,7 @@
       "region": "EU",
       "version": "30261204_0",
       "adapter": "dec26",
-      "packageSha256": "d20386419ea7a6865f05087001e00a99bd81b1be86606184141f4336f114486e",
+      "packageSha256": "e79bc92a667bd0067a23369e0f970b5f56aa468a0825c9eb1d2baf16047d1200",
       "registryHash": "6e1f5eb511fb2643",
       "identityHash": "6e1f5eb511fb2643",
       "sha256": "B450DD1FE70208AF15B3FFB4E39B1F30F5FCCEB44229647CC4A3EE45A9A9758C",
@@ -12878,7 +12878,7 @@
       "region": "JP",
       "version": "30261204_0",
       "adapter": "dec26",
-      "packageSha256": "d20386419ea7a6865f05087001e00a99bd81b1be86606184141f4336f114486e",
+      "packageSha256": "e79bc92a667bd0067a23369e0f970b5f56aa468a0825c9eb1d2baf16047d1200",
       "registryHash": "6e1f5eb511fb2643",
       "identityHash": "6e1f5eb511fb2643",
       "sha256": "B450DD1FE70208AF15B3FFB4E39B1F30F5FCCEB44229647CC4A3EE45A9A9758C",
