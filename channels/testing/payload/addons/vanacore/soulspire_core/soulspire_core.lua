@@ -74,6 +74,7 @@ local FlintlockMod   = load_mod('flintlock',      'core.flintlock')
 local MobStatusMod   = load_mod('mob_status',     'core.mob_status')
 local SpellNames     = load_mod('spell_names',    'core.spell_names')
 local Torrent        = load_mod('arcane_torrent', 'core.arcane_torrent')
+local WhmTest        = load_mod('whm_test',       'core.whm_test')
 local SoulHudBridge  = load_mod('soulhud_bridge', 'core.soulhud_bridge')
 
 local CharacterMod   = load_mod('character',      'modules.character')
@@ -609,6 +610,11 @@ if type(vana) == 'table' and vana.events then
 
     vana.events.on('present', function()
         local now = native_clock()
+        if WhmTest and not between_zones and not pcall(WhmTest.present) then
+            pcall(WhmTest.reset)
+            WhmTest=nil
+            print('[WHM Test] Preview stopped. Reload the addon before retrying.')
+        end
         if Torrent and not between_zones then
             if not pcall(Torrent.present, now) then pcall(Torrent.reset) end
         end
@@ -765,6 +771,7 @@ if type(vana) == 'table' and vana.events then
             end
         end
         if id == 0x00A or id == 0x00B then
+            if WhmTest then pcall(WhmTest.reset) end
             if Torrent then pcall(Torrent.reset) end
             -- Login can deliver load and zone-in together. A real zone-out
             -- always wins, including rapid re-entry into the same zone.
@@ -903,6 +910,15 @@ if type(vana) == 'table' and vana.events then
         local cmd = e.command:match('^%s*(.-)%s*$')
         local low = string.lower(cmd)
 
+        if low == '/whmtest' or low:match('^/whmtest%s') then
+            if e.blocked or e.injected or between_zones then return true end
+            if not WhmTest then print('[WHM Test] Unavailable. Sync Testing with the game closed.')
+            elseif not pcall(WhmTest.command,low:sub(9)) then
+                pcall(WhmTest.reset)
+                print('[WHM Test] Preview unavailable. Check the Testing installation.')
+            end
+            return true
+        end
         if low == '/soulspire' or low == '/ss' then
             toggle_hub(nil)
             return true
@@ -1009,11 +1025,13 @@ if type(vana) == 'table' and vana.events then
     end)
 
     vana.events.on('zone_change', function()
+        if WhmTest then pcall(WhmTest.reset) end
         if Torrent then pcall(Torrent.reset) end
         close_hub('zone_change')
     end)
 
     vana.events.on('logout', function()
+        if WhmTest then pcall(WhmTest.reset) end
         if Torrent then pcall(Torrent.reset) end
         between_zones, last_zone_in = true, nil
         caps_sync_due_at, last_known_job = 0, 0
@@ -1021,6 +1039,7 @@ if type(vana) == 'table' and vana.events then
     end)
 
     vana.events.on('unload', function()
+        if WhmTest then pcall(WhmTest.reset) end
         if Torrent then pcall(Torrent.reset) end
         close_hub('addon_unload')
         save_core_settings()
