@@ -1,5 +1,5 @@
 -- Pass the matching VanaCore source or extracted runtime root as argument 1.
-local core='channels/testing/payload/addons/vanacore/soulspire_core/'
+local core=arg[2] or 'channels/testing/payload/addons/vanacore/soulspire_core/'
 package.path=assert(arg[1])..'/addons/vanacore/libs/?.lua;'..package.path
 local resources=require('windower.res.weapon_skills')
 local callbacks,active,labels={},1,{}
