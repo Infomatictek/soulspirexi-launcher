@@ -100,9 +100,23 @@ function M.new(install_dir, identity_mod, addon_dir)
         return out
     end
 
+    -- The catalog lists the root actions only. In-game submenus are
+    -- controlled exclusively by the server's current ability packet.
+    local intercessor_root = {
+        [543]=10, [785]=10, [787]=10, [545]=10, [546]=10, [768]=10,
+        [548]=20, [549]=25, [550]=30, [551]=35, [591]=40, [552]=45,
+        [554]=60, [555]=70, [556]=75,
+    }
+
+    local function is_intercessor(active)
+        return active and active.known ~= false and active.job == 3 and active.branch == 3
+    end
+
     function self:sync_row_limit(active)
         local wanted = self.row_limit
-        if active and active.known ~= false and active.job == 1 then
+        if is_intercessor(active) then
+            wanted = math.max(wanted, self.intercessor_length or 0)
+        elseif active and active.known ~= false and active.job == 1 then
             wanted = math.max(wanted, (self.warrior_name_lengths or {})[active.branch] or 0)
         end
         if self.applied_row_limit ~= wanted and vana and vana.soulspire and type(vana.soulspire.set_row_limit) == 'function' then
@@ -220,9 +234,12 @@ function M.new(install_dir, identity_mod, addon_dir)
         end
 
         if type(vana) == 'table' and vana.soulspire then
+            self.intercessor_length = 0
             self.warrior_name_lengths = {}
             for _, action in ipairs(actions) do
-                if action.job == 1 and action.kind == KIND_MAP.ability then
+                if is_intercessor(action) then
+                    self.intercessor_length = math.max(self.intercessor_length, #action.name)
+                elseif action.job == 1 and action.kind == KIND_MAP.ability then
                     local lengths = self.warrior_name_lengths
                     lengths[action.branch] = math.max(lengths[action.branch] or 0, #action.name)
                 end
@@ -254,6 +271,10 @@ function M.new(install_dir, identity_mod, addon_dir)
     end
 
     function self:check_visibility(kind, id, level_override)
+        if kind == KIND_MAP.ability and self.identity and self.identity.active and is_intercessor(self.identity:active()) then
+            local level = intercessor_root[id]
+            return level and (level_override or 0) >= level and 'show' or 'hide'
+        end
         if type(vana) == 'table' and vana.soulspire and type(vana.soulspire.decide_visibility) == 'function' then
             return vana.soulspire.decide_visibility(kind, id, level_override or 0)
         end

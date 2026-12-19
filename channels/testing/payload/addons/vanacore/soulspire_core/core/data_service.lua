@@ -1203,7 +1203,7 @@ DataService.SOUL_ELIGIBLE_SKILLS = {
     chiweaver      = { 1 },
     sensei         = { 12 },
     -- WHM
-    bishop         = { 11, 12 },
+    bishop         = { 11 },
     zealot         = { 12 },
     valkyrie       = { 8 },
     -- BLM

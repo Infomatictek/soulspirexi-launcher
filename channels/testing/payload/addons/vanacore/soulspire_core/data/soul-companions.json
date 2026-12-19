@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "registryVersion": "2026.11.22-66-souls-approved",
-  "companionHash": "838e317b96c338b7",
+  "companionHash": "5b59d6b4ef2dfb51",
   "trustSpellBaseId": 896,
   "trustSpellLastSoulId": 961,
   "trustSpellMaxId": 1023,
@@ -125,7 +125,7 @@
       "iconAsset": "assets/crystals/bishop.png",
       "iconId": 22,
       "iconIdV2": 1038,
-      "description": "Bishop (WHM Healer) - Proactive Barrier-Cure & Afflatus Solace Conduit (Lv10+): converts Cure healing and..."
+      "description": "Bishop (WHM Healer) - Heals allies and protects them with dedicated wards in Afflatus Solace."
     },
     {
       "spellId": 903,
@@ -159,7 +159,7 @@
       "iconAsset": "assets/crystals/valkyrie.png",
       "iconId": 22,
       "iconIdV2": 1014,
-      "description": "Intercessor (WHM Support) - A polearm support Soul that rescues one ally after enemy damage interrupts a spell."
+      "description": "Intercessor (WHM Support) - Wields a polearm and strikes with Light and spear techniques."
     },
     {
       "spellId": 905,

@@ -4,9 +4,9 @@
   "manifestVersion": "2.2.3-testing.74",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
-    "version": "Bishop and Intercessor",
+    "version": "main-whm-0127",
     "branch": "main",
-    "commit": "56f00b2195be940ef9a5ffce560358f055cf2011",
+    "commit": "2910cf0aa625577c44f502b750201923b7907d23",
     "crystalJobsHooks": 27,
     "notes": "White Mage stances, wards, Covenants and spear techniques require the paired Main server and Testing .74 content."
   },
@@ -9635,8 +9635,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/abilities.json",
       "targetPath": "vanacore/soulspire_core/cache/abilities.json",
-      "sha256": "fecb6baf5f3ef7c08dbd988208df7fa533c50297454d0d8720fbc44296f79518",
-      "size": 232845
+      "sha256": "f5b150c63b5fb98b99fceb7cb042c501393d595e7929c394a427fcd6f924cbb3",
+      "size": 232841
     },
     {
       "category": "addon",
@@ -9649,15 +9649,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/manifest.json",
       "targetPath": "vanacore/soulspire_core/cache/manifest.json",
-      "sha256": "caa867956decb3d16109134e904feadd62e7d218b8b171b90b3c117e05329059",
+      "sha256": "2c035ddb4354aa36943adf8f34b0180ec67f734eefea2f7b50e3dbae00e526e6",
       "size": 1976
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/souls.json",
       "targetPath": "vanacore/soulspire_core/cache/souls.json",
-      "sha256": "f33bfd89cf0491bef82178b049a7cb62417e566f4342f836fcfaf7fe4850bd2a",
-      "size": 129518
+      "sha256": "86af5890432a6fbde90e60f75019515781c67f0311f3436f0e18913c1f999334",
+      "size": 129553
     },
     {
       "category": "addon",
@@ -9684,8 +9684,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/actions.lua",
       "targetPath": "vanacore/soulspire_core/core/actions.lua",
-      "sha256": "e8bc05d092f0343c8ea23dbccb1637e54398026f9215b303c39fbfff8ebd516c",
-      "size": 10620
+      "sha256": "63b5b09564771a5d35782b42a6762b4feef65ffbc44614b424da60536533bec2",
+      "size": 11676
     },
     {
       "category": "addon",
@@ -9726,8 +9726,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/data_service.lua",
       "targetPath": "vanacore/soulspire_core/core/data_service.lua",
-      "sha256": "7b70c0e1e1c12f63d0e5068576cc9ccdb52984e442c693d1683a121a2a654e23",
-      "size": 56510
+      "sha256": "5d1854219b61896b44e45c4c69daaaad454d1eb8d72471a175daa34f527fcd9c",
+      "size": 56506
     },
     {
       "category": "addon",
@@ -9887,8 +9887,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-companions.json",
       "targetPath": "vanacore/soulspire_core/data/soul-companions.json",
-      "sha256": "6d541a1e9c12dd35d347ae4268f1dbe987cf78ce50eed952342396ea4e21b8e2",
-      "size": 37332
+      "sha256": "dc17629431724fffaacd721eca8e30ba081529bcf69f8824c737e6a69639a272",
+      "size": 37295
     },
     {
       "category": "addon",
@@ -10062,8 +10062,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/soulhud_tips.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_tips.lua",
-      "sha256": "baecf179d299683dc85dfdbb66c0845c3da63af188e0c5878281d000dcc011a3",
-      "size": 105506
+      "sha256": "09f216a26b14859211a9a2e856f045007891414273b7c94dee70a36aee5f53cc",
+      "size": 105694
     },
     {
       "category": "addon",
@@ -10104,8 +10104,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/status_catalog.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/status_catalog.lua",
-      "sha256": "70639630f8d113dcbf9e6b1eb2e1b833098c72ae90cb27b8f9a3caed5585c565",
-      "size": 17478
+      "sha256": "e91980cdcb6616c55cfe35922fac341ba3c993be8989cae3ecb962bfdecab707",
+      "size": 17483
     },
     {
       "category": "addon",

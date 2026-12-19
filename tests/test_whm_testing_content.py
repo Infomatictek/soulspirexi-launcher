@@ -45,7 +45,7 @@ class WhiteMageContent(unittest.TestCase):
         by_id = {r["id"]: r for r in entries}
         for soul in (s for s in souls if s["id"] in SOULS.values()):
             bishop = soul["id"] == "whm_healer"
-            self.assertEqual(len(soul["abilityIds"]), 6 if bishop else 14)
+            self.assertEqual(len(soul["abilityIds"]), 6 if bishop else 15)
             self.assertEqual(len(soul["spellIds"]), 2 if bishop else 20)
             text = [soul["summary"], *soul["highlights"]]
             for kind in ("ability", "spell", "trait"):
@@ -54,3 +54,24 @@ class WhiteMageContent(unittest.TestCase):
                     self.assertEqual((entry["soulId"], entry["kind"]), (soul["id"], kind))
                     text.append(entry["description"])
             self.assertNotRegex(" ".join(text), r"Wingmate|Vigil Lance|Escort|Cures apply Solace Ward")
+
+    def test_current_ward_and_echo_descriptions(self):
+        cache = CORE / "cache"
+        manifest = json.loads((cache / "manifest.json").read_bytes())
+        for file in ("abilities", "souls"):
+            data = json.loads((cache / (file + ".json")).read_bytes())
+            for key in ("contentVersion", "registryHash"):
+                self.assertEqual(data[key], manifest[key])
+        entries = json.loads((cache / "abilities.json").read_bytes())["entries"]
+        for row in entries:
+            if row["soulId"] != "whm_healer":
+                continue
+            self.assertNotIn("15y party", row["description"])
+            if row["name"] in ("Martyr", "Devotion"):
+                self.assertEqual(row["recast"], "15s")
+        guide = next(s for s in data["souls"] if s["id"] == "whm_support")
+        self.assertIn("whm_support_ability_768", guide["abilityIds"])
+        echoes = json.loads((CORE / "data/soul-companions.json").read_bytes())["companions"]
+        descriptions = {e["soulId"]: e["description"] for e in echoes}
+        self.assertIn("wards", descriptions["whm_healer"])
+        self.assertIn("spear", descriptions["whm_support"])
