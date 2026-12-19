@@ -1,0 +1,56 @@
+"""Check the White Mage data consumed by the native Testing client."""
+import json
+import unittest
+from pathlib import Path
+
+
+CHANNEL = Path(__file__).resolve().parents[1] / "channels/testing"
+CORE = CHANNEL / "payload/addons/vanacore/soulspire_core"
+SOULS = {"bishop": "whm_healer", "valkyrie": "whm_support"}
+
+
+def table(name):
+    for line in (CORE / "data" / name).read_text(encoding="utf-8").splitlines():
+        row = line.split("\t")
+        if row[0] in SOULS:
+            yield (SOULS[row[0]], row[1], int(row[2])), row[3:]
+
+
+class WhiteMageContent(unittest.TestCase):
+    def test_action_labels_and_native_pages(self):
+        entries = json.loads((CORE / "cache/abilities.json").read_bytes())["entries"]
+        catalog = {(r["soulId"], r["kind"], r["actionId"]): r for r in entries
+                   if r["soulId"] in SOULS.values() and "actionId" in r}
+        actions = list(table("soul_actions.tsv"))
+        self.assertEqual(len(actions), 78)
+        self.assertEqual(set(catalog), set(dict(actions)))
+        visible = dict(table("visibility.tsv"))
+        self.assertEqual(len(visible), 32)
+        for key, label in actions:
+            row = catalog[key]
+            self.assertEqual(label, [row["name"], row["description"]])
+            # Only server packet 0x0AC knows which Covenant or Sin page is open.
+            if key[:2] == ("whm_support", "ability"):
+                self.assertNotIn(key, visible)
+            else:
+                self.assertEqual(visible[key], [str(row["unlockLevel"]), "unlock"])
+        for code, name in [(757, "Afflatus Solace"), (758, "Afflatus Misery")]:
+            key = ("whm_healer", "ability", code)
+            self.assertEqual(catalog[key]["name"], name)
+            self.assertEqual(visible[key], ["10", "unlock"])
+
+    def test_character_screen_references_current_kit(self):
+        souls = json.loads((CORE / "cache/souls.json").read_bytes())["souls"]
+        entries = json.loads((CORE / "cache/abilities.json").read_bytes())["entries"]
+        by_id = {r["id"]: r for r in entries}
+        for soul in (s for s in souls if s["id"] in SOULS.values()):
+            bishop = soul["id"] == "whm_healer"
+            self.assertEqual(len(soul["abilityIds"]), 6 if bishop else 14)
+            self.assertEqual(len(soul["spellIds"]), 2 if bishop else 20)
+            text = [soul["summary"], *soul["highlights"]]
+            for kind in ("ability", "spell", "trait"):
+                for key in soul[kind + "Ids"]:
+                    entry = by_id[key]
+                    self.assertEqual((entry["soulId"], entry["kind"]), (soul["id"], kind))
+                    text.append(entry["description"])
+            self.assertNotRegex(" ".join(text), r"Wingmate|Vigil Lance|Escort|Cures apply Solace Ward")

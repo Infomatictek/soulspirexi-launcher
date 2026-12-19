@@ -93,7 +93,8 @@ local SOULS = {
     sensei         = { w = 'Staff', p = 'Agile staff master. Dodges and parries incoming blows, ripostes misses, and anchors threat through Counterstance.' },
     chiweaver      = { w = 'Bare fists only', p = 'Empty-handed healer. Landing melee Chi bolts and ranged hand-to-hand weaponskills builds Chi Flow, which powers party-wide Chi Blast heals. Runs on zero MP.', scale = 'Runs purely on melee Chi Flow with zero MP. More Chi means stronger healing and more debuffs cleansed.' },
     blackbelt      = { w = 'Hand-to-Hand', p = 'Pure hand-to-hand striker. Gives up weapon variety for relentless kicks, Double Attack, crits and constant weaponskill flow.' },
-    bishop         = { w = 'Club (+ Shield)', p = 'Proactive white mage. Cure healing and overhealing become Solace Ward barriers, and Banish, Holy or Club weaponskills stack Sacred Grace.' },
+    bishop         = { w = 'Club and shield', p = 'Use Afflatus Solace for ranged attacks or Afflatus Misery for melee. Switch outside enmity on a shared ten-minute timer.', scale = 'Healing Magic skill, MND and Cure Potency strengthen your wards and automatic Light attacks.' },
+    valkyrie       = { w = 'Polearm', p = 'Open Divine Covenant in Job Abilities to pledge an attribute. Spend HP or MP to restore party MP. Absolve takes an ailment as a Sin.', scale = 'Gain up to four Covenants and five Sin slots as you level. Spear techniques use TP.' },
     necromancer    = { w = 'Scythe', p = 'Raise a single tank or lead a group of undead against one enemy. Give orders through the Magic menu.' },
     crimsonduelist = { w = '1H Sword, empty off-hand', p = 'Frontline duelist. Parries and ripostes, and gets tougher for every enfeeble on the enemy, backed by instant barriers.' },
     templar        = { w = 'Club + Shield', p = 'Holy frontliner healer. Single-target Cures splash to the whole party as heal-over-time, and melee hits pulse extra healing.' },
@@ -311,14 +312,29 @@ E.chiweaver = {
     },
 }
 
+E.valkyrie = {
+    pips = {
+        core = 'Choose Divine Covenant, Establish, an attribute and an intensity. Review the cost before you confirm on a party member.',
+        scale = 'Pledges start at 10% and rise in 10-point steps. An ally gains 80% of the cost before bonuses.',
+        live = function(c) return ('%d of %d Covenants active.'):format(num(c.kv, 'links'), num(c.kv, 'slots')) end,
+        nxt = function(c) return num(c.kv, 'polearm') == 0 and 'Equip a polearm.' or 'Stay within 20 yalms to maintain the pledge.' end,
+    },
+    bar = {
+        core = 'Absolve takes one ailment from an ally. Each distinct Sin gives a benefit and a burden.',
+        scale = 'Carry three families at level 10, four at 40 and five at 70.',
+        live = function(c) return ('%d of %d Sin slots used.'):format(num(c.kv, 'sins'), num(c.kv, 'families')) end,
+        nxt = function(c) return num(c.kv, 'sins') > 0 and 'Use Purification to remove a chosen Sin.' or 'Self-Punishment takes a half-strength Sin.' end,
+    },
+}
+
 E.bishop = {
     pips = {
         core  = 'Build: casting Banish, Holy or landing a Club/Staff weaponskill grants +1 Sacred Grace (up to 3) and restores 6% Max MP. Spend: at 3 stacks, your next Curaga, Esuna or Auspice consumes Sacred Grace to pulse a 15y party Regen.',
-        scale = 'Single-target Cures also wrap the target in a Solace Ward Stoneskin (35-50% of heal, up to 30% Max HP) and -8% damage taken.',
+        scale = 'Vigil Ward spreads protection in Solace and mirrors it in Misery. Chapel Ward protects allies within 16 yalms. Ordinary Cures grant no ward.',
         live  = function(c)
             local g = math.floor(num(c.kv, 'grace'))
             local sol = math.floor(num(c.kv, 'solace'))
-            local stance = sol == 1 and 'Afflatus Solace active (100% SIRD).' or (sol == 2 and 'Afflatus Misery active (100% SIRD).' or 'No Afflatus stance active.')
+            local stance = sol == 1 and 'Afflatus Solace active (20 yalms).' or (sol == 2 and 'Afflatus Misery active (melee range).' or 'No Afflatus stance active.')
             return ('%d/3 Sacred Grace. %s'):format(g, stance)
         end,
         nxt   = function(c)
@@ -334,10 +350,10 @@ E.bishop = {
             local v = num(c.kv, 'veil_rem')
             if v > 0 then return ('Divine Veil is active for %s: your next Cure or Erase splashes to the whole party!'):format(secs(v)) end
             local w = num(c.kv, 'ward_rem')
-            if w > 0 then return ('Solace Ward (-8%% damage taken + Stoneskin) is active for %s.'):format(secs(w)) end
+            if w > 0 then return ('Your ward (-8%% damage taken) is active for %s.'):format(secs(w)) end
             local g = num(c.kv, 'grace_rem')
             if g > 0 then return ('Sacred Grace stacks last %s.'):format(secs(g)) end
-            return 'Divine Veil and Solace Ward are currently idle.'
+            return 'Divine Veil and your ward are currently idle.'
         end,
         nxt   = function(c)
             if num(c.kv, 'veil_rem') > 0 then return 'Cast a high-tier single-target Cure or Erase now to splash it party-wide.' end
