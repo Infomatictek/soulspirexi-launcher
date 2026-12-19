@@ -15,6 +15,30 @@ try
     ControllerChecks.Run(root);
     if (args is ["--controller-checks"]) return;
     NativeDataChecks.Run(root);
+    if (args is ["--whm-sync", var repo])
+    {
+        var channel = Path.Combine(repo, "channels", "testing");
+        var whmFeed = JsonSerializer.Deserialize<LauncherManifest>(
+            File.ReadAllBytes(Path.Combine(channel, "manifest.json")), new JsonSerializerOptions(JsonSerializerDefaults.Web))!;
+        Require(ManifestUpdateService.ValidateManifestForChannel(whmFeed, UpdateChannel.Testing, out var why), why);
+        var files = Launcher3.NativeSync.ResolveFiles(whmFeed.Files);
+        const string core = "addons/vanacore/soulspire_core/";
+        var targets = new List<string> { core + "soulspire_core.lua", core + "core/whm_test.lua", core + "whm/clips.lua" };
+        foreach (var n in new[] {77,78,79,80,83,84,85}) targets.Add($"pivot/soulspirexi/ROM/68/{n}.DAT");
+        for (var n = 1; n <= 7; n++) targets.Add($"{core}whm/pose{n}.lua");
+        foreach (var c in "abcdefghijklmnop") targets.Add($"{core}whm/qx{c}.wav");
+        foreach (var name in targets)
+        {
+            var entry = files[name];
+            Require(entry.SourcePath.StartsWith("channels/testing/payload/") && !entry.SourcePath.Contains(".."), name);
+            var file = Path.Combine(root, "clean", name);
+            Directory.CreateDirectory(Path.GetDirectoryName(file)!);
+            File.Copy(Path.Combine(repo, entry.SourcePath), file);
+            Require(Hash(file).Equals(entry.Sha256, StringComparison.OrdinalIgnoreCase), name);
+        }
+        Console.WriteLine($"Testing sync resolved and verified {targets.Count} WHM files.");
+        return;
+    }
     if (args is ["--testing-profile", var feed]) { TestingProfileChecks.Run(feed); return; }
     if (args is ["--testing-profile", var path, var area, var install]) { TestingProfileChecks.Run(path, area, install); return; }
     if (args is ["--native-data-checks"]) return;

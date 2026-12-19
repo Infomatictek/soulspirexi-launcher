@@ -42,8 +42,8 @@
     "packageSize": 96565719,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Sync Testing with the game closed, then restart VanaCore. Bishop wards and custom spells now use Soul unlock levels in the Magic menu. Intercessor actions have individual help and use their own names in the English combat log.",
+    "notes": "Sync Testing with the game closed and restart VanaCore. Stand idle and enter /whmtest for 16 White Mage motion and sound previews. Use /whmtest stop to end motion. Local auditions only. No TP or action changes.",
     "independentFlintlockModels": true
   },
-  "manifestVersion": "2.2.3-testing.75"
+  "manifestVersion": "2.2.3-testing.76"
 }
