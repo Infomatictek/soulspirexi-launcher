@@ -752,6 +752,198 @@
       "promoteToBaseOnStableRelease": true,
       "reason": "Read optional per-soul progression from the private HUD in Soul Sanctum."
     },
+    "addons/vanacore/soulspire_core/core/whm_test.lua": {
+      "kind": "testing_only",
+      "category": "whm_motion_preview",
+      "promoteToBaseOnStableRelease": false,
+      "reason": "Opt-in WHM preview for idle VanaCore testers. Keep off Stable until verified in game."
+    },
+    "addons/vanacore/soulspire_core/whm/clips.lua": {
+      "kind": "testing_only",
+      "category": "whm_motion_preview",
+      "promoteToBaseOnStableRelease": false,
+      "reason": "Opt-in WHM preview for idle VanaCore testers. Keep off Stable until verified in game."
+    },
+    "addons/vanacore/soulspire_core/whm/pose1.lua": {
+      "kind": "testing_only",
+      "category": "whm_motion_preview",
+      "promoteToBaseOnStableRelease": false,
+      "reason": "Opt-in WHM preview for idle VanaCore testers. Keep off Stable until verified in game."
+    },
+    "addons/vanacore/soulspire_core/whm/pose2.lua": {
+      "kind": "testing_only",
+      "category": "whm_motion_preview",
+      "promoteToBaseOnStableRelease": false,
+      "reason": "Opt-in WHM preview for idle VanaCore testers. Keep off Stable until verified in game."
+    },
+    "addons/vanacore/soulspire_core/whm/pose3.lua": {
+      "kind": "testing_only",
+      "category": "whm_motion_preview",
+      "promoteToBaseOnStableRelease": false,
+      "reason": "Opt-in WHM preview for idle VanaCore testers. Keep off Stable until verified in game."
+    },
+    "addons/vanacore/soulspire_core/whm/pose4.lua": {
+      "kind": "testing_only",
+      "category": "whm_motion_preview",
+      "promoteToBaseOnStableRelease": false,
+      "reason": "Opt-in WHM preview for idle VanaCore testers. Keep off Stable until verified in game."
+    },
+    "addons/vanacore/soulspire_core/whm/pose5.lua": {
+      "kind": "testing_only",
+      "category": "whm_motion_preview",
+      "promoteToBaseOnStableRelease": false,
+      "reason": "Opt-in WHM preview for idle VanaCore testers. Keep off Stable until verified in game."
+    },
+    "addons/vanacore/soulspire_core/whm/pose6.lua": {
+      "kind": "testing_only",
+      "category": "whm_motion_preview",
+      "promoteToBaseOnStableRelease": false,
+      "reason": "Opt-in WHM preview for idle VanaCore testers. Keep off Stable until verified in game."
+    },
+    "addons/vanacore/soulspire_core/whm/pose7.lua": {
+      "kind": "testing_only",
+      "category": "whm_motion_preview",
+      "promoteToBaseOnStableRelease": false,
+      "reason": "Opt-in WHM preview for idle VanaCore testers. Keep off Stable until verified in game."
+    },
+    "addons/vanacore/soulspire_core/whm/qxa.wav": {
+      "kind": "testing_only",
+      "category": "whm_motion_preview",
+      "promoteToBaseOnStableRelease": false,
+      "reason": "Opt-in WHM preview for idle VanaCore testers. Keep off Stable until verified in game."
+    },
+    "addons/vanacore/soulspire_core/whm/qxb.wav": {
+      "kind": "testing_only",
+      "category": "whm_motion_preview",
+      "promoteToBaseOnStableRelease": false,
+      "reason": "Opt-in WHM preview for idle VanaCore testers. Keep off Stable until verified in game."
+    },
+    "addons/vanacore/soulspire_core/whm/qxc.wav": {
+      "kind": "testing_only",
+      "category": "whm_motion_preview",
+      "promoteToBaseOnStableRelease": false,
+      "reason": "Opt-in WHM preview for idle VanaCore testers. Keep off Stable until verified in game."
+    },
+    "addons/vanacore/soulspire_core/whm/qxd.wav": {
+      "kind": "testing_only",
+      "category": "whm_motion_preview",
+      "promoteToBaseOnStableRelease": false,
+      "reason": "Opt-in WHM preview for idle VanaCore testers. Keep off Stable until verified in game."
+    },
+    "addons/vanacore/soulspire_core/whm/qxe.wav": {
+      "kind": "testing_only",
+      "category": "whm_motion_preview",
+      "promoteToBaseOnStableRelease": false,
+      "reason": "Opt-in WHM preview for idle VanaCore testers. Keep off Stable until verified in game."
+    },
+    "addons/vanacore/soulspire_core/whm/qxf.wav": {
+      "kind": "testing_only",
+      "category": "whm_motion_preview",
+      "promoteToBaseOnStableRelease": false,
+      "reason": "Opt-in WHM preview for idle VanaCore testers. Keep off Stable until verified in game."
+    },
+    "addons/vanacore/soulspire_core/whm/qxg.wav": {
+      "kind": "testing_only",
+      "category": "whm_motion_preview",
+      "promoteToBaseOnStableRelease": false,
+      "reason": "Opt-in WHM preview for idle VanaCore testers. Keep off Stable until verified in game."
+    },
+    "addons/vanacore/soulspire_core/whm/qxh.wav": {
+      "kind": "testing_only",
+      "category": "whm_motion_preview",
+      "promoteToBaseOnStableRelease": false,
+      "reason": "Opt-in WHM preview for idle VanaCore testers. Keep off Stable until verified in game."
+    },
+    "addons/vanacore/soulspire_core/whm/qxi.wav": {
+      "kind": "testing_only",
+      "category": "whm_motion_preview",
+      "promoteToBaseOnStableRelease": false,
+      "reason": "Opt-in WHM preview for idle VanaCore testers. Keep off Stable until verified in game."
+    },
+    "addons/vanacore/soulspire_core/whm/qxj.wav": {
+      "kind": "testing_only",
+      "category": "whm_motion_preview",
+      "promoteToBaseOnStableRelease": false,
+      "reason": "Opt-in WHM preview for idle VanaCore testers. Keep off Stable until verified in game."
+    },
+    "addons/vanacore/soulspire_core/whm/qxk.wav": {
+      "kind": "testing_only",
+      "category": "whm_motion_preview",
+      "promoteToBaseOnStableRelease": false,
+      "reason": "Opt-in WHM preview for idle VanaCore testers. Keep off Stable until verified in game."
+    },
+    "addons/vanacore/soulspire_core/whm/qxl.wav": {
+      "kind": "testing_only",
+      "category": "whm_motion_preview",
+      "promoteToBaseOnStableRelease": false,
+      "reason": "Opt-in WHM preview for idle VanaCore testers. Keep off Stable until verified in game."
+    },
+    "addons/vanacore/soulspire_core/whm/qxm.wav": {
+      "kind": "testing_only",
+      "category": "whm_motion_preview",
+      "promoteToBaseOnStableRelease": false,
+      "reason": "Opt-in WHM preview for idle VanaCore testers. Keep off Stable until verified in game."
+    },
+    "addons/vanacore/soulspire_core/whm/qxn.wav": {
+      "kind": "testing_only",
+      "category": "whm_motion_preview",
+      "promoteToBaseOnStableRelease": false,
+      "reason": "Opt-in WHM preview for idle VanaCore testers. Keep off Stable until verified in game."
+    },
+    "addons/vanacore/soulspire_core/whm/qxo.wav": {
+      "kind": "testing_only",
+      "category": "whm_motion_preview",
+      "promoteToBaseOnStableRelease": false,
+      "reason": "Opt-in WHM preview for idle VanaCore testers. Keep off Stable until verified in game."
+    },
+    "addons/vanacore/soulspire_core/whm/qxp.wav": {
+      "kind": "testing_only",
+      "category": "whm_motion_preview",
+      "promoteToBaseOnStableRelease": false,
+      "reason": "Opt-in WHM preview for idle VanaCore testers. Keep off Stable until verified in game."
+    },
+    "dat-overlay/ROM/68/77.DAT": {
+      "kind": "testing_only",
+      "category": "whm_motion_preview",
+      "promoteToBaseOnStableRelease": false,
+      "reason": "Opt-in WHM preview for idle VanaCore testers. Keep off Stable until verified in game."
+    },
+    "dat-overlay/ROM/68/78.DAT": {
+      "kind": "testing_only",
+      "category": "whm_motion_preview",
+      "promoteToBaseOnStableRelease": false,
+      "reason": "Opt-in WHM preview for idle VanaCore testers. Keep off Stable until verified in game."
+    },
+    "dat-overlay/ROM/68/79.DAT": {
+      "kind": "testing_only",
+      "category": "whm_motion_preview",
+      "promoteToBaseOnStableRelease": false,
+      "reason": "Opt-in WHM preview for idle VanaCore testers. Keep off Stable until verified in game."
+    },
+    "dat-overlay/ROM/68/80.DAT": {
+      "kind": "testing_only",
+      "category": "whm_motion_preview",
+      "promoteToBaseOnStableRelease": false,
+      "reason": "Opt-in WHM preview for idle VanaCore testers. Keep off Stable until verified in game."
+    },
+    "dat-overlay/ROM/68/83.DAT": {
+      "kind": "testing_only",
+      "category": "whm_motion_preview",
+      "promoteToBaseOnStableRelease": false,
+      "reason": "Opt-in WHM preview for idle VanaCore testers. Keep off Stable until verified in game."
+    },
+    "dat-overlay/ROM/68/84.DAT": {
+      "kind": "testing_only",
+      "category": "whm_motion_preview",
+      "promoteToBaseOnStableRelease": false,
+      "reason": "Opt-in WHM preview for idle VanaCore testers. Keep off Stable until verified in game."
+    },
+    "dat-overlay/ROM/68/85.DAT": {
+      "kind": "testing_only",
+      "category": "whm_motion_preview",
+      "promoteToBaseOnStableRelease": false,
+      "reason": "Opt-in WHM preview for idle VanaCore testers. Keep off Stable until verified in game."
+    },
     "addons/vanacore/soulspire_core/core/weapon_names.lua": {
       "kind": "testing_only",
       "category": "whm_weapon_names",

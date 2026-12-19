@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.76",
+  "manifestVersion": "2.2.3-testing.77",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
     "version": "main-whm-0129",
@@ -9710,13 +9710,6 @@
     },
     {
       "category": "addon",
-      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/weapon_names.lua",
-      "targetPath": "vanacore/soulspire_core/core/weapon_names.lua",
-      "sha256": "3904fa24e525b2fb162937c589fe00c7aa7cb53f2097a2777a9f9c22042ee651",
-      "size": 3020
-    },
-    {
-      "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/core/assets.lua",
       "targetPath": "vanacore/soulspire_core/core/assets.lua",
       "sha256": "3e869ecdb8c108b78fab20d2eb738952908530b9d85ddc180fadf2cf64490248",
@@ -10118,8 +10111,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulspire_core.lua",
       "targetPath": "vanacore/soulspire_core/soulspire_core.lua",
-      "sha256": "0c699c4fc4e9c0bcbf31865aafba903ac677b58464cc2811475e6a09b49857ab",
-      "size": 47018
+      "sha256": "212983b30aa51abb34e5bedef3d79883c5d96add53d994c6438557819a594e79",
+      "size": 47993
     },
     {
       "category": "addon",
@@ -10688,6 +10681,237 @@
       "targetPath": "vanacore/vanastore/soulspire.lua",
       "sha256": "25d67a85c8cf93d5fa40a232cd1bde101471e71792939baffeba05cfc5de4975",
       "size": 1053
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/weapon_names.lua",
+      "targetPath": "vanacore/soulspire_core/core/weapon_names.lua",
+      "sha256": "3904fa24e525b2fb162937c589fe00c7aa7cb53f2097a2777a9f9c22042ee651",
+      "size": 3020
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/whm_test.lua",
+      "targetPath": "vanacore/soulspire_core/core/whm_test.lua",
+      "sha256": "e5f516293056bd6c77dc89a7da439826a7ffc3ac43ae68df29f0063d6fa4036d",
+      "size": 17590
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/whm/clips.lua",
+      "targetPath": "vanacore/soulspire_core/whm/clips.lua",
+      "sha256": "87bc29908da67eb20ad92210dcc8d11136ba130b2d47759e4cb6859b1749f110",
+      "size": 1440
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/whm/pose1.lua",
+      "targetPath": "vanacore/soulspire_core/whm/pose1.lua",
+      "sha256": "9776be5f9aff9dbfb791f26f6599a25898b9adeb6c7bde0d0b1b7dc486a88dbb",
+      "size": 33256
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/whm/pose2.lua",
+      "targetPath": "vanacore/soulspire_core/whm/pose2.lua",
+      "sha256": "602a726d940e7caeae2cf1f61d7466257b9eb68dbda2268c25cc4c7030796955",
+      "size": 33204
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/whm/pose3.lua",
+      "targetPath": "vanacore/soulspire_core/whm/pose3.lua",
+      "sha256": "f058a26320f618b961a9b5fb80e358656046099902f289a0de2383d7988beac1",
+      "size": 33827
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/whm/pose4.lua",
+      "targetPath": "vanacore/soulspire_core/whm/pose4.lua",
+      "sha256": "c8fb2776224d4a02f81ea5e73a17859c8b72a141334f94dad76081d967f6ee06",
+      "size": 33390
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/whm/pose5.lua",
+      "targetPath": "vanacore/soulspire_core/whm/pose5.lua",
+      "sha256": "c9bf0c3ba0f6bccf8682870307967c6180c48bccc54bddb29878c012a6bf565d",
+      "size": 31519
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/whm/pose6.lua",
+      "targetPath": "vanacore/soulspire_core/whm/pose6.lua",
+      "sha256": "23b5d83c1607130ca3c235dbc5cd5ecd2d9d9d4565d986b1973a0f18f3242541",
+      "size": 32045
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/whm/pose7.lua",
+      "targetPath": "vanacore/soulspire_core/whm/pose7.lua",
+      "sha256": "48b6f85e3640888cff2c0f16071c0d8349ee8f6dfbad8973c1a10f2c1dfa1bdd",
+      "size": 34219
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/whm/qxa.wav",
+      "targetPath": "vanacore/soulspire_core/whm/qxa.wav",
+      "sha256": "6b7b4634027816654747f849ba8335277b649e0e880fc8b62158ad4bc6af9696",
+      "size": 134444
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/whm/qxb.wav",
+      "targetPath": "vanacore/soulspire_core/whm/qxb.wav",
+      "sha256": "3ff82c20edb8f9eb754af2fd28dbd47d3f3f0585ca053b991048252a08224d2f",
+      "size": 268844
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/whm/qxc.wav",
+      "targetPath": "vanacore/soulspire_core/whm/qxc.wav",
+      "sha256": "0cffc9aaf32db59b68e2552701a45562c32419a1fe6dc288eb42a05f1e0923fe",
+      "size": 288044
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/whm/qxd.wav",
+      "targetPath": "vanacore/soulspire_core/whm/qxd.wav",
+      "sha256": "6129a756e72663731ae8b656888faf77d11c32c177145e87eb8ae43ced0bdf99",
+      "size": 340844
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/whm/qxe.wav",
+      "targetPath": "vanacore/soulspire_core/whm/qxe.wav",
+      "sha256": "9cfda493b74047132d4516bb51a805432e0a569f3926c11d3957f74128301816",
+      "size": 130604
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/whm/qxf.wav",
+      "targetPath": "vanacore/soulspire_core/whm/qxf.wav",
+      "sha256": "55b9ed9103b6dffbe839b6e7125abb7921bf5d8e85b805af9a29258eff81d401",
+      "size": 162284
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/whm/qxg.wav",
+      "targetPath": "vanacore/soulspire_core/whm/qxg.wav",
+      "sha256": "291b81f15eca69d0c38f35f766d14c0cd39b76311f32c577d0d188d1d7c248be",
+      "size": 162284
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/whm/qxh.wav",
+      "targetPath": "vanacore/soulspire_core/whm/qxh.wav",
+      "sha256": "00aee332e2ab4bea4408b51ab532b600866c5498ae414a4d0c247badcc4568e9",
+      "size": 178604
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/whm/qxi.wav",
+      "targetPath": "vanacore/soulspire_core/whm/qxi.wav",
+      "sha256": "16f9edf543069bc891c052750d944c385e5c7e239d159b810b2131b5a64dab53",
+      "size": 193004
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/whm/qxj.wav",
+      "targetPath": "vanacore/soulspire_core/whm/qxj.wav",
+      "sha256": "650e73073722e592a81aae6fcbed33e3217e2032de0cb56bdcc691a6178b7850",
+      "size": 307244
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/whm/qxk.wav",
+      "targetPath": "vanacore/soulspire_core/whm/qxk.wav",
+      "sha256": "b25425d6f50dad5af9f4e9f4b6070829b57cd5e9d1b50e22d913aed4cbbfe296",
+      "size": 149804
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/whm/qxl.wav",
+      "targetPath": "vanacore/soulspire_core/whm/qxl.wav",
+      "sha256": "7f230ad78fafdffd0ac681492b0cc9b1ca1c16b6e1838366c4ddc1c6df86fca2",
+      "size": 140204
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/whm/qxm.wav",
+      "targetPath": "vanacore/soulspire_core/whm/qxm.wav",
+      "sha256": "98b8f6159c09def216ace8b76f802ca0e632da30baf7a39078dc40073e6bd795",
+      "size": 178604
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/whm/qxn.wav",
+      "targetPath": "vanacore/soulspire_core/whm/qxn.wav",
+      "sha256": "5beba6640e02bead398931b2e73093b7954914fa643c8b3f78c5f61df125a344",
+      "size": 162284
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/whm/qxo.wav",
+      "targetPath": "vanacore/soulspire_core/whm/qxo.wav",
+      "sha256": "521c6869691bca8ba2822e0899e5df583db8441421f990564dd818d84c7bfde8",
+      "size": 178604
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/whm/qxp.wav",
+      "targetPath": "vanacore/soulspire_core/whm/qxp.wav",
+      "sha256": "25bedb752e0966a275801aa51fdb86d205829e13e43ecd207581c902afba6452",
+      "size": 194924
+    },
+    {
+      "category": "dat",
+      "sourcePath": "channels/testing/payload/dat-overlay/ROM/68/77.DAT",
+      "targetPath": "ROM/68/77.DAT",
+      "sha256": "6c434d7f4064f74b77f674fb0c7414f761ec17023218c486c4590e5aec70415d",
+      "size": 303472
+    },
+    {
+      "category": "dat",
+      "sourcePath": "channels/testing/payload/dat-overlay/ROM/68/78.DAT",
+      "targetPath": "ROM/68/78.DAT",
+      "sha256": "6b6d695cde31674aa1438b647bd4081957187e88aef50edd58ad9e09a6f585e6",
+      "size": 307568
+    },
+    {
+      "category": "dat",
+      "sourcePath": "channels/testing/payload/dat-overlay/ROM/68/79.DAT",
+      "targetPath": "ROM/68/79.DAT",
+      "sha256": "c5cc416c1b2fdcc968cc138a666be8deec1e909479d40b7d866babe961bc9efe",
+      "size": 310128
+    },
+    {
+      "category": "dat",
+      "sourcePath": "channels/testing/payload/dat-overlay/ROM/68/80.DAT",
+      "targetPath": "ROM/68/80.DAT",
+      "sha256": "3b7956dcafb6986f69c01e88285e880fe7dd94ed16be807bafa2c13cc355beae",
+      "size": 310128
+    },
+    {
+      "category": "dat",
+      "sourcePath": "channels/testing/payload/dat-overlay/ROM/68/83.DAT",
+      "targetPath": "ROM/68/83.DAT",
+      "sha256": "c2be3b41cccde2294ba7611616b98b144a0d4fb32cde1b8cc39c11f313f9e988",
+      "size": 302032
+    },
+    {
+      "category": "dat",
+      "sourcePath": "channels/testing/payload/dat-overlay/ROM/68/84.DAT",
+      "targetPath": "ROM/68/84.DAT",
+      "sha256": "af60f712e50d50239a2b344a27c356023cb6ff5fa8f68a88a8cf9c09312d0616",
+      "size": 322160
+    },
+    {
+      "category": "dat",
+      "sourcePath": "channels/testing/payload/dat-overlay/ROM/68/85.DAT",
+      "targetPath": "ROM/68/85.DAT",
+      "sha256": "844dc02d9ac8841a348b3bcc537487198c091ea5cb0449a0a6f04654321737a4",
+      "size": 320880
     }
   ],
   "news": [
@@ -12724,7 +12948,7 @@
       "packageSize": 96566008,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. White Mage gains eight Bishop and eight Penitent weapon skills. Matins makes your next successful ward instant and free. The Magic menu now follows Soul unlocks, and Intercessor actions have updated help and English combat messages."
+      "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. White Mage gains eight Bishop and eight Penitent weapon skills. Matins makes your next successful ward instant and free. The Magic menu now follows Soul unlocks, and Intercessor actions have updated help and English combat messages. While idle, use /whmtest to preview motions and sounds locally or /whmtest stop to end a preview."
     },
     "compat": {
       "profile": "compat",
@@ -12737,7 +12961,7 @@
       "packageSize": 96566008,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. White Mage gains eight Bishop and eight Penitent weapon skills. Matins makes your next successful ward instant and free. The Magic menu now follows Soul unlocks, and Intercessor actions have updated help and English combat messages."
+      "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. White Mage gains eight Bishop and eight Penitent weapon skills. Matins makes your next successful ward instant and free. The Magic menu now follows Soul unlocks, and Intercessor actions have updated help and English combat messages. While idle, use /whmtest to preview motions and sounds locally or /whmtest stop to end a preview."
     },
     "native": {
       "profile": "native",
@@ -12750,13 +12974,13 @@
       "packageSize": 96566008,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. White Mage gains eight Bishop and eight Penitent weapon skills. Matins makes your next successful ward instant and free. The Magic menu now follows Soul unlocks, and Intercessor actions have updated help and English combat messages.",
+      "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. White Mage gains eight Bishop and eight Penitent weapon skills. Matins makes your next successful ward instant and free. The Magic menu now follows Soul unlocks, and Intercessor actions have updated help and English combat messages. While idle, use /whmtest to preview motions and sounds locally or /whmtest stop to end a preview.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.76"
+    "manifestVersion": "2.2.3-testing.77"
   },
-  "version": "2.2.3-testing.76",
-  "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. White Mage gains eight Bishop and eight Penitent weapon skills. Matins makes your next successful ward instant and free. The Magic menu now follows Soul unlocks, and Intercessor actions have updated help and English combat messages.",
+  "version": "2.2.3-testing.77",
+  "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. White Mage gains eight Bishop and eight Penitent weapon skills. Matins makes your next successful ward instant and free. The Magic menu now follows Soul unlocks, and Intercessor actions have updated help and English combat messages. While idle, use /whmtest to preview motions and sounds locally or /whmtest stop to end a preview.",
   "retailCompatibility": [
     {
       "schema": 1,
