@@ -16,7 +16,7 @@
     "packageSize": 96562513,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Supported staves now show their Penitent effects below the original item stats on every Soul. Sync Testing with the game closed, then restart. No extra window or shortcut is needed."
+    "notes": "Bishop gains ranged Solace and melee Misery at level 10. Intercessor gains Divine Covenant, seven Sins and eight spear techniques. Close the game, sync Testing, then restart VanaCore."
   },
   "compat": {
     "profile": "compat",
@@ -29,7 +29,7 @@
     "packageSize": 96562513,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Supported staves now show their Penitent effects below the original item stats on every Soul. Sync Testing with the game closed, then restart. No extra window or shortcut is needed."
+    "notes": "Bishop gains ranged Solace and melee Misery at level 10. Intercessor gains Divine Covenant, seven Sins and eight spear techniques. Close the game, sync Testing, then restart VanaCore."
   },
   "native": {
     "profile": "native",
@@ -42,8 +42,8 @@
     "packageSize": 96562513,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Supported staves now show their Penitent effects below the original item stats on every Soul. Sync Testing with the game closed, then restart. No extra window or shortcut is needed.",
+    "notes": "Bishop gains ranged Solace and melee Misery at level 10. Intercessor gains Divine Covenant, seven Sins and eight spear techniques. Close the game, sync Testing, then restart VanaCore.",
     "independentFlintlockModels": true
   },
-  "manifestVersion": "2.2.3-testing.73"
+  "manifestVersion": "2.2.3-testing.74"
 }

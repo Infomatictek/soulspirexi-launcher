@@ -244,11 +244,12 @@
     {
       "abbreviation": "BSP",
       "abilityIds": [
-        "whm_healer_ability_afflatus-solace",
         "whm_healer_ability_devotion",
         "whm_healer_ability_divine-veil",
         "whm_healer_ability_martyr",
-        "whm_healer_ability_sanctuary-pulse"
+        "whm_healer_ability_sanctuary-pulse",
+        "whm_healer_ability_757",
+        "whm_healer_ability_758"
       ],
       "branchId": 1,
       "calling": "tacticians",
@@ -256,11 +257,10 @@
       "canonicalKey": "bishop",
       "displayName": "Bishop",
       "highlights": [
-        "Passives (Lv10/30/50/70+): +14/18/22/28% HP & MP, +12/18/24/32 MND & VIT, +18/26/34/42% Cure Potency, +15/25/35/45% Fast Cast, -25/35/45/60 Enmity, +4/6/8/12 MP/tick Refresh, +10/14/18/22% Shield Block (Club+Shield), 100% SIRD in Afflatus.",
-        "Proactive Afflatus Solace: Unlocked @ Lv10+ (0s CD); Cure I-VI grant Solace Ward barrier (35-50% of heal, cap 30% Max HP) + -8% DT for 8s.",
-        "Sacred Grace Smite-Weaving: Banish/Holy or Club/Staff WS grants +1 Sacred Grace (max 3) & +6% Max MP; at 3 stacks, Curaga/Esuna/Auspice triggers a 10s party Regen (15 + 2.2% Max HP/tick).",
-        "JA Enhancements: Divine Seal (20s CD, +15% Max HP barrier), Martyr & Devotion (15s CD, 0 self-HP loss), Benediction (100% party heal/cleanse + 50% MP + -25% DT 15s).",
-        "Divine Veil (25s CD, 22% HP barrier + -12% DT + +30 MEVA + splash next Cure/Erase/Esuna) & Sanctuary Pulse (20s CD, 25% HP AoE heal + 3-debuff cleanse + 1 Sacred Grace)."
+        "Equip a club and shield. Both stances unlock at level 10 and share a ten-minute cooldown. Switch when you have no enmity.",
+        "Vigil Ward protects one ally. Chapel Ward covers the party within 16 yalms. Ordinary Cures grant no ward.",
+        "Afflatus Solace spreads protection and attacks from up to 20 yalms away.",
+        "Afflatus Misery mirrors Vigil Ward onto you. Melee hits reinforce your ward and restore MP."
       ],
       "icon": "bishop",
       "iconPath": "crystalsocket/assets/bishop.png",
@@ -273,13 +273,16 @@
       "reqLevel": 10,
       "roleCategory": "healer",
       "roleLabel": "Healer",
-      "spellIds": [],
-      "summary": "Proactive Barrier-Cure & Afflatus Solace Conduit (Lv10+): converts Cure healing and overhealing into Solace Ward Stoneskin barriers, weaves Banish/Holy/Club WSs into instant 0-MP Curagas, and protects the party with Divine Veil.",
+      "spellIds": [
+        "whm_healer_spell_109",
+        "whm_healer_spell_113"
+      ],
+      "summary": "Protect allies with dedicated wards. Choose Solace for ranged support or Misery for the front line.",
       "traitIds": [
         "whm_healer_trait_solace-conduit"
       ],
       "weaponMode": "vanilla",
-      "weaponModeLabel": "Standard Job Weapons"
+      "weaponModeLabel": "Club and Shield"
     },
     {
       "abbreviation": "PEN",
@@ -318,16 +321,32 @@
     },
     {
       "abbreviation": "INC",
-      "abilityIds": [],
+      "abilityIds": [
+        "whm_support_ability_543",
+        "whm_support_ability_785",
+        "whm_support_ability_787",
+        "whm_support_ability_545",
+        "whm_support_ability_546",
+        "whm_support_ability_548",
+        "whm_support_ability_549",
+        "whm_support_ability_550",
+        "whm_support_ability_551",
+        "whm_support_ability_591",
+        "whm_support_ability_552",
+        "whm_support_ability_554",
+        "whm_support_ability_555",
+        "whm_support_ability_556"
+      ],
       "branchId": 3,
       "calling": "tacticians",
       "callingTag": "Support",
       "canonicalKey": "valkyrie",
       "displayName": "Intercessor",
       "highlights": [
-        "Wingmate designates one party caster within 15y. Select yourself to practice with Vigil Lance.",
-        "Valkyrie's Escort secures one retry of the exact spell after a hostile interruption. Starts within 6s.",
-        "Lv.30 unlocks an ally MP refund, Lv.50 extends Escort range and introduces a reduced self refund, and Lv.70 increases the refund."
+        "Open Divine Covenant in Job Abilities to pledge an attribute. Check the cost before confirming. Reclaim it to end the pledge.",
+        "Absolve takes an ailment from an ally. Purification removes a chosen Sin.",
+        "Blood Offering spends HP. Soul Transfer shares MP. Keep enough resources to survive.",
+        "Use TP to perform eight spear techniques as you level up."
       ],
       "icon": "valkyrie",
       "iconPath": null,
@@ -341,12 +360,31 @@
       "roleCategory": "support",
       "roleLabel": "Support",
       "spellIds": [
-        "whm_support_spell_vigil-lance"
+        "whm_support_spell_109",
+        "whm_support_spell_57",
+        "whm_support_spell_23",
+        "whm_support_spell_28",
+        "whm_support_spell_100",
+        "whm_support_spell_113",
+        "whm_support_spell_29",
+        "whm_support_spell_114",
+        "whm_support_spell_24",
+        "whm_support_spell_115",
+        "whm_support_spell_112",
+        "whm_support_spell_101",
+        "whm_support_spell_102",
+        "whm_support_spell_116",
+        "whm_support_spell_117",
+        "whm_support_spell_25",
+        "whm_support_spell_118",
+        "whm_support_spell_119",
+        "whm_support_spell_21",
+        "whm_support_spell_30"
       ],
-      "summary": "A polearm support Soul that rescues one ally after enemy damage interrupts a spell.",
+      "summary": "Wield a spear and sacrifice attributes, HP or MP to sustain allies.",
       "traitIds": [],
       "weaponMode": "vanilla",
-      "weaponModeLabel": "Standard Job Weapons"
+      "weaponModeLabel": "Polearm"
     },
     {
       "abbreviation": "GOE",

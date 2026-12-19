@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.73",
+  "manifestVersion": "2.2.3-testing.74",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
-    "version": "Penitent staff combat and native item descriptions",
+    "version": "Bishop and Intercessor",
     "branch": "main",
-    "commit": "52f3b32251186740571a720466b3668bc1a38b87",
+    "commit": "56f00b2195be940ef9a5ffce560358f055cf2011",
     "crystalJobsHooks": 27,
-    "notes": "The Penitent section is visible on every Soul. Staff shots require Penitent and the listed level."
+    "notes": "White Mage stances, wards, Covenants and spear techniques require the paired Main server and Testing .74 content."
   },
   "serverName": "SoulspireXI",
   "tagline": "Faerie Companions (Eos & Titania) • Job Specs • 4-Tier Weaponskill Talent Trees",
@@ -9635,8 +9635,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/abilities.json",
       "targetPath": "vanacore/soulspire_core/cache/abilities.json",
-      "sha256": "7f6fd5e7d2f12b28ac134b054710a2481944a7289979c74bd1285c2dce5e2dec",
-      "size": 211889
+      "sha256": "fecb6baf5f3ef7c08dbd988208df7fa533c50297454d0d8720fbc44296f79518",
+      "size": 232845
     },
     {
       "category": "addon",
@@ -9649,15 +9649,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/manifest.json",
       "targetPath": "vanacore/soulspire_core/cache/manifest.json",
-      "sha256": "9c0f6e37b14290c74b0175359cf88df973b9d70c4685ffd0e5e32dec2a1c49a4",
+      "sha256": "caa867956decb3d16109134e904feadd62e7d218b8b171b90b3c117e05329059",
       "size": 1976
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/souls.json",
       "targetPath": "vanacore/soulspire_core/cache/souls.json",
-      "sha256": "cb0e9128acd0ea5a4de163bd588a6cc15dc96a686c974a24a722d13e732da93c",
-      "size": 128977
+      "sha256": "f33bfd89cf0491bef82178b049a7cb62417e566f4342f836fcfaf7fe4850bd2a",
+      "size": 129518
     },
     {
       "category": "addon",
@@ -9915,15 +9915,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_actions.tsv",
       "targetPath": "vanacore/soulspire_core/data/soul_actions.tsv",
-      "sha256": "8678ffe622f1ed73b4eacd857776b25975e22a19fb93250c90eb54f31cdaa60c",
-      "size": 27416
+      "sha256": "3f99aa5c55ef39a53fe7431778628d6a520e1e9dbed142d997ce047dfece60de",
+      "size": 32971
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/visibility.tsv",
       "targetPath": "vanacore/soulspire_core/data/visibility.tsv",
-      "sha256": "15dfc164a6418f5f8dea30a44a9e048e53591b5a4a27888666b79f951d095019",
-      "size": 8574
+      "sha256": "7219998daf3d89f8c7c5581986e1018635bf9cfae6763fcae0fbfc5543ce44e1",
+      "size": 9448
     },
     {
       "category": "addon",
@@ -10020,8 +10020,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/soulhud_layout.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_layout.lua",
-      "sha256": "1fd7997a1c8a07a34247d36d67db6a5886cea7136b5cfebbdcc8847e3c9147bf",
-      "size": 58737
+      "sha256": "eb126e6cf033d1bf3a601d8597c830023072bfc7482d4ad2f6bc01b7ca1ff065",
+      "size": 58523
     },
     {
       "category": "addon",
@@ -10062,8 +10062,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/soulhud_tips.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_tips.lua",
-      "sha256": "156b09b4d6f8b8bb1009419e2674b410986de269f51487ed35d44badafddaa4b",
-      "size": 104122
+      "sha256": "baecf179d299683dc85dfdbb66c0845c3da63af188e0c5878281d000dcc011a3",
+      "size": 105506
     },
     {
       "category": "addon",
@@ -12717,7 +12717,7 @@
       "packageSize": 96562513,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Supported staves now show their Penitent effects below the original item stats on every Soul. Sync Testing with the game closed, then restart. No extra window or shortcut is needed."
+      "notes": "Bishop gains ranged Solace and melee Misery at level 10. Intercessor gains Divine Covenant, seven Sins and eight spear techniques. Close the game, sync Testing, then restart VanaCore."
     },
     "compat": {
       "profile": "compat",
@@ -12730,7 +12730,7 @@
       "packageSize": 96562513,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Supported staves now show their Penitent effects below the original item stats on every Soul. Sync Testing with the game closed, then restart. No extra window or shortcut is needed."
+      "notes": "Bishop gains ranged Solace and melee Misery at level 10. Intercessor gains Divine Covenant, seven Sins and eight spear techniques. Close the game, sync Testing, then restart VanaCore."
     },
     "native": {
       "profile": "native",
@@ -12743,13 +12743,13 @@
       "packageSize": 96562513,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Supported staves now show their Penitent effects below the original item stats on every Soul. Sync Testing with the game closed, then restart. No extra window or shortcut is needed.",
+      "notes": "Bishop gains ranged Solace and melee Misery at level 10. Intercessor gains Divine Covenant, seven Sins and eight spear techniques. Close the game, sync Testing, then restart VanaCore.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.73"
+    "manifestVersion": "2.2.3-testing.74"
   },
-  "version": "2.2.3-testing.73",
-  "notes": "Supported staves now show their Penitent effects below the original item stats on every Soul. Sync Testing with the game closed, then restart. No extra window or shortcut is needed.",
+  "version": "2.2.3-testing.74",
+  "notes": "Bishop gains ranged Solace and melee Misery at level 10. Intercessor gains Divine Covenant, seven Sins and eight spear techniques. Close the game, sync Testing, then restart VanaCore.",
   "retailCompatibility": [
     {
       "schema": 1,

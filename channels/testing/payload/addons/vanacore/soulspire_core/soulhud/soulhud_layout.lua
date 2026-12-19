@@ -197,20 +197,14 @@ BESPOKE.zealot = function(kv)
 end
 
 BESPOKE.valkyrie = function(kv)
-    local interrupt = num(kv, 'interrupt_rem')
-    local retry = num(kv, 'retry_rem')
-    local escort = num(kv, 'escort_cd')
+    local links, slots = num(kv, 'links'), num(kv, 'slots')
+    local sins, limit = num(kv, 'sins'), num(kv, 'families')
+    if slots == 0 or limit == 0 then return {} end
     local status = num(kv, 'polearm') == 0 and 'EQUIP POLEARM'
-        or (num(kv, 'wingmate') > 0 and 'WINGMATE SET' or 'SELECT WINGMATE')
-    local bar = timerBar('escort_cd', 'Escort Recast', escort, 'Ready', 25)
-    if retry > 0 then
-        bar = timerBar('escort_open', 'Escorted Retry', retry, 'Idle', 6)
-    elseif interrupt > 0 then
-        bar = timerBar('escort_interrupt', 'Interrupt Window', interrupt, 'Idle', 6)
-    end
+        or string.format('PLEDGES %d/%d', links, slots)
     return {
-        pips = pips('Escort', interrupt > 0 and escort == 0 and 1 or 0, 1, 'azure', retry > 0, status),
-        bar = bar,
+        pips = pips('Covenants', links, slots, 'azure', links == slots, status),
+        bar = { key = 'sins', label = 'Sins', cur = sins, max = limit, fmt = 'frac', notches = limit },
     }
 end
 
@@ -225,7 +219,7 @@ BESPOKE.bishop = function(kv)
     if vRem > 0 then
         bar = timerBar('veil', 'Divine Veil', vRem, 'Idle', 15)
     elseif wRem > 0 then
-        bar = timerBar('ward', 'Solace Ward', wRem, 'Idle', 8)
+        bar = timerBar('ward', 'Ward', wRem, 'Idle', 20)
     else
         bar = timerBar('grace', 'Sacred Grace', gRem, 'Ready', 30)
     end
