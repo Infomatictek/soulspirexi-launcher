@@ -6,13 +6,13 @@ from pathlib import Path
 
 CHANNEL = Path(__file__).resolve().parents[1] / "channels/testing"
 CORE = CHANNEL / "payload/addons/vanacore/soulspire_core"
-SOULS = {"bishop": "whm_healer", "valkyrie": "whm_support"}
+SOULS = {"bishop": "whm_healer", "zealot": "whm_dps", "valkyrie": "whm_support"}
 
 
 def table(name):
     for line in (CORE / "data" / name).read_text(encoding="utf-8").splitlines():
         row = line.split("\t")
-        if row[0] in SOULS:
+        if row[0] in SOULS and (row[0] != "zealot" or row[1] == "weaponskill"):
             yield (SOULS[row[0]], row[1], int(row[2])), row[3:]
 
 
@@ -20,12 +20,13 @@ class WhiteMageContent(unittest.TestCase):
     def test_action_labels_and_native_pages(self):
         entries = json.loads((CORE / "cache/abilities.json").read_bytes())["entries"]
         catalog = {(r["soulId"], r["kind"], r["actionId"]): r for r in entries
-                   if r["soulId"] in SOULS.values() and "actionId" in r}
+                   if r["soulId"] in SOULS.values() and "actionId" in r
+                   and (r["soulId"] != "whm_dps" or r["kind"] == "weaponskill")}
         actions = list(table("soul_actions.tsv"))
-        self.assertEqual(len(actions), 86)
+        self.assertEqual(len(actions), 94)
         self.assertEqual(set(catalog), set(dict(actions)))
         visible = dict(table("visibility.tsv"))
-        self.assertEqual(len(visible), 40)
+        self.assertEqual(len(visible), 48)
         for key, label in actions:
             row = catalog[key]
             self.assertEqual(label, [row["name"], row["description"]])
@@ -67,7 +68,7 @@ class WhiteMageContent(unittest.TestCase):
         souls = json.loads((CORE / "cache/souls.json").read_bytes())["souls"]
         entries = json.loads((CORE / "cache/abilities.json").read_bytes())["entries"]
         by_id = {r["id"]: r for r in entries}
-        for soul in (s for s in souls if s["id"] in SOULS.values()):
+        for soul in (s for s in souls if s["id"] in ("whm_healer", "whm_support")):
             bishop = soul["id"] == "whm_healer"
             self.assertEqual(len(soul["abilityIds"]), 6 if bishop else 15)
             self.assertEqual(len(soul["spellIds"]), 2 if bishop else 20)
