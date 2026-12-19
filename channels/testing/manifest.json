@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.76",
+  "manifestVersion": "2.2.3-testing.77",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
-    "version": "main-whm-0128",
+    "version": "main-whm-0129",
     "branch": "main",
-    "commit": "57fd857dc5146192bbd08cc648e419c95f29496a",
+    "commit": "899ad0add7248e129556641322bc97b788dc70f5",
     "crystalJobsHooks": 27,
-    "notes": "Bishop and Intercessor ability failure messages require the paired Main server. Confirm Pledge needs another living party member or Echo within 16 yalms."
+    "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. White Mage gains eight Bishop and eight Penitent weapon skills. Matins makes your next successful ward instant and free. The Magic menu now follows Soul unlocks, and Intercessor actions have updated help and English combat messages."
   },
   "serverName": "SoulspireXI",
   "tagline": "Faerie Companions (Eos & Titania) • Job Specs • 4-Tier Weaponskill Talent Trees",
@@ -9635,8 +9635,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/abilities.json",
       "targetPath": "vanacore/soulspire_core/cache/abilities.json",
-      "sha256": "8753e96010709e0d9f8aa41d77789eb4d19504d3996c582968dc19144370a63c",
-      "size": 235272
+      "sha256": "1fd34faf77747ac0098ed9f28437f0a3c6b258808fed72ad92c6a4eef1b5f1d7",
+      "size": 240368
     },
     {
       "category": "addon",
@@ -9649,7 +9649,7 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/manifest.json",
       "targetPath": "vanacore/soulspire_core/cache/manifest.json",
-      "sha256": "1ed69c89ed661e9fb7bb63260fd0334e256af4aad1497eeb53a1db7c1a13cb9f",
+      "sha256": "7db7d896b80281a27c96e1bd8556e30e40d3dcbe5fd7fda017fff1fbe26c4888",
       "size": 1976
     },
     {
@@ -9915,15 +9915,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_actions.tsv",
       "targetPath": "vanacore/soulspire_core/data/soul_actions.tsv",
-      "sha256": "f0c6aef2386663cd7dc70ff38074a657aa2e7da7d8b029fcf4b13ed199e9757b",
-      "size": 35402
+      "sha256": "f7f045ee7c52780940e92b4bc259353ae081b58b88d8ac46b9c2c24c0d97e00b",
+      "size": 36994
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/visibility.tsv",
       "targetPath": "vanacore/soulspire_core/data/visibility.tsv",
-      "sha256": "7219998daf3d89f8c7c5581986e1018635bf9cfae6763fcae0fbfc5543ce44e1",
-      "size": 9448
+      "sha256": "81624c772dfd2ba98c281c94aa5e57ad4c1aed29e8a18c03c5b1f9106f7d5cc4",
+      "size": 9976
     },
     {
       "category": "addon",
@@ -10111,8 +10111,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulspire_core.lua",
       "targetPath": "vanacore/soulspire_core/soulspire_core.lua",
-      "sha256": "5dba81542f31a2643e9bfc9ffb5655dc4fdedfa4c4ac89d2feb7123b46f943ec",
-      "size": 47871
+      "sha256": "212983b30aa51abb34e5bedef3d79883c5d96add53d994c6438557819a594e79",
+      "size": 47993
     },
     {
       "category": "addon",
@@ -10681,6 +10681,13 @@
       "targetPath": "vanacore/vanastore/soulspire.lua",
       "sha256": "25d67a85c8cf93d5fa40a232cd1bde101471e71792939baffeba05cfc5de4975",
       "size": 1053
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/weapon_names.lua",
+      "targetPath": "vanacore/soulspire_core/core/weapon_names.lua",
+      "sha256": "3904fa24e525b2fb162937c589fe00c7aa7cb53f2097a2777a9f9c22042ee651",
+      "size": 3020
     },
     {
       "category": "addon",
@@ -12933,54 +12940,54 @@
     "baseline": {
       "profile": "baseline",
       "version": "0.9.57",
-      "tag": "v0.9.57-soulspire-native.47",
-      "commitSha": "30c33b8a0e0c76bbb28fdc06b88e95cc758fad4d",
+      "tag": "v0.9.57-soulspire-native.48",
+      "commitSha": "16b36b748725eef60f9bb31860f8a30e91c726b1",
       "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.47/soulspirexi-client-experimental-0.9.57-30c33b8a0e-win32.zip",
-      "packageSha256": "b92968bfae5deae355f8dec6dcb44552e03ba410f5edc3de8bfeba5489b5be4a",
-      "packageSize": 96565719,
+      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.48/soulspirexi-client-experimental-0.9.57-16b36b7487-win32.zip",
+      "packageSha256": "b6334a08f813dd4d7f2120e0d5dd6a8327d0d58dded414604b51cc375fb7e6b1",
+      "packageSize": 96566008,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Sync Testing with the game closed, then restart VanaCore. Bishop wards and custom spells now use Soul unlock levels in the Magic menu. Intercessor actions have individual help and use their own names in the English combat log."
+      "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. White Mage gains eight Bishop and eight Penitent weapon skills. Matins makes your next successful ward instant and free. The Magic menu now follows Soul unlocks, and Intercessor actions have updated help and English combat messages. While idle, use /whmtest to preview motions and sounds locally or /whmtest stop to end a preview."
     },
     "compat": {
       "profile": "compat",
       "version": "0.9.57",
-      "tag": "v0.9.57-soulspire-native.47",
-      "commitSha": "30c33b8a0e0c76bbb28fdc06b88e95cc758fad4d",
+      "tag": "v0.9.57-soulspire-native.48",
+      "commitSha": "16b36b748725eef60f9bb31860f8a30e91c726b1",
       "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.47/soulspirexi-client-experimental-0.9.57-30c33b8a0e-win32.zip",
-      "packageSha256": "b92968bfae5deae355f8dec6dcb44552e03ba410f5edc3de8bfeba5489b5be4a",
-      "packageSize": 96565719,
+      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.48/soulspirexi-client-experimental-0.9.57-16b36b7487-win32.zip",
+      "packageSha256": "b6334a08f813dd4d7f2120e0d5dd6a8327d0d58dded414604b51cc375fb7e6b1",
+      "packageSize": 96566008,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Sync Testing with the game closed, then restart VanaCore. Bishop wards and custom spells now use Soul unlock levels in the Magic menu. Intercessor actions have individual help and use their own names in the English combat log."
+      "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. White Mage gains eight Bishop and eight Penitent weapon skills. Matins makes your next successful ward instant and free. The Magic menu now follows Soul unlocks, and Intercessor actions have updated help and English combat messages. While idle, use /whmtest to preview motions and sounds locally or /whmtest stop to end a preview."
     },
     "native": {
       "profile": "native",
       "version": "0.9.57",
-      "tag": "v0.9.57-soulspire-native.47",
-      "commitSha": "30c33b8a0e0c76bbb28fdc06b88e95cc758fad4d",
+      "tag": "v0.9.57-soulspire-native.48",
+      "commitSha": "16b36b748725eef60f9bb31860f8a30e91c726b1",
       "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.47/soulspirexi-client-experimental-0.9.57-30c33b8a0e-win32.zip",
-      "packageSha256": "b92968bfae5deae355f8dec6dcb44552e03ba410f5edc3de8bfeba5489b5be4a",
-      "packageSize": 96565719,
+      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.48/soulspirexi-client-experimental-0.9.57-16b36b7487-win32.zip",
+      "packageSha256": "b6334a08f813dd4d7f2120e0d5dd6a8327d0d58dded414604b51cc375fb7e6b1",
+      "packageSize": 96566008,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Sync Testing with the game closed and restart VanaCore. Stand idle and enter /whmtest for 16 White Mage motion and sound previews. Use /whmtest stop to end motion. Local auditions only. No TP or action changes.",
+      "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. White Mage gains eight Bishop and eight Penitent weapon skills. Matins makes your next successful ward instant and free. The Magic menu now follows Soul unlocks, and Intercessor actions have updated help and English combat messages. While idle, use /whmtest to preview motions and sounds locally or /whmtest stop to end a preview.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.76"
+    "manifestVersion": "2.2.3-testing.77"
   },
-  "version": "2.2.3-testing.76",
-  "notes": "Sync Testing with the game closed and restart VanaCore. Stand idle and enter /whmtest for 16 White Mage motion and sound previews. Use /whmtest stop to end motion. Local auditions only. No TP or action changes.",
+  "version": "2.2.3-testing.77",
+  "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. White Mage gains eight Bishop and eight Penitent weapon skills. Matins makes your next successful ward instant and free. The Magic menu now follows Soul unlocks, and Intercessor actions have updated help and English combat messages. While idle, use /whmtest to preview motions and sounds locally or /whmtest stop to end a preview.",
   "retailCompatibility": [
     {
       "schema": 1,
       "region": "US",
       "version": "30261204_0",
       "adapter": "dec26",
-      "packageSha256": "b92968bfae5deae355f8dec6dcb44552e03ba410f5edc3de8bfeba5489b5be4a",
+      "packageSha256": "b6334a08f813dd4d7f2120e0d5dd6a8327d0d58dded414604b51cc375fb7e6b1",
       "registryHash": "6e1f5eb511fb2643",
       "identityHash": "6e1f5eb511fb2643",
       "sha256": "B450DD1FE70208AF15B3FFB4E39B1F30F5FCCEB44229647CC4A3EE45A9A9758C",
@@ -13041,7 +13048,7 @@
       "region": "EU",
       "version": "30261204_0",
       "adapter": "dec26",
-      "packageSha256": "b92968bfae5deae355f8dec6dcb44552e03ba410f5edc3de8bfeba5489b5be4a",
+      "packageSha256": "b6334a08f813dd4d7f2120e0d5dd6a8327d0d58dded414604b51cc375fb7e6b1",
       "registryHash": "6e1f5eb511fb2643",
       "identityHash": "6e1f5eb511fb2643",
       "sha256": "B450DD1FE70208AF15B3FFB4E39B1F30F5FCCEB44229647CC4A3EE45A9A9758C",
@@ -13102,7 +13109,7 @@
       "region": "JP",
       "version": "30261204_0",
       "adapter": "dec26",
-      "packageSha256": "b92968bfae5deae355f8dec6dcb44552e03ba410f5edc3de8bfeba5489b5be4a",
+      "packageSha256": "b6334a08f813dd4d7f2120e0d5dd6a8327d0d58dded414604b51cc375fb7e6b1",
       "registryHash": "6e1f5eb511fb2643",
       "identityHash": "6e1f5eb511fb2643",
       "sha256": "B450DD1FE70208AF15B3FFB4E39B1F30F5FCCEB44229647CC4A3EE45A9A9758C",

@@ -943,6 +943,12 @@
       "category": "whm_motion_preview",
       "promoteToBaseOnStableRelease": false,
       "reason": "Opt-in WHM preview for idle VanaCore testers. Keep off Stable until verified in game."
+    },
+    "addons/vanacore/soulspire_core/core/weapon_names.lua": {
+      "kind": "testing_only",
+      "category": "whm_weapon_names",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Translate current White Mage weapon skill macros and local combat lines."
     }
   }
 }
