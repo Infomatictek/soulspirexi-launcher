@@ -6,7 +6,7 @@
   "serverCompatibility": {
     "version": "main-war-blm-expanded",
     "branch": "main",
-    "commit": "f6c39f5e1052a0174f883177778c7424c3c9ed9d",
+    "commit": "f47940b1c5fb6cdf7935a5fa348655cbbeb56887",
     "crystalJobsHooks": 27,
     "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. Commander now learns eight techniques per weapon family. Goetist and Channeler each gain four staff rites, including protection usable before anyone takes damage."
   },
