@@ -7,18 +7,34 @@ local WS = 3
 local function active()
     local api = vana.soulspire
     local who = api.enabled() and api.identity()
-    return who and who.known and who.job == 3 and (who.branch == 1 or who.branch == 2)
+    if not who or not who.known then return false end
+    if who.job == 3 then return who.branch == 1 or who.branch == 2 end
+    return (who.job == 1 or who.job == 4) and (who.branch == 1 or who.branch == 2 or who.branch == 3)
+end
+
+-- The native lookup selects the current Soul. Only cache the immutable
+-- retail names, since the same carrier can serve several different Souls.
+local retailIds = {}
+if ok then
+    for id = 1, 210 do
+        local row = resources[id]
+        if row and row.en then retailIds[row.en] = id end
+    end
 end
 
 local function resolve(name, outgoing)
     local api = vana.soulspire
-    for id = 160, 183 do
-        local retail = resources[id]
-        if retail and (outgoing or retail.en == name) then
-            local row = api.lookup_action(WS, id)
-            if row and (not outgoing or row.name:lower() == name:lower()) and api.decide_visibility(WS, id) == 'show' then
-                return outgoing and retail.en or row.name
-            end
+    if not outgoing then
+        local id = retailIds[name]
+        local row = id and api.lookup_action(WS, id)
+        if row and api.decide_visibility(WS, id) == 'show' then return row.name end
+        return
+    end
+    local wanted = name:lower()
+    for retail, id in pairs(retailIds) do
+        local row = api.lookup_action(WS, id)
+        if row and row.name:lower() == wanted and api.decide_visibility(WS, id) == 'show' then
+            return retail
         end
     end
 end

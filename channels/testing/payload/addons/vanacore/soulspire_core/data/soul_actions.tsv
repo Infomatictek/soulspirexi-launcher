@@ -2,6 +2,74 @@
 # Registry version: 2026.11.22-phase4-complete
 # Format (TSV): soul<TAB>kind<TAB>id<TAB>name<TAB>description[<TAB>icon_id<TAB>icon_id_v2]
 # Do not edit directly; edit registry/entities.json and run tools/registry_compiler.py --generate
+astromancer	weaponskill	176	Chalk Circle	From 20y, erase Bind or Weight on yourself.
+astromancer	weaponskill	177	Unwritten Vowel	From 20y, recover your voice from Silence.
+astromancer	weaponskill	178	Blank Margin	From 20y, erase part of your enmity with this foe.
+astromancer	weaponskill	179	Winter Atlas	From 20y, erase elemental stat drains on yourself. TP raises count.
+berserker	weaponskill	80	Hew and Haul	Hook the edge and pull through. Reliable damage.
+berserker	weaponskill	81	Split Lip	Short, accurate haft strike against elusive prey.
+berserker	weaponskill	82	Cinder Lung	Expel Burn with a searing upswing.
+berserker	weaponskill	83	Redline	Pay 4% max HP on a hit for power. Cannot kill you.
+berserker	weaponskill	84	Wolf at Bay	Feint a retreat. Shed some of your enmity.
+berserker	weaponskill	85	Scar Tissue	Cut harder when below half your own HP.
+berserker	weaponskill	86	Howling Iron	Drive the blade deeper during Bloodlust Surge.
+berserker	weaponskill	87	Timberfall	Topple a wounded enemy. Stronger below half enemy HP.
+channeler	weaponskill	176	Side Stream	From 20y, divert a trickle of HP to the most wounded ally.
+channeler	weaponskill	177	Clear Frequency	From 20y, remove Silence from one ally.
+channeler	weaponskill	178	Spare Channel	From 20y, send MP to the ally lowest on MP.
+channeler	weaponskill	179	Breakwater	From 20y, wash Bind, Weight or Slow off one ally. TP raises count.
+commander	weaponskill	1	Knuckle Code	Beat a marching rhythm. Clear Slow from one ally.
+commander	weaponskill	112	Picket Point	Mark a picket line and draw extra enmity.
+commander	weaponskill	113	Lift the Siege	Lift Slow from one ally with a vaulting thrust.
+commander	weaponskill	114	Spearhead	Lead the charge. Stronger with an active command.
+commander	weaponskill	16	Seam Ripper	Cut one ally free of Bind.
+commander	weaponskill	160	Sound Muster	Call one silenced ally back into the chorus.
+commander	weaponskill	161	Field Hospital	Tap a relief call. Mend the ally lowest on HP.
+commander	weaponskill	162	Toll of Victory	Sound the last bell. Stronger below half enemy HP.
+commander	weaponskill	17	False Dispatch	Draw a false line of pursuit. Shed some of your enmity.
+commander	weaponskill	176	Survey Stake	Plant a supply marker. Restore MP to the ally lowest on MP.
+commander	weaponskill	177	Raise Colors	Hoist the colors. Clear Paralysis from one ally.
+commander	weaponskill	178	Crown the Hill	Claim high ground. Stronger with an active command.
+commander	weaponskill	18	Red Ink	Sign in blood. Stronger below half your HP.
+commander	weaponskill	192	Guide Feather	Trace a safe flight. Clear Blindness from one ally.
+commander	weaponskill	193	Lifeline Arrow	Shoot a lifeline to mend the foe's current target.
+commander	weaponskill	194	Dusk Signal	Send the sunset signal. Stronger below half enemy HP.
+commander	weaponskill	2	Catch the Fall	Catch the next ally in danger. Mend the foe's current target.
+commander	weaponskill	208	Runner Bolt	Fire a runner bolt to clear Weight from one ally.
+commander	weaponskill	209	Decoy Quarrel	Fire a decoy and shed some of your enmity.
+commander	weaponskill	210	Last Redoubt	Fire from the last redoubt. Stronger below half your HP.
+commander	weaponskill	3	Last Count	Hammer a final downbeat. Stronger below half enemy HP.
+commander	weaponskill	32	Draw the Line	Mark a boundary and draw extra enmity.
+commander	weaponskill	33	Beacon Cut	Flash a beacon. Clear Blindness from one ally.
+commander	weaponskill	34	Royal Warrant	Strike under orders. Stronger with an active command.
+commander	weaponskill	48	Long Salute	Steady a wavering ally. Clear Paralysis.
+commander	weaponskill	49	Sheltering Flat	Brace the blade over the ally under attack and mend them.
+commander	weaponskill	50	Falling Standard	Bring the standard down. Stronger below half your HP.
+commander	weaponskill	64	Cut the Traces	Free one ally from Weight.
+commander	weaponskill	65	Quartermaster	Pass a reserve to the ally lowest on MP.
+commander	weaponskill	66	Fell the Gate	Bury the axe head. Stronger with an active command.
+commander	weaponskill	80	Bellwether	Ring the enemy's guard and seize attention.
+commander	weaponskill	81	Break Camp	Snap one ally's Bind with a rising chop.
+commander	weaponskill	82	Final Levy	Collect the last debt. Stronger below half enemy HP.
+commander	weaponskill	96	Clear the Field	Reap Poison from one ally.
+commander	weaponskill	97	Harvest Share	Send a field ration to the ally lowest on HP.
+commander	weaponskill	98	Black Pennant	Fly the black flag. Stronger below half your HP.
+necromancer	weaponskill	100	Unmarked Grave	Hide your trail and shed some of your enmity.
+necromancer	weaponskill	101	Sexton's Hook	Hook harder while your living lead is below half HP.
+necromancer	weaponskill	102	Burial Detail	Add enmity to a living tank lead already fighting this enemy.
+necromancer	weaponskill	103	Last Testament	Carve a final epitaph. Stronger below half enemy HP.
+necromancer	weaponskill	96	Pallbearer	Draw a deep furrow. A landed cut feeds Harbinger's Drain.
+necromancer	weaponskill	97	Stitchbone	Sew the living lead undead back together with an extra heal.
+necromancer	weaponskill	98	Grave Rattle	Shake Slow, Paralysis or Blindness from the lead. TP raises count.
+necromancer	weaponskill	99	Borrowed Pulse	Draw a small share of actual damage back as HP.
+spartan	weaponskill	112	Gate Nail	Pin the front line. Draw extra enmity.
+spartan	weaponskill	113	Bronze Breath	Strike behind the buckler to recover Grit.
+spartan	weaponskill	114	Strap Cutter	Slice away your own Bind or Weight.
+spartan	weaponskill	115	Relief Watch	Mend the ally lowest on HP.
+spartan	weaponskill	116	Rim Salute	Rattle the rim to clear Paralysis from one ally.
+spartan	weaponskill	117	Deep Footing	Thrust harder while holding at least 50 Grit.
+spartan	weaponskill	118	Guard Rotation	Spend 20 Grit on a hit. Restores HP if wounded. Usable at full HP.
+spartan	weaponskill	119	The Narrow Pass	Draw heavy enmity when below half your HP.
 zealot	spell	28	Dawnfire	Strike one enemy with light. Costs 8% max MP. 6s recast.
 zealot	spell	29	Sunbrand	Burn one enemy with concentrated light. Costs 12% max MP. 8s recast.
 zealot	spell	30	Pillar of Day	Smite one enemy with a pillar of light. Costs 16% max MP. 12s recast.

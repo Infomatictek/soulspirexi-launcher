@@ -16,7 +16,7 @@
     "packageSize": 96566008,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. White Mage gains eight Bishop and eight Penitent weapon skills. Matins makes your next successful ward instant and free. The Magic menu now follows Soul unlocks, and Intercessor actions have updated help and English combat messages. While idle, use /whmtest to preview motions and sounds locally or /whmtest stop to end a preview."
+    "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. Warrior and Black Mage gain 68 Soul-specific weapon skills. Commander can switch weapon families, Goetist and Channeler have staff utility, and Necromancer fights in melee alongside its undead."
   },
   "compat": {
     "profile": "compat",
@@ -29,7 +29,7 @@
     "packageSize": 96566008,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. White Mage gains eight Bishop and eight Penitent weapon skills. Matins makes your next successful ward instant and free. The Magic menu now follows Soul unlocks, and Intercessor actions have updated help and English combat messages. While idle, use /whmtest to preview motions and sounds locally or /whmtest stop to end a preview."
+    "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. Warrior and Black Mage gain 68 Soul-specific weapon skills. Commander can switch weapon families, Goetist and Channeler have staff utility, and Necromancer fights in melee alongside its undead."
   },
   "native": {
     "profile": "native",
@@ -42,8 +42,8 @@
     "packageSize": 96566008,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. White Mage gains eight Bishop and eight Penitent weapon skills. Matins makes your next successful ward instant and free. The Magic menu now follows Soul unlocks, and Intercessor actions have updated help and English combat messages. While idle, use /whmtest to preview motions and sounds locally or /whmtest stop to end a preview.",
+    "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. Warrior and Black Mage gain 68 Soul-specific weapon skills. Commander can switch weapon families, Goetist and Channeler have staff utility, and Necromancer fights in melee alongside its undead.",
     "independentFlintlockModels": true
   },
-  "manifestVersion": "2.2.3-testing.77"
+  "manifestVersion": "2.2.3-testing.78"
 }
