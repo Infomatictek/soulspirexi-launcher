@@ -16,7 +16,7 @@ end
 -- retail names, since the same carrier can serve several different Souls.
 local retailIds = {}
 if ok then
-    for id = 1, 210 do
+    for id = 1, 216 do
         local row = resources[id]
         if row and row.en then retailIds[row.en] = id end
     end
