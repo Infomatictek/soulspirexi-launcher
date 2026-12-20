@@ -4,9 +4,9 @@
   "manifestVersion": "2.2.3-testing.80",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
-    "version": "main-war-blm-expanded",
+    "version": "main-commander-offhand",
     "branch": "main",
-    "commit": "2d0b7d72dde6f673cb53580c87413a98a65edd6d",
+    "commit": "03f0440121c70542f5e7d65abe58b57f078b93c0",
     "crystalJobsHooks": 27,
     "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. At level 10, Commander can equip a second eligible one-handed weapon in Sub. Commander grants no reduction to the combined weapon delay."
   },
