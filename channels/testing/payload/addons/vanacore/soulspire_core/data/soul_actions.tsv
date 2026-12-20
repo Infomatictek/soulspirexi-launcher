@@ -27,7 +27,7 @@ channeler	weaponskill	181	Slow Release	From 20y, give Regen for 15s to the most 
 channeler	weaponskill	182	Flow Regulator	From 20y, reduce each hit on the foe's target for 30s, or protect yourself.
 channeler	weaponskill	183	Stillwater Lock	From 20y, shield the foe's target for 6-10% max HP for 45s, or shield yourself.
 commander	weaponskill	1	Knuckle Code	Beat a marching rhythm. Clear Slow from one ally.
-commander	weaponskill	100	Reap the Flags	Draw extra enmity.
+commander	weaponskill	100	Reap the Flags	Remove one Burn, Frost, Choke, Rasp, Shock or Drown per person from 1-3 party members within 16y. Allies first.
 commander	weaponskill	101	Cut the Hush	Clear Silence from one ally.
 commander	weaponskill	102	Second Harvest	Restore MP to the ally lowest on MP.
 commander	weaponskill	103	Winter Stores	Give Regen for 15s to the most wounded ally without Regen.
@@ -54,7 +54,7 @@ commander	weaponskill	177	Raise Colors	Hoist the colors. Clear Paralysis from on
 commander	weaponskill	178	Crown the Hill	Claim high ground. Stronger with an active command.
 commander	weaponskill	179	Wayfinder	Free one ally from Bind.
 commander	weaponskill	18	Red Ink	Sign in blood. Stronger below half your HP.
-commander	weaponskill	180	Rally Point	Draw extra enmity.
+commander	weaponskill	180	Rally Point	Raise a standard. Give 1-3 party members within 16y +8 magic evasion for 15s. Allies first.
 commander	weaponskill	181	Pack Light	Clear Weight from one ally.
 commander	weaponskill	182	Lantern Watch	Mend the ally lowest on HP.
 commander	weaponskill	183	Field Pavilion	Shield for 6-10% of max HP for up to 45s on the foe's target, or yourself.
@@ -73,7 +73,7 @@ commander	weaponskill	208	Runner Bolt	Fire a runner bolt to clear Weight from on
 commander	weaponskill	209	Decoy Quarrel	Fire a decoy and shed some of your enmity.
 commander	weaponskill	21	Stolen Orders	Restore MP to the ally lowest on MP.
 commander	weaponskill	210	Last Redoubt	Fire from the last redoubt. Stronger below half your HP.
-commander	weaponskill	212	Brass Alarm	Draw extra enmity.
+commander	weaponskill	212	Brass Alarm	Sound the alarm. Wake 1-3 party members within 16y from Sleep I, Sleep II or Lullaby. Allies first.
 commander	weaponskill	213	Wire Cutter	Free one ally from Bind.
 commander	weaponskill	214	Field Antidote	Clear Poison from one ally.
 commander	weaponskill	215	Message Tube	Clear Silence from one ally.
@@ -92,7 +92,7 @@ commander	weaponskill	39	King's Escort	Shield for 6-10% of max HP for up to 45s 
 commander	weaponskill	4	Open Palm	Shed some of your enmity.
 commander	weaponskill	48	Long Salute	Steady a wavering ally. Clear Paralysis.
 commander	weaponskill	49	Sheltering Flat	Brace the blade over the ally under attack and mend them.
-commander	weaponskill	5	Drum Major	Draw extra enmity.
+commander	weaponskill	5	Drum Major	Beat the marching cadence. Clear Bind from 1-3 party members within 16y. Allies first.
 commander	weaponskill	50	Falling Standard	Bring the standard down. Stronger below half your HP.
 commander	weaponskill	51	Gate Watch	Draw extra enmity.
 commander	weaponskill	52	Cut Loose	Free one ally from Bind.
@@ -104,13 +104,13 @@ commander	weaponskill	64	Cut the Traces	Free one ally from Weight.
 commander	weaponskill	65	Quartermaster	Pass a reserve to the ally lowest on MP.
 commander	weaponskill	66	Fell the Gate	Bury the axe head. Stronger with an active command.
 commander	weaponskill	67	Torch Hook	Clear Blindness from one ally.
-commander	weaponskill	68	Tent Peg	Draw extra enmity.
+commander	weaponskill	68	Tent Peg	Brace the line. Give 1-3 party members within 16y +4% defense for 15s. Allies first.
 commander	weaponskill	69	Salt Ration	Clear Poison from one ally.
 commander	weaponskill	7	Relay Breath	Give Regen for 15s to the most wounded ally without Regen.
 commander	weaponskill	70	Bridge Crew	Mend the foe's current target.
 commander	weaponskill	71	Iron Convoy	Reduce damage per hit for 30s on the foe's target, or yourself.
 commander	weaponskill	8	Lockstep	Reduce damage per hit for 30s on the foe's target, or yourself.
-commander	weaponskill	80	Bellwether	Ring the enemy's guard and seize attention.
+commander	weaponskill	80	Bellwether	Ring the axe head. Clear Paralysis from 1-3 party members within 16y. Allies first.
 commander	weaponskill	81	Break Camp	Snap one ally's Bind with a rising chop.
 commander	weaponskill	82	Final Levy	Collect the last debt. Stronger below half enemy HP.
 commander	weaponskill	83	Quiet Retreat	Shed some of your enmity.
