@@ -16,7 +16,7 @@
     "packageSize": 96566008,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. Commander now learns eight techniques per weapon family. Goetist and Channeler each gain four staff rites, including protection usable before anyone takes damage."
+    "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. At level 10, Commander can equip a second eligible one-handed weapon in Sub. Commander grants no reduction to the combined weapon delay."
   },
   "compat": {
     "profile": "compat",
@@ -29,7 +29,7 @@
     "packageSize": 96566008,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. Commander now learns eight techniques per weapon family. Goetist and Channeler each gain four staff rites, including protection usable before anyone takes damage."
+    "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. At level 10, Commander can equip a second eligible one-handed weapon in Sub. Commander grants no reduction to the combined weapon delay."
   },
   "native": {
     "profile": "native",
@@ -42,8 +42,8 @@
     "packageSize": 96566008,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. Commander now learns eight techniques per weapon family. Goetist and Channeler each gain four staff rites, including protection usable before anyone takes damage.",
+    "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. At level 10, Commander can equip a second eligible one-handed weapon in Sub. Commander grants no reduction to the combined weapon delay.",
     "independentFlintlockModels": true
   },
-  "manifestVersion": "2.2.3-testing.79"
+  "manifestVersion": "2.2.3-testing.80"
 }

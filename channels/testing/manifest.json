@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.79",
+  "manifestVersion": "2.2.3-testing.80",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
-    "version": "main-war-blm-expanded",
+    "version": "main-commander-offhand",
     "branch": "main",
-    "commit": "f47940b1c5fb6cdf7935a5fa348655cbbeb56887",
+    "commit": "03f0440121c70542f5e7d65abe58b57f078b93c0",
     "crystalJobsHooks": 27,
-    "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. Commander now learns eight techniques per weapon family. Goetist and Channeler each gain four staff rites, including protection usable before anyone takes damage."
+    "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. At level 10, Commander can equip a second eligible one-handed weapon in Sub. Commander grants no reduction to the combined weapon delay."
   },
   "serverName": "SoulspireXI",
   "tagline": "Faerie Companions (Eos & Titania) • Job Specs • 4-Tier Weaponskill Talent Trees",
@@ -435,10 +435,10 @@
     },
     {
       "category": "addon",
-      "sourcePath": "addons/ashita4/crystalsocket/tests/weapon_config_test.lua",
+      "sourcePath": "channels/testing/payload/addons/ashita4/crystalsocket/tests/weapon_config_test.lua",
       "targetPath": "crystalsocket/tests/weapon_config_test.lua",
-      "sha256": "44380c8aab91869d4ead1fb6d46e541288de1a6362e1c1b0e699f634e48b35f7",
-      "size": 6891
+      "sha256": "3eb46988e7f94f34fc015011b1287c7809fd8ca654913399d7a362d8996d07c4",
+      "size": 7321
     },
     {
       "category": "addon",
@@ -465,8 +465,8 @@
       "category": "plugin",
       "sourcePath": "channels/testing/payload/plugins/ashita4/data/soul-weapon-config.json",
       "targetPath": "data/soul-weapon-config.json",
-      "sha256": "bf38ed98d500fb794344364d285daa0d490e5804b194fd476d462b22a494deb8",
-      "size": 12398
+      "sha256": "92a8895dc7cba1a854188e8b69e578657ec93077430be9bba5f159ade6836c37",
+      "size": 12718
     },
     {
       "category": "plugin",
@@ -6294,10 +6294,10 @@
     },
     {
       "category": "addon",
-      "sourcePath": "addons/ashita4/soulspire_core/tests/weapon_presentation_test.lua",
+      "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_core/tests/weapon_presentation_test.lua",
       "targetPath": "soulspire_core/tests/weapon_presentation_test.lua",
-      "sha256": "4a5952a28a3fd7bbbc01f89128f9f8180256d4e55aa909e57d16660a8c9bd95c",
-      "size": 8055
+      "sha256": "5813756349979ab1a18918e0194efba9f418631d55003d4d9b57b04ebf054f75",
+      "size": 8577
     },
     {
       "category": "addon",
@@ -9726,8 +9726,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/data_service.lua",
       "targetPath": "vanacore/soulspire_core/core/data_service.lua",
-      "sha256": "5d1854219b61896b44e45c4c69daaaad454d1eb8d72471a175daa34f527fcd9c",
-      "size": 56506
+      "sha256": "71f646318bdaed95b1ba3b8a8cd396248baaa284054fb779dc45323f7934bdf6",
+      "size": 56501
     },
     {
       "category": "addon",
@@ -9908,8 +9908,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-weapon-config.json",
       "targetPath": "vanacore/soulspire_core/data/soul-weapon-config.json",
-      "sha256": "bf38ed98d500fb794344364d285daa0d490e5804b194fd476d462b22a494deb8",
-      "size": 12398
+      "sha256": "92a8895dc7cba1a854188e8b69e578657ec93077430be9bba5f159ade6836c37",
+      "size": 12718
     },
     {
       "category": "addon",
@@ -12948,7 +12948,7 @@
       "packageSize": 96566008,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. Commander now learns eight techniques per weapon family. Goetist and Channeler each gain four staff rites, including protection usable before anyone takes damage."
+      "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. At level 10, Commander can equip a second eligible one-handed weapon in Sub. Commander grants no reduction to the combined weapon delay."
     },
     "compat": {
       "profile": "compat",
@@ -12961,7 +12961,7 @@
       "packageSize": 96566008,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. Commander now learns eight techniques per weapon family. Goetist and Channeler each gain four staff rites, including protection usable before anyone takes damage."
+      "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. At level 10, Commander can equip a second eligible one-handed weapon in Sub. Commander grants no reduction to the combined weapon delay."
     },
     "native": {
       "profile": "native",
@@ -12974,13 +12974,13 @@
       "packageSize": 96566008,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. Commander now learns eight techniques per weapon family. Goetist and Channeler each gain four staff rites, including protection usable before anyone takes damage.",
+      "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. At level 10, Commander can equip a second eligible one-handed weapon in Sub. Commander grants no reduction to the combined weapon delay.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.79"
+    "manifestVersion": "2.2.3-testing.80"
   },
-  "version": "2.2.3-testing.79",
-  "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. Commander now learns eight techniques per weapon family. Goetist and Channeler each gain four staff rites, including protection usable before anyone takes damage.",
+  "version": "2.2.3-testing.80",
+  "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. At level 10, Commander can equip a second eligible one-handed weapon in Sub. Commander grants no reduction to the combined weapon delay.",
   "retailCompatibility": [
     {
       "schema": 1,

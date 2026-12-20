@@ -3,14 +3,28 @@
   "registryVersion": "2026.11.22-66-souls-approved",
   "weaponConfigVersion": "2026.11.24-weapon-configs-v1",
   "registryHash": "6e1f5eb511fb2643",
-  "weaponConfigHash": "2677fd81ec0b56a7",
-  "integrityFnv1a64": "34d02043c3e42863",
-  "integrityFnv1a32": "aff5e203",
+  "weaponConfigHash": "19df6bd46404e464",
+  "integrityFnv1a64": "855b02639dca874b",
+  "integrityFnv1a32": "65b0ee6b",
   "diagnostics": {
     "enabled": false,
     "calibrationFile": "soul-weapon-calibration.local.json"
   },
   "rules": [
+    {
+      "soulId": "war_support",
+      "soulKey": "commander",
+      "jobId": 1,
+      "branch": 1,
+      "minEffectiveLevel": 10,
+      "mode": "dual_1h",
+      "modeId": 1,
+      "mainSkillMask": 2604,
+      "subSkillMask": 2604,
+      "mainItemId": 0,
+      "subItemId": 0,
+      "presentationProfile": ""
+    },
     {
       "soulId": "war_dps",
       "soulKey": "berserker",
