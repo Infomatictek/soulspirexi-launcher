@@ -16,7 +16,7 @@
     "packageSize": 96566008,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. Warrior and Black Mage gain 68 Soul-specific weapon skills. Commander can switch weapon families, Goetist and Channeler have staff utility, and Necromancer fights in melee alongside its undead."
+    "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. Commander now learns eight techniques per weapon family. Goetist and Channeler each gain four staff rites, including protection usable before anyone takes damage."
   },
   "compat": {
     "profile": "compat",
@@ -29,7 +29,7 @@
     "packageSize": 96566008,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. Warrior and Black Mage gain 68 Soul-specific weapon skills. Commander can switch weapon families, Goetist and Channeler have staff utility, and Necromancer fights in melee alongside its undead."
+    "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. Commander now learns eight techniques per weapon family. Goetist and Channeler each gain four staff rites, including protection usable before anyone takes damage."
   },
   "native": {
     "profile": "native",
@@ -42,8 +42,8 @@
     "packageSize": 96566008,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. Warrior and Black Mage gain 68 Soul-specific weapon skills. Commander can switch weapon families, Goetist and Channeler have staff utility, and Necromancer fights in melee alongside its undead.",
+    "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. Commander now learns eight techniques per weapon family. Goetist and Channeler each gain four staff rites, including protection usable before anyone takes damage.",
     "independentFlintlockModels": true
   },
-  "manifestVersion": "2.2.3-testing.78"
+  "manifestVersion": "2.2.3-testing.79"
 }

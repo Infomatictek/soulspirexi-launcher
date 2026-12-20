@@ -6,6 +6,10 @@ astromancer	weaponskill	176	Chalk Circle	From 20y, erase Bind or Weight on yours
 astromancer	weaponskill	177	Unwritten Vowel	From 20y, recover your voice from Silence.
 astromancer	weaponskill	178	Blank Margin	From 20y, erase part of your enmity with this foe.
 astromancer	weaponskill	179	Winter Atlas	From 20y, erase elemental stat drains on yourself. TP raises count.
+astromancer	weaponskill	180	Still Quill	From 20y, prevent 1-3 spell interruptions with Aquaveil for 45s.
+astromancer	weaponskill	181	Gilt Binding	From 20y, absorb damage equal to 6-10% of your max HP for up to 45s.
+astromancer	weaponskill	182	Negative Space	From 20y, raise your magic evasion for 30s before a hostile spell.
+astromancer	weaponskill	183	Ink Dividend	From 20y, recover 3-7% of your max MP outside Astral Rebirth.
 berserker	weaponskill	80	Hew and Haul	Hook the edge and pull through. Reliable damage.
 berserker	weaponskill	81	Split Lip	Short, accurate haft strike against elusive prey.
 berserker	weaponskill	82	Cinder Lung	Expel Burn with a searing upswing.
@@ -18,42 +22,106 @@ channeler	weaponskill	176	Side Stream	From 20y, divert a trickle of HP to the mo
 channeler	weaponskill	177	Clear Frequency	From 20y, remove Silence from one ally.
 channeler	weaponskill	178	Spare Channel	From 20y, send MP to the ally lowest on MP.
 channeler	weaponskill	179	Breakwater	From 20y, wash Bind, Weight or Slow off one ally. TP raises count.
+channeler	weaponskill	180	Ground Wire	From 20y, give the foe's target magic evasion for 30s, or protect yourself.
+channeler	weaponskill	181	Slow Release	From 20y, give Regen for 15s to the most wounded ally without Regen.
+channeler	weaponskill	182	Flow Regulator	From 20y, reduce each hit on the foe's target for 30s, or protect yourself.
+channeler	weaponskill	183	Stillwater Lock	From 20y, shield the foe's target for 6-10% max HP for 45s, or shield yourself.
 commander	weaponskill	1	Knuckle Code	Beat a marching rhythm. Clear Slow from one ally.
+commander	weaponskill	100	Reap the Flags	Draw extra enmity.
+commander	weaponskill	101	Cut the Hush	Clear Silence from one ally.
+commander	weaponskill	102	Second Harvest	Restore MP to the ally lowest on MP.
+commander	weaponskill	103	Winter Stores	Give Regen for 15s to the most wounded ally without Regen.
 commander	weaponskill	112	Picket Point	Mark a picket line and draw extra enmity.
 commander	weaponskill	113	Lift the Siege	Lift Slow from one ally with a vaulting thrust.
 commander	weaponskill	114	Spearhead	Lead the charge. Stronger with an active command.
+commander	weaponskill	115	Shepherd Hook	Free one ally from Bind.
+commander	weaponskill	116	Vane Signal	Clear Blindness from one ally.
+commander	weaponskill	117	Water Bearer	Restore MP to the ally lowest on MP.
+commander	weaponskill	118	Rear Guard	Mend the foe's current target.
+commander	weaponskill	119	Palisade	Raise defense for 30s on the foe's target, or yourself.
 commander	weaponskill	16	Seam Ripper	Cut one ally free of Bind.
 commander	weaponskill	160	Sound Muster	Call one silenced ally back into the chorus.
 commander	weaponskill	161	Field Hospital	Tap a relief call. Mend the ally lowest on HP.
 commander	weaponskill	162	Toll of Victory	Sound the last bell. Stronger below half enemy HP.
+commander	weaponskill	165	Quiet Tap	Shed some of your enmity.
+commander	weaponskill	166	Rouse the Watch	Clear Paralysis from one ally.
+commander	weaponskill	167	Medic's Knock	Clear Poison from one ally.
+commander	weaponskill	168	Signal Fire	Clear Blindness from one ally.
+commander	weaponskill	169	Assembly Bell	Raise magic evasion for 30s on the foe's target, or yourself.
 commander	weaponskill	17	False Dispatch	Draw a false line of pursuit. Shed some of your enmity.
 commander	weaponskill	176	Survey Stake	Plant a supply marker. Restore MP to the ally lowest on MP.
 commander	weaponskill	177	Raise Colors	Hoist the colors. Clear Paralysis from one ally.
 commander	weaponskill	178	Crown the Hill	Claim high ground. Stronger with an active command.
+commander	weaponskill	179	Wayfinder	Free one ally from Bind.
 commander	weaponskill	18	Red Ink	Sign in blood. Stronger below half your HP.
+commander	weaponskill	180	Rally Point	Draw extra enmity.
+commander	weaponskill	181	Pack Light	Clear Weight from one ally.
+commander	weaponskill	182	Lantern Watch	Mend the ally lowest on HP.
+commander	weaponskill	183	Field Pavilion	Shield for 6-10% of max HP for up to 45s on the foe's target, or yourself.
+commander	weaponskill	19	Sentry Nick	Clear Blindness from one ally.
 commander	weaponskill	192	Guide Feather	Trace a safe flight. Clear Blindness from one ally.
 commander	weaponskill	193	Lifeline Arrow	Shoot a lifeline to mend the foe's current target.
 commander	weaponskill	194	Dusk Signal	Send the sunset signal. Stronger below half enemy HP.
+commander	weaponskill	196	Ghost Fletch	Shed some of your enmity.
+commander	weaponskill	197	Rescue Line	Free one ally from Bind.
+commander	weaponskill	198	Dawn Courier	Restore MP to the ally lowest on MP.
+commander	weaponskill	199	Wind Reader	Clear Slow from one ally.
 commander	weaponskill	2	Catch the Fall	Catch the next ally in danger. Mend the foe's current target.
+commander	weaponskill	20	Knife Ladder	Clear Weight from one ally.
+commander	weaponskill	200	Haven Arc	Raise magic evasion for 30s on the foe's target, or yourself.
 commander	weaponskill	208	Runner Bolt	Fire a runner bolt to clear Weight from one ally.
 commander	weaponskill	209	Decoy Quarrel	Fire a decoy and shed some of your enmity.
+commander	weaponskill	21	Stolen Orders	Restore MP to the ally lowest on MP.
 commander	weaponskill	210	Last Redoubt	Fire from the last redoubt. Stronger below half your HP.
+commander	weaponskill	212	Brass Alarm	Draw extra enmity.
+commander	weaponskill	213	Wire Cutter	Free one ally from Bind.
+commander	weaponskill	214	Field Antidote	Clear Poison from one ally.
+commander	weaponskill	215	Message Tube	Clear Silence from one ally.
+commander	weaponskill	216	Shield Rivet	Reduce damage per hit for 30s on the foe's target, or yourself.
+commander	weaponskill	22	Cut the Fuse	Clear Slow from one ally.
+commander	weaponskill	23	Cloak and Crown	Raise magic evasion for 30s on the foe's target, or yourself.
 commander	weaponskill	3	Last Count	Hammer a final downbeat. Stronger below half enemy HP.
 commander	weaponskill	32	Draw the Line	Mark a boundary and draw extra enmity.
 commander	weaponskill	33	Beacon Cut	Flash a beacon. Clear Blindness from one ally.
 commander	weaponskill	34	Royal Warrant	Strike under orders. Stronger with an active command.
+commander	weaponskill	35	Turn the Coat	Shed some of your enmity.
+commander	weaponskill	36	Cut a Path	Free one ally from Bind.
+commander	weaponskill	37	Duty Roster	Mend the foe's current target.
+commander	weaponskill	38	Blue Ribbon	Restore MP to the ally lowest on MP.
+commander	weaponskill	39	King's Escort	Shield for 6-10% of max HP for up to 45s on the foe's target, or yourself.
+commander	weaponskill	4	Open Palm	Shed some of your enmity.
 commander	weaponskill	48	Long Salute	Steady a wavering ally. Clear Paralysis.
 commander	weaponskill	49	Sheltering Flat	Brace the blade over the ally under attack and mend them.
+commander	weaponskill	5	Drum Major	Draw extra enmity.
 commander	weaponskill	50	Falling Standard	Bring the standard down. Stronger below half your HP.
+commander	weaponskill	51	Gate Watch	Draw extra enmity.
+commander	weaponskill	52	Cut Loose	Free one ally from Bind.
+commander	weaponskill	53	Lighten Load	Clear Weight from one ally.
+commander	weaponskill	54	Campfire Edge	Give Regen for 15s to the most wounded ally without Regen.
+commander	weaponskill	55	Castle March	Raise defense for 30s on the foe's target, or yourself.
+commander	weaponskill	6	Wake Up Call	Clear Paralysis from one ally.
 commander	weaponskill	64	Cut the Traces	Free one ally from Weight.
 commander	weaponskill	65	Quartermaster	Pass a reserve to the ally lowest on MP.
 commander	weaponskill	66	Fell the Gate	Bury the axe head. Stronger with an active command.
+commander	weaponskill	67	Torch Hook	Clear Blindness from one ally.
+commander	weaponskill	68	Tent Peg	Draw extra enmity.
+commander	weaponskill	69	Salt Ration	Clear Poison from one ally.
+commander	weaponskill	7	Relay Breath	Give Regen for 15s to the most wounded ally without Regen.
+commander	weaponskill	70	Bridge Crew	Mend the foe's current target.
+commander	weaponskill	71	Iron Convoy	Reduce damage per hit for 30s on the foe's target, or yourself.
+commander	weaponskill	8	Lockstep	Reduce damage per hit for 30s on the foe's target, or yourself.
 commander	weaponskill	80	Bellwether	Ring the enemy's guard and seize attention.
 commander	weaponskill	81	Break Camp	Snap one ally's Bind with a rising chop.
 commander	weaponskill	82	Final Levy	Collect the last debt. Stronger below half enemy HP.
+commander	weaponskill	83	Quiet Retreat	Shed some of your enmity.
+commander	weaponskill	84	Split the Fog	Clear Blindness from one ally.
+commander	weaponskill	85	Wheel About	Clear Slow from one ally.
+commander	weaponskill	86	Supply Train	Mend the ally lowest on HP.
+commander	weaponskill	87	Siege Mantlet	Shield for 6-10% of max HP for up to 45s on the foe's target, or yourself.
 commander	weaponskill	96	Clear the Field	Reap Poison from one ally.
 commander	weaponskill	97	Harvest Share	Send a field ration to the ally lowest on HP.
 commander	weaponskill	98	Black Pennant	Fly the black flag. Stronger below half your HP.
+commander	weaponskill	99	Moonlit Ford	Clear Weight from one ally.
 necromancer	weaponskill	100	Unmarked Grave	Hide your trail and shed some of your enmity.
 necromancer	weaponskill	101	Sexton's Hook	Hook harder while your living lead is below half HP.
 necromancer	weaponskill	102	Burial Detail	Add enmity to a living tank lead already fighting this enemy.

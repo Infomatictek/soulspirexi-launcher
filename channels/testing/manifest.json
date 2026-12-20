@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.78",
+  "manifestVersion": "2.2.3-testing.79",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
-    "version": "main-war-blm-0133",
+    "version": "main-war-blm-expanded",
     "branch": "main",
-    "commit": "0789abc3f4930ef4f62a8e96fb970123ab207a64",
+    "commit": "f6c39f5e1052a0174f883177778c7424c3c9ed9d",
     "crystalJobsHooks": 27,
-    "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. Warrior and Black Mage gain 68 Soul-specific weapon skills. Commander can switch weapon families, Goetist and Channeler have staff utility, and Necromancer fights in melee alongside its undead."
+    "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. Commander now learns eight techniques per weapon family. Goetist and Channeler each gain four staff rites, including protection usable before anyone takes damage."
   },
   "serverName": "SoulspireXI",
   "tagline": "Faerie Companions (Eos & Titania) • Job Specs • 4-Tier Weaponskill Talent Trees",
@@ -9635,8 +9635,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/abilities.json",
       "targetPath": "vanacore/soulspire_core/cache/abilities.json",
-      "sha256": "1d313d536da6a88e5ad671a51badeef2346da323c188f0cb09e4d7d4da2a7ac5",
-      "size": 261095
+      "sha256": "40db7eefb0d1a6113b751989e789f57b04cdaffbb42d19ef267eca18c021ab33",
+      "size": 281382
     },
     {
       "category": "addon",
@@ -9649,7 +9649,7 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/manifest.json",
       "targetPath": "vanacore/soulspire_core/cache/manifest.json",
-      "sha256": "90536a7b023a901611e241dbbbc2abd604d339fa5ae4cc8c2c3bbe3913a9b469",
+      "sha256": "e6b94ab0524010f4a5ed4f258e8310612562e4fda9fbe541e04d3c81aac99d3c",
       "size": 1976
     },
     {
@@ -9915,15 +9915,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_actions.tsv",
       "targetPath": "vanacore/soulspire_core/data/soul_actions.tsv",
-      "sha256": "e086a3a4ca94a8e0012eb90b2301bf93e4379d099ddb04ce26b6a7df706da320",
-      "size": 42929
+      "sha256": "b258f07e729dddc80949919f71d075ec0515683686c0bd0381aa4d71e6961158",
+      "size": 48264
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/visibility.tsv",
       "targetPath": "vanacore/soulspire_core/data/visibility.tsv",
-      "sha256": "03742352bf35d7ea6b62add58a8eee1376dab2c6136ca846328954dd332b7177",
-      "size": 12396
+      "sha256": "97b8e11a6efdea99472a18dedf030bfd24cf95db4c4adc44041f7aaa005cef72",
+      "size": 14816
     },
     {
       "category": "addon",
@@ -10686,7 +10686,7 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/weapon_names.lua",
       "targetPath": "vanacore/soulspire_core/core/weapon_names.lua",
-      "sha256": "33afe2fc514c3171d5c5a695e2c20ef04066b811fa20ffffc409ae0c47709b4a",
+      "sha256": "02b86fe8c85a2c4cc65f569ed285e0e68966c4b0723813d918e144c828347911",
       "size": 3560
     },
     {
@@ -12948,7 +12948,7 @@
       "packageSize": 96566008,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. Warrior and Black Mage gain 68 Soul-specific weapon skills. Commander can switch weapon families, Goetist and Channeler have staff utility, and Necromancer fights in melee alongside its undead."
+      "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. Commander now learns eight techniques per weapon family. Goetist and Channeler each gain four staff rites, including protection usable before anyone takes damage."
     },
     "compat": {
       "profile": "compat",
@@ -12961,7 +12961,7 @@
       "packageSize": 96566008,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. Warrior and Black Mage gain 68 Soul-specific weapon skills. Commander can switch weapon families, Goetist and Channeler have staff utility, and Necromancer fights in melee alongside its undead."
+      "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. Commander now learns eight techniques per weapon family. Goetist and Channeler each gain four staff rites, including protection usable before anyone takes damage."
     },
     "native": {
       "profile": "native",
@@ -12974,13 +12974,13 @@
       "packageSize": 96566008,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. Warrior and Black Mage gain 68 Soul-specific weapon skills. Commander can switch weapon families, Goetist and Channeler have staff utility, and Necromancer fights in melee alongside its undead.",
+      "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. Commander now learns eight techniques per weapon family. Goetist and Channeler each gain four staff rites, including protection usable before anyone takes damage.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.78"
+    "manifestVersion": "2.2.3-testing.79"
   },
-  "version": "2.2.3-testing.78",
-  "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. Warrior and Black Mage gain 68 Soul-specific weapon skills. Commander can switch weapon families, Goetist and Channeler have staff utility, and Necromancer fights in melee alongside its undead.",
+  "version": "2.2.3-testing.79",
+  "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. Commander now learns eight techniques per weapon family. Goetist and Channeler each gain four staff rites, including protection usable before anyone takes damage.",
   "retailCompatibility": [
     {
       "schema": 1,

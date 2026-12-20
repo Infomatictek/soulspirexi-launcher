@@ -17,7 +17,7 @@ class WeaponNamesTests(unittest.TestCase):
         lua.globals().arg = lua.table_from([".", core.as_posix() + "/"])
         lua.execute("""
             local resources = {}
-            for id = 1, 210 do
+            for id = 1, 216 do
                 resources[id] = {en = 'Retail Strike ' .. id}
             end
             package.loaded['windower.res.weapon_skills'] = resources

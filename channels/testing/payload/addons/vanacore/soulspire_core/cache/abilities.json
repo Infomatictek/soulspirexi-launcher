@@ -47,6 +47,50 @@
       "unlockLevel": 60
     },
     {
+      "actionId": 180,
+      "description": "From 20y, prevent 1-3 spell interruptions with Aquaveil for 45s.",
+      "id": "blm_dps_weaponskill_180",
+      "jobKey": "BLM",
+      "kind": "weaponskill",
+      "name": "Still Quill",
+      "recast": "",
+      "soulId": "blm_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 181,
+      "description": "From 20y, absorb damage equal to 6-10% of your max HP for up to 45s.",
+      "id": "blm_dps_weaponskill_181",
+      "jobKey": "BLM",
+      "kind": "weaponskill",
+      "name": "Gilt Binding",
+      "recast": "",
+      "soulId": "blm_dps",
+      "unlockLevel": 30
+    },
+    {
+      "actionId": 182,
+      "description": "From 20y, raise your magic evasion for 30s before a hostile spell.",
+      "id": "blm_dps_weaponskill_182",
+      "jobKey": "BLM",
+      "kind": "weaponskill",
+      "name": "Negative Space",
+      "recast": "",
+      "soulId": "blm_dps",
+      "unlockLevel": 50
+    },
+    {
+      "actionId": 183,
+      "description": "From 20y, recover 3-7% of your max MP outside Astral Rebirth.",
+      "id": "blm_dps_weaponskill_183",
+      "jobKey": "BLM",
+      "kind": "weaponskill",
+      "name": "Ink Dividend",
+      "recast": "",
+      "soulId": "blm_dps",
+      "unlockLevel": 75
+    },
+    {
       "actionId": 80,
       "description": "Hook the edge and pull through. Reliable damage.",
       "id": "war_dps_weaponskill_80",
@@ -179,6 +223,50 @@
       "unlockLevel": 60
     },
     {
+      "actionId": 180,
+      "description": "From 20y, give the foe's target magic evasion for 30s, or protect yourself.",
+      "id": "blm_support_weaponskill_180",
+      "jobKey": "BLM",
+      "kind": "weaponskill",
+      "name": "Ground Wire",
+      "recast": "",
+      "soulId": "blm_support",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 181,
+      "description": "From 20y, give Regen for 15s to the most wounded ally without Regen.",
+      "id": "blm_support_weaponskill_181",
+      "jobKey": "BLM",
+      "kind": "weaponskill",
+      "name": "Slow Release",
+      "recast": "",
+      "soulId": "blm_support",
+      "unlockLevel": 30
+    },
+    {
+      "actionId": 182,
+      "description": "From 20y, reduce each hit on the foe's target for 30s, or protect yourself.",
+      "id": "blm_support_weaponskill_182",
+      "jobKey": "BLM",
+      "kind": "weaponskill",
+      "name": "Flow Regulator",
+      "recast": "",
+      "soulId": "blm_support",
+      "unlockLevel": 50
+    },
+    {
+      "actionId": 183,
+      "description": "From 20y, shield the foe's target for 6-10% max HP for 45s, or shield yourself.",
+      "id": "blm_support_weaponskill_183",
+      "jobKey": "BLM",
+      "kind": "weaponskill",
+      "name": "Stillwater Lock",
+      "recast": "",
+      "soulId": "blm_support",
+      "unlockLevel": 75
+    },
+    {
       "actionId": 1,
       "description": "Beat a marching rhythm. Clear Slow from one ally.",
       "id": "war_support_weaponskill_1",
@@ -188,6 +276,50 @@
       "recast": "",
       "soulId": "war_support",
       "unlockLevel": 10
+    },
+    {
+      "actionId": 100,
+      "description": "Draw extra enmity.",
+      "id": "war_support_weaponskill_100",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Reap the Flags",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 20
+    },
+    {
+      "actionId": 101,
+      "description": "Clear Silence from one ally.",
+      "id": "war_support_weaponskill_101",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Cut the Hush",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 40
+    },
+    {
+      "actionId": 102,
+      "description": "Restore MP to the ally lowest on MP.",
+      "id": "war_support_weaponskill_102",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Second Harvest",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 50
+    },
+    {
+      "actionId": 103,
+      "description": "Give Regen for 15s to the most wounded ally without Regen.",
+      "id": "war_support_weaponskill_103",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Winter Stores",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 75
     },
     {
       "actionId": 112,
@@ -221,6 +353,61 @@
       "recast": "",
       "soulId": "war_support",
       "unlockLevel": 60
+    },
+    {
+      "actionId": 115,
+      "description": "Free one ally from Bind.",
+      "id": "war_support_weaponskill_115",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Shepherd Hook",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 116,
+      "description": "Clear Blindness from one ally.",
+      "id": "war_support_weaponskill_116",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Vane Signal",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 20
+    },
+    {
+      "actionId": 117,
+      "description": "Restore MP to the ally lowest on MP.",
+      "id": "war_support_weaponskill_117",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Water Bearer",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 40
+    },
+    {
+      "actionId": 118,
+      "description": "Mend the foe's current target.",
+      "id": "war_support_weaponskill_118",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Rear Guard",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 50
+    },
+    {
+      "actionId": 119,
+      "description": "Raise defense for 30s on the foe's target, or yourself.",
+      "id": "war_support_weaponskill_119",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Palisade",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 75
     },
     {
       "actionId": 16,
@@ -267,6 +454,61 @@
       "unlockLevel": 60
     },
     {
+      "actionId": 165,
+      "description": "Shed some of your enmity.",
+      "id": "war_support_weaponskill_165",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Quiet Tap",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 166,
+      "description": "Clear Paralysis from one ally.",
+      "id": "war_support_weaponskill_166",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Rouse the Watch",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 20
+    },
+    {
+      "actionId": 167,
+      "description": "Clear Poison from one ally.",
+      "id": "war_support_weaponskill_167",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Medic's Knock",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 40
+    },
+    {
+      "actionId": 168,
+      "description": "Clear Blindness from one ally.",
+      "id": "war_support_weaponskill_168",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Signal Fire",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 50
+    },
+    {
+      "actionId": 169,
+      "description": "Raise magic evasion for 30s on the foe's target, or yourself.",
+      "id": "war_support_weaponskill_169",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Assembly Bell",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 75
+    },
+    {
       "actionId": 17,
       "description": "Draw a false line of pursuit. Shed some of your enmity.",
       "id": "war_support_weaponskill_17",
@@ -311,6 +553,17 @@
       "unlockLevel": 60
     },
     {
+      "actionId": 179,
+      "description": "Free one ally from Bind.",
+      "id": "war_support_weaponskill_179",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Wayfinder",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 10
+    },
+    {
       "actionId": 18,
       "description": "Sign in blood. Stronger below half your HP.",
       "id": "war_support_weaponskill_18",
@@ -320,6 +573,61 @@
       "recast": "",
       "soulId": "war_support",
       "unlockLevel": 60
+    },
+    {
+      "actionId": 180,
+      "description": "Draw extra enmity.",
+      "id": "war_support_weaponskill_180",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Rally Point",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 20
+    },
+    {
+      "actionId": 181,
+      "description": "Clear Weight from one ally.",
+      "id": "war_support_weaponskill_181",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Pack Light",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 40
+    },
+    {
+      "actionId": 182,
+      "description": "Mend the ally lowest on HP.",
+      "id": "war_support_weaponskill_182",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Lantern Watch",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 50
+    },
+    {
+      "actionId": 183,
+      "description": "Shield for 6-10% of max HP for up to 45s on the foe's target, or yourself.",
+      "id": "war_support_weaponskill_183",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Field Pavilion",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 75
+    },
+    {
+      "actionId": 19,
+      "description": "Clear Blindness from one ally.",
+      "id": "war_support_weaponskill_19",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Sentry Nick",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 10
     },
     {
       "actionId": 192,
@@ -355,6 +663,50 @@
       "unlockLevel": 60
     },
     {
+      "actionId": 196,
+      "description": "Shed some of your enmity.",
+      "id": "war_support_weaponskill_196",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Ghost Fletch",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 197,
+      "description": "Free one ally from Bind.",
+      "id": "war_support_weaponskill_197",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Rescue Line",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 20
+    },
+    {
+      "actionId": 198,
+      "description": "Restore MP to the ally lowest on MP.",
+      "id": "war_support_weaponskill_198",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Dawn Courier",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 40
+    },
+    {
+      "actionId": 199,
+      "description": "Clear Slow from one ally.",
+      "id": "war_support_weaponskill_199",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Wind Reader",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 50
+    },
+    {
       "actionId": 2,
       "description": "Catch the next ally in danger. Mend the foe's current target.",
       "id": "war_support_weaponskill_2",
@@ -364,6 +716,28 @@
       "recast": "",
       "soulId": "war_support",
       "unlockLevel": 30
+    },
+    {
+      "actionId": 20,
+      "description": "Clear Weight from one ally.",
+      "id": "war_support_weaponskill_20",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Knife Ladder",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 20
+    },
+    {
+      "actionId": 200,
+      "description": "Raise magic evasion for 30s on the foe's target, or yourself.",
+      "id": "war_support_weaponskill_200",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Haven Arc",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 75
     },
     {
       "actionId": 208,
@@ -388,6 +762,17 @@
       "unlockLevel": 30
     },
     {
+      "actionId": 21,
+      "description": "Restore MP to the ally lowest on MP.",
+      "id": "war_support_weaponskill_21",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Stolen Orders",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 40
+    },
+    {
       "actionId": 210,
       "description": "Fire from the last redoubt. Stronger below half your HP.",
       "id": "war_support_weaponskill_210",
@@ -397,6 +782,83 @@
       "recast": "",
       "soulId": "war_support",
       "unlockLevel": 60
+    },
+    {
+      "actionId": 212,
+      "description": "Draw extra enmity.",
+      "id": "war_support_weaponskill_212",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Brass Alarm",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 213,
+      "description": "Free one ally from Bind.",
+      "id": "war_support_weaponskill_213",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Wire Cutter",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 20
+    },
+    {
+      "actionId": 214,
+      "description": "Clear Poison from one ally.",
+      "id": "war_support_weaponskill_214",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Field Antidote",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 40
+    },
+    {
+      "actionId": 215,
+      "description": "Clear Silence from one ally.",
+      "id": "war_support_weaponskill_215",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Message Tube",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 50
+    },
+    {
+      "actionId": 216,
+      "description": "Reduce damage per hit for 30s on the foe's target, or yourself.",
+      "id": "war_support_weaponskill_216",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Shield Rivet",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 75
+    },
+    {
+      "actionId": 22,
+      "description": "Clear Slow from one ally.",
+      "id": "war_support_weaponskill_22",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Cut the Fuse",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 50
+    },
+    {
+      "actionId": 23,
+      "description": "Raise magic evasion for 30s on the foe's target, or yourself.",
+      "id": "war_support_weaponskill_23",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Cloak and Crown",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 75
     },
     {
       "actionId": 3,
@@ -443,6 +905,72 @@
       "unlockLevel": 60
     },
     {
+      "actionId": 35,
+      "description": "Shed some of your enmity.",
+      "id": "war_support_weaponskill_35",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Turn the Coat",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 36,
+      "description": "Free one ally from Bind.",
+      "id": "war_support_weaponskill_36",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Cut a Path",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 20
+    },
+    {
+      "actionId": 37,
+      "description": "Mend the foe's current target.",
+      "id": "war_support_weaponskill_37",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Duty Roster",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 40
+    },
+    {
+      "actionId": 38,
+      "description": "Restore MP to the ally lowest on MP.",
+      "id": "war_support_weaponskill_38",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Blue Ribbon",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 50
+    },
+    {
+      "actionId": 39,
+      "description": "Shield for 6-10% of max HP for up to 45s on the foe's target, or yourself.",
+      "id": "war_support_weaponskill_39",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "King's Escort",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 75
+    },
+    {
+      "actionId": 4,
+      "description": "Shed some of your enmity.",
+      "id": "war_support_weaponskill_4",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Open Palm",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 10
+    },
+    {
       "actionId": 48,
       "description": "Steady a wavering ally. Clear Paralysis.",
       "id": "war_support_weaponskill_48",
@@ -465,6 +993,17 @@
       "unlockLevel": 30
     },
     {
+      "actionId": 5,
+      "description": "Draw extra enmity.",
+      "id": "war_support_weaponskill_5",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Drum Major",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 20
+    },
+    {
       "actionId": 50,
       "description": "Bring the standard down. Stronger below half your HP.",
       "id": "war_support_weaponskill_50",
@@ -474,6 +1013,72 @@
       "recast": "",
       "soulId": "war_support",
       "unlockLevel": 60
+    },
+    {
+      "actionId": 51,
+      "description": "Draw extra enmity.",
+      "id": "war_support_weaponskill_51",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Gate Watch",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 52,
+      "description": "Free one ally from Bind.",
+      "id": "war_support_weaponskill_52",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Cut Loose",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 20
+    },
+    {
+      "actionId": 53,
+      "description": "Clear Weight from one ally.",
+      "id": "war_support_weaponskill_53",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Lighten Load",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 40
+    },
+    {
+      "actionId": 54,
+      "description": "Give Regen for 15s to the most wounded ally without Regen.",
+      "id": "war_support_weaponskill_54",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Campfire Edge",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 50
+    },
+    {
+      "actionId": 55,
+      "description": "Raise defense for 30s on the foe's target, or yourself.",
+      "id": "war_support_weaponskill_55",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Castle March",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 75
+    },
+    {
+      "actionId": 6,
+      "description": "Clear Paralysis from one ally.",
+      "id": "war_support_weaponskill_6",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Wake Up Call",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 40
     },
     {
       "actionId": 64,
@@ -509,6 +1114,83 @@
       "unlockLevel": 60
     },
     {
+      "actionId": 67,
+      "description": "Clear Blindness from one ally.",
+      "id": "war_support_weaponskill_67",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Torch Hook",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 68,
+      "description": "Draw extra enmity.",
+      "id": "war_support_weaponskill_68",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Tent Peg",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 20
+    },
+    {
+      "actionId": 69,
+      "description": "Clear Poison from one ally.",
+      "id": "war_support_weaponskill_69",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Salt Ration",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 40
+    },
+    {
+      "actionId": 7,
+      "description": "Give Regen for 15s to the most wounded ally without Regen.",
+      "id": "war_support_weaponskill_7",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Relay Breath",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 50
+    },
+    {
+      "actionId": 70,
+      "description": "Mend the foe's current target.",
+      "id": "war_support_weaponskill_70",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Bridge Crew",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 50
+    },
+    {
+      "actionId": 71,
+      "description": "Reduce damage per hit for 30s on the foe's target, or yourself.",
+      "id": "war_support_weaponskill_71",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Iron Convoy",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 75
+    },
+    {
+      "actionId": 8,
+      "description": "Reduce damage per hit for 30s on the foe's target, or yourself.",
+      "id": "war_support_weaponskill_8",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Lockstep",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 75
+    },
+    {
       "actionId": 80,
       "description": "Ring the enemy's guard and seize attention.",
       "id": "war_support_weaponskill_80",
@@ -542,6 +1224,61 @@
       "unlockLevel": 60
     },
     {
+      "actionId": 83,
+      "description": "Shed some of your enmity.",
+      "id": "war_support_weaponskill_83",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Quiet Retreat",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 84,
+      "description": "Clear Blindness from one ally.",
+      "id": "war_support_weaponskill_84",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Split the Fog",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 20
+    },
+    {
+      "actionId": 85,
+      "description": "Clear Slow from one ally.",
+      "id": "war_support_weaponskill_85",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Wheel About",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 40
+    },
+    {
+      "actionId": 86,
+      "description": "Mend the ally lowest on HP.",
+      "id": "war_support_weaponskill_86",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Supply Train",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 50
+    },
+    {
+      "actionId": 87,
+      "description": "Shield for 6-10% of max HP for up to 45s on the foe's target, or yourself.",
+      "id": "war_support_weaponskill_87",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Siege Mantlet",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 75
+    },
+    {
       "actionId": 96,
       "description": "Reap Poison from one ally.",
       "id": "war_support_weaponskill_96",
@@ -573,6 +1310,17 @@
       "recast": "",
       "soulId": "war_support",
       "unlockLevel": 60
+    },
+    {
+      "actionId": 99,
+      "description": "Clear Weight from one ally.",
+      "id": "war_support_weaponskill_99",
+      "jobKey": "WAR",
+      "kind": "weaponskill",
+      "name": "Moonlit Ford",
+      "recast": "",
+      "soulId": "war_support",
+      "unlockLevel": 10
     },
     {
       "actionId": 100,

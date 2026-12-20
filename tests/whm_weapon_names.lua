@@ -48,5 +48,5 @@ for line in io.lines(core..'data/soul_actions.tsv') do
         n=n+1
     end
 end
-assert(n==84, n)
-print('PASS WAR, BLM and WHM macros, targets, waits and local combat lines for 84 techniques')
+assert(n==152, n)
+print('PASS WAR, BLM and WHM macros, targets, waits and local combat lines for 152 techniques')
