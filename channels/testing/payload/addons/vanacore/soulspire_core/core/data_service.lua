@@ -1387,10 +1387,10 @@ function DataService.resolve_eligible_weapon_skills(job_key, spec_key, opts)
         for _, sid in ipairs(soul_list) do
             set[sid] = true
         end
-        -- Merge any explicit weapon_config rule masks for this Soul (e.g. Berserker dual_2h GAxe, Adventurer dual_1h Dagger/Sword)
+        -- A second one-handed weapon grants equipment access only. Keep the explicit mastery list.
         if type(wc) == 'table' and type(wc.rules) == 'table' then
             for _, rule in ipairs(wc.rules) do
-                if type(rule) == 'table' and normalize_spec_token(rule.soulKey) == norm_spec then
+                if type(rule) == 'table' and rule.mode ~= 'dual_1h' and normalize_spec_token(rule.soulKey) == norm_spec then
                     add_mask_skills(set, rule.mainSkillMask)
                     add_mask_skills(set, rule.subSkillMask)
                 end

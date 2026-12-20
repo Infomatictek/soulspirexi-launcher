@@ -25,6 +25,23 @@ class RuntimeInventoryTests(unittest.TestCase):
         for file in ("VanaCore.exe", "VanaCore.Core.dll", "LuaCore.dll", "dlss/VanaCore.Dlss.exe", "SHA256SUMS.txt", "addons/vanacore/libs/soulspire_pose.lua"):
             self.assertRegex(inventory["files"][file], r"^[0-9A-F]{64}$")
 
+    def test_commander_one_handed_rules_reach_both_testing_paths(self):
+        manifest = json.loads((ROOT / "channels/testing/manifest.json").read_bytes())
+        configs = {entry["targetPath"]: (ROOT / entry["sourcePath"]).read_bytes()
+                   for entry in manifest["files"] if entry["targetPath"].endswith("/soul-weapon-config.json")}
+        native = configs["vanacore/soulspire_core/data/soul-weapon-config.json"]
+        self.assertEqual(native, configs["data/soul-weapon-config.json"])
+        config = json.loads(native)
+        self.assertEqual(config["registryHash"], manifest["registry"]["hash"])
+        self.assertFalse(any(row[:2] == [1, 1] for row in config["slotEligibility"]))
+        rules = [rule for rule in config["rules"] if rule["soulKey"] == "commander"]
+        self.assertEqual(len(rules), 1)
+        rule = rules[0]
+        self.assertEqual((rule["jobId"], rule["branch"], rule["minEffectiveLevel"], rule["mode"]), (1, 1, 10, "dual_1h"))
+        # Dagger, Sword, Axe, Katana and Club. Item eligibility still belongs to the server.
+        mask = sum(1 << skill for skill in (2, 3, 5, 9, 11))
+        self.assertEqual((rule["mainSkillMask"], rule["subSkillMask"]), (mask, mask))
+
     def test_current_testing_retail_profiles(self):
         feed = json.loads((ROOT / "channels/testing/manifest.json").read_bytes())
         catalogs = json.loads((ROOT / "Launcher3/worker/RetailPins.json").read_bytes())

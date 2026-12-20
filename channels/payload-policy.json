@@ -662,6 +662,18 @@
       "promoteToBaseOnStableRelease": true,
       "reason": "Shadowseal presentation for Ninja Support in Testing."
     },
+    "addons/ashita4/crystalsocket/tests/weapon_config_test.lua": {
+      "kind": "stable_freeze_shadow",
+      "category": "warrior_equipment",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Verify Commander in the Testing weapon rules and pass all loaded rules to the native client."
+    },
+    "addons/ashita4/soulspire_core/tests/weapon_presentation_test.lua": {
+      "kind": "stable_freeze_shadow",
+      "category": "warrior_equipment",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Verify the Commander weapon rule and ordinary one-handed models in Testing."
+    },
     "addons/ashita4/soulspire_core/core/soul_registry_generated.lua": {
       "kind": "stable_freeze_shadow",
       "category": "soul_identity",

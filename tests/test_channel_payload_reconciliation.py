@@ -50,8 +50,8 @@ class ChannelPayloadReconciliationTests(unittest.TestCase):
         errors = pkg.verify_channel_policy(REPO_ROOT)
         self.assertEqual(errors, [])
         report = pkg.diff_report(REPO_ROOT)
-        self.assertEqual(report["totalOverrides"], 157)
-        self.assertEqual(report["stableFreezeShadows"], 44)
+        self.assertEqual(report["totalOverrides"], 159)
+        self.assertEqual(report["stableFreezeShadows"], 46)
         self.assertEqual(report["testingOnly"], 113)
 
     def test_rejects_undeclared_overlay_file(self) -> None:
@@ -120,7 +120,7 @@ class ChannelPayloadReconciliationTests(unittest.TestCase):
             t1 = pkg.assemble_channel(REPO_ROOT, "testing", tmp_path / "testing_1")
             t2 = pkg.assemble_channel(REPO_ROOT, "testing", tmp_path / "testing_2")
             self.assertEqual(t1["fileCount"], 1554)
-            self.assertEqual(t1["overriddenCount"], 157)
+            self.assertEqual(t1["overriddenCount"], 159)
             self.assertEqual(t1["treeSha256"], t2["treeSha256"])
             self.assertNotEqual(s1["treeSha256"], t1["treeSha256"])
 
@@ -139,12 +139,20 @@ class ChannelPayloadReconciliationTests(unittest.TestCase):
                 LuaRuntime = None
 
             vana_core = tmp_path / "testing_1" / "addons" / "vanacore" / "soulspire_core"
+            testing_root = tmp_path / "testing_1"
+            allocation_test = vana_core / "tests" / "test_soulforge_allocation.lua"
+            socket = testing_root / "addons" / "ashita4" / "crystalsocket"
+            socket_test = socket / "tests" / "weapon_config_test.lua"
             scaling_test = REPO_ROOT / "tests" / "menu_scaling.lua"
             keyboard_test = REPO_ROOT / "tests" / "menu_keyboard.lua"
             row_test = REPO_ROOT / "tests" / "menu_row_limit.lua"
             if LuaRuntime is not None:
                 prev_cwd = os.getcwd()
                 try:
+                    os.chdir(testing_root)
+                    LuaRuntime().execute(f"dofile({str(allocation_test)!r})")
+                    os.chdir(socket)
+                    LuaRuntime().execute(f"dofile({str(socket_test)!r})")
                     os.chdir(vana_core)
                     LuaRuntime().execute(f"dofile({str(scaling_test)!r})")
                     LuaRuntime().execute(f"dofile({str(keyboard_test)!r})")
@@ -158,7 +166,7 @@ class ChannelPayloadReconciliationTests(unittest.TestCase):
                 luajit_bin = shutil.which("luajit")
                 if not luajit_bin:
                     self.skipTest("luajit/lupa not installed in this environment")
-                cases = [(vana_core, scaling_test), (vana_core, keyboard_test), (vana_core, row_test)] + [(core_dir, path.relative_to(core_dir)) for path in tests]
+                cases = [(testing_root, allocation_test), (socket, socket_test), (vana_core, scaling_test), (vana_core, keyboard_test), (vana_core, row_test)] + [(core_dir, path.relative_to(core_dir)) for path in tests]
                 for cwd, test_path in cases:
                     proc = subprocess.run(
                         [luajit_bin, str(test_path)],
