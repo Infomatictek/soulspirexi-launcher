@@ -8,42 +8,42 @@
   "baseline": {
     "profile": "baseline",
     "version": "0.9.57",
-    "tag": "v0.9.57-soulspire-native.49",
-    "commitSha": "672eb55add2ba08bd3776d868a5ba0b83b1d8e2a",
+    "tag": "v0.9.57-soulspire-native.50",
+    "commitSha": "1b5f4df50cf71f137fd7b8e0693973af56c57265",
     "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.49/soulspirexi-client-experimental-0.9.57-672eb55add-win32.zip",
-    "packageSha256": "5bd693ef7321a8d5afd5a82183d0f76e2c3d4859ee23546f2fceb4b8bcc18b5b",
-    "packageSize": 96573836,
+    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.50/soulspirexi-client-experimental-0.9.57-1b5f4df50c-win32.zip",
+    "packageSha256": "ad5ad2372bfb1491716d6e207b5ae1ecf0b798cf6b9051a76e5e077f90e1450b",
+    "packageSize": 96576360,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Sensei gains Roaring Challenge at level 10. Stillwater heals around the Monk and can restore ally MP. Wayfarer gains Third Step and Recenter. Spellfletcher equips a bow, focus and scroll. Bladewheel equips chakrams in Main and Sub."
+    "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Penitent gains staff controls and traits in the menus and stronger Dawnfire. Intercessor can equip eligible spears and see its traits. Spellfletcher can equip Fire, Blizzard, Aero, Stone, Thunder or Water scrolls in Ranged. Check the focus descriptions and idle bow position."
   },
   "compat": {
     "profile": "compat",
     "version": "0.9.57",
-    "tag": "v0.9.57-soulspire-native.49",
-    "commitSha": "672eb55add2ba08bd3776d868a5ba0b83b1d8e2a",
+    "tag": "v0.9.57-soulspire-native.50",
+    "commitSha": "1b5f4df50cf71f137fd7b8e0693973af56c57265",
     "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.49/soulspirexi-client-experimental-0.9.57-672eb55add-win32.zip",
-    "packageSha256": "5bd693ef7321a8d5afd5a82183d0f76e2c3d4859ee23546f2fceb4b8bcc18b5b",
-    "packageSize": 96573836,
+    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.50/soulspirexi-client-experimental-0.9.57-1b5f4df50c-win32.zip",
+    "packageSha256": "ad5ad2372bfb1491716d6e207b5ae1ecf0b798cf6b9051a76e5e077f90e1450b",
+    "packageSize": 96576360,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Sensei gains Roaring Challenge at level 10. Stillwater heals around the Monk and can restore ally MP. Wayfarer gains Third Step and Recenter. Spellfletcher equips a bow, focus and scroll. Bladewheel equips chakrams in Main and Sub."
+    "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Penitent gains staff controls and traits in the menus and stronger Dawnfire. Intercessor can equip eligible spears and see its traits. Spellfletcher can equip Fire, Blizzard, Aero, Stone, Thunder or Water scrolls in Ranged. Check the focus descriptions and idle bow position."
   },
   "native": {
     "profile": "native",
     "version": "0.9.57",
-    "tag": "v0.9.57-soulspire-native.49",
-    "commitSha": "672eb55add2ba08bd3776d868a5ba0b83b1d8e2a",
+    "tag": "v0.9.57-soulspire-native.50",
+    "commitSha": "1b5f4df50cf71f137fd7b8e0693973af56c57265",
     "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.49/soulspirexi-client-experimental-0.9.57-672eb55add-win32.zip",
-    "packageSha256": "5bd693ef7321a8d5afd5a82183d0f76e2c3d4859ee23546f2fceb4b8bcc18b5b",
-    "packageSize": 96573836,
+    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.50/soulspirexi-client-experimental-0.9.57-1b5f4df50c-win32.zip",
+    "packageSha256": "ad5ad2372bfb1491716d6e207b5ae1ecf0b798cf6b9051a76e5e077f90e1450b",
+    "packageSize": 96576360,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Sensei gains Roaring Challenge at level 10. Stillwater heals around the Monk and can restore ally MP. Wayfarer gains Third Step and Recenter. Spellfletcher equips a bow, focus and scroll. Bladewheel equips chakrams in Main and Sub.",
+    "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Penitent gains staff controls and traits in the menus and stronger Dawnfire. Intercessor can equip eligible spears and see its traits. Spellfletcher can equip Fire, Blizzard, Aero, Stone, Thunder or Water scrolls in Ranged. Check the focus descriptions and idle bow position.",
     "independentFlintlockModels": true
   },
-  "manifestVersion": "2.2.3-testing.85"
+  "manifestVersion": "2.2.3-testing.86"
 }
