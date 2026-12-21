@@ -16,7 +16,7 @@
     "packageSize": 96573836,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Close VanaCore and run Sync / Repair on Testing. At level 10, Spellfletcher equips a bow in Main, a focus in Sub, an owned scroll in Ranged and arrows in Ammo. Use !fletch for starter gear. Bladewheel equips chakrams in Main and optionally Sub."
+    "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Sensei gains Roaring Challenge at level 10. Stillwater heals around the Monk and can restore ally MP. Wayfarer gains Third Step and Recenter. Spellfletcher equips a bow, focus and scroll. Bladewheel equips chakrams in Main and Sub."
   },
   "compat": {
     "profile": "compat",
@@ -29,7 +29,7 @@
     "packageSize": 96573836,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Close VanaCore and run Sync / Repair on Testing. At level 10, Spellfletcher equips a bow in Main, a focus in Sub, an owned scroll in Ranged and arrows in Ammo. Use !fletch for starter gear. Bladewheel equips chakrams in Main and optionally Sub."
+    "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Sensei gains Roaring Challenge at level 10. Stillwater heals around the Monk and can restore ally MP. Wayfarer gains Third Step and Recenter. Spellfletcher equips a bow, focus and scroll. Bladewheel equips chakrams in Main and Sub."
   },
   "native": {
     "profile": "native",
@@ -42,8 +42,8 @@
     "packageSize": 96573836,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Close VanaCore and run Sync / Repair on Testing. At level 10, Spellfletcher equips a bow in Main, a focus in Sub, an owned scroll in Ranged and arrows in Ammo. Use !fletch for starter gear. Bladewheel equips chakrams in Main and optionally Sub.",
+    "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Sensei gains Roaring Challenge at level 10. Stillwater heals around the Monk and can restore ally MP. Wayfarer gains Third Step and Recenter. Spellfletcher equips a bow, focus and scroll. Bladewheel equips chakrams in Main and Sub.",
     "independentFlintlockModels": true
   },
-  "manifestVersion": "2.2.3-testing.84"
+  "manifestVersion": "2.2.3-testing.85"
 }

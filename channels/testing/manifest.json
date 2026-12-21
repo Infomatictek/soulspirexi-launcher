@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.84",
+  "manifestVersion": "2.2.3-testing.85",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
-    "version": "main-ranged-souls-0136",
+    "version": "main-monk-party-0137",
     "branch": "main",
-    "commit": "0f023dce973a9538c207b63615576a3fc9dbe439",
+    "commit": "000356bbfe114ff818a53acffef915e361f8d351",
     "crystalJobsHooks": 27,
-    "notes": "Close VanaCore and run Sync / Repair on Testing. At level 10, Spellfletcher equips a bow in Main, a focus in Sub, an owned scroll in Ranged and arrows in Ammo. Use !fletch for starter gear. Bladewheel equips chakrams in Main and optionally Sub."
+    "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Sensei gains Roaring Challenge at level 10. Stillwater heals around the Monk and can restore ally MP. Wayfarer gains Third Step and Recenter. Spellfletcher equips a bow, focus and scroll. Bladewheel equips chakrams in Main and Sub."
   },
   "serverName": "SoulspireXI",
   "tagline": "Faerie Companions (Eos & Titania) • Job Specs • 4-Tier Weaponskill Talent Trees",
@@ -9635,8 +9635,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/abilities.json",
       "targetPath": "vanacore/soulspire_core/cache/abilities.json",
-      "sha256": "1508c1e27f1ea44847751d1a2ff4bea2ee80354e0af98a13859a41a13d5898e7",
-      "size": 281803
+      "sha256": "fb4e7f6b384248b14dc273d1e3cdf86a767716e3a4f4c5125dc52237a1952631",
+      "size": 289495
     },
     {
       "category": "addon",
@@ -9649,15 +9649,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/manifest.json",
       "targetPath": "vanacore/soulspire_core/cache/manifest.json",
-      "sha256": "721177ce79aac46559eab136a01c6a4f053f85fa0a0d4ded3c0d3230eb89bf38",
+      "sha256": "834fd4da1f742e27f991d4d595a663b5a23402780f9088b8738e4279bff31ab4",
       "size": 1976
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/souls.json",
       "targetPath": "vanacore/soulspire_core/cache/souls.json",
-      "sha256": "86af5890432a6fbde90e60f75019515781c67f0311f3436f0e18913c1f999334",
-      "size": 129553
+      "sha256": "0033ac6d36e0ea78d986270905d09406206cb1573aaaef954076b90d6686646c",
+      "size": 126609
     },
     {
       "category": "addon",
@@ -9698,8 +9698,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/arcane_torrent.lua",
       "targetPath": "vanacore/soulspire_core/core/arcane_torrent.lua",
-      "sha256": "bbcce07f50aadca22c4510675e053c95d3744e8719d8bed151d28297e447d802",
-      "size": 17437
+      "sha256": "eeefb2cf43569fe36e7e526b7119cd8a43e832c48958c8e967478f03b458b94e",
+      "size": 17850
     },
     {
       "category": "addon",
@@ -9915,15 +9915,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_actions.tsv",
       "targetPath": "vanacore/soulspire_core/data/soul_actions.tsv",
-      "sha256": "8c8bbefef2bbf0457ea10f9680187f75206cc1c1368d647cdd7947dc4630c36b",
-      "size": 48685
+      "sha256": "ee12445f9c2ac3c9e92c30beb32e77441197425c220beb4dad470bdecb396320",
+      "size": 51862
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/visibility.tsv",
       "targetPath": "vanacore/soulspire_core/data/visibility.tsv",
-      "sha256": "97b8e11a6efdea99472a18dedf030bfd24cf95db4c4adc44041f7aaa005cef72",
-      "size": 14816
+      "sha256": "a56ef5f13e67e7b2e5f71fce895c624be4cf08302d8d48da1ea00d97faa11475",
+      "size": 15769
     },
     {
       "category": "addon",
@@ -10020,8 +10020,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/soulhud_layout.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_layout.lua",
-      "sha256": "eb126e6cf033d1bf3a601d8597c830023072bfc7482d4ad2f6bc01b7ca1ff065",
-      "size": 58523
+      "sha256": "8a2f67b6b8ee19ced99b07873de6551503bbc1d7cd80166991927d01d4c62c86",
+      "size": 59909
     },
     {
       "category": "addon",
@@ -10062,8 +10062,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/soulhud_tips.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_tips.lua",
-      "sha256": "09f216a26b14859211a9a2e856f045007891414273b7c94dee70a36aee5f53cc",
-      "size": 105694
+      "sha256": "2af6bbb791f1cc8f22cc7e39004916888077a1833d0d24cde1c0ba0ef22d5dd6",
+      "size": 99639
     },
     {
       "category": "addon",
@@ -13025,7 +13025,7 @@
       "packageSize": 96573836,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Close VanaCore and run Sync / Repair on Testing. At level 10, Spellfletcher equips a bow in Main, a focus in Sub, an owned scroll in Ranged and arrows in Ammo. Use !fletch for starter gear. Bladewheel equips chakrams in Main and optionally Sub."
+      "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Sensei gains Roaring Challenge at level 10. Stillwater heals around the Monk and can restore ally MP. Wayfarer gains Third Step and Recenter. Spellfletcher equips a bow, focus and scroll. Bladewheel equips chakrams in Main and Sub."
     },
     "compat": {
       "profile": "compat",
@@ -13038,7 +13038,7 @@
       "packageSize": 96573836,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Close VanaCore and run Sync / Repair on Testing. At level 10, Spellfletcher equips a bow in Main, a focus in Sub, an owned scroll in Ranged and arrows in Ammo. Use !fletch for starter gear. Bladewheel equips chakrams in Main and optionally Sub."
+      "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Sensei gains Roaring Challenge at level 10. Stillwater heals around the Monk and can restore ally MP. Wayfarer gains Third Step and Recenter. Spellfletcher equips a bow, focus and scroll. Bladewheel equips chakrams in Main and Sub."
     },
     "native": {
       "profile": "native",
@@ -13051,13 +13051,13 @@
       "packageSize": 96573836,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Close VanaCore and run Sync / Repair on Testing. At level 10, Spellfletcher equips a bow in Main, a focus in Sub, an owned scroll in Ranged and arrows in Ammo. Use !fletch for starter gear. Bladewheel equips chakrams in Main and optionally Sub.",
+      "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Sensei gains Roaring Challenge at level 10. Stillwater heals around the Monk and can restore ally MP. Wayfarer gains Third Step and Recenter. Spellfletcher equips a bow, focus and scroll. Bladewheel equips chakrams in Main and Sub.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.84"
+    "manifestVersion": "2.2.3-testing.85"
   },
-  "version": "2.2.3-testing.84",
-  "notes": "Close VanaCore and run Sync / Repair on Testing. At level 10, Spellfletcher equips a bow in Main, a focus in Sub, an owned scroll in Ranged and arrows in Ammo. Use !fletch for starter gear. Bladewheel equips chakrams in Main and optionally Sub.",
+  "version": "2.2.3-testing.85",
+  "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Sensei gains Roaring Challenge at level 10. Stillwater heals around the Monk and can restore ally MP. Wayfarer gains Third Step and Recenter. Spellfletcher equips a bow, focus and scroll. Bladewheel equips chakrams in Main and Sub.",
   "retailCompatibility": [
     {
       "schema": 1,

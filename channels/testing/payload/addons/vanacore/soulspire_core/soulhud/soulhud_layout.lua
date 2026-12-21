@@ -120,6 +120,16 @@ BESPOKE.gladiator = BESPOKE.spartan
 -- 2. MNK: sensei, blackbelt, chiweaver
 -- =============================================================================
 BESPOKE.sensei = function(kv)
+    if kv.opening then
+        local opening = num(kv, 'opening')
+        local label = opening == 3 and 'Mental' or opening == 2 and 'Physical' or 'Opening'
+        local held = num(kv, 'holding')
+        local status = num(kv, 'staff') == 0 and 'Equip staff' or held == 1 and 'Holding' or held == 2 and 'Lost hate' or 'Idle'
+        local hint = num(kv, 'staff') == 0 and '' or num(kv, 'blast_ready') == 1 and 'Roaring Challenge'
+            or held == 2 and "Master's Rebuke" or 'Recast'
+        return { pips = badge(status, hint, held == 2),
+            bar = timerBar('opening', label, num(kv, 'open_rem'), 'Guard', 5) }
+    end
     local staff    = num(kv, 'staff') > 0
     local csRem    = num(kv, 'counter_rem')
     local dodgeRem = num(kv, 'dodge_rem')
@@ -144,6 +154,12 @@ BESPOKE.sensei = function(kv)
 end
 
 BESPOKE.blackbelt = function(kv)
+    if kv.step then
+        local ready = num(kv, 'step') == 1
+        return { pips = badge('Third Step', ready and 'Ready' or 'Punch + kick', ready),
+            bar = { key='step', label=ready and (num(kv, 'step_tp') >= 1000 and 'Combo or lead' or 'Steady lead') or 'Build TP',
+                cur=num(kv, 'step_tp'), max=3000, fmt='frac', notches=3 } }
+    end
     local focusRem = num(kv, 'focus_rem')
     local footRem  = num(kv, 'footwork_rem')
     local boostRem = num(kv, 'boost_rem')
@@ -168,6 +184,13 @@ BESPOKE.blackbelt = function(kv)
 end
 
 BESPOKE.chiweaver = function(kv)
+    if kv.mode then
+        local mode = ({ 'Yang', 'Equilibrium', 'Yin' })[num(kv, 'mode')]
+        local chi = num(kv, 'chi_stacks')
+        local cleanse = chi >= 80 and 3 or chi >= 50 and 2 or chi >= 25 and 1 or 0
+        return { pips = badge(mode, 'Cleanse x' .. cleanse, chi >= 80),
+            bar = { key='chi', label='Chi', cur=chi, max=100, fmt='frac', notches=4 } }
+    end
     local chi      = first(kv, 'chi_stacks', 'chi')
     local tierPips = (chi >= 100 and 4) or (chi >= 80 and 3) or (chi >= 50 and 2) or (chi >= 25 and 1) or 0
     local hRem     = num(kv, 'harmony_rem')

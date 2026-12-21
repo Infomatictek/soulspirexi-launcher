@@ -366,6 +366,36 @@ astromancer	ability	818	Abandon Chain	Drop a pending continuation so you can sta
 magus	ability	819	Restore Spells	Restore your baseline Blue Magic set while alive and out of combat.
 medic	ability	820	Dismiss Faerie	Release your summoned Eos or Titania.
 sage	ability	820	Dismiss Faerie	Release your summoned Eos or Titania.
+chiweaver	weaponskill	1	Spirit Fist	Fire a quick Chi shot. Yin heals the most injured ally.
+chiweaver	weaponskill	2	Lotus Palm	Strike and heal nearby party members. Yin also cleanses ailments.
+chiweaver	weaponskill	3	Flowing River	Unleash a flurry. Yin restores party HP over 15s.
+chiweaver	weaponskill	4	Heavenly Kick	Kick a wave of energy at one enemy to replenish Chi.
+chiweaver	weaponskill	5	Twin Dragons	Concentrate Chi into a burst. Yang fires two streams.
+chiweaver	weaponskill	7	Celestial Torrent	Channel Chi at one enemy for 4s. Yang intensifies damage. Yin strengthens healing.
+sensei	weaponskill	176	Willow Snap	Strike quickly without spending Opening.
+sensei	weaponskill	177	Master's Rebuke	Draw extra enmity. Opening increases enmity.
+sensei	weaponskill	179	Turning Wheel	Strike three times. Opening returns TP once on a hit.
+sensei	weaponskill	180	Check the Advance	Lower enemy TP. Opening doubles the reduction.
+sensei	weaponskill	181	Split Reed	Strike twice. Opening weakens the next matching hit from this foe for 5s.
+sensei	weaponskill	182	Riverbreaker	Deliver a heavy staff blow. Mental Opening turns it into magic.
+sensei	ability	548	Read the Wind	Raise counter rate and counter damage.
+sensei	ability	549	Drifting Leaf	Raise evasion and enmity. Evaded swings can trigger a staff riposte.
+sensei	ability	550	Restoring Breath	Recover HP, gain Regen and clear Slow and Silence.
+sensei	ability	551	Gathering Storm	Gain TP with a staff. Spend an Opening against the engaged enemy for extra enmity.
+sensei	ability	552	Iron Willow	Raise counter rate, counter damage and enmity while taking less damage. 120s recast.
+sensei	ability	594	Roaring Challenge	With a staff, challenge your target and nearby foes already fighting your party. No TP required. 15s recast.
+sensei	ability	765	Perfect Reversal	Counter the next eligible physical attack with your staff. 45s recast.
+sensei	ability	785	Passing Form	Spend an Opening to raise the defense of another party member for 18s. Range 15 yalms. 45s recast.
+sensei	ability	836	Grandmaster's Resolve	Brace for heavy damage. Raise evasion, counter damage and enmity for 60s.
+chiweaver	ability	551	Shifting Tides	Gain Chi and cycle Harmony from Equilibrium to Yin to Yang.
+chiweaver	ability	594	Healing Ripple	Select an enemy to spend Chi on healing within 20 yalms of you. At 25, 50 or 80 Chi cleanse one, two or three ailments. 5s recast.
+chiweaver	ability	787	Quiet Current	Spend 12 Chi to restore MP to another party member within 15 yalms. 45s recast.
+chiweaver	ability	941	Resonant Chi	Burst with Light and heal allies within 16 yalms of you.
+chiweaver	ability	942	Tranquil Lotus	Heal nearby allies and grant Regen, improved healing received and lower enmity for 15s.
+chiweaver	ability	943	Inner Harmony	Strengthen Chi bolts and healing pulses for 18s.
+blackbelt	ability	549	Dodge	Gain ability haste and Subtle Blow for 60s. No evasion bonus.
+blackbelt	ability	550	Recenter	While engaged, spend 150 TP to remove Attack Down from yourself. No healing. 45s recast.
+blackbelt	weaponskill	1	Combo	During Third Step, end Combo with a stronger kick. Otherwise the next round spends Third Step on a more accurate lead punch.
 valkyrie	ability	543	Divine Covenant	Lend part of one stat to another party member or Echo. Choose Establish, a stat, then an amount.
 valkyrie	ability	785	Blood Offering	Spend 10% of max HP to restore an ally's MP. Choose another member within 16 yalms who is missing MP.
 valkyrie	ability	787	Absolve	Remove one ailment from another party member within 16 yalms. You take the matching Sin and need a free slot.

@@ -47,7 +47,7 @@ function M.receive(data,size,now)
     local current = version==2 and integer(data,25) or 0
     if version==2 and (current>4 or (state==0)~=(current==0)) then return end
     local ticks,id,target,seq = lo+256*hi,integer(data,13),integer(data,17),integer(data,21)
-    if state>2 or id==0 or id==target or (state==0)~=(target==0) then return end
+    if state>3 or (state==3 and version~=2) or id==0 or id==target or (state==0)~=(target==0) then return end
     if now>=nextSweep then
         for key,record in pairs(last) do
             if now-record.at>=30 then last[key]=nil end
@@ -60,8 +60,13 @@ function M.receive(data,size,now)
         if step==0 or step>=2147483648 then return end
     end
     last[id]={seq=seq,at=now}
+    local cast
+    if state==3 then
+        cast=math.floor(ticks/4)
+        ticks=ticks%4
+    end
     local c=casts[id]
-    if c and (target~=c.target or now-c.seen>=ttl) then retire(id); c=nil end
+    if c and (target~=c.target or now-c.seen>=ttl or (state==3)~=(c.state==3) or (state==3 and cast~=c.cast)) then retire(id); c=nil end
     if state==0 then retire(id); return end
     if not c then
         if count>=capacity then return end
@@ -71,6 +76,12 @@ function M.receive(data,size,now)
         count=count+1
         casts[id]=c
     end
+    if state==3 then
+        c.cast=cast
+        c.poseUntil=c.poseUntil or now+1
+        c.opening=false
+        if ticks>0 then c.poseUntil=now end
+    end
     c.colors=palettes[current]
     if state==2 then
         unpose(c)
@@ -79,7 +90,7 @@ function M.receive(data,size,now)
         c.started,c.checkAt,c.attempts,c.opening=now,now,0,false
     end
     local advance=(ticks-c.ticks)%65536
-    if state==1 and advance>0 and advance<32768 then c.beat=now end
+    if (state==1 or state==3) and advance>0 and advance<32768 then c.beat=now end
     c.state,c.seen,c.ticks,c.waitForUpdate=state,now,ticks,false
 end
 
@@ -397,7 +408,7 @@ local function render(c,now,viewer,cameraBusy)
         if c.controller then unpose(c) end
         return
     end
-    if cameraBusy or (a.status~=0 and a.status~=1) or (a.costume_id or 0)~=0 then
+    if (c.poseUntil and now>=c.poseUntil) or cameraBusy or (a.status~=0 and a.status~=1) or (a.costume_id or 0)~=0 then
         settle(c,a,now)
     elseif not pcall(advancePose,c,a,now) then
         unpose(c)
@@ -416,7 +427,7 @@ function M.present(now)
     for id,c in pairs(casts) do
         if now-c.seen>=ttl or now<c.seen then
             retire(id)
-        elseif c.state==1 and not pcall(render,c,now,viewer,busy) then
+        elseif (c.state==1 or c.state==3) and not pcall(render,c,now,viewer,busy) then
             retire(id)
         end
     end
