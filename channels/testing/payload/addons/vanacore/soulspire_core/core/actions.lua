@@ -271,7 +271,7 @@ function M.new(install_dir, identity_mod, addon_dir)
     end
 
     function self:check_visibility(kind, id, level_override)
-        if kind == KIND_MAP.ability and self.identity and self.identity.active and is_intercessor(self.identity:active()) then
+        if kind == KIND_MAP.ability and id < 1024 and self.identity and self.identity.active and is_intercessor(self.identity:active()) then
             local level = intercessor_root[id]
             return level and (level_override or 0) >= level and 'show' or 'hide'
         end

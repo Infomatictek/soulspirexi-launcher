@@ -12,21 +12,23 @@ SOULS = {"bishop": "whm_healer", "zealot": "whm_dps", "valkyrie": "whm_support"}
 def table(name):
     for line in (CORE / "data" / name).read_text(encoding="utf-8").splitlines():
         row = line.split("\t")
-        if row[0] in SOULS and (row[0] != "zealot" or row[1] == "weaponskill"):
-            yield (SOULS[row[0]], row[1], int(row[2])), row[3:]
+        if row[0] in SOULS:
+            slot = int(row[2])
+            # Native trait labels occupy the 1536 + trait ID command range.
+            kind = "trait" if row[1] == "ability" and 1536 < slot < 1792 else row[1]
+            yield (SOULS[row[0]], kind, slot), row[3:]
 
 
 class WhiteMageContent(unittest.TestCase):
     def test_action_labels_and_native_pages(self):
         entries = json.loads((CORE / "cache/abilities.json").read_bytes())["entries"]
         catalog = {(r["soulId"], r["kind"], r["actionId"]): r for r in entries
-                   if r["soulId"] in SOULS.values() and "actionId" in r
-                   and (r["soulId"] != "whm_dps" or r["kind"] == "weaponskill")}
+                   if r["soulId"] in SOULS.values() and "actionId" in r}
         actions = list(table("soul_actions.tsv"))
-        self.assertEqual(len(actions), 94)
+        self.assertEqual(len(actions), 118)
         self.assertEqual(set(catalog), set(dict(actions)))
         visible = dict(table("visibility.tsv"))
-        self.assertEqual(len(visible), 48)
+        self.assertEqual(len(visible), 72)
         for key, label in actions:
             row = catalog[key]
             self.assertEqual(label, [row["name"], row["description"]])
@@ -40,6 +42,17 @@ class WhiteMageContent(unittest.TestCase):
             key = ("whm_healer", "ability", code)
             self.assertEqual(catalog[key]["name"], name)
             self.assertEqual(visible[key], ["10", "unlock"])
+
+    def test_penitent_controls_and_whm_traits(self):
+        visible = dict(table("visibility.tsv"))
+        actions = dict(table("soul_actions.tsv"))
+        controls = {name for (soul, kind, _), (name, _) in actions.items()
+                    if (soul, kind) == ("whm_dps", "ability")}
+        self.assertEqual(controls, {"Consecration", "Heavy Artillery", "Rapid Fire",
+                                    "M. Penetration", "Recover", "Empower"})
+        for soul, levels in (("whm_dps", [10] * 6), ("whm_support", [10] * 6 + [15, 35])):
+            self.assertEqual(sorted(int(level) for (job, kind, _), (level, _) in visible.items()
+                                    if (job, kind) == (soul, "trait")), levels)
 
     def test_intercessor_help_explains_the_cost_and_recipient(self):
         help_by_name = {name: desc for (soul, kind, _), (name, desc) in table("soul_actions.tsv")
