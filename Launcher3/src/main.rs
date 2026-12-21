@@ -232,7 +232,33 @@ fn startup_failed(app: AppHandle) {
     }
 }
 
+// WebView2 is needed before Tauri can display even an error page. Only
+// invoke our hash-checked, self-contained companion for a missing runtime.
+fn ensure_webview() -> Result<bool> {
+    if tauri::webview_version().is_ok() {
+        return Ok(true);
+    }
+    let worker = env::current_exe()
+        .map_err(io)?
+        .with_file_name("SoulspireUpdater.exe");
+    let _lock = verified_worker(&worker)?;
+    let status = Command::new(worker)
+        .arg("--ensure-webview")
+        .creation_flags(0x08000000)
+        .status()
+        .map_err(io)?;
+    Ok(status.success())
+}
+
 fn main() {
+    match ensure_webview() {
+        Ok(true) => {}
+        Ok(false) => std::process::exit(1),
+        Err(_) => {
+            startup::missing_worker();
+            std::process::exit(1);
+        }
+    }
     let result = tauri::Builder::default()
         .manage(Session::default())
         .invoke_handler(tauri::generate_handler![profiles, run, pause, startup_failed])

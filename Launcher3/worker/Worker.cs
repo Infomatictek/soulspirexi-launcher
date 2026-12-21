@@ -32,6 +32,8 @@ internal static class Worker
 
     public static int Main(string[] args)
     {
+        if (args is ["--ensure-webview"])
+            return WebViewSetup.Ensure() ? 0 : 1;
         if (args is ["--register-retail", var region, var game, var pol])
             return RetailInstall.Register(region, game, pol);
         if (args is not ["--worker"])

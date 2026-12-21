@@ -16,6 +16,13 @@ fn dialog(message: &str, flags: u32) -> i32 {
     }
 }
 
+pub fn missing_worker() {
+    dialog(
+        "WebView2 is missing and its setup helper could not start. Run SoulspireSetup.exe again or restore the signed launcher and updater together.",
+        MB_OK,
+    );
+}
+
 pub fn offer_recovery(rollback: impl FnOnce() -> Result<(), String>) {
     let answer = dialog(
         "Launcher 3 could not open. Install or repair Microsoft Edge WebView2 Runtime.\n\nTry to restore the previous verified launcher now?",

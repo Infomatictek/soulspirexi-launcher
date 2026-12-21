@@ -12,6 +12,8 @@ var temp = Directory.CreateTempSubdirectory("Soulspire-Checks-");
 try
 {
     var root = temp.FullName;
+    await OnboardingChecks.Run(root, args is ["--onboarding-live"]);
+    if (args is ["--onboarding-live"] or ["--onboarding-checks"]) return;
     ControllerChecks.Run(root);
     if (args is ["--controller-checks"]) return;
     NativeDataChecks.Run(root);
