@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.82",
+  "manifestVersion": "2.2.3-testing.83",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
     "version": "main-commander-party",
@@ -10924,8 +10924,8 @@
       "category": "dat",
       "sourcePath": "channels/testing/payload/dat-overlay/ROM/68/113.DAT",
       "targetPath": "ROM/68/113.DAT",
-      "sha256": "5e5048c22ce6d483b741bcadabb906ed05fcde200c35c287d41a6a9d31bd26de",
-      "size": 467712
+      "sha256": "4d7d221a8b7ce73c6593b65312ba16f05ada5df30f55b3f1f13db8caef945db6",
+      "size": 496752
     },
     {
       "category": "addon",
@@ -13051,13 +13051,13 @@
       "packageSize": 96566008,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Hume female Spartan combat. Equip a polearm and size-one shield, then engage normally. Eight techniques and battle motions play on the local character. Close the game and Sync / Repair Testing first.",
+      "notes": "Hume female Spartan. Correct the drawn spear grip during attacks, guard and weapon skills. Close VanaCore and run Sync / Repair on Testing.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.82"
+    "manifestVersion": "2.2.3-testing.83"
   },
-  "version": "2.2.3-testing.82",
-  "notes": "Hume female Spartan combat. Equip a polearm and size-one shield, then engage normally. Eight techniques and battle motions play on the local character. Close the game and Sync / Repair Testing first.",
+  "version": "2.2.3-testing.83",
+  "notes": "Hume female Spartan. Correct the drawn spear grip during attacks, guard and weapon skills. Close VanaCore and run Sync / Repair on Testing.",
   "retailCompatibility": [
     {
       "schema": 1,
