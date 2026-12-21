@@ -138,11 +138,6 @@ spartan	weaponskill	116	Rim Salute	Rattle the rim to clear Paralysis from one al
 spartan	weaponskill	117	Deep Footing	Thrust harder while holding at least 50 Grit.
 spartan	weaponskill	118	Guard Rotation	Spend 20 Grit on a hit. Restores HP if wounded. Usable at full HP.
 spartan	weaponskill	119	The Narrow Pass	Draw heavy enmity when below half your HP.
-zealot	spell	28	Dawnfire	Strike one enemy with light. Costs 8% max MP. 6s recast.
-zealot	spell	29	Sunbrand	Burn one enemy with concentrated light. Costs 12% max MP. 8s recast.
-zealot	spell	30	Pillar of Day	Smite one enemy with a pillar of light. Costs 16% max MP. 12s recast.
-zealot	spell	21	Last Light	Commit to a heavy light strike against one enemy. Costs 20% max MP, 22% at Lv.70 with increased power. 14s recast.
-zealot	ability	586	Consecration	Empower your next damaging Zealot spell by 20%. Lasts up to 20s. 90s recast.
 astromancer	spell	144	Cinder	Fire probe. Damage aligns Ancient Invocation to this element. 6 MP. 3s recast.
 astromancer	spell	149	Rime	Ice probe. Damage aligns Ancient Invocation to this element. 8 MP. 3s recast.
 astromancer	spell	154	Gale	Wind probe. Damage aligns Ancient Invocation to this element. 6 MP. 3s recast.
@@ -490,3 +485,27 @@ zealot	weaponskill	180	Siege Psalm	Fire one heavy shot. Slower staves hit harder
 zealot	weaponskill	181	Sundial	Fire a shot and hasten your next staff attack. TP advances it further.
 zealot	weaponskill	182	Sunspot	Mark for 10s. Your shots fuel a final hit. TP raises its damage cap.
 zealot	weaponskill	183	High Noon	Fire a shot. Hits harder as the foe loses HP. TP boosts damage.
+zealot	ability	586	Consecration	Empower your next damaging Penitent spell by 20%. Lasts up to 20s. 90s recast.
+zealot	ability	543	Heavy Artillery	Fire slower, stronger staff shots. Shares a 30s cooldown with other enchantments.
+zealot	ability	545	Rapid Fire	Fire faster, lighter staff shots with a chance of a second shot. Shared 30s cooldown.
+zealot	ability	546	M. Penetration	Magical Penetration improves shot accuracy and pierces magic defense. Shared 30s cooldown.
+zealot	ability	548	Recover	Recover MP when a direct staff shot deals damage. Shares a 5s cooldown with Empower.
+zealot	ability	549	Empower	Spend MP to strengthen staff shots. Returns to Recover at low MP. Shared 5s cooldown.
+zealot	ability	1537	Accuracy Bonus	Increases accuracy and helps staff shots land.
+zealot	ability	1541	Magic Atk. Bonus	Increases the damage of spells and staff shots.
+zealot	ability	1661	Magic Acc. Bonus	Increases magic accuracy.
+zealot	ability	1720	Staff Mastery	Increases staff skill.
+zealot	ability	1721	Mind Bonus	Increases MND to strengthen divine magic and staff shots.
+zealot	ability	1722	Staff Communion	Damaging melee staff rounds restore MP once every 3s. Staff shots use Recover instead.
+zealot	spell	28	Dawnfire	Strike one enemy with light. Costs 8% max MP. 6s recast.
+zealot	spell	29	Sunbrand	Burn one enemy with concentrated light. Costs 12% max MP. 8s recast.
+zealot	spell	30	Pillar of Day	Smite one enemy with a pillar of light. Costs 16% max MP. 12s recast.
+zealot	spell	21	Last Light	Commit to a heavy light strike against one enemy. Costs 20% max MP, 22% at Lv.70 with increased power. 14s recast.
+valkyrie	ability	1723	Divine Physiology	Increases maximum HP and MP, attributes, defense, magic accuracy and magic attack.
+valkyrie	ability	1724	Divine Restraint	Reduces personal attack, Angelic spell damage and spear technique damage. Pledges retain their full base.
+valkyrie	ability	1725	Sacred Communion	Stores excess party HP, MP and TP in personal reserves. Capture and capacity improve with level.
+valkyrie	ability	1726	Sin Eater	Carry three different Sins, four at level 40 and five at 70.
+valkyrie	ability	1727	Angelic Armament	Increases polearm skill and reduces physical damage taken.
+valkyrie	ability	1728	Divine Sacrifice	Maintain two Covenants, three at level 30 and four at 60. Maximum pledge size grows with level.
+valkyrie	ability	1729	Burden Bearer	Reduces Sin penalties. Improves at levels 45 and 65.
+valkyrie	ability	1730	Blood of Heaven	Improves conversion of sacrificed HP into MP for an ally. Improves again at level 55.

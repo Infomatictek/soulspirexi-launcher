@@ -290,16 +290,24 @@
     },
     {
       "abbreviation": "PEN",
-      "abilityIds": [],
+      "abilityIds": [
+        "whm_dps_ability_586",
+        "whm_dps_ability_543",
+        "whm_dps_ability_545",
+        "whm_dps_ability_546",
+        "whm_dps_ability_548",
+        "whm_dps_ability_549"
+      ],
       "branchId": 2,
       "calling": "strikers",
       "callingTag": "Damage",
       "canonicalKey": "zealot",
       "displayName": "Penitent",
       "highlights": [
-        "Staff Communion restores MP on a damaging staff attack round, at most once every 3 seconds.",
-        "At Lv.10, use Dawnfire and Consecration. Sunbrand unlocks at Lv.30, then Pillar of Day and Last Light at Lv.50. Last Light intensifies at Lv.70.",
-        "Consecration amplifies the next damaging spell within 20 seconds, so hold it for an opening."
+        "Equip a supported staff. Choose Heavy Artillery, Rapid Fire or M. Penetration in Job Abilities.",
+        "Recover restores MP on damaging shots. Empower spends MP to hit harder.",
+        "Use Consecration before Dawnfire. Add Sunbrand at level 30, then Pillar of Day and Last Light at 50.",
+        "Staff Mastery, Accuracy, Mind, Magic Attack and Magic Accuracy grow with level. Staff Communion requires melee hits."
       ],
       "icon": "zealot",
       "iconPath": null,
@@ -313,15 +321,22 @@
       "roleCategory": "dps",
       "roleLabel": "Damage",
       "spellIds": [
-        "whm_dps_spell_dawnfire",
-        "whm_dps_spell_last-light",
-        "whm_dps_spell_pillar-of-day",
-        "whm_dps_spell_sunbrand"
+        "whm_dps_spell_28",
+        "whm_dps_spell_29",
+        "whm_dps_spell_30",
+        "whm_dps_spell_21"
       ],
-      "summary": "Fight in melee to refill MP with Staff Communion. Spend it on powerful light magic against a single enemy.",
-      "traitIds": [],
+      "summary": "Fire divine staff shots up to 13 yalms away and spend MP on single-target Light spells.",
+      "traitIds": [
+        "whm_dps_trait_1537",
+        "whm_dps_trait_1541",
+        "whm_dps_trait_1661",
+        "whm_dps_trait_1720",
+        "whm_dps_trait_1721",
+        "whm_dps_trait_1722"
+      ],
       "weaponMode": "vanilla",
-      "weaponModeLabel": "Standard Job Weapons"
+      "weaponModeLabel": "Staff"
     },
     {
       "abbreviation": "INC",
@@ -387,7 +402,16 @@
         "whm_support_spell_30"
       ],
       "summary": "Wield a spear and sacrifice attributes, HP or MP to sustain allies.",
-      "traitIds": [],
+      "traitIds": [
+        "whm_support_trait_1723",
+        "whm_support_trait_1724",
+        "whm_support_trait_1725",
+        "whm_support_trait_1726",
+        "whm_support_trait_1727",
+        "whm_support_trait_1728",
+        "whm_support_trait_1729",
+        "whm_support_trait_1730"
+      ],
       "weaponMode": "vanilla",
       "weaponModeLabel": "Polearm"
     },
