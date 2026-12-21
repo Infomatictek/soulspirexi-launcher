@@ -90,9 +90,9 @@ local SOULS = {
     berserker      = { w = 'Dual Great Axes', p = 'Additional melee swings deal damage without granting TP. Time Savage Cleave around incoming damage and healing.' },
     spartan        = { w = 'Polearm and shield', p = 'Build Grit through combat. Time Brace against incoming attacks and use Provoke to recover threat.' },
     gladiator      = { w = 'Polearm and shield', p = 'Build Grit through combat. Time Brace against incoming attacks and use Provoke to recover threat.' },
-    sensei         = { w = 'Staff', p = 'Agile staff master. Dodges and parries incoming blows, ripostes misses, and anchors threat through Counterstance.' },
-    chiweaver      = { w = 'Bare fists only', p = 'Empty-handed healer. Landing melee Chi bolts and ranged hand-to-hand weaponskills builds Chi Flow, which powers party-wide Chi Blast heals. Runs on zero MP.', scale = 'Runs purely on melee Chi Flow with zero MP. More Chi means stronger healing and more debuffs cleansed.' },
-    blackbelt      = { w = 'Hand-to-Hand', p = 'Pure hand-to-hand striker. Gives up weapon variety for relentless kicks, Double Attack, crits and constant weaponskill flow.' },
+    sensei         = { w = 'Staff', p = "Guard with a staff and draw enemies away from your allies." },
+    chiweaver      = { w = 'Bare fists only', p = "Fight barehanded at range and heal allies around you." },
+    blackbelt      = { w = 'Hand-to-Hand', p = "Use fists or hand-to-hand weapons to set up Third Step." },
     bishop         = { w = 'Club and shield', p = 'Use Afflatus Solace for ranged attacks or Afflatus Misery for melee. Switch outside enmity on a shared ten-minute timer.', scale = 'Healing Magic skill, MND and Cure Potency strengthen your wards and automatic Light attacks.' },
     valkyrie       = { w = 'Polearm', p = 'Open Divine Covenant in Job Abilities to pledge an attribute. Spend HP or MP to restore party MP. Absolve takes an ailment as a Sin.', scale = 'Gain up to four Covenants and five Sin slots as you level. Spear techniques use TP.' },
     necromancer    = { w = 'Scythe', p = 'Raise a single tank or lead a group of undead against one enemy. Give orders through the Magic menu.' },
@@ -195,121 +195,26 @@ E.spartan = {
 E.gladiator = E.spartan
 
 E.sensei = {
-    pips = {
-        core  = 'Build: equip a Staff and keep Iron Counterstance, Dodge and Focus active. Spend: every evaded or parried attack automatically fires a Staff Riposte that heals you, builds TP and snaps threat.',
-        scale = 'Iron Counterstance has no Defense penalty on Sensei (-10% damage taken, +30% Counter). Riposte healing scales with your Max HP.',
-        live  = function(c)
-            local staff = num(c.kv, 'staff') > 0
-            local st = math.floor(num(c.kv, 'stances'))
-            if not staff then return 'No Staff equipped! Equip a Staff in your main hand to unlock Staff Riposte and +12% Parry.' end
-            return ('Staff equipped (%d/4 defensive forms active). Parries heal 2%% Max HP (+75 TP); dodges heal 1.5%% Max HP (+50 TP).'):format(st)
-        end,
-        nxt   = function(c)
-            if num(c.kv, 'staff') <= 0 then return 'Equip a Staff immediately.' end
-            if num(c.kv, 'counter_rem') <= 0 then return 'Activate Counterstance for +30% Counter and -10% damage taken with zero DEF loss.' end
-            return 'Layer Dodge, Focus and Perfect Counter against heavy attacks.'
-        end,
-    },
-    bar = {
-        core  = 'Perfect Counter (45s CD) and Inner Strength supercharge your counter-attacks, self-healing and mitigation.',
-        scale = 'Counterstance, Dodge and Focus run for 60-300s to keep your evasion and parry rates near cap.',
-        live  = function(c)
-            local inr = num(c.kv, 'inner_rem')
-            if inr > 0 then return ('Inner Strength active for %s (-25%% damage taken, +20%% Evasion, +50 Enmity).'):format(secs(inr)) end
-            local pc = num(c.kv, 'pcounter_rem')
-            if pc > 0 then return ('Perfect Counter ready for %s (+25 Counter Damage, +25 Enmity).'):format(secs(pc)) end
-            local cs = num(c.kv, 'counter_rem')
-            if cs > 0 then return ('Iron Counterstance active for %s.'):format(secs(cs)) end
-            return 'No defensive form timer running.'
-        end,
-        nxt   = function(c)
-            if num(c.kv, 'counter_rem') <= 0 then return 'Put up Counterstance to anchor frontline threat.' end
-            return 'Use Perfect Counter on cooldown (45s) for a free 5% Max HP heal and guaranteed counter.'
-        end,
-    },
+    pips = { core = "Open with Roaring Challenge. Spend TP on Master's Rebuke to hold hate.", scale = "Roaring Challenge costs no TP and returns after 15 seconds. It also challenges nearby foes already fighting your party within eight yalms of you.", live = function(c)
+            if not c.kv.opening then return end
+            if num(c.kv, 'staff') == 0 then return 'Equip a staff to challenge enemies.' end
+            if num(c.kv, 'holding') == 2 then
+                if num(c.kv, 'blast_ready') == 1 then return 'Use Roaring Challenge now to regain hate.' end
+                return "Roaring Challenge is recharging. Use Master's Rebuke at 1,000 TP."
+            end
+            if num(c.kv, 'holding') == 1 then return 'Your target is attacking you.' end
+        end,},
+    bar = { core = "Guard opens a five-second opportunity against that foe. Willow Snap keeps it. Split Reed protects against the next matching hit.", scale = "Master's Rebuke draws extra hate during a Physical or Mental Opening. A new Guard replaces the previous Opening." },
 }
 
 E.blackbelt = {
-    pips = {
-        core  = 'Build: rotate Focus (+10% Crit, +15% Crit DMG), Footwork (+Kick Rate/DMG, +10% Attack), Boost (+100 TP, +15% next WSD) and Dodge (+10% Ability Haste). Spend: chain Hand-to-Hand weaponskills that refund +75 TP each.',
-        scale = 'Pure hand-to-hand damage: scales with H2H skill, STR/DEX, Kick Attacks and Multi-Attack. Restricted strictly to H2H or bare fists.',
-        live  = function(c)
-            local st = math.floor(num(c.kv, 'stances'))
-            return ('%d/4 martial forms active. Every Hand-to-Hand weaponskill refunds +75 TP on hit.'):format(st)
-        end,
-        nxt   = function(c)
-            if num(c.kv, 'focus_rem') <= 0 then return 'Activate Focus for +10% Crit Rate, +15% Crit Damage and +25 Accuracy.' end
-            if num(c.kv, 'footwork_rem') <= 0 then return 'Activate Footwork for +10% Attack and harder Kick Attacks.' end
-            return 'Tap Boost before every weaponskill for +100 TP and +15% weaponskill damage.'
-        end,
-    },
-    bar = {
-        core  = 'Hundred Fists and Footwork drive rapid multi-hit combos that feed constant weaponskills.',
-        scale = 'Hundred Fists also grants +25% Attack, +15% Crit Rate, +20% Double Attack and +20 Store TP on Black Belt.',
-        live  = function(c)
-            local hf = num(c.kv, 'hf_rem')
-            if hf > 0 then return ('Hundred Fists overdrive active for %s!'):format(secs(hf)) end
-            local fw = num(c.kv, 'footwork_rem')
-            if fw > 0 then return ('Footwork active for %s (+15 Kick DMG, +10%% Kick Rate, +10%% Attack).'):format(secs(fw)) end
-            local fc = math.max(num(c.kv, 'focus_rem'), num(c.kv, 'boost_rem'), num(c.kv, 'dodge_rem'))
-            if fc > 0 then return ('Martial buff window active for %s.'):format(secs(fc)) end
-            return 'No active form timer.'
-        end,
-        nxt   = function()
-            return 'Weave Boost and Chi Blast (+100 TP, -15% enemy DEF) between weaponskills.'
-        end,
-    },
+    pips = { core = "Land a hand strike and a natural kick in the same round.", scale = "The next attack round spends the opportunity even if you miss. Only one Third Step can be ready.", },
+    bar = { core = "Use Combo before the next round or save TP for a steadier lead punch. Switching targets clears the step.", scale = "Use Combo at 1,000 TP. Recenter spends 150 TP on Attack Down and never heals." },
 }
 
 E.chiweaver = {
-    pips = {
-        core  = 'Build: each landed bare-handed Chi bolt adds +1 Chi, ranged H2H weaponskills add +3 to +5, and Boost adds +5. Spend: Chi Blast (5s CD) consumes all Chi to heal and cleanse the party within 20y.',
-        scale = 'Cleanse tiers unlock at 25 Chi (1 debuff), 50 Chi (2 debuffs), 80 Chi (3 debuffs) and 100 Chi (maximum 2.5x healing multiplier).',
-        live  = function(c)
-            local s = math.floor(math.max(first(c.kv, 'chi_stacks', 'chi'), (c.boost and c.boost.stacks) or 0))
-            local cl = (s >= 80 and 3) or (s >= 50 and 2) or (s >= 25 and 1) or 0
-            return ('%d/100 Chi banked: Chi Blast will currently cleanse %d %s on every ally within 20y.'):format(s, cl, plural(cl, 'debuff', 'debuffs'))
-        end,
-        nxt   = function(c)
-            local s = math.floor(math.max(first(c.kv, 'chi_stacks', 'chi'), (c.boost and c.boost.stacks) or 0))
-            if s < 25 then return ('%d more Chi unlocks 1-debuff party cleanse on Chi Blast.'):format(25 - s) end
-            if s < 50 then return ('%d more Chi unlocks 2-debuff party cleanse.'):format(50 - s) end
-            if s < 80 then return ('%d more Chi unlocks 3-debuff party cleanse.'):format(80 - s) end
-            return 'Max cleanse tier reached! Press Chi Blast whenever the party needs a big heal.'
-        end,
-    },
-    bar = {
-        core  = 'Build: every landed Chi bolt adds a stack, ranged hand-to-hand weaponskills add several, and the Boost ability adds more. Spend: Chi Blast heals the whole party and cleanses debuffs.',
-        scale = 'Runs purely on melee Chi Flow with zero MP. More Chi means stronger healing power and more debuffs cleansed, and Chi fades when Boost runs out.',
-        live  = function(c)
-            local s = math.floor(math.max(first(c.kv, 'chi_stacks', 'chi'), (c.boost and c.boost.stacks) or 0))
-            local pot = math.floor(s / 5)
-            local cl = (s >= 80 and 3) or (s >= 50 and 2) or (s >= 25 and 1) or 0
-            local mult = 0.50 + (s * 0.045) + ((s * s) / 10000.0) * 1.55
-            local out = ('%d Chi: +%d%% Healing Power, +%d Magic Accuracy and Attack. Chi Blast heals about %.1fx its base amount'):format(s, pot, pot, mult)
-            if cl > 0 then
-                out = out .. (' and cleanses %d %s.'):format(cl, plural(cl, 'debuff', 'debuffs'))
-            else
-                out = out .. ' but cleanses nothing yet.'
-            end
-            local rem = c.boost and c.boost.remSec or num(c.kv, 'boost_rem')
-            if rem > 0 and c.boost and c.boost.at then
-                rem = math.max(0, rem - (os.clock() - c.boost.at))
-            end
-            if rem > 0 then out = out .. (' Boost lasts %s.'):format(secs(rem)) end
-            return out
-        end,
-        nxt   = function(c)
-            local s = math.floor(math.max(first(c.kv, 'chi_stacks', 'chi'), (c.boost and c.boost.stacks) or 0))
-            if s >= 100 then return 'Chi is maxed out. Spend it with Chi Blast.' end
-            for _, step in ipairs({ { 25, 'cleanse 1 debuff' }, { 50, 'cleanse 2 debuffs' }, { 80, 'cleanse 3 debuffs' }, { 100, 'reach maximum power' } }) do
-                if s < step[1] then
-                    return ('Reach %d Chi (%d more) to %s.'):format(step[1], step[1] - s, step[2])
-                end
-            end
-            return ''
-        end,
-    },
+    pips = { core = "Shifting Tides cycles Equilibrium, Yin and Yang. Spend Chi with Healing Ripple.", scale = "Healing Ripple heals within 20 yalms of you. At 25, 50 or 80 Chi it can cleanse one, two or three ailments.", },
+    bar = { core = "Use Lotus Palm for immediate healing. Stay within 16 yalms of your allies for weapon skill pulses.", scale = "Yin favors healing. Yang favors damage. Quiet Current costs 12 Chi to restore an ally's MP." },
 }
 
 E.valkyrie = {

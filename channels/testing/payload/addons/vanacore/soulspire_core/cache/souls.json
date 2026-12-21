@@ -135,7 +135,15 @@
     {
       "abbreviation": "SEN",
       "abilityIds": [
-        "mnk_tank_ability_iron-counterstance"
+        "mnk_tank_ability_548",
+        "mnk_tank_ability_549",
+        "mnk_tank_ability_550",
+        "mnk_tank_ability_551",
+        "mnk_tank_ability_552",
+        "mnk_tank_ability_594",
+        "mnk_tank_ability_765",
+        "mnk_tank_ability_785",
+        "mnk_tank_ability_836"
       ],
       "branchId": 1,
       "calling": "vanguard",
@@ -143,11 +151,8 @@
       "canonicalKey": "sensei",
       "displayName": "Sensei",
       "highlights": [
-        "Passives (Lv10/30/50+): +12/22/35 Staff, +8/15/25 Acc, +12/24/40 Evasion Skill, +10/22/38 EVA, +5/10/15% EVA, +6/12/20 AGI.",
-        "Counter & Deflection: +15/30/50 Parry Skill, +5/10/15% Parry Rate, +12/22/30% Counter, +8/16/28 Counter DMG, +15/25/40 Enmity, -25/40/60% Enmity Loss, +6/10/15% HP, -5/8/12% DT.",
-        "Staff Riposte (w/ Staff): +12% Parry Rate; Parrying heals 2% Max HP, grants +75 TP, +Enmity, and strikes back. Evading grants 1.5% Max HP, +50 TP, +Enmity, and deals an Evasive Counter.",
-        "Iron Counterstance (Lv10, 120s CD): +30% Counter, +20 Counter DMG, -10% DT, +20 Enmity, with no DEF halving penalty.",
-        "Tank JAs: Dodge (60s, +25 EVA, +15% EVA, +12% Parry, +15 Enmity, +25% Evasive Counter DMG), Focus (+15% Counter, +15 Parry, +10 Counter DMG), Boost (+15 Enmity, +50 TP), Chi Blast (heavy Enmity + Acc Down), Chakra (+50% heal, Regen, cleanses Slow/Silence), Perfect Counter (45s CD, +25 Counter DMG, +25 Enmity, 5% heal), Mantra (party -5% DT), Inner Strength (60s, -25% DT, +20% EVA%, +30 Counter DMG, +50 Enmity)."
+        "Open with Roaring Challenge. Spend TP on Master's Rebuke to hold hate.",
+        "Guard opens a five-second opportunity against that foe. Willow Snap keeps it. Split Reed protects against the next matching hit."
       ],
       "icon": "sensei",
       "iconPath": "crystalsocket/assets/sensei.png",
@@ -161,7 +166,7 @@
       "roleCategory": "tank",
       "roleLabel": "Staff Evasion & Counter Tank",
       "spellIds": [],
-      "summary": "Agile staff master (Lv10+): evades and parries incoming blows with a Staff, ripostes missed or parried strikes, and anchors aggro through Counterstance.",
+      "summary": "Guard with a staff and draw enemies away from your allies.",
       "traitIds": [
         "mnk_tank_trait_sensei-s-flow"
       ],
@@ -171,9 +176,12 @@
     {
       "abbreviation": "STW",
       "abilityIds": [
-        "mnk_healer_ability_inner-harmony",
-        "mnk_healer_ability_resonant-chi",
-        "mnk_healer_ability_tranquil-lotus"
+        "mnk_healer_ability_551",
+        "mnk_healer_ability_594",
+        "mnk_healer_ability_787",
+        "mnk_healer_ability_941",
+        "mnk_healer_ability_942",
+        "mnk_healer_ability_943"
       ],
       "branchId": 2,
       "calling": "tacticians",
@@ -181,12 +189,8 @@
       "canonicalKey": "chiweaver",
       "displayName": "Stillwater",
       "highlights": [
-        "Empty-Handed Vow: Cannot equip ANY weapon or item in Main or Sub slots (bare fists only).",
-        "Dual-Fist Chi & Boost Stacking (0-20y): Auto-attacks unleash main & off-hand Light Chi bolts (+Kick procs) and ranged H2H Weaponskills work up to 20y. Every landed bolt grants +1 Boost stack (WS +3/+4/+5, max 100, +1 Cure Pot/MACC/MAB per 5 stacks) plus light sustain pulses.",
-        "Healer Offense Tradeoff: -20% Attack% & -58% Weaponskill DMG; Light Chi bolts deal light healer chip damage in exchange for party sustain.",
-        "Passives (Lv10/30/50/70+): +8/12/16/20% Max HP, +8/16/26/38 Regen, +8/16/26/36 MND, +5/10/16/24 VIT, +12/20/28/35% Cure Potency, +8/15/24/35 H2H, +10/20/32/45 MACC, +8/15/24/34 MAB, -12/18/25/32 Enmity, -3/5/8/10% DT.",
-        "Custom JAs (Lv10+): Resonant Chi (20s CD, 20y Light burst + 1.75x target AoE heal & Cleanse), Tranquil Lotus (30s CD, 12y Party/Pet heal + 15s Regen, +Cure Rcvd, & Enmity-), Inner Harmony (45s CD, 18s +Cure Potency, +MAB/MACC, +Ability Haste, +Regen, & +40% Chi Bolt/Pulse power).",
-        "Healer MNK JAs: Chi Blast (5s CD, 0 damage, consumes all 0-100 Boost stacks for a massive 20y party AoE heal + up to 3 debuff cleanses), Boost (+5 Boost stacks, +50 TP & light engaged pulse), Focus (+25 MACC, +20 MAB, +15% Cure Pot), Dodge (+30 EVA, -10% DT, -25 Enmity), Chakra (projects 45% AoE heal + self cleanse), Mantra (party Regen + Cure Rcvd%), Formless Strikes (+15% Chi DMG/+20% Pulse), Hundred Fists (2x Chi Bolt speed & +25% Pulse)."
+        "Shifting Tides cycles Equilibrium, Yin and Yang. Spend Chi with Healing Ripple.",
+        "Use Lotus Palm for immediate healing. Stay within 16 yalms of your allies for weapon skill pulses."
       ],
       "icon": "chiweaver",
       "iconPath": "crystalsocket/assets/chiweaver.png",
@@ -200,7 +204,7 @@
       "roleCategory": "healer",
       "roleLabel": "Unarmed Ranged Chi & Pulse Healer",
       "spellIds": [],
-      "summary": "Bare-handed Chi channeler (Lv10+): cannot equip weapons in Main or Sub slots, firing dual 20y Light Chi bolts and ranged H2H Weaponskills that stack Boost up to 100 for massive 5s-CD Chi Blast 20y party heals.",
+      "summary": "Fight barehanded at range and heal allies around you.",
       "traitIds": [
         "mnk_healer_trait_stillwater-s-pulse"
       ],
@@ -209,18 +213,18 @@
     },
     {
       "abbreviation": "WAY",
-      "abilityIds": [],
+      "abilityIds": [
+        "mnk_dps_ability_549",
+        "mnk_dps_ability_550"
+      ],
       "branchId": 3,
       "calling": "strikers",
       "callingTag": "Damage",
       "canonicalKey": "blackbelt",
       "displayName": "Wayfarer",
       "highlights": [
-        "H2H Oath: Restricted strictly to Hand-to-Hand weapons or bare fists (cannot equip Staves, Clubs, or non-H2H weapons in Main/Sub).",
-        "Passives (Lv10/30/50/70+): +10/20/32/45 H2H Skill, +8/16/26/38 Acc, +12/24/40/60 Attack, +6/10/15/20% Attack%, +5/8/12/16% Double Attack, +5/10/16/24 STR & DEX.",
-        "Martial Relentlessness: +6/10/15/20% Kick Rate, +8/15/24/35 Kick DMG, +3/5/8/12% Crit Rate, +5/9/14/20 Store TP, +5/10/15/20 Subtle Blow, +6/10/16/22% WSD.",
-        "Combo Momentum: Every Hand-to-Hand Weaponskill refunds +75 TP to sustain rapid skillchain pressure.",
-        "Aggressive JAs: Boost (+100 TP, +8% Crit & +15% next WSD), Focus (+10% Crit, +15% Crit DMG, +25 Acc), Dodge (+10% Abil Haste, +15 Subtle Blow), Chakra (+30% heal, +150 TP, cleanses Para/Blind/Weight), Chi Blast (+35% DMG, -15% DEF Down, +100 TP), Footwork (+15 Kick DMG, +10% Kick Rate, +10% Atk%), Hundred Fists (+25% Atk%, +15% Crit, +20% DA, +20 Store TP)."
+        "Land a hand strike and a natural kick in the same round.",
+        "Use Combo before the next round or save TP for a steadier lead punch. Switching targets clears the step."
       ],
       "icon": "blackbelt",
       "iconPath": "crystalsocket/assets/blackbelt.png",
@@ -234,7 +238,7 @@
       "roleCategory": "dps",
       "roleLabel": "Hand-to-Hand Martial DPS",
       "spellIds": [],
-      "summary": "Pure Hand-to-Hand striker (Lv10+): restricted strictly to Hand-to-Hand weapons or bare fists, trading weapon variety for relentless Kick Attacks, Double Attack, Crit, WSD, and TP flow.",
+      "summary": "Use fists or hand-to-hand weapons to set up Third Step.",
       "traitIds": [
         "mnk_dps_trait_wayfarer-s-mastery"
       ],

@@ -2976,46 +2976,6 @@
       "unlockLevel": 1
     },
     {
-      "description": "18s meditative overdrive (45s recast, Self) that substantially boosts Cure Potency, Magic Attack Bonus, Magic Accuracy, Ability Haste, Regen, and Chi Bolt/Pulse strength.",
-      "id": "mnk_healer_ability_inner-harmony",
-      "jobKey": "MNK",
-      "kind": "ability",
-      "name": "Inner Harmony",
-      "recast": "45s",
-      "soulId": "mnk_healer",
-      "unlockLevel": 10
-    },
-    {
-      "description": "Projects a concentrated Light Chi burst at an enemy up to 20y away (20s recast), triggering an amplified AoE healing pulse and debuff cleanse around the target while granting bonus TP.",
-      "id": "mnk_healer_ability_resonant-chi",
-      "jobKey": "MNK",
-      "kind": "ability",
-      "name": "Resonant Chi",
-      "recast": "20s",
-      "soulId": "mnk_healer",
-      "unlockLevel": 10
-    },
-    {
-      "description": "12y party, Soul Echo, and pet AoE heal (30s recast) scaled with Max HP and MND that applies a 15s Sanctuary granting Regen, Cure Potency Received, and lowered Enmity.",
-      "id": "mnk_healer_ability_tranquil-lotus",
-      "jobKey": "MNK",
-      "kind": "ability",
-      "name": "Tranquil Lotus",
-      "recast": "30s",
-      "soulId": "mnk_healer",
-      "unlockLevel": 10
-    },
-    {
-      "description": "Unlocked early at Lv. 10 on a 120s recast (Self). Substantially increases Counter Rate, Counter Damage, Damage Taken reduction, and Enmity while completely removing Counterstance's Defense penalty.",
-      "id": "mnk_tank_ability_iron-counterstance",
-      "jobKey": "MNK",
-      "kind": "ability",
-      "name": "Iron Counterstance",
-      "recast": "120s",
-      "soulId": "mnk_tank",
-      "unlockLevel": 10
-    },
-    {
       "actionId": 1000,
       "description": "Reduces living shadows' native autoattack interval by 25% for 8s while preserving staggered attack timing. Integrates with tactical phases. 30s recast.",
       "id": "nin_dps_ability_1000",
@@ -6673,7 +6633,7 @@
       "unlockLevel": 1
     },
     {
-      "description": "Pure Hand-to-Hand oath: amplifies Kick Attacks, Double Attack, Critical Hits, and Weapon Skill Damage, and refunds bonus TP after every landed H2H weapon skill.",
+      "description": "Use fists or hand-to-hand weapons to set up Third Step.",
       "id": "mnk_dps_trait_wayfarer-s-mastery",
       "jobKey": "MNK",
       "kind": "trait",
@@ -6683,7 +6643,7 @@
       "unlockLevel": 1
     },
     {
-      "description": "Empty-handed ranged Light Chi bolts (up to 20y) emit a 12y AoE healing pulse around your target while mending you from range.",
+      "description": "Fight barehanded at range and heal allies around you.",
       "id": "mnk_healer_trait_stillwater-s-pulse",
       "jobKey": "MNK",
       "kind": "trait",
@@ -6693,7 +6653,7 @@
       "unlockLevel": 1
     },
     {
-      "description": "Mastery of Staff deflection: parrying and evading incoming blows restore HP and TP, build enmity, and trigger automatic ripostes.",
+      "description": "Guard with a staff and draw enemies away from your allies.",
       "id": "mnk_tank_trait_sensei-s-flow",
       "jobKey": "MNK",
       "kind": "trait",
@@ -7714,6 +7674,336 @@
       "name": "Aether Siphon",
       "recast": "60s",
       "soulId": "blm_support",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 1,
+      "description": "Fire a quick Chi shot. Yin heals the most injured ally.",
+      "id": "mnk_healer_weaponskill_1",
+      "jobKey": "MNK",
+      "kind": "weaponskill",
+      "name": "Spirit Fist",
+      "recast": "",
+      "soulId": "mnk_healer",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 2,
+      "description": "Strike and heal nearby party members. Yin also cleanses ailments.",
+      "id": "mnk_healer_weaponskill_2",
+      "jobKey": "MNK",
+      "kind": "weaponskill",
+      "name": "Lotus Palm",
+      "recast": "",
+      "soulId": "mnk_healer",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 3,
+      "description": "Unleash a flurry. Yin restores party HP over 15s.",
+      "id": "mnk_healer_weaponskill_3",
+      "jobKey": "MNK",
+      "kind": "weaponskill",
+      "name": "Flowing River",
+      "recast": "",
+      "soulId": "mnk_healer",
+      "unlockLevel": 20
+    },
+    {
+      "actionId": 4,
+      "description": "Kick a wave of energy at one enemy to replenish Chi.",
+      "id": "mnk_healer_weaponskill_4",
+      "jobKey": "MNK",
+      "kind": "weaponskill",
+      "name": "Heavenly Kick",
+      "recast": "",
+      "soulId": "mnk_healer",
+      "unlockLevel": 30
+    },
+    {
+      "actionId": 5,
+      "description": "Concentrate Chi into a burst. Yang fires two streams.",
+      "id": "mnk_healer_weaponskill_5",
+      "jobKey": "MNK",
+      "kind": "weaponskill",
+      "name": "Twin Dragons",
+      "recast": "",
+      "soulId": "mnk_healer",
+      "unlockLevel": 50
+    },
+    {
+      "actionId": 7,
+      "description": "Channel Chi at one enemy for 4s. Yang intensifies damage. Yin strengthens healing.",
+      "id": "mnk_healer_weaponskill_7",
+      "jobKey": "MNK",
+      "kind": "weaponskill",
+      "name": "Celestial Torrent",
+      "recast": "",
+      "soulId": "mnk_healer",
+      "unlockLevel": 75
+    },
+    {
+      "actionId": 176,
+      "description": "Strike quickly without spending Opening.",
+      "id": "mnk_tank_weaponskill_176",
+      "jobKey": "MNK",
+      "kind": "weaponskill",
+      "name": "Willow Snap",
+      "recast": "",
+      "soulId": "mnk_tank",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 177,
+      "description": "Draw extra enmity. Opening increases enmity.",
+      "id": "mnk_tank_weaponskill_177",
+      "jobKey": "MNK",
+      "kind": "weaponskill",
+      "name": "Master's Rebuke",
+      "recast": "",
+      "soulId": "mnk_tank",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 179,
+      "description": "Strike three times. Opening returns TP once on a hit.",
+      "id": "mnk_tank_weaponskill_179",
+      "jobKey": "MNK",
+      "kind": "weaponskill",
+      "name": "Turning Wheel",
+      "recast": "",
+      "soulId": "mnk_tank",
+      "unlockLevel": 20
+    },
+    {
+      "actionId": 180,
+      "description": "Lower enemy TP. Opening doubles the reduction.",
+      "id": "mnk_tank_weaponskill_180",
+      "jobKey": "MNK",
+      "kind": "weaponskill",
+      "name": "Check the Advance",
+      "recast": "",
+      "soulId": "mnk_tank",
+      "unlockLevel": 30
+    },
+    {
+      "actionId": 181,
+      "description": "Strike twice. Opening weakens the next matching hit from this foe for 5s.",
+      "id": "mnk_tank_weaponskill_181",
+      "jobKey": "MNK",
+      "kind": "weaponskill",
+      "name": "Split Reed",
+      "recast": "",
+      "soulId": "mnk_tank",
+      "unlockLevel": 50
+    },
+    {
+      "actionId": 182,
+      "description": "Deliver a heavy staff blow. Mental Opening turns it into magic.",
+      "id": "mnk_tank_weaponskill_182",
+      "jobKey": "MNK",
+      "kind": "weaponskill",
+      "name": "Riverbreaker",
+      "recast": "",
+      "soulId": "mnk_tank",
+      "unlockLevel": 75
+    },
+    {
+      "actionId": 548,
+      "description": "Raise counter rate and counter damage.",
+      "id": "mnk_tank_ability_548",
+      "jobKey": "MNK",
+      "kind": "ability",
+      "name": "Read the Wind",
+      "recast": "",
+      "soulId": "mnk_tank",
+      "unlockLevel": 25
+    },
+    {
+      "actionId": 549,
+      "description": "Raise evasion and enmity. Evaded swings can trigger a staff riposte.",
+      "id": "mnk_tank_ability_549",
+      "jobKey": "MNK",
+      "kind": "ability",
+      "name": "Drifting Leaf",
+      "recast": "",
+      "soulId": "mnk_tank",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 550,
+      "description": "Recover HP, gain Regen and clear Slow and Silence.",
+      "id": "mnk_tank_ability_550",
+      "jobKey": "MNK",
+      "kind": "ability",
+      "name": "Restoring Breath",
+      "recast": "",
+      "soulId": "mnk_tank",
+      "unlockLevel": 35
+    },
+    {
+      "actionId": 551,
+      "description": "Gain TP with a staff. Spend an Opening against the engaged enemy for extra enmity.",
+      "id": "mnk_tank_ability_551",
+      "jobKey": "MNK",
+      "kind": "ability",
+      "name": "Gathering Storm",
+      "recast": "",
+      "soulId": "mnk_tank",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 552,
+      "description": "Raise counter rate, counter damage and enmity while taking less damage. 120s recast.",
+      "id": "mnk_tank_ability_552",
+      "jobKey": "MNK",
+      "kind": "ability",
+      "name": "Iron Willow",
+      "recast": "",
+      "soulId": "mnk_tank",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 594,
+      "description": "With a staff, challenge your target and nearby foes already fighting your party. No TP required. 15s recast.",
+      "id": "mnk_tank_ability_594",
+      "jobKey": "MNK",
+      "kind": "ability",
+      "name": "Roaring Challenge",
+      "recast": "",
+      "soulId": "mnk_tank",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 765,
+      "description": "Counter the next eligible physical attack with your staff. 45s recast.",
+      "id": "mnk_tank_ability_765",
+      "jobKey": "MNK",
+      "kind": "ability",
+      "name": "Perfect Reversal",
+      "recast": "",
+      "soulId": "mnk_tank",
+      "unlockLevel": 40
+    },
+    {
+      "actionId": 785,
+      "description": "Spend an Opening to raise the defense of another party member for 18s. Range 15 yalms. 45s recast.",
+      "id": "mnk_tank_ability_785",
+      "jobKey": "MNK",
+      "kind": "ability",
+      "name": "Passing Form",
+      "recast": "",
+      "soulId": "mnk_tank",
+      "unlockLevel": 26
+    },
+    {
+      "actionId": 836,
+      "description": "Brace for heavy damage. Raise evasion, counter damage and enmity for 60s.",
+      "id": "mnk_tank_ability_836",
+      "jobKey": "MNK",
+      "kind": "ability",
+      "name": "Grandmaster's Resolve",
+      "recast": "",
+      "soulId": "mnk_tank",
+      "unlockLevel": 75
+    },
+    {
+      "actionId": 551,
+      "description": "Gain Chi and cycle Harmony from Equilibrium to Yin to Yang.",
+      "id": "mnk_healer_ability_551",
+      "jobKey": "MNK",
+      "kind": "ability",
+      "name": "Shifting Tides",
+      "recast": "",
+      "soulId": "mnk_healer",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 594,
+      "description": "Select an enemy to spend Chi on healing within 20 yalms of you. At 25, 50 or 80 Chi cleanse one, two or three ailments. 5s recast.",
+      "id": "mnk_healer_ability_594",
+      "jobKey": "MNK",
+      "kind": "ability",
+      "name": "Healing Ripple",
+      "recast": "",
+      "soulId": "mnk_healer",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 787,
+      "description": "Spend 12 Chi to restore MP to another party member within 15 yalms. 45s recast.",
+      "id": "mnk_healer_ability_787",
+      "jobKey": "MNK",
+      "kind": "ability",
+      "name": "Quiet Current",
+      "recast": "",
+      "soulId": "mnk_healer",
+      "unlockLevel": 24
+    },
+    {
+      "actionId": 941,
+      "description": "Burst with Light and heal allies within 16 yalms of you.",
+      "id": "mnk_healer_ability_941",
+      "jobKey": "MNK",
+      "kind": "ability",
+      "name": "Resonant Chi",
+      "recast": "",
+      "soulId": "mnk_healer",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 942,
+      "description": "Heal nearby allies and grant Regen, improved healing received and lower enmity for 15s.",
+      "id": "mnk_healer_ability_942",
+      "jobKey": "MNK",
+      "kind": "ability",
+      "name": "Tranquil Lotus",
+      "recast": "",
+      "soulId": "mnk_healer",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 943,
+      "description": "Strengthen Chi bolts and healing pulses for 18s.",
+      "id": "mnk_healer_ability_943",
+      "jobKey": "MNK",
+      "kind": "ability",
+      "name": "Inner Harmony",
+      "recast": "",
+      "soulId": "mnk_healer",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 549,
+      "description": "Gain ability haste and Subtle Blow for 60s. No evasion bonus.",
+      "id": "mnk_dps_ability_549",
+      "jobKey": "MNK",
+      "kind": "ability",
+      "name": "Dodge",
+      "recast": "",
+      "soulId": "mnk_dps",
+      "unlockLevel": 15
+    },
+    {
+      "actionId": 550,
+      "description": "While engaged, spend 150 TP to remove Attack Down from yourself. No healing. 45s recast.",
+      "id": "mnk_dps_ability_550",
+      "jobKey": "MNK",
+      "kind": "ability",
+      "name": "Recenter",
+      "recast": "",
+      "soulId": "mnk_dps",
+      "unlockLevel": 18
+    },
+    {
+      "actionId": 1,
+      "description": "During Third Step, end Combo with a stronger kick. Otherwise the next round spends Third Step on a more accurate lead punch.",
+      "id": "mnk_dps_weaponskill_1",
+      "jobKey": "MNK",
+      "kind": "weaponskill",
+      "name": "Combo",
+      "recast": "",
+      "soulId": "mnk_dps",
       "unlockLevel": 10
     },
     {
