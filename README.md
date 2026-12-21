@@ -10,10 +10,14 @@ Distributable Windows client launcher (`SoulspireLauncher.exe`) for **SoulspireX
 - **Graphics, Audio & Auto-Login**: Configures Ashita boot/registry settings (`config\boot\soulspirexi.ini`), XIPivot overlay (`config\pivot\soulspirexi.ini`), and startup script (`scripts\soulspirexi.txt` with `/addon load soulspire_talents`, `/addon load crystalsocket`, and `/fps`), plus optional Windows DPAPI-encrypted saved credentials.
 - **Live Server Status & Easy Host Sharing**: Probes lobby (`54231`) and search (`54002`) TCP ports and loads an optional `soulspire-server.json` placed alongside `SoulspireLauncher.exe`.
 
-## For Players
+## For players using Launcher 3 (Testing)
+
+Run [SoulspireSetup.exe](https://soulspirexi.com/assets/SoulspireSetup.exe) on Windows x64 to get the latest signed Testing launcher. Setup includes .NET and offers Microsoft WebView2 if needed. See the [Windows setup guide](Launcher3/README.md#windows-setup-for-players).
+
+## For players using Launcher 2 (Stable)
 
 1. Ensure FINAL FANTASY XI is installed and patched, and Windows **DirectPlay** (*Turn Windows features on or off -> Legacy Components -> DirectPlay*) is enabled.
-2. Download `SoulspireLauncher.exe` (or `SoulspireLauncher-win-x64.zip`) from the [Releases](https://github.com/Infomatictek/soulspirexi-launcher/releases) page.
+2. Download the [Stable launcher for Windows x64](https://github.com/Infomatictek/soulspirexi-launcher/releases/latest/download/SoulspireLauncher.exe).
 3. Run `SoulspireLauncher.exe` and click **PLAY SOULSPIREXI**.
 4. On first login, leave **Auto-login** unchecked to create your account inside the `xiloader` console.
 

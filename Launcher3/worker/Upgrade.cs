@@ -25,9 +25,12 @@ internal static class Upgrade
                 var folder = hive == RegistryHive.LocalMachine
                     ? Environment.SpecialFolder.ProgramFilesX86 : Environment.SpecialFolder.LocalApplicationData;
                 var location = runtime.GetValue("location") as string;
-                if (string.IsNullOrWhiteSpace(location))
-                    location = Path.Combine(Environment.GetFolderPath(folder), @"Microsoft\EdgeWebView\Application");
-                if (File.Exists(Path.Combine(location, pv, "msedgewebview2.exe"))) return true;
+                const string browser = "msedgewebview2.exe";
+                if (!string.IsNullOrWhiteSpace(location) &&
+                    (File.Exists(Path.Combine(location, pv, browser)) || File.Exists(Path.Combine(location, browser))))
+                    return true;
+                var standard = Path.Combine(Environment.GetFolderPath(folder), @"Microsoft\EdgeWebView\Application");
+                if (File.Exists(Path.Combine(standard, pv, browser))) return true;
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Security.SecurityException)
             {
@@ -40,10 +43,13 @@ internal static class Upgrade
     [DllImport("user32.dll", CharSet = CharSet.Unicode)]
     static extern int MessageBox(IntPtr owner, string message, string caption, uint type);
 
+    internal static bool Confirm(string message) =>
+        MessageBox(IntPtr.Zero, message, "SoulspireXI Launcher", 0x24) == 6;
+
     internal static void Warn(string message) => MessageBox(IntPtr.Zero, message, "SoulspireXI Launcher", 0x30);
 
     internal static int Apply(LauncherUpdatePlan plan, string root, Action<string> log) =>
-        Run(plan, root, log, HasWebView2, Start, Warn);
+        Run(plan, root, log, WebViewSetup.Ensure, Start, Warn);
 
     static bool Start(string path, string args, bool watch)
     {

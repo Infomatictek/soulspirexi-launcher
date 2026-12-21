@@ -2,6 +2,16 @@
 
 This branch leaves 2.x, the signed feeds, the release key and both game manifests in place. It targets Windows x64 with Microsoft Edge WebView2 Runtime. The updater bundles .NET 8 x64. No shared .NET runtime is required. Do not install the development ZIP over a live launcher pair.
 
+## Windows setup for players
+
+Download **SoulspireSetup.exe** from the [SoulspireXI website](https://soulspirexi.com/) and run it. It includes .NET 8. If Microsoft Edge WebView2 is missing, choose **Yes** to let setup download and install it from Microsoft. Windows may ask for approval. If you decline or the connection fails, run setup again.
+
+Setup checks the signed Testing feed and its release approval, verifies both executable hashes, installs the pair under `%LOCALAPPDATA%\SoulspireXI\Launcher3` and opens the launcher. Use **SoulspireXI Launcher (Testing)** in the Start menu next time. The Stable launcher and its shortcut stay separate. Setup requires internet access and does not install the game.
+
+Build the website download with `dotnet publish setup -c Release -o publish/setup` from this directory. Only distribute the single `SoulspireSetup.exe` from a reviewed build. It discovers the release at run time. The website setup executable is separate from the signed launcher ZIP.
+
+Run `dotnet run --project checks -c Release -- --startup-checks` for offline consent, redirect, signature, corrupt package, first install and repeat install checks. Add a separate `--onboarding-live` run to download the current Microsoft bootstrapper and install the approved pair in a disposable directory without running either download. On clean Windows x64 without shared .NET or WebView2, test declining and retrying, then check that setup opens the launcher and a second launch skips the prompt. Also test a per-user WebView2 install, a failed connection and a blocked installer.
+
 ## Cinematic playback on Windows
 
 The launcher window uses software video decoding. With hardware decoding, WebView2 can fail on the first VP9 frame and leave only the poster visible. GPU compositing stays enabled. The setting belongs to this window and does not change game or system settings.
@@ -61,7 +71,7 @@ On normal startup the launcher loads the Default profile, confirms local UI init
 
 Post-update, failure and rollback restarts skip the automatic check. After rollback, the same target and older releases stay on hold until a newer release appears or the user explicitly retries in Settings. Registry repair, FFXI download and game updates remain separate actions.
 
-The staged 3.x updater checks for an installed machine or user WebView2 runtime and its browser executable before changing the pair. If absent, it leaves both files in place, tries to reopen the verified installed pair with `--update-failed` and displays a Windows warning. It does not install prerequisites. After a swap, a process creation failure or abnormal exit within 30 seconds triggers rollback only while that same release is still awaiting verification. A normal close or slow startup does not trigger rollback. Later UI initialization errors offer recovery through a native dialog and the hash-checked archived updater.
+The staged 3.x updater checks for an installed machine or user WebView2 runtime and its browser executable before changing the pair. When missing, it offers the Microsoft Evergreen installer, checks the publisher and rechecks the runtime. Declining or failing setup leaves both files in place. For direct launches, the native host can use its verified companion to install WebView2 before creating a window. After a swap, a process creation failure or abnormal exit within 30 seconds triggers rollback only while that same release is still awaiting verification. A normal close or slow startup does not trigger rollback. Later UI initialization errors offer recovery through a native dialog and the hash-checked archived updater.
 
 For the local transaction checks without feed access, run `dotnet run --project checks -c Release -- <extracted-testing-55-folder> publish --offline`. The checks run the published worker with an empty .NET search root, simulate missing WebView2 and a failed startup, then exercise the real file transaction, interruption recovery and hash checks in a temporary directory. They do not start the game or confirm the WebView2 UI opened.
 

@@ -9,5 +9,6 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../Updater.csproj"/>
+    <Compile Include="../setup/LauncherSetup.cs" />
   </ItemGroup>
 </Project>
