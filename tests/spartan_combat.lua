@@ -1,0 +1,101 @@
+local path='channels/testing/payload/addons/vanacore/soulspire_core/'
+package.path=path..'?.lua;'..package.path
+local now,me,zone,status,race,branch,main,sub=0,0x0100271A,234,1,2,3,1,2
+local x,loaded,owned,stem,turn,open=0,true,false,nil,0,false
+local played,wavs={},{}
+local clips=require('spartan.clips')
+local bank={
+    ready=function() return true end, active=function() return owned end,
+    pick=function(row) assert(row[2]==32141) owned=true return true end,
+    loaded=function() return loaded end, off=function() owned=false stem=nil end,
+    stop=function() stem=nil end,
+    now=function() if stem then return {stem=stem} end end,
+    clips=function()
+        local t={}
+        if owned then for _,c in pairs(clips) do t[#t+1]={c.stem,'',c.frames-1} end end
+        return t
+    end,
+    play=function(k,loop,speed)
+        assert(owned and loaded and loop==(k==clips.watch.stem) and speed==1)
+        stem=k
+        played[#played+1]=k
+        return true
+    end
+}
+local old=loadfile
+loadfile=function(file)
+    assert(file=='addons\\vanacore\\freecam\\anim.lua')
+    return function() return bank end
+end
+vana={
+ time={clock=function()return now end}, paths={addons='addons',addon='core'},
+ system={play_sound=function(file)wavs[#wavs+1]=file return true end},
+ camera={state=function()return {on=open}end},
+ soulspire={identity=function()return {character_id=me,known=true,job=1,branch=branch}end},
+ gamedata={items={[1]={skill=8},[2]={shield_size=1},[3]={skill=3},[4]={shield_size=2}}},
+ game={
+  self=function()return me,zone,1,75,0,0,status end,
+  zoning=function()return false end,
+  equipment=function()return {[0]={container=0,index=1},[1]={container=0,index=2}}end,
+  container=function()return {[1]={id=main},[2]={id=sub}}end,
+  party=function()return {members={{active=true,target_index=34}}}end,
+  entity=function(n)assert(n==34)return {x=x,y=0,z=0,race=race,id=me,hpp=100,status=status}end
+ }}
+local m=require('core.spartan')
+local function advance(dt) now=now+dt; m.present() end
+local function result(actor,target,cat,arg,res)
+    local b={}
+    for i=1,36 do b[i]=0 end
+    local function put(pos,len,n)
+        for i=pos,pos+len-1 do
+            local byte=1+math.floor(i/8)
+            b[byte]=b[byte]+(n%2)*2^(i%8)
+            n=math.floor(n/2)
+        end
+    end
+    put(40,32,actor);put(72,6,1);put(82,4,cat);put(86,16,arg);put(150,32,target);put(182,4,1);put(186,3,res or 0)
+    return {id=0x028,data=string.char(unpack(b)),size=36}
+end
+local function want(label) assert(stem==clips[label].stem,tostring(label)..' got '..tostring(stem)) end
+local mob=0x01300002
+branch=1;advance(1);assert(not owned)
+branch=3;race=7;advance(1);assert(not owned)
+race=2;main=3;advance(1);assert(not owned)
+main=1;sub=4;advance(1);assert(not owned)
+sub=2;status=0;advance(1);assert(not owned)
+status=1;advance(1);advance(.02);want('ready');advance(1.4);want('watch')
+local e=result(me,mob,3,119)
+e.injected=true;m.receive(e);e.injected=false;e.blocked=true;m.receive(e)
+e.blocked=false;e.size=33;m.receive(e);m.receive(result(mob,5,1,0));advance(.01);want('watch')
+for _,name in ipairs({'jab','high','cut','jab','bash'}) do
+    m.receive(result(me,mob,1,0));advance(.02);want(name)
+    m.receive(result(mob,me,1,0,4));advance(.05);want(name)
+    advance(1.7);want('watch')
+end
+for i,name in ipairs({'evade','block','evade','block','wound'}) do
+    m.receive(result(mob,me,1,0,i%5));advance(.02);want(name);advance(1.8);want('watch')
+end
+assert(#wavs==0)
+for i=112,119 do
+    m.receive(result(me,mob,3,i));advance(.01);want(i)
+    assert(wavs[i-111]=='core\\spartan\\'..stem..'.wav')
+    m.receive(result(mob,me,1,0,4));advance(.1);want(i)
+    advance(4);want('watch')
+end
+m.receive(result(me,mob,8,0));advance(.05);assert(not stem)
+advance(3.1);want('watch')
+x=1;advance(.1);assert(not stem)
+advance(.2);want('watch')
+status=0;advance(.01);want('rest');advance(1.4);assert(not owned)
+status=1;advance(.1);advance(.1);assert(owned)
+branch=1;advance(.1);assert(not owned)
+branch=3;advance(.1);advance(.1);assert(owned)
+sub=0;advance(.3);assert(not owned)
+sub=2;advance(.3);advance(.1);assert(owned)
+open=true;advance(.1);assert(not owned)
+open=false;advance(.1);advance(.1);assert(owned)
+status=2;advance(.1);assert(not owned)
+status=1;advance(.1);advance(.1);zone=235;advance(.1);assert(not owned)
+advance(.1);advance(.1);assert(owned);loaded=false;advance(.1);assert(not owned)
+m.reset();loadfile=old
+print('Spartan Hume F live combat dispatch passed')

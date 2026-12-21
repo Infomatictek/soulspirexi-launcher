@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.81",
+  "manifestVersion": "2.2.3-testing.82",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
     "version": "main-commander-party",
@@ -10111,8 +10111,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulspire_core.lua",
       "targetPath": "vanacore/soulspire_core/soulspire_core.lua",
-      "sha256": "212983b30aa51abb34e5bedef3d79883c5d96add53d994c6438557819a594e79",
-      "size": 47993
+      "sha256": "71badbe8ee3c1da3ea6bbba1f301aa9c97f442fd44b8a883d66f062c4ccd7456",
+      "size": 48586
     },
     {
       "category": "addon",
@@ -10912,6 +10912,83 @@
       "targetPath": "ROM/68/85.DAT",
       "sha256": "844dc02d9ac8841a348b3bcc537487198c091ea5cb0449a0a6f04654321737a4",
       "size": 320880
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/spartan.lua",
+      "targetPath": "vanacore/soulspire_core/core/spartan.lua",
+      "sha256": "0109ba1c625555f8513cf38d8967881b35cd024cf3dcf4eb973a2c1763c4537e",
+      "size": 7156
+    },
+    {
+      "category": "dat",
+      "sourcePath": "channels/testing/payload/dat-overlay/ROM/68/113.DAT",
+      "targetPath": "ROM/68/113.DAT",
+      "sha256": "5e5048c22ce6d483b741bcadabb906ed05fcde200c35c287d41a6a9d31bd26de",
+      "size": 467712
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/spartan/clips.lua",
+      "targetPath": "vanacore/soulspire_core/spartan/clips.lua",
+      "sha256": "82dfcf954798804b8159387f7dc58057db51dfbfc54e806ecd98ae7e2f69a29d",
+      "size": 901
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/spartan/zsa.wav",
+      "targetPath": "vanacore/soulspire_core/spartan/zsa.wav",
+      "sha256": "8a5a16bc684a3916511bdfbb6583f9522970d87d5c3c753f6cec91b7e5168ef4",
+      "size": 264364
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/spartan/zsb.wav",
+      "targetPath": "vanacore/soulspire_core/spartan/zsb.wav",
+      "sha256": "63fd97df0db866f6a00b74a932565a87e10ef8beab78493076ca3f6ce4bd0e7a",
+      "size": 289964
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/spartan/zsc.wav",
+      "targetPath": "vanacore/soulspire_core/spartan/zsc.wav",
+      "sha256": "bbe82df1c794875ba78cf4cbf0422ea318c3652d7ac1b7fce4e3c6656669b526",
+      "size": 293164
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/spartan/zsd.wav",
+      "targetPath": "vanacore/soulspire_core/spartan/zsd.wav",
+      "sha256": "58e89a14c43e00188b4befc50b9affff68d7363cb5afef0de3ea1139a4525a9a",
+      "size": 248364
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/spartan/zse.wav",
+      "targetPath": "vanacore/soulspire_core/spartan/zse.wav",
+      "sha256": "a2c84f732b533452b6a7a98e6fa3211fe7819fb81989cb1f240eaee1f17f4d6a",
+      "size": 270764
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/spartan/zsf.wav",
+      "targetPath": "vanacore/soulspire_core/spartan/zsf.wav",
+      "sha256": "7e3fafa4ac64b80aba787c8e5d933302e048f42191d64bbd8846733d4554d0af",
+      "size": 302764
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/spartan/zsg.wav",
+      "targetPath": "vanacore/soulspire_core/spartan/zsg.wav",
+      "sha256": "8f08d9e43ccc8191b29b0c2d7b7178f67524362ca6f03fded32cc9fcf5b26669",
+      "size": 350764
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/spartan/zsh.wav",
+      "targetPath": "vanacore/soulspire_core/spartan/zsh.wav",
+      "sha256": "66a19d75b331c07b2faace9e6c30fc2ad1e3cfc21a891eff2dec751b440df02c",
+      "size": 430764
     }
   ],
   "news": [
@@ -12974,13 +13051,13 @@
       "packageSize": 96566008,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. Six Commander skills now protect or cleanse up to three party members within 16 yalms. Sword, great sword and polearm retain emergency enmity pulls.",
+      "notes": "Hume female Spartan combat. Equip a polearm and size-one shield, then engage normally. Eight techniques and battle motions play on the local character. Close the game and Sync / Repair Testing first.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.81"
+    "manifestVersion": "2.2.3-testing.82"
   },
-  "version": "2.2.3-testing.81",
-  "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. Six Commander skills now protect or cleanse up to three party members within 16 yalms. Sword, great sword and polearm retain emergency enmity pulls.",
+  "version": "2.2.3-testing.82",
+  "notes": "Hume female Spartan combat. Equip a polearm and size-one shield, then engage normally. Eight techniques and battle motions play on the local character. Close the game and Sync / Repair Testing first.",
   "retailCompatibility": [
     {
       "schema": 1,
