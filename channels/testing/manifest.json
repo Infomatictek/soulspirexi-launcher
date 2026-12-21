@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.80",
+  "manifestVersion": "2.2.3-testing.81",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
-    "version": "main-commander-offhand",
+    "version": "main-commander-party",
     "branch": "main",
-    "commit": "03f0440121c70542f5e7d65abe58b57f078b93c0",
+    "commit": "91fa2b23d45dbfb6ade49823e105097fe1867389",
     "crystalJobsHooks": 27,
-    "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. At level 10, Commander can equip a second eligible one-handed weapon in Sub. Commander grants no reduction to the combined weapon delay."
+    "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. Six Commander skills now protect or cleanse up to three party members within 16 yalms. Sword, great sword and polearm retain emergency enmity pulls."
   },
   "serverName": "SoulspireXI",
   "tagline": "Faerie Companions (Eos & Titania) • Job Specs • 4-Tier Weaponskill Talent Trees",
@@ -9635,8 +9635,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/abilities.json",
       "targetPath": "vanacore/soulspire_core/cache/abilities.json",
-      "sha256": "40db7eefb0d1a6113b751989e789f57b04cdaffbb42d19ef267eca18c021ab33",
-      "size": 281382
+      "sha256": "1508c1e27f1ea44847751d1a2ff4bea2ee80354e0af98a13859a41a13d5898e7",
+      "size": 281803
     },
     {
       "category": "addon",
@@ -9649,7 +9649,7 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/manifest.json",
       "targetPath": "vanacore/soulspire_core/cache/manifest.json",
-      "sha256": "e6b94ab0524010f4a5ed4f258e8310612562e4fda9fbe541e04d3c81aac99d3c",
+      "sha256": "721177ce79aac46559eab136a01c6a4f053f85fa0a0d4ded3c0d3230eb89bf38",
       "size": 1976
     },
     {
@@ -9915,8 +9915,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_actions.tsv",
       "targetPath": "vanacore/soulspire_core/data/soul_actions.tsv",
-      "sha256": "b258f07e729dddc80949919f71d075ec0515683686c0bd0381aa4d71e6961158",
-      "size": 48264
+      "sha256": "8c8bbefef2bbf0457ea10f9680187f75206cc1c1368d647cdd7947dc4630c36b",
+      "size": 48685
     },
     {
       "category": "addon",
@@ -12948,7 +12948,7 @@
       "packageSize": 96566008,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. At level 10, Commander can equip a second eligible one-handed weapon in Sub. Commander grants no reduction to the combined weapon delay."
+      "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. Six Commander skills now protect or cleanse up to three party members within 16 yalms. Sword, great sword and polearm retain emergency enmity pulls."
     },
     "compat": {
       "profile": "compat",
@@ -12961,7 +12961,7 @@
       "packageSize": 96566008,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. At level 10, Commander can equip a second eligible one-handed weapon in Sub. Commander grants no reduction to the combined weapon delay."
+      "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. Six Commander skills now protect or cleanse up to three party members within 16 yalms. Sword, great sword and polearm retain emergency enmity pulls."
     },
     "native": {
       "profile": "native",
@@ -12974,13 +12974,13 @@
       "packageSize": 96566008,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. At level 10, Commander can equip a second eligible one-handed weapon in Sub. Commander grants no reduction to the combined weapon delay.",
+      "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. Six Commander skills now protect or cleanse up to three party members within 16 yalms. Sword, great sword and polearm retain emergency enmity pulls.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.80"
+    "manifestVersion": "2.2.3-testing.81"
   },
-  "version": "2.2.3-testing.80",
-  "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. At level 10, Commander can equip a second eligible one-handed weapon in Sub. Commander grants no reduction to the combined weapon delay.",
+  "version": "2.2.3-testing.81",
+  "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. Six Commander skills now protect or cleanse up to three party members within 16 yalms. Sword, great sword and polearm retain emergency enmity pulls.",
   "retailCompatibility": [
     {
       "schema": 1,
