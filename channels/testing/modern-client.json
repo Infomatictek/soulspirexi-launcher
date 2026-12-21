@@ -42,8 +42,8 @@
     "packageSize": 96566008,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. Six Commander skills now protect or cleanse up to three party members within 16 yalms. Sword, great sword and polearm retain emergency enmity pulls.",
+    "notes": "Hume female Spartan combat. Equip a polearm and size-one shield, then engage normally. Eight techniques and battle motions play on the local character. Close the game and Sync / Repair Testing first.",
     "independentFlintlockModels": true
   },
-  "manifestVersion": "2.2.3-testing.81"
+  "manifestVersion": "2.2.3-testing.82"
 }

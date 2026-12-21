@@ -76,6 +76,7 @@ local SpellNames     = load_mod('spell_names',    'core.spell_names')
 local WeaponNames    = load_mod('weapon_names',   'core.weapon_names')
 local Torrent        = load_mod('arcane_torrent', 'core.arcane_torrent')
 local WhmTest        = load_mod('whm_test',       'core.whm_test')
+local Spartan        = load_mod('spartan',        'core.spartan')
 local SoulHudBridge  = load_mod('soulhud_bridge', 'core.soulhud_bridge')
 
 local CharacterMod   = load_mod('character',      'modules.character')
@@ -612,6 +613,11 @@ if type(vana) == 'table' and vana.events then
 
     vana.events.on('present', function()
         local now = native_clock()
+        if Spartan and not between_zones and not pcall(Spartan.present) then
+            pcall(Spartan.reset)
+            Spartan=nil
+            print('[Spartan] Combat motions stopped. Sync Testing with the client closed.')
+        end
         if WhmTest and not between_zones and not pcall(WhmTest.present) then
             pcall(WhmTest.reset)
             WhmTest=nil
@@ -689,6 +695,7 @@ if type(vana) == 'table' and vana.events then
     vana.events.on('packet_in', function(e)
         if type(e) ~= 'table' then return end
         local id, data, size = e.id, e.data, e.size
+        if id==0x028 and Spartan and not between_zones then pcall(Spartan.receive,e) end
         -- Keep private sight updates out of the game even with all optional
         -- displays off. VanaCore forwards the original bytes to each add-on.
         if id == 0x1FE and type(data) == 'string' and data:sub(5, 8) == 'SSML' then
@@ -773,6 +780,7 @@ if type(vana) == 'table' and vana.events then
             end
         end
         if id == 0x00A or id == 0x00B then
+            if Spartan then pcall(Spartan.reset) end
             if WhmTest then pcall(WhmTest.reset) end
             if Torrent then pcall(Torrent.reset) end
             -- Login can deliver load and zone-in together. A real zone-out
@@ -1027,12 +1035,14 @@ if type(vana) == 'table' and vana.events then
     end)
 
     vana.events.on('zone_change', function()
+        if Spartan then pcall(Spartan.reset) end
         if WhmTest then pcall(WhmTest.reset) end
         if Torrent then pcall(Torrent.reset) end
         close_hub('zone_change')
     end)
 
     vana.events.on('logout', function()
+        if Spartan then pcall(Spartan.reset) end
         if WhmTest then pcall(WhmTest.reset) end
         if Torrent then pcall(Torrent.reset) end
         between_zones, last_zone_in = true, nil
@@ -1041,6 +1051,7 @@ if type(vana) == 'table' and vana.events then
     end)
 
     vana.events.on('unload', function()
+        if Spartan then pcall(Spartan.reset) end
         if WhmTest then pcall(WhmTest.reset) end
         if Torrent then pcall(Torrent.reset) end
         close_hub('addon_unload')
