@@ -42,8 +42,8 @@
     "packageSize": 96566008,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Hume female Spartan combat. Equip a polearm and size-one shield, then engage normally. Eight techniques and battle motions play on the local character. Close the game and Sync / Repair Testing first.",
+    "notes": "Hume female Spartan. Correct the drawn spear grip during attacks, guard and weapon skills. Close VanaCore and run Sync / Repair on Testing.",
     "independentFlintlockModels": true
   },
-  "manifestVersion": "2.2.3-testing.82"
+  "manifestVersion": "2.2.3-testing.83"
 }

@@ -13,6 +13,36 @@ BANK = "dat-overlay/ROM/68/113.DAT"
 
 
 class Combat(unittest.TestCase):
+    def assert_drawn_spear(self, data, start, frames):
+        # The Bronze Spear's info record binds reference 118 (joint 76)
+        # directly to the right palm when drawn. Decode its child in that
+        # space, independent of Studio's unconstrained skeleton evaluation.
+        rows = struct.unpack_from("<H", data, start + 2)[0]
+        for row in range(rows):
+            pos = start + 10 + row * 84
+            if struct.unpack_from("<i", data, pos)[0] != 77:
+                continue
+            pos += 4
+            channels = []
+            for width in (4, 3, 3):
+                indices = struct.unpack_from(f"<{width}i", data, pos)
+                constants = struct.unpack_from(f"<{width}f", data, pos + width * 4)
+                for off, value in zip(indices, constants):
+                    self.assertGreaterEqual(off, 0)
+                    channels.append(struct.unpack_from(f"<{frames}f", data, start + 10 + off * 4)
+                                    if off else (value,) * frames)
+                pos += width * 8
+            for x, y, z, w, tx, ty, tz, sx, sy, sz in zip(*channels):
+                # Grip at 27% from the butt on the right-hand spear shaft.
+                rear = (1.13749 - .27 * (1.13749 + 1.05956)) * sz
+                axis = (2*(x*z + w*y), 2*(y*z - w*x), 1 - 2*(x*x + y*y))
+                for t, v in zip((tx, ty, tz), axis):
+                    self.assertLess(abs(t + rear * v), 1e-5, "Spear misses the drawn hand")
+                for scale in (sx, sy, sz):
+                    self.assertAlmostEqual(scale, .9, places=5)
+            return 1
+        return 0
+
     def test_spartan_hume_f(self):
         clips = re.findall(r"stem='(zs[a-r])',frames=(\d+)", (CORE / "spartan/clips.lua").read_text())
         self.assertEqual(len(set(x[0] for x in clips)), 18)
@@ -20,11 +50,14 @@ class Combat(unittest.TestCase):
         self.assertEqual(data[:4], b"zs2_")
         pos = 32
         for i, (stem, frames) in enumerate(clips):
+            mounts = 0
             for layer in range(3):
                 name, n = struct.unpack_from("<4sI", data, pos)
                 self.assertEqual((name, n & 127), ((stem + str(layer)).encode(), 43))
                 self.assertEqual(struct.unpack_from("<H", data, pos + 20)[0], int(frames))
+                mounts += self.assert_drawn_spear(data, pos + 16, int(frames))
                 pos += (n >> 7) * 16
+            self.assertEqual(mounts, 1)
             if i < 8:
                 with wave.open(str(CORE / "spartan" / (stem + ".wav"))) as src:
                     self.assertEqual(src.getparams()[:3], (1, 2, 48000))
