@@ -8,42 +8,42 @@
   "baseline": {
     "profile": "baseline",
     "version": "0.9.57",
-    "tag": "v0.9.57-soulspire-native.48",
-    "commitSha": "16b36b748725eef60f9bb31860f8a30e91c726b1",
+    "tag": "v0.9.57-soulspire-native.49",
+    "commitSha": "672eb55add2ba08bd3776d868a5ba0b83b1d8e2a",
     "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.48/soulspirexi-client-experimental-0.9.57-16b36b7487-win32.zip",
-    "packageSha256": "b6334a08f813dd4d7f2120e0d5dd6a8327d0d58dded414604b51cc375fb7e6b1",
-    "packageSize": 96566008,
+    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.49/soulspirexi-client-experimental-0.9.57-672eb55add-win32.zip",
+    "packageSha256": "5bd693ef7321a8d5afd5a82183d0f76e2c3d4859ee23546f2fceb4b8bcc18b5b",
+    "packageSize": 96573836,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. Six Commander skills now protect or cleanse up to three party members within 16 yalms. Sword, great sword and polearm retain emergency enmity pulls."
+    "notes": "Close VanaCore and run Sync / Repair on Testing. At level 10, Spellfletcher equips a bow in Main, a focus in Sub, an owned scroll in Ranged and arrows in Ammo. Use !fletch for starter gear. Bladewheel equips chakrams in Main and optionally Sub."
   },
   "compat": {
     "profile": "compat",
     "version": "0.9.57",
-    "tag": "v0.9.57-soulspire-native.48",
-    "commitSha": "16b36b748725eef60f9bb31860f8a30e91c726b1",
+    "tag": "v0.9.57-soulspire-native.49",
+    "commitSha": "672eb55add2ba08bd3776d868a5ba0b83b1d8e2a",
     "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.48/soulspirexi-client-experimental-0.9.57-16b36b7487-win32.zip",
-    "packageSha256": "b6334a08f813dd4d7f2120e0d5dd6a8327d0d58dded414604b51cc375fb7e6b1",
-    "packageSize": 96566008,
+    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.49/soulspirexi-client-experimental-0.9.57-672eb55add-win32.zip",
+    "packageSha256": "5bd693ef7321a8d5afd5a82183d0f76e2c3d4859ee23546f2fceb4b8bcc18b5b",
+    "packageSize": 96573836,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Close the game, run Sync / Repair on Testing and restart VanaCore. Six Commander skills now protect or cleanse up to three party members within 16 yalms. Sword, great sword and polearm retain emergency enmity pulls."
+    "notes": "Close VanaCore and run Sync / Repair on Testing. At level 10, Spellfletcher equips a bow in Main, a focus in Sub, an owned scroll in Ranged and arrows in Ammo. Use !fletch for starter gear. Bladewheel equips chakrams in Main and optionally Sub."
   },
   "native": {
     "profile": "native",
     "version": "0.9.57",
-    "tag": "v0.9.57-soulspire-native.48",
-    "commitSha": "16b36b748725eef60f9bb31860f8a30e91c726b1",
+    "tag": "v0.9.57-soulspire-native.49",
+    "commitSha": "672eb55add2ba08bd3776d868a5ba0b83b1d8e2a",
     "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.48/soulspirexi-client-experimental-0.9.57-16b36b7487-win32.zip",
-    "packageSha256": "b6334a08f813dd4d7f2120e0d5dd6a8327d0d58dded414604b51cc375fb7e6b1",
-    "packageSize": 96566008,
+    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.49/soulspirexi-client-experimental-0.9.57-672eb55add-win32.zip",
+    "packageSha256": "5bd693ef7321a8d5afd5a82183d0f76e2c3d4859ee23546f2fceb4b8bcc18b5b",
+    "packageSize": 96573836,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Hume female Spartan. Correct the drawn spear grip during attacks, guard and weapon skills. Close VanaCore and run Sync / Repair on Testing.",
+    "notes": "Close VanaCore and run Sync / Repair on Testing. At level 10, Spellfletcher equips a bow in Main, a focus in Sub, an owned scroll in Ranged and arrows in Ammo. Use !fletch for starter gear. Bladewheel equips chakrams in Main and optionally Sub.",
     "independentFlintlockModels": true
   },
-  "manifestVersion": "2.2.3-testing.83"
+  "manifestVersion": "2.2.3-testing.84"
 }
