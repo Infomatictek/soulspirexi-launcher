@@ -96,7 +96,7 @@ local SOULS = {
     bishop         = { w = 'Club and shield', p = 'Use Afflatus Solace for ranged attacks or Afflatus Misery for melee. Switch outside enmity on a shared ten-minute timer.', scale = 'Healing Magic skill, MND and Cure Potency strengthen your wards and automatic Light attacks.' },
     valkyrie       = { w = 'Polearm', p = 'Open Divine Covenant in Job Abilities to pledge an attribute. Spend HP or MP to restore party MP. Absolve takes an ailment as a Sin.', scale = 'Gain up to four Covenants and five Sin slots as you level. Spear techniques use TP.' },
     necromancer    = { w = 'Scythe', p = 'Raise a single tank or lead a group of undead against one enemy. Give orders through the Magic menu.' },
-    crimsonduelist = { w = '1H Sword, empty off-hand', p = 'Frontline duelist. Parries and ripostes, and gets tougher for every enfeeble on the enemy, backed by instant barriers.' },
+    crimsonduelist = { w = '1H Sword, empty off-hand', p = 'Gain 2 MP every 3s while engaged and 4% max MP per parry (minimum 2). Start with Briar Mantle and Hex Volley.' },
     templar        = { w = 'Club + Shield', p = 'Holy frontliner healer. Single-target Cures splash to the whole party as heal-over-time, and melee hits pulse extra healing.' },
     aegistemplar   = { w = 'Club + Shield', p = 'Silver Aegis guardian. Intercepts damage for nearby allies and builds Zeal from blocks to power holy auras.' },
     defender       = { w = 'Club + Shield', p = 'Silver Aegis guardian. Intercepts damage for nearby allies and builds Zeal from blocks to power holy auras.' },
@@ -301,8 +301,8 @@ E.necromancer = {
 
 E.crimsonduelist = {
     pips = {
-        core  = 'Build: land enfeebles (Dia, Slow, Paralyze, Blind, Hex Volley) on your enemy while wielding a 1H Sword with an empty off-hand. Spend: each active enfeeble cuts the enemy\'s damage dealt by 5% (up to -25%) and boosts your Parry Rate by +3% (up to +15%).',
-        scale = 'Parrying triggers Crimson Riposte (Light/Ice counter-damage, heavy threat and +4% Max MP). Sword weaponskills grant Crimson Flow so your next Enfeeble, Stoneskin or Phalanx casts instantly for 0 MP.',
+        core  = 'Parry or cast an enfeeble during Crimson Flow for 1 Thorn Charge. Breaking Roseguard or Stoneskin grants 2. Each adds 5% retaliation damage, up to 5. Spend them on Crimson Bloom at Lv. 40.',
+        scale = 'Sword and empty off hand. Gain 2 MP every 3s while engaged. Crimson Riposte counters, builds threat and restores 4% max MP per parry (minimum 2).',
         live  = function(c)
             local h = math.floor(num(c.kv, 'hexes'))
             local f = num(c.kv, 'fencer') > 0
@@ -317,19 +317,20 @@ E.crimsonduelist = {
         end,
     },
     bar = {
-        core  = 'Tracks Crimson Flow (instant 0-MP spell proc after a Sword weaponskill), Crimson Fleche (+35% Parry window), or your active Stoneskin barrier.',
+        core  = 'Tracks Crimson Flow (instant 0-MP spell proc after a Sword weaponskill), Crimson Fleche (+35% Parry window), or your remaining Roseguard or Stoneskin barrier.',
         scale = 'Stoneskin scales up to 25% of your Max HP and is automatically refreshed by Convert (30s CD) and Crimson Fleche.',
         live  = function(c)
             local fl = num(c.kv, 'flow_rem')
-            if fl > 0 then return ('Crimson Flow active for %s: your next Enfeeble, Stoneskin or Phalanx is instant and costs 0 MP!'):format(secs(fl)) end
+            if fl > 0 then return ('Crimson Flow active for %s: your next Enfeeble, Roseguard, Stoneskin or Phalanx is instant and costs 0 MP!'):format(secs(fl)) end
             local fc = num(c.kv, 'fleche_rem')
             if fc > 0 then return ('Crimson Fleche active for %s (+35%% Parry Rate; next WS/Enfeeble raises a full Stoneskin).'):format(secs(fc)) end
+            if num(c.kv, 'rose') > 0 then return 'Roseguard remaining: ' .. num(c.kv, 'rose') end
             local ss = math.floor(num(c.kv, 'stoneskin'))
             if ss > 0 then return ('Stoneskin barrier absorbing up to %d damage.'):format(ss) end
             return 'No active Crimson Flow or Stoneskin barrier.'
         end,
         nxt   = function(c)
-            if num(c.kv, 'flow_rem') > 0 then return 'Cast Stoneskin, Phalanx or an Enfeeble immediately for an instant 0-MP cast.' end
+            if num(c.kv, 'flow_rem') > 0 then return 'Cast Roseguard, Stoneskin, Phalanx or an enfeeble immediately for an instant 0-MP cast.' end
             return 'Land a Sword weaponskill to trigger Crimson Flow, or press Crimson Fleche.'
         end,
     },

@@ -582,11 +582,12 @@
       "canonicalKey": "crimsonduelist",
       "displayName": "Thornveil",
       "highlights": [
-        "Crimson Fencer Mastery (1H Sword + Empty Sub): +15/25/35/50 Sword & Enfeebling/Enhancing skill, +14/20/26/32% Parry Rate, +15/25/35/45% Fast Cast, and 100% Spell Interruption Rate Down.",
-        "Hex-Mitigation: reduces target physical & magical damage dealt by 5% per active enfeeble (up to -25%) and grants +3% Parry Rate per enfeeble (+15% max).",
-        "Crimson Riposte: parrying triggers light/ice counter-damage, heavy volatile enmity, and restores +4% Max MP.",
-        "Barrier & WS Weaving: enhances Stoneskin (25% Max HP, 15s recast) & Phalanx (30s recast); Sword WSs grant Crimson Flow (next Enfeeble/Stoneskin/Phalanx instant, 0 MP, +50% VE).",
-        "Enhances Convert (30s CD, 50% HP floor + full Stoneskin), Composure (+30 ACC/MACC, +50% Enfeebling duration), and Chainspell (30s, -25% DT, enmity pulse)."
+        "Thorn Magic unlocks every five levels from 10 to 75. Build five charges from parries, broken barriers and Flow enfeebles. Spend them on Crimson Bloom to restore HP and MP.",
+        "Crimson Fencer Mastery (1H Sword + Empty Sub): Scales Sword, Enfeebling, and Enhancing skill, Parry Rate, Fast Cast, and grants full spell interruption immunity as you level.",
+        "Hex-Mitigation: Reduces incoming physical and magical damage from your attacker and raises your Parry Rate for each distinct active enfeeble on them, stacking up to 5 distinct effects.",
+        "Crimson Riposte: Parrying an attack triggers light/ice counter-damage, heavy enmity, MP recovery and one Thorn Charge. Gain 2 MP every 3 seconds while engaged with a sword and empty off hand.",
+        "Barrier & WS Weaving: Enhances Stoneskin (15s recast) and Phalanx (30s recast); eligible Sword weapon skills grant Crimson Flow (6s), making your next enfeeble, Roseguard, Stoneskin or Phalanx instant, 0 MP, and high-enmity.",
+        "Enhanced RDM Cooldowns: Convert (30s recast) safely preserves at least half HP and refreshes Stoneskin; Composure boosts Accuracy, Magic Accuracy, and Enfeebling duration; Chainspell delivers a 30s defensive and enmity surge."
       ],
       "icon": "crimsonduelist",
       "iconPath": "crystalsocket/assets/crimsonduelist.png",
@@ -600,7 +601,7 @@
       "roleCategory": "tank",
       "roleLabel": "Hex-Crippling Fencer & Barrier Weaver",
       "spellIds": [],
-      "summary": "Frontline duelist tank (Lv10+): requires a 1H Sword with an empty off-hand to unlock Fencer Parry/Riposte mastery, Hex-Mitigation (cutting enemy damage per active enfeeble), and instant-cast Stoneskin/Phalanx barrier weaving.",
+      "summary": "Sword tank. Leave the off hand empty to gain 2 MP every 3s while engaged. Parry for 4% max MP (minimum 2) and a Thorn Charge.",
       "traitIds": [
         "rdm_tank_trait_crimson-riposte"
       ],
