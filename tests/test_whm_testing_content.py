@@ -29,12 +29,12 @@ class WhiteMageContent(unittest.TestCase):
         lua.globals().layout = str(CORE / "soulhud/soulhud_layout.lua")
         lua.execute("""
             local build=dofile(layout).build
-            local kv={bank='30,50,100', cov=2, draw=2, families=7, polearm=1,
+            local kv={bank='100,100,100', cov=2, draw=2, families=7, polearm=1,
                 queue='55', sight='A:0002011,B:000200a,C:0080000,D:8002000', sins=2}
             local result=build('valkyrie',kv)
             local rows=result.sight
             assert(result.pips.right=='Protection' and result.bar.cur==2)
-            assert(rows[1].text:find('TP 100%%') and rows[2].detail:find('Gluttony'))
+            assert(#rows[1].text <= 34 and rows[1].text:find('TP 100%%') and rows[2].detail:find('Gluttony'))
             assert(rows[3].text:find('Absolve draws 2'))
             assert(rows[4].text:find('Silence') and rows[4].detail:find('Poison'))
             assert(rows[5].text:find('Fast Cast') and rows[5].text:find('Lust'))

@@ -6,7 +6,7 @@
   "serverCompatibility": {
     "version": "main-intercessor-0143",
     "branch": "main",
-    "commit": "63a3a96d00c053cffe1073c3a2fe0af56cd39516",
+    "commit": "54dafe0b192437bb39db411d4236f2b59e52a20e",
     "crystalJobsHooks": 27,
     "notes": "Intercessor requires the paired Divine Sight server. Use self-only support abilities with a polearm. Close VanaCore before syncing Testing."
   },
@@ -10020,8 +10020,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/soulhud_layout.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_layout.lua",
-      "sha256": "8a8fc250b93d7a3853cc7c1ba88a3db69a395782d35891c526e80ae80e506de2",
-      "size": 62711
+      "sha256": "5a884543bccbd6df7b429dc2d5b764554a584ab3399a24dbb191633fa2871372",
+      "size": 62706
     },
     {
       "category": "addon",

@@ -244,7 +244,7 @@ BESPOKE.valkyrie = function(kv)
         lines[#lines+1] = { text=text, tone=tone, detail=detail }
     end
     local hp, mp, tp = str(kv,'bank'):match('^(%d+),(%d+),(%d+)$')
-    if hp then line(('Reserves   HP %s%%   MP %s%%   TP %s%%'):format(hp,mp,tp)) end
+    if hp then line(('Reserves  HP %s%% MP %s%% TP %s%%'):format(hp,mp,tp)) end
     local carried = {}
     for k in str(kv,'queue'):gmatch('[1-7]') do
         local id = tonumber(k)
