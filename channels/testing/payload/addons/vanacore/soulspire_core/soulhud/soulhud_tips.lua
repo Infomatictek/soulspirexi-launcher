@@ -110,7 +110,7 @@ local SOULS = {
     gambler        = { w = 'Gun', p = 'Pure support Corsair. Rolls are made safer, Lucky and XI rolls overdrive, and Quick Draw tightens party ability cooldowns.' },
     buccaneer      = { w = '1H Sword + Gun', p = 'Pure tank Corsair. Single-target pistol shots hold threat and charge Grapeshot, which Quick Draw turns into a Stoneskin barrier.' },
     vampire        = { w = 'Dagger / Throwing', p = 'Blood-dancer healer. Turns the damage you deal into party lifesteal and barriers, and detonates Finishing Moves on weaponskills. Zero MP.' },
-    bladewheel     = { w = 'Chakram (throwing)', p = 'Ranged dancer. Throws your chakram from out of melee range and lets Steps, Flourishes and Sambas work at range.' },
+    bladewheel     = { w = 'Chakram (throwing)', p = 'Ranged dancer. Throws your chakram automatically up to 20 yalms and lets Steps, Flourishes and Sambas work at range.' },
     miragesentinel = { w = 'Dual Daggers', p = 'Acrobatic frontline dancer. Steps and Dagger weaponskills build Finishing Moves that Flourishes turn into barriers, with Fan Dance cutting damage.' },
     wyvernheart    = { w = 'Polearm + Wyvern', p = 'Dragoon healer. Polearm weaponskills, Jumps and Spirit Link build Wyrmscale that fuels party heals, while your wyvern patches up whoever is lowest.' },
     verdant        = { w = 'Club / Staff + Luopan', p = 'Nature healer. Your Luopan pulses heals, MP and Barkskin every few seconds, and weaponskills trigger an extra surge.' },
@@ -579,7 +579,7 @@ E.minstrel = {
 E.huntsman = {
     pips = {
         core  = 'Build: call a Glacial Tusker (Wild Raaz / Cehuetzi) to enter Tank mode, or a Volcanic Saurian (Stalker Raptor / Gabbrath) to enter Hybrid Pack Support mode. Spend: ranged attacks and weaponskills transfer 100% of your single-target threat to a Tusker, or pulse a 15y Attack/Accuracy aura from a Saurian.',
-        scale = '100% ammo recycle and zero ranged distance penalty at Lv10+. Ranged weaponskills heal your active beast for 15-22% Max HP and grant it +250 TP.',
+        scale = 'Only ranged weapon skills spend ammo. No ranged distance penalty at Lv10+. Ranged weaponskills heal your active beast for 15-22% Max HP and grant it +250 TP.',
         live  = function(c)
             local pid = math.floor(num(c.kv, 'pet_id'))
             if pid == 1 or pid == 3 then
@@ -642,7 +642,7 @@ E.ronin = {
 E.imperialarcher = {
     pips = {
         core  = 'Build: Tachi weaponskills grant Drawn Oisoya (empowers your next Archery weaponskill and refunds +125 TP); Archery weaponskills grant Cosmic Brand (empowers your next Tachi weaponskill and Skillchain damage); Oisoya Shot primes both at once.',
-        scale = 'Raises Archery to A+ rank with 100% arrow recycle, auto-shoots with your Bow up to 20y outside melee range, and removes point-blank Bow penalties.',
+        scale = 'Raises Archery to A+ rank and spends arrows only on bow weapon skills, auto-shoots with your Bow up to 20y outside melee range, and removes point-blank Bow penalties.',
         live  = function(c)
             local o = num(c.kv, 'oisoya_rem')
             local b = num(c.kv, 'cosmic_rem')
@@ -942,7 +942,7 @@ E.azurebastion = {
 E.flintlock = {
     pips = {
         core  = 'Build: Phantom Roll chambers Deadeye (+15/20/25/30% WSD & +15% Ranged Crit DMG for 30s), Quick Draw plants a Powder Mark (10s) on your target, and Hair Trigger adds +30% Snapshot & +25% WSD. Spend: any Marksmanship weaponskill detonates Powder Mark for bonus elemental damage and refunds +150 TP.',
-        scale = 'Pure damage Gun Corsair with 100% Bullet/Card recycle and zero self-healing. Broadside Salvo (22s CD) deals 2.0-3.2x ranged damage, grants +250 TP and refunds +1 Quick Draw charge.',
+        scale = 'Pure damage Gun Corsair with full Card recycle and zero self-healing. Only ranged weapon skills spend bullets. Broadside Salvo (22s CD) deals 2.0-3.2x ranged damage, grants +250 TP and refunds +1 Quick Draw charge.',
         live  = function(c)
             local ch = num(c.kv, 'chamber_rem')
             local wsd = math.floor(num(c.kv, 'chamber_wsd'))
@@ -1145,13 +1145,11 @@ E.animist = {
 
 E.bladewheel = {
     pips = {
-        core  = 'Build: Steps (working up to 20y at range) build Finishing Moves (up to 5), while Throwing Stance toggles full-time ranged Chakram auto-attacks at all distances. Spend: spend Finishing Moves on ranged Flourishes and unleash 12 custom Chakram Throwing weaponskills.',
+        core  = 'Engage and stand still to throw at any distance up to 20 yalms. Movement restarts the delay. Equip a second chakram in Sub to alternate hands. Steps build up to five Finishing Moves for Flourishes.',
         scale = 'Drain, Aspir and Haste Samba proc on ranged Chakram throws, and high-tier Chakram weaponskills grant Chakram Aftermath.',
         live  = function(c)
-            local st = num(c.kv, 'throw_stance') > 0
             local fm = math.floor(num(c.kv, 'fm'))
-            return ('%d/5 Finishing Moves. Throwing Stance is %s.'):format(
-                fm, st and 'ON (throws chakram at all ranges)' or 'AUTO (melee close, throws chakram at range)')
+            return ('%d/5 Finishing Moves. Throws are automatic while engaged.'):format(fm)
         end,
         nxt   = function(c)
             local fm = math.floor(num(c.kv, 'fm'))

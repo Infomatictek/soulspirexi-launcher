@@ -2577,16 +2577,6 @@
       "unlockLevel": 10
     },
     {
-      "description": "Toggle (5s recast): when active, replaces close-range melee swings so your Dancer throws their equipped Chakram at all ranges (0–20y).",
-      "id": "dnc_dps_ability_throwing-stance",
-      "jobKey": "DNC",
-      "kind": "ability",
-      "name": "Throwing Stance",
-      "recast": "5s",
-      "soulId": "dnc_dps",
-      "unlockLevel": 10
-    },
-    {
       "description": "15y party lifesteal aura that heals allies from physical damage dealt and converts overhealing into Crimson Veil Stoneskin barriers (Lv. 10).",
       "id": "dnc_healer_ability_drain-samba",
       "jobKey": "DNC",
@@ -6648,7 +6638,7 @@
       "unlockLevel": 1
     },
     {
-      "description": "Provides starter Crossbow and bolts at Lv. 10 if empty, full Ammo Recycle, no ranged distance damage penalty, and growing Max HP, Archery/Marksmanship skill, Ranged Accuracy, Snapshot/Rapid Shot, and Store TP while a pet is active.",
+      "description": "Provides starter Crossbow and bolts at Lv. 10 if empty, only ranged weapon skills spend ammo, no ranged distance damage penalty, and growing Max HP, Archery/Marksmanship skill, Ranged Accuracy, Snapshot/Rapid Shot, and Store TP while a pet is active.",
       "id": "rng_tank_trait_primeval-pack",
       "jobKey": "RNG",
       "kind": "trait",
@@ -9068,7 +9058,7 @@
     },
     {
       "actionId": 1722,
-      "description": "Damaging melee staff rounds restore MP once every 3s. Staff shots use Recover instead.",
+      "description": "Damaging ranged staff rounds restore MP in Recover. Melee staff hits restore MP once every 3s.",
       "id": "whm_dps_trait_1722",
       "jobKey": "WHM",
       "kind": "trait",
@@ -9076,6 +9066,61 @@
       "recast": "",
       "soulId": "whm_dps",
       "unlockLevel": 10
+    },
+    {
+      "actionId": 23,
+      "description": "Mark one enemy for 12s. Your next three staff hits add Light damage. Costs 5% max MP. 15s recast.",
+      "id": "whm_dps_spell_23",
+      "jobKey": "WHM",
+      "kind": "spell",
+      "name": "Sunmark",
+      "recast": "15s",
+      "soulId": "whm_dps",
+      "unlockLevel": 15
+    },
+    {
+      "actionId": 24,
+      "description": "Strike the same enemy within 6s of a damaging staff weapon skill. Costs 9% max MP. 10s recast.",
+      "id": "whm_dps_spell_24",
+      "jobKey": "WHM",
+      "kind": "spell",
+      "name": "Daybreak",
+      "recast": "10s",
+      "soulId": "whm_dps",
+      "unlockLevel": 20
+    },
+    {
+      "actionId": 25,
+      "description": "Shatter your Sunmark for Light damage. More charges hit harder. Costs 7% max MP. 10s recast.",
+      "id": "whm_dps_spell_25",
+      "jobKey": "WHM",
+      "kind": "spell",
+      "name": "Flareglass",
+      "recast": "10s",
+      "soulId": "whm_dps",
+      "unlockLevel": 40
+    },
+    {
+      "actionId": 112,
+      "description": "Store part of a Light hit from the last 8s. Hit that foe with your staff within 8s. Costs 6% max MP. 20s recast.",
+      "id": "whm_dps_spell_112",
+      "jobKey": "WHM",
+      "kind": "spell",
+      "name": "Second Sun",
+      "recast": "20s",
+      "soulId": "whm_dps",
+      "unlockLevel": 60
+    },
+    {
+      "actionId": 22,
+      "description": "Strike one enemy at or below 25% HP with intense Light. Costs 24% max MP. 60s recast.",
+      "id": "whm_dps_spell_22",
+      "jobKey": "WHM",
+      "kind": "spell",
+      "name": "Day's End",
+      "recast": "60s",
+      "soulId": "whm_dps",
+      "unlockLevel": 75
     },
     {
       "actionId": 28,

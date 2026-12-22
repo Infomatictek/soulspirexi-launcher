@@ -486,6 +486,11 @@ zealot	ability	1661	10	unlock
 zealot	ability	1720	10	unlock
 zealot	ability	1721	10	unlock
 zealot	ability	1722	10	unlock
+zealot	spell	23	15	unlock
+zealot	spell	24	20	unlock
+zealot	spell	25	40	unlock
+zealot	spell	112	60	unlock
+zealot	spell	22	75	unlock
 zealot	spell	28	10	unlock
 zealot	spell	29	30	unlock
 zealot	spell	30	50	unlock

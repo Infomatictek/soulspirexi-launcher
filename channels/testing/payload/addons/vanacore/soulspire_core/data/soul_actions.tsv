@@ -496,7 +496,12 @@ zealot	ability	1541	Magic Atk. Bonus	Increases the damage of spells and staff sh
 zealot	ability	1661	Magic Acc. Bonus	Increases magic accuracy.
 zealot	ability	1720	Staff Mastery	Increases staff skill.
 zealot	ability	1721	Mind Bonus	Increases MND to strengthen divine magic and staff shots.
-zealot	ability	1722	Staff Communion	Damaging melee staff rounds restore MP once every 3s. Staff shots use Recover instead.
+zealot	ability	1722	Staff Communion	Damaging ranged staff rounds restore MP in Recover. Melee staff hits restore MP once every 3s.
+zealot	spell	23	Sunmark	Mark one enemy for 12s. Your next three staff hits add Light damage. Costs 5% max MP. 15s recast.
+zealot	spell	24	Daybreak	Strike the same enemy within 6s of a damaging staff weapon skill. Costs 9% max MP. 10s recast.
+zealot	spell	25	Flareglass	Shatter your Sunmark for Light damage. More charges hit harder. Costs 7% max MP. 10s recast.
+zealot	spell	112	Second Sun	Store part of a Light hit from the last 8s. Hit that foe with your staff within 8s. Costs 6% max MP. 20s recast.
+zealot	spell	22	Day's End	Strike one enemy at or below 25% HP with intense Light. Costs 24% max MP. 60s recast.
 zealot	spell	28	Dawnfire	Strike one enemy with light. Costs 8% max MP. 6s recast.
 zealot	spell	29	Sunbrand	Burn one enemy with concentrated light. Costs 12% max MP. 8s recast.
 zealot	spell	30	Pillar of Day	Smite one enemy with a pillar of light. Costs 16% max MP. 12s recast.

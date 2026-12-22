@@ -25,10 +25,10 @@ class WhiteMageContent(unittest.TestCase):
         catalog = {(r["soulId"], r["kind"], r["actionId"]): r for r in entries
                    if r["soulId"] in SOULS.values() and "actionId" in r}
         actions = list(table("soul_actions.tsv"))
-        self.assertEqual(len(actions), 118)
+        self.assertEqual(len(actions), 123)
         self.assertEqual(set(catalog), set(dict(actions)))
         visible = dict(table("visibility.tsv"))
-        self.assertEqual(len(visible), 72)
+        self.assertEqual(len(visible), 77)
         for key, label in actions:
             row = catalog[key]
             self.assertEqual(label, [row["name"], row["description"]])
@@ -46,6 +46,11 @@ class WhiteMageContent(unittest.TestCase):
     def test_penitent_controls_and_whm_traits(self):
         visible = dict(table("visibility.tsv"))
         actions = dict(table("soul_actions.tsv"))
+        spells = {name: int(visible[key][0]) for key, (name, _) in actions.items()
+                  if key[:2] == ("whm_dps", "spell")}
+        self.assertEqual(spells, {"Dawnfire": 10, "Sunmark": 15, "Daybreak": 20, "Sunbrand": 30,
+                                  "Flareglass": 40, "Pillar of Day": 50, "Last Light": 50,
+                                  "Second Sun": 60, "Day's End": 75})
         controls = {name for (soul, kind, _), (name, _) in actions.items()
                     if (soul, kind) == ("whm_dps", "ability")}
         self.assertEqual(controls, {"Consecration", "Heavy Artillery", "Rapid Fire",
