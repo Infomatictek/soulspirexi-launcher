@@ -127,7 +127,17 @@
       "spellIds": [],
       "summary": "Frontline phalanx tank (Lv10+): requires a Polearm paired with a Size-1 Buckler (or an empty SUB for a virtual Aspis Buckler) to unlock Spear-Wall Guard/Block, Spartan's Grit damage-to-barrier conversion, and charge-based Melee & Spell Brace deflection.",
       "traitIds": [
-        "war_tank_trait_spartan-s-phalanx"
+        "war_tank_trait_142",
+        "war_tank_trait_223",
+        "war_tank_trait_224",
+        "war_tank_trait_225",
+        "war_tank_trait_226",
+        "war_tank_trait_227",
+        "war_tank_trait_228",
+        "war_tank_trait_229",
+        "war_tank_trait_230",
+        "war_tank_trait_231",
+        "war_tank_trait_232"
       ],
       "weaponMode": "vanilla",
       "weaponModeLabel": "Standard Job Weapons"
@@ -759,7 +769,9 @@
       "roleLabel": "Tank",
       "spellIds": [],
       "summary": "A Dagger or Katana evasion tank that opens with direct threat and maintains it as enemy swings miss.",
-      "traitIds": [],
+      "traitIds": [
+        "thf_tank_trait_1769"
+      ],
       "weaponMode": "vanilla",
       "weaponModeLabel": "Standard Job Weapons"
     },
@@ -1627,7 +1639,9 @@
       "roleLabel": "Tank",
       "spellIds": [],
       "summary": "A polearm tank who opens with an enmity challenge and times a short guard without leaving melee.",
-      "traitIds": [],
+      "traitIds": [
+        "drg_tank_trait_1770"
+      ],
       "weaponMode": "vanilla",
       "weaponModeLabel": "Standard Job Weapons"
     },

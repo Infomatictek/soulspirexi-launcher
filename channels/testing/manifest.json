@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.92",
+  "manifestVersion": "2.2.3-testing.93",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
-    "version": "main-penitent-ranged-0140",
+    "version": "main-tank-pets-wight",
     "branch": "main",
-    "commit": "e0a3f7b0210e30d583630ab11c5e2a682703215e",
+    "commit": "8f38d4890d80db0c0cecb1520e31e89f341dd73d",
     "crystalJobsHooks": 27,
-    "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Spellfletcher can select starter scrolls in Equipment > Ranged and carry a bow on the back. Spellfletcher and Bladewheel fire automatically when engaged. Moving restarts the delay. Only ranged weapon skills spend ammunition. Penitent gains five Light spells and recovers MP on damaging ranged staff rounds."
+    "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Tank Souls gain Job Trait labels and improved HP. Valoredge defenses now scale with level. At level 10, Wight can use Shield Brace and recover HP from damaging Deathbolts. Use Life Funnel and Drain Essence for extra sustain."
   },
   "serverName": "SoulspireXI",
   "tagline": "Faerie Companions (Eos & Titania) • Job Specs • 4-Tier Weaponskill Talent Trees",
@@ -66,7 +66,7 @@
       "category": "dat",
       "sourcePath": "channels/testing/payload/dat-overlay/ROM/181/72.DAT",
       "targetPath": "ROM/181/72.DAT",
-      "sha256": "3b433788fdac0f372015de0c0c21f671273fab18eefc2a31e3a4340fa88beae1",
+      "sha256": "8a3109803723461f59fac12307b0c6d30af315fb2c6c57b03d6409a953cdb4ff",
       "size": 471104
     },
     {
@@ -80,7 +80,7 @@
       "category": "dat",
       "sourcePath": "channels/testing/payload/dat-overlay/ROM/181/74.DAT",
       "targetPath": "ROM/181/74.DAT",
-      "sha256": "93abf213c6d6a130ec87efd195ffd2ff33e555ddbab5db2ba8c1be1053fa7382",
+      "sha256": "e357aae845b9f2e8f308c570c7da10fbcb5900fe3b0f7f5de929b21d9d7b7ac9",
       "size": 1507392
     },
     {
@@ -9635,8 +9635,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/abilities.json",
       "targetPath": "vanacore/soulspire_core/cache/abilities.json",
-      "sha256": "078c687359483bf596c5a6573a3bfada0a775d19dd9d96b3a5c912aecfaef24f",
-      "size": 295522
+      "sha256": "66341d9428bc5e3cc2d372f0991725625617c02a861c4f9fd19621c51c05e92d",
+      "size": 296430
     },
     {
       "category": "addon",
@@ -9649,15 +9649,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/manifest.json",
       "targetPath": "vanacore/soulspire_core/cache/manifest.json",
-      "sha256": "3cdd972b5ecdf01018ba2b9293e523d75e9eb75a00ce0cbff3a26abcedd0684d",
+      "sha256": "07b7f8fe2b931e04cb884c13c3f5d1425140438f0ac2e93aef1633c1531c94b4",
       "size": 1976
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/souls.json",
       "targetPath": "vanacore/soulspire_core/cache/souls.json",
-      "sha256": "c52076be37c67e650773925d679a1cb4761fba1524b57c579db28a477498a86c",
-      "size": 127706
+      "sha256": "c36df0c9ab596c73dd2dea1bb1397aa41b2a0cfc23ed8d5d2225d7d10bda1cb8",
+      "size": 128066
     },
     {
       "category": "addon",
@@ -9887,15 +9887,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-companions.json",
       "targetPath": "vanacore/soulspire_core/data/soul-companions.json",
-      "sha256": "3b1e29f0086e582cdbceb87028bf78b853a77e0442d953bc5b719c070af52f23",
+      "sha256": "44231e9ca722637956d79b83477699b121782eb47b5c561c75592a78b49b7c16",
       "size": 37295
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-dynamic-spellbooks.json",
       "targetPath": "vanacore/soulspire_core/data/soul-dynamic-spellbooks.json",
-      "sha256": "9246ff44cf09f9413de6cd6e3d161ce83f09f445771639532238910060b411d1",
-      "size": 125458
+      "sha256": "bab83092be0db1d69c2622f1307b4f426c4b50f51bd79f2d82f97c27149a5788",
+      "size": 125512
     },
     {
       "category": "addon",
@@ -9915,15 +9915,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_actions.tsv",
       "targetPath": "vanacore/soulspire_core/data/soul_actions.tsv",
-      "sha256": "b47f1863c6d27932b20910bac28e0ed4df7dbedab7a18534a96824293f4d2061",
-      "size": 54512
+      "sha256": "6cb51b4f5eefef6435481c585aeb37c1fceda35107987b79b897cd2b13f11342",
+      "size": 56881
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/visibility.tsv",
       "targetPath": "vanacore/soulspire_core/data/visibility.tsv",
-      "sha256": "1a6b34ee88d2bd48c9fd402dbc9cb2960c03c1eea717e57292bce07b1f2a0c62",
-      "size": 16481
+      "sha256": "6a1f9e25829eed6738299ed0a8ba2e9b442e76733aa98462396a53bd6fe7995d",
+      "size": 17181
     },
     {
       "category": "addon",
@@ -13039,7 +13039,7 @@
       "packageSize": 96578319,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Hume female Spellfletcher carries an undrawn bow closer to the back while disengaged and keeps it in the left hand between attacks. Close VanaCore, sync Testing and restart."
+      "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Tank Souls gain Job Trait labels and improved HP. Valoredge defenses now scale with level. At level 10, Wight can use Shield Brace and recover HP from damaging Deathbolts. Use Life Funnel and Drain Essence for extra sustain."
     },
     "compat": {
       "profile": "compat",
@@ -13052,7 +13052,7 @@
       "packageSize": 96578319,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Hume female Spellfletcher carries an undrawn bow closer to the back while disengaged and keeps it in the left hand between attacks. Close VanaCore, sync Testing and restart."
+      "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Tank Souls gain Job Trait labels and improved HP. Valoredge defenses now scale with level. At level 10, Wight can use Shield Brace and recover HP from damaging Deathbolts. Use Life Funnel and Drain Essence for extra sustain."
     },
     "native": {
       "profile": "native",
@@ -13065,13 +13065,13 @@
       "packageSize": 96578319,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Hume female Spellfletcher carries an undrawn bow closer to the back while disengaged and keeps it in the left hand between attacks. Close VanaCore, sync Testing and restart.",
+      "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Tank Souls gain Job Trait labels and improved HP. Valoredge defenses now scale with level. At level 10, Wight can use Shield Brace and recover HP from damaging Deathbolts. Use Life Funnel and Drain Essence for extra sustain.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.92"
+    "manifestVersion": "2.2.3-testing.93"
   },
-  "version": "2.2.3-testing.92",
-  "notes": "Hume female Spellfletcher carries an undrawn bow closer to the back while disengaged and keeps it in the left hand between attacks. Close VanaCore, sync Testing and restart.",
+  "version": "2.2.3-testing.93",
+  "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Tank Souls gain Job Trait labels and improved HP. Valoredge defenses now scale with level. At level 10, Wight can use Shield Brace and recover HP from damaging Deathbolts. Use Life Funnel and Drain Essence for extra sustain.",
   "retailCompatibility": [
     {
       "schema": 1,

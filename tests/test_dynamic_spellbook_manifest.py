@@ -47,6 +47,20 @@ class DynamicSpellbookManifestTests(unittest.TestCase):
             self.assertTrue(s["name"])
             self.assertTrue(s["description"])
 
+    def test_testing_starter_wight_spellbook(self):
+        path = REPO_ROOT / "channels/testing/payload" / MANIFEST_PATH.relative_to(REPO_ROOT)
+        books = json.loads(path.read_text(encoding="utf-8"))["spellbooks"]
+        spells = next(b for b in books if b["canonicalKey"] == "necromancer")["spells"]
+        self.assertEqual(len(spells), 66)
+        by_name = {s["slug"]: s for s in spells}
+        for slug in ("life_funnel", "drain_essence", "shield_brace"):
+            spell = by_name[slug]
+            self.assertEqual(spell["unlockLevel"], 10)
+            for gate in ("visibilityConditions", "castConditions"):
+                self.assertIn({"minLevel": 10}, spell[gate]["all"])
+        self.assertIn({"petType": "wight"}, by_name["shield_brace"]["castConditions"]["all"])
+        self.assertEqual(by_name["shield_brace"]["recastTimeMs"], 20000)
+
     def test_necromancer_hud_has_reanimate_and_mp_and_zero_ashita(self):
         text = HUD_LAYOUT_PATH.read_text(encoding="utf-8")
         self.assertIn("REANIMATE READY", text)
