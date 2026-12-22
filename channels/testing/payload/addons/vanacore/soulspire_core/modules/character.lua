@@ -128,7 +128,7 @@ function Character:_ensure_cached_catalog_in_state(job_id)
 end
 
 function Character:has_modal()
-    return self.region == 'confirm_socket' and self.confirm_entry ~= nil
+    return self.guide ~= nil or (self.region == 'confirm_socket' and self.confirm_entry ~= nil)
 end
 
 function Character:refresh_player_context()
@@ -558,6 +558,7 @@ function Character:on_activate()
 end
 
 function Character:on_deactivate()
+    self.guide = nil
     self.region = 'crystals'
     self.confirm_entry = nil
 end
@@ -567,7 +568,11 @@ function Character:on_close()
 end
 
 function Character:on_action(action)
-    local entries, snap = self:get_entries()
+    if self.guide then
+        if not self.guide:action(action) then self.guide = nil end
+        return true
+    end
+    local entries, snap, _, job = self:get_entries()
     self.selected_idx = clamp(self.selected_idx, 1, math.max(1, #entries))
 
     if self:has_modal() then
@@ -611,6 +616,10 @@ function Character:on_action(action)
             self.confirm_btn = 1
         end
         return true
+    elseif action == 'details' then
+        local guide = require('modules.soul_guide')
+        self.guide = guide.open(entries[self.selected_idx].key, job, self.data_service)
+        return true
     elseif action == 'context' then
         self.sync_retries = 0
         self:sync(not self:_cache_ready())
@@ -630,6 +639,7 @@ local function resolve_lbl(label_fn, action, dev, fallback)
 end
 
 function Character:get_hints(label_fn)
+    if self.guide then return 'Up/Down  Select Soul     Left/Right  Turn page     Confirm  Reference     Cancel  Back' end
     local nav = resolve_lbl(label_fn, 'nav', 'gamepad', 'D-Pad')
     local ok  = resolve_lbl(label_fn, 'confirm', 'gamepad', 'A')
     local bak = resolve_lbl(label_fn, 'cancel', 'gamepad', 'B')
@@ -639,11 +649,16 @@ function Character:get_hints(label_fn)
     if self:has_modal() then
         return string.format('[%s] Confirm/Cancel   [%s] Socket Soul Crystal   [%s] Cancel', nav, ok, bak)
     end
-    return string.format('[%s/Stick] Browse Souls   [%s] Socket Soul Crystal   [%s] Refresh Sync   [%s] Switch Module   [%s] Help   [%s] Close',
+    return string.format('[%s/Stick] Browse Souls   [%s] Socket Soul Crystal   [%s] Refresh Sync   [%s] Switch Module   [%s] Guides   [%s] Close',
         nav, ok, ctx, mod, hlp, bak)
 end
 
 function Character:get_prompt_pills(last_device, label_fn)
+    if self.guide then
+        return { { 'Up/Down', 'Select Soul' }, { 'Left/Right', 'Turn Page' },
+            { resolve_lbl(label_fn, 'confirm', last_device, 'Enter'), self.guide.reference and 'Guide' or 'Reference' },
+            { resolve_lbl(label_fn, 'cancel', last_device, 'Esc'), 'Back' } }
+    end
     if self:has_modal() then
         return {
             { resolve_lbl(label_fn, 'nav',     last_device, 'D-Pad'), 'Choose' },
@@ -656,6 +671,7 @@ function Character:get_prompt_pills(last_device, label_fn)
             { 'Arrows', 'Browse Souls' },
             { 'Enter',  'Socket Soul' },
             { 'X',      'Sync Collection' },
+            { 'Y',      'Guides' },
             { 'Q/E',    'Switch Module' },
             { 'Esc',    'Close' },
         }
@@ -664,6 +680,7 @@ function Character:get_prompt_pills(last_device, label_fn)
         { resolve_lbl(label_fn, 'nav',     last_device, 'D-Pad'), 'Browse Souls' },
         { resolve_lbl(label_fn, 'confirm', last_device, 'A'),     'Socket Soul' },
         { resolve_lbl(label_fn, 'context', last_device, 'X'),     'Sync Collection' },
+        { resolve_lbl(label_fn, 'details', last_device, 'Y'),     'Guides' },
         { resolve_lbl(label_fn, 'modules', last_device, 'LB/RB'), 'Modules' },
         { resolve_lbl(label_fn, 'cancel',  last_device, 'B'),     'Close' },
     }
@@ -682,6 +699,10 @@ function Character:draw(imgui, dl, F, L, x, y, w, h, ctx)
     self:tick(self.clock())
 
     local s   = L.uiScale or 1.0
+    if self.guide then
+        if self.guide:draw(imgui, dl, F, x, y, w, h, s) then self.guide = nil end
+        return
+    end
     local gap = L.gap or math.floor(10 * s)
     local pad = math.floor(16 * s)
     local entries, snap, activeBranch, jobKey = self:get_entries()
@@ -749,11 +770,12 @@ function Character:draw(imgui, dl, F, L, x, y, w, h, ctx)
         self.sync_retries = 0
         self:sync(not self:_cache_ready())
     end
-    if L.mode ~= 'focused' then
-        F.drawShadowText(imgui, dl, x + w - pad - syncBtnW - 18 * s, y + 14 * s,
-            'SOULS AWAKENED', F.u32.soul_gold, 0.76 * s, 'r')
-        F.drawShadowText(imgui, dl, x + w - pad - syncBtnW - 18 * s, y + 36 * s,
-            string.format('%d / %d', ownedCount, totalSouls), F.u32.white, 1.24 * s, 'r')
+    if not self:has_modal() and F.drawActionButton(imgui, dl, '##ch_guides',
+        x + w - pad - syncBtnW * 2 - gap, y + math.floor((bannerH - syncBtnH) * 0.5),
+        syncBtnW, syncBtnH, 'GUIDES [' .. resolve_lbl(lbl_fn, 'details', last_dev, 'Y') .. ']', 'gold',
+        { fontScale = 0.78 * s }) then
+        self:on_action('details')
+        return
     end
 
     local bodyY  = y + bannerH + gap
@@ -885,7 +907,7 @@ function Character:draw(imgui, dl, F, L, x, y, w, h, ctx)
         listFocused and '> SOUL CRYSTALS' or 'SOUL CRYSTALS',
         listFocused and F.u32.aether_cyan or F.u32.soul_gold_bright, 1.06 * s, 'l')
     F.drawShadowText(imgui, dl, midPanelX + midW - pad, bodyY + 15 * s,
-        string.format('%s  |  %d PATHS', jobKey, #entries), F.u32.text_secondary, 0.82 * s, 'r')
+        string.format('%s  |  %d/%d OWNED', jobKey, ownedCount, totalSouls), F.u32.text_secondary, 0.82 * s, 'r')
     F.drawDivider(dl, midPanelX + pad, bodyY + 38 * s, midW - pad * 2, listFocused and F.u32.aether_cyan or F.u32.soul_gold_dim)
 
     local rowW = midW - pad * 2

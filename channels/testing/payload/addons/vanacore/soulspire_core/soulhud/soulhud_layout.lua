@@ -552,17 +552,21 @@ BESPOKE.crimsonduelist = function(kv)
     local fencer    = num(kv, 'fencer') > 0
     local flowRem   = num(kv, 'flow_rem')
     local flecheRem = num(kv, 'fleche_rem')
-    local right     = flowRem > 0 and 'FLOW!' or (fencer and ('HEX -' .. (hexes * 5) .. '%') or '1H SWORD')
+    local right     = fencer and ('HEX -' .. (hexes * 5) .. '%') or '1H SWORD'
     local bar
     if flowRem > 0 then
         bar = timerBar('flow', 'Crimson Flow', flowRem, 'Idle', 6)
     elseif flecheRem > 0 then
         bar = timerBar('fleche', 'Crimson Fleche', flecheRem, 'Idle', 6)
+    elseif num(kv, 'rose') > 0 then
+        bar = { key = 'rose', label = 'Roseguard', cur = num(kv, 'rose'), fmt = 'num', idle = 'Idle' }
+    elseif num(kv, 'ward') > 0 then
+        bar = { key = 'ward', label = 'Thorn Ward', cur = num(kv, 'ward'), fmt = 'num', idle = 'Idle' }
     else
         bar = { key = 'skin', label = 'Stoneskin', cur = num(kv, 'stoneskin'), fmt = 'num', idle = 'Idle' }
     end
     return {
-        pips = pips('Hexes', hexes, 5, 'crimson', flowRem > 0 or hexes >= 5, right),
+        pips = pips('Thorns', num(kv, 'thorns'), 5, 'crimson', num(kv, 'thorns') >= 5, right),
         bar  = bar,
     }
 end

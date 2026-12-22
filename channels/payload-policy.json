@@ -1039,6 +1039,18 @@
       "category": "spartan_combat",
       "promoteToBaseOnStableRelease": false,
       "reason": "Hume female Spartan equipped combat animation and weapon skill support on Testing."
+    },
+    "addons/vanacore/soulspire_core/data/soul_guides.lua": {
+      "kind": "testing_only",
+      "category": "soul_guides",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Offer all 66 Soul guides inside Soul Sanctum."
+    },
+    "addons/vanacore/soulspire_core/modules/soul_guide.lua": {
+      "kind": "testing_only",
+      "category": "soul_guides",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Offer all 66 Soul guides inside Soul Sanctum."
     }
   }
 }
