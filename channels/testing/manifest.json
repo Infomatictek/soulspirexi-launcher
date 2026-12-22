@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.94",
+  "manifestVersion": "2.2.3-testing.95",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
-    "version": "main-intercessor-0143",
+    "version": "main-intercessor-0144",
     "branch": "main",
-    "commit": "54dafe0b192437bb39db411d4236f2b59e52a20e",
+    "commit": "2ef314a135425548926f6e2120d82d2f2af3e96a",
     "crystalJobsHooks": 27,
-    "notes": "Intercessor requires the paired Divine Sight server. Use self-only support abilities with a polearm. Close VanaCore before syncing Testing."
+    "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Divine Sight shows party ailments. Use Absolve to draw Sins and bless allies without changing targets. Choose one Covenant and share MP. Open Soul Sanctum > Guides for Intercessor help."
   },
   "serverName": "SoulspireXI",
   "tagline": "Faerie Companions (Eos & Titania) • Job Specs • 4-Tier Weaponskill Talent Trees",
@@ -80,7 +80,7 @@
       "category": "dat",
       "sourcePath": "channels/testing/payload/dat-overlay/ROM/181/74.DAT",
       "targetPath": "ROM/181/74.DAT",
-      "sha256": "e357aae845b9f2e8f308c570c7da10fbcb5900fe3b0f7f5de929b21d9d7b7ac9",
+      "sha256": "a5041b65cbb11bc118da013faed30ebe001951b042eca48b2e6e001fa2451cfb",
       "size": 1507392
     },
     {
@@ -9635,8 +9635,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/abilities.json",
       "targetPath": "vanacore/soulspire_core/cache/abilities.json",
-      "sha256": "c3aea7bb6f36bee0886d274b56565a05e93852f515d0eec6576583c9d4dd7769",
-      "size": 281053
+      "sha256": "05ac2348d4deaed02c50233c812e2a3018661ff086b7541b09e6cec70c86bacf",
+      "size": 281073
     },
     {
       "category": "addon",
@@ -9649,15 +9649,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/manifest.json",
       "targetPath": "vanacore/soulspire_core/cache/manifest.json",
-      "sha256": "4507e2bb65be45543854249bfd41146393fc1137c077395753eed344bfaaf63d",
+      "sha256": "2d4c16194627702459aa970326eb38b55593ac193c603e16cdfe507d255b9cc0",
       "size": 1976
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/souls.json",
       "targetPath": "vanacore/soulspire_core/cache/souls.json",
-      "sha256": "8c3931d9d2240854f3d8200e6258df47cc83fc88029b73a53c53b502b79ff87c",
-      "size": 127615
+      "sha256": "607c90e4d1fd6737eb18bba1499f77230ed7cff8c7891fbedb84beed40346283",
+      "size": 128059
     },
     {
       "category": "addon",
@@ -9878,6 +9878,13 @@
     },
     {
       "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_guides.lua",
+      "targetPath": "vanacore/soulspire_core/data/soul_guides.lua",
+      "sha256": "4daf597b2ffc7f6a029f14d29bc80ca85c1d0aaddd0ec6310696f626d41ee6fd",
+      "size": 398713
+    },
+    {
+      "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/data/presentation.cfg",
       "targetPath": "vanacore/soulspire_core/data/presentation.cfg",
       "sha256": "b5db200ff0b2c49dafbb0acd89fb0eb9464a68b82c9dbe5d64cf99e7cd3fcbef",
@@ -9887,15 +9894,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-companions.json",
       "targetPath": "vanacore/soulspire_core/data/soul-companions.json",
-      "sha256": "44231e9ca722637956d79b83477699b121782eb47b5c561c75592a78b49b7c16",
+      "sha256": "abf1fbdc2df7d430fb7bf8f9c5a7d4876a517edda422a81037032e56187eeddc",
       "size": 37295
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-dynamic-spellbooks.json",
       "targetPath": "vanacore/soulspire_core/data/soul-dynamic-spellbooks.json",
-      "sha256": "bab83092be0db1d69c2622f1307b4f426c4b50f51bd79f2d82f97c27149a5788",
-      "size": 125512
+      "sha256": "4193c98d8b9f9a43361c1932800d36f05c3d08a46e55659dc96beb08e60ba2bb",
+      "size": 148088
     },
     {
       "category": "addon",
@@ -9915,8 +9922,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_actions.tsv",
       "targetPath": "vanacore/soulspire_core/data/soul_actions.tsv",
-      "sha256": "8360b788ecf334a63d90ac483a8174fa81967cdbb533d4fb4f089e6d2f6f5f5b",
-      "size": 51696
+      "sha256": "e1fbb34208b1bcc4ea58b8154db587b8637427797fa06b8ec28baadd76f91282",
+      "size": 51759
     },
     {
       "category": "addon",
@@ -9924,6 +9931,13 @@
       "targetPath": "vanacore/soulspire_core/data/visibility.tsv",
       "sha256": "5ac2b39f6ad7639cf785818ec71e7c7ddd94caaa5207f5fae936ac5d3fac9e3b",
       "size": 16834
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/modules/soul_guide.lua",
+      "targetPath": "vanacore/soulspire_core/modules/soul_guide.lua",
+      "sha256": "8234799a8925d6c9bc5fb2a31ed7a1263cc6421d86d088557b2473f34b3f4264",
+      "size": 6632
     },
     {
       "category": "addon",
@@ -9936,8 +9950,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/modules/character.lua",
       "targetPath": "vanacore/soulspire_core/modules/character.lua",
-      "sha256": "fc424d0bcd07a0c43aa1eebf4ca0ad28c4ce3bb60dddefa4ce3eda6b3eced9ae",
-      "size": 52785
+      "sha256": "0e5b38258cf476b89edff92b4ba2a3e855cfa6279be9983e104f59139ce5d088",
+      "size": 53852
     },
     {
       "category": "addon",
@@ -10020,8 +10034,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/soulhud_layout.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_layout.lua",
-      "sha256": "5a884543bccbd6df7b429dc2d5b764554a584ab3399a24dbb191633fa2871372",
-      "size": 62706
+      "sha256": "c65a432765e3177c510a7c45c13d857c0e920da40a56bb730594a22406c9291a",
+      "size": 62966
     },
     {
       "category": "addon",
@@ -10062,8 +10076,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/soulhud_tips.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_tips.lua",
-      "sha256": "3411dff71ff7609f6c008dc44a07449c8ece1bbe635e839e0a38da76573cc6fc",
-      "size": 99221
+      "sha256": "b4685cd02860c6136812971081bef9351273def05ce499678a1c4fd47d31deae",
+      "size": 99419
     },
     {
       "category": "addon",
@@ -13031,54 +13045,54 @@
     "baseline": {
       "profile": "baseline",
       "version": "0.9.57",
-      "tag": "v0.9.57-soulspire-native.53",
-      "commitSha": "4349297b40390a938079bd6cb873896f05c805f2",
+      "tag": "v0.9.57-soulspire-native.54",
+      "commitSha": "98e3de99f777f929b2a678d2b2d7e9ec3619c4e6",
       "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.53/soulspirexi-client-experimental-0.9.57-4349297b40-win32.zip",
-      "packageSha256": "7dbeaf598df8811c2ba8a93ef6fd5ccdd49dfee5981cfed84f7221e5719bbe4e",
-      "packageSize": 96578319,
+      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.54/soulspirexi-client-experimental-0.9.57-98e3de99f7-win32.zip",
+      "packageSha256": "c7c172fcaf1befb00f6e6fc973b17ce6d5d386f3b70a7c42688b60c5a5fa37a9",
+      "packageSize": 96579758,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Intercessor now shows party ailments in Divine Sight. Use Absolve to take Sins, keep one Covenant active and share MP without changing targets."
+      "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Divine Sight shows party ailments. Use Absolve to draw Sins and bless allies without changing targets. Choose one Covenant and share MP. Open Soul Sanctum > Guides for Intercessor help."
     },
     "compat": {
       "profile": "compat",
       "version": "0.9.57",
-      "tag": "v0.9.57-soulspire-native.53",
-      "commitSha": "4349297b40390a938079bd6cb873896f05c805f2",
+      "tag": "v0.9.57-soulspire-native.54",
+      "commitSha": "98e3de99f777f929b2a678d2b2d7e9ec3619c4e6",
       "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.53/soulspirexi-client-experimental-0.9.57-4349297b40-win32.zip",
-      "packageSha256": "7dbeaf598df8811c2ba8a93ef6fd5ccdd49dfee5981cfed84f7221e5719bbe4e",
-      "packageSize": 96578319,
+      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.54/soulspirexi-client-experimental-0.9.57-98e3de99f7-win32.zip",
+      "packageSha256": "c7c172fcaf1befb00f6e6fc973b17ce6d5d386f3b70a7c42688b60c5a5fa37a9",
+      "packageSize": 96579758,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Intercessor now shows party ailments in Divine Sight. Use Absolve to take Sins, keep one Covenant active and share MP without changing targets."
+      "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Divine Sight shows party ailments. Use Absolve to draw Sins and bless allies without changing targets. Choose one Covenant and share MP. Open Soul Sanctum > Guides for Intercessor help."
     },
     "native": {
       "profile": "native",
       "version": "0.9.57",
-      "tag": "v0.9.57-soulspire-native.53",
-      "commitSha": "4349297b40390a938079bd6cb873896f05c805f2",
+      "tag": "v0.9.57-soulspire-native.54",
+      "commitSha": "98e3de99f777f929b2a678d2b2d7e9ec3619c4e6",
       "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.53/soulspirexi-client-experimental-0.9.57-4349297b40-win32.zip",
-      "packageSha256": "7dbeaf598df8811c2ba8a93ef6fd5ccdd49dfee5981cfed84f7221e5719bbe4e",
-      "packageSize": 96578319,
+      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.54/soulspirexi-client-experimental-0.9.57-98e3de99f7-win32.zip",
+      "packageSha256": "c7c172fcaf1befb00f6e6fc973b17ce6d5d386f3b70a7c42688b60c5a5fa37a9",
+      "packageSize": 96579758,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Intercessor now shows party ailments in Divine Sight. Use Absolve to take Sins, keep one Covenant active and share MP without changing targets.",
+      "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Divine Sight shows party ailments. Use Absolve to draw Sins and bless allies without changing targets. Choose one Covenant and share MP. Open Soul Sanctum > Guides for Intercessor help.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.94"
+    "manifestVersion": "2.2.3-testing.95"
   },
-  "version": "2.2.3-testing.94",
-  "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Intercessor now shows party ailments in Divine Sight. Use Absolve to take Sins, keep one Covenant active and share MP without changing targets.",
+  "version": "2.2.3-testing.95",
+  "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Divine Sight shows party ailments. Use Absolve to draw Sins and bless allies without changing targets. Choose one Covenant and share MP. Open Soul Sanctum > Guides for Intercessor help.",
   "retailCompatibility": [
     {
       "schema": 1,
       "region": "US",
       "version": "30261204_0",
       "adapter": "dec26",
-      "packageSha256": "7dbeaf598df8811c2ba8a93ef6fd5ccdd49dfee5981cfed84f7221e5719bbe4e",
+      "packageSha256": "c7c172fcaf1befb00f6e6fc973b17ce6d5d386f3b70a7c42688b60c5a5fa37a9",
       "registryHash": "6e1f5eb511fb2643",
       "identityHash": "6e1f5eb511fb2643",
       "sha256": "B450DD1FE70208AF15B3FFB4E39B1F30F5FCCEB44229647CC4A3EE45A9A9758C",
@@ -13139,7 +13153,7 @@
       "region": "EU",
       "version": "30261204_0",
       "adapter": "dec26",
-      "packageSha256": "7dbeaf598df8811c2ba8a93ef6fd5ccdd49dfee5981cfed84f7221e5719bbe4e",
+      "packageSha256": "c7c172fcaf1befb00f6e6fc973b17ce6d5d386f3b70a7c42688b60c5a5fa37a9",
       "registryHash": "6e1f5eb511fb2643",
       "identityHash": "6e1f5eb511fb2643",
       "sha256": "B450DD1FE70208AF15B3FFB4E39B1F30F5FCCEB44229647CC4A3EE45A9A9758C",
@@ -13200,7 +13214,7 @@
       "region": "JP",
       "version": "30261204_0",
       "adapter": "dec26",
-      "packageSha256": "7dbeaf598df8811c2ba8a93ef6fd5ccdd49dfee5981cfed84f7221e5719bbe4e",
+      "packageSha256": "c7c172fcaf1befb00f6e6fc973b17ce6d5d386f3b70a7c42688b60c5a5fa37a9",
       "registryHash": "6e1f5eb511fb2643",
       "identityHash": "6e1f5eb511fb2643",
       "sha256": "B450DD1FE70208AF15B3FFB4E39B1F30F5FCCEB44229647CC4A3EE45A9A9758C",

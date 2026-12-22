@@ -8,42 +8,42 @@
   "baseline": {
     "profile": "baseline",
     "version": "0.9.57",
-    "tag": "v0.9.57-soulspire-native.53",
-    "commitSha": "4349297b40390a938079bd6cb873896f05c805f2",
+    "tag": "v0.9.57-soulspire-native.54",
+    "commitSha": "98e3de99f777f929b2a678d2b2d7e9ec3619c4e6",
     "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.53/soulspirexi-client-experimental-0.9.57-4349297b40-win32.zip",
-    "packageSha256": "7dbeaf598df8811c2ba8a93ef6fd5ccdd49dfee5981cfed84f7221e5719bbe4e",
-    "packageSize": 96578319,
+    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.54/soulspirexi-client-experimental-0.9.57-98e3de99f7-win32.zip",
+    "packageSha256": "c7c172fcaf1befb00f6e6fc973b17ce6d5d386f3b70a7c42688b60c5a5fa37a9",
+    "packageSize": 96579758,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Intercessor now shows party ailments in Divine Sight. Use Absolve to take Sins, keep one Covenant active and share MP without changing targets."
+    "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Divine Sight shows party ailments. Use Absolve to draw Sins and bless allies without changing targets. Choose one Covenant and share MP. Open Soul Sanctum > Guides for Intercessor help."
   },
   "compat": {
     "profile": "compat",
     "version": "0.9.57",
-    "tag": "v0.9.57-soulspire-native.53",
-    "commitSha": "4349297b40390a938079bd6cb873896f05c805f2",
+    "tag": "v0.9.57-soulspire-native.54",
+    "commitSha": "98e3de99f777f929b2a678d2b2d7e9ec3619c4e6",
     "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.53/soulspirexi-client-experimental-0.9.57-4349297b40-win32.zip",
-    "packageSha256": "7dbeaf598df8811c2ba8a93ef6fd5ccdd49dfee5981cfed84f7221e5719bbe4e",
-    "packageSize": 96578319,
+    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.54/soulspirexi-client-experimental-0.9.57-98e3de99f7-win32.zip",
+    "packageSha256": "c7c172fcaf1befb00f6e6fc973b17ce6d5d386f3b70a7c42688b60c5a5fa37a9",
+    "packageSize": 96579758,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Intercessor now shows party ailments in Divine Sight. Use Absolve to take Sins, keep one Covenant active and share MP without changing targets."
+    "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Divine Sight shows party ailments. Use Absolve to draw Sins and bless allies without changing targets. Choose one Covenant and share MP. Open Soul Sanctum > Guides for Intercessor help."
   },
   "native": {
     "profile": "native",
     "version": "0.9.57",
-    "tag": "v0.9.57-soulspire-native.53",
-    "commitSha": "4349297b40390a938079bd6cb873896f05c805f2",
+    "tag": "v0.9.57-soulspire-native.54",
+    "commitSha": "98e3de99f777f929b2a678d2b2d7e9ec3619c4e6",
     "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.53/soulspirexi-client-experimental-0.9.57-4349297b40-win32.zip",
-    "packageSha256": "7dbeaf598df8811c2ba8a93ef6fd5ccdd49dfee5981cfed84f7221e5719bbe4e",
-    "packageSize": 96578319,
+    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.54/soulspirexi-client-experimental-0.9.57-98e3de99f7-win32.zip",
+    "packageSha256": "c7c172fcaf1befb00f6e6fc973b17ce6d5d386f3b70a7c42688b60c5a5fa37a9",
+    "packageSize": 96579758,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Intercessor now shows party ailments in Divine Sight. Use Absolve to take Sins, keep one Covenant active and share MP without changing targets.",
+    "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Divine Sight shows party ailments. Use Absolve to draw Sins and bless allies without changing targets. Choose one Covenant and share MP. Open Soul Sanctum > Guides for Intercessor help.",
     "independentFlintlockModels": true
   },
-  "manifestVersion": "2.2.3-testing.94"
+  "manifestVersion": "2.2.3-testing.95"
 }
