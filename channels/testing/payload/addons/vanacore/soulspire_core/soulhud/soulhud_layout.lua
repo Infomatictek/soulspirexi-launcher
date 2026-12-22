@@ -223,15 +223,67 @@ BESPOKE.zealot = function(kv)
     }
 end
 
+-- Same priority and bit order as the server's Divine Sight snapshot.
+local ailments = {
+    {'Silence',7}, {'Paralysis',6}, {'Plague',3}, {'Disease',3}, {'Slow',4},
+    {'Addle',7}, {'Blind',6}, {'Defense Down',2}, {'VIT Down',2}, {'Poison',5},
+    {'Bio',5}, {'Attack Down',1}, {'STR Down',1}, {'Magic Atk Down',7}, {'Weight',4},
+}
+local otherEffects = {'Doom','Petrification','Curse','Curse II','Bind','Sleep','Sleep II','Magic Def Down'}
+local sins = {'Wrath','Pride','Greed','Envy','Gluttony','Sloth','Lust'}
+local blessings = {'Attack Up','Defense Up','Refresh','Haste','Regen','Accuracy Up','Fast Cast'}
+local costs = {'Attack down','Defense down','Refresh down','Slower attacks','HP drain','Accuracy down','MP cost up'}
+local covenants = {'Might','Protection','Wisdom','Life'}
+
 BESPOKE.valkyrie = function(kv)
-    local links, slots = num(kv, 'links'), num(kv, 'slots')
-    local sins, limit = num(kv, 'sins'), num(kv, 'families')
-    if slots == 0 or limit == 0 then return {} end
-    local status = num(kv, 'polearm') == 0 and 'EQUIP POLEARM'
-        or string.format('PLEDGES %d/%d', links, slots)
+    local count, limit = num(kv,'sins'), num(kv,'families')
+    if limit == 0 then return {} end
+    local ready = num(kv,'polearm') == 1
+    local lines = {}
+    local function line(text, tone, detail)
+        lines[#lines+1] = { text=text, tone=tone, detail=detail }
+    end
+    local hp, mp, tp = str(kv,'bank'):match('^(%d+),(%d+),(%d+)$')
+    if hp then line(('Reserves  HP %s%% MP %s%% TP %s%%'):format(hp,mp,tp)) end
+    local carried = {}
+    for k in str(kv,'queue'):gmatch('[1-7]') do
+        local id = tonumber(k)
+        carried[#carried+1] = sins[id] .. ' - ' .. costs[id]
+    end
+    if #carried > 0 then
+        line('Oldest: ' .. carried[1], 'warn', table.concat(carried,'\n'))
+    end
+    local draw = num(kv,'draw')
+    local hint = not ready and 'Equip polearm' or count >= limit and 'Release a Sin'
+        or draw > 0 and ('Absolve draws ' .. draw) or 'Nothing in reach'
+    line('Divine Sight     ' .. hint, draw > 0 and 'active' or 'dim')
+    for name, bits, pick in str(kv,'sight'):gmatch('([%w_%-]+):(%x%x%x%x%x%x)(%x)') do
+        local mask, selected = tonumber(bits,16), tonumber(pick,16)
+        local all, details = {}, {}
+        for i, a in ipairs(ailments) do
+            if math.floor(mask / 2^(i-1)) % 2 == 1 then
+                all[#all+1] = a[1]
+                details[#details+1] = a[1] .. ' -> ' .. blessings[a[2]] .. ' / ' .. sins[a[2]]
+            end
+        end
+        local eligible = #all > 0
+        for i, effect in ipairs(otherEffects) do
+            if math.floor(mask / 2^(14+i)) % 2 == 1 then
+                all[#all+1] = effect
+                details[#details+1] = effect .. ' (cannot absorb)'
+            end
+        end
+        local extra = #all > 1 and (' +' .. (#all-1)) or ''
+        local suffix = not eligible and ' (ineligible)' or mask >= 8388608 and ' (far)' or not ready and '' or selected == 0 and ' (no room)' or ''
+        local a = ailments[selected]
+        line((a and '> ' or '') .. name .. '   ' .. (a and a[1] or all[1] or '') .. extra .. suffix,
+            a and 'active' or 'dim', table.concat(details,'\n'))
+        if a then line('    Ally: ' .. blessings[a[2]] .. '   You: ' .. sins[a[2]]) end
+    end
     return {
-        pips = pips('Covenants', links, slots, 'azure', links == slots, status),
-        bar = { key = 'sins', label = 'Sins', cur = sins, max = limit, fmt = 'frac', notches = limit },
+        pips = badge('Covenant', ready and (covenants[num(kv,'cov')] or 'None') or 'EQUIP POLEARM', false),
+        bar = { key='sins', label='Sins', cur=count, max=limit, fmt='frac', notches=limit, warn=count>=limit },
+        sight = lines,
     }
 end
 

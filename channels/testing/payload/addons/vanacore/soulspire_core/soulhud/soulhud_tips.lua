@@ -94,7 +94,7 @@ local SOULS = {
     chiweaver      = { w = 'Bare fists only', p = "Fight barehanded at range and heal allies around you." },
     blackbelt      = { w = 'Hand-to-Hand', p = "Use fists or hand-to-hand weapons to set up Third Step." },
     bishop         = { w = 'Club and shield', p = 'Use Afflatus Solace for ranged attacks or Afflatus Misery for melee. Switch outside enmity on a shared ten-minute timer.', scale = 'Healing Magic skill, MND and Cure Potency strengthen your wards and automatic Light attacks.' },
-    valkyrie       = { w = 'Polearm', p = 'Open Divine Covenant in Job Abilities to pledge an attribute. Spend HP or MP to restore party MP. Absolve takes an ailment as a Sin.', scale = 'Gain up to four Covenants and five Sin slots as you level. Spear techniques use TP.' },
+    valkyrie       = { w = 'Polearm', p = 'Choose a Covenant and keep fighting. Press Absolve to draw ailments and bless nearby allies.', scale = 'Use Blood Offering or Soul Transfer to restore party MP. Purification releases the oldest Sin.' },
     necromancer    = { w = 'Scythe', p = 'Raise a single tank or lead a group of undead against one enemy. Give orders through the Magic menu.' },
     crimsonduelist = { w = '1H Sword, empty off-hand', p = 'Gain 2 MP every 3s while engaged and 4% max MP per parry (minimum 2). Start with Briar Mantle and Hex Volley.' },
     templar        = { w = 'Club + Shield', p = 'Holy frontliner healer. Single-target Cures splash to the whole party as heal-over-time, and melee hits pulse extra healing.' },
@@ -219,16 +219,14 @@ E.chiweaver = {
 
 E.valkyrie = {
     pips = {
-        core = 'Choose Divine Covenant, Establish, an attribute and an intensity. Review the cost before you confirm on a party member.',
-        scale = 'Pledges start at 10% and rise in 10-point steps. An ally gains 80% of the cost before bonuses.',
-        live = function(c) return ('%d of %d Covenants active.'):format(num(c.kv, 'links'), num(c.kv, 'slots')) end,
-        nxt = function(c) return num(c.kv, 'polearm') == 0 and 'Equip a polearm.' or 'Stay within 20 yalms to maintain the pledge.' end,
+        core = 'Pick one Covenant for nearby allies. Use it again to end it. Life spends HP for MP.',
+        scale = 'Stay within 16 yalms. Excess party HP, MP and TP fill your reserves automatically.',
     },
     bar = {
-        core = 'Absolve takes one ailment from an ally. Each distinct Sin gives a benefit and a burden.',
-        scale = 'Carry three families at level 10, four at 40 and five at 70.',
+        core = 'Only your actions take Sins. Absolve draws one ailment per marked ally. Mass Absolution can take several.',
+        scale = 'Carry 3 Sins at level 10, 5 at 40 and 7 at 70. Duplicates share a penalty. Hover a name to see every ailment and blessing.',
         live = function(c) return ('%d of %d Sin slots used.'):format(num(c.kv, 'sins'), num(c.kv, 'families')) end,
-        nxt = function(c) return num(c.kv, 'sins') > 0 and 'Use Purification to remove a chosen Sin.' or 'Self-Punishment takes a half-strength Sin.' end,
+        nxt = function(c) return 'Purification releases the oldest Sin for HP and MP. Hover the oldest Sin to see the queue.' end,
     },
 }
 

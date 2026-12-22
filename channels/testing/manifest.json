@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.94",
+  "manifestVersion": "2.2.3-testing.95",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
-    "version": "main-thornveil-tank",
+    "version": "main-intercessor-0144",
     "branch": "main",
-    "commit": "d9ce7924d27a8c20ba9aa00adaee46f0fa688abf",
+    "commit": "2ef314a135425548926f6e2120d82d2f2af3e96a",
     "crystalJobsHooks": 27,
-    "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Thornveil now tanks with 14 Thorn spells, personal barriers and enmity instead of cures. Equip a sword with an empty off hand. Open Soul Sanctum and select Guides to browse all 66 Souls."
+    "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Divine Sight shows party ailments. Use Absolve to draw Sins and bless allies without changing targets. Choose one Covenant and share MP. Open Soul Sanctum > Guides for Intercessor help."
   },
   "serverName": "SoulspireXI",
   "tagline": "Faerie Companions (Eos & Titania) • Job Specs • 4-Tier Weaponskill Talent Trees",
@@ -9635,8 +9635,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/abilities.json",
       "targetPath": "vanacore/soulspire_core/cache/abilities.json",
-      "sha256": "aa365c3a758c876b0074d1023ed58331fcf5dceffafc91d90ef69f56152e2ee4",
-      "size": 296450
+      "sha256": "05ac2348d4deaed02c50233c812e2a3018661ff086b7541b09e6cec70c86bacf",
+      "size": 281073
     },
     {
       "category": "addon",
@@ -9649,15 +9649,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/manifest.json",
       "targetPath": "vanacore/soulspire_core/cache/manifest.json",
-      "sha256": "cce3dc5c196037ea63a0a2dab51ebf9bf60c9b388f9abba550669158917aa7b5",
+      "sha256": "2d4c16194627702459aa970326eb38b55593ac193c603e16cdfe507d255b9cc0",
       "size": 1976
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/souls.json",
       "targetPath": "vanacore/soulspire_core/cache/souls.json",
-      "sha256": "a4c5eb6a765efd62b7beb0c00b77ff93642f7055c9a2f5796d0c465e8cec0c6c",
-      "size": 128510
+      "sha256": "607c90e4d1fd6737eb18bba1499f77230ed7cff8c7891fbedb84beed40346283",
+      "size": 128059
     },
     {
       "category": "addon",
@@ -9684,8 +9684,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/actions.lua",
       "targetPath": "vanacore/soulspire_core/core/actions.lua",
-      "sha256": "1fdbf55eabe20a228d01d6833c8fe547c1f04b379df3aa3c771a03241921fa5b",
-      "size": 11690
+      "sha256": "0237c7d166d714e0ee3f08bbc021ef19697b2372ad332b57a272eb88b1b6b92c",
+      "size": 11634
     },
     {
       "category": "addon",
@@ -9880,8 +9880,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_guides.lua",
       "targetPath": "vanacore/soulspire_core/data/soul_guides.lua",
-      "sha256": "365544eff226fc328b2fef9e27c55e8f462c722e4654a56fd88465ceb7bb3dd0",
-      "size": 397966
+      "sha256": "40f2a90d262e620ddeba80ae5f280b14b564073c3b21d3bd5970311d2c2a5da7",
+      "size": 399080
     },
     {
       "category": "addon",
@@ -9922,15 +9922,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_actions.tsv",
       "targetPath": "vanacore/soulspire_core/data/soul_actions.tsv",
-      "sha256": "9f6e619f6554a8ad27942738effab4842884fccf467a0f63fd3f443f6936cbee",
-      "size": 56944
+      "sha256": "9af52d27c819b176352418f5bd8a86ea42d1c744f0ec7cea647f4c4d9e933c37",
+      "size": 51759
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/visibility.tsv",
       "targetPath": "vanacore/soulspire_core/data/visibility.tsv",
-      "sha256": "6a1f9e25829eed6738299ed0a8ba2e9b442e76733aa98462396a53bd6fe7995d",
-      "size": 17181
+      "sha256": "0b97ab74dfdc9f0c0dc54710d017f9df370b2ad4baf3022e71262ae430562840",
+      "size": 16834
     },
     {
       "category": "addon",
@@ -10025,17 +10025,17 @@
     },
     {
       "category": "addon",
-      "sourcePath": "addons/vanacore/soulspire_core/soulhud/soulhud_gauge.lua",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/soulhud_gauge.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_gauge.lua",
-      "sha256": "cea407ac970e129526df6d495ea2199f3a47e42dfa2e6f86bcc4fa23c96cd785",
-      "size": 34758
+      "sha256": "8f0836868241713ecd003d4c58e72d357b8af837ad552de4da32840ba19bbd07",
+      "size": 35749
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/soulhud_layout.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_layout.lua",
-      "sha256": "3e0701698a7229cdb2bedf8c69fee86dbdebb2e99a07ca738ca1be63aa4bbdc6",
-      "size": 60226
+      "sha256": "c65a432765e3177c510a7c45c13d857c0e920da40a56bb730594a22406c9291a",
+      "size": 62966
     },
     {
       "category": "addon",
@@ -10076,8 +10076,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/soulhud_tips.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_tips.lua",
-      "sha256": "4618b515550bafa87aa5b3c4d035b026a709957b4ec9cc76bdb1679a4f888353",
-      "size": 99694
+      "sha256": "b4685cd02860c6136812971081bef9351273def05ce499678a1c4fd47d31deae",
+      "size": 99419
     },
     {
       "category": "addon",
@@ -13053,7 +13053,7 @@
       "packageSize": 96578499,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Thornveil now tanks with 14 Thorn spells, personal barriers and enmity instead of cures. Equip a sword with an empty off hand. Open Soul Sanctum and select Guides to browse all 66 Souls."
+      "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Divine Sight shows party ailments. Use Absolve to draw Sins and bless allies without changing targets. Choose one Covenant and share MP. Open Soul Sanctum > Guides for Intercessor help."
     },
     "compat": {
       "profile": "compat",
@@ -13066,7 +13066,7 @@
       "packageSize": 96578499,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Thornveil now tanks with 14 Thorn spells, personal barriers and enmity instead of cures. Equip a sword with an empty off hand. Open Soul Sanctum and select Guides to browse all 66 Souls."
+      "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Divine Sight shows party ailments. Use Absolve to draw Sins and bless allies without changing targets. Choose one Covenant and share MP. Open Soul Sanctum > Guides for Intercessor help."
     },
     "native": {
       "profile": "native",
@@ -13079,13 +13079,13 @@
       "packageSize": 96578499,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Thornveil now tanks with 14 Thorn spells, personal barriers and enmity instead of cures. Equip a sword with an empty off hand. Open Soul Sanctum and select Guides to browse all 66 Souls.",
+      "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Divine Sight shows party ailments. Use Absolve to draw Sins and bless allies without changing targets. Choose one Covenant and share MP. Open Soul Sanctum > Guides for Intercessor help.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.94"
+    "manifestVersion": "2.2.3-testing.95"
   },
-  "version": "2.2.3-testing.94",
-  "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Thornveil now tanks with 14 Thorn spells, personal barriers and enmity instead of cures. Equip a sword with an empty off hand. Open Soul Sanctum and select Guides to browse all 66 Souls.",
+  "version": "2.2.3-testing.95",
+  "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Divine Sight shows party ailments. Use Absolve to draw Sins and bless allies without changing targets. Choose one Covenant and share MP. Open Soul Sanctum > Guides for Intercessor help.",
   "retailCompatibility": [
     {
       "schema": 1,

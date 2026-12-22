@@ -26,7 +26,7 @@ class SpellNamesTests(unittest.TestCase):
             active = {known=true, job=3, branch=3, effective_level=10}
             labels = {}
             package.loaded['windower.res.job_abilities'] = {
-                [31]={en="Berserk"}, [83]={en="Convert"}, [84]={en="Accomplice"},
+                [31]={en="Berserk"}, [36]={en="Focus"}, [84]={en="Accomplice"},
                 [249]={en="Innin"}, [255]={en="Divine Emblem"},
             }
             vana = {
@@ -86,29 +86,28 @@ class SpellNamesTests(unittest.TestCase):
 
     def test_intercessor_menu_actions_use_local_names_in_combat(self):
         incoming = self.g.handlers.text_in
-        for donor, label in [('Convert', 'Offer 30%'), ('Berserk', 'Divine Covenant'),
-                             ('Divine Emblem', 'Return to Actions'), ('Innin', 'Establish')]:
+        for donor, label in [('Focus', 'Absolve'), ('Berserk', 'Covenant of Might')]:
             self.assertEqual(self.transform(incoming, f'Qagalka uses {donor}.'), f'Qagalka uses {label}.')
         self.assertEqual(self.transform(incoming, 'You use Accomplice on Ally.'),
-                         'You use Confirm Pledge on Ally.')
+                         'You use Accomplice on Ally.')
         prefix, suffix = '\x7f\xfcQagalka\x7f\xfb uses \x1e\x03', '\x1e\x01.'
-        self.assertEqual(self.transform(incoming, prefix+'Convert'+suffix), prefix+'Offer 30%'+suffix)
+        self.assertEqual(self.transform(incoming, prefix+'Focus'+suffix), prefix+'Absolve'+suffix)
 
     def test_rewrite_only_the_ability_in_a_multiline_log_entry(self):
         incoming = self.g.handlers.text_in
-        self.g.character = 'Convert'
+        self.g.character = 'Focus'
         for sep in (' ', '\n', '\r\n'):
-            tail = '.' + sep + 'No effect on Convert.'
-            self.assertEqual(self.transform(incoming, 'Convert uses Convert'+tail, mode=101),
-                             'Convert uses Offer 30%'+tail)
+            tail = '.' + sep + 'No effect on Focus.'
+            self.assertEqual(self.transform(incoming, 'Focus uses Focus'+tail, mode=101),
+                             'Focus uses Absolve'+tail)
         self.g.enabled = False
-        text = 'Convert uses Convert.'
+        text = 'Focus uses Focus.'
         self.assertEqual(self.transform(incoming, text, mode=101), text)
 
     def test_ability_names_do_not_cross_jobs_or_actors(self):
         incoming = self.names.incoming
-        msg = 'Qagalka uses Convert.'
-        for text in ('Party uses Convert.', 'Qagalka uses Provoke.', 'Qagalka says Qagalka uses Convert.'):
+        msg = 'Qagalka uses Focus.'
+        for text in ('Party uses Focus.', 'Qagalka uses Provoke.', 'Qagalka says Qagalka uses Focus.'):
             self.assertEqual(self.transform(incoming, text), text)
         for kw in ({'mode': 1}, {'mode': 200}, {'mode': 212}, {'mode': 214}, {'injected': True}, {'blocked': True}):
             self.assertEqual(self.transform(incoming, msg, **kw), msg)

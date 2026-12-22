@@ -391,70 +391,23 @@ chiweaver	ability	943	Inner Harmony	Strengthen Chi bolts and healing pulses for 
 blackbelt	ability	549	Dodge	Gain ability haste and Subtle Blow for 60s. No evasion bonus.
 blackbelt	ability	550	Recenter	While engaged, spend 150 TP to remove Attack Down from yourself. No healing. 45s recast.
 blackbelt	weaponskill	1	Combo	During Third Step, end Combo with a stronger kick. Otherwise the next round spends Third Step on a more accurate lead punch.
-valkyrie	ability	543	Divine Covenant	Lend part of one stat to another party member or Echo. Choose Establish, a stat, then an amount.
-valkyrie	ability	785	Blood Offering	Spend 10% of max HP to restore an ally's MP. Choose another member within 16 yalms who is missing MP.
-valkyrie	ability	787	Absolve	Remove one ailment from another party member within 16 yalms. You take the matching Sin and need a free slot.
-valkyrie	ability	545	Self-Punishment	Choose a Sin to take at half strength. Both its penalty and benefit are reduced.
-valkyrie	ability	546	Purification	Choose a Sin you carry to remove its penalty and benefit, freeing one Sin slot.
-valkyrie	ability	548	Confession	Remove one of your Sins and recover 10% of max MP.
-valkyrie	ability	549	Blood Covenant	Boost your next MP gift by 35%. Replaces any other one-use boost.
-valkyrie	ability	550	Redemption	Remove one of your Sins and recover 20% of max HP.
-valkyrie	ability	551	Mass Absolution	Take one eligible ailment from each nearby ally as a Sin. Only new Sin families fit in free slots.
-valkyrie	ability	591	Greater Offering	Spend 20% of max HP to restore an ally's MP. Choose another member within 16 yalms who is missing MP.
-valkyrie	ability	552	Burden of Heaven	Take a new Sin and boost your next MP gift by 45%. Requires a free Sin slot.
-valkyrie	ability	554	Original Sin	Take the first Sin you do not carry at full strength. Requires a free Sin slot.
-valkyrie	ability	555	Final Confession	Remove all your Sins. Each restores 1/15 of max HP and 4% of max MP.
-valkyrie	ability	556	Seraphim	Boost MP gifts by 25% for 30 seconds. Stacks with your next one-use boost.
-valkyrie	ability	560	Pledge Strength	Lend STR (Strength). You lose the chosen amount and your ally gains 80% of it before bonuses.
-valkyrie	ability	561	Pledge Wisdom	Lend INT (Intelligence). You lose the chosen amount and your ally gains 80% of it before bonuses.
-valkyrie	ability	563	Pledge Vitality	Lend VIT (Vitality). You lose the chosen amount and your ally gains 80% of it before bonuses.
-valkyrie	ability	568	Pledge Spirit	Lend MND (Mind). You lose the chosen amount and your ally gains 80% of it before bonuses.
-valkyrie	ability	570	Pledge Precision	Lend DEX (Dexterity). You lose the chosen amount and your ally gains 80% of it before bonuses.
-valkyrie	ability	571	Pledge Endurance	Lend DEF (Defense). You lose the chosen amount and your ally gains 80% of it before bonuses.
-valkyrie	ability	572	Pledge Faith	Lend Magic Accuracy. You lose the chosen amount and your ally gains 80% of it before bonuses.
-valkyrie	ability	574	Pledge Devotion	Lend Magic Attack Bonus. You lose the chosen amount and your ally gains 80% of it before bonuses.
-valkyrie	ability	575	Pledge Swiftness	Lend AGI (Agility). You lose the chosen amount and your ally gains 80% of it before bonuses.
-valkyrie	ability	587	Offer 10%	Preview giving up 10% of your selected stat. Check the exact cost and ally bonus before you confirm.
-valkyrie	ability	588	Offer 20%	Preview giving up 20% of your selected stat. Check the exact cost and ally bonus before you confirm.
-valkyrie	ability	595	Offer 30%	Preview giving up 30% of your selected stat. Check the exact cost and ally bonus before you confirm.
-valkyrie	ability	598	Offer 40%	Preview giving up 40% of your selected stat. Check the exact cost and ally bonus before you confirm.
-valkyrie	ability	606	Offer 50%	Preview giving up 50% of your selected stat. Check the exact cost and ally bonus before you confirm.
-valkyrie	ability	607	Offer 60%	Preview giving up 60% of your selected stat. Check the exact cost and ally bonus before you confirm.
-valkyrie	ability	685	Wrath	Wrath lowers Attack and strengthens Light spells. Choose it in Purification to remove both effects.
-valkyrie	ability	686	Pride	Pride lowers your Defense and grants Defense Up to nearby allies.
-valkyrie	ability	736	Greed	Greed lowers Refresh and increases the share of excess HP, MP and TP you collect.
-valkyrie	ability	738	Envy	Envy slows your spear attacks and increases the stat bonus your Covenants give allies.
-valkyrie	ability	739	Gluttony	Gluttony drains your HP over time and increases MP restored by your gifts.
-valkyrie	ability	741	Sloth	Sloth lowers Accuracy and increases the damage of your spear techniques.
-valkyrie	ability	742	Lust	Lust makes White Magic cost more MP and strengthens your support buffs.
-valkyrie	ability	745	Transfer 5%	Set Soul Transfer to spend 5% of your max MP per cast. Selecting this option costs no MP.
-valkyrie	ability	759	Transfer 10%	Set Soul Transfer to spend 10% of your max MP per cast. Selecting this option costs no MP.
-valkyrie	ability	760	Transfer 20%	Set Soul Transfer to spend 20% of your max MP per cast. Selecting this option costs no MP.
-valkyrie	ability	761	Establish	Start a new pledge. Choose a stat and amount, then confirm on another party member or Echo within 16 yalms.
-valkyrie	ability	764	Adjust Intensity	Choose an active pledge, pick a new percentage and confirm the recipient. The new amount replaces the old one.
-valkyrie	ability	765	Replace	Choose an active pledge to replace, then a new stat, amount and recipient. The old pledge ends on confirmation.
-valkyrie	ability	766	Reclaim	Choose an active pledge to end it immediately. Regain your stat and remove the ally's bonus.
-valkyrie	ability	767	Return to Actions	Cancel this selection and return to Job Abilities. Existing pledges stay active.
-valkyrie	ability	768	Transfer Amount	Choose how much of your max MP to spend each time you cast Soul Transfer. The default is 5%.
-valkyrie	ability	596	Confirm Pledge	Apply the previewed cost and bonus. Target another living party member or Echo within 16 yalms. Self is invalid.
-valkyrie	spell	109	Soul Transfer	Spend some of your MP to replenish another member.
-valkyrie	spell	57	Celestial Celerity	Grant magical haste to one ally.
-valkyrie	spell	23	Sin Harvest	Strike with Light and accept a Sin.
+valkyrie	ability	543	Covenant of Might	Lend Attack to nearby allies at the cost of your own. Repeat to end or choose another Covenant.
+valkyrie	ability	545	Guard Covenant	Lend Defense to nearby allies at the cost of your own. Repeat to end or choose another Covenant.
+valkyrie	ability	549	Covenant of Wisdom	Lend Magic Attack to nearby allies at the cost of your own. Repeat to end or choose another Covenant.
+valkyrie	ability	552	Covenant of Life	Spend up to 1% max HP every three seconds to share MP nearby. Stops at low HP. Repeat to end.
+valkyrie	ability	548	Absolve	Draw one ailment per nearby ally into free Sin slots and bless each ally. Silence and Paralysis first.
+valkyrie	ability	551	Mass Absolution	Draw multiple ailments per nearby ally into free Sin slots. Each grants a blessing.
+valkyrie	ability	546	Purification	Release your oldest Sin to recover HP and MP.
+valkyrie	ability	550	Blood Offering	Spend up to 10% of max HP to restore party MP within 16 yalms. Shares by missing MP.
+valkyrie	ability	560	Soul Transfer	Spend up to 10% of max MP to restore party MP within 16 yalms. Shares by missing MP.
+valkyrie	ability	555	Final Confession	Release every Sin to restore nearby party MP. More Sins restore more MP.
+valkyrie	ability	556	Seraphim	Strengthen MP gifts for 30 seconds.
+valkyrie	spell	23	Sin Harvest	Strike with Light. On a hit, deliberately take Wrath (Attack down).
 valkyrie	spell	28	Angel's Descent	Strike one enemy with Light.
-valkyrie	spell	100	Soul Vessel	Reserve additional power for the next MP gift.
-valkyrie	spell	113	Sacred Convergence	Improve an ally's magic accuracy.
 valkyrie	spell	29	Spear of Light	Deliver a focused Light strike.
-valkyrie	spell	114	Communion	Spend MP to restore MP to a party member.
 valkyrie	spell	24	Expiation	Consume a Sin for a stronger Light strike.
-valkyrie	spell	115	Equilibrium	Share MP when the recipient has less.
-valkyrie	spell	112	Flagellation	Accept a Sin and lash one enemy.
-valkyrie	spell	101	Divine Reservoir	Prepare a stronger MP transfer.
-valkyrie	spell	102	Blackened Wings	Take a Sin to empower your next strike.
-valkyrie	spell	116	Divine Resonance	Strengthen an ally's magic attack.
-valkyrie	spell	117	Soul Cleansing	Take an ally's ailment and bear its Sin.
+valkyrie	spell	112	Flagellation	Lash one enemy. On a hit, deliberately take Wrath (Attack down).
 valkyrie	spell	25	Weight of Sin	Strike one enemy using the Sins carried.
-valkyrie	spell	118	Overflow	Share surplus MP above half your maximum.
-valkyrie	spell	119	Heavenly Accord	Improve one ally's physical accuracy.
 valkyrie	spell	21	Heaven's Judgment	Deliver a powerful single-target Light strike.
 valkyrie	spell	30	Sevenfold Judgment	Consume all Sins for a decisive Light strike.
 valkyrie	weaponskill	112	Heaven's Pierce	Physical. Reduce the target's defense.
@@ -507,11 +460,11 @@ zealot	spell	29	Sunbrand	Burn one enemy with concentrated light. Costs 12% max M
 zealot	spell	30	Pillar of Day	Smite one enemy with a pillar of light. Costs 16% max MP. 12s recast.
 zealot	spell	21	Last Light	Commit to a heavy light strike against one enemy. Costs 20% max MP, 22% at Lv.70 with increased power. 14s recast.
 valkyrie	ability	1723	Divine Physiology	Increases maximum HP and MP, attributes, defense, magic accuracy and magic attack.
-valkyrie	ability	1724	Divine Restraint	Reduces personal attack, Angelic spell damage and spear technique damage. Pledges retain their full base.
+valkyrie	ability	1724	Divine Restraint	Reduces personal attack, Angelic spell damage and spear technique damage.
 valkyrie	ability	1725	Sacred Communion	Stores excess party HP, MP and TP in personal reserves. Capture and capacity improve with level.
-valkyrie	ability	1726	Sin Eater	Carry three different Sins, four at level 40 and five at 70.
+valkyrie	ability	1726	Sin Eater	Absorb repeated Sins, up to three at level 10, five at 40 and seven at 70. Divine Sight previews Absolve.
 valkyrie	ability	1727	Angelic Armament	Increases polearm skill and reduces physical damage taken.
-valkyrie	ability	1728	Divine Sacrifice	Maintain two Covenants, three at level 30 and four at 60. Maximum pledge size grows with level.
+valkyrie	ability	1728	Divine Sacrifice	Maintain one Covenant for nearby allies. Use the same command again to release it.
 valkyrie	ability	1729	Burden Bearer	Reduces Sin penalties. Improves at levels 45 and 65.
 valkyrie	ability	1730	Blood of Heaven	Improves conversion of sacrificed HP into MP for an ally. Improves again at level 55.
 sensei	ability	1679	Sensei's Flow	Guard with a staff and draw enemies away from your allies.

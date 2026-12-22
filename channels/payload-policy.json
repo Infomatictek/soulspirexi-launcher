@@ -470,6 +470,12 @@
       "promoteToBaseOnStableRelease": true,
       "reason": "Warrior native menu/ability DATs and compiled action tables for Testing .51/.52 (frozen out of Stable 2.1.0)."
     },
+    "addons/vanacore/soulspire_core/soulhud/soulhud_gauge.lua": {
+      "kind": "stable_freeze_shadow",
+      "category": "intercessor_hud",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Render Divine Sight party ailments and reserves in the Testing Soul HUD."
+    },
     "addons/vanacore/soulspire_core/soulhud/soulhud_layout.lua": {
       "kind": "stable_freeze_shadow",
       "category": "warrior_hud_lua",
