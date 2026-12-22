@@ -5,23 +5,35 @@ local x,loaded,owned,stem,turn,open=0,true,false,nil,0,false
 local y,z,heading,pace=0,0,0,1
 local played,wavs={},{}
 local lower,stops=nil,0
+local observe=(...)~=false
+local queue,keyframe,paused,seeks={},0,false,0
+-- Match the loader's separate view of the complete queue. now() keeps
+-- reporting the old stem when another upper motion is already playing.
+local function mine() return me,123 end
+local function tracks(part) assert(part==123) return queue end
 local clips=require('spartan.clips')
 local bank={
     ready=function() return true end, active=function() return owned end,
     pick=function(row) assert(row[2]==32141) owned=true return true end,
     loaded=function() return loaded end, off=function() owned=false stem=nil lower=nil end,
-    stop=function() stem=nil lower=nil stops=stops+1 end,
+    stop=function() stem=nil stops=stops+1 end,
     speed=function(value) assert(stem and value>=.68 and value<=1.32) pace=value end,
-    now=function() if stem then return {stem=stem} end end,
+    now=function() if stem then return {stem=stem,frame=keyframe} end end,
+    frame=function(f) assert(f>=0 and f<(stem==clips.watch.stem and 78 or 20))
+        keyframe,paused,seeks=f,true,seeks+1
+    end,
+    pause=function(on) assert(paused and on==false) paused=false end,
     clips=function()
+        local _,part=mine()
+        tracks(part)
         local t={}
         if owned then for _,c in pairs(clips) do t[#t+1]={c.stem,'',c.frames-1} end end
         return t
     end,
     play=function(k,loop,speed)
         local gait=k:match('^zs[s-v]$')~=nil
-        if gait then assert(lower==nil,'Previous motion still owns legs')
-        else lower=k end
+        if not gait and k~=clips.watch.stem then lower=k end
+        keyframe=0
         assert(owned and loaded and loop==(gait or k==clips.watch.stem))
         assert((gait and speed>=.68 and speed<=1.32) or speed==1)
         pace=speed
@@ -30,6 +42,10 @@ local bank={
         return true
     end
 }
+if not observe then
+    local list=bank.clips
+    bank.clips=function()return list() end
+end
 local old=loadfile
 loadfile=function(file)
     assert(file=='addons\\vanacore\\freecam\\anim.lua')
@@ -50,7 +66,7 @@ vana={
   entity=function(n)assert(n==34)return {x=x,y=y,z=z,heading=heading,race=race,id=me,hpp=100,status=status}end
  }}
 local m=require('core.spartan')
-local function advance(dt) now=now+dt; m.present() end
+local function advance(dt) now=now+dt; m.present(); assert(not paused) end
 local function result(actor,target,cat,arg,res)
     local b={}
     for i=1,36 do b[i]=0 end
@@ -116,23 +132,49 @@ z=1;advance(.1);want('watch')
 for _,hz in ipairs({30,60,120}) do
     local count=#played
     local before=stops
+    lower='run'
     for i=1,hz do
         x=x+3.5/hz;advance(1/hz)
         want('run')
     end
-    assert(stops==before+1)
-    -- One handoff and the follow-up. Steady strides do not restart.
-    assert(#played==count+2 and math.abs(pace-1)<.06)
+    assert(stops==before and lower=='run')
+    assert(#played==count+(observe and 1 or 2) and math.abs(pace-1)<.06)
+    if observe then
+        -- A one-frame change in the .88 recording at 20.40s. Retain the
+        -- original stride phase, even when the fading track is last.
+        local c,p=#played,seeks
+        keyframe=13.375
+        queue={{at=3,stem='run',layer=0},{at=4,stem='run',layer=2}}
+        advance(1/hz);assert(#played==c)
+        table.insert(queue,{at=5,stem='btl',layer=1})
+        table.insert(queue,{at=6,stem=stem,layer=1})
+        advance(1/hz);want('run')
+        assert(#played==c+1 and seeks==p+1 and keyframe==13.375)
+        x=x+3.5/hz;advance(1/hz);assert(#played==c+1)
+        queue[3].stem='run'
+        x=x+3.5/hz;advance(1/hz);assert(#played==c+2)
+        queue={};advance(1/hz);assert(#played==c+2)
+        assert(stops==before and lower=='run')
+    end
     stem=nil;advance(1/hz);want('run')
     stem='run';x=x+3.5/hz;advance(1/hz);want('run')
     local pivot=#played
     heading=math.pi;y=y+.001;x=x-3.5/hz;advance(1/hz);want('run')
     assert(#played==pivot+1,'Turn did not reclaim a fading upper layer')
     heading=-math.pi;x=x-3.5/hz;advance(1/hz);want('run')
-    assert(#played==pivot+1,'Angle wrap restarted carry')
+    assert(#played==pivot+(observe and 1 or 2),'Angle wrap restarted carry')
     heading=0
     advance(.04);want('run')
     advance(.09);want('watch')
+    if observe then
+        local c=#played
+        keyframe=65
+        queue={{at=7,stem='btl',layer=1}}
+        advance(1/hz);want('watch');assert(#played==c+1 and keyframe==65)
+        advance(1/hz);assert(#played==c+1)
+        queue={}
+        assert(stops==before)
+    end
 end
 x=x+.2;advance(.05);want('run');advance(.01);want('run')
 for i=1,8 do x=x+.08;advance(.05);want('run') end
@@ -153,7 +195,7 @@ advance(.1);want('watch')
 y=y-.2;advance(.05);want('run');advance(.01);want('run')
 m.receive(result(me,mob,3,112));advance(.02);want(112)
 -- Return from a full-body action even while the character is moving.
-y=y-.2;advance(.05);want('run');assert(not lower)
+lower='run';y=y-.2;advance(.05);want('run');assert(lower=='run')
 y=y-.2;advance(.02);want('run')
 advance(.11);want('watch')
 y=y-.2;advance(.05);want('run');advance(.01);want('run')

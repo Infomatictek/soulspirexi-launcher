@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.88",
+  "manifestVersion": "2.2.3-testing.89",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
     "version": "main-whm-menus-0138",
@@ -10917,15 +10917,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/spartan.lua",
       "targetPath": "vanacore/soulspire_core/core/spartan.lua",
-      "sha256": "9c7c27b7ea7b252a45449ac51181c697d0b1ed2b73327784cca43eaf5df04e5c",
-      "size": 11297
+      "sha256": "c6f20012360e458d0dc271dcd0b4500c8a4e55138bd1f4aa9621fda356720660",
+      "size": 13363
     },
     {
       "category": "dat",
       "sourcePath": "channels/testing/payload/dat-overlay/ROM/68/113.DAT",
       "targetPath": "ROM/68/113.DAT",
-      "sha256": "5947fa99646e2a874d57420919f323cd7a6bc269763424e38ddec4c87af15a49",
-      "size": 564656
+      "sha256": "ae97d01a0afbc58b6f16b6d66d782145b46b56ec81dcc9cd8a86082d92e5b5aa",
+      "size": 553472
     },
     {
       "category": "addon",
@@ -13051,13 +13051,13 @@
       "packageSize": 96576360,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Hume female Spartan now uses the game's normal leg movement while carrying the spear and shield in combat. Close VanaCore and run Sync / Repair on Testing.",
+      "notes": "Hume female Spartan keeps native footwork through guard, stops and turns. The upper body now moves with each stride and recovers the one-handed spear grip during transitions. Close VanaCore and run Sync / Repair on Testing.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.88"
+    "manifestVersion": "2.2.3-testing.89"
   },
-  "version": "2.2.3-testing.88",
-  "notes": "Hume female Spartan now uses the game's normal leg movement while carrying the spear and shield in combat. Close VanaCore and run Sync / Repair on Testing.",
+  "version": "2.2.3-testing.89",
+  "notes": "Hume female Spartan keeps native footwork through guard, stops and turns. The upper body now moves with each stride and recovers the one-handed spear grip during transitions. Close VanaCore and run Sync / Repair on Testing.",
   "retailCompatibility": [
     {
       "schema": 1,
