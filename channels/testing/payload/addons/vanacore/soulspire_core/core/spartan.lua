@@ -9,7 +9,8 @@ local lastMain, lastSub, qualified
 local attacks = {'jab','high','cut','jab','bash'}
 -- Javelin Throw is JA 503 on the wire. The menu uses 1015 (+512).
 local JAVELIN=503
--- Distance in actor units covered by a complete left/right stride.
+-- Distance per arm cycle. The carry clips only have an upper layer.
+-- The game's own movement controls the legs, root, waist and foot timing.
 local strides={run=2.31,back=1.29,left=.824,right=.824}
 local defense = {[0]='wound',[1]='evade',[2]='block',[3]='evade',[4]='block'}
 
@@ -131,10 +132,36 @@ local function play(s,key,now,priority,speed)
     local c=clips[key]
     if not bank.play(c.stem,key=='watch' or strides[key]~=nil,speed or 1) then M.reset() retry=now+2 return end
     s.key,s.priority=key,priority
+    if not strides[key] then s.carryHeading,s.refresh=nil,nil end
     s.untilTime=strides[key] and 0 or now+(c.frames-1)/30
     if type(key)=='number' and vana.system and vana.system.play_sound then
         pcall(vana.system.play_sound,vana.paths.addon..'\\spartan\\'..c.stem..'.wav')
     end
+end
+
+local function carry(s,key,heading,pace,now)
+    -- Check the upper layer even on frames without a fresh position.
+    -- A native direction change can leave our old track fading, so a
+    -- sharp pivot gets an early reassertion even while it still exists.
+    local turn=s.carryHeading and math.cos(heading-s.carryHeading)<.5
+    local pivot=turn and now>=(s.nextTurn or 0)
+    local restore=s.refresh or pivot
+    s.refresh=nil
+    if s.key==key and not restore then
+        local track=bank.now()
+        if track and track.stem==clips[key].stem then
+            if math.abs(pace-s.pace)>.04 then bank.speed(pace) s.pace=pace end
+            return
+        end
+    elseif s.key and not strides[s.key] and bank.now() then
+        -- Release any lingering full-body loop. Cover the handoff now
+        -- and again after the game queues its own movement next frame.
+        bank.stop()
+        s.refresh=true
+    end
+    if pivot then s.nextTurn=now+.12 end
+    s.carryHeading,s.pace=heading,pace
+    play(s,key,now,0,pace)
 end
 
 -- Movement stays authoritative in the game. Sample the floor plane only,
@@ -149,23 +176,13 @@ local function stride(s,e,dx,dy,dt,now)
     -- A small deadband at diagonals prevents restarting on every frame.
     if s.key==longitudinal and math.abs(side)<1.25*math.abs(ahead) then key=longitudinal
     elseif s.key==lateral and math.abs(ahead)<1.25*math.abs(side) then key=lateral end
-    local elapsed=now-(s.moved or s.sample)
+    local elapsed=strides[s.key] and now-s.moved or dt
     s.moved,s.entered=now,true
     local speed=math.sqrt(dx*dx+dy*dy)/math.max(dt,math.min(elapsed,.1),.001)
     if elapsed>.16 or not strides[s.key] then s.velocity=speed
     else s.velocity=s.velocity+(speed-s.velocity)*math.min(1,elapsed*9) end
     local pace=math.max(.68,math.min(1.32,s.velocity*(clips[key].frames-1)/(30*strides[key])))
-    if s.key==key then
-        if now<s.checkMotion then return end
-        s.checkMotion=now+.14
-        local track=bank.now()
-        if track and track.stem==clips[key].stem then
-            if math.abs(pace-s.pace)>.08 then bank.speed(pace) s.pace=pace end
-            return
-        end
-    end
-    s.pace,s.checkMotion=pace,now+.14
-    play(s,key,now,0,pace)
+    carry(s,key,h,pace,now)
 end
 
 local function yield_pose(s)
@@ -235,7 +252,9 @@ function M.present()
     end
     -- Bridge the space between position updates without swallowing a
     -- combat result arriving on the last step.
-    if strides[s.key] and now-s.moved<.09 and not pending then return end
+    if strides[s.key] and now-s.moved<.09 and not pending then
+        return carry(s,s.key,e.heading or 0,s.pace,now)
+    end
     local event=pending
     pending=nil
     if event and now<=event.deadline and (event.priority>=2 or now>=quiet) and

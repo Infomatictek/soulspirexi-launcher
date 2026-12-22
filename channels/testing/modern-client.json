@@ -42,8 +42,8 @@
     "packageSize": 96576360,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Hume female Spartan now carries the spear one-handed and guards with the equipped shield while running, sidestepping and backing up in combat. Javelin Throw now has its own overhand release, including pulls before engagement. Close VanaCore and run Sync / Repair on Testing.",
+    "notes": "Hume female Spartan now uses the game's normal leg movement while carrying the spear and shield in combat. Close VanaCore and run Sync / Repair on Testing.",
     "independentFlintlockModels": true
   },
-  "manifestVersion": "2.2.3-testing.87"
+  "manifestVersion": "2.2.3-testing.88"
 }

@@ -4,12 +4,13 @@ local now,me,zone,status,race,branch,main,sub=0,0x0100271A,234,1,2,3,1,2
 local x,loaded,owned,stem,turn,open=0,true,false,nil,0,false
 local y,z,heading,pace=0,0,0,1
 local played,wavs={},{}
+local lower,stops=nil,0
 local clips=require('spartan.clips')
 local bank={
     ready=function() return true end, active=function() return owned end,
     pick=function(row) assert(row[2]==32141) owned=true return true end,
-    loaded=function() return loaded end, off=function() owned=false stem=nil end,
-    stop=function() stem=nil end,
+    loaded=function() return loaded end, off=function() owned=false stem=nil lower=nil end,
+    stop=function() stem=nil lower=nil stops=stops+1 end,
     speed=function(value) assert(stem and value>=.68 and value<=1.32) pace=value end,
     now=function() if stem then return {stem=stem} end end,
     clips=function()
@@ -19,6 +20,8 @@ local bank={
     end,
     play=function(k,loop,speed)
         local gait=k:match('^zs[s-v]$')~=nil
+        if gait then assert(lower==nil,'Previous motion still owns legs')
+        else lower=k end
         assert(owned and loaded and loop==(gait or k==clips.watch.stem))
         assert((gait and speed>=.68 and speed<=1.32) or speed==1)
         pace=speed
@@ -81,7 +84,7 @@ m.receive(cast);advance(.02);advance(.02);want('throw')
 advance(1.8);assert(not owned)
 m.receive(cast);advance(.02);advance(.02);want('throw')
 status=1;x=x+.15;advance(.25);want('throw')
-x=x+.15;advance(.9);want('run')
+x=x+.15;advance(.9);want('run');advance(.02);want('run')
 advance(.12);want('watch')
 m.receive(result(me,mob,6,35));advance(.02);assert(not stem)
 advance(1.35);want('watch')
@@ -112,29 +115,48 @@ advance(3.1);want('watch')
 z=1;advance(.1);want('watch')
 for _,hz in ipairs({30,60,120}) do
     local count=#played
-    for i=1,hz do x=x+3.5/hz;advance(1/hz);want('run') end
-    assert(#played==count+1 and math.abs(pace-1)<.06)
+    local before=stops
+    for i=1,hz do
+        x=x+3.5/hz;advance(1/hz)
+        want('run')
+    end
+    assert(stops==before+1)
+    -- One handoff and the follow-up. Steady strides do not restart.
+    assert(#played==count+2 and math.abs(pace-1)<.06)
+    stem=nil;advance(1/hz);want('run')
+    stem='run';x=x+3.5/hz;advance(1/hz);want('run')
+    local pivot=#played
+    heading=math.pi;y=y+.001;x=x-3.5/hz;advance(1/hz);want('run')
+    assert(#played==pivot+1,'Turn did not reclaim a fading upper layer')
+    heading=-math.pi;x=x-3.5/hz;advance(1/hz);want('run')
+    assert(#played==pivot+1,'Angle wrap restarted carry')
+    heading=0
     advance(.04);want('run')
     advance(.09);want('watch')
 end
-x=x+.2;advance(.05);want('run')
+x=x+.2;advance(.05);want('run');advance(.01);want('run')
 for i=1,8 do x=x+.08;advance(.05);want('run') end
 assert(pace<.8)
 local count=#played
+local before=stops
 x=x+.1;y=y+.11;advance(.05);want('run')
 assert(#played==count)
 y=y+.1;advance(.05);want('left')
 y=y-.1;advance(.05);want('right')
 x=x-.1;advance(.05);want('back')
 heading=math.pi/2;y=y-.2;advance(.05);want('run')
+assert(stops==before)
 stem=nil;y=y-.2;advance(.16);want('run')
 -- No strike replay from a stale result, but accept a fresh stop-to-attack.
 m.receive(result(me,mob,1,0));y=y-.2;advance(.42);want('run')
 advance(.1);want('watch')
-y=y-.2;advance(.05);want('run')
+y=y-.2;advance(.05);want('run');advance(.01);want('run')
 m.receive(result(me,mob,3,112));advance(.02);want(112)
-advance(3);want('watch')
-y=y-.2;advance(.05);want('run')
+-- Return from a full-body action even while the character is moving.
+y=y-.2;advance(.05);want('run');assert(not lower)
+y=y-.2;advance(.02);want('run')
+advance(.11);want('watch')
+y=y-.2;advance(.05);want('run');advance(.01);want('run')
 m.receive(result(me,mob,8,0));y=y-.2;advance(.02);assert(not stem)
 y=y-.2;advance(3.1);want('run')
 status=0;y=y-.2;advance(.02);assert(not owned)
