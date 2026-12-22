@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.88",
+  "manifestVersion": "2.2.3-testing.89",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
     "version": "main-penitent-ranged-0140",
@@ -10917,15 +10917,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/spartan.lua",
       "targetPath": "vanacore/soulspire_core/core/spartan.lua",
-      "sha256": "1f6081f7fe64478f4dc12c74d741cc1844cc16a2149228eebe64b61fdc14418f",
-      "size": 10398
+      "sha256": "9c7c27b7ea7b252a45449ac51181c697d0b1ed2b73327784cca43eaf5df04e5c",
+      "size": 11297
     },
     {
       "category": "dat",
       "sourcePath": "channels/testing/payload/dat-overlay/ROM/68/113.DAT",
       "targetPath": "ROM/68/113.DAT",
-      "sha256": "e9f306d9ed0afe2c9d9532f2030ee01e1e52c0a2619a2c0b480a226e0af6959f",
-      "size": 582528
+      "sha256": "5947fa99646e2a874d57420919f323cd7a6bc269763424e38ddec4c87af15a49",
+      "size": 564656
     },
     {
       "category": "addon",
@@ -13054,9 +13054,9 @@
       "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Spellfletcher can select starter scrolls in Equipment > Ranged and carry a bow on the back. Spellfletcher and Bladewheel fire automatically when engaged. Moving restarts the delay. Only ranged weapon skills spend ammunition. Penitent gains five Light spells and recovers MP on damaging ranged staff rounds.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.88"
+    "manifestVersion": "2.2.3-testing.89"
   },
-  "version": "2.2.3-testing.88",
+  "version": "2.2.3-testing.89",
   "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Spellfletcher can select starter scrolls in Equipment > Ranged and carry a bow on the back. Spellfletcher and Bladewheel fire automatically when engaged. Moving restarts the delay. Only ranged weapon skills spend ammunition. Penitent gains five Light spells and recovers MP on damaging ranged staff rounds.",
   "retailCompatibility": [
     {

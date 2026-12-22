@@ -45,5 +45,5 @@
     "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Spellfletcher can select starter scrolls in Equipment > Ranged and carry a bow on the back. Spellfletcher and Bladewheel fire automatically when engaged. Moving restarts the delay. Only ranged weapon skills spend ammunition. Penitent gains five Light spells and recovers MP on damaging ranged staff rounds.",
     "independentFlintlockModels": true
   },
-  "manifestVersion": "2.2.3-testing.88"
+  "manifestVersion": "2.2.3-testing.89"
 }

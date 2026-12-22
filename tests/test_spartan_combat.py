@@ -67,10 +67,18 @@ class Combat(unittest.TestCase):
         pos = 32
         for i, (stem, frames) in enumerate(clips):
             mounts = 0
-            for layer in range(3):
+            carry = stem in {"zss", "zst", "zsu", "zsv"}
+            for layer in ([1] if carry else range(3)):
                 name, n = struct.unpack_from("<4sI", data, pos)
                 self.assertEqual((name, n & 127), ((stem + str(layer)).encode(), 43))
                 self.assertEqual(struct.unpack_from("<H", data, pos + 20)[0], int(frames))
+                if carry:
+                    # Native Hume female layers 0 and 2 own the root, waist
+                    # and legs. Even constant keys there override the gait.
+                    rows = struct.unpack_from("<H", data, pos + 18)[0]
+                    self.assertEqual(rows, 71)
+                    self.assertEqual([struct.unpack_from("<i", data, pos + 26 + row * 84)[0]
+                                      for row in range(rows)], list(range(26, 97)))
                 mounts += self.assert_drawn_spear(data, pos + 16, int(frames), stem == 'zsw')
                 pos += (n >> 7) * 16
             self.assertEqual(mounts, 1)
