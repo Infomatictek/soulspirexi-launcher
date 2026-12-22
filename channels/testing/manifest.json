@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.93",
+  "manifestVersion": "2.2.3-testing.94",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
-    "version": "main-tank-pets-wight",
+    "version": "main-intercessor-0143",
     "branch": "main",
-    "commit": "8f38d4890d80db0c0cecb1520e31e89f341dd73d",
+    "commit": "63a3a96d00c053cffe1073c3a2fe0af56cd39516",
     "crystalJobsHooks": 27,
-    "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Tank Souls gain Job Trait labels and improved HP. Valoredge defenses now scale with level. At level 10, Wight can use Shield Brace and recover HP from damaging Deathbolts. Use Life Funnel and Drain Essence for extra sustain."
+    "notes": "Intercessor requires the paired Divine Sight server. Use self-only support abilities with a polearm. Close VanaCore before syncing Testing."
   },
   "serverName": "SoulspireXI",
   "tagline": "Faerie Companions (Eos & Titania) • Job Specs • 4-Tier Weaponskill Talent Trees",
@@ -9635,8 +9635,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/abilities.json",
       "targetPath": "vanacore/soulspire_core/cache/abilities.json",
-      "sha256": "66341d9428bc5e3cc2d372f0991725625617c02a861c4f9fd19621c51c05e92d",
-      "size": 296430
+      "sha256": "c3aea7bb6f36bee0886d274b56565a05e93852f515d0eec6576583c9d4dd7769",
+      "size": 281053
     },
     {
       "category": "addon",
@@ -9649,15 +9649,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/manifest.json",
       "targetPath": "vanacore/soulspire_core/cache/manifest.json",
-      "sha256": "07b7f8fe2b931e04cb884c13c3f5d1425140438f0ac2e93aef1633c1531c94b4",
+      "sha256": "4507e2bb65be45543854249bfd41146393fc1137c077395753eed344bfaaf63d",
       "size": 1976
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/souls.json",
       "targetPath": "vanacore/soulspire_core/cache/souls.json",
-      "sha256": "c36df0c9ab596c73dd2dea1bb1397aa41b2a0cfc23ed8d5d2225d7d10bda1cb8",
-      "size": 128066
+      "sha256": "8c3931d9d2240854f3d8200e6258df47cc83fc88029b73a53c53b502b79ff87c",
+      "size": 127615
     },
     {
       "category": "addon",
@@ -9684,8 +9684,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/actions.lua",
       "targetPath": "vanacore/soulspire_core/core/actions.lua",
-      "sha256": "1fdbf55eabe20a228d01d6833c8fe547c1f04b379df3aa3c771a03241921fa5b",
-      "size": 11690
+      "sha256": "0237c7d166d714e0ee3f08bbc021ef19697b2372ad332b57a272eb88b1b6b92c",
+      "size": 11634
     },
     {
       "category": "addon",
@@ -9915,15 +9915,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_actions.tsv",
       "targetPath": "vanacore/soulspire_core/data/soul_actions.tsv",
-      "sha256": "6cb51b4f5eefef6435481c585aeb37c1fceda35107987b79b897cd2b13f11342",
-      "size": 56881
+      "sha256": "8360b788ecf334a63d90ac483a8174fa81967cdbb533d4fb4f089e6d2f6f5f5b",
+      "size": 51696
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/visibility.tsv",
       "targetPath": "vanacore/soulspire_core/data/visibility.tsv",
-      "sha256": "6a1f9e25829eed6738299ed0a8ba2e9b442e76733aa98462396a53bd6fe7995d",
-      "size": 17181
+      "sha256": "5ac2b39f6ad7639cf785818ec71e7c7ddd94caaa5207f5fae936ac5d3fac9e3b",
+      "size": 16834
     },
     {
       "category": "addon",
@@ -10011,17 +10011,17 @@
     },
     {
       "category": "addon",
-      "sourcePath": "addons/vanacore/soulspire_core/soulhud/soulhud_gauge.lua",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/soulhud_gauge.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_gauge.lua",
-      "sha256": "cea407ac970e129526df6d495ea2199f3a47e42dfa2e6f86bcc4fa23c96cd785",
-      "size": 34758
+      "sha256": "8f0836868241713ecd003d4c58e72d357b8af837ad552de4da32840ba19bbd07",
+      "size": 35749
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/soulhud_layout.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_layout.lua",
-      "sha256": "e81bb702631e39b5cc19aaea7929cc51d3c178fdb51ecf9690b7dd7c4c88333e",
-      "size": 59966
+      "sha256": "8a8fc250b93d7a3853cc7c1ba88a3db69a395782d35891c526e80ae80e506de2",
+      "size": 62711
     },
     {
       "category": "addon",
@@ -10062,8 +10062,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/soulhud_tips.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_tips.lua",
-      "sha256": "b8e7d287df7044efe88ee0353e463a495438c2367f8134c8f2686007dae65dfb",
-      "size": 99496
+      "sha256": "3411dff71ff7609f6c008dc44a07449c8ece1bbe635e839e0a38da76573cc6fc",
+      "size": 99221
     },
     {
       "category": "addon",
@@ -13039,7 +13039,7 @@
       "packageSize": 96578319,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Tank Souls gain Job Trait labels and improved HP. Valoredge defenses now scale with level. At level 10, Wight can use Shield Brace and recover HP from damaging Deathbolts. Use Life Funnel and Drain Essence for extra sustain."
+      "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Intercessor now shows party ailments in Divine Sight. Use Absolve to take Sins, keep one Covenant active and share MP without changing targets."
     },
     "compat": {
       "profile": "compat",
@@ -13052,7 +13052,7 @@
       "packageSize": 96578319,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Tank Souls gain Job Trait labels and improved HP. Valoredge defenses now scale with level. At level 10, Wight can use Shield Brace and recover HP from damaging Deathbolts. Use Life Funnel and Drain Essence for extra sustain."
+      "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Intercessor now shows party ailments in Divine Sight. Use Absolve to take Sins, keep one Covenant active and share MP without changing targets."
     },
     "native": {
       "profile": "native",
@@ -13065,13 +13065,13 @@
       "packageSize": 96578319,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Tank Souls gain Job Trait labels and improved HP. Valoredge defenses now scale with level. At level 10, Wight can use Shield Brace and recover HP from damaging Deathbolts. Use Life Funnel and Drain Essence for extra sustain.",
+      "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Intercessor now shows party ailments in Divine Sight. Use Absolve to take Sins, keep one Covenant active and share MP without changing targets.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.93"
+    "manifestVersion": "2.2.3-testing.94"
   },
-  "version": "2.2.3-testing.93",
-  "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Tank Souls gain Job Trait labels and improved HP. Valoredge defenses now scale with level. At level 10, Wight can use Shield Brace and recover HP from damaging Deathbolts. Use Life Funnel and Drain Essence for extra sustain.",
+  "version": "2.2.3-testing.94",
+  "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Intercessor now shows party ailments in Divine Sight. Use Absolve to take Sins, keep one Covenant active and share MP without changing targets.",
   "retailCompatibility": [
     {
       "schema": 1,

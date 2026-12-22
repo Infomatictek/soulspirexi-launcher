@@ -20,20 +20,46 @@ def table(name):
 
 
 class WhiteMageContent(unittest.TestCase):
+    def test_divine_sight_matches_the_private_packet(self):
+        try:
+            from lupa.luajit21 import LuaRuntime
+        except ImportError:
+            self.skipTest("LuaJIT via lupa required")
+        lua = LuaRuntime()
+        lua.globals().layout = str(CORE / "soulhud/soulhud_layout.lua")
+        lua.execute("""
+            local build=dofile(layout).build
+            local kv={bank='30,50,100', cov=2, draw=2, families=7, polearm=1,
+                queue='55', sight='A:0002011,B:000200a,C:0080000,D:8002000', sins=2}
+            local result=build('valkyrie',kv)
+            local rows=result.sight
+            assert(result.pips.right=='Protection' and result.bar.cur==2)
+            assert(rows[1].text:find('TP 100%%') and rows[2].detail:find('Gluttony'))
+            assert(rows[3].text:find('Absolve draws 2'))
+            assert(rows[4].text:find('Silence') and rows[4].detail:find('Poison'))
+            assert(rows[5].text:find('Fast Cast') and rows[5].text:find('Lust'))
+            assert(rows[6].text:find('Poison') and rows[7].text:find('Regen'))
+            assert(rows[8].text:find('ineligible') and rows[9].text:find('far'))
+            kv.draw,kv.sins,kv.sight=0,7,'A:0002010'
+            assert(build('valkyrie',kv).sight[3].text:find('Release a Sin'))
+            assert(not build('bishop',kv).sight)
+        """)
+
+
     def test_action_labels_and_native_pages(self):
         entries = json.loads((CORE / "cache/abilities.json").read_bytes())["entries"]
         catalog = {(r["soulId"], r["kind"], r["actionId"]): r for r in entries
                    if r["soulId"] in SOULS.values() and "actionId" in r}
         actions = list(table("soul_actions.tsv"))
-        self.assertEqual(len(actions), 123)
+        self.assertEqual(len(actions), 76)
         self.assertEqual(set(catalog), set(dict(actions)))
         visible = dict(table("visibility.tsv"))
-        self.assertEqual(len(visible), 77)
+        self.assertEqual(len(visible), 65)
         for key, label in actions:
             row = catalog[key]
             self.assertEqual(label, [row["name"], row["description"]])
             self.assertLessEqual(len(label[1].encode("ascii")), 120, label[0])
-            # Only server packet 0x0AC knows which Covenant or Sin page is open.
+            # Active commands are granted in the server ability packet.
             if key[:2] == ("whm_support", "ability"):
                 self.assertNotIn(key, visible)
             else:
@@ -62,18 +88,13 @@ class WhiteMageContent(unittest.TestCase):
     def test_intercessor_help_explains_the_cost_and_recipient(self):
         help_by_name = {name: desc for (soul, kind, _), (name, desc) in table("soul_actions.tsv")
                         if (soul, kind) == ("whm_support", "ability")}
-        self.assertEqual(len(set(help_by_name.values())), 46)
-        for pledge, stat in zip(("Strength", "Wisdom", "Vitality", "Spirit", "Precision", "Endurance",
-                                 "Faith", "Devotion", "Swiftness"),
-                                ("STR", "INT", "VIT", "MND", "DEX", "DEF", "Magic Accuracy",
-                                 "Magic Attack Bonus", "AGI")):
-            help_text = help_by_name["Pledge " + pledge]
-            self.assertIn(stat, help_text)
-            self.assertIn("80%", help_text)
-        self.assertIn("another living party member or Echo within 16 yalms", help_by_name["Confirm Pledge"])
-
-        for percent in (10, 20, 30):
-            self.assertIn(f"{percent}% of your selected stat", help_by_name[f"Offer {percent}%"])
+        self.assertEqual(len(set(help_by_name.values())), 11)
+        for action, help_text in (("Blood Offering", "max HP"), ("Soul Transfer", "max MP"),
+                                  ("Absolve", "one ailment per nearby ally"),
+                                  ("Mass Absolution", "multiple ailments"),
+                                  ("Purification", "oldest Sin")):
+            self.assertIn(help_text, help_by_name[action])
+        self.assertNotRegex(" ".join(help_by_name), r"Pledge|Transfer Amount|Self-Punishment")
 
     def test_ward_help_explains_equipment_and_mp(self):
         wards = {name: desc for (soul, kind, _), (name, desc) in table("soul_actions.tsv")
@@ -88,8 +109,8 @@ class WhiteMageContent(unittest.TestCase):
         by_id = {r["id"]: r for r in entries}
         for soul in (s for s in souls if s["id"] in ("whm_healer", "whm_support")):
             bishop = soul["id"] == "whm_healer"
-            self.assertEqual(len(soul["abilityIds"]), 6 if bishop else 15)
-            self.assertEqual(len(soul["spellIds"]), 2 if bishop else 20)
+            self.assertEqual(len(soul["abilityIds"]), 6 if bishop else 11)
+            self.assertEqual(len(soul["spellIds"]), 2 if bishop else 8)
             text = [soul["summary"], *soul["highlights"]]
             for kind in ("ability", "spell", "trait"):
                 for key in soul[kind + "Ids"]:
@@ -113,7 +134,7 @@ class WhiteMageContent(unittest.TestCase):
             if row["name"] in ("Martyr", "Devotion"):
                 self.assertEqual(row["recast"], "15s")
         guide = next(s for s in data["souls"] if s["id"] == "whm_support")
-        self.assertIn("whm_support_ability_768", guide["abilityIds"])
+        self.assertIn("whm_support_ability_548", guide["abilityIds"])
         echoes = json.loads((CORE / "data/soul-companions.json").read_bytes())["companions"]
         descriptions = {e["soulId"]: e["description"] for e in echoes}
         self.assertIn("wards", descriptions["whm_healer"])
