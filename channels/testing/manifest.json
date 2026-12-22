@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.91",
+  "manifestVersion": "2.2.3-testing.92",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
     "version": "main-penitent-ranged-0140",
@@ -10111,8 +10111,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulspire_core.lua",
       "targetPath": "vanacore/soulspire_core/soulspire_core.lua",
-      "sha256": "71badbe8ee3c1da3ea6bbba1f301aa9c97f442fd44b8a883d66f062c4ccd7456",
-      "size": 48586
+      "sha256": "a3db0bbfb94549e82be61a21f8da1891a521dfd525a221649191a8926dde68b2",
+      "size": 49201
     },
     {
       "category": "addon",
@@ -10989,6 +10989,20 @@
       "targetPath": "vanacore/soulspire_core/spartan/zsh.wav",
       "sha256": "66a19d75b331c07b2faace9e6c30fc2ad1e3cfc21a891eff2dec751b440df02c",
       "size": 430764
+    },
+    {
+      "category": "dat",
+      "sourcePath": "channels/testing/payload/dat-overlay/ROM/68/114.DAT",
+      "targetPath": "ROM/68/114.DAT",
+      "sha256": "49c1b4b38475fb8841de1c788183f793897b509a7b4db42e6ac9e7a3a919d08f",
+      "size": 17440
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/spellfletcher.lua",
+      "targetPath": "vanacore/soulspire_core/core/spellfletcher.lua",
+      "sha256": "d5f551d2753d6bc78ea36f2cc50c1924f3ca29f1ef82585246f62e525220954e",
+      "size": 6188
     }
   ],
   "news": [
@@ -13017,54 +13031,54 @@
     "baseline": {
       "profile": "baseline",
       "version": "0.9.57",
-      "tag": "v0.9.57-soulspire-native.52",
-      "commitSha": "9442ce1de11e3f4dc50b2ac60e51cab21123f26b",
+      "tag": "v0.9.57-soulspire-native.53",
+      "commitSha": "4349297b40390a938079bd6cb873896f05c805f2",
       "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.52/soulspirexi-client-experimental-0.9.57-9442ce1de1-win32.zip",
-      "packageSha256": "f36021eaa368e5d7b4b7a1ba44ce3c0bf776d4ad3b8eddedaf2af4005a929b1f",
-      "packageSize": 96577186,
+      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.53/soulspirexi-client-experimental-0.9.57-4349297b40-win32.zip",
+      "packageSha256": "7dbeaf598df8811c2ba8a93ef6fd5ccdd49dfee5981cfed84f7221e5719bbe4e",
+      "packageSize": 96578319,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Spellfletcher carries the bow diagonally across the back between shots, with a straight string and no arrow nocked. Close VanaCore, sync Testing and restart."
+      "notes": "Hume female Spellfletcher carries an undrawn bow closer to the back while disengaged and keeps it in the left hand between attacks. Close VanaCore, sync Testing and restart."
     },
     "compat": {
       "profile": "compat",
       "version": "0.9.57",
-      "tag": "v0.9.57-soulspire-native.52",
-      "commitSha": "9442ce1de11e3f4dc50b2ac60e51cab21123f26b",
+      "tag": "v0.9.57-soulspire-native.53",
+      "commitSha": "4349297b40390a938079bd6cb873896f05c805f2",
       "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.52/soulspirexi-client-experimental-0.9.57-9442ce1de1-win32.zip",
-      "packageSha256": "f36021eaa368e5d7b4b7a1ba44ce3c0bf776d4ad3b8eddedaf2af4005a929b1f",
-      "packageSize": 96577186,
+      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.53/soulspirexi-client-experimental-0.9.57-4349297b40-win32.zip",
+      "packageSha256": "7dbeaf598df8811c2ba8a93ef6fd5ccdd49dfee5981cfed84f7221e5719bbe4e",
+      "packageSize": 96578319,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Spellfletcher carries the bow diagonally across the back between shots, with a straight string and no arrow nocked. Close VanaCore, sync Testing and restart."
+      "notes": "Hume female Spellfletcher carries an undrawn bow closer to the back while disengaged and keeps it in the left hand between attacks. Close VanaCore, sync Testing and restart."
     },
     "native": {
       "profile": "native",
       "version": "0.9.57",
-      "tag": "v0.9.57-soulspire-native.52",
-      "commitSha": "9442ce1de11e3f4dc50b2ac60e51cab21123f26b",
+      "tag": "v0.9.57-soulspire-native.53",
+      "commitSha": "4349297b40390a938079bd6cb873896f05c805f2",
       "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.52/soulspirexi-client-experimental-0.9.57-9442ce1de1-win32.zip",
-      "packageSha256": "f36021eaa368e5d7b4b7a1ba44ce3c0bf776d4ad3b8eddedaf2af4005a929b1f",
-      "packageSize": 96577186,
+      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.53/soulspirexi-client-experimental-0.9.57-4349297b40-win32.zip",
+      "packageSha256": "7dbeaf598df8811c2ba8a93ef6fd5ccdd49dfee5981cfed84f7221e5719bbe4e",
+      "packageSize": 96578319,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Spellfletcher carries the bow diagonally across the back between shots, with a straight string and no arrow nocked. Close VanaCore, sync Testing and restart.",
+      "notes": "Hume female Spellfletcher carries an undrawn bow closer to the back while disengaged and keeps it in the left hand between attacks. Close VanaCore, sync Testing and restart.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.91"
+    "manifestVersion": "2.2.3-testing.92"
   },
-  "version": "2.2.3-testing.91",
-  "notes": "Spellfletcher carries the bow diagonally across the back between shots, with a straight string and no arrow nocked. Close VanaCore, sync Testing and restart.",
+  "version": "2.2.3-testing.92",
+  "notes": "Hume female Spellfletcher carries an undrawn bow closer to the back while disengaged and keeps it in the left hand between attacks. Close VanaCore, sync Testing and restart.",
   "retailCompatibility": [
     {
       "schema": 1,
       "region": "US",
       "version": "30261204_0",
       "adapter": "dec26",
-      "packageSha256": "f36021eaa368e5d7b4b7a1ba44ce3c0bf776d4ad3b8eddedaf2af4005a929b1f",
+      "packageSha256": "7dbeaf598df8811c2ba8a93ef6fd5ccdd49dfee5981cfed84f7221e5719bbe4e",
       "registryHash": "6e1f5eb511fb2643",
       "identityHash": "6e1f5eb511fb2643",
       "sha256": "B450DD1FE70208AF15B3FFB4E39B1F30F5FCCEB44229647CC4A3EE45A9A9758C",
@@ -13125,7 +13139,7 @@
       "region": "EU",
       "version": "30261204_0",
       "adapter": "dec26",
-      "packageSha256": "f36021eaa368e5d7b4b7a1ba44ce3c0bf776d4ad3b8eddedaf2af4005a929b1f",
+      "packageSha256": "7dbeaf598df8811c2ba8a93ef6fd5ccdd49dfee5981cfed84f7221e5719bbe4e",
       "registryHash": "6e1f5eb511fb2643",
       "identityHash": "6e1f5eb511fb2643",
       "sha256": "B450DD1FE70208AF15B3FFB4E39B1F30F5FCCEB44229647CC4A3EE45A9A9758C",
@@ -13186,7 +13200,7 @@
       "region": "JP",
       "version": "30261204_0",
       "adapter": "dec26",
-      "packageSha256": "f36021eaa368e5d7b4b7a1ba44ce3c0bf776d4ad3b8eddedaf2af4005a929b1f",
+      "packageSha256": "7dbeaf598df8811c2ba8a93ef6fd5ccdd49dfee5981cfed84f7221e5719bbe4e",
       "registryHash": "6e1f5eb511fb2643",
       "identityHash": "6e1f5eb511fb2643",
       "sha256": "B450DD1FE70208AF15B3FFB4E39B1F30F5FCCEB44229647CC4A3EE45A9A9758C",

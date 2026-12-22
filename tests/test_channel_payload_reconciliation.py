@@ -50,9 +50,10 @@ class ChannelPayloadReconciliationTests(unittest.TestCase):
         errors = pkg.verify_channel_policy(REPO_ROOT)
         self.assertEqual(errors, [])
         report = pkg.diff_report(REPO_ROOT)
-        self.assertEqual(report["totalOverrides"], 170)
+        self.assertEqual(report["totalOverrides"], 172)
         self.assertEqual(report["stableFreezeShadows"], 46)
-        self.assertEqual(report["testingOnly"], 124)
+        self.assertEqual(report["testingOnly"], 126)
+        self.assertEqual(report["byCategory"]["spellfletcher_combat"]["testing_only"], 2)
 
     def test_rejects_undeclared_overlay_file(self) -> None:
         with tempfile.TemporaryDirectory(prefix="sxi_payload_undecl_") as tmp:
@@ -119,8 +120,8 @@ class ChannelPayloadReconciliationTests(unittest.TestCase):
 
             t1 = pkg.assemble_channel(REPO_ROOT, "testing", tmp_path / "testing_1")
             t2 = pkg.assemble_channel(REPO_ROOT, "testing", tmp_path / "testing_2")
-            self.assertEqual(t1["fileCount"], 1565)
-            self.assertEqual(t1["overriddenCount"], 170)
+            self.assertEqual(t1["fileCount"], 1567)
+            self.assertEqual(t1["overriddenCount"], 172)
             self.assertEqual(t1["treeSha256"], t2["treeSha256"])
             self.assertNotEqual(s1["treeSha256"], t1["treeSha256"])
 

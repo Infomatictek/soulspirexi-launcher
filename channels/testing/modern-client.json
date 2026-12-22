@@ -8,42 +8,42 @@
   "baseline": {
     "profile": "baseline",
     "version": "0.9.57",
-    "tag": "v0.9.57-soulspire-native.52",
-    "commitSha": "9442ce1de11e3f4dc50b2ac60e51cab21123f26b",
+    "tag": "v0.9.57-soulspire-native.53",
+    "commitSha": "4349297b40390a938079bd6cb873896f05c805f2",
     "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.52/soulspirexi-client-experimental-0.9.57-9442ce1de1-win32.zip",
-    "packageSha256": "f36021eaa368e5d7b4b7a1ba44ce3c0bf776d4ad3b8eddedaf2af4005a929b1f",
-    "packageSize": 96577186,
+    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.53/soulspirexi-client-experimental-0.9.57-4349297b40-win32.zip",
+    "packageSha256": "7dbeaf598df8811c2ba8a93ef6fd5ccdd49dfee5981cfed84f7221e5719bbe4e",
+    "packageSize": 96578319,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Spellfletcher carries the bow diagonally across the back between shots, with a straight string and no arrow nocked. Close VanaCore, sync Testing and restart."
+    "notes": "Hume female Spellfletcher carries an undrawn bow closer to the back while disengaged and keeps it in the left hand between attacks. Close VanaCore, sync Testing and restart."
   },
   "compat": {
     "profile": "compat",
     "version": "0.9.57",
-    "tag": "v0.9.57-soulspire-native.52",
-    "commitSha": "9442ce1de11e3f4dc50b2ac60e51cab21123f26b",
+    "tag": "v0.9.57-soulspire-native.53",
+    "commitSha": "4349297b40390a938079bd6cb873896f05c805f2",
     "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.52/soulspirexi-client-experimental-0.9.57-9442ce1de1-win32.zip",
-    "packageSha256": "f36021eaa368e5d7b4b7a1ba44ce3c0bf776d4ad3b8eddedaf2af4005a929b1f",
-    "packageSize": 96577186,
+    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.53/soulspirexi-client-experimental-0.9.57-4349297b40-win32.zip",
+    "packageSha256": "7dbeaf598df8811c2ba8a93ef6fd5ccdd49dfee5981cfed84f7221e5719bbe4e",
+    "packageSize": 96578319,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Spellfletcher carries the bow diagonally across the back between shots, with a straight string and no arrow nocked. Close VanaCore, sync Testing and restart."
+    "notes": "Hume female Spellfletcher carries an undrawn bow closer to the back while disengaged and keeps it in the left hand between attacks. Close VanaCore, sync Testing and restart."
   },
   "native": {
     "profile": "native",
     "version": "0.9.57",
-    "tag": "v0.9.57-soulspire-native.52",
-    "commitSha": "9442ce1de11e3f4dc50b2ac60e51cab21123f26b",
+    "tag": "v0.9.57-soulspire-native.53",
+    "commitSha": "4349297b40390a938079bd6cb873896f05c805f2",
     "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.52/soulspirexi-client-experimental-0.9.57-9442ce1de1-win32.zip",
-    "packageSha256": "f36021eaa368e5d7b4b7a1ba44ce3c0bf776d4ad3b8eddedaf2af4005a929b1f",
-    "packageSize": 96577186,
+    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.53/soulspirexi-client-experimental-0.9.57-4349297b40-win32.zip",
+    "packageSha256": "7dbeaf598df8811c2ba8a93ef6fd5ccdd49dfee5981cfed84f7221e5719bbe4e",
+    "packageSize": 96578319,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Spellfletcher carries the bow diagonally across the back between shots, with a straight string and no arrow nocked. Close VanaCore, sync Testing and restart.",
+    "notes": "Hume female Spellfletcher carries an undrawn bow closer to the back while disengaged and keeps it in the left hand between attacks. Close VanaCore, sync Testing and restart.",
     "independentFlintlockModels": true
   },
-  "manifestVersion": "2.2.3-testing.91"
+  "manifestVersion": "2.2.3-testing.92"
 }
