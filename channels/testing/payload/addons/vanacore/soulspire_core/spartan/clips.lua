@@ -21,4 +21,5 @@ return {
     back={stem='zst',frames=21}, -- Guarded retreat
     left={stem='zsu',frames=21}, -- Shield-side step
     right={stem='zsv',frames=21}, -- Spear-side step
+    throw={stem='zsw',frames=52}, -- Javelin Throw
 }

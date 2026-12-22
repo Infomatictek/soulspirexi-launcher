@@ -13,7 +13,7 @@ BANK = "dat-overlay/ROM/68/113.DAT"
 
 
 class Combat(unittest.TestCase):
-    def assert_drawn_spear(self, data, start, frames):
+    def assert_drawn_spear(self, data, start, frames, throw):
         # The Bronze Spear's info record binds reference 118 (joint 76)
         # directly to the right palm when drawn. Decode its child in that
         # space, independent of Studio's unconstrained skeleton evaluation.
@@ -32,10 +32,25 @@ class Combat(unittest.TestCase):
                     channels.append(struct.unpack_from(f"<{frames}f", data, start + 10 + off * 4)
                                     if off else (value,) * frames)
                 pos += width * 8
-            for x, y, z, w, tx, ty, tz, sx, sy, sz in zip(*channels):
+            for frame, (x, y, z, w, tx, ty, tz, sx, sy, sz) in enumerate(zip(*channels)):
                 # Grip at 27% from the butt on the right-hand spear shaft.
                 rear = (1.13749 - .27 * (1.13749 + 1.05956)) * sz
                 axis = (2*(x*z + w*y), 2*(y*z - w*x), 1 - 2*(x*x + y*y))
+                if throw and 22 < frame < 39:
+                    # Exactly one throw. No visible reverse flight on reset.
+                    self.assertAlmostEqual(sx, sy, places=5)
+                    self.assertAlmostEqual(sy, sz, places=5)
+                    self.assertGreater(sz, 0)
+                    self.assertLessEqual(sz, .90001)
+                    if 31 <= frame <= 36:
+                        self.assertLess(sz, .001)
+                    if frame == 28:
+                        self.assertGreater(tx*tx+ty*ty+tz*tz, 6)
+                    if frame < 32:
+                        continue
+                    for t, v in zip((tx, ty, tz), axis):
+                        self.assertLess(abs(t + rear * v), 1e-5)
+                    continue
                 for t, v in zip((tx, ty, tz), axis):
                     self.assertLess(abs(t + rear * v), 1e-5, "Spear misses the drawn hand")
                 for scale in (sx, sy, sz):
@@ -44,9 +59,9 @@ class Combat(unittest.TestCase):
         return 0
 
     def test_spartan_hume_f(self):
-        clips = re.findall(r"stem='(zs[a-v])',frames=(\d+)", (CORE / "spartan/clips.lua").read_text())
-        self.assertEqual([stem for stem, _ in clips], ['zs'+chr(97+i) for i in range(22)])
-        self.assertEqual([int(n) for _, n in clips[-4:]], [21]*4)
+        clips = re.findall(r"stem='(zs[a-w])',frames=(\d+)", (CORE / "spartan/clips.lua").read_text())
+        self.assertEqual([stem for stem, _ in clips], ['zs'+chr(97+i) for i in range(23)])
+        self.assertEqual([int(n) for _, n in clips[-5:]], [21]*4+[52])
         data = (PAYLOAD / BANK).read_bytes()
         self.assertEqual(data[:4], b"zs2_")
         pos = 32
@@ -56,7 +71,7 @@ class Combat(unittest.TestCase):
                 name, n = struct.unpack_from("<4sI", data, pos)
                 self.assertEqual((name, n & 127), ((stem + str(layer)).encode(), 43))
                 self.assertEqual(struct.unpack_from("<H", data, pos + 20)[0], int(frames))
-                mounts += self.assert_drawn_spear(data, pos + 16, int(frames))
+                mounts += self.assert_drawn_spear(data, pos + 16, int(frames), stem == 'zsw')
                 pos += (n >> 7) * 16
             self.assertEqual(mounts, 1)
             if i < 8:

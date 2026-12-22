@@ -7,6 +7,8 @@ local bank, state, pending, draining
 local retry, quiet, nextCheck = 0, 0, 0
 local lastMain, lastSub, qualified
 local attacks = {'jab','high','cut','jab','bash'}
+-- Javelin Throw is JA 503 on the wire. The menu uses 1015 (+512).
+local JAVELIN=503
 -- Distance in actor units covered by a complete left/right stride.
 local strides={run=2.31,back=1.29,left=.824,right=.824}
 local defense = {[0]='wound',[1]='evade',[2]='block',[3]='evade',[4]='block'}
@@ -44,7 +46,7 @@ end
 
 local function context(now)
     local id,zone,job,_,_,_,status = game.self()
-    if not id or id==0 or not zone or job~=1 or (status~=1 and not (status==0 and state))
+    if not id or id==0 or not zone or job~=1 or (status~=1 and not (status==0 and (state or pending)))
         or game.zoning() or (vana.camera and vana.camera.state and (vana.camera.state() or {}).on) then return end
     local soul = vana.soulspire.identity()
     if not soul or not soul.known or soul.character_id~=id or soul.job~=1 or soul.branch~=3 then return end
@@ -67,12 +69,27 @@ end
 -- 0x028 result header, then the first target/result. Stay out of any
 -- unrelated action, including casts, ranged attacks and job abilities.
 function M.receive(e)
-    if not state or e.injected or e.blocked or e.id~=0x028 then return end
+    if e.injected or e.blocked or e.id~=0x028 then return end
     local d=e.data
     if type(d)~='string' or #d<35 or e.size~=#d or bits(d,72,6)==0 or bits(d,182,4)==0 then return end
     local source,target = bits(d,40,32),bits(d,150,32)
     local kind,ws = bits(d,82,4),bits(d,86,16)
+    local cast=kind==6 and bits(d,86,32)==JAVELIN and source~=target and target~=0
+    if not state and not cast and not pending then return end
     local now=vana.time.clock()
+    -- A pull can precede engagement. Only queue an actual local result and
+    -- defer all race, soul, equipment and renderer checks to present().
+    if cast then
+        local id,zone=game.self()
+        if source~=0 and source==id and (not state or state.id==id) then
+            pending={key='throw',priority=3,deadline=now+.6,id=id,zone=zone}
+        end
+        return
+    end
+    if not state then
+        if pending and source==pending.id then pending=nil end
+        return
+    end
     local key,priority
     if source==state.id then
         if kind==3 and clips[ws] then
@@ -104,7 +121,7 @@ local function begin(e,zone,now)
     end
     if not bank.ready() or bank.active() then retry=now+1 return end
     for _,clip in ipairs(bank.clips()) do
-        if clip[1]:match('^zs[a-v]$') then retry=now+10 return end
+        if clip[1]:match('^zs[a-w]$') then retry=now+10 return end
     end
     state={id=e.id,zone=zone,x=e.x,y=e.y,z=e.z,at=now,sample=now,swing=1,untilTime=0,priority=0}
     if not bank.pick({'Spartan',32141,0,0}) then M.reset() retry=now+3 end
@@ -164,13 +181,15 @@ function M.present()
     end
     local now=vana.time.clock()
     if now<retry then return end
+    if pending and now>pending.deadline then pending=nil end
     local e,zone,status=context(now)
+    if pending and pending.id and (not e or e.id~=pending.id or zone~=pending.zone) then pending=nil end
     if not e or (state and (state.id~=e.id or state.zone~=zone)) then
         if state then M.reset() end
         return
     end
     if not state then
-        if status==1 then begin(e,zone,now) end
+        if status==1 or pending then begin(e,zone,now) end
         return
     end
     local s=state
@@ -190,6 +209,16 @@ function M.present()
     local dx,dy,dt=e.x-s.x,e.y-s.y,now-s.sample
     local moving=dx*dx+dy*dy>.000001
     s.x,s.y,s.z,s.sample=e.x,e.y,e.z,now
+    if pending and pending.key=='throw' then
+        pending,quiet,s.yield,s.entered=nil,0,nil,true
+        return play(s,'throw',now,3)
+    end
+    if s.key=='throw' and not s.yield then
+        -- Finish the release during a pull, then allow an immediate run.
+        if now<s.untilTime and (not moving or now<s.untilTime-.58)
+            and (not pending or pending.priority<3) then return end
+        if status==0 then M.reset() return end
+    end
     if status~=1 then
         pending=nil
         if moving or strides[s.key] or not s.key or s.yield or (s.key=='rest' and now>=s.untilTime) then M.reset()
