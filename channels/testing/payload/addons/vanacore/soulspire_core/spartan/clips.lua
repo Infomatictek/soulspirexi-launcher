@@ -17,4 +17,8 @@ return {
     wound={stem='zsp',frames=49}, -- Hit recovery
     bash={stem='zsq',frames=44}, -- Shield bash
     rest={stem='zsr',frames=40}, -- Stand down
+    run={stem='zss',frames=21}, -- Spear run
+    back={stem='zst',frames=21}, -- Guarded retreat
+    left={stem='zsu',frames=21}, -- Shield-side step
+    right={stem='zsv',frames=21}, -- Spear-side step
 }

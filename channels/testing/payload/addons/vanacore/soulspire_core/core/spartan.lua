@@ -7,6 +7,8 @@ local bank, state, pending, draining
 local retry, quiet, nextCheck = 0, 0, 0
 local lastMain, lastSub, qualified
 local attacks = {'jab','high','cut','jab','bash'}
+-- Distance in actor units covered by a complete left/right stride.
+local strides={run=2.31,back=1.29,left=.824,right=.824}
 local defense = {[0]='wound',[1]='evade',[2]='block',[3]='evade',[4]='block'}
 
 local function bits(data, pos, width)
@@ -102,20 +104,51 @@ local function begin(e,zone,now)
     end
     if not bank.ready() or bank.active() then retry=now+1 return end
     for _,clip in ipairs(bank.clips()) do
-        if clip[1]:match('^zs[a-r]$') then retry=now+10 return end
+        if clip[1]:match('^zs[a-v]$') then retry=now+10 return end
     end
-    state={id=e.id,zone=zone,x=e.x,y=e.y,z=e.z,at=now,swing=1,untilTime=0,priority=0}
+    state={id=e.id,zone=zone,x=e.x,y=e.y,z=e.z,at=now,sample=now,swing=1,untilTime=0,priority=0}
     if not bank.pick({'Spartan',32141,0,0}) then M.reset() retry=now+3 end
 end
 
-local function play(s,key,now,priority)
+local function play(s,key,now,priority,speed)
     local c=clips[key]
-    if not bank.play(c.stem,key=='watch',1) then M.reset() retry=now+2 return end
+    if not bank.play(c.stem,key=='watch' or strides[key]~=nil,speed or 1) then M.reset() retry=now+2 return end
     s.key,s.priority=key,priority
-    s.untilTime=now+(c.frames-1)/30
+    s.untilTime=strides[key] and 0 or now+(c.frames-1)/30
     if type(key)=='number' and vana.system and vana.system.play_sound then
         pcall(vana.system.play_sound,vana.paths.addon..'\\spartan\\'..c.stem..'.wav')
     end
+end
+
+-- Movement stays authoritative in the game. Sample the floor plane only,
+-- rotating the measured travel into the facing of a target-locked player.
+local function stride(s,e,dx,dy,dt,now)
+    local h=e.heading or 0
+    local cos,sin=math.cos(h),math.sin(h)
+    local ahead,side=dx*cos-dy*sin,dx*sin+dy*cos
+    local longitudinal=ahead>=0 and 'run' or 'back'
+    local lateral=side>=0 and 'left' or 'right'
+    local key=math.abs(ahead)>=math.abs(side) and longitudinal or lateral
+    -- A small deadband at diagonals prevents restarting on every frame.
+    if s.key==longitudinal and math.abs(side)<1.25*math.abs(ahead) then key=longitudinal
+    elseif s.key==lateral and math.abs(ahead)<1.25*math.abs(side) then key=lateral end
+    local elapsed=now-(s.moved or s.sample)
+    s.moved,s.entered=now,true
+    local speed=math.sqrt(dx*dx+dy*dy)/math.max(dt,math.min(elapsed,.1),.001)
+    if elapsed>.16 or not strides[s.key] then s.velocity=speed
+    else s.velocity=s.velocity+(speed-s.velocity)*math.min(1,elapsed*9) end
+    local pace=math.max(.68,math.min(1.32,s.velocity*(clips[key].frames-1)/(30*strides[key])))
+    if s.key==key then
+        if now<s.checkMotion then return end
+        s.checkMotion=now+.14
+        local track=bank.now()
+        if track and track.stem==clips[key].stem then
+            if math.abs(pace-s.pace)>.08 then bank.speed(pace) s.pace=pace end
+            return
+        end
+    end
+    s.pace,s.checkMotion=pace,now+.14
+    play(s,key,now,0,pace)
 end
 
 local function yield_pose(s)
@@ -154,21 +187,26 @@ function M.present()
         end
         s.loaded=true
     end
-    local moving=(s.x-e.x)^2+(s.y-e.y)^2+(s.z-e.z)^2>.000001
-    s.x,s.y,s.z=e.x,e.y,e.z
-    if moving then s.moved=now end
+    local dx,dy,dt=e.x-s.x,e.y-s.y,now-s.sample
+    local moving=dx*dx+dy*dy>.000001
+    s.x,s.y,s.z,s.sample=e.x,e.y,e.z,now
     if status~=1 then
         pending=nil
-        if moving or not s.key or s.yield or (s.key=='rest' and now>=s.untilTime) then M.reset()
+        if moving or strides[s.key] or not s.key or s.yield or (s.key=='rest' and now>=s.untilTime) then M.reset()
         elseif s.key~='rest' then play(s,'rest',now,0) end
         return
     end
-    if moving or s.yield then
+    if s.yield then
         s.yield=nil
         yield_pose(s)
-        if moving then pending=nil return end
     end
-    if s.moved and now-s.moved<.12 then return end
+    if moving then
+        if now<quiet then return end
+        return stride(s,e,dx,dy,dt,now)
+    end
+    -- Bridge the space between position updates without swallowing a
+    -- combat result arriving on the last step.
+    if strides[s.key] and now-s.moved<.09 and not pending then return end
     local event=pending
     pending=nil
     if event and now<=event.deadline and (event.priority>=2 or now>=quiet) and

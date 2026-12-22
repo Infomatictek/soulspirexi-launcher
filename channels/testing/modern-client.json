@@ -42,8 +42,8 @@
     "packageSize": 96576360,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Penitent gains staff controls and traits in the menus and stronger Dawnfire. Intercessor can equip eligible spears and see its traits. Spellfletcher can equip Fire, Blizzard, Aero, Stone, Thunder or Water scrolls in Ranged. Check the focus descriptions and idle bow position.",
+    "notes": "Hume female Spartan now carries the spear one-handed and guards with the equipped shield while running, sidestepping and backing up in combat. Close VanaCore and run Sync / Repair on Testing.",
     "independentFlintlockModels": true
   },
-  "manifestVersion": "2.2.3-testing.86"
+  "manifestVersion": "2.2.3-testing.87"
 }

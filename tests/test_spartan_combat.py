@@ -44,8 +44,9 @@ class Combat(unittest.TestCase):
         return 0
 
     def test_spartan_hume_f(self):
-        clips = re.findall(r"stem='(zs[a-r])',frames=(\d+)", (CORE / "spartan/clips.lua").read_text())
-        self.assertEqual(len(set(x[0] for x in clips)), 18)
+        clips = re.findall(r"stem='(zs[a-v])',frames=(\d+)", (CORE / "spartan/clips.lua").read_text())
+        self.assertEqual([stem for stem, _ in clips], ['zs'+chr(97+i) for i in range(22)])
+        self.assertEqual([int(n) for _, n in clips[-4:]], [21]*4)
         data = (PAYLOAD / BANK).read_bytes()
         self.assertEqual(data[:4], b"zs2_")
         pos = 32

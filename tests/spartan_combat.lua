@@ -2,6 +2,7 @@ local path='channels/testing/payload/addons/vanacore/soulspire_core/'
 package.path=path..'?.lua;'..package.path
 local now,me,zone,status,race,branch,main,sub=0,0x0100271A,234,1,2,3,1,2
 local x,loaded,owned,stem,turn,open=0,true,false,nil,0,false
+local y,z,heading,pace=0,0,0,1
 local played,wavs={},{}
 local clips=require('spartan.clips')
 local bank={
@@ -9,6 +10,7 @@ local bank={
     pick=function(row) assert(row[2]==32141) owned=true return true end,
     loaded=function() return loaded end, off=function() owned=false stem=nil end,
     stop=function() stem=nil end,
+    speed=function(value) assert(stem and value>=.68 and value<=1.32) pace=value end,
     now=function() if stem then return {stem=stem} end end,
     clips=function()
         local t={}
@@ -16,7 +18,10 @@ local bank={
         return t
     end,
     play=function(k,loop,speed)
-        assert(owned and loaded and loop==(k==clips.watch.stem) and speed==1)
+        local gait=k:match('^zs[s-v]$')~=nil
+        assert(owned and loaded and loop==(gait or k==clips.watch.stem))
+        assert((gait and speed>=.68 and speed<=1.32) or speed==1)
+        pace=speed
         stem=k
         played[#played+1]=k
         return true
@@ -39,7 +44,7 @@ vana={
   equipment=function()return {[0]={container=0,index=1},[1]={container=0,index=2}}end,
   container=function()return {[1]={id=main},[2]={id=sub}}end,
   party=function()return {members={{active=true,target_index=34}}}end,
-  entity=function(n)assert(n==34)return {x=x,y=0,z=0,race=race,id=me,hpp=100,status=status}end
+  entity=function(n)assert(n==34)return {x=x,y=y,z=z,heading=heading,race=race,id=me,hpp=100,status=status}end
  }}
 local m=require('core.spartan')
 local function advance(dt) now=now+dt; m.present() end
@@ -84,8 +89,37 @@ for i=112,119 do
 end
 m.receive(result(me,mob,8,0));advance(.05);assert(not stem)
 advance(3.1);want('watch')
-x=1;advance(.1);assert(not stem)
-advance(.2);want('watch')
+z=1;advance(.1);want('watch')
+for _,hz in ipairs({30,60,120}) do
+    local count=#played
+    for i=1,hz do x=x+3.5/hz;advance(1/hz);want('run') end
+    assert(#played==count+1 and math.abs(pace-1)<.06)
+    advance(.04);want('run')
+    advance(.09);want('watch')
+end
+x=x+.2;advance(.05);want('run')
+for i=1,8 do x=x+.08;advance(.05);want('run') end
+assert(pace<.8)
+local count=#played
+x=x+.1;y=y+.11;advance(.05);want('run')
+assert(#played==count)
+y=y+.1;advance(.05);want('left')
+y=y-.1;advance(.05);want('right')
+x=x-.1;advance(.05);want('back')
+heading=math.pi/2;y=y-.2;advance(.05);want('run')
+stem=nil;y=y-.2;advance(.16);want('run')
+-- No strike replay from a stale result, but accept a fresh stop-to-attack.
+m.receive(result(me,mob,1,0));y=y-.2;advance(.42);want('run')
+advance(.1);want('watch')
+y=y-.2;advance(.05);want('run')
+m.receive(result(me,mob,3,112));advance(.02);want(112)
+advance(3);want('watch')
+y=y-.2;advance(.05);want('run')
+m.receive(result(me,mob,8,0));y=y-.2;advance(.02);assert(not stem)
+y=y-.2;advance(3.1);want('run')
+status=0;y=y-.2;advance(.02);assert(not owned)
+status=1;advance(.1);advance(.1);want('ready')
+heading=0
 status=0;advance(.01);want('rest');advance(1.4);assert(not owned)
 status=1;advance(.1);advance(.1);assert(owned)
 branch=1;advance(.1);assert(not owned)
