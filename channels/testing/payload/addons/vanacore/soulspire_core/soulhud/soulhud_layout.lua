@@ -209,9 +209,13 @@ end
 BESPOKE.zealot = function(kv)
     local seal = num(kv, 'seal_rem')
     local recast = num(kv, 'seal_cd')
-    local communion = num(kv, 'communion_cd')
-    local staff = num(kv, 'staff') > 0
-    local status = staff and (communion > 0 and 'COMMUNION WAIT' or 'COMMUNION READY') or 'EQUIP STAFF'
+    local mark = num(kv, 'mark')
+    local status = num(kv, 'empower') > 0 and 'EMPOWER' or 'RECOVER'
+    if num(kv, 'staff') == 0 then status = 'EQUIP STAFF'
+    elseif num(kv, 'stored') > 0 then status = 'SUN STORED'
+    elseif num(kv, 'daybreak') > 0 then status = 'DAYBREAK READY'
+    elseif mark > 0 then status = 'SUNMARK ' .. mark
+    end
     return {
         pips = pips('Consecration', seal > 0 and 1 or 0, 1, 'gold', seal > 0, status),
         bar = seal > 0 and timerBar('seal', 'Consecration', seal, 'Ready', 20)

@@ -306,8 +306,9 @@
       "highlights": [
         "Equip a supported staff. Choose Heavy Artillery, Rapid Fire or M. Penetration in Job Abilities.",
         "Recover restores MP on damaging shots. Empower spends MP to hit harder.",
-        "Use Consecration before Dawnfire. Add Sunbrand at level 30, then Pillar of Day and Last Light at 50.",
-        "Staff Mastery, Accuracy, Mind, Magic Attack and Magic Accuracy grow with level. Staff Communion requires melee hits."
+        "Use Consecration before a heavy spell. Open with Dawnfire. Follow a damaging staff weapon skill with Daybreak within 6s.",
+        "Mark a target with Sunmark. Let staff hits use its charges or spend them together with Flareglass.",
+        "Follow a heavy hit with Second Sun, then land a staff hit within 8s. Save Day's End for the last quarter of enemy HP."
       ],
       "icon": "zealot",
       "iconPath": null,
@@ -321,6 +322,11 @@
       "roleCategory": "dps",
       "roleLabel": "Damage",
       "spellIds": [
+        "whm_dps_spell_23",
+        "whm_dps_spell_24",
+        "whm_dps_spell_25",
+        "whm_dps_spell_112",
+        "whm_dps_spell_22",
         "whm_dps_spell_28",
         "whm_dps_spell_29",
         "whm_dps_spell_30",

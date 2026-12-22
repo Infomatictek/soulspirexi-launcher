@@ -4,11 +4,11 @@
   "manifestVersion": "2.2.3-testing.88",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
-    "version": "main-spellfletcher-0139",
+    "version": "main-penitent-ranged-0140",
     "branch": "main",
-    "commit": "28b21b6f8609efb38520469dc2d40c7707afdd91",
+    "commit": "c799341b5c37bedc39ff5b62877c85495c8bf804",
     "crystalJobsHooks": 27,
-    "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Spellfletcher can select starter scrolls in Equipment > Ranged and carry a bow on the back. Spellfletcher and Bladewheel fire automatically when engaged. Moving restarts the delay. Only ranged weapon skills spend ammunition."
+    "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Spellfletcher can select starter scrolls in Equipment > Ranged and carry a bow on the back. Spellfletcher and Bladewheel fire automatically when engaged. Moving restarts the delay. Only ranged weapon skills spend ammunition. Penitent gains five Light spells and recovers MP on damaging ranged staff rounds."
   },
   "serverName": "SoulspireXI",
   "tagline": "Faerie Companions (Eos & Titania) • Job Specs • 4-Tier Weaponskill Talent Trees",
@@ -9635,8 +9635,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/abilities.json",
       "targetPath": "vanacore/soulspire_core/cache/abilities.json",
-      "sha256": "cbd894151e32f50170dc28ce9cc961abe69c2845502954044ae160ab51e188d5",
-      "size": 293838
+      "sha256": "078c687359483bf596c5a6573a3bfada0a775d19dd9d96b3a5c912aecfaef24f",
+      "size": 295522
     },
     {
       "category": "addon",
@@ -9649,15 +9649,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/manifest.json",
       "targetPath": "vanacore/soulspire_core/cache/manifest.json",
-      "sha256": "dcaf07bb139c3bb6600cb7d9e94d1cda540d1767817cebd9371db4baf7fdf371",
+      "sha256": "3cdd972b5ecdf01018ba2b9293e523d75e9eb75a00ce0cbff3a26abcedd0684d",
       "size": 1976
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/souls.json",
       "targetPath": "vanacore/soulspire_core/cache/souls.json",
-      "sha256": "bf114dd5f6f5b8cc8dfe1e7e458ab6ff1ab2e025ade2a4328c2820788f6ac2b8",
-      "size": 127434
+      "sha256": "c52076be37c67e650773925d679a1cb4761fba1524b57c579db28a477498a86c",
+      "size": 127706
     },
     {
       "category": "addon",
@@ -9887,7 +9887,7 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-companions.json",
       "targetPath": "vanacore/soulspire_core/data/soul-companions.json",
-      "sha256": "dd47aed6903dfea3336e3f007ac01b0bddbf219a550b2e847aa8cd6bde408584",
+      "sha256": "3b1e29f0086e582cdbceb87028bf78b853a77e0442d953bc5b719c070af52f23",
       "size": 37295
     },
     {
@@ -9915,15 +9915,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_actions.tsv",
       "targetPath": "vanacore/soulspire_core/data/soul_actions.tsv",
-      "sha256": "2e0fd08dee0792608af980949906d14148a78bd0f517b02bbd06303b8a71d7fc",
-      "size": 53889
+      "sha256": "b47f1863c6d27932b20910bac28e0ed4df7dbedab7a18534a96824293f4d2061",
+      "size": 54512
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/visibility.tsv",
       "targetPath": "vanacore/soulspire_core/data/visibility.tsv",
-      "sha256": "3dbf2cb4bb1099e998dc1e270fbcad22c8899018382d6e7fb918299b3023d706",
-      "size": 16350
+      "sha256": "1a6b34ee88d2bd48c9fd402dbc9cb2960c03c1eea717e57292bce07b1f2a0c62",
+      "size": 16481
     },
     {
       "category": "addon",
@@ -10020,8 +10020,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/soulhud_layout.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_layout.lua",
-      "sha256": "66ec39e2ff52e67283e2d2649810998a4f5d593bff5018bd1303147bae8fa675",
-      "size": 59809
+      "sha256": "e81bb702631e39b5cc19aaea7929cc51d3c178fdb51ecf9690b7dd7c4c88333e",
+      "size": 59966
     },
     {
       "category": "addon",
@@ -13025,7 +13025,7 @@
       "packageSize": 96576486,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Spellfletcher can select starter scrolls in Equipment > Ranged and carry a bow on the back. Spellfletcher and Bladewheel fire automatically when engaged. Moving restarts the delay. Only ranged weapon skills spend ammunition."
+      "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Spellfletcher can select starter scrolls in Equipment > Ranged and carry a bow on the back. Spellfletcher and Bladewheel fire automatically when engaged. Moving restarts the delay. Only ranged weapon skills spend ammunition. Penitent gains five Light spells and recovers MP on damaging ranged staff rounds."
     },
     "compat": {
       "profile": "compat",
@@ -13038,7 +13038,7 @@
       "packageSize": 96576486,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Spellfletcher can select starter scrolls in Equipment > Ranged and carry a bow on the back. Spellfletcher and Bladewheel fire automatically when engaged. Moving restarts the delay. Only ranged weapon skills spend ammunition."
+      "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Spellfletcher can select starter scrolls in Equipment > Ranged and carry a bow on the back. Spellfletcher and Bladewheel fire automatically when engaged. Moving restarts the delay. Only ranged weapon skills spend ammunition. Penitent gains five Light spells and recovers MP on damaging ranged staff rounds."
     },
     "native": {
       "profile": "native",
@@ -13051,13 +13051,13 @@
       "packageSize": 96576486,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Spellfletcher can select starter scrolls in Equipment > Ranged and carry a bow on the back. Spellfletcher and Bladewheel fire automatically when engaged. Moving restarts the delay. Only ranged weapon skills spend ammunition.",
+      "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Spellfletcher can select starter scrolls in Equipment > Ranged and carry a bow on the back. Spellfletcher and Bladewheel fire automatically when engaged. Moving restarts the delay. Only ranged weapon skills spend ammunition. Penitent gains five Light spells and recovers MP on damaging ranged staff rounds.",
       "independentFlintlockModels": true
     },
     "manifestVersion": "2.2.3-testing.88"
   },
   "version": "2.2.3-testing.88",
-  "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Spellfletcher can select starter scrolls in Equipment > Ranged and carry a bow on the back. Spellfletcher and Bladewheel fire automatically when engaged. Moving restarts the delay. Only ranged weapon skills spend ammunition.",
+  "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Spellfletcher can select starter scrolls in Equipment > Ranged and carry a bow on the back. Spellfletcher and Bladewheel fire automatically when engaged. Moving restarts the delay. Only ranged weapon skills spend ammunition. Penitent gains five Light spells and recovers MP on damaging ranged staff rounds.",
   "retailCompatibility": [
     {
       "schema": 1,
