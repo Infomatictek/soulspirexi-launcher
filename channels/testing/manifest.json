@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.87",
+  "manifestVersion": "2.2.3-testing.88",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
-    "version": "main-whm-menus-0138",
+    "version": "main-spellfletcher-0139",
     "branch": "main",
-    "commit": "077960d0ca0eee8e72b2db683c4ce68bb47a76c9",
+    "commit": "28b21b6f8609efb38520469dc2d40c7707afdd91",
     "crystalJobsHooks": 27,
-    "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Penitent gains staff controls and traits in the menus and stronger Dawnfire. Intercessor can equip eligible spears and see its traits. Spellfletcher can equip Fire, Blizzard, Aero, Stone, Thunder or Water scrolls in Ranged. Check the focus descriptions and idle bow position."
+    "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Spellfletcher can select starter scrolls in Equipment > Ranged and carry a bow on the back. Spellfletcher and Bladewheel fire automatically when engaged. Moving restarts the delay. Only ranged weapon skills spend ammunition."
   },
   "serverName": "SoulspireXI",
   "tagline": "Faerie Companions (Eos & Titania) • Job Specs • 4-Tier Weaponskill Talent Trees",
@@ -9635,8 +9635,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/abilities.json",
       "targetPath": "vanacore/soulspire_core/cache/abilities.json",
-      "sha256": "eed9d0fc827d380246f55b8ef34e78c7a14948b7cb25ab585a5128706adb3997",
-      "size": 294194
+      "sha256": "cbd894151e32f50170dc28ce9cc961abe69c2845502954044ae160ab51e188d5",
+      "size": 293838
     },
     {
       "category": "addon",
@@ -9649,15 +9649,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/manifest.json",
       "targetPath": "vanacore/soulspire_core/cache/manifest.json",
-      "sha256": "596a110b7d4437bfc41830a134fbed34171908ef3ec587315d706cfbc972c074",
+      "sha256": "dcaf07bb139c3bb6600cb7d9e94d1cda540d1767817cebd9371db4baf7fdf371",
       "size": 1976
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/souls.json",
       "targetPath": "vanacore/soulspire_core/cache/souls.json",
-      "sha256": "40bbd191ebb481b6292ff651ee129079ed80a0929504a1a7b1e4412a0706db42",
-      "size": 127267
+      "sha256": "bf114dd5f6f5b8cc8dfe1e7e458ab6ff1ab2e025ade2a4328c2820788f6ac2b8",
+      "size": 127434
     },
     {
       "category": "addon",
@@ -9887,7 +9887,7 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-companions.json",
       "targetPath": "vanacore/soulspire_core/data/soul-companions.json",
-      "sha256": "dc17629431724fffaacd721eca8e30ba081529bcf69f8824c737e6a69639a272",
+      "sha256": "dd47aed6903dfea3336e3f007ac01b0bddbf219a550b2e847aa8cd6bde408584",
       "size": 37295
     },
     {
@@ -10020,8 +10020,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/soulhud_layout.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_layout.lua",
-      "sha256": "8a2f67b6b8ee19ced99b07873de6551503bbc1d7cd80166991927d01d4c62c86",
-      "size": 59909
+      "sha256": "66ec39e2ff52e67283e2d2649810998a4f5d593bff5018bd1303147bae8fa675",
+      "size": 59809
     },
     {
       "category": "addon",
@@ -10062,8 +10062,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/soulhud_tips.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_tips.lua",
-      "sha256": "2af6bbb791f1cc8f22cc7e39004916888077a1833d0d24cde1c0ba0ef22d5dd6",
-      "size": 99639
+      "sha256": "b8e7d287df7044efe88ee0353e463a495438c2367f8134c8f2686007dae65dfb",
+      "size": 99496
     },
     {
       "category": "addon",
@@ -13017,54 +13017,54 @@
     "baseline": {
       "profile": "baseline",
       "version": "0.9.57",
-      "tag": "v0.9.57-soulspire-native.50",
-      "commitSha": "1b5f4df50cf71f137fd7b8e0693973af56c57265",
+      "tag": "v0.9.57-soulspire-native.51",
+      "commitSha": "3308eccc6b119a9437ea682e73c617b96cf784a4",
       "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.50/soulspirexi-client-experimental-0.9.57-1b5f4df50c-win32.zip",
-      "packageSha256": "ad5ad2372bfb1491716d6e207b5ae1ecf0b798cf6b9051a76e5e077f90e1450b",
-      "packageSize": 96576360,
+      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.51/soulspirexi-client-experimental-0.9.57-3308eccc6b-win32.zip",
+      "packageSha256": "ea7a2e09894a99a39661c5f95527940e09e04333991a4b5591834010042d2854",
+      "packageSize": 96576486,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Penitent gains staff controls and traits in the menus and stronger Dawnfire. Intercessor can equip eligible spears and see its traits. Spellfletcher can equip Fire, Blizzard, Aero, Stone, Thunder or Water scrolls in Ranged. Check the focus descriptions and idle bow position."
+      "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Spellfletcher can select starter scrolls in Equipment > Ranged and carry a bow on the back. Spellfletcher and Bladewheel fire automatically when engaged. Moving restarts the delay. Only ranged weapon skills spend ammunition."
     },
     "compat": {
       "profile": "compat",
       "version": "0.9.57",
-      "tag": "v0.9.57-soulspire-native.50",
-      "commitSha": "1b5f4df50cf71f137fd7b8e0693973af56c57265",
+      "tag": "v0.9.57-soulspire-native.51",
+      "commitSha": "3308eccc6b119a9437ea682e73c617b96cf784a4",
       "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.50/soulspirexi-client-experimental-0.9.57-1b5f4df50c-win32.zip",
-      "packageSha256": "ad5ad2372bfb1491716d6e207b5ae1ecf0b798cf6b9051a76e5e077f90e1450b",
-      "packageSize": 96576360,
+      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.51/soulspirexi-client-experimental-0.9.57-3308eccc6b-win32.zip",
+      "packageSha256": "ea7a2e09894a99a39661c5f95527940e09e04333991a4b5591834010042d2854",
+      "packageSize": 96576486,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Penitent gains staff controls and traits in the menus and stronger Dawnfire. Intercessor can equip eligible spears and see its traits. Spellfletcher can equip Fire, Blizzard, Aero, Stone, Thunder or Water scrolls in Ranged. Check the focus descriptions and idle bow position."
+      "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Spellfletcher can select starter scrolls in Equipment > Ranged and carry a bow on the back. Spellfletcher and Bladewheel fire automatically when engaged. Moving restarts the delay. Only ranged weapon skills spend ammunition."
     },
     "native": {
       "profile": "native",
       "version": "0.9.57",
-      "tag": "v0.9.57-soulspire-native.50",
-      "commitSha": "1b5f4df50cf71f137fd7b8e0693973af56c57265",
+      "tag": "v0.9.57-soulspire-native.51",
+      "commitSha": "3308eccc6b119a9437ea682e73c617b96cf784a4",
       "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.50/soulspirexi-client-experimental-0.9.57-1b5f4df50c-win32.zip",
-      "packageSha256": "ad5ad2372bfb1491716d6e207b5ae1ecf0b798cf6b9051a76e5e077f90e1450b",
-      "packageSize": 96576360,
+      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.51/soulspirexi-client-experimental-0.9.57-3308eccc6b-win32.zip",
+      "packageSha256": "ea7a2e09894a99a39661c5f95527940e09e04333991a4b5591834010042d2854",
+      "packageSize": 96576486,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Hume female Spartan now carries the spear one-handed and guards with the equipped shield while running, sidestepping and backing up in combat. Javelin Throw now has its own overhand release, including pulls before engagement. Close VanaCore and run Sync / Repair on Testing.",
+      "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Spellfletcher can select starter scrolls in Equipment > Ranged and carry a bow on the back. Spellfletcher and Bladewheel fire automatically when engaged. Moving restarts the delay. Only ranged weapon skills spend ammunition.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.87"
+    "manifestVersion": "2.2.3-testing.88"
   },
-  "version": "2.2.3-testing.87",
-  "notes": "Hume female Spartan now carries the spear one-handed and guards with the equipped shield while running, sidestepping and backing up in combat. Javelin Throw now has its own overhand release, including pulls before engagement. Close VanaCore and run Sync / Repair on Testing.",
+  "version": "2.2.3-testing.88",
+  "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Spellfletcher can select starter scrolls in Equipment > Ranged and carry a bow on the back. Spellfletcher and Bladewheel fire automatically when engaged. Moving restarts the delay. Only ranged weapon skills spend ammunition.",
   "retailCompatibility": [
     {
       "schema": 1,
       "region": "US",
       "version": "30261204_0",
       "adapter": "dec26",
-      "packageSha256": "ad5ad2372bfb1491716d6e207b5ae1ecf0b798cf6b9051a76e5e077f90e1450b",
+      "packageSha256": "ea7a2e09894a99a39661c5f95527940e09e04333991a4b5591834010042d2854",
       "registryHash": "6e1f5eb511fb2643",
       "identityHash": "6e1f5eb511fb2643",
       "sha256": "B450DD1FE70208AF15B3FFB4E39B1F30F5FCCEB44229647CC4A3EE45A9A9758C",
@@ -13125,7 +13125,7 @@
       "region": "EU",
       "version": "30261204_0",
       "adapter": "dec26",
-      "packageSha256": "ad5ad2372bfb1491716d6e207b5ae1ecf0b798cf6b9051a76e5e077f90e1450b",
+      "packageSha256": "ea7a2e09894a99a39661c5f95527940e09e04333991a4b5591834010042d2854",
       "registryHash": "6e1f5eb511fb2643",
       "identityHash": "6e1f5eb511fb2643",
       "sha256": "B450DD1FE70208AF15B3FFB4E39B1F30F5FCCEB44229647CC4A3EE45A9A9758C",
@@ -13186,7 +13186,7 @@
       "region": "JP",
       "version": "30261204_0",
       "adapter": "dec26",
-      "packageSha256": "ad5ad2372bfb1491716d6e207b5ae1ecf0b798cf6b9051a76e5e077f90e1450b",
+      "packageSha256": "ea7a2e09894a99a39661c5f95527940e09e04333991a4b5591834010042d2854",
       "registryHash": "6e1f5eb511fb2643",
       "identityHash": "6e1f5eb511fb2643",
       "sha256": "B450DD1FE70208AF15B3FFB4E39B1F30F5FCCEB44229647CC4A3EE45A9A9758C",

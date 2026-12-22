@@ -8,42 +8,42 @@
   "baseline": {
     "profile": "baseline",
     "version": "0.9.57",
-    "tag": "v0.9.57-soulspire-native.50",
-    "commitSha": "1b5f4df50cf71f137fd7b8e0693973af56c57265",
+    "tag": "v0.9.57-soulspire-native.51",
+    "commitSha": "3308eccc6b119a9437ea682e73c617b96cf784a4",
     "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.50/soulspirexi-client-experimental-0.9.57-1b5f4df50c-win32.zip",
-    "packageSha256": "ad5ad2372bfb1491716d6e207b5ae1ecf0b798cf6b9051a76e5e077f90e1450b",
-    "packageSize": 96576360,
+    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.51/soulspirexi-client-experimental-0.9.57-3308eccc6b-win32.zip",
+    "packageSha256": "ea7a2e09894a99a39661c5f95527940e09e04333991a4b5591834010042d2854",
+    "packageSize": 96576486,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Penitent gains staff controls and traits in the menus and stronger Dawnfire. Intercessor can equip eligible spears and see its traits. Spellfletcher can equip Fire, Blizzard, Aero, Stone, Thunder or Water scrolls in Ranged. Check the focus descriptions and idle bow position."
+    "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Spellfletcher can select starter scrolls in Equipment > Ranged and carry a bow on the back. Spellfletcher and Bladewheel fire automatically when engaged. Moving restarts the delay. Only ranged weapon skills spend ammunition."
   },
   "compat": {
     "profile": "compat",
     "version": "0.9.57",
-    "tag": "v0.9.57-soulspire-native.50",
-    "commitSha": "1b5f4df50cf71f137fd7b8e0693973af56c57265",
+    "tag": "v0.9.57-soulspire-native.51",
+    "commitSha": "3308eccc6b119a9437ea682e73c617b96cf784a4",
     "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.50/soulspirexi-client-experimental-0.9.57-1b5f4df50c-win32.zip",
-    "packageSha256": "ad5ad2372bfb1491716d6e207b5ae1ecf0b798cf6b9051a76e5e077f90e1450b",
-    "packageSize": 96576360,
+    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.51/soulspirexi-client-experimental-0.9.57-3308eccc6b-win32.zip",
+    "packageSha256": "ea7a2e09894a99a39661c5f95527940e09e04333991a4b5591834010042d2854",
+    "packageSize": 96576486,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Penitent gains staff controls and traits in the menus and stronger Dawnfire. Intercessor can equip eligible spears and see its traits. Spellfletcher can equip Fire, Blizzard, Aero, Stone, Thunder or Water scrolls in Ranged. Check the focus descriptions and idle bow position."
+    "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Spellfletcher can select starter scrolls in Equipment > Ranged and carry a bow on the back. Spellfletcher and Bladewheel fire automatically when engaged. Moving restarts the delay. Only ranged weapon skills spend ammunition."
   },
   "native": {
     "profile": "native",
     "version": "0.9.57",
-    "tag": "v0.9.57-soulspire-native.50",
-    "commitSha": "1b5f4df50cf71f137fd7b8e0693973af56c57265",
+    "tag": "v0.9.57-soulspire-native.51",
+    "commitSha": "3308eccc6b119a9437ea682e73c617b96cf784a4",
     "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.50/soulspirexi-client-experimental-0.9.57-1b5f4df50c-win32.zip",
-    "packageSha256": "ad5ad2372bfb1491716d6e207b5ae1ecf0b798cf6b9051a76e5e077f90e1450b",
-    "packageSize": 96576360,
+    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.51/soulspirexi-client-experimental-0.9.57-3308eccc6b-win32.zip",
+    "packageSha256": "ea7a2e09894a99a39661c5f95527940e09e04333991a4b5591834010042d2854",
+    "packageSize": 96576486,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Hume female Spartan now carries the spear one-handed and guards with the equipped shield while running, sidestepping and backing up in combat. Javelin Throw now has its own overhand release, including pulls before engagement. Close VanaCore and run Sync / Repair on Testing.",
+    "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Spellfletcher can select starter scrolls in Equipment > Ranged and carry a bow on the back. Spellfletcher and Bladewheel fire automatically when engaged. Moving restarts the delay. Only ranged weapon skills spend ammunition.",
     "independentFlintlockModels": true
   },
-  "manifestVersion": "2.2.3-testing.87"
+  "manifestVersion": "2.2.3-testing.88"
 }

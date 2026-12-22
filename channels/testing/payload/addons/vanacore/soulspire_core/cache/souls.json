@@ -1252,7 +1252,7 @@
       "canonicalKey": "huntsman",
       "displayName": "Fangbound",
       "highlights": [
-        "Lv.10 QoL: Auto-equips Crossbow & Bolts if empty, 100% Ammo Recycle, zero ranged distance penalty; +12/16/20/25% HP, +15/25/35/50 Archery/Marksmanship, +12/20/28/38 RACC, +15/22/30/40% Snapshot/Rapid Shot, +8/12/16/22 Store TP with active pet.",
+        "Lv.10 QoL: Auto-equips Crossbow & Bolts if empty, only ranged weapon skills spend ammo, zero ranged distance penalty; +12/16/20/25% HP, +15/25/35/50 Archery/Marksmanship, +12/20/28/38 RACC, +15/22/30/40% Snapshot/Rapid Shot, +8/12/16/22 Store TP with active pet.",
         "Warden's Ration: Ranged WSs heal your active beast for 15/18/20/22% Beast Max HP and grant +250 Pet TP.",
         "Glacial Tusker (Wild Raaz Lv.10+ / Cehuetzi Lv.75): Tier 6 -60% DMG Dealt (0.12x WS, 0.25x Pet Mobskill), +40..70% Pet HP, -30% Pet DT, 100% AoE/Conal immunity, +60..120 Pet Enmity, 100% Master->Pet enmity transfer & 80% Cure (+100% overheal) forwarding.",
         "Volcanic Saurian (Stalker Raptor Lv.10+ / Gabbrath Lv.75): Tier 2 Hybrid -25% DMG Dealt (0.50x WS) + -25 Enmity, 15y Party Pack Aura (+8..20 ACC/RACC & +8..15% ATK/RATK).",
@@ -1288,10 +1288,11 @@
       "canonicalKey": "arcanearcher",
       "displayName": "Spellfletcher",
       "highlights": [
+        "Engage and stand still to shoot automatically. Moving restarts the bow delay. Turning in place is safe.",
         "Attunement Arrow works from Lv.10. A landed bow shot marks one enemy for 10/12/12/14 seconds at Lv.10/30/50/70+.",
         "The first matching party spell or skillchain gains 12/15/18/20% damage at Lv.10/30/50/70+.",
         "A solo Arcane Archer can claim its own mark with an elemental bow weapon skill at half the bonus.",
-        "One live mark per archer and per enemy. Misses spend one arrow and start the recast without replacing a mark."
+        "One live mark per archer and per enemy. Misses start the recast without replacing a mark. Only bow weapon skills spend arrows."
       ],
       "icon": "arcanearcher",
       "iconPath": null,
@@ -1367,7 +1368,7 @@
       "canonicalKey": "imperialarcher",
       "displayName": "Amatsu",
       "highlights": [
-        "Open weapon choice; equipping a Bow grants A+ Archery skill, 100% Recycle (0 arrows used), +R.Acc/R.Atk/Snapshot.",
+        "Open weapon choice; equipping a Bow grants A+ Archery skill, free shots except for bow weapon skills, +R.Acc/R.Atk/Snapshot.",
         "Auto-attacks with Bow + Arrow up to 20y outside melee range and suffers zero point-blank Bow penalty.",
         "Oisoya Shot (25s CD, 20y): ranged piercing arrow that restores +200-350 TP, primes Chainbound, and grants Drawn Oisoya & Cosmic Brand.",
         "Tachi WS -> Drawn Oisoya (+TP Bonus, +WSD, +R.Atk%, +125 TP refund on next Archery WS); Archery WS -> Cosmic Brand (+TP Bonus, +WSD, +SC Dmg on next Tachi).",
@@ -1941,7 +1942,7 @@
       "roleCategory": "dps",
       "roleLabel": "Damage",
       "spellIds": [],
-      "summary": "Tier 1 Pure Damage Corsair spec (Lv10+): Deadeye Chamber, Powder Mark Quick Draw detonations, zero self-healing, and 100% Bullet/Card recycle.",
+      "summary": "Tier 1 Pure Damage Corsair spec (Lv10+): Deadeye Chamber, Powder Mark Quick Draw detonations, zero self-healing, and full Card recycle. Only ranged weapon skills spend bullets.",
       "traitIds": [
         "cor_ranged_dps_trait_flintlock-deadeye"
       ],
@@ -1988,7 +1989,7 @@
       "roleCategory": "support",
       "roleLabel": "Support",
       "spellIds": [],
-      "summary": "Tier 3 Pure Support Corsair spec (Lv10+): High-Roller Stakes with Safe Standing (Roll 8-9 floor), 150% Overdrive on Lucky/XI, 3 active rolls, Card Counting Quick Draw, and 100% Bullet/Card recycle.",
+      "summary": "Tier 3 Pure Support Corsair spec (Lv10+): High-Roller Stakes with Safe Standing (Roll 8-9 floor), 150% Overdrive on Lucky/XI, 3 active rolls, Card Counting Quick Draw, and full Card recycle. Only ranged weapon skills spend bullets.",
       "traitIds": [
         "cor_support_trait_high-roller-stakes"
       ],
@@ -2033,7 +2034,7 @@
       "roleCategory": "tank",
       "roleLabel": "Tank",
       "spellIds": [],
-      "summary": "Tier 6 Pure Tank Corsair spec (Lv10+): requires 1H Sword + Gun (optional Buckler or 12% Pistol-Guard block), single-target Point-Blank Pistol WSs, Salt-Spray Stoneskin, and 100% Bullet/Card recycle.",
+      "summary": "Tier 6 Pure Tank Corsair spec (Lv10+): requires 1H Sword + Gun (optional Buckler or 12% Pistol-Guard block), single-target Point-Blank Pistol WSs, Salt-Spray Stoneskin, and full Card recycle. Only ranged weapon skills spend bullets.",
       "traitIds": [
         "cor_tank_trait_blackwake-bulwark"
       ],
@@ -2237,17 +2238,15 @@
     },
     {
       "abbreviation": "BLW",
-      "abilityIds": [
-        "dnc_dps_ability_throwing-stance"
-      ],
+      "abilityIds": [],
       "branchId": 2,
       "calling": "strikers",
       "callingTag": "Damage",
       "canonicalKey": "bladewheel",
       "displayName": "Bladewheel",
       "highlights": [
-        "Auto-attacks with equipped chakram when outside melee range.",
-        "Throwing Stance (JA): overrides melee auto-attacks with chakram throws at all ranges.",
+        "Engage and stand still to throw automatically, even at point-blank range.",
+        "Moving restarts the throw delay. Turning in place keeps your progress.",
         "Unlocks 12 custom Dancer Throwing weaponskills (Lv 5-75).",
         "Steps and offensive Flourishes work up to 20 yalms.",
         "Drain, Aspir, and Haste Samba trigger on ranged chakram hits.",
@@ -2265,7 +2264,7 @@
       "roleCategory": "dps",
       "roleLabel": "Ranged Chakram Dancer",
       "spellIds": [],
-      "summary": "Ranged chakram spec: auto-attacks with your chakram when out of melee range (or at all ranges with Throwing Stance), unlocks 12 Throwing weaponskills, and lets Steps, Flourishes, and Sambas work at range.",
+      "summary": "Throw a Main chakram automatically at any distance up to 20 yalms. Add a second chakram in Sub to alternate hands. Steps, Flourishes and Sambas work at range.",
       "traitIds": [],
       "weaponMode": "vanilla",
       "weaponModeLabel": "Standard Job Weapons"

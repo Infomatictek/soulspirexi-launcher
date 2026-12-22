@@ -2577,16 +2577,6 @@
       "unlockLevel": 10
     },
     {
-      "description": "Toggle (5s recast): when active, replaces close-range melee swings so your Dancer throws their equipped Chakram at all ranges (0–20y).",
-      "id": "dnc_dps_ability_throwing-stance",
-      "jobKey": "DNC",
-      "kind": "ability",
-      "name": "Throwing Stance",
-      "recast": "5s",
-      "soulId": "dnc_dps",
-      "unlockLevel": 10
-    },
-    {
       "description": "15y party lifesteal aura that heals allies from physical damage dealt and converts overhealing into Crimson Veil Stoneskin barriers (Lv. 10).",
       "id": "dnc_healer_ability_drain-samba",
       "jobKey": "DNC",
@@ -6648,7 +6638,7 @@
       "unlockLevel": 1
     },
     {
-      "description": "Provides starter Crossbow and bolts at Lv. 10 if empty, full Ammo Recycle, no ranged distance damage penalty, and growing Max HP, Archery/Marksmanship skill, Ranged Accuracy, Snapshot/Rapid Shot, and Store TP while a pet is active.",
+      "description": "Provides starter Crossbow and bolts at Lv. 10 if empty, only ranged weapon skills spend ammo, no ranged distance damage penalty, and growing Max HP, Archery/Marksmanship skill, Ranged Accuracy, Snapshot/Rapid Shot, and Store TP while a pet is active.",
       "id": "rng_tank_trait_primeval-pack",
       "jobKey": "RNG",
       "kind": "trait",

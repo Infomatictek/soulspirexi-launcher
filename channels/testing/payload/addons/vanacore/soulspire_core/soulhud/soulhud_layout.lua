@@ -1158,12 +1158,10 @@ end
 -- 18. DNC: bladewheel, vampire, miragesentinel
 -- =============================================================================
 BESPOKE.bladewheel = function(kv)
-    local stance = num(kv, 'throw_stance') > 0
     local fm     = num(kv, 'fm')
     local amRem  = num(kv, 'am_rem')
-    local right  = stance and 'THROW: ON' or 'THROW: AUTO'
     return {
-        pips = pips('FM', fm, 5, 'crimson', stance, right),
+        pips = pips('FM', fm, 5, 'crimson', true, 'THROW: AUTO'),
         bar  = timerBar('am', 'Chakram Aftermath', amRem, 'Ready', 60),
     }
 end
