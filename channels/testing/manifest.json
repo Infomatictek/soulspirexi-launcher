@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.86",
+  "manifestVersion": "2.2.3-testing.87",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
     "version": "main-whm-menus-0138",
@@ -10917,22 +10917,22 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/spartan.lua",
       "targetPath": "vanacore/soulspire_core/core/spartan.lua",
-      "sha256": "0109ba1c625555f8513cf38d8967881b35cd024cf3dcf4eb973a2c1763c4537e",
-      "size": 7156
+      "sha256": "1f6081f7fe64478f4dc12c74d741cc1844cc16a2149228eebe64b61fdc14418f",
+      "size": 10398
     },
     {
       "category": "dat",
       "sourcePath": "channels/testing/payload/dat-overlay/ROM/68/113.DAT",
       "targetPath": "ROM/68/113.DAT",
-      "sha256": "4d7d221a8b7ce73c6593b65312ba16f05ada5df30f55b3f1f13db8caef945db6",
-      "size": 496752
+      "sha256": "e9f306d9ed0afe2c9d9532f2030ee01e1e52c0a2619a2c0b480a226e0af6959f",
+      "size": 582528
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/spartan/clips.lua",
       "targetPath": "vanacore/soulspire_core/spartan/clips.lua",
-      "sha256": "82dfcf954798804b8159387f7dc58057db51dfbfc54e806ecd98ae7e2f69a29d",
-      "size": 901
+      "sha256": "1dfe1e4da745dedc4bb8e46ba837ce388cea8910124a45a9c9f461ff8f398701",
+      "size": 1155
     },
     {
       "category": "addon",
@@ -13051,13 +13051,13 @@
       "packageSize": 96576360,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Penitent gains staff controls and traits in the menus and stronger Dawnfire. Intercessor can equip eligible spears and see its traits. Spellfletcher can equip Fire, Blizzard, Aero, Stone, Thunder or Water scrolls in Ranged. Check the focus descriptions and idle bow position.",
+      "notes": "Hume female Spartan now carries the spear one-handed and guards with the equipped shield while running, sidestepping and backing up in combat. Javelin Throw now has its own overhand release, including pulls before engagement. Close VanaCore and run Sync / Repair on Testing.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.86"
+    "manifestVersion": "2.2.3-testing.87"
   },
-  "version": "2.2.3-testing.86",
-  "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Penitent gains staff controls and traits in the menus and stronger Dawnfire. Intercessor can equip eligible spears and see its traits. Spellfletcher can equip Fire, Blizzard, Aero, Stone, Thunder or Water scrolls in Ranged. Check the focus descriptions and idle bow position.",
+  "version": "2.2.3-testing.87",
+  "notes": "Hume female Spartan now carries the spear one-handed and guards with the equipped shield while running, sidestepping and backing up in combat. Javelin Throw now has its own overhand release, including pulls before engagement. Close VanaCore and run Sync / Repair on Testing.",
   "retailCompatibility": [
     {
       "schema": 1,
