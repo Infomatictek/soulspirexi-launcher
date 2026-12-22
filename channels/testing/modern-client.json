@@ -42,8 +42,8 @@
     "packageSize": 96576486,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Spellfletcher can select starter scrolls in Equipment > Ranged and carry a bow on the back. Spellfletcher and Bladewheel fire automatically when engaged. Moving restarts the delay. Only ranged weapon skills spend ammunition. Penitent gains five Light spells and recovers MP on damaging ranged staff rounds.",
+    "notes": "Hume female Spartan keeps native footwork through guard, stops and turns. The upper body moves with each stride and recovers the one-handed spear grip during transitions. Close VanaCore, run Sync / Repair on Testing and restart. Spellfletcher can select starter scrolls in Equipment > Ranged and carry a bow on the back. Spellfletcher and Bladewheel fire automatically when engaged. Moving restarts the delay. Only ranged weapon skills spend ammunition. Penitent gains five Light spells and recovers MP on damaging ranged staff rounds.",
     "independentFlintlockModels": true
   },
-  "manifestVersion": "2.2.3-testing.89"
+  "manifestVersion": "2.2.3-testing.90"
 }

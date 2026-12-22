@@ -67,7 +67,7 @@ class Combat(unittest.TestCase):
         pos = 32
         for i, (stem, frames) in enumerate(clips):
             mounts = 0
-            carry = stem in {"zss", "zst", "zsu", "zsv"}
+            carry = stem in {"zsj", "zss", "zst", "zsu", "zsv"}
             for layer in ([1] if carry else range(3)):
                 name, n = struct.unpack_from("<4sI", data, pos)
                 self.assertEqual((name, n & 127), ((stem + str(layer)).encode(), 43))
@@ -79,6 +79,18 @@ class Combat(unittest.TestCase):
                     self.assertEqual(rows, 71)
                     self.assertEqual([struct.unpack_from("<i", data, pos + 26 + row * 84)[0]
                                       for row in range(rows)], list(range(26, 97)))
+                    # Measure the actual lumbar and chest rotation keys.
+                    for joint in (27, 28):
+                        base = pos + 26 + (joint-26)*84 + 4
+                        offsets = struct.unpack_from("<4i", data, base)
+                        const = struct.unpack_from("<4f", data, base+16)
+                        keys = list(zip(*(struct.unpack_from(f"<{frames}f", data, pos+26+4*off)
+                                          if off else (v,)*int(frames) for off,v in zip(offsets,const))))
+                        def distance(a,b):
+                            return sum((x-y)**2 for x,y in zip(a,b))**.5
+                        self.assertLess(distance(keys[0],keys[-1]),1e-5)
+                        self.assertGreater(max(distance(keys[0],k) for k in keys),.015)
+                        self.assertLess(max(distance(a,b) for a,b in zip(keys,keys[1:])),.05)
                 mounts += self.assert_drawn_spear(data, pos + 16, int(frames), stem == 'zsw')
                 pos += (n >> 7) * 16
             self.assertEqual(mounts, 1)
@@ -102,6 +114,8 @@ class Combat(unittest.TestCase):
         prev = os.getcwd()
         try:
             os.chdir(REPO)
-            LuaRuntime().execute((REPO/"tests/spartan_combat.lua").read_text())
+            for observe in (True, False):
+                with self.subTest(queue_reader=observe):
+                    LuaRuntime().execute((REPO/"tests/spartan_combat.lua").read_text(), observe)
         finally:
             os.chdir(prev)

@@ -4,6 +4,7 @@ local M = {}
 local clips = require('spartan.clips')
 local game = vana.game
 local bank, state, pending, draining
+local readUpper
 local retry, quiet, nextCheck = 0, 0, 0
 local lastMain, lastSub, qualified
 local attacks = {'jab','high','cut','jab','bash'}
@@ -113,12 +114,56 @@ function M.receive(e)
     end
 end
 
+-- The .50 loader exposes now() for our clip, including when it is fading.
+-- Its clips() closes over two read-only helpers that also see OTHER clips.
+-- Bind them once by name on this instance. Never modify the shared loader,
+-- game code, or another track. Stripped builds use the timed fallback.
+local function queueReader(loader)
+    if not debug or type(debug.getupvalue)~='function' then return end
+    local mine,tracks
+    for i=1,32 do
+        local name,value=debug.getupvalue(loader.clips,i)
+        if not name then break end
+        if name=='mine' then mine=value end
+        if name=='tracks' then tracks=value end
+    end
+    if type(mine)~='function' or type(tracks)~='function' then return end
+    return function()
+        local actor,part=mine()
+        if not actor or not part then return end
+        local upper={}
+        for _,t in ipairs(tracks(part)) do
+            if t.layer==1 and not t.stem:match('^zs[a-w]$') then
+                upper[t.at]=t.stem
+            end
+        end
+        return upper
+    end
+end
+
+local function newUpper(s)
+    if not readUpper then return false end
+    local ok,upper=pcall(readUpper)
+    if not ok then readUpper=nil end
+    if not ok or not upper then s.upper=nil return false end
+    local previous=s.upper or {}
+    s.upper=upper
+    -- Track order can change while clips crossfade. Reclaim once per
+    -- arrival, never repeatedly for a native clip which is fading out.
+    for id,stem in pairs(upper) do
+        if previous[id]~=stem then return true end
+    end
+    return false
+end
+
 local function begin(e,zone,now)
     if not bank then
         -- Use the native client's motion loader. Do not turn on the camera.
         local chunk=loadfile(vana.paths.addons..'\\vanacore\\freecam\\anim.lua')
         if not chunk then error('Missing native motion loader') end
         bank=chunk()
+        local ok,reader=pcall(queueReader,bank)
+        if ok then readUpper=reader end
     end
     if not bank.ready() or bank.active() then retry=now+1 return end
     for _,clip in ipairs(bank.clips()) do
@@ -132,36 +177,46 @@ local function play(s,key,now,priority,speed)
     local c=clips[key]
     if not bank.play(c.stem,key=='watch' or strides[key]~=nil,speed or 1) then M.reset() retry=now+2 return end
     s.key,s.priority=key,priority
-    if not strides[key] then s.carryHeading,s.refresh=nil,nil end
-    s.untilTime=strides[key] and 0 or now+(c.frames-1)/30
+    if not strides[key] and key~='watch' then
+        s.carryHeading,s.refresh,s.phase,s.upper=nil,nil,nil,nil
+    end
+    s.untilTime=(strides[key] or key=='watch') and 0 or now+(c.frames-1)/30
     if type(key)=='number' and vana.system and vana.system.play_sound then
         pcall(vana.system.play_sound,vana.paths.addon..'\\spartan\\'..c.stem..'.wav')
     end
 end
 
 local function carry(s,key,heading,pace,now)
-    -- Check the upper layer even on frames without a fresh position.
-    -- A native direction change can leave our old track fading, so a
-    -- sharp pivot gets an early reassertion even while it still exists.
+    local arriving=newUpper(s)
+    local same=s.key==key
     local turn=s.carryHeading and math.cos(heading-s.carryHeading)<.5
     local pivot=turn and now>=(s.nextTurn or 0)
-    local restore=s.refresh or pivot
+    local track=bank.now()
+    local live=track and s.key and track.stem==clips[s.key].stem
+    local continuous=same or (strides[s.key] and strides[key])
+    -- Preserve cycle position through a correction or a direction change.
+    -- Even when the original track has vanished, advance from its last key.
+    if not continuous then s.phase=nil
+    elseif live and track.frame then s.phase=track.frame
+    elseif s.phase then s.phase=s.phase+30*(s.pace or 1)*(now-s.phaseTime) end
+    s.phaseTime=now
+    local follow=s.refresh
     s.refresh=nil
-    if s.key==key and not restore then
-        local track=bank.now()
-        if track and track.stem==clips[key].stem then
-            if math.abs(pace-s.pace)>.04 then bank.speed(pace) s.pace=pace end
-            return
-        end
-    elseif s.key and not strides[s.key] and bank.now() then
-        -- Release any lingering full-body loop. Cover the handoff now
-        -- and again after the game queues its own movement next frame.
-        bank.stop()
-        s.refresh=true
+    if same and live and not (arriving or pivot or follow) then
+        if math.abs(pace-s.pace)>.04 then bank.speed(pace) s.pace=pace end
+        return
     end
+    -- Guard and travel only have layer 1. Stop would request the game's
+    -- default polearm again on the next frame. Hand off directly instead.
+    if not s.upper and (not same or pivot) then s.refresh=true end
     if pivot then s.nextTurn=now+.12 end
     s.carryHeading,s.pace=heading,pace
     play(s,key,now,0,pace)
+    if state==s and s.phase then
+        s.phase=s.phase%(clips[key].frames-1)
+        bank.frame(s.phase)
+        bank.pause(false)
+    end
 end
 
 -- Movement stays authoritative in the game. Sample the floor plane only,
@@ -188,6 +243,7 @@ end
 local function yield_pose(s)
     if s.key and bank.now() then bank.stop() end
     s.key,s.priority,s.untilTime=nil,0,0
+    s.phase,s.upper,s.refresh,s.carryHeading=nil,nil,nil,nil
 end
 
 function M.present()
@@ -263,12 +319,9 @@ function M.present()
         return play(s,event.key,now,event.priority)
     end
     if now<quiet or (now<s.untilTime and s.key~='rest') then return end
-    if s.key=='watch' then
-        local playing=bank.now()
-        if playing and playing.stem==clips.watch.stem then return end
-    end
     local draw=not s.entered and not s.moved and not s.key
     s.entered=true
-    play(s,draw and 'ready' or 'watch',now,0)
+    if draw then return play(s,'ready',now,0) end
+    carry(s,'watch',e.heading or 0,1,now)
 end
 return M
