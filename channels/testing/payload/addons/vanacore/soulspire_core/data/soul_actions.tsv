@@ -514,3 +514,24 @@ valkyrie	ability	1727	Angelic Armament	Increases polearm skill and reduces physi
 valkyrie	ability	1728	Divine Sacrifice	Maintain two Covenants, three at level 30 and four at 60. Maximum pledge size grows with level.
 valkyrie	ability	1729	Burden Bearer	Reduces Sin penalties. Improves at levels 45 and 65.
 valkyrie	ability	1730	Blood of Heaven	Improves conversion of sacrificed HP into MP for an ally. Improves again at level 55.
+sensei	ability	1679	Sensei's Flow	Guard with a staff and draw enemies away from your allies.
+necromancer	ability	1683	Harbinger's Drain	Restore HP to your living undead with scythe weapon skills.
+necromancer	ability	1684	Dark Pact	Gain Double Attack, Store TP and Accuracy while your undead is active.
+necromancer	ability	1685	Grim Conversion	Convert casting bonuses into accuracy, attack, haste and weapon skill damage.
+inquisitor	ability	1686	Runeweft's Ward	Hold three runes, preserve them through attacks and retaliate after parrying.
+minstrel	ability	1693	Provocateur's Bulwark	Draw enemies with offensive songs and weaken them with debuffs.
+ronin	ability	1694	Ronin's Mushin	Use a great katana to anticipate attacks and defer damage with Mushin.
+kagemusha	ability	1697	Kagemusha Phantom	Wield two katanas to cast ninjutsu faster and maintain shadows without tools.
+azurebastion	ability	1698	Azure Carapace	Strengthen your defenses with Chitin Carapace and protect your spellcasting.
+crimsonduelist	ability	1699	Crimson Riposte	Parry with a sword and an empty off hand to counterattack and build enmity.
+vanguard	ability	1700	Ironlink's Core	Use a Valoredge automaton to hold one enemy without risking overload.
+defender	ability	1701	Aegis Devotion	Strengthen your club and shield skills, block more often and gain TP on blocks.
+alphawarden	ability	1702	Alpha's Soul-Link	Call guardian beasts without jugs and share damage through Soul-Link.
+dreadnought	ability	1703	Dreadnought's Carapace	Improve parrying, scythe skill and dark magic as you level.
+miragesentinel	ability	1704	Mirage Rhythm	Equip two daggers to improve attack speed, parrying and Subtle Blow.
+buccaneer	ability	1715	Blackwake Bulwark	Replace party rolls with Galleon's Roll to protect yourself.
+huntsman	ability	1717	Warden's Ration	Heal your beast and grant it TP with archery and marksmanship weapon skills.
+huntsman	ability	1718	Primeval Pack	Increase maximum HP and ranged skill. Gain Store TP while your beast is active.
+huntsman	ability	1719	Apex Bond	Choose a tusker to hold enemies or a saurian to strengthen your party.
+phantom	ability	1769	Elusive Presence	Raise maximum HP and evasion. Evading melee attacks with a dagger or katana builds enmity.
+skyborn	ability	1770	Guarded Landing	Raise maximum HP and polearm skill. Intercept a hit with Skyward Guard from level 30 to gain a ward.

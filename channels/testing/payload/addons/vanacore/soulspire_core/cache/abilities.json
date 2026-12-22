@@ -2871,6 +2871,17 @@
       "unlockLevel": 10
     },
     {
+      "actionId": 1770,
+      "description": "Raise maximum HP and polearm skill. Intercept a hit with Skyward Guard from level 30 to gain a ward.",
+      "id": "drg_tank_trait_1770",
+      "jobKey": "DRG",
+      "kind": "trait",
+      "name": "Guarded Landing",
+      "recast": "",
+      "soulId": "drg_tank",
+      "unlockLevel": 10
+    },
+    {
       "actionId": 589,
       "description": "Strike with your Scythe. Land during enemy recovery for greater damage, with a finishing bonus from Lv.50. 16s recast.",
       "id": "drk_dps_ability_589",
@@ -4661,6 +4672,17 @@
       "unlockLevel": 1
     },
     {
+      "actionId": 1769,
+      "description": "Raise maximum HP and evasion. Evading melee attacks with a dagger or katana builds enmity.",
+      "id": "thf_tank_trait_1769",
+      "jobKey": "THF",
+      "kind": "trait",
+      "name": "Elusive Presence",
+      "recast": "",
+      "soulId": "thf_tank",
+      "unlockLevel": 10
+    },
+    {
       "description": "Shortened to a 15s recast with zero self-HP loss. Restores a targeted ally's MP.",
       "id": "whm_healer_ability_devotion",
       "jobKey": "WHM",
@@ -6318,6 +6340,7 @@
       "unlockLevel": 50
     },
     {
+      "actionId": 1684,
       "description": "While an Undead thrall is active, grants scaling Double Attack, Store TP, and Accuracy.",
       "id": "blm_tank_trait_dark-pact",
       "jobKey": "BLM",
@@ -6325,9 +6348,10 @@
       "name": "Dark Pact",
       "recast": "",
       "soulId": "blm_tank",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
+      "actionId": 1685,
       "description": "Converts Magic Accuracy into Accuracy, Magic Attack Bonus into Attack, Fast Cast into Haste, and Magic Burst Bonus into Weapon Skill Damage.",
       "id": "blm_tank_trait_grim-conversion",
       "jobKey": "BLM",
@@ -6335,17 +6359,18 @@
       "name": "Grim Conversion",
       "recast": "",
       "soulId": "blm_tank",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
-      "description": "Eligible Scythe weapon skills restore a dependable share of Max HP to Tank Thralls (Undead Warrior / Dullahan) and heal Caster Thralls (Undead Mage / Corse) based on weapon-skill damage dealt.",
+      "actionId": 1683,
+      "description": "Restore HP to your living undead with scythe weapon skills.",
       "id": "blm_tank_trait_harbinger-s-drain",
       "jobKey": "BLM",
       "kind": "trait",
       "name": "Harbinger's Drain",
       "recast": "",
       "soulId": "blm_tank",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "description": "Healing Blue Magic splashes across nearby party members within 15y, while dual-wield hits build Azure Catalyst (max 5) to unleash Azure Mending Wave party HP and MP recovery at 5 stacks or on Sword/Club weapon skills.",
@@ -6368,6 +6393,7 @@
       "unlockLevel": 1
     },
     {
+      "actionId": 1698,
       "description": "Grants early Dual Wield, uninterruptible casting, and Chitin Carapace stacking (max 5, 15s) from designated physical Blue Magic—empowering defensive Blue Magic with extra potency and MP return at 3+ stacks.",
       "id": "blu_tank_trait_azure-carapace",
       "jobKey": "BLU",
@@ -6375,9 +6401,10 @@
       "name": "Azure Carapace",
       "recast": "",
       "soulId": "blu_tank",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
+      "actionId": 1554,
       "description": "Unlocks wielding a weapon in each hand and reduces dual-wield attack delay.",
       "id": "blu_tank_trait_dual-wield",
       "jobKey": "BLU",
@@ -6385,7 +6412,7 @@
       "name": "Dual Wield",
       "recast": "",
       "soulId": "blu_tank",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "description": "Unlocks wielding a weapon in each hand and reduces dual-wield attack delay as you level.",
@@ -6418,6 +6445,7 @@
       "unlockLevel": 1
     },
     {
+      "actionId": 1693,
       "description": "Grants heavy Volatile and Cumulative Enmity on offensive and debuff songs, passively empowers active Minne, Paeon, and Scherzo auras, and strengthens tank survivability and spell interruption resistance as you level.",
       "id": "brd_tank_trait_provocateur-s-bulwark",
       "jobKey": "BRD",
@@ -6425,9 +6453,10 @@
       "name": "Provocateur's Bulwark",
       "recast": "",
       "soulId": "brd_tank",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
+      "actionId": 1702,
       "description": "Enables zero-jug Guardian Beasts (Crab, Beetle, Tortoise, Tiger), always-on Soul-Link damage sharing, master enmity funneling, Guardian AoE/conal immunity, Cure and overheal mirroring, and pet-healing 1H Axe weapon skills when wielding a 1H Axe with an empty Sub slot.",
       "id": "bst_tank_trait_alpha-s-soul-link",
       "jobKey": "BST",
@@ -6435,7 +6464,7 @@
       "name": "Alpha's Soul-Link",
       "recast": "",
       "soulId": "bst_tank",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "description": "Replaces party Phantom Roll with the self-only Deadeye Chamber buff (15s recast, 30s duration) and empowers Quick Draw (2 charges, 10s recharge) to apply a 10s Powder Mark that Marksmanship weapon skills detonate for bonus fire damage and TP.",
@@ -6458,6 +6487,7 @@
       "unlockLevel": 1
     },
     {
+      "actionId": 1715,
       "description": "Replaces party rolls with the defensive self-only Galleon's Roll (20s recast, 60s duration) and turns one-handed Sword weapon skills into Point-Blank Pistol enmity blasts with self-healing and Grapeshot stacking (max 3) for Quick Draw Salt-Spray barriers.",
       "id": "cor_tank_trait_blackwake-bulwark",
       "jobKey": "COR",
@@ -6465,7 +6495,7 @@
       "name": "Blackwake Bulwark",
       "recast": "",
       "soulId": "cor_tank",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "description": "Turns Drain Samba into a scaling 15y party lifesteal aura whose overhealing forms Crimson Veil Stoneskin barriers, while Steps grant 2 Finishing Moves and party healing and Dagger/Throwing weapon skills detonate up to 5 Finishing Moves for AoE healing and cleansing.",
@@ -6478,6 +6508,7 @@
       "unlockLevel": 1
     },
     {
+      "actionId": 1554,
       "description": "Unlocks wielding a weapon in each hand and reduces dual-wield attack delay.",
       "id": "dnc_tank_trait_dual-wield",
       "jobKey": "DNC",
@@ -6485,9 +6516,10 @@
       "name": "Dual Wield",
       "recast": "",
       "soulId": "dnc_tank",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
+      "actionId": 1704,
       "description": "Dual Dagger Mastery enhances Dual Wield speed, Parry Rate, Subtle Blow, and Dagger/Parrying skills while enabling Fan Dance Rhythm—a Waltz-friendly defensive stance whose decaying mitigation is recharged by Dagger weapon skills.",
       "id": "dnc_tank_trait_mirage-rhythm",
       "jobKey": "DNC",
@@ -6495,7 +6527,7 @@
       "name": "Mirage Rhythm",
       "recast": "",
       "soulId": "dnc_tank",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "description": "Requires a Polearm and active Wyvern: unlocks in-combat Call Wyvern and core triage Jumps from Lv. 10+, commands Wyvern Crimson Triage with overheal Stoneskin on Polearm weapon skills, and powers the Wyrmscale Restoring Breath loop.",
@@ -6508,6 +6540,7 @@
       "unlockLevel": 1
     },
     {
+      "actionId": 1703,
       "description": "Grants growing Scythe and Dark Magic skill, Parry rate, faster Dark Magic casting, and full Spell Interruption immunity on Dark Magic, while empowering Drain II Blood-Pool, instant Absorb Blood Tithe weaving, and Tithe-scaled Dread Spikes barriers.",
       "id": "drk_tank_trait_dreadnought-s-carapace",
       "jobKey": "DRK",
@@ -6515,7 +6548,7 @@
       "name": "Dreadnought's Carapace",
       "recast": "",
       "soulId": "drk_tank",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "description": "Living Luopan Sanctuary pulses Verdant Bloom every 3s (15y) to heal allies, restore MP, and convert overhealing into Barkskin barriers; Sylvan Resonance restores Luopan HP and triggers Nature's Surge (party heal and 1-debuff cleanse) on qualifying spells and Club/Staff weapon skills.",
@@ -6548,6 +6581,7 @@
       "unlockLevel": 1
     },
     {
+      "actionId": 1679,
       "description": "Guard with a staff and draw enemies away from your allies.",
       "id": "mnk_tank_trait_sensei-s-flow",
       "jobKey": "MNK",
@@ -6555,9 +6589,10 @@
       "name": "Sensei's Flow",
       "recast": "",
       "soulId": "mnk_tank",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
+      "actionId": 1697,
       "description": "Requires Dual Katanas: grants faster, uninterruptible zero-tool Ninjutsu, clean Utsusemi overwrites, Shadow Smoke and Kawarimi Ash generation on broken shadows, and Katana weapon-skill shadow and HP recovery.",
       "id": "nin_tank_trait_kagemusha-phantom",
       "jobKey": "NIN",
@@ -6565,7 +6600,7 @@
       "name": "Kagemusha Phantom",
       "recast": "",
       "soulId": "nin_tank",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "description": "Always active at Lv. 10+ with no lockout: single-target Cures splash at full potency to party members within 15y, and overhealing grants Light's Grace regeneration for 10s.",
@@ -6578,6 +6613,7 @@
       "unlockLevel": 1
     },
     {
+      "actionId": 1701,
       "description": "Grants Club & Shield Mastery (scaling Club/Shield skill, Block Rate, Shield Mastery TP, and full spell interruption immunity) and unlocks Divine Intercept while wielding Club + Shield above 35% HP.",
       "id": "pld_tank_trait_aegis-devotion",
       "jobKey": "PLD",
@@ -6585,7 +6621,7 @@
       "name": "Aegis Devotion",
       "recast": "",
       "soulId": "pld_tank",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "description": "Master Hand-to-Hand weapon skills inject bonus TP into your automaton and apply an 8s single-target Tandem Opening mark that boosts your automaton's qualifying weapon skill and extends the Skillchain window by 3s.",
@@ -6608,6 +6644,7 @@
       "unlockLevel": 1
     },
     {
+      "actionId": 1700,
       "description": "Configures your automaton as a single-target Valoredge tank with full Overload Immunity, enhanced Strobe/Shield Bash/Cannibal Blade, and a Hand-to-Hand weapon-skill loop that heals Valoredge, shields you with Alloy Plating, and inflicts Cripple.",
       "id": "pup_tank_trait_ironlink-s-core",
       "jobKey": "PUP",
@@ -6615,9 +6652,10 @@
       "name": "Ironlink's Core",
       "recast": "",
       "soulId": "pup_tank",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
+      "actionId": 1699,
       "description": "Parrying with a 1H Sword and empty off-hand triggers light/ice counter-damage, heavy volatile enmity, and MP recovery.",
       "id": "rdm_tank_trait_crimson-riposte",
       "jobKey": "RDM",
@@ -6625,9 +6663,10 @@
       "name": "Crimson Riposte",
       "recast": "",
       "soulId": "rdm_tank",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
+      "actionId": 1719,
       "description": "Defines your modal pet stance: Glacial Tusker (Wild Raaz / Cehuetzi) anchors bosses with heavy pet durability, AoE/conal immunity, threat forwarding, and Cure forwarding; Volcanic Saurian (Stalker Raptor / Gabbrath) projects a 15y Party Pack Aura.",
       "id": "rng_tank_trait_apex-bond",
       "jobKey": "RNG",
@@ -6635,19 +6674,21 @@
       "name": "Apex Bond",
       "recast": "",
       "soulId": "rng_tank",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
-      "description": "Provides starter Crossbow and bolts at Lv. 10 if empty, only ranged weapon skills spend ammo, no ranged distance damage penalty, and growing Max HP, Archery/Marksmanship skill, Ranged Accuracy, Snapshot/Rapid Shot, and Store TP while a pet is active.",
+      "actionId": 1718,
+      "description": "Increase maximum HP and ranged skill. Gain Store TP while your beast is active.",
       "id": "rng_tank_trait_primeval-pack",
       "jobKey": "RNG",
       "kind": "trait",
       "name": "Primeval Pack",
       "recast": "",
       "soulId": "rng_tank",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
+      "actionId": 1717,
       "description": "Eligible Archery and Marksmanship weapon skills heal your active beast for a level-scaled share of its Max HP and grant it a strong burst of Pet TP.",
       "id": "rng_tank_trait_warden-s-ration",
       "jobKey": "RNG",
@@ -6655,7 +6696,7 @@
       "name": "Warden's Ration",
       "recast": "",
       "soulId": "rng_tank",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "description": "Enhances Rune mastery, triggers elemental discharges on Great Sword swings and weapon skills, and rewards Rune resonance.",
@@ -6678,6 +6719,7 @@
       "unlockLevel": 1
     },
     {
+      "actionId": 1686,
       "description": "Unlocks 3-Rune Mastery at Lv. 10+, preserves Runes on Swipe, Lunge, Gambit, and Rayke, triggers Runic Riposte on Parry, and enables dual defensive Tank Stances.",
       "id": "run_tank_trait_runeweft-s-ward",
       "jobKey": "RUN",
@@ -6685,7 +6727,7 @@
       "name": "Runeweft's Ward",
       "recast": "",
       "soulId": "run_tank",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "description": "Elevates Archery to A+ while preserving arrows without consuming them, enables 20y Bow auto-attacks with no point-blank penalty, and powers the Drawn Oisoya and Cosmic Brand combo loop.",
@@ -6708,6 +6750,7 @@
       "unlockLevel": 1
     },
     {
+      "actionId": 1694,
       "description": "Requires a Great Katana: unlocks multi-charge Mind's Eye counter-anticipation, Mushin Stagger damage deferral, and enhanced Seigan tank mitigation.",
       "id": "sam_tank_trait_ronin-s-mushin",
       "jobKey": "SAM",
@@ -6715,7 +6758,7 @@
       "name": "Ronin's Mushin",
       "recast": "",
       "soulId": "sam_tank",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "description": "Unlocks Call Titania, extends Addendum: Black to 2 hours, maintains permanent Ebullience for black magic, and empowers Helix spells with extended 2-hour duration.",

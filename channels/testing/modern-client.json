@@ -16,7 +16,7 @@
     "packageSize": 96578319,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Hume female Spellfletcher carries an undrawn bow closer to the back while disengaged and keeps it in the left hand between attacks. Close VanaCore, sync Testing and restart."
+    "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Tank Souls gain Job Trait labels and improved HP. Valoredge defenses now scale with level. At level 10, Wight can use Shield Brace and recover HP from damaging Deathbolts. Use Life Funnel and Drain Essence for extra sustain."
   },
   "compat": {
     "profile": "compat",
@@ -29,7 +29,7 @@
     "packageSize": 96578319,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Hume female Spellfletcher carries an undrawn bow closer to the back while disengaged and keeps it in the left hand between attacks. Close VanaCore, sync Testing and restart."
+    "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Tank Souls gain Job Trait labels and improved HP. Valoredge defenses now scale with level. At level 10, Wight can use Shield Brace and recover HP from damaging Deathbolts. Use Life Funnel and Drain Essence for extra sustain."
   },
   "native": {
     "profile": "native",
@@ -42,8 +42,8 @@
     "packageSize": 96578319,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Hume female Spellfletcher carries an undrawn bow closer to the back while disengaged and keeps it in the left hand between attacks. Close VanaCore, sync Testing and restart.",
+    "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Tank Souls gain Job Trait labels and improved HP. Valoredge defenses now scale with level. At level 10, Wight can use Shield Brace and recover HP from damaging Deathbolts. Use Life Funnel and Drain Essence for extra sustain.",
     "independentFlintlockModels": true
   },
-  "manifestVersion": "2.2.3-testing.92"
+  "manifestVersion": "2.2.3-testing.93"
 }
