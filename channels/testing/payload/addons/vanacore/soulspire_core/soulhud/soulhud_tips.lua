@@ -301,8 +301,8 @@ E.necromancer = {
 
 E.crimsonduelist = {
     pips = {
-        core  = 'Parry or cast an enfeeble during Crimson Flow for 1 Thorn Charge. Breaking Roseguard or Stoneskin grants 2. Each adds 5% retaliation damage, up to 5. Spend them on Crimson Bloom at Lv. 40.',
-        scale = 'Sword and empty off hand. Gain 2 MP every 3s while engaged. Crimson Riposte counters, builds threat and restores 4% max MP per parry (minimum 2).',
+        core  = 'Parry or cast an enfeeble during Crimson Flow for 1 Thorn Charge. Breaking Roseguard or Stoneskin grants 2. Each adds 5% retaliation damage, up to 5. Spend them on Crimson Bloom at Lv. 40 to build Thorn Ward.',
+        scale = 'No cures or Regen. Sword and empty off hand. Gain 1 MP every 3s while engaged. Crimson Riposte counters, builds threat and restores 4% max MP per parry (minimum 2).',
         live  = function(c)
             local h = math.floor(num(c.kv, 'hexes'))
             local f = num(c.kv, 'fencer') > 0
@@ -317,14 +317,16 @@ E.crimsonduelist = {
         end,
     },
     bar = {
-        core  = 'Tracks Crimson Flow (instant 0-MP spell proc after a Sword weaponskill), Crimson Fleche (+35% Parry window), or your remaining Roseguard or Stoneskin barrier.',
-        scale = 'Stoneskin scales up to 25% of your Max HP and is automatically refreshed by Convert (30s CD) and Crimson Fleche.',
+        core  = 'Tracks Crimson Flow (instant 0-MP spell proc after a Sword weaponskill), Crimson Fleche (+35% Parry window), or your remaining Roseguard, Thorn Ward or Stoneskin barrier.',
+        scale = 'Bloodthorn, Crimson Bloom and Sanguine Aegis share a Thorn Ward capped at 25% max HP. Convert and Crimson Fleche renew Stoneskin.',
         live  = function(c)
             local fl = num(c.kv, 'flow_rem')
             if fl > 0 then return ('Crimson Flow active for %s: your next Enfeeble, Roseguard, Stoneskin or Phalanx is instant and costs 0 MP!'):format(secs(fl)) end
             local fc = num(c.kv, 'fleche_rem')
             if fc > 0 then return ('Crimson Fleche active for %s (+35%% Parry Rate; next WS/Enfeeble raises a full Stoneskin).'):format(secs(fc)) end
-            if num(c.kv, 'rose') > 0 then return 'Roseguard remaining: ' .. num(c.kv, 'rose') end
+            if num(c.kv, 'rose') + num(c.kv, 'ward') > 0 then
+                return ('Roseguard %d / Thorn Ward %d / Stoneskin %d'):format(num(c.kv, 'rose'), num(c.kv, 'ward'), num(c.kv, 'stoneskin'))
+            end
             local ss = math.floor(num(c.kv, 'stoneskin'))
             if ss > 0 then return ('Stoneskin barrier absorbing up to %d damage.'):format(ss) end
             return 'No active Crimson Flow or Stoneskin barrier.'

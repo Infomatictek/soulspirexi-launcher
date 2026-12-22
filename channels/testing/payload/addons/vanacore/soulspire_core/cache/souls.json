@@ -582,12 +582,12 @@
       "canonicalKey": "crimsonduelist",
       "displayName": "Thornveil",
       "highlights": [
-        "Thorn Magic unlocks every five levels from 10 to 75. Build five charges from parries, broken barriers and Flow enfeebles. Spend them on Crimson Bloom to restore HP and MP.",
+        "Thorn Magic unlocks every five levels from 10 to 75. Build five charges from parries, broken barriers and Flow enfeebles. Spend them on Crimson Bloom to build Thorn Ward. Bloodthorn and Sanguine Aegis add to the same barrier. Use Veil of Roses to draw nearby attackers away from allies.",
         "Crimson Fencer Mastery (1H Sword + Empty Sub): Scales Sword, Enfeebling, and Enhancing skill, Parry Rate, Fast Cast, and grants full spell interruption immunity as you level.",
         "Hex-Mitigation: Reduces incoming physical and magical damage from your attacker and raises your Parry Rate for each distinct active enfeeble on them, stacking up to 5 distinct effects.",
-        "Crimson Riposte: Parrying an attack triggers light/ice counter-damage, heavy enmity, MP recovery and one Thorn Charge. Gain 2 MP every 3 seconds while engaged with a sword and empty off hand.",
+        "Crimson Riposte: Parrying an attack triggers light/ice counter-damage, heavy enmity, MP recovery and one Thorn Charge. Gain 1 MP every 3 seconds while engaged with a sword and empty off hand.",
         "Barrier & WS Weaving: Enhances Stoneskin (15s recast) and Phalanx (30s recast); eligible Sword weapon skills grant Crimson Flow (6s), making your next enfeeble, Roseguard, Stoneskin or Phalanx instant, 0 MP, and high-enmity.",
-        "Enhanced RDM Cooldowns: Convert (30s recast) safely preserves at least half HP and refreshes Stoneskin; Composure boosts Accuracy, Magic Accuracy, and Enfeebling duration; Chainspell delivers a 30s defensive and enmity surge."
+        "Enhanced RDM Cooldowns: Convert (30s recast) renews Stoneskin without healing or dropping HP past half. Composure boosts Accuracy, Magic Accuracy, and Enfeebling duration; Chainspell delivers a 30s defensive and enmity surge."
       ],
       "icon": "crimsonduelist",
       "iconPath": "crystalsocket/assets/crimsonduelist.png",
@@ -601,7 +601,7 @@
       "roleCategory": "tank",
       "roleLabel": "Hex-Crippling Fencer & Barrier Weaver",
       "spellIds": [],
-      "summary": "Sword tank. Leave the off hand empty to gain 2 MP every 3s while engaged. Parry for 4% max MP (minimum 2) and a Thorn Charge.",
+      "summary": "Sword tank without cures or Regen. Leave the off hand empty to gain 1 MP every 3s while engaged. Parry for 4% max MP (minimum 2) and a Thorn Charge.",
       "traitIds": [
         "rdm_tank_trait_crimson-riposte"
       ],

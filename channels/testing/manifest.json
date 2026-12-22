@@ -80,7 +80,7 @@
       "category": "dat",
       "sourcePath": "channels/testing/payload/dat-overlay/ROM/181/74.DAT",
       "targetPath": "ROM/181/74.DAT",
-      "sha256": "90fca90f851296adcb88229c8730fb2deb7129933588888b1a98752d44008ae7",
+      "sha256": "a5041b65cbb11bc118da013faed30ebe001951b042eca48b2e6e001fa2451cfb",
       "size": 1507392
     },
     {
@@ -9635,7 +9635,7 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/abilities.json",
       "targetPath": "vanacore/soulspire_core/cache/abilities.json",
-      "sha256": "1de3accbc18eac84b42f4459c88e0b3a4bdaf799ca0828fac12caa3379590d56",
+      "sha256": "aa365c3a758c876b0074d1023ed58331fcf5dceffafc91d90ef69f56152e2ee4",
       "size": 296450
     },
     {
@@ -9649,15 +9649,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/manifest.json",
       "targetPath": "vanacore/soulspire_core/cache/manifest.json",
-      "sha256": "e3ac53deb9ab2fa95854ba04c6b04c0f0d22fbd677014bc2fb924e91c561ad5d",
+      "sha256": "cce3dc5c196037ea63a0a2dab51ebf9bf60c9b388f9abba550669158917aa7b5",
       "size": 1976
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/souls.json",
       "targetPath": "vanacore/soulspire_core/cache/souls.json",
-      "sha256": "8e0d36b3d6e5c7bf330df72b36a5ebee5d3c94f71bede610490c741689d13792",
-      "size": 128372
+      "sha256": "a4c5eb6a765efd62b7beb0c00b77ff93642f7055c9a2f5796d0c465e8cec0c6c",
+      "size": 128510
     },
     {
       "category": "addon",
@@ -9880,8 +9880,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_guides.lua",
       "targetPath": "vanacore/soulspire_core/data/soul_guides.lua",
-      "sha256": "0b7d68a545b513e239336d6a21b937e7edfc8a65838b9602933a1f92af8d8f2d",
-      "size": 397107
+      "sha256": "365544eff226fc328b2fef9e27c55e8f462c722e4654a56fd88465ceb7bb3dd0",
+      "size": 397966
     },
     {
       "category": "addon",
@@ -9894,15 +9894,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-companions.json",
       "targetPath": "vanacore/soulspire_core/data/soul-companions.json",
-      "sha256": "b3a1f97b7577f964991b4812650efb5817b7292d79dceddc619d02364c36af22",
+      "sha256": "abf1fbdc2df7d430fb7bf8f9c5a7d4876a517edda422a81037032e56187eeddc",
       "size": 37295
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-dynamic-spellbooks.json",
       "targetPath": "vanacore/soulspire_core/data/soul-dynamic-spellbooks.json",
-      "sha256": "19434cdd15ab59b4102a67d9663a6ee6acebeb76709b1df7f0537f18d7404dca",
-      "size": 147367
+      "sha256": "4193c98d8b9f9a43361c1932800d36f05c3d08a46e55659dc96beb08e60ba2bb",
+      "size": 148088
     },
     {
       "category": "addon",
@@ -9922,7 +9922,7 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_actions.tsv",
       "targetPath": "vanacore/soulspire_core/data/soul_actions.tsv",
-      "sha256": "669cbb450de6765d8b38b5e6ea872f952708feb9dd7466841d08d231bbeeb1f9",
+      "sha256": "9f6e619f6554a8ad27942738effab4842884fccf467a0f63fd3f443f6936cbee",
       "size": 56944
     },
     {
@@ -10034,8 +10034,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/soulhud_layout.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_layout.lua",
-      "sha256": "232e1473dc58226f1b919ffbe5062c8e1fd8b433024a92b17f9ca2e15cb7d224",
-      "size": 60086
+      "sha256": "3e0701698a7229cdb2bedf8c69fee86dbdebb2e99a07ca738ca1be63aa4bbdc6",
+      "size": 60226
     },
     {
       "category": "addon",
@@ -10076,8 +10076,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/soulhud_tips.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_tips.lua",
-      "sha256": "346f4faa2f1558957ebdfe9a120acd405ebd9f19e76a920579b1440f2757f2e1",
-      "size": 99506
+      "sha256": "4618b515550bafa87aa5b3c4d035b026a709957b4ec9cc76bdb1679a4f888353",
+      "size": 99694
     },
     {
       "category": "addon",

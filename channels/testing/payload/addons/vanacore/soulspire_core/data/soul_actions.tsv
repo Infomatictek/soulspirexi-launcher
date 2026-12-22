@@ -523,7 +523,7 @@ minstrel	ability	1693	Provocateur's Bulwark	Draw enemies with offensive songs an
 ronin	ability	1694	Ronin's Mushin	Use a great katana to anticipate attacks and defer damage with Mushin.
 kagemusha	ability	1697	Kagemusha Phantom	Wield two katanas to cast ninjutsu faster and maintain shadows without tools.
 azurebastion	ability	1698	Azure Carapace	Strengthen your defenses with Chitin Carapace and protect your spellcasting.
-crimsonduelist	ability	1699	Crimson Riposte	Sword, empty off hand. Gain 2 MP every 3s while engaged. Parry to counter, build enmity and recover 4% max MP (min 2) plus 1 Thorn Charge.
+crimsonduelist	ability	1699	Crimson Riposte	No cures or Regen. Sword, empty off hand. Gain 1 MP every 3s in combat. Parry to counter, gain hate, 4% max MP (min 2) and 1 Thorn Charge.
 vanguard	ability	1700	Ironlink's Core	Use a Valoredge automaton to hold one enemy without risking overload.
 defender	ability	1701	Aegis Devotion	Strengthen your club and shield skills, block more often and gain TP on blocks.
 alphawarden	ability	1702	Alpha's Soul-Link	Call guardian beasts without jugs and share damage through Soul-Link.

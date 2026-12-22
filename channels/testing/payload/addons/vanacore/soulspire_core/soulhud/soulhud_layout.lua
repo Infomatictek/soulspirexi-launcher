@@ -560,6 +560,8 @@ BESPOKE.crimsonduelist = function(kv)
         bar = timerBar('fleche', 'Crimson Fleche', flecheRem, 'Idle', 6)
     elseif num(kv, 'rose') > 0 then
         bar = { key = 'rose', label = 'Roseguard', cur = num(kv, 'rose'), fmt = 'num', idle = 'Idle' }
+    elseif num(kv, 'ward') > 0 then
+        bar = { key = 'ward', label = 'Thorn Ward', cur = num(kv, 'ward'), fmt = 'num', idle = 'Idle' }
     else
         bar = { key = 'skin', label = 'Stoneskin', cur = num(kv, 'stoneskin'), fmt = 'num', idle = 'Idle' }
     end

@@ -6656,7 +6656,7 @@
     },
     {
       "actionId": 1699,
-      "description": "Sword, empty off hand. Gain 2 MP every 3s while engaged. Parry to counter, build enmity and recover 4% max MP (min 2) plus 1 Thorn Charge.",
+      "description": "No cures or Regen. Sword, empty off hand. Gain 1 MP every 3s in combat. Parry to counter, gain hate, 4% max MP (min 2) and 1 Thorn Charge.",
       "id": "rdm_tank_trait_crimson-riposte",
       "jobKey": "RDM",
       "kind": "trait",

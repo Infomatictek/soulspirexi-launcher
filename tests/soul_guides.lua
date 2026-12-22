@@ -29,8 +29,10 @@ for i = 1, 66 do
 end
 assert(roster[reader.index].name == 'Thornveil')
 local text = table.concat(roster[reader.index].lines)
-assert(text:find('2 MP every 3 seconds', 1, true) and text:find('4% of maximum MP', 1, true))
+assert(text:find('1 MP every 3 seconds', 1, true) and text:find('4% of maximum MP', 1, true))
 for lvl = 10, 75, 5 do assert(text:find('Lv. ' .. lvl .. ' ', 1, true)) end
+assert(text:find('cannot cast cures or Regen', 1, true) and text:find('Thorn Ward', 1, true))
+assert(not text:find('40% of maximum MP', 1, true))
 local service = { get_abilities_for_soul = function(_, id)
     assert(id == 'rdm_tank')
     local actions = {}

@@ -17,7 +17,7 @@
       "file": "abilities.json",
       "recordCount": 876,
       "schemaVersion": 1,
-      "sha256": "1de3accbc18eac84b42f4459c88e0b3a4bdaf799ca0828fac12caa3379590d56",
+      "sha256": "aa365c3a758c876b0074d1023ed58331fcf5dceffafc91d90ef69f56152e2ee4",
       "size": 296450
     },
     "equipment": {
@@ -31,8 +31,8 @@
       "file": "souls.json",
       "recordCount": 66,
       "schemaVersion": 1,
-      "sha256": "8e0d36b3d6e5c7bf330df72b36a5ebee5d3c94f71bede610490c741689d13792",
-      "size": 128372
+      "sha256": "a4c5eb6a765efd62b7beb0c00b77ff93642f7055c9a2f5796d0c465e8cec0c6c",
+      "size": 128510
     },
     "talents": {
       "file": "talents.json",
