@@ -305,7 +305,14 @@ class VanaCoreCompatibilityTests(unittest.TestCase):
                          "soulspirexi-client-experimental-0.9.57-3308eccc6b-win32.zip")
             mirror_52 = ("https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.52/"
                          "soulspirexi-client-experimental-0.9.57-9442ce1de1-win32.zip")
-            if prof["packageUrl"] == mirror_52:
+            mirror_53 = ("https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.53/"
+                         "soulspirexi-client-experimental-0.9.57-4349297b40-win32.zip")
+            if prof["packageUrl"] == mirror_53:
+                self.assertEqual(prof["tag"], "v0.9.57-soulspire-native.53")
+                self.assertEqual(prof["commitSha"], "4349297b40390a938079bd6cb873896f05c805f2")
+                self.assertEqual(prof["packageSha256"], "7dbeaf598df8811c2ba8a93ef6fd5ccdd49dfee5981cfed84f7221e5719bbe4e")
+                self.assertEqual(prof["packageSize"], 96578319)
+            elif prof["packageUrl"] == mirror_52:
                 self.assertEqual(prof["tag"], "v0.9.57-soulspire-native.52")
                 self.assertEqual(prof["commitSha"], "9442ce1de11e3f4dc50b2ac60e51cab21123f26b")
                 self.assertEqual(prof["packageSha256"], "f36021eaa368e5d7b4b7a1ba44ce3c0bf776d4ad3b8eddedaf2af4005a929b1f")

@@ -962,6 +962,18 @@
       "promoteToBaseOnStableRelease": true,
       "reason": "Translate current White Mage weapon skill macros and local combat lines."
     },
+    "addons/vanacore/soulspire_core/core/spellfletcher.lua": {
+      "kind": "testing_only",
+      "category": "spellfletcher_combat",
+      "promoteToBaseOnStableRelease": false,
+      "reason": "Hume female Spellfletcher ready stance between bow attacks on Testing."
+    },
+    "dat-overlay/ROM/68/114.DAT": {
+      "kind": "testing_only",
+      "category": "spellfletcher_combat",
+      "promoteToBaseOnStableRelease": false,
+      "reason": "Hume female Spellfletcher ready stance between bow attacks on Testing."
+    },
     "addons/vanacore/soulspire_core/core/spartan.lua": {
       "kind": "testing_only",
       "category": "spartan_combat",
