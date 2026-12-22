@@ -9887,15 +9887,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-companions.json",
       "targetPath": "vanacore/soulspire_core/data/soul-companions.json",
-      "sha256": "3b1e29f0086e582cdbceb87028bf78b853a77e0442d953bc5b719c070af52f23",
+      "sha256": "44231e9ca722637956d79b83477699b121782eb47b5c561c75592a78b49b7c16",
       "size": 37295
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-dynamic-spellbooks.json",
       "targetPath": "vanacore/soulspire_core/data/soul-dynamic-spellbooks.json",
-      "sha256": "9246ff44cf09f9413de6cd6e3d161ce83f09f445771639532238910060b411d1",
-      "size": 125458
+      "sha256": "bab83092be0db1d69c2622f1307b4f426c4b50f51bd79f2d82f97c27149a5788",
+      "size": 125512
     },
     {
       "category": "addon",

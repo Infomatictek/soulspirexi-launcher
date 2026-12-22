@@ -122,7 +122,7 @@
           "spellId": 717,
           "slug": "deathbolt",
           "name": "Deathbolt",
-          "description": "Hurls a bolt of dark energy at a single enemy for dark magic damage.",
+          "description": "Deals dark damage to one enemy. Landing damage restores HP to your Wight through Harbinger\u2019s Drain.",
           "groupTag": "shared",
           "magicCategory": "black",
           "serverGroup": 2,
@@ -191,7 +191,7 @@
           "clientCastQuarterSec": 6,
           "clientRecastQuarterSec": 60,
           "recastGroup": "necro_life_funnel",
-          "unlockLevel": 15,
+          "unlockLevel": 10,
           "validTargets": "self",
           "serverValidTargets": 1,
           "clientValidTargets": 1,
@@ -208,7 +208,7 @@
                 "activeSoul": "necromancer"
               },
               {
-                "minLevel": 15
+                "minLevel": 10
               },
               {
                 "petOwned": true
@@ -236,7 +236,7 @@
                 "activeSoul": "necromancer"
               },
               {
-                "minLevel": 15
+                "minLevel": 10
               },
               {
                 "petOwned": true
@@ -280,7 +280,7 @@
           "clientCastQuarterSec": 10,
           "clientRecastQuarterSec": 80,
           "recastGroup": "necro_drain_essence",
-          "unlockLevel": 20,
+          "unlockLevel": 10,
           "validTargets": "enemy",
           "serverValidTargets": 4,
           "clientValidTargets": 32,
@@ -297,7 +297,7 @@
                 "activeSoul": "necromancer"
               },
               {
-                "minLevel": 20
+                "minLevel": 10
               }
             ]
           },
@@ -307,7 +307,7 @@
                 "activeSoul": "necromancer"
               },
               {
-                "minLevel": 20
+                "minLevel": 10
               }
             ]
           },
@@ -1982,7 +1982,7 @@
           "spellId": 759,
           "slug": "shield_brace",
           "name": "Shield Brace",
-          "description": "Brace the Wight for 15 seconds to blunt each incoming physical hit.",
+          "description": "Brace the Wight for 15 seconds to blunt physical hits. Protection improves with level.",
           "groupTag": "wight",
           "magicCategory": "black",
           "serverGroup": 2,
@@ -1994,11 +1994,11 @@
           "serverSkill": 37,
           "mpCost": 24,
           "castTimeMs": 1000,
-          "recastTimeMs": 45000,
+          "recastTimeMs": 20000,
           "clientCastQuarterSec": 4,
-          "clientRecastQuarterSec": 180,
+          "clientRecastQuarterSec": 80,
           "recastGroup": "necro_splinter_guard",
-          "unlockLevel": 30,
+          "unlockLevel": 10,
           "validTargets": "self",
           "serverValidTargets": 1,
           "clientValidTargets": 1,
@@ -2015,7 +2015,7 @@
                 "activeSoul": "necromancer"
               },
               {
-                "minLevel": 30
+                "minLevel": 10
               },
               {
                 "petOwned": true
@@ -2034,7 +2034,7 @@
                 "activeSoul": "necromancer"
               },
               {
-                "minLevel": 30
+                "minLevel": 10
               },
               {
                 "petOwned": true
@@ -4677,5 +4677,5 @@
       ]
     }
   ],
-  "spellbookHash": "f76a2ecb3c565fa7"
+  "spellbookHash": "85119947ca6deaf4"
 }
