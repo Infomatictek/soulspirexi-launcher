@@ -47,6 +47,18 @@ class DynamicSpellbookManifestTests(unittest.TestCase):
             self.assertTrue(s["name"])
             self.assertTrue(s["description"])
 
+    def test_testing_thornveil_enemy_enfeebles(self):
+        path = REPO_ROOT / "channels/testing/payload" / MANIFEST_PATH.relative_to(REPO_ROOT)
+        books = json.loads(path.read_text(encoding="utf-8"))["spellbooks"]
+        thorn = next(b for b in books if b["canonicalKey"] == "crimsonduelist")
+        self.assertTrue(thorn["replaceBaseJobSpells"])
+        self.assertTrue(thorn["allowTrustSpells"])
+        self.assertTrue(thorn["preserveLearnedSpells"])
+        self.assertEqual([sp["unlockLevel"] for sp in thorn["spells"]], list(range(10, 76, 5)))
+        for sp in thorn["spells"]:
+            self.assertEqual((sp["serverSkill"], sp["clientMagicType"], sp["clientValidTargets"]), (35, 2, 32))
+            self.assertEqual(sp["validTargets"], "enemy")
+
     def test_testing_starter_wight_spellbook(self):
         path = REPO_ROOT / "channels/testing/payload" / MANIFEST_PATH.relative_to(REPO_ROOT)
         books = json.loads(path.read_text(encoding="utf-8"))["spellbooks"]

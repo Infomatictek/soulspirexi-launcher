@@ -16,7 +16,7 @@
     "packageSize": 96578499,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Divine Sight shows party ailments. Use Absolve to draw Sins and bless allies without changing targets. Choose one Covenant and share MP. Open Soul Sanctum > Guides for Intercessor help."
+    "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Thornveil uses only enemy hexes. Target a foe with Briar Mantle, then engage and use Hex Volley. Update self-target macros to <t>. Echo summons remain available."
   },
   "compat": {
     "profile": "compat",
@@ -29,7 +29,7 @@
     "packageSize": 96578499,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Divine Sight shows party ailments. Use Absolve to draw Sins and bless allies without changing targets. Choose one Covenant and share MP. Open Soul Sanctum > Guides for Intercessor help."
+    "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Thornveil uses only enemy hexes. Target a foe with Briar Mantle, then engage and use Hex Volley. Update self-target macros to <t>. Echo summons remain available."
   },
   "native": {
     "profile": "native",
@@ -42,8 +42,8 @@
     "packageSize": 96578499,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Divine Sight shows party ailments. Use Absolve to draw Sins and bless allies without changing targets. Choose one Covenant and share MP. Open Soul Sanctum > Guides for Intercessor help.",
+    "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Thornveil uses only enemy hexes. Target a foe with Briar Mantle, then engage and use Hex Volley. Update self-target macros to <t>. Echo summons remain available.",
     "independentFlintlockModels": true
   },
-  "manifestVersion": "2.2.3-testing.95"
+  "manifestVersion": "2.2.3-testing.96"
 }
