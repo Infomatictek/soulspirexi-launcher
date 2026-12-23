@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.99",
+  "manifestVersion": "2.2.3-testing.100",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
     "version": "main-thornveil-sword",
     "branch": "main",
     "commit": "b783ce05664582138d04ab15ac48e464186584bc",
     "crystalJobsHooks": 27,
-    "notes": "Close the game and run Sync / Repair on Testing. Thornveil learns eight sword techniques. Equip a sword with an empty off hand. At level 10, use Thorncall for hate or Briar Stitch to extend your hexes."
+    "notes": "Close the game and run Sync / Repair on Testing. Briar Mantle and nine other Thornveil spells now have English command names and help text. Select an enemy and cast Briar Mantle from the Magic menu."
   },
   "serverName": "SoulspireXI",
   "tagline": "Faerie Companions (Eos & Titania) • Job Specs • 4-Tier Weaponskill Talent Trees",
@@ -71,9 +71,9 @@
     },
     {
       "category": "dat",
-      "sourcePath": "dat-overlay/ROM/181/73.DAT",
+      "sourcePath": "channels/testing/payload/dat-overlay/ROM/181/73.DAT",
       "targetPath": "ROM/181/73.DAT",
-      "sha256": "15232a517942bcbd6c778afed9cd7aa338495f7f6e6c1ece0d13bab1eb0053f5",
+      "sha256": "c0c3cd5067f0093f19ce355d3fd43fb645e8d80b6d1026daa8789e003c4e890e",
       "size": 81984
     },
     {
@@ -85,9 +85,9 @@
     },
     {
       "category": "dat",
-      "sourcePath": "dat-overlay/ROM/181/75.DAT",
+      "sourcePath": "channels/testing/payload/dat-overlay/ROM/181/75.DAT",
       "targetPath": "ROM/181/75.DAT",
-      "sha256": "7b29e5598bfddfdc4f5e7897950fa5f5a68e68c06e1027c744a23a6a1fbc7c0d",
+      "sha256": "af2323b1a9ab4d470177694b3b8e00fdc41194c2f6543105510d37b4e2bf0b48",
       "size": 262208
     },
     {
@@ -13053,7 +13053,7 @@
       "packageSize": 96579135,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Close the game and run Sync / Repair on Testing. Thornveil learns eight sword techniques. Equip a sword with an empty off hand. At level 10, use Thorncall for hate or Briar Stitch to extend your hexes."
+      "notes": "Close the game and run Sync / Repair on Testing. Briar Mantle and nine other Thornveil spells now have English command names and help text. Select an enemy and cast Briar Mantle from the Magic menu."
     },
     "compat": {
       "profile": "compat",
@@ -13066,7 +13066,7 @@
       "packageSize": 96579135,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Close the game and run Sync / Repair on Testing. Thornveil learns eight sword techniques. Equip a sword with an empty off hand. At level 10, use Thorncall for hate or Briar Stitch to extend your hexes."
+      "notes": "Close the game and run Sync / Repair on Testing. Briar Mantle and nine other Thornveil spells now have English command names and help text. Select an enemy and cast Briar Mantle from the Magic menu."
     },
     "native": {
       "profile": "native",
@@ -13079,13 +13079,13 @@
       "packageSize": 96579135,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Close the game and run Sync / Repair on Testing. Thornveil learns eight sword techniques. Equip a sword with an empty off hand. At level 10, use Thorncall for hate or Briar Stitch to extend your hexes.",
+      "notes": "Close the game and run Sync / Repair on Testing. Briar Mantle and nine other Thornveil spells now have English command names and help text. Select an enemy and cast Briar Mantle from the Magic menu.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.99"
+    "manifestVersion": "2.2.3-testing.100"
   },
-  "version": "2.2.3-testing.99",
-  "notes": "Close the game and run Sync / Repair on Testing. Thornveil learns eight sword techniques. Equip a sword with an empty off hand. At level 10, use Thorncall for hate or Briar Stitch to extend your hexes.",
+  "version": "2.2.3-testing.100",
+  "notes": "Close the game and run Sync / Repair on Testing. Briar Mantle and nine other Thornveil spells now have English command names and help text. Select an enemy and cast Briar Mantle from the Magic menu.",
   "retailCompatibility": [
     {
       "schema": 1,

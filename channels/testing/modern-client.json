@@ -16,7 +16,7 @@
     "packageSize": 96579135,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Close the game and run Sync / Repair on Testing. Thornveil learns eight sword techniques. Equip a sword with an empty off hand. At level 10, use Thorncall for hate or Briar Stitch to extend your hexes."
+    "notes": "Close the game and run Sync / Repair on Testing. Briar Mantle and nine other Thornveil spells now have English command names and help text. Select an enemy and cast Briar Mantle from the Magic menu."
   },
   "compat": {
     "profile": "compat",
@@ -29,7 +29,7 @@
     "packageSize": 96579135,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Close the game and run Sync / Repair on Testing. Thornveil learns eight sword techniques. Equip a sword with an empty off hand. At level 10, use Thorncall for hate or Briar Stitch to extend your hexes."
+    "notes": "Close the game and run Sync / Repair on Testing. Briar Mantle and nine other Thornveil spells now have English command names and help text. Select an enemy and cast Briar Mantle from the Magic menu."
   },
   "native": {
     "profile": "native",
@@ -42,8 +42,8 @@
     "packageSize": 96579135,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Close the game and run Sync / Repair on Testing. Thornveil learns eight sword techniques. Equip a sword with an empty off hand. At level 10, use Thorncall for hate or Briar Stitch to extend your hexes.",
+    "notes": "Close the game and run Sync / Repair on Testing. Briar Mantle and nine other Thornveil spells now have English command names and help text. Select an enemy and cast Briar Mantle from the Magic menu.",
     "independentFlintlockModels": true
   },
-  "manifestVersion": "2.2.3-testing.99"
+  "manifestVersion": "2.2.3-testing.100"
 }
