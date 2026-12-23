@@ -95,6 +95,19 @@ local list = {
     { effectId = 903, iconId = 658, name = 'Warcry', tooltip = 'Raises party members\' melee attack, ranged attack, and magic attack.', isDebuff = false, soulKey = 'commander', isShared = false },
     { effectId = 904, iconId = 659, name = 'Defiance', tooltip = 'Act through eligible disabling effects.', isDebuff = false, soulKey = 'commander', isShared = false },
     { effectId = 905, iconId = 660, name = 'With Your Shield - Terror', tooltip = 'Fatal blows extend this disabling penalty.', isDebuff = true, soulKey = 'spartan', isShared = false },
+    { effectId = 906, iconId = 661, name = 'Wicked Thorn', tooltip = 'Bleed a foe for 18s. Each tick draws enmity. Damage wakes sleeping enemies.', isDebuff = true, soulKey = 'crimsonduelist', isShared = false },
+    { effectId = 907, iconId = 662, name = 'Malice', tooltip = 'For 25s, punish this foe with thorns and extra hate when it attacks someone else.', isDebuff = true, soulKey = 'crimsonduelist', isShared = false },
+    { effectId = 908, iconId = 663, name = 'Hollow Fang', tooltip = 'Reduce critical hit chance for 30s.', isDebuff = true, soulKey = 'crimsonduelist', isShared = false },
+    { effectId = 909, iconId = 664, name = 'Witchbane', tooltip = 'Make damage more likely to interrupt this foe\'s casting for 30s.', isDebuff = true, soulKey = 'crimsonduelist', isShared = false },
+    { effectId = 910, iconId = 665, name = 'Crippling Hex', tooltip = 'Reduce double, triple and quadruple attack chances for 30s.', isDebuff = true, soulKey = 'crimsonduelist', isShared = false },
+    { effectId = 911, iconId = 666, name = 'Dreadmark', tooltip = 'Generate 25% more enmity against this enemy for 25s.', isDebuff = true, soulKey = 'crimsonduelist', isShared = false },
+    { effectId = 912, iconId = 667, name = 'Fractured Focus', tooltip = 'Lower accuracy of physical and ranged TP moves for 25s.', isDebuff = true, soulKey = 'crimsonduelist', isShared = false },
+    { effectId = 913, iconId = 668, name = 'Thornlash', tooltip = 'For 30s, retaliate when the enemy completes a TP move.', isDebuff = true, soulKey = 'crimsonduelist', isShared = false },
+    { effectId = 914, iconId = 669, name = 'Faltering Heart', tooltip = 'Reduce TP move damage by 20% for 20s.', isDebuff = true, soulKey = 'crimsonduelist', isShared = false },
+    { effectId = 915, iconId = 670, name = 'Choking Vines', tooltip = 'Suppress HP regeneration for 30s. Existing Regen can resume afterward.', isDebuff = true, soulKey = 'crimsonduelist', isShared = false },
+    { effectId = 916, iconId = 671, name = 'Puppet Strings', tooltip = 'Force a susceptible ordinary foe to focus on you for up to 5s. Its hate list is preserved.', isDebuff = true, soulKey = 'crimsonduelist', isShared = false },
+    { effectId = 917, iconId = 672, name = 'Crown of Thorns', tooltip = 'For 30s, retaliate when a foe resists or removes one of your hexes.', isDebuff = true, soulKey = 'crimsonduelist', isShared = false },
+    { effectId = 918, iconId = 673, name = 'Malignant Bloom', tooltip = 'For 40s, your other hexes deal thorn damage and generate extra hate when they expire naturally.', isDebuff = true, soulKey = 'crimsonduelist', isShared = false },
 }
 for _, e in ipairs(list) do
     byEffectId[e.effectId] = e

@@ -147,6 +147,17 @@ def action(actor=100, seq=1, message=67):
 
 
 class Packaging(unittest.TestCase):
+    def test_enemy_status_catalog_covers_testing_registry(self):
+        registry = json.loads((ROOT / "channels/testing/registry_sync.json").read_text())
+        source = json.loads((ROOT / "tools/custom_status_manifest.json").read_text())["effects"]
+        catalog = (BASE / "soulspire_core/soulhud/status_catalog.lua").read_text()
+        self.assertEqual(len(source), registry["counts"]["statusEffects"])
+        self.assertEqual(catalog.count("{ effectId = "), len(source))
+        for effect in source:
+            row = f"effectId = {effect['effectId']}, iconId = {effect['iconId']},"
+            self.assertIn(row, catalog)
+        self.assertIn("effectId = 860, iconId = 614, name = 'Bishop Ward'", catalog)
+
     def test_separate_entries(self):
         manifest = json.loads((ROOT / "channels/testing/manifest.json").read_text())
         files = {e["targetPath"]: e for e in manifest["files"]}
@@ -206,6 +217,16 @@ class Utilities(unittest.TestCase):
         self.assertIn("/check",self.g.frame())
         self.g.chat("/md")
         self.assertEqual(self.g.frame(),"")
+
+    def test_thornveil_debuff_names_and_timers(self):
+        self.load("status")
+        self.sight()
+        packet = struct.pack("<I4sBBBBIHHIHHI", 0, b"SSKE", 1, 1, 2, 0, MOB,
+                             661, 906, 18000, 662, 907, 25000)
+        self.g.packet(0x1FE, packet)
+        self.assertEqual(self.g.frame(), "HP  73%|Wicked Thorn 18s     Malice 25s")
+        self.g.now += 2
+        self.assertEqual(self.g.frame(), "HP  73%|Wicked Thorn 16s     Malice 23s")
 
     def test_status_counts_down_and_clears(self):
         self.load("status")

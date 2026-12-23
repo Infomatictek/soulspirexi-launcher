@@ -2443,6 +2443,331 @@
       "isDebuff": true,
       "isShared": false,
       "soulKey": "spartan"
+    },
+    {
+      "effectId": 906,
+      "iconId": 661,
+      "key": "THORN_WICKED_THORN",
+      "aliases": [],
+      "name": "thorn_wicked_thorn",
+      "displayName": "Wicked Thorn",
+      "tooltip": "Bleed a foe for 18s. Each tick draws enmity. Damage wakes sleeping enemies.",
+      "flags": [
+        "ERASABLE",
+        "DEATH"
+      ],
+      "flagMask": 34,
+      "type": 0,
+      "minDuration": 0,
+      "visualTheme": {
+        "role": "debuff",
+        "border": "#94223a",
+        "accent": "#ff7684",
+        "motif": "severed_blade"
+      },
+      "isDebuff": true,
+      "isShared": false,
+      "soulKey": "crimsonduelist"
+    },
+    {
+      "effectId": 907,
+      "iconId": 662,
+      "key": "THORN_MALICE",
+      "aliases": [],
+      "name": "thorn_malice",
+      "displayName": "Malice",
+      "tooltip": "For 25s, punish this foe with thorns and extra hate when it attacks someone else.",
+      "flags": [
+        "ERASABLE",
+        "DEATH"
+      ],
+      "flagMask": 34,
+      "type": 0,
+      "minDuration": 0,
+      "visualTheme": {
+        "role": "debuff",
+        "border": "#94223a",
+        "accent": "#ff7684",
+        "motif": "severed_blade"
+      },
+      "isDebuff": true,
+      "isShared": false,
+      "soulKey": "crimsonduelist"
+    },
+    {
+      "effectId": 908,
+      "iconId": 663,
+      "key": "THORN_HOLLOW_FANG",
+      "aliases": [],
+      "name": "thorn_hollow_fang",
+      "displayName": "Hollow Fang",
+      "tooltip": "Reduce critical hit chance for 30s.",
+      "flags": [
+        "ERASABLE",
+        "DEATH"
+      ],
+      "flagMask": 34,
+      "type": 0,
+      "minDuration": 0,
+      "visualTheme": {
+        "role": "debuff",
+        "border": "#94223a",
+        "accent": "#ff7684",
+        "motif": "severed_blade"
+      },
+      "isDebuff": true,
+      "isShared": false,
+      "soulKey": "crimsonduelist"
+    },
+    {
+      "effectId": 909,
+      "iconId": 664,
+      "key": "THORN_WITCHBANE",
+      "aliases": [],
+      "name": "thorn_witchbane",
+      "displayName": "Witchbane",
+      "tooltip": "Make damage more likely to interrupt this foe's casting for 30s.",
+      "flags": [
+        "ERASABLE",
+        "DEATH"
+      ],
+      "flagMask": 34,
+      "type": 0,
+      "minDuration": 0,
+      "visualTheme": {
+        "role": "debuff",
+        "border": "#94223a",
+        "accent": "#ff7684",
+        "motif": "severed_blade"
+      },
+      "isDebuff": true,
+      "isShared": false,
+      "soulKey": "crimsonduelist"
+    },
+    {
+      "effectId": 910,
+      "iconId": 665,
+      "key": "THORN_CRIPPLING_HEX",
+      "aliases": [],
+      "name": "thorn_crippling_hex",
+      "displayName": "Crippling Hex",
+      "tooltip": "Reduce double, triple and quadruple attack chances for 30s.",
+      "flags": [
+        "ERASABLE",
+        "DEATH"
+      ],
+      "flagMask": 34,
+      "type": 0,
+      "minDuration": 0,
+      "visualTheme": {
+        "role": "debuff",
+        "border": "#94223a",
+        "accent": "#ff7684",
+        "motif": "severed_blade"
+      },
+      "isDebuff": true,
+      "isShared": false,
+      "soulKey": "crimsonduelist"
+    },
+    {
+      "effectId": 911,
+      "iconId": 666,
+      "key": "THORN_DREADMARK",
+      "aliases": [],
+      "name": "thorn_dreadmark",
+      "displayName": "Dreadmark",
+      "tooltip": "Generate 25% more enmity against this enemy for 25s.",
+      "flags": [
+        "ERASABLE",
+        "DEATH"
+      ],
+      "flagMask": 34,
+      "type": 0,
+      "minDuration": 0,
+      "visualTheme": {
+        "role": "debuff",
+        "border": "#94223a",
+        "accent": "#ff7684",
+        "motif": "severed_blade"
+      },
+      "isDebuff": true,
+      "isShared": false,
+      "soulKey": "crimsonduelist"
+    },
+    {
+      "effectId": 912,
+      "iconId": 667,
+      "key": "THORN_FRACTURED_FOCUS",
+      "aliases": [],
+      "name": "thorn_fractured_focus",
+      "displayName": "Fractured Focus",
+      "tooltip": "Lower accuracy of physical and ranged TP moves for 25s.",
+      "flags": [
+        "ERASABLE",
+        "DEATH"
+      ],
+      "flagMask": 34,
+      "type": 0,
+      "minDuration": 0,
+      "visualTheme": {
+        "role": "debuff",
+        "border": "#94223a",
+        "accent": "#ff7684",
+        "motif": "severed_blade"
+      },
+      "isDebuff": true,
+      "isShared": false,
+      "soulKey": "crimsonduelist"
+    },
+    {
+      "effectId": 913,
+      "iconId": 668,
+      "key": "THORN_THORNLASH",
+      "aliases": [],
+      "name": "thorn_thornlash",
+      "displayName": "Thornlash",
+      "tooltip": "For 30s, retaliate when the enemy completes a TP move.",
+      "flags": [
+        "ERASABLE",
+        "DEATH"
+      ],
+      "flagMask": 34,
+      "type": 0,
+      "minDuration": 0,
+      "visualTheme": {
+        "role": "debuff",
+        "border": "#94223a",
+        "accent": "#ff7684",
+        "motif": "severed_blade"
+      },
+      "isDebuff": true,
+      "isShared": false,
+      "soulKey": "crimsonduelist"
+    },
+    {
+      "effectId": 914,
+      "iconId": 669,
+      "key": "THORN_FALTERING_HEART",
+      "aliases": [],
+      "name": "thorn_faltering_heart",
+      "displayName": "Faltering Heart",
+      "tooltip": "Reduce TP move damage by 20% for 20s.",
+      "flags": [
+        "ERASABLE",
+        "DEATH"
+      ],
+      "flagMask": 34,
+      "type": 0,
+      "minDuration": 0,
+      "visualTheme": {
+        "role": "debuff",
+        "border": "#94223a",
+        "accent": "#ff7684",
+        "motif": "severed_blade"
+      },
+      "isDebuff": true,
+      "isShared": false,
+      "soulKey": "crimsonduelist"
+    },
+    {
+      "effectId": 915,
+      "iconId": 670,
+      "key": "THORN_CHOKING_VINES",
+      "aliases": [],
+      "name": "thorn_choking_vines",
+      "displayName": "Choking Vines",
+      "tooltip": "Suppress HP regeneration for 30s. Existing Regen can resume afterward.",
+      "flags": [
+        "ERASABLE",
+        "DEATH"
+      ],
+      "flagMask": 34,
+      "type": 0,
+      "minDuration": 0,
+      "visualTheme": {
+        "role": "debuff",
+        "border": "#94223a",
+        "accent": "#ff7684",
+        "motif": "severed_blade"
+      },
+      "isDebuff": true,
+      "isShared": false,
+      "soulKey": "crimsonduelist"
+    },
+    {
+      "effectId": 916,
+      "iconId": 671,
+      "key": "THORN_PUPPET_STRINGS",
+      "aliases": [],
+      "name": "thorn_puppet_strings",
+      "displayName": "Puppet Strings",
+      "tooltip": "Force a susceptible ordinary foe to focus on you for up to 5s. Its hate list is preserved.",
+      "flags": [
+        "ERASABLE",
+        "DEATH"
+      ],
+      "flagMask": 34,
+      "type": 0,
+      "minDuration": 0,
+      "visualTheme": {
+        "role": "debuff",
+        "border": "#94223a",
+        "accent": "#ff7684",
+        "motif": "severed_blade"
+      },
+      "isDebuff": true,
+      "isShared": false,
+      "soulKey": "crimsonduelist"
+    },
+    {
+      "effectId": 917,
+      "iconId": 672,
+      "key": "THORN_CROWN_OF_THORNS",
+      "aliases": [],
+      "name": "thorn_crown_of_thorns",
+      "displayName": "Crown of Thorns",
+      "tooltip": "For 30s, retaliate when a foe resists or removes one of your hexes.",
+      "flags": [
+        "ERASABLE",
+        "DEATH"
+      ],
+      "flagMask": 34,
+      "type": 0,
+      "minDuration": 0,
+      "visualTheme": {
+        "role": "debuff",
+        "border": "#94223a",
+        "accent": "#ff7684",
+        "motif": "severed_blade"
+      },
+      "isDebuff": true,
+      "isShared": false,
+      "soulKey": "crimsonduelist"
+    },
+    {
+      "effectId": 918,
+      "iconId": 673,
+      "key": "THORN_MALIGNANT_BLOOM",
+      "aliases": [],
+      "name": "thorn_malignant_bloom",
+      "displayName": "Malignant Bloom",
+      "tooltip": "For 40s, your other hexes deal thorn damage and generate extra hate when they expire naturally.",
+      "flags": [
+        "ERASABLE",
+        "DEATH"
+      ],
+      "flagMask": 34,
+      "type": 0,
+      "minDuration": 0,
+      "visualTheme": {
+        "role": "debuff",
+        "border": "#94223a",
+        "accent": "#ff7684",
+        "motif": "severed_blade"
+      },
+      "isDebuff": true,
+      "isShared": false,
+      "soulKey": "crimsonduelist"
     }
   ]
 }

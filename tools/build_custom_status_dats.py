@@ -400,6 +400,16 @@ def build_catalog_lua(effects: list[dict]) -> str:
     return "\n".join(lines)
 
 
+def build_vanacore_catalog_lua(effects: list[dict]) -> str:
+    # Testing uses Bishop Ward for the legacy Solace Ward slot.
+    return build_catalog_lua([
+        dict(e, displayName="Bishop Ward", soulKey="bishop",
+             tooltip="Absorbs incoming damage and reduces damage taken by 8%.")
+        if e["effectId"] == 860 and e["key"] == "SOLACE_WARD" else e
+        for e in effects
+    ])
+
+
 # The original table contains slots 0..639. Both forms of the server's status
 # packet can represent 640..766. 767 has the empty-slot low byte (0xff).
 FIRST_EXTENDED_SLOT = 640
@@ -445,7 +455,8 @@ def write_testing_overlay(repo: Path, effects: list[dict]) -> None:
     for root, filename in targets.items():
         target = payload / "addons" / root / filename
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(catalog, encoding="utf-8", newline="\n")
+        content = build_vanacore_catalog_lua(effects) if root == "vanacore/soulspire_core" else catalog
+        target.write_text(content, encoding="utf-8", newline="\n")
 
     for entry in sorted(extended, key=lambda e: e["iconId"]):
         slot = entry["iconId"]

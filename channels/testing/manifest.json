@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.99",
+  "manifestVersion": "2.2.3-testing.101",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
     "version": "main-thornveil-sword",
     "branch": "main",
     "commit": "b783ce05664582138d04ab15ac48e464186584bc",
     "crystalJobsHooks": 27,
-    "notes": "Close the game and run Sync / Repair on Testing. Thornveil learns eight sword techniques. Equip a sword with an empty off hand. At level 10, use Thorncall for hate or Briar Stitch to extend your hexes."
+    "notes": "Close the game and run Sync / Repair on Testing. The enemy debuff bar now shows Wicked Thorn, Malice and the other Thornveil hexes by name."
   },
   "serverName": "SoulspireXI",
   "tagline": "Faerie Companions (Eos & Titania) • Job Specs • 4-Tier Weaponskill Talent Trees",
@@ -10118,8 +10118,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/status_catalog.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/status_catalog.lua",
-      "sha256": "e91980cdcb6616c55cfe35922fac341ba3c993be8989cae3ecb962bfdecab707",
-      "size": 17483
+      "sha256": "d3d8c5abdcacbbb31e5be4ae82534daefd346affed5b92143a461a86a1d8b184",
+      "size": 20112
     },
     {
       "category": "addon",
@@ -13053,7 +13053,7 @@
       "packageSize": 96579135,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Close the game and run Sync / Repair on Testing. Thornveil learns eight sword techniques. Equip a sword with an empty off hand. At level 10, use Thorncall for hate or Briar Stitch to extend your hexes."
+      "notes": "Close the game and run Sync / Repair on Testing. The enemy debuff bar now shows Wicked Thorn, Malice and the other Thornveil hexes by name."
     },
     "compat": {
       "profile": "compat",
@@ -13066,7 +13066,7 @@
       "packageSize": 96579135,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Close the game and run Sync / Repair on Testing. Thornveil learns eight sword techniques. Equip a sword with an empty off hand. At level 10, use Thorncall for hate or Briar Stitch to extend your hexes."
+      "notes": "Close the game and run Sync / Repair on Testing. The enemy debuff bar now shows Wicked Thorn, Malice and the other Thornveil hexes by name."
     },
     "native": {
       "profile": "native",
@@ -13079,13 +13079,13 @@
       "packageSize": 96579135,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Close the game and run Sync / Repair on Testing. Thornveil learns eight sword techniques. Equip a sword with an empty off hand. At level 10, use Thorncall for hate or Briar Stitch to extend your hexes.",
+      "notes": "Close the game and run Sync / Repair on Testing. The enemy debuff bar now shows Wicked Thorn, Malice and the other Thornveil hexes by name.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.99"
+    "manifestVersion": "2.2.3-testing.101"
   },
-  "version": "2.2.3-testing.99",
-  "notes": "Close the game and run Sync / Repair on Testing. Thornveil learns eight sword techniques. Equip a sword with an empty off hand. At level 10, use Thorncall for hate or Briar Stitch to extend your hexes.",
+  "version": "2.2.3-testing.101",
+  "notes": "Close the game and run Sync / Repair on Testing. The enemy debuff bar now shows Wicked Thorn, Malice and the other Thornveil hexes by name.",
   "retailCompatibility": [
     {
       "schema": 1,
