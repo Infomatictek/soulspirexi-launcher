@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.97",
+  "manifestVersion": "2.2.3-testing.99",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
-    "version": "main-thornveil-hexbook",
+    "version": "main-thornveil-sword",
     "branch": "main",
-    "commit": "53150b842ea467228ca82eef1d1d9f7d0c0907d1",
+    "commit": "9dccc6ad2a44d019070cf5f9ac1d70022250494e",
     "crystalJobsHooks": 27,
-    "notes": "Close the game, run Sync / Repair on Testing and restart. Thornveil opens with six enemy hexes at level 10 and learns 41 by level 75. Open Black Magic and target a foe."
+    "notes": "Close the game and run Sync / Repair on Testing. Thornveil learns eight sword techniques. Equip a sword with an empty off hand. At level 10, use Thorncall for hate or Briar Stitch to extend your hexes."
   },
   "serverName": "SoulspireXI",
   "tagline": "Faerie Companions (Eos & Titania) • Job Specs • 4-Tier Weaponskill Talent Trees",
@@ -9635,8 +9635,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/abilities.json",
       "targetPath": "vanacore/soulspire_core/cache/abilities.json",
-      "sha256": "5acb3400ec9943adcd939034e87abf82df5ba9c738424ddbbb61e8d0cf4b820e",
-      "size": 281073
+      "sha256": "6e33df7bc8f003a3f3fc1f1442e6a1a8b5832af0b7197f927cb1076b9374e790",
+      "size": 283752
     },
     {
       "category": "addon",
@@ -9649,15 +9649,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/manifest.json",
       "targetPath": "vanacore/soulspire_core/cache/manifest.json",
-      "sha256": "0331906aa05e14d6b4fd3ed9b2121485e346b35b2b1403ec25051fd6140c1846",
+      "sha256": "747936820725ef20fb822fddf6974de5989fa110ef473d3aca113879c71d0c2d",
       "size": 1976
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/souls.json",
       "targetPath": "vanacore/soulspire_core/cache/souls.json",
-      "sha256": "d63f0999c6a1798ebeabb652b33def5258509db8617176adbe107239c6fc8f13",
-      "size": 127965
+      "sha256": "bc2b82d6ecace4b56b9c44e8f1c7c633fedafdac74a56306c841e803f8a575d6",
+      "size": 128125
     },
     {
       "category": "addon",
@@ -9880,8 +9880,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_guides.lua",
       "targetPath": "vanacore/soulspire_core/data/soul_guides.lua",
-      "sha256": "03ab2786f1fa6f0cf7b36df961cf22babb2a7034a33f4856e71dd602aa571884",
-      "size": 402653
+      "sha256": "220634fe4f2d48a5d15726bb47480a55c572244ffd529c9658087c52fdf654fb",
+      "size": 404566
     },
     {
       "category": "addon",
@@ -9894,7 +9894,7 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-companions.json",
       "targetPath": "vanacore/soulspire_core/data/soul-companions.json",
-      "sha256": "6794c812e38c6421378c3ebbf1ee783a0479c839760140bd41967a1583da897c",
+      "sha256": "c096d12443e9e5372f4acea09c72828a0d7aa9b8605bcae7c6d8d905e2441513",
       "size": 37295
     },
     {
@@ -9922,15 +9922,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_actions.tsv",
       "targetPath": "vanacore/soulspire_core/data/soul_actions.tsv",
-      "sha256": "9af52d27c819b176352418f5bd8a86ea42d1c744f0ec7cea647f4c4d9e933c37",
-      "size": 51759
+      "sha256": "10705519f95baaf0883c49dfc8e417b882fffef7fb1ab701bbb8c113bc042832",
+      "size": 52766
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/visibility.tsv",
       "targetPath": "vanacore/soulspire_core/data/visibility.tsv",
-      "sha256": "0b97ab74dfdc9f0c0dc54710d017f9df370b2ad4baf3022e71262ae430562840",
-      "size": 16834
+      "sha256": "63a2fe08148fb6d80aa20ecc95d2fdfabe23e1f9fbab79c7d045963617dce420",
+      "size": 17154
     },
     {
       "category": "addon",
@@ -10076,8 +10076,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/soulhud_tips.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_tips.lua",
-      "sha256": "b8f46fefe3ea191eda91fecbeef5070ade1a8035931d0fe85c5ac43cd9a57a17",
-      "size": 99386
+      "sha256": "6820556f0b8705c68bbd19c71d5115c1e717846dad6a878f8f5083e99417a533",
+      "size": 99444
     },
     {
       "category": "addon",
@@ -10700,8 +10700,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/weapon_names.lua",
       "targetPath": "vanacore/soulspire_core/core/weapon_names.lua",
-      "sha256": "02b86fe8c85a2c4cc65f569ed285e0e68966c4b0723813d918e144c828347911",
-      "size": 3560
+      "sha256": "6222ea34d972f1510323f30a955c3b512a7f15f13e0b6cf33b36fd9fc80c8b02",
+      "size": 3612
     },
     {
       "category": "addon",
@@ -13053,7 +13053,7 @@
       "packageSize": 96579135,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Close the game, run Sync / Repair on Testing and restart. Thornveil opens with six enemy hexes at level 10 and learns 41 by level 75. Open Black Magic and target a foe."
+      "notes": "Close the game and run Sync / Repair on Testing. Thornveil learns eight sword techniques. Equip a sword with an empty off hand. At level 10, use Thorncall for hate or Briar Stitch to extend your hexes."
     },
     "compat": {
       "profile": "compat",
@@ -13066,7 +13066,7 @@
       "packageSize": 96579135,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Close the game, run Sync / Repair on Testing and restart. Thornveil opens with six enemy hexes at level 10 and learns 41 by level 75. Open Black Magic and target a foe."
+      "notes": "Close the game and run Sync / Repair on Testing. Thornveil learns eight sword techniques. Equip a sword with an empty off hand. At level 10, use Thorncall for hate or Briar Stitch to extend your hexes."
     },
     "native": {
       "profile": "native",
@@ -13079,13 +13079,13 @@
       "packageSize": 96579135,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Close the game, run Sync / Repair on Testing and restart. Thornveil opens with six enemy hexes at level 10 and learns 41 by level 75. Open Black Magic and target a foe.",
+      "notes": "Close the game and run Sync / Repair on Testing. Thornveil learns eight sword techniques. Equip a sword with an empty off hand. At level 10, use Thorncall for hate or Briar Stitch to extend your hexes.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.97"
+    "manifestVersion": "2.2.3-testing.99"
   },
-  "version": "2.2.3-testing.97",
-  "notes": "Close the game, run Sync / Repair on Testing and restart. Thornveil opens with six enemy hexes at level 10 and learns 41 by level 75. Open Black Magic and target a foe.",
+  "version": "2.2.3-testing.99",
+  "notes": "Close the game and run Sync / Repair on Testing. Thornveil learns eight sword techniques. Equip a sword with an empty off hand. At level 10, use Thorncall for hate or Briar Stitch to extend your hexes.",
   "retailCompatibility": [
     {
       "schema": 1,
