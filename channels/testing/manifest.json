@@ -6,7 +6,7 @@
   "serverCompatibility": {
     "version": "main-thornveil-sword",
     "branch": "main",
-    "commit": "9dccc6ad2a44d019070cf5f9ac1d70022250494e",
+    "commit": "e1ad54867f2862eca8b43fc279b599da52f4662f",
     "crystalJobsHooks": 27,
     "notes": "Close the game and run Sync / Repair on Testing. Thornveil learns eight sword techniques. Equip a sword with an empty off hand. At level 10, use Thorncall for hate or Briar Stitch to extend your hexes."
   },
