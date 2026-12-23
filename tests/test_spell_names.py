@@ -69,7 +69,7 @@ class SpellNamesTests(unittest.TestCase):
             self.g.actions[row['spellId']] = row['displayName'].replace('ū', ' ')  # native sanitize_ascii
         # Use the actual English name slots shipped by the launcher for
         # the resource-table fixture (including punctuation and spaces).
-        dat = (CORE.parents[5] / 'dat-overlay/ROM/181/73.DAT').read_bytes()
+        dat = (CORE.parents[2] / 'dat-overlay/ROM/181/73.DAT').read_bytes()
         header, _, stride, _, count = struct.unpack_from('<5I', dat, 24)
         for spell_id in range(count):
             pos = header + spell_id * stride
@@ -197,7 +197,7 @@ class SpellNamesTests(unittest.TestCase):
                              f'Qagalka casts {name}.')
 
     def test_preserve_retail_locked_ambiguous_unrelated_and_malformed_commands(self):
-        for cmd in ('/ma "Thunder" <t>', '/ma "Curilla" <me>', '/ma "Arcane Cascade" <t>',
+        for cmd in ('/ma "Briar Mantle" <t>', '/ma "Thunder" <t>', '/ma "Curilla" <me>', '/ma "Arcane Cascade" <t>',
                     '/ma "Martyr <me>', '/ja "Martyr" <me>', '/ma "Martyr"X <me>',
                     '/p /ma Bishop <me>', '/ma "Unknown" <me>', '/ma "Mart" <me>'):
             self.assertEqual(self.transform(self.names.outgoing, cmd), cmd)

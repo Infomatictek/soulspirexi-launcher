@@ -530,11 +530,23 @@
       "promoteToBaseOnStableRelease": true,
       "reason": "Warrior native menu/ability DATs and compiled action tables for Testing .51/.52 (frozen out of Stable 2.1.0)."
     },
+    "dat-overlay/ROM/181/73.DAT": {
+      "kind": "stable_freeze_shadow",
+      "category": "thornveil_spell_text",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Fill unused English spell slots with Thornveil command names for Magic menu casting."
+    },
     "dat-overlay/ROM/181/74.DAT": {
       "kind": "stable_freeze_shadow",
       "category": "warrior_native_menu_data",
       "promoteToBaseOnStableRelease": true,
       "reason": "Warrior native menu/ability DATs and compiled action tables for Testing .51/.52 (frozen out of Stable 2.1.0)."
+    },
+    "dat-overlay/ROM/181/75.DAT": {
+      "kind": "stable_freeze_shadow",
+      "category": "thornveil_spell_text",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Fill unused English spell slots with Thornveil help text for the Magic menu."
     },
     "plugins/ashita4/data/soul-identities.json": {
       "kind": "stable_freeze_shadow",
