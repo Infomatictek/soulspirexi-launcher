@@ -96,7 +96,7 @@ local SOULS = {
     bishop         = { w = 'Club and shield', p = 'Use Afflatus Solace for ranged attacks or Afflatus Misery for melee. Switch outside enmity on a shared ten-minute timer.', scale = 'Healing Magic skill, MND and Cure Potency strengthen your wards and automatic Light attacks.' },
     valkyrie       = { w = 'Polearm', p = 'Choose a Covenant and keep fighting. Press Absolve to draw ailments and bless nearby allies.', scale = 'Use Blood Offering or Soul Transfer to restore party MP. Purification releases the oldest Sin.' },
     necromancer    = { w = 'Scythe', p = 'Raise a single tank or lead a group of undead against one enemy. Give orders through the Magic menu.' },
-    crimsonduelist = { w = '1H Sword, empty off-hand', p = 'Target a foe with Briar Mantle, then use Hex Volley. Gain 1 MP every 3s while engaged and 4% max MP per parry (minimum 2).' },
+    crimsonduelist = { w = '1H Sword, empty off-hand', p = 'Pull with Briar Mantle. Use Malice to punish attacks on allies. Gain 1 MP every 3s engaged and 4% max MP per parry (minimum 2).' },
     templar        = { w = 'Club + Shield', p = 'Holy frontliner healer. Single-target Cures splash to the whole party as heal-over-time, and melee hits pulse extra healing.' },
     aegistemplar   = { w = 'Club + Shield', p = 'Silver Aegis guardian. Intercepts damage for nearby allies and builds Zeal from blocks to power holy auras.' },
     defender       = { w = 'Club + Shield', p = 'Silver Aegis guardian. Intercepts damage for nearby allies and builds Zeal from blocks to power holy auras.' },
@@ -316,7 +316,7 @@ E.crimsonduelist = {
     },
     bar = {
         core  = 'Tracks Crimson Flow (instant 0-MP spell proc after a Sword weaponskill), Crimson Fleche (+35% Parry window), or your remaining Roseguard, Thorn Ward or Stoneskin barrier.',
-        scale = 'Bloodthorn, Crimson Bloom and Sanguine Aegis share a Thorn Ward capped at 25% max HP. Convert and Crimson Fleche renew Stoneskin.',
+        scale = 'Hexbreaker trades your hexes for Thorn Ward. Bloodthorn, Crimson Bloom and Sanguine Aegis share its 25% max HP cap.',
         live  = function(c)
             local fl = num(c.kv, 'flow_rem')
             if fl > 0 then return ('Crimson Flow active for %s: your next Thorn spell is instant and costs 0 MP!'):format(secs(fl)) end

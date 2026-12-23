@@ -16,7 +16,7 @@
     "packageSize": 96578499,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Thornveil uses only enemy hexes. Target a foe with Briar Mantle, then engage and use Hex Volley. Update self-target macros to <t>. Echo summons remain available."
+    "notes": "Thornveil opens with six enemy hexes and learns 41 by level 75. Use Black Magic and target a foe. The expanded menu requires the paired VanaCore update."
   },
   "compat": {
     "profile": "compat",
@@ -29,7 +29,7 @@
     "packageSize": 96578499,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Thornveil uses only enemy hexes. Target a foe with Briar Mantle, then engage and use Hex Volley. Update self-target macros to <t>. Echo summons remain available."
+    "notes": "Thornveil opens with six enemy hexes and learns 41 by level 75. Use Black Magic and target a foe. The expanded menu requires the paired VanaCore update."
   },
   "native": {
     "profile": "native",
@@ -42,8 +42,8 @@
     "packageSize": 96578499,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Thornveil uses only enemy hexes. Target a foe with Briar Mantle, then engage and use Hex Volley. Update self-target macros to <t>. Echo summons remain available.",
+    "notes": "Thornveil opens with six enemy hexes and learns 41 by level 75. Use Black Magic and target a foe. The expanded menu requires the paired VanaCore update.",
     "independentFlintlockModels": true
   },
-  "manifestVersion": "2.2.3-testing.96"
+  "manifestVersion": "2.2.3-testing.97"
 }

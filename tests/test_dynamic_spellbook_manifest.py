@@ -54,7 +54,10 @@ class DynamicSpellbookManifestTests(unittest.TestCase):
         self.assertTrue(thorn["replaceBaseJobSpells"])
         self.assertTrue(thorn["allowTrustSpells"])
         self.assertTrue(thorn["preserveLearnedSpells"])
-        self.assertEqual([sp["unlockLevel"] for sp in thorn["spells"]], list(range(10, 76, 5)))
+        self.assertEqual(len(thorn["spells"]), 41)
+        self.assertEqual([sp["spellId"] for sp in thorn["spells"] if sp["unlockLevel"] == 10],
+                         [625, 700, 701, 702, 703, 704])
+        self.assertEqual(len({sp["spellId"] for sp in thorn["spells"]}), 41)
         for sp in thorn["spells"]:
             self.assertEqual((sp["serverSkill"], sp["clientMagicType"], sp["clientValidTargets"]), (35, 2, 32))
             self.assertEqual(sp["validTargets"], "enemy")
