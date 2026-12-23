@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.96",
+  "manifestVersion": "2.2.3-testing.97",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
-    "version": "main-thornveil-hexes",
+    "version": "main-thornveil-hexbook",
     "branch": "main",
-    "commit": "ec70229995d52e216541320aa6fccb93cfdc968f",
+    "commit": "53150b842ea467228ca82eef1d1d9f7d0c0907d1",
     "crystalJobsHooks": 27,
-    "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Thornveil uses only enemy hexes. Target a foe with Briar Mantle, then engage and use Hex Volley. Update self-target macros to <t>. Echo summons remain available."
+    "notes": "Close the game, run Sync / Repair on Testing and restart. Thornveil opens with six enemy hexes at level 10 and learns 41 by level 75. Open Black Magic and target a foe."
   },
   "serverName": "SoulspireXI",
   "tagline": "Faerie Companions (Eos & Titania) • Job Specs • 4-Tier Weaponskill Talent Trees",
@@ -458,14 +458,14 @@
       "category": "plugin",
       "sourcePath": "channels/testing/payload/plugins/ashita4/data/soul-identities.json",
       "targetPath": "data/soul-identities.json",
-      "sha256": "02e210e501cc97aa64df04cdd24e17818b712f95c14609db56988ed2067c6da9",
+      "sha256": "1b73cbf16294ef44b4b6ec53f735a0742b6de5fe431189c00eede20440b6441b",
       "size": 6606
     },
     {
       "category": "plugin",
       "sourcePath": "channels/testing/payload/plugins/ashita4/data/soul-weapon-config.json",
       "targetPath": "data/soul-weapon-config.json",
-      "sha256": "92a8895dc7cba1a854188e8b69e578657ec93077430be9bba5f159ade6836c37",
+      "sha256": "fa3616f73e62efa6f7d7c8c91a078aa2927463255ed88a5da85378f3edcec64d",
       "size": 12718
     },
     {
@@ -6030,14 +6030,14 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_core/cache/manifest.json",
       "targetPath": "soulspire_core/cache/manifest.json",
-      "sha256": "6a58485c77fc31902a4e273d65d4f9def3696a15393ce1fd4e28507b3e51ecf2",
+      "sha256": "f757e40e8eb6523ead45578b4490b88e16c53d66f8c2273529ef9d3d8046bff0",
       "size": 1976
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_core/cache/souls.json",
       "targetPath": "soulspire_core/cache/souls.json",
-      "sha256": "cb0e9128acd0ea5a4de163bd588a6cc15dc96a686c974a24a722d13e732da93c",
+      "sha256": "339bff0eb8932a91ddc66bcf952360e97d00bff6a68a515afbe791dbd458b7ee",
       "size": 128977
     },
     {
@@ -9635,7 +9635,7 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/abilities.json",
       "targetPath": "vanacore/soulspire_core/cache/abilities.json",
-      "sha256": "05ac2348d4deaed02c50233c812e2a3018661ff086b7541b09e6cec70c86bacf",
+      "sha256": "5acb3400ec9943adcd939034e87abf82df5ba9c738424ddbbb61e8d0cf4b820e",
       "size": 281073
     },
     {
@@ -9649,15 +9649,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/manifest.json",
       "targetPath": "vanacore/soulspire_core/cache/manifest.json",
-      "sha256": "f29a630dbdfa52e4906e574b36b68dd92c3444bc38e52eb2d952c57104b15061",
+      "sha256": "0331906aa05e14d6b4fd3ed9b2121485e346b35b2b1403ec25051fd6140c1846",
       "size": 1976
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/souls.json",
       "targetPath": "vanacore/soulspire_core/cache/souls.json",
-      "sha256": "2838078ba3a108a4f864de7a87d40bd4450242a200edaf3e63eba2f23026657a",
-      "size": 127912
+      "sha256": "d63f0999c6a1798ebeabb652b33def5258509db8617176adbe107239c6fc8f13",
+      "size": 127965
     },
     {
       "category": "addon",
@@ -9880,8 +9880,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_guides.lua",
       "targetPath": "vanacore/soulspire_core/data/soul_guides.lua",
-      "sha256": "d6763fdc7236b5f58aba4d66cca49295cb14f2a9738e2e2c05552e58a1aa0149",
-      "size": 398227
+      "sha256": "03ab2786f1fa6f0cf7b36df961cf22babb2a7034a33f4856e71dd602aa571884",
+      "size": 402653
     },
     {
       "category": "addon",
@@ -9894,28 +9894,28 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-companions.json",
       "targetPath": "vanacore/soulspire_core/data/soul-companions.json",
-      "sha256": "8fcc4f05e3ca38ca30a4b7a25e6fbce6952d836ec5cc2e7b7860633b562744eb",
+      "sha256": "6794c812e38c6421378c3ebbf1ee783a0479c839760140bd41967a1583da897c",
       "size": 37295
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-dynamic-spellbooks.json",
       "targetPath": "vanacore/soulspire_core/data/soul-dynamic-spellbooks.json",
-      "sha256": "760997154ffb806ec3395b7ea7bc76edaf9389079a4e0f76c07c7f15f5dcb1b6",
-      "size": 148297
+      "sha256": "34d46f33f591f911c5b5e485488fd8fe42a9df4c5f922fe8b8822982bcf019be",
+      "size": 189418
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-identities.json",
       "targetPath": "vanacore/soulspire_core/data/soul-identities.json",
-      "sha256": "02e210e501cc97aa64df04cdd24e17818b712f95c14609db56988ed2067c6da9",
+      "sha256": "1b73cbf16294ef44b4b6ec53f735a0742b6de5fe431189c00eede20440b6441b",
       "size": 6606
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-weapon-config.json",
       "targetPath": "vanacore/soulspire_core/data/soul-weapon-config.json",
-      "sha256": "92a8895dc7cba1a854188e8b69e578657ec93077430be9bba5f159ade6836c37",
+      "sha256": "fa3616f73e62efa6f7d7c8c91a078aa2927463255ed88a5da85378f3edcec64d",
       "size": 12718
     },
     {
@@ -10076,8 +10076,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/soulhud_tips.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_tips.lua",
-      "sha256": "d5eafd6420e36e49e7b1cd04d9704c28d08f258f95170014360efd7e5df5af32",
-      "size": 99395
+      "sha256": "b8f46fefe3ea191eda91fecbeef5070ade1a8035931d0fe85c5ac43cd9a57a17",
+      "size": 99386
     },
     {
       "category": "addon",
@@ -13016,7 +13016,7 @@
   ],
   "registry": {
     "version": "2026.11.22-66-souls-approved",
-    "hash": "6e1f5eb511fb2643",
+    "hash": "c6ae63bf0c992106",
     "idLockStatus": "locked",
     "nativeDllCompiledHash": "cf86aa59ff8d16c6",
     "nativeDllSha256": "e85092d753aabb50554ad7633435d3987b4179024e93c8dc7225e8f75c866e08",
@@ -13027,11 +13027,11 @@
   "clientDataCache": {
     "schemaVersion": 1,
     "protocolVersion": 2,
-    "contentVersion": "2026.11.22-66-souls-approved+6e1f5eb5.192c8fd5d21c",
+    "contentVersion": "2026.11.22-66-souls-approved+c6ae63bf.192c8fd5d21c",
     "contentHash": "192c8fd5d21c",
-    "registryHash": "6e1f5eb511fb2643",
+    "registryHash": "c6ae63bf0c992106",
     "manifestTargetPath": "soulspire_core/cache/manifest.json",
-    "manifestSha256": "6a58485c77fc31902a4e273d65d4f9def3696a15393ce1fd4e28507b3e51ecf2",
+    "manifestSha256": "f757e40e8eb6523ead45578b4490b88e16c53d66f8c2273529ef9d3d8046bff0",
     "packageCount": 6
   },
   "candidateId": "default-27hook",
@@ -13045,56 +13045,56 @@
     "baseline": {
       "profile": "baseline",
       "version": "0.9.57",
-      "tag": "v0.9.57-soulspire-native.54",
-      "commitSha": "98e3de99f777f929b2a678d2b2d7e9ec3619c4e6",
+      "tag": "v0.9.57-soulspire-native.55",
+      "commitSha": "e9f3a0bb45f426c37b21a2bac0375ad99e84dcbf",
       "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.54/soulspirexi-client-experimental-0.9.57-98e3de99f7-win32.zip",
-      "packageSha256": "dfc4f76606f9cc6af4b295b0a78b0a72ce187b91a692ba4fa8a5b9818e1e9505",
-      "packageSize": 96578499,
+      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.55/soulspirexi-client-experimental-0.9.57-e9f3a0bb45-win32.zip",
+      "packageSha256": "7520f8234b04624860de4b155be32a489b5323308cd1eb22634308ffd7d7a243",
+      "packageSize": 96579135,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Thornveil uses only enemy hexes. Target a foe with Briar Mantle, then engage and use Hex Volley. Update self-target macros to <t>. Echo summons remain available."
+      "notes": "Close the game, run Sync / Repair on Testing and restart. Thornveil opens with six enemy hexes at level 10 and learns 41 by level 75. Open Black Magic and target a foe."
     },
     "compat": {
       "profile": "compat",
       "version": "0.9.57",
-      "tag": "v0.9.57-soulspire-native.54",
-      "commitSha": "98e3de99f777f929b2a678d2b2d7e9ec3619c4e6",
+      "tag": "v0.9.57-soulspire-native.55",
+      "commitSha": "e9f3a0bb45f426c37b21a2bac0375ad99e84dcbf",
       "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.54/soulspirexi-client-experimental-0.9.57-98e3de99f7-win32.zip",
-      "packageSha256": "dfc4f76606f9cc6af4b295b0a78b0a72ce187b91a692ba4fa8a5b9818e1e9505",
-      "packageSize": 96578499,
+      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.55/soulspirexi-client-experimental-0.9.57-e9f3a0bb45-win32.zip",
+      "packageSha256": "7520f8234b04624860de4b155be32a489b5323308cd1eb22634308ffd7d7a243",
+      "packageSize": 96579135,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Thornveil uses only enemy hexes. Target a foe with Briar Mantle, then engage and use Hex Volley. Update self-target macros to <t>. Echo summons remain available."
+      "notes": "Close the game, run Sync / Repair on Testing and restart. Thornveil opens with six enemy hexes at level 10 and learns 41 by level 75. Open Black Magic and target a foe."
     },
     "native": {
       "profile": "native",
       "version": "0.9.57",
-      "tag": "v0.9.57-soulspire-native.54",
-      "commitSha": "98e3de99f777f929b2a678d2b2d7e9ec3619c4e6",
+      "tag": "v0.9.57-soulspire-native.55",
+      "commitSha": "e9f3a0bb45f426c37b21a2bac0375ad99e84dcbf",
       "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.54/soulspirexi-client-experimental-0.9.57-98e3de99f7-win32.zip",
-      "packageSha256": "dfc4f76606f9cc6af4b295b0a78b0a72ce187b91a692ba4fa8a5b9818e1e9505",
-      "packageSize": 96578499,
+      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.55/soulspirexi-client-experimental-0.9.57-e9f3a0bb45-win32.zip",
+      "packageSha256": "7520f8234b04624860de4b155be32a489b5323308cd1eb22634308ffd7d7a243",
+      "packageSize": 96579135,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Thornveil uses only enemy hexes. Target a foe with Briar Mantle, then engage and use Hex Volley. Update self-target macros to <t>. Echo summons remain available.",
+      "notes": "Close the game, run Sync / Repair on Testing and restart. Thornveil opens with six enemy hexes at level 10 and learns 41 by level 75. Open Black Magic and target a foe.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.96"
+    "manifestVersion": "2.2.3-testing.97"
   },
-  "version": "2.2.3-testing.96",
-  "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Thornveil uses only enemy hexes. Target a foe with Briar Mantle, then engage and use Hex Volley. Update self-target macros to <t>. Echo summons remain available.",
+  "version": "2.2.3-testing.97",
+  "notes": "Close the game, run Sync / Repair on Testing and restart. Thornveil opens with six enemy hexes at level 10 and learns 41 by level 75. Open Black Magic and target a foe.",
   "retailCompatibility": [
     {
       "schema": 1,
       "region": "US",
       "version": "30261204_0",
       "adapter": "dec26",
-      "packageSha256": "dfc4f76606f9cc6af4b295b0a78b0a72ce187b91a692ba4fa8a5b9818e1e9505",
-      "registryHash": "6e1f5eb511fb2643",
-      "identityHash": "6e1f5eb511fb2643",
+      "packageSha256": "7520f8234b04624860de4b155be32a489b5323308cd1eb22634308ffd7d7a243",
+      "registryHash": "c6ae63bf0c992106",
+      "identityHash": "c6ae63bf0c992106",
       "sha256": "B450DD1FE70208AF15B3FFB4E39B1F30F5FCCEB44229647CC4A3EE45A9A9758C",
       "size": 2918224,
       "timestamp": 1796291403,
@@ -13153,9 +13153,9 @@
       "region": "EU",
       "version": "30261204_0",
       "adapter": "dec26",
-      "packageSha256": "dfc4f76606f9cc6af4b295b0a78b0a72ce187b91a692ba4fa8a5b9818e1e9505",
-      "registryHash": "6e1f5eb511fb2643",
-      "identityHash": "6e1f5eb511fb2643",
+      "packageSha256": "7520f8234b04624860de4b155be32a489b5323308cd1eb22634308ffd7d7a243",
+      "registryHash": "c6ae63bf0c992106",
+      "identityHash": "c6ae63bf0c992106",
       "sha256": "B450DD1FE70208AF15B3FFB4E39B1F30F5FCCEB44229647CC4A3EE45A9A9758C",
       "size": 2918224,
       "timestamp": 1796291403,
@@ -13214,9 +13214,9 @@
       "region": "JP",
       "version": "30261204_0",
       "adapter": "dec26",
-      "packageSha256": "dfc4f76606f9cc6af4b295b0a78b0a72ce187b91a692ba4fa8a5b9818e1e9505",
-      "registryHash": "6e1f5eb511fb2643",
-      "identityHash": "6e1f5eb511fb2643",
+      "packageSha256": "7520f8234b04624860de4b155be32a489b5323308cd1eb22634308ffd7d7a243",
+      "registryHash": "c6ae63bf0c992106",
+      "identityHash": "c6ae63bf0c992106",
       "sha256": "B450DD1FE70208AF15B3FFB4E39B1F30F5FCCEB44229647CC4A3EE45A9A9758C",
       "size": 2918224,
       "timestamp": 1796291403,

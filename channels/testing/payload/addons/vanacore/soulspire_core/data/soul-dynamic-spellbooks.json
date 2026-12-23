@@ -4786,6 +4786,384 @@
           "effectHandler": "thorn.briar_mantle"
         },
         {
+          "spellId": 700,
+          "slug": "wicked_thorn",
+          "name": "Wicked Thorn",
+          "description": "Bleed a foe for 18s. Each tick draws enmity. Damage wakes sleeping enemies.",
+          "groupTag": "thorn",
+          "magicCategory": "black",
+          "serverGroup": 2,
+          "clientMagicType": 2,
+          "element": "dark",
+          "serverElement": 8,
+          "clientElement": 7,
+          "skill": "enfeebling",
+          "serverSkill": 35,
+          "mpCost": 5,
+          "castTimeMs": 1000,
+          "recastTimeMs": 12000,
+          "clientCastQuarterSec": 4,
+          "clientRecastQuarterSec": 48,
+          "recastGroup": "wicked_thorn",
+          "unlockLevel": 10,
+          "validTargets": "enemy",
+          "serverValidTargets": 4,
+          "clientValidTargets": 32,
+          "range": 200,
+          "aoe": 0,
+          "radius": 0,
+          "iconSource": 230,
+          "animation": 230,
+          "animationTime": 2000,
+          "ce": 40,
+          "ve": 200,
+          "visibilityConditions": {
+            "all": [
+              {
+                "activeSoul": "crimsonduelist"
+              },
+              {
+                "minLevel": 10
+              }
+            ]
+          },
+          "castConditions": {
+            "all": [
+              {
+                "activeSoul": "crimsonduelist"
+              },
+              {
+                "minLevel": 10
+              }
+            ]
+          },
+          "effectHandler": "thorn.wicked_thorn"
+        },
+        {
+          "spellId": 701,
+          "slug": "veil_of_dusk",
+          "name": "Veil of Dusk",
+          "description": "Blind one enemy for 25s to reduce its accuracy.",
+          "groupTag": "thorn",
+          "magicCategory": "black",
+          "serverGroup": 2,
+          "clientMagicType": 2,
+          "element": "dark",
+          "serverElement": 8,
+          "clientElement": 7,
+          "skill": "enfeebling",
+          "serverSkill": 35,
+          "mpCost": 6,
+          "castTimeMs": 1000,
+          "recastTimeMs": 15000,
+          "clientCastQuarterSec": 4,
+          "clientRecastQuarterSec": 60,
+          "recastGroup": "veil_of_dusk",
+          "unlockLevel": 10,
+          "validTargets": "enemy",
+          "serverValidTargets": 4,
+          "clientValidTargets": 32,
+          "range": 200,
+          "aoe": 0,
+          "radius": 0,
+          "iconSource": 254,
+          "animation": 254,
+          "animationTime": 2000,
+          "ce": 40,
+          "ve": 200,
+          "visibilityConditions": {
+            "all": [
+              {
+                "activeSoul": "crimsonduelist"
+              },
+              {
+                "minLevel": 10
+              }
+            ]
+          },
+          "castConditions": {
+            "all": [
+              {
+                "activeSoul": "crimsonduelist"
+              },
+              {
+                "minLevel": 10
+              }
+            ]
+          },
+          "effectHandler": "thorn.veil_of_dusk"
+        },
+        {
+          "spellId": 702,
+          "slug": "withering_grasp",
+          "name": "Withering Grasp",
+          "description": "Lower physical attack for 25s. Stronger attack penalties take priority.",
+          "groupTag": "thorn",
+          "magicCategory": "black",
+          "serverGroup": 2,
+          "clientMagicType": 2,
+          "element": "earth",
+          "serverElement": 4,
+          "clientElement": 3,
+          "skill": "enfeebling",
+          "serverSkill": 35,
+          "mpCost": 7,
+          "castTimeMs": 1000,
+          "recastTimeMs": 15000,
+          "clientCastQuarterSec": 4,
+          "clientRecastQuarterSec": 60,
+          "recastGroup": "withering_grasp",
+          "unlockLevel": 10,
+          "validTargets": "enemy",
+          "serverValidTargets": 4,
+          "clientValidTargets": 32,
+          "range": 200,
+          "aoe": 0,
+          "radius": 0,
+          "iconSource": 230,
+          "animation": 230,
+          "animationTime": 2000,
+          "ce": 40,
+          "ve": 200,
+          "visibilityConditions": {
+            "all": [
+              {
+                "activeSoul": "crimsonduelist"
+              },
+              {
+                "minLevel": 10
+              }
+            ]
+          },
+          "castConditions": {
+            "all": [
+              {
+                "activeSoul": "crimsonduelist"
+              },
+              {
+                "minLevel": 10
+              }
+            ]
+          },
+          "effectHandler": "thorn.withering_grasp"
+        },
+        {
+          "spellId": 703,
+          "slug": "malice",
+          "name": "Malice",
+          "description": "For 25s, punish this foe with thorns and extra hate when it attacks someone else.",
+          "groupTag": "thorn",
+          "magicCategory": "black",
+          "serverGroup": 2,
+          "clientMagicType": 2,
+          "element": "dark",
+          "serverElement": 8,
+          "clientElement": 7,
+          "skill": "enfeebling",
+          "serverSkill": 35,
+          "mpCost": 5,
+          "castTimeMs": 1000,
+          "recastTimeMs": 20000,
+          "clientCastQuarterSec": 4,
+          "clientRecastQuarterSec": 80,
+          "recastGroup": "malice",
+          "unlockLevel": 10,
+          "validTargets": "enemy",
+          "serverValidTargets": 4,
+          "clientValidTargets": 32,
+          "range": 200,
+          "aoe": 0,
+          "radius": 0,
+          "iconSource": 251,
+          "animation": 251,
+          "animationTime": 2000,
+          "ce": 40,
+          "ve": 200,
+          "visibilityConditions": {
+            "all": [
+              {
+                "activeSoul": "crimsonduelist"
+              },
+              {
+                "minLevel": 10
+              }
+            ]
+          },
+          "castConditions": {
+            "all": [
+              {
+                "activeSoul": "crimsonduelist"
+              },
+              {
+                "minLevel": 10
+              }
+            ]
+          },
+          "effectHandler": "thorn.malice"
+        },
+        {
+          "spellId": 704,
+          "slug": "brittle_will",
+          "name": "Brittle Will",
+          "description": "Lower magic evasion for 30s to help your next enfeebles land.",
+          "groupTag": "thorn",
+          "magicCategory": "black",
+          "serverGroup": 2,
+          "clientMagicType": 2,
+          "element": "dark",
+          "serverElement": 8,
+          "clientElement": 7,
+          "skill": "enfeebling",
+          "serverSkill": 35,
+          "mpCost": 6,
+          "castTimeMs": 1000,
+          "recastTimeMs": 15000,
+          "clientCastQuarterSec": 4,
+          "clientRecastQuarterSec": 60,
+          "recastGroup": "brittle_will",
+          "unlockLevel": 10,
+          "validTargets": "enemy",
+          "serverValidTargets": 4,
+          "clientValidTargets": 32,
+          "range": 200,
+          "aoe": 0,
+          "radius": 0,
+          "iconSource": 253,
+          "animation": 253,
+          "animationTime": 2000,
+          "ce": 40,
+          "ve": 200,
+          "visibilityConditions": {
+            "all": [
+              {
+                "activeSoul": "crimsonduelist"
+              },
+              {
+                "minLevel": 10
+              }
+            ]
+          },
+          "castConditions": {
+            "all": [
+              {
+                "activeSoul": "crimsonduelist"
+              },
+              {
+                "minLevel": 10
+              }
+            ]
+          },
+          "effectHandler": "thorn.brittle_will"
+        },
+        {
+          "spellId": 705,
+          "slug": "hollow_fang",
+          "name": "Hollow Fang",
+          "description": "Reduce critical hit chance for 30s.",
+          "groupTag": "thorn",
+          "magicCategory": "black",
+          "serverGroup": 2,
+          "clientMagicType": 2,
+          "element": "dark",
+          "serverElement": 8,
+          "clientElement": 7,
+          "skill": "enfeebling",
+          "serverSkill": 35,
+          "mpCost": 7,
+          "castTimeMs": 1000,
+          "recastTimeMs": 20000,
+          "clientCastQuarterSec": 4,
+          "clientRecastQuarterSec": 80,
+          "recastGroup": "hollow_fang",
+          "unlockLevel": 12,
+          "validTargets": "enemy",
+          "serverValidTargets": 4,
+          "clientValidTargets": 32,
+          "range": 200,
+          "aoe": 0,
+          "radius": 0,
+          "iconSource": 231,
+          "animation": 231,
+          "animationTime": 2000,
+          "ce": 40,
+          "ve": 200,
+          "visibilityConditions": {
+            "all": [
+              {
+                "activeSoul": "crimsonduelist"
+              },
+              {
+                "minLevel": 12
+              }
+            ]
+          },
+          "castConditions": {
+            "all": [
+              {
+                "activeSoul": "crimsonduelist"
+              },
+              {
+                "minLevel": 12
+              }
+            ]
+          },
+          "effectHandler": "thorn.hollow_fang"
+        },
+        {
+          "spellId": 706,
+          "slug": "witchbane",
+          "name": "Witchbane",
+          "description": "Make damage more likely to interrupt this foe's casting for 30s.",
+          "groupTag": "thorn",
+          "magicCategory": "black",
+          "serverGroup": 2,
+          "clientMagicType": 2,
+          "element": "water",
+          "serverElement": 6,
+          "clientElement": 5,
+          "skill": "enfeebling",
+          "serverSkill": 35,
+          "mpCost": 8,
+          "castTimeMs": 1000,
+          "recastTimeMs": 20000,
+          "clientCastQuarterSec": 4,
+          "clientRecastQuarterSec": 80,
+          "recastGroup": "witchbane",
+          "unlockLevel": 14,
+          "validTargets": "enemy",
+          "serverValidTargets": 4,
+          "clientValidTargets": 32,
+          "range": 200,
+          "aoe": 0,
+          "radius": 0,
+          "iconSource": 55,
+          "animation": 55,
+          "animationTime": 2000,
+          "ce": 40,
+          "ve": 200,
+          "visibilityConditions": {
+            "all": [
+              {
+                "activeSoul": "crimsonduelist"
+              },
+              {
+                "minLevel": 14
+              }
+            ]
+          },
+          "castConditions": {
+            "all": [
+              {
+                "activeSoul": "crimsonduelist"
+              },
+              {
+                "minLevel": 14
+              }
+            ]
+          },
+          "effectHandler": "thorn.witchbane"
+        },
+        {
           "spellId": 627,
           "slug": "thornbind",
           "name": "Thornbind",
@@ -4838,6 +5216,114 @@
             ]
           },
           "effectHandler": "thorn.thornbind"
+        },
+        {
+          "spellId": 707,
+          "slug": "grasping_roots",
+          "name": "Grasping Roots",
+          "description": "Bind a foe for up to 8s. Damage can break the roots.",
+          "groupTag": "thorn",
+          "magicCategory": "black",
+          "serverGroup": 2,
+          "clientMagicType": 2,
+          "element": "earth",
+          "serverElement": 4,
+          "clientElement": 3,
+          "skill": "enfeebling",
+          "serverSkill": 35,
+          "mpCost": 10,
+          "castTimeMs": 1000,
+          "recastTimeMs": 30000,
+          "clientCastQuarterSec": 4,
+          "clientRecastQuarterSec": 120,
+          "recastGroup": "grasping_roots",
+          "unlockLevel": 17,
+          "validTargets": "enemy",
+          "serverValidTargets": 4,
+          "clientValidTargets": 32,
+          "range": 200,
+          "aoe": 0,
+          "radius": 0,
+          "iconSource": 258,
+          "animation": 258,
+          "animationTime": 2000,
+          "ce": 40,
+          "ve": 200,
+          "visibilityConditions": {
+            "all": [
+              {
+                "activeSoul": "crimsonduelist"
+              },
+              {
+                "minLevel": 17
+              }
+            ]
+          },
+          "castConditions": {
+            "all": [
+              {
+                "activeSoul": "crimsonduelist"
+              },
+              {
+                "minLevel": 17
+              }
+            ]
+          },
+          "effectHandler": "thorn.grasping_roots"
+        },
+        {
+          "spellId": 708,
+          "slug": "pall_of_silence",
+          "name": "Pall of Silence",
+          "description": "Silence a susceptible caster for up to 12s.",
+          "groupTag": "thorn",
+          "magicCategory": "black",
+          "serverGroup": 2,
+          "clientMagicType": 2,
+          "element": "wind",
+          "serverElement": 3,
+          "clientElement": 2,
+          "skill": "enfeebling",
+          "serverSkill": 35,
+          "mpCost": 12,
+          "castTimeMs": 1000,
+          "recastTimeMs": 40000,
+          "clientCastQuarterSec": 4,
+          "clientRecastQuarterSec": 160,
+          "recastGroup": "pall_of_silence",
+          "unlockLevel": 19,
+          "validTargets": "enemy",
+          "serverValidTargets": 4,
+          "clientValidTargets": 32,
+          "range": 200,
+          "aoe": 0,
+          "radius": 0,
+          "iconSource": 59,
+          "animation": 59,
+          "animationTime": 2000,
+          "ce": 40,
+          "ve": 200,
+          "visibilityConditions": {
+            "all": [
+              {
+                "activeSoul": "crimsonduelist"
+              },
+              {
+                "minLevel": 19
+              }
+            ]
+          },
+          "castConditions": {
+            "all": [
+              {
+                "activeSoul": "crimsonduelist"
+              },
+              {
+                "minLevel": 19
+              }
+            ]
+          },
+          "effectHandler": "thorn.pall_of_silence"
         },
         {
           "spellId": 630,
@@ -4894,6 +5380,114 @@
           "effectHandler": "thorn.roseguard"
         },
         {
+          "spellId": 709,
+          "slug": "crippling_hex",
+          "name": "Crippling Hex",
+          "description": "Reduce double, triple and quadruple attack chances for 30s.",
+          "groupTag": "thorn",
+          "magicCategory": "black",
+          "serverGroup": 2,
+          "clientMagicType": 2,
+          "element": "earth",
+          "serverElement": 4,
+          "clientElement": 3,
+          "skill": "enfeebling",
+          "serverSkill": 35,
+          "mpCost": 12,
+          "castTimeMs": 1500,
+          "recastTimeMs": 25000,
+          "clientCastQuarterSec": 6,
+          "clientRecastQuarterSec": 100,
+          "recastGroup": "crippling_hex",
+          "unlockLevel": 22,
+          "validTargets": "enemy",
+          "serverValidTargets": 4,
+          "clientValidTargets": 32,
+          "range": 200,
+          "aoe": 0,
+          "radius": 0,
+          "iconSource": 56,
+          "animation": 56,
+          "animationTime": 2000,
+          "ce": 40,
+          "ve": 200,
+          "visibilityConditions": {
+            "all": [
+              {
+                "activeSoul": "crimsonduelist"
+              },
+              {
+                "minLevel": 22
+              }
+            ]
+          },
+          "castConditions": {
+            "all": [
+              {
+                "activeSoul": "crimsonduelist"
+              },
+              {
+                "minLevel": 22
+              }
+            ]
+          },
+          "effectHandler": "thorn.crippling_hex"
+        },
+        {
+          "spellId": 710,
+          "slug": "leeching_briar",
+          "name": "Leeching Briar",
+          "description": "Steal up to 12 MP from a living foe with MP. Cannot drain undead.",
+          "groupTag": "thorn",
+          "magicCategory": "black",
+          "serverGroup": 2,
+          "clientMagicType": 2,
+          "element": "dark",
+          "serverElement": 8,
+          "clientElement": 7,
+          "skill": "enfeebling",
+          "serverSkill": 35,
+          "mpCost": 4,
+          "castTimeMs": 1500,
+          "recastTimeMs": 45000,
+          "clientCastQuarterSec": 6,
+          "clientRecastQuarterSec": 180,
+          "recastGroup": "leeching_briar",
+          "unlockLevel": 24,
+          "validTargets": "enemy",
+          "serverValidTargets": 4,
+          "clientValidTargets": 32,
+          "range": 200,
+          "aoe": 0,
+          "radius": 0,
+          "iconSource": 247,
+          "animation": 247,
+          "animationTime": 2000,
+          "ce": 40,
+          "ve": 200,
+          "visibilityConditions": {
+            "all": [
+              {
+                "activeSoul": "crimsonduelist"
+              },
+              {
+                "minLevel": 24
+              }
+            ]
+          },
+          "castConditions": {
+            "all": [
+              {
+                "activeSoul": "crimsonduelist"
+              },
+              {
+                "minLevel": 24
+              }
+            ]
+          },
+          "effectHandler": "thorn.leeching_briar"
+        },
+        {
           "spellId": 635,
           "slug": "bloodthorn",
           "name": "Bloodthorn",
@@ -4946,6 +5540,114 @@
             ]
           },
           "effectHandler": "thorn.bloodthorn"
+        },
+        {
+          "spellId": 711,
+          "slug": "dreadmark",
+          "name": "Dreadmark",
+          "description": "Generate 25% more enmity against this enemy for 25s.",
+          "groupTag": "thorn",
+          "magicCategory": "black",
+          "serverGroup": 2,
+          "clientMagicType": 2,
+          "element": "dark",
+          "serverElement": 8,
+          "clientElement": 7,
+          "skill": "enfeebling",
+          "serverSkill": 35,
+          "mpCost": 14,
+          "castTimeMs": 1500,
+          "recastTimeMs": 30000,
+          "clientCastQuarterSec": 6,
+          "clientRecastQuarterSec": 120,
+          "recastGroup": "dreadmark",
+          "unlockLevel": 27,
+          "validTargets": "enemy",
+          "serverValidTargets": 4,
+          "clientValidTargets": 32,
+          "range": 200,
+          "aoe": 0,
+          "radius": 0,
+          "iconSource": 251,
+          "animation": 251,
+          "animationTime": 2000,
+          "ce": 40,
+          "ve": 200,
+          "visibilityConditions": {
+            "all": [
+              {
+                "activeSoul": "crimsonduelist"
+              },
+              {
+                "minLevel": 27
+              }
+            ]
+          },
+          "castConditions": {
+            "all": [
+              {
+                "activeSoul": "crimsonduelist"
+              },
+              {
+                "minLevel": 27
+              }
+            ]
+          },
+          "effectHandler": "thorn.dreadmark"
+        },
+        {
+          "spellId": 712,
+          "slug": "fractured_focus",
+          "name": "Fractured Focus",
+          "description": "Lower accuracy of physical and ranged TP moves for 25s.",
+          "groupTag": "thorn",
+          "magicCategory": "black",
+          "serverGroup": 2,
+          "clientMagicType": 2,
+          "element": "dark",
+          "serverElement": 8,
+          "clientElement": 7,
+          "skill": "enfeebling",
+          "serverSkill": 35,
+          "mpCost": 15,
+          "castTimeMs": 1500,
+          "recastTimeMs": 30000,
+          "clientCastQuarterSec": 6,
+          "clientRecastQuarterSec": 120,
+          "recastGroup": "fractured_focus",
+          "unlockLevel": 29,
+          "validTargets": "enemy",
+          "serverValidTargets": 4,
+          "clientValidTargets": 32,
+          "range": 200,
+          "aoe": 0,
+          "radius": 0,
+          "iconSource": 254,
+          "animation": 254,
+          "animationTime": 2000,
+          "ce": 40,
+          "ve": 200,
+          "visibilityConditions": {
+            "all": [
+              {
+                "activeSoul": "crimsonduelist"
+              },
+              {
+                "minLevel": 29
+              }
+            ]
+          },
+          "castConditions": {
+            "all": [
+              {
+                "activeSoul": "crimsonduelist"
+              },
+              {
+                "minLevel": 29
+              }
+            ]
+          },
+          "effectHandler": "thorn.fractured_focus"
         },
         {
           "spellId": 639,
@@ -5002,6 +5704,114 @@
           "effectHandler": "thorn.briarfield"
         },
         {
+          "spellId": 713,
+          "slug": "hexweave",
+          "name": "Hexweave",
+          "description": "Extend your lasting hexes on this foe by 12s, up to 60s remaining. Excludes hard control.",
+          "groupTag": "thorn",
+          "magicCategory": "black",
+          "serverGroup": 2,
+          "clientMagicType": 2,
+          "element": "earth",
+          "serverElement": 4,
+          "clientElement": 3,
+          "skill": "enfeebling",
+          "serverSkill": 35,
+          "mpCost": 18,
+          "castTimeMs": 1500,
+          "recastTimeMs": 45000,
+          "clientCastQuarterSec": 6,
+          "clientRecastQuarterSec": 180,
+          "recastGroup": "hexweave",
+          "unlockLevel": 32,
+          "validTargets": "enemy",
+          "serverValidTargets": 4,
+          "clientValidTargets": 32,
+          "range": 200,
+          "aoe": 0,
+          "radius": 0,
+          "iconSource": 56,
+          "animation": 56,
+          "animationTime": 2000,
+          "ce": 40,
+          "ve": 200,
+          "visibilityConditions": {
+            "all": [
+              {
+                "activeSoul": "crimsonduelist"
+              },
+              {
+                "minLevel": 32
+              }
+            ]
+          },
+          "castConditions": {
+            "all": [
+              {
+                "activeSoul": "crimsonduelist"
+              },
+              {
+                "minLevel": 32
+              }
+            ]
+          },
+          "effectHandler": "thorn.hexweave"
+        },
+        {
+          "spellId": 714,
+          "slug": "nightshade",
+          "name": "Nightshade",
+          "description": "Sleep one susceptible foe for up to 15s. Damage wakes it.",
+          "groupTag": "thorn",
+          "magicCategory": "black",
+          "serverGroup": 2,
+          "clientMagicType": 2,
+          "element": "dark",
+          "serverElement": 8,
+          "clientElement": 7,
+          "skill": "enfeebling",
+          "serverSkill": 35,
+          "mpCost": 18,
+          "castTimeMs": 1500,
+          "recastTimeMs": 45000,
+          "clientCastQuarterSec": 6,
+          "clientRecastQuarterSec": 180,
+          "recastGroup": "nightshade",
+          "unlockLevel": 34,
+          "validTargets": "enemy",
+          "serverValidTargets": 4,
+          "clientValidTargets": 32,
+          "range": 200,
+          "aoe": 0,
+          "radius": 0,
+          "iconSource": 253,
+          "animation": 253,
+          "animationTime": 2000,
+          "ce": 40,
+          "ve": 200,
+          "visibilityConditions": {
+            "all": [
+              {
+                "activeSoul": "crimsonduelist"
+              },
+              {
+                "minLevel": 34
+              }
+            ]
+          },
+          "castConditions": {
+            "all": [
+              {
+                "activeSoul": "crimsonduelist"
+              },
+              {
+                "minLevel": 34
+              }
+            ]
+          },
+          "effectHandler": "thorn.nightshade"
+        },
+        {
           "spellId": 649,
           "slug": "spellthorn",
           "name": "Spellthorn",
@@ -5054,6 +5864,114 @@
             ]
           },
           "effectHandler": "thorn.spellthorn"
+        },
+        {
+          "spellId": 857,
+          "slug": "severance",
+          "name": "Severance",
+          "description": "Dispel one removable beneficial effect from the enemy.",
+          "groupTag": "thorn",
+          "magicCategory": "black",
+          "serverGroup": 2,
+          "clientMagicType": 2,
+          "element": "dark",
+          "serverElement": 8,
+          "clientElement": 7,
+          "skill": "enfeebling",
+          "serverSkill": 35,
+          "mpCost": 20,
+          "castTimeMs": 1500,
+          "recastTimeMs": 20000,
+          "clientCastQuarterSec": 6,
+          "clientRecastQuarterSec": 80,
+          "recastGroup": "severance",
+          "unlockLevel": 37,
+          "validTargets": "enemy",
+          "serverValidTargets": 4,
+          "clientValidTargets": 32,
+          "range": 200,
+          "aoe": 0,
+          "radius": 0,
+          "iconSource": 260,
+          "animation": 260,
+          "animationTime": 2000,
+          "ce": 40,
+          "ve": 200,
+          "visibilityConditions": {
+            "all": [
+              {
+                "activeSoul": "crimsonduelist"
+              },
+              {
+                "minLevel": 37
+              }
+            ]
+          },
+          "castConditions": {
+            "all": [
+              {
+                "activeSoul": "crimsonduelist"
+              },
+              {
+                "minLevel": 37
+              }
+            ]
+          },
+          "effectHandler": "thorn.severance"
+        },
+        {
+          "spellId": 858,
+          "slug": "thornlash",
+          "name": "Thornlash",
+          "description": "For 30s, retaliate when the enemy completes a TP move.",
+          "groupTag": "thorn",
+          "magicCategory": "black",
+          "serverGroup": 2,
+          "clientMagicType": 2,
+          "element": "earth",
+          "serverElement": 4,
+          "clientElement": 3,
+          "skill": "enfeebling",
+          "serverSkill": 35,
+          "mpCost": 22,
+          "castTimeMs": 1500,
+          "recastTimeMs": 35000,
+          "clientCastQuarterSec": 6,
+          "clientRecastQuarterSec": 140,
+          "recastGroup": "thornlash",
+          "unlockLevel": 39,
+          "validTargets": "enemy",
+          "serverValidTargets": 4,
+          "clientValidTargets": 32,
+          "range": 200,
+          "aoe": 0,
+          "radius": 0,
+          "iconSource": 251,
+          "animation": 251,
+          "animationTime": 2000,
+          "ce": 40,
+          "ve": 200,
+          "visibilityConditions": {
+            "all": [
+              {
+                "activeSoul": "crimsonduelist"
+              },
+              {
+                "minLevel": 39
+              }
+            ]
+          },
+          "castConditions": {
+            "all": [
+              {
+                "activeSoul": "crimsonduelist"
+              },
+              {
+                "minLevel": 39
+              }
+            ]
+          },
+          "effectHandler": "thorn.thornlash"
         },
         {
           "spellId": 676,
@@ -5110,6 +6028,114 @@
           "effectHandler": "thorn.crimson_bloom"
         },
         {
+          "spellId": 859,
+          "slug": "faltering_heart",
+          "name": "Faltering Heart",
+          "description": "Reduce TP move damage by 20% for 20s.",
+          "groupTag": "thorn",
+          "magicCategory": "black",
+          "serverGroup": 2,
+          "clientMagicType": 2,
+          "element": "earth",
+          "serverElement": 4,
+          "clientElement": 3,
+          "skill": "enfeebling",
+          "serverSkill": 35,
+          "mpCost": 24,
+          "castTimeMs": 1500,
+          "recastTimeMs": 35000,
+          "clientCastQuarterSec": 6,
+          "clientRecastQuarterSec": 140,
+          "recastGroup": "faltering_heart",
+          "unlockLevel": 42,
+          "validTargets": "enemy",
+          "serverValidTargets": 4,
+          "clientValidTargets": 32,
+          "range": 200,
+          "aoe": 0,
+          "radius": 0,
+          "iconSource": 230,
+          "animation": 230,
+          "animationTime": 2000,
+          "ce": 40,
+          "ve": 200,
+          "visibilityConditions": {
+            "all": [
+              {
+                "activeSoul": "crimsonduelist"
+              },
+              {
+                "minLevel": 42
+              }
+            ]
+          },
+          "castConditions": {
+            "all": [
+              {
+                "activeSoul": "crimsonduelist"
+              },
+              {
+                "minLevel": 42
+              }
+            ]
+          },
+          "effectHandler": "thorn.faltering_heart"
+        },
+        {
+          "spellId": 860,
+          "slug": "choking_vines",
+          "name": "Choking Vines",
+          "description": "Suppress HP regeneration for 30s. Existing Regen can resume afterward.",
+          "groupTag": "thorn",
+          "magicCategory": "black",
+          "serverGroup": 2,
+          "clientMagicType": 2,
+          "element": "earth",
+          "serverElement": 4,
+          "clientElement": 3,
+          "skill": "enfeebling",
+          "serverSkill": 35,
+          "mpCost": 24,
+          "castTimeMs": 1500,
+          "recastTimeMs": 40000,
+          "clientCastQuarterSec": 6,
+          "clientRecastQuarterSec": 160,
+          "recastGroup": "choking_vines",
+          "unlockLevel": 44,
+          "validTargets": "enemy",
+          "serverValidTargets": 4,
+          "clientValidTargets": 32,
+          "range": 200,
+          "aoe": 0,
+          "radius": 0,
+          "iconSource": 258,
+          "animation": 258,
+          "animationTime": 2000,
+          "ce": 40,
+          "ve": 200,
+          "visibilityConditions": {
+            "all": [
+              {
+                "activeSoul": "crimsonduelist"
+              },
+              {
+                "minLevel": 44
+              }
+            ]
+          },
+          "castConditions": {
+            "all": [
+              {
+                "activeSoul": "crimsonduelist"
+              },
+              {
+                "minLevel": 44
+              }
+            ]
+          },
+          "effectHandler": "thorn.choking_vines"
+        },
+        {
           "spellId": 691,
           "slug": "withering_seal",
           "name": "Withering Seal",
@@ -5162,6 +6188,114 @@
             ]
           },
           "effectHandler": "thorn.withering_seal"
+        },
+        {
+          "spellId": 861,
+          "slug": "mindrot",
+          "name": "Mindrot",
+          "description": "Reduce magic attack and slow casting for 30s.",
+          "groupTag": "thorn",
+          "magicCategory": "black",
+          "serverGroup": 2,
+          "clientMagicType": 2,
+          "element": "water",
+          "serverElement": 6,
+          "clientElement": 5,
+          "skill": "enfeebling",
+          "serverSkill": 35,
+          "mpCost": 26,
+          "castTimeMs": 1500,
+          "recastTimeMs": 35000,
+          "clientCastQuarterSec": 6,
+          "clientRecastQuarterSec": 140,
+          "recastGroup": "mindrot",
+          "unlockLevel": 47,
+          "validTargets": "enemy",
+          "serverValidTargets": 4,
+          "clientValidTargets": 32,
+          "range": 200,
+          "aoe": 0,
+          "radius": 0,
+          "iconSource": 55,
+          "animation": 55,
+          "animationTime": 2000,
+          "ce": 40,
+          "ve": 200,
+          "visibilityConditions": {
+            "all": [
+              {
+                "activeSoul": "crimsonduelist"
+              },
+              {
+                "minLevel": 47
+              }
+            ]
+          },
+          "castConditions": {
+            "all": [
+              {
+                "activeSoul": "crimsonduelist"
+              },
+              {
+                "minLevel": 47
+              }
+            ]
+          },
+          "effectHandler": "thorn.mindrot"
+        },
+        {
+          "spellId": 862,
+          "slug": "puppet_strings",
+          "name": "Puppet Strings",
+          "description": "Force a susceptible ordinary foe to focus on you for up to 5s. Its hate list is preserved.",
+          "groupTag": "thorn",
+          "magicCategory": "black",
+          "serverGroup": 2,
+          "clientMagicType": 2,
+          "element": "dark",
+          "serverElement": 8,
+          "clientElement": 7,
+          "skill": "enfeebling",
+          "serverSkill": 35,
+          "mpCost": 30,
+          "castTimeMs": 1500,
+          "recastTimeMs": 60000,
+          "clientCastQuarterSec": 6,
+          "clientRecastQuarterSec": 240,
+          "recastGroup": "puppet_strings",
+          "unlockLevel": 49,
+          "validTargets": "enemy",
+          "serverValidTargets": 4,
+          "clientValidTargets": 32,
+          "range": 200,
+          "aoe": 0,
+          "radius": 0,
+          "iconSource": 258,
+          "animation": 258,
+          "animationTime": 2000,
+          "ce": 40,
+          "ve": 200,
+          "visibilityConditions": {
+            "all": [
+              {
+                "activeSoul": "crimsonduelist"
+              },
+              {
+                "minLevel": 49
+              }
+            ]
+          },
+          "castConditions": {
+            "all": [
+              {
+                "activeSoul": "crimsonduelist"
+              },
+              {
+                "minLevel": 49
+              }
+            ]
+          },
+          "effectHandler": "thorn.puppet_strings"
         },
         {
           "spellId": 750,
@@ -5218,6 +6352,114 @@
           "effectHandler": "thorn.briar_mantle_ii"
         },
         {
+          "spellId": 865,
+          "slug": "spreading_blight",
+          "name": "Spreading Blight",
+          "description": "Copy your Slow, snare, Blind and attack or accuracy penalties to nearby party attackers for up to 15s.",
+          "groupTag": "thorn",
+          "magicCategory": "black",
+          "serverGroup": 2,
+          "clientMagicType": 2,
+          "element": "earth",
+          "serverElement": 4,
+          "clientElement": 3,
+          "skill": "enfeebling",
+          "serverSkill": 35,
+          "mpCost": 35,
+          "castTimeMs": 1500,
+          "recastTimeMs": 45000,
+          "clientCastQuarterSec": 6,
+          "clientRecastQuarterSec": 180,
+          "recastGroup": "spreading_blight",
+          "unlockLevel": 52,
+          "validTargets": "enemy",
+          "serverValidTargets": 4,
+          "clientValidTargets": 32,
+          "range": 200,
+          "aoe": 0,
+          "radius": 0,
+          "iconSource": 189,
+          "animation": 189,
+          "animationTime": 2000,
+          "ce": 40,
+          "ve": 200,
+          "visibilityConditions": {
+            "all": [
+              {
+                "activeSoul": "crimsonduelist"
+              },
+              {
+                "minLevel": 52
+              }
+            ]
+          },
+          "castConditions": {
+            "all": [
+              {
+                "activeSoul": "crimsonduelist"
+              },
+              {
+                "minLevel": 52
+              }
+            ]
+          },
+          "effectHandler": "thorn.spreading_blight"
+        },
+        {
+          "spellId": 866,
+          "slug": "hexbreaker",
+          "name": "Hexbreaker",
+          "description": "Trade up to five of your lasting hexes for a 30s Thorn Ward. Each grants 5% of max HP. Requires ward space.",
+          "groupTag": "thorn",
+          "magicCategory": "black",
+          "serverGroup": 2,
+          "clientMagicType": 2,
+          "element": "earth",
+          "serverElement": 4,
+          "clientElement": 3,
+          "skill": "enfeebling",
+          "serverSkill": 35,
+          "mpCost": 32,
+          "castTimeMs": 1500,
+          "recastTimeMs": 45000,
+          "clientCastQuarterSec": 6,
+          "clientRecastQuarterSec": 180,
+          "recastGroup": "hexbreaker",
+          "unlockLevel": 54,
+          "validTargets": "enemy",
+          "serverValidTargets": 4,
+          "clientValidTargets": 32,
+          "range": 200,
+          "aoe": 0,
+          "radius": 0,
+          "iconSource": 54,
+          "animation": 54,
+          "animationTime": 2000,
+          "ce": 40,
+          "ve": 200,
+          "visibilityConditions": {
+            "all": [
+              {
+                "activeSoul": "crimsonduelist"
+              },
+              {
+                "minLevel": 54
+              }
+            ]
+          },
+          "castConditions": {
+            "all": [
+              {
+                "activeSoul": "crimsonduelist"
+              },
+              {
+                "minLevel": 54
+              }
+            ]
+          },
+          "effectHandler": "thorn.hexbreaker"
+        },
+        {
           "spellId": 751,
           "slug": "veil_of_roses",
           "name": "Veil of Roses",
@@ -5270,6 +6512,60 @@
             ]
           },
           "effectHandler": "thorn.veil_of_roses"
+        },
+        {
+          "spellId": 867,
+          "slug": "crown_of_thorns",
+          "name": "Crown of Thorns",
+          "description": "For 30s, retaliate when a foe resists or removes one of your hexes.",
+          "groupTag": "thorn",
+          "magicCategory": "black",
+          "serverGroup": 2,
+          "clientMagicType": 2,
+          "element": "earth",
+          "serverElement": 4,
+          "clientElement": 3,
+          "skill": "enfeebling",
+          "serverSkill": 35,
+          "mpCost": 35,
+          "castTimeMs": 1500,
+          "recastTimeMs": 60000,
+          "clientCastQuarterSec": 6,
+          "clientRecastQuarterSec": 240,
+          "recastGroup": "crown_of_thorns",
+          "unlockLevel": 57,
+          "validTargets": "enemy",
+          "serverValidTargets": 4,
+          "clientValidTargets": 32,
+          "range": 200,
+          "aoe": 0,
+          "radius": 0,
+          "iconSource": 251,
+          "animation": 251,
+          "animationTime": 2000,
+          "ce": 40,
+          "ve": 200,
+          "visibilityConditions": {
+            "all": [
+              {
+                "activeSoul": "crimsonduelist"
+              },
+              {
+                "minLevel": 57
+              }
+            ]
+          },
+          "castConditions": {
+            "all": [
+              {
+                "activeSoul": "crimsonduelist"
+              },
+              {
+                "minLevel": 57
+              }
+            ]
+          },
+          "effectHandler": "thorn.crown_of_thorns"
         },
         {
           "spellId": 752,
@@ -5326,6 +6622,60 @@
           "effectHandler": "thorn.thorn_prison"
         },
         {
+          "spellId": 868,
+          "slug": "malignant_bloom",
+          "name": "Malignant Bloom",
+          "description": "For 40s, your other hexes deal thorn damage and generate extra hate when they expire naturally.",
+          "groupTag": "thorn",
+          "magicCategory": "black",
+          "serverGroup": 2,
+          "clientMagicType": 2,
+          "element": "dark",
+          "serverElement": 8,
+          "clientElement": 7,
+          "skill": "enfeebling",
+          "serverSkill": 35,
+          "mpCost": 40,
+          "castTimeMs": 1500,
+          "recastTimeMs": 60000,
+          "clientCastQuarterSec": 6,
+          "clientRecastQuarterSec": 240,
+          "recastGroup": "malignant_bloom",
+          "unlockLevel": 62,
+          "validTargets": "enemy",
+          "serverValidTargets": 4,
+          "clientValidTargets": 32,
+          "range": 200,
+          "aoe": 0,
+          "radius": 0,
+          "iconSource": 245,
+          "animation": 245,
+          "animationTime": 2000,
+          "ce": 40,
+          "ve": 200,
+          "visibilityConditions": {
+            "all": [
+              {
+                "activeSoul": "crimsonduelist"
+              },
+              {
+                "minLevel": 62
+              }
+            ]
+          },
+          "castConditions": {
+            "all": [
+              {
+                "activeSoul": "crimsonduelist"
+              },
+              {
+                "minLevel": 62
+              }
+            ]
+          },
+          "effectHandler": "thorn.malignant_bloom"
+        },
+        {
           "spellId": 753,
           "slug": "sanguine_aegis",
           "name": "Sanguine Aegis",
@@ -5380,6 +6730,60 @@
           "effectHandler": "thorn.sanguine_aegis"
         },
         {
+          "spellId": 869,
+          "slug": "eclipse",
+          "name": "Eclipse",
+          "description": "Suppress physical and magic attack, accuracy and attack speed for 20s.",
+          "groupTag": "thorn",
+          "magicCategory": "black",
+          "serverGroup": 2,
+          "clientMagicType": 2,
+          "element": "dark",
+          "serverElement": 8,
+          "clientElement": 7,
+          "skill": "enfeebling",
+          "serverSkill": 35,
+          "mpCost": 55,
+          "castTimeMs": 1500,
+          "recastTimeMs": 75000,
+          "clientCastQuarterSec": 6,
+          "clientRecastQuarterSec": 255,
+          "recastGroup": "eclipse",
+          "unlockLevel": 67,
+          "validTargets": "enemy",
+          "serverValidTargets": 4,
+          "clientValidTargets": 32,
+          "range": 200,
+          "aoe": 0,
+          "radius": 0,
+          "iconSource": 230,
+          "animation": 230,
+          "animationTime": 2000,
+          "ce": 40,
+          "ve": 200,
+          "visibilityConditions": {
+            "all": [
+              {
+                "activeSoul": "crimsonduelist"
+              },
+              {
+                "minLevel": 67
+              }
+            ]
+          },
+          "castConditions": {
+            "all": [
+              {
+                "activeSoul": "crimsonduelist"
+              },
+              {
+                "minLevel": 67
+              }
+            ]
+          },
+          "effectHandler": "thorn.eclipse"
+        },
+        {
           "spellId": 754,
           "slug": "blackthorn",
           "name": "Blackthorn",
@@ -5432,6 +6836,60 @@
             ]
           },
           "effectHandler": "thorn.blackthorn"
+        },
+        {
+          "spellId": 870,
+          "slug": "final_withering",
+          "name": "Final Withering",
+          "description": "Intensify your lasting numerical penalties by 10% per distinct hex, up to five. Each penalty can be intensified once.",
+          "groupTag": "thorn",
+          "magicCategory": "black",
+          "serverGroup": 2,
+          "clientMagicType": 2,
+          "element": "dark",
+          "serverElement": 8,
+          "clientElement": 7,
+          "skill": "enfeebling",
+          "serverSkill": 35,
+          "mpCost": 65,
+          "castTimeMs": 1500,
+          "recastTimeMs": 90000,
+          "clientCastQuarterSec": 6,
+          "clientRecastQuarterSec": 255,
+          "recastGroup": "final_withering",
+          "unlockLevel": 72,
+          "validTargets": "enemy",
+          "serverValidTargets": 4,
+          "clientValidTargets": 32,
+          "range": 200,
+          "aoe": 0,
+          "radius": 0,
+          "iconSource": 231,
+          "animation": 231,
+          "animationTime": 2000,
+          "ce": 40,
+          "ve": 200,
+          "visibilityConditions": {
+            "all": [
+              {
+                "activeSoul": "crimsonduelist"
+              },
+              {
+                "minLevel": 72
+              }
+            ]
+          },
+          "castConditions": {
+            "all": [
+              {
+                "activeSoul": "crimsonduelist"
+              },
+              {
+                "minLevel": 72
+              }
+            ]
+          },
+          "effectHandler": "thorn.final_withering"
         },
         {
           "spellId": 755,
@@ -5490,5 +6948,5 @@
       ]
     }
   ],
-  "spellbookHash": "4130bd486e040667"
+  "spellbookHash": "6d0baca760aa26f6"
 }

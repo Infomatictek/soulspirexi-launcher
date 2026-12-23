@@ -8,42 +8,42 @@
   "baseline": {
     "profile": "baseline",
     "version": "0.9.57",
-    "tag": "v0.9.57-soulspire-native.54",
-    "commitSha": "98e3de99f777f929b2a678d2b2d7e9ec3619c4e6",
+    "tag": "v0.9.57-soulspire-native.55",
+    "commitSha": "e9f3a0bb45f426c37b21a2bac0375ad99e84dcbf",
     "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.54/soulspirexi-client-experimental-0.9.57-98e3de99f7-win32.zip",
-    "packageSha256": "dfc4f76606f9cc6af4b295b0a78b0a72ce187b91a692ba4fa8a5b9818e1e9505",
-    "packageSize": 96578499,
+    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.55/soulspirexi-client-experimental-0.9.57-e9f3a0bb45-win32.zip",
+    "packageSha256": "7520f8234b04624860de4b155be32a489b5323308cd1eb22634308ffd7d7a243",
+    "packageSize": 96579135,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Thornveil uses only enemy hexes. Target a foe with Briar Mantle, then engage and use Hex Volley. Update self-target macros to <t>. Echo summons remain available."
+    "notes": "Close the game, run Sync / Repair on Testing and restart. Thornveil opens with six enemy hexes at level 10 and learns 41 by level 75. Open Black Magic and target a foe."
   },
   "compat": {
     "profile": "compat",
     "version": "0.9.57",
-    "tag": "v0.9.57-soulspire-native.54",
-    "commitSha": "98e3de99f777f929b2a678d2b2d7e9ec3619c4e6",
+    "tag": "v0.9.57-soulspire-native.55",
+    "commitSha": "e9f3a0bb45f426c37b21a2bac0375ad99e84dcbf",
     "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.54/soulspirexi-client-experimental-0.9.57-98e3de99f7-win32.zip",
-    "packageSha256": "dfc4f76606f9cc6af4b295b0a78b0a72ce187b91a692ba4fa8a5b9818e1e9505",
-    "packageSize": 96578499,
+    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.55/soulspirexi-client-experimental-0.9.57-e9f3a0bb45-win32.zip",
+    "packageSha256": "7520f8234b04624860de4b155be32a489b5323308cd1eb22634308ffd7d7a243",
+    "packageSize": 96579135,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Thornveil uses only enemy hexes. Target a foe with Briar Mantle, then engage and use Hex Volley. Update self-target macros to <t>. Echo summons remain available."
+    "notes": "Close the game, run Sync / Repair on Testing and restart. Thornveil opens with six enemy hexes at level 10 and learns 41 by level 75. Open Black Magic and target a foe."
   },
   "native": {
     "profile": "native",
     "version": "0.9.57",
-    "tag": "v0.9.57-soulspire-native.54",
-    "commitSha": "98e3de99f777f929b2a678d2b2d7e9ec3619c4e6",
+    "tag": "v0.9.57-soulspire-native.55",
+    "commitSha": "e9f3a0bb45f426c37b21a2bac0375ad99e84dcbf",
     "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.54/soulspirexi-client-experimental-0.9.57-98e3de99f7-win32.zip",
-    "packageSha256": "dfc4f76606f9cc6af4b295b0a78b0a72ce187b91a692ba4fa8a5b9818e1e9505",
-    "packageSize": 96578499,
+    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.55/soulspirexi-client-experimental-0.9.57-e9f3a0bb45-win32.zip",
+    "packageSha256": "7520f8234b04624860de4b155be32a489b5323308cd1eb22634308ffd7d7a243",
+    "packageSize": 96579135,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Thornveil uses only enemy hexes. Target a foe with Briar Mantle, then engage and use Hex Volley. Update self-target macros to <t>. Echo summons remain available.",
+    "notes": "Close the game, run Sync / Repair on Testing and restart. Thornveil opens with six enemy hexes at level 10 and learns 41 by level 75. Open Black Magic and target a foe.",
     "independentFlintlockModels": true
   },
-  "manifestVersion": "2.2.3-testing.96"
+  "manifestVersion": "2.2.3-testing.97"
 }

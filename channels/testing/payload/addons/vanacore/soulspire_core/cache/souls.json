@@ -1,10 +1,10 @@
 {
-  "contentVersion": "2026.11.22-66-souls-approved+6e1f5eb5.192c8fd5d21c",
+  "contentVersion": "2026.11.22-66-souls-approved+c6ae63bf.192c8fd5d21c",
   "entitiesVersion": "2026.11.22-phase4-complete",
   "idLockStatus": "locked",
   "minCoreSchemaVersion": 1,
   "packageId": "souls",
-  "registryHash": "6e1f5eb511fb2643",
+  "registryHash": "c6ae63bf0c992106",
   "registryVersion": "2026.11.22-66-souls-approved",
   "schemaVersion": 1,
   "souls": [
@@ -566,7 +566,7 @@
       "canonicalKey": "crimsonduelist",
       "displayName": "Thornveil",
       "highlights": [
-        "Target an enemy with every Thorn spell. Open with Briar Mantle and Hex Volley. Use Thornbind to reach five hexes, Roseguard to blunt heavy hits and Crimson Bloom to bind a foe and build Thorn Ward.",
+        "Start with Briar Mantle. Use Wicked Thorn for lasting hate, Malice to punish attacks on others, and Brittle Will to weaken resistance. Veil of Dusk and Withering Grasp blunt incoming hits. At higher levels, extend your hexes or trade them for a ward.",
         "Crimson Fencer Mastery (1H Sword + Empty Sub): Scales Sword, Enfeebling, and Enhancing skill, Parry Rate, Fast Cast, and grants full spell interruption immunity as you level.",
         "Hex-Mitigation: Reduces incoming physical and magical damage from your attacker and raises your Parry Rate for each distinct active enfeeble on them, stacking up to 5 distinct effects.",
         "Crimson Riposte: Parrying an attack triggers light/ice counter-damage, heavy enmity, MP recovery and one Thorn Charge. Gain 1 MP every 3 seconds while engaged with a sword and empty off hand.",
