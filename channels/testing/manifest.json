@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.95",
+  "manifestVersion": "2.2.3-testing.96",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
-    "version": "main-intercessor-0144",
+    "version": "main-thornveil-hexes",
     "branch": "main",
-    "commit": "2ef314a135425548926f6e2120d82d2f2af3e96a",
+    "commit": "ec70229995d52e216541320aa6fccb93cfdc968f",
     "crystalJobsHooks": 27,
-    "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Divine Sight shows party ailments. Use Absolve to draw Sins and bless allies without changing targets. Choose one Covenant and share MP. Open Soul Sanctum > Guides for Intercessor help."
+    "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Thornveil uses only enemy hexes. Target a foe with Briar Mantle, then engage and use Hex Volley. Update self-target macros to <t>. Echo summons remain available."
   },
   "serverName": "SoulspireXI",
   "tagline": "Faerie Companions (Eos & Titania) • Job Specs • 4-Tier Weaponskill Talent Trees",
@@ -9649,15 +9649,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/manifest.json",
       "targetPath": "vanacore/soulspire_core/cache/manifest.json",
-      "sha256": "2d4c16194627702459aa970326eb38b55593ac193c603e16cdfe507d255b9cc0",
+      "sha256": "f29a630dbdfa52e4906e574b36b68dd92c3444bc38e52eb2d952c57104b15061",
       "size": 1976
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/souls.json",
       "targetPath": "vanacore/soulspire_core/cache/souls.json",
-      "sha256": "607c90e4d1fd6737eb18bba1499f77230ed7cff8c7891fbedb84beed40346283",
-      "size": 128059
+      "sha256": "2838078ba3a108a4f864de7a87d40bd4450242a200edaf3e63eba2f23026657a",
+      "size": 127912
     },
     {
       "category": "addon",
@@ -9880,8 +9880,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_guides.lua",
       "targetPath": "vanacore/soulspire_core/data/soul_guides.lua",
-      "sha256": "40f2a90d262e620ddeba80ae5f280b14b564073c3b21d3bd5970311d2c2a5da7",
-      "size": 399080
+      "sha256": "d6763fdc7236b5f58aba4d66cca49295cb14f2a9738e2e2c05552e58a1aa0149",
+      "size": 398227
     },
     {
       "category": "addon",
@@ -9894,15 +9894,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-companions.json",
       "targetPath": "vanacore/soulspire_core/data/soul-companions.json",
-      "sha256": "abf1fbdc2df7d430fb7bf8f9c5a7d4876a517edda422a81037032e56187eeddc",
+      "sha256": "8fcc4f05e3ca38ca30a4b7a25e6fbce6952d836ec5cc2e7b7860633b562744eb",
       "size": 37295
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-dynamic-spellbooks.json",
       "targetPath": "vanacore/soulspire_core/data/soul-dynamic-spellbooks.json",
-      "sha256": "4193c98d8b9f9a43361c1932800d36f05c3d08a46e55659dc96beb08e60ba2bb",
-      "size": 148088
+      "sha256": "760997154ffb806ec3395b7ea7bc76edaf9389079a4e0f76c07c7f15f5dcb1b6",
+      "size": 148297
     },
     {
       "category": "addon",
@@ -10076,8 +10076,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/soulhud_tips.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_tips.lua",
-      "sha256": "b4685cd02860c6136812971081bef9351273def05ce499678a1c4fd47d31deae",
-      "size": 99419
+      "sha256": "d5eafd6420e36e49e7b1cd04d9704c28d08f258f95170014360efd7e5df5af32",
+      "size": 99395
     },
     {
       "category": "addon",
@@ -13053,7 +13053,7 @@
       "packageSize": 96578499,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Divine Sight shows party ailments. Use Absolve to draw Sins and bless allies without changing targets. Choose one Covenant and share MP. Open Soul Sanctum > Guides for Intercessor help."
+      "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Thornveil uses only enemy hexes. Target a foe with Briar Mantle, then engage and use Hex Volley. Update self-target macros to <t>. Echo summons remain available."
     },
     "compat": {
       "profile": "compat",
@@ -13066,7 +13066,7 @@
       "packageSize": 96578499,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Divine Sight shows party ailments. Use Absolve to draw Sins and bless allies without changing targets. Choose one Covenant and share MP. Open Soul Sanctum > Guides for Intercessor help."
+      "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Thornveil uses only enemy hexes. Target a foe with Briar Mantle, then engage and use Hex Volley. Update self-target macros to <t>. Echo summons remain available."
     },
     "native": {
       "profile": "native",
@@ -13079,13 +13079,13 @@
       "packageSize": 96578499,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Divine Sight shows party ailments. Use Absolve to draw Sins and bless allies without changing targets. Choose one Covenant and share MP. Open Soul Sanctum > Guides for Intercessor help.",
+      "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Thornveil uses only enemy hexes. Target a foe with Briar Mantle, then engage and use Hex Volley. Update self-target macros to <t>. Echo summons remain available.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.95"
+    "manifestVersion": "2.2.3-testing.96"
   },
-  "version": "2.2.3-testing.95",
-  "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Divine Sight shows party ailments. Use Absolve to draw Sins and bless allies without changing targets. Choose one Covenant and share MP. Open Soul Sanctum > Guides for Intercessor help.",
+  "version": "2.2.3-testing.96",
+  "notes": "Close VanaCore, run Sync / Repair on Testing and restart. Thornveil uses only enemy hexes. Target a foe with Briar Mantle, then engage and use Hex Volley. Update self-target macros to <t>. Echo summons remain available.",
   "retailCompatibility": [
     {
       "schema": 1,

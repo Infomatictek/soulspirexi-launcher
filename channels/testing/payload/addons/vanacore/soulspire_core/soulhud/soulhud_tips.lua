@@ -96,7 +96,7 @@ local SOULS = {
     bishop         = { w = 'Club and shield', p = 'Use Afflatus Solace for ranged attacks or Afflatus Misery for melee. Switch outside enmity on a shared ten-minute timer.', scale = 'Healing Magic skill, MND and Cure Potency strengthen your wards and automatic Light attacks.' },
     valkyrie       = { w = 'Polearm', p = 'Choose a Covenant and keep fighting. Press Absolve to draw ailments and bless nearby allies.', scale = 'Use Blood Offering or Soul Transfer to restore party MP. Purification releases the oldest Sin.' },
     necromancer    = { w = 'Scythe', p = 'Raise a single tank or lead a group of undead against one enemy. Give orders through the Magic menu.' },
-    crimsonduelist = { w = '1H Sword, empty off-hand', p = 'Gain 2 MP every 3s while engaged and 4% max MP per parry (minimum 2). Start with Briar Mantle and Hex Volley.' },
+    crimsonduelist = { w = '1H Sword, empty off-hand', p = 'Target a foe with Briar Mantle, then use Hex Volley. Gain 1 MP every 3s while engaged and 4% max MP per parry (minimum 2).' },
     templar        = { w = 'Club + Shield', p = 'Holy frontliner healer. Single-target Cures splash to the whole party as heal-over-time, and melee hits pulse extra healing.' },
     aegistemplar   = { w = 'Club + Shield', p = 'Silver Aegis guardian. Intercepts damage for nearby allies and builds Zeal from blocks to power holy auras.' },
     defender       = { w = 'Club + Shield', p = 'Silver Aegis guardian. Intercepts damage for nearby allies and builds Zeal from blocks to power holy auras.' },
@@ -311,7 +311,7 @@ E.crimsonduelist = {
             if num(c.kv, 'fencer') <= 0 then return 'Unequip your off-hand and wield a 1H Sword.' end
             local h = math.floor(num(c.kv, 'hexes'))
             if h < 5 then return ('Land %d more enfeeble(s) (or press Hex Volley) to reach the -25%% damage cap.'):format(5 - h) end
-            return 'Target is fully hexed (-25% damage dealt). Maintain Stoneskin and Phalanx.'
+            return 'Target is fully hexed (-25% damage dealt). Use Roseguard on the attacker before heavy hits.'
         end,
     },
     bar = {
@@ -319,7 +319,7 @@ E.crimsonduelist = {
         scale = 'Bloodthorn, Crimson Bloom and Sanguine Aegis share a Thorn Ward capped at 25% max HP. Convert and Crimson Fleche renew Stoneskin.',
         live  = function(c)
             local fl = num(c.kv, 'flow_rem')
-            if fl > 0 then return ('Crimson Flow active for %s: your next Enfeeble, Roseguard, Stoneskin or Phalanx is instant and costs 0 MP!'):format(secs(fl)) end
+            if fl > 0 then return ('Crimson Flow active for %s: your next Thorn spell is instant and costs 0 MP!'):format(secs(fl)) end
             local fc = num(c.kv, 'fleche_rem')
             if fc > 0 then return ('Crimson Fleche active for %s (+35%% Parry Rate; next WS/Enfeeble raises a full Stoneskin).'):format(secs(fc)) end
             if num(c.kv, 'rose') + num(c.kv, 'ward') > 0 then
@@ -330,7 +330,7 @@ E.crimsonduelist = {
             return 'No active Crimson Flow or Stoneskin barrier.'
         end,
         nxt   = function(c)
-            if num(c.kv, 'flow_rem') > 0 then return 'Cast Roseguard, Stoneskin, Phalanx or an enfeeble immediately for an instant 0-MP cast.' end
+            if num(c.kv, 'flow_rem') > 0 then return 'Target a foe with any Thorn spell now for an instant 0-MP cast.' end
             return 'Land a Sword weaponskill to trigger Crimson Flow, or press Crimson Fleche.'
         end,
     },
