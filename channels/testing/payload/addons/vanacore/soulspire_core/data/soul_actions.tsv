@@ -122,6 +122,14 @@ commander	weaponskill	96	Clear the Field	Reap Poison from one ally.
 commander	weaponskill	97	Harvest Share	Send a field ration to the ally lowest on HP.
 commander	weaponskill	98	Black Pennant	Fly the black flag. Stronger below half your HP.
 commander	weaponskill	99	Moonlit Ford	Clear Weight from one ally.
+crimsonduelist	weaponskill	32	Thorncall	Challenge one foe to regain hate. More TP builds a larger lead.
+crimsonduelist	weaponskill	33	Briar Stitch	Extend your lasting hexes by 4/6/8s, up to 60s remaining. Excludes hard control.
+crimsonduelist	weaponskill	34	Rosewall	Add 6/8/10% of max HP to your Thorn Ward for 30s. Shared cap of 25%.
+crimsonduelist	weaponskill	35	Twist the Thorn	Strengthen 1/2/3 of your penalties, longest first. Once per effect, shared with Final Withering.
+crimsonduelist	weaponskill	36	Briar Circle	Challenge the target and nearby party attackers within 8 yalms. More TP increases hate.
+crimsonduelist	weaponskill	37	Scarlet Spur	Gain 1/2/3 Thorn Charges, up to five. Keep them for retaliation or spend them on Crimson Bloom.
+crimsonduelist	weaponskill	38	Briar Lock	Reduce TP gain by 15% for 15/20/25s. Leaves an existing TP penalty intact.
+crimsonduelist	weaponskill	39	Iron Rose	Gain hate and add 1/2/3% max HP to Thorn Ward per lasting hex of yours, up to five. Keeps your hexes.
 necromancer	weaponskill	100	Unmarked Grave	Hide your trail and shed some of your enmity.
 necromancer	weaponskill	101	Sexton's Hook	Hook harder while your living lead is below half HP.
 necromancer	weaponskill	102	Burial Detail	Add enmity to a living tank lead already fighting this enemy.

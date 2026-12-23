@@ -8,6 +8,7 @@ local function active()
     local api = vana.soulspire
     local who = api.enabled() and api.identity()
     if not who or not who.known then return false end
+    if who.job == 5 then return who.branch == 1 end
     if who.job == 3 then return who.branch == 1 or who.branch == 2 end
     return (who.job == 1 or who.job == 4) and (who.branch == 1 or who.branch == 2 or who.branch == 3)
 end

@@ -315,8 +315,8 @@ E.crimsonduelist = {
         end,
     },
     bar = {
-        core  = 'Tracks Crimson Flow (instant 0-MP spell proc after a Sword weaponskill), Crimson Fleche (+35% Parry window), or your remaining Roseguard, Thorn Ward or Stoneskin barrier.',
-        scale = 'Hexbreaker trades your hexes for Thorn Ward. Bloodthorn, Crimson Bloom and Sanguine Aegis share its 25% max HP cap.',
+        core  = 'Tracks Crimson Flow (one instant, free hex within 6s of a damaging sword technique), Crimson Fleche (+35% Parry window), or your remaining Roseguard, Thorn Ward or Stoneskin barrier.',
+        scale = 'Thorncall reclaims hate. Briar Stitch extends your hexes. Twist the Thorn strengthens penalties once. Rosewall and Iron Rose share the 25% max HP Thorn Ward cap.',
         live  = function(c)
             local fl = num(c.kv, 'flow_rem')
             if fl > 0 then return ('Crimson Flow active for %s: your next Thorn spell is instant and costs 0 MP!'):format(secs(fl)) end

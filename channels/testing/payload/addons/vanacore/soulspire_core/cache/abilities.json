@@ -1323,6 +1323,94 @@
       "unlockLevel": 10
     },
     {
+      "actionId": 32,
+      "description": "Challenge one foe to regain hate. More TP builds a larger lead.",
+      "id": "rdm_tank_weaponskill_32",
+      "jobKey": "RDM",
+      "kind": "weaponskill",
+      "name": "Thorncall",
+      "recast": "",
+      "soulId": "rdm_tank",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 33,
+      "description": "Extend your lasting hexes by 4/6/8s, up to 60s remaining. Excludes hard control.",
+      "id": "rdm_tank_weaponskill_33",
+      "jobKey": "RDM",
+      "kind": "weaponskill",
+      "name": "Briar Stitch",
+      "recast": "",
+      "soulId": "rdm_tank",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 34,
+      "description": "Add 6/8/10% of max HP to your Thorn Ward for 30s. Shared cap of 25%.",
+      "id": "rdm_tank_weaponskill_34",
+      "jobKey": "RDM",
+      "kind": "weaponskill",
+      "name": "Rosewall",
+      "recast": "",
+      "soulId": "rdm_tank",
+      "unlockLevel": 20
+    },
+    {
+      "actionId": 35,
+      "description": "Strengthen 1/2/3 of your penalties, longest first. Once per effect, shared with Final Withering.",
+      "id": "rdm_tank_weaponskill_35",
+      "jobKey": "RDM",
+      "kind": "weaponskill",
+      "name": "Twist the Thorn",
+      "recast": "",
+      "soulId": "rdm_tank",
+      "unlockLevel": 30
+    },
+    {
+      "actionId": 36,
+      "description": "Challenge the target and nearby party attackers within 8 yalms. More TP increases hate.",
+      "id": "rdm_tank_weaponskill_36",
+      "jobKey": "RDM",
+      "kind": "weaponskill",
+      "name": "Briar Circle",
+      "recast": "",
+      "soulId": "rdm_tank",
+      "unlockLevel": 40
+    },
+    {
+      "actionId": 37,
+      "description": "Gain 1/2/3 Thorn Charges, up to five. Keep them for retaliation or spend them on Crimson Bloom.",
+      "id": "rdm_tank_weaponskill_37",
+      "jobKey": "RDM",
+      "kind": "weaponskill",
+      "name": "Scarlet Spur",
+      "recast": "",
+      "soulId": "rdm_tank",
+      "unlockLevel": 50
+    },
+    {
+      "actionId": 38,
+      "description": "Reduce TP gain by 15% for 15/20/25s. Leaves an existing TP penalty intact.",
+      "id": "rdm_tank_weaponskill_38",
+      "jobKey": "RDM",
+      "kind": "weaponskill",
+      "name": "Briar Lock",
+      "recast": "",
+      "soulId": "rdm_tank",
+      "unlockLevel": 60
+    },
+    {
+      "actionId": 39,
+      "description": "Gain hate and add 1/2/3% max HP to Thorn Ward per lasting hex of yours, up to five. Keeps your hexes.",
+      "id": "rdm_tank_weaponskill_39",
+      "jobKey": "RDM",
+      "kind": "weaponskill",
+      "name": "Iron Rose",
+      "recast": "",
+      "soulId": "rdm_tank",
+      "unlockLevel": 75
+    },
+    {
       "actionId": 100,
       "description": "Hide your trail and shed some of your enmity.",
       "id": "blm_tank_weaponskill_100",

@@ -16,7 +16,7 @@
     "packageSize": 96579135,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Close the game, run Sync / Repair on Testing and restart. Thornveil opens with six enemy hexes at level 10 and learns 41 by level 75. Open Black Magic and target a foe."
+    "notes": "Close the game and run Sync / Repair on Testing. Thornveil learns eight sword techniques. Equip a sword with an empty off hand. At level 10, use Thorncall for hate or Briar Stitch to extend your hexes."
   },
   "compat": {
     "profile": "compat",
@@ -29,7 +29,7 @@
     "packageSize": 96579135,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Close the game, run Sync / Repair on Testing and restart. Thornveil opens with six enemy hexes at level 10 and learns 41 by level 75. Open Black Magic and target a foe."
+    "notes": "Close the game and run Sync / Repair on Testing. Thornveil learns eight sword techniques. Equip a sword with an empty off hand. At level 10, use Thorncall for hate or Briar Stitch to extend your hexes."
   },
   "native": {
     "profile": "native",
@@ -42,8 +42,8 @@
     "packageSize": 96579135,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Close the game, run Sync / Repair on Testing and restart. Thornveil opens with six enemy hexes at level 10 and learns 41 by level 75. Open Black Magic and target a foe.",
+    "notes": "Close the game and run Sync / Repair on Testing. Thornveil learns eight sword techniques. Equip a sword with an empty off hand. At level 10, use Thorncall for hate or Briar Stitch to extend your hexes.",
     "independentFlintlockModels": true
   },
-  "manifestVersion": "2.2.3-testing.97"
+  "manifestVersion": "2.2.3-testing.99"
 }
