@@ -1,7 +1,11 @@
--- Local Hume female Spellfletcher. Only the upper layer is animated.
--- VanaCore renders the relaxed bow on the same palm used by the native shot.
+-- Local Hume female Spellfletcher. The server controls shot timing and the
+-- client still owns legs, projectiles, effects and sound. All four upper
+-- clips animate the grip, limbs and string, even during native visibility changes.
 local M, game = {}, vana.game
-local bank, state, drain, action
+local bank, state, drain, action, readUpper
+local lengths={zfr=73,zfd=53,zfh=43,zfs=36}
+local drawTime=(lengths.zfd-1)/30
+local returnTime=(lengths.zfs-1)/30
 local retry = 0
 -- Match VanaCore's is_rng_bow, including eligibility gaps and high level bows.
 local bows = {}
@@ -68,34 +72,101 @@ local function bits(data,pos,width)
     return math.floor(v / 2^(pos%8)) % 2^width
 end
 
--- Match the hand recovery windows in VanaCore. Remember starts received
--- before the motion file has loaded, including an opening pull.
+-- Record events only. Queue motion on present, after the game processes
+-- the action. A delayed result can hold aim, never trigger another shot.
 function M.receive(e)
     local d=e.data
     if e.id~=0x028 or e.injected or e.blocked or type(d)~='string' or #d<15 or e.size~=#d then return end
     local id,zone,job=game.self()
     if not id or id==0 or job~=11 or bits(d,40,32)~=id then return end
     local kind,arg=bits(d,82,4),bits(d,86,32)
-    local wait
-    if kind==12 then wait=arg==0x676C7073 and .2 or 12
-    elseif kind==2 then wait=.8
+    local phase,wait='yield',nil
+    if kind==12 then
+        if arg==0x676C7073 then action=nil return end
+        phase,wait='draw',12
+    elseif kind==2 then phase,wait='release',returnTime
     elseif kind==3 then wait=2
     elseif kind==8 then wait=arg==0x676C7073 and .2 or 12
     elseif kind~=1 then wait=1.25 end
-    if wait then action={id=id,zone=zone,untilTime=vana.time.clock()+wait} end
+    if wait then
+        local now=vana.time.clock()
+        action={id=id,zone=zone,phase=phase,start=now,untilTime=now+wait}
+    end
+end
+
+-- Like Spartan, observe upper track arrivals while now() still reports
+-- our fading clip. A stripped loader falls back to now() alone.
+local function queueReader(loader)
+    if not debug or not debug.getupvalue then return end
+    local mine,tracks
+    for i=1,32 do
+        local name,value=debug.getupvalue(loader.clips,i)
+        if not name then break end
+        if name=='mine' then mine=value end
+        if name=='tracks' then tracks=value end
+    end
+    if type(mine)~='function' or type(tracks)~='function' then return end
+    return function(s)
+        local actor,part=mine()
+        if not actor or not part then return false end
+        local upper,arriving={},false
+        for _,track in ipairs(tracks(part)) do
+            if track.layer==1 and not lengths[track.stem] then
+                upper[track.at]=track.stem
+                if s.upper[track.at]~=track.stem then arriving=true end
+            end
+        end
+        s.upper=upper
+        return arriving
+    end
 end
 
 local function begin(id,zone,now)
     if not bank then
         local chunk=assert(loadfile(vana.paths.addons..'\\vanacore\\freecam\\anim.lua'))
         bank=chunk()
+        local ok,reader=pcall(queueReader,bank)
+        if ok then readUpper=reader end
     end
     if not bank.ready() or bank.active() then retry=now+1 return end
     for _,clip in ipairs(bank.clips()) do
-        if clip[1]=='zfr' then retry=now+10 return end
+        if lengths[clip[1]] then retry=now+10 return end
     end
-    state={id=id,zone=zone,start=now,check=now+.2,nextPlay=0}
+    state={id=id,zone=zone,start=now,check=now+.2,upper={}}
     if not bank.pick({'Spellfletcher',32142,0,0}) then release() retry=now+3 end
+end
+
+local function pose(s,now)
+    if action and action.phase=='yield' then
+        -- Never stop() a newly queued spell, ability or weapon skill.
+        if s.key and bank.now() then bank.loop(false) end
+        s.key,s.event,s.upper=nil,nil,{}
+        return
+    end
+    local key,elapsed='zfr',0
+    if action then
+        elapsed=now-action.start
+        if action.phase=='release' then key='zfs'
+        elseif elapsed>=drawTime then key,elapsed='zfh',elapsed-drawTime
+        else key='zfd' end
+    end
+    local same=s.key==key and s.event==action
+    local arriving=false
+    if readUpper then
+        local ok,arrived=pcall(readUpper,s)
+        if ok then arriving=arrived else readUpper=nil end
+    end
+    local track=bank.now()
+    if same and not arriving and (track or now<s.nextPlay) then return end
+    local loop=key=='zfr' or key=='zfh'
+    if same and loop then elapsed=now-s.since end
+    if not bank.play(key,loop,1) then release() retry=now+2 return end
+    s.key,s.event,s.since,s.nextPlay=key,action,now-elapsed,now+.06
+    -- Reclaim the current phase, never replay the nock or release from
+    -- frame zero when movement or the native shot replaces an upper track.
+    local at=elapsed*30
+    if loop then at=at%(lengths[key]-1) end
+    if at>=1 then bank.frame(at) bank.pause(false) end
 end
 
 function M.present()
@@ -107,10 +178,10 @@ function M.present()
     local now=vana.time.clock()
     if now<retry then return end
     local id,zone=archer()
-    if not id or (state and (id~=state.id or zone~=state.zone)) then release() return end
+    if not id or (state and (id~=state.id or zone~=state.zone)) then M.reset() return end
     if action and (action.id~=id or action.zone~=zone or now>=action.untilTime) then action=nil end
     if not state or now>=state.check then
-        if not equipped() then release() retry=now+.2 return end
+        if not equipped() then M.reset() retry=now+.2 return end
         if not state then begin(id,zone,now) return end
         state.check=now+.2
     end
@@ -119,25 +190,17 @@ function M.present()
         return
     end
     if not state.loaded then
-        local found=false
+        local found={}
         for _,c in ipairs(bank.clips()) do
-            if c[1]=='zfr' and (c[3]==73 or c[3]==72) then found=true end
+            local len=lengths[c[1]]
+            if len and (c[3]==len or c[3]==len-1) then found[c[1]]=true end
         end
-        if not found then release() retry=now+10 return end
+        for k in pairs(lengths) do
+            if not found[k] then release() retry=now+10 return end
+        end
         state.loaded=true
     end
-    if action then
-        -- Let the native draw crossfade over us. stop() would clear the
-        -- actor's queued action, including a shot that just arrived.
-        if not state.yielding and bank.now() then bank.loop(false) end
-        state.yielding=true
-        return
-    end
-    if now<state.nextPlay then return end
-    if not state.yielding and bank.now() then return end
-    state.yielding=nil
-    if not bank.play('zfr',true,1) then release() retry=now+2 return end
-    state.nextPlay=now+.12
+    pose(state,now)
 end
 
 return M

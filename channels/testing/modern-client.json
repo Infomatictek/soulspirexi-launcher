@@ -42,8 +42,8 @@
     "packageSize": 96579135,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Close the game, run Sync / Repair on Testing and restart. Thornveil opens with six enemy hexes at level 10 and learns 41 by level 75. Open Black Magic and target a foe.",
+    "notes": "Hume female Spellfletcher keeps her bow in hand between shots. Test a second shot, an interrupted draw and disengaging. Close the game, run Sync / Repair on Testing and restart. Thornveil opens with six enemy hexes at level 10 and learns 41 by level 75. Open Black Magic and target a foe.",
     "independentFlintlockModels": true
   },
-  "manifestVersion": "2.2.3-testing.97"
+  "manifestVersion": "2.2.3-testing.98"
 }
