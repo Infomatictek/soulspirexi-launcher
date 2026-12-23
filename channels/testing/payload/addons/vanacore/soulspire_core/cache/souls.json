@@ -570,7 +570,7 @@
         "Crimson Fencer Mastery (1H Sword + Empty Sub): Scales Sword, Enfeebling, and Enhancing skill, Parry Rate, Fast Cast, and grants full spell interruption immunity as you level.",
         "Hex-Mitigation: Reduces incoming physical and magical damage from your attacker and raises your Parry Rate for each distinct active enfeeble on them, stacking up to 5 distinct effects.",
         "Crimson Riposte: Parrying an attack triggers light/ice counter-damage, heavy enmity, MP recovery and one Thorn Charge. Gain 1 MP every 3 seconds while engaged with a sword and empty off hand.",
-        "Eligible sword weapon skills grant six seconds of Crimson Flow. Your next hex is instant, costs no MP and generates extra hate. Convert and Crimson Fleche can grant Stoneskin.",
+        "Eight sword techniques unlock by level with a sword and empty off hand. Thorncall reclaims hate, Briar Stitch extends your hexes and Twist the Thorn strengthens them. A damaging technique grants six seconds of Crimson Flow. Your next hex is instant, costs no MP and generates extra hate. Convert and Crimson Fleche can grant Stoneskin.",
         "Enhanced RDM Cooldowns: Convert (30s recast) renews Stoneskin without healing or dropping HP past half. Composure boosts Accuracy, Magic Accuracy, and Enfeebling duration; Chainspell delivers a 30s defensive and enmity surge."
       ],
       "icon": "crimsonduelist",

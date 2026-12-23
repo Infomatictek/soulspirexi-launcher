@@ -125,6 +125,14 @@ commander	weaponskill	96	10	unlock
 commander	weaponskill	97	30	unlock
 commander	weaponskill	98	60	unlock
 commander	weaponskill	99	10	unlock
+crimsonduelist	weaponskill	32	10	unlock
+crimsonduelist	weaponskill	33	10	unlock
+crimsonduelist	weaponskill	34	20	unlock
+crimsonduelist	weaponskill	35	30	unlock
+crimsonduelist	weaponskill	36	40	unlock
+crimsonduelist	weaponskill	37	50	unlock
+crimsonduelist	weaponskill	38	60	unlock
+crimsonduelist	weaponskill	39	75	unlock
 necromancer	weaponskill	100	40	unlock
 necromancer	weaponskill	101	50	unlock
 necromancer	weaponskill	102	60	unlock

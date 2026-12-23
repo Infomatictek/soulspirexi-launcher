@@ -6,7 +6,7 @@ local callbacks,active,labels={},1,{}
 local visible=true
 local job=3
 local profiles={
-    commander={1,1}, berserker={1,2}, spartan={1,3},
+    crimsonduelist={5,1}, commander={1,1}, berserker={1,2}, spartan={1,3},
     bishop={3,1}, zealot={3,2},
     astromancer={4,1}, channeler={4,2}, necromancer={4,3},
 }
@@ -43,10 +43,12 @@ for line in io.lines(core..'data/soul_actions.tsv') do
         visible=false
         check('text_out',command)
         visible=true
+        job,active=5,2
+        check('text_out',command)
         job,active=3,3
         check('text_out',command)
         n=n+1
     end
 end
-assert(n==152, n)
-print('PASS WAR, BLM and WHM macros, targets, waits and local combat lines for 152 techniques')
+assert(n==160, n)
+print('PASS Thornveil, WAR, BLM and WHM macros, targets, waits and local combat lines for 160 techniques')
