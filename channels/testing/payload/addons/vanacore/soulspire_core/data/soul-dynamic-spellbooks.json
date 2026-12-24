@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "registryHash": "",
+  "registryHash": "c20f02f44193fdb5",
   "spellbooks": [
     {
       "soulId": "blm_tank",
@@ -122,7 +122,7 @@
           "spellId": 717,
           "slug": "deathbolt",
           "name": "Deathbolt",
-          "description": "Deals dark damage to one enemy. Landing damage restores HP to your Wight through Harbinger\u2019s Drain.",
+          "description": "Deals dark damage to one enemy. Landing damage restores HP to your Wight through Harbinger’s Drain.",
           "groupTag": "shared",
           "magicCategory": "black",
           "serverGroup": 2,
@@ -3898,7 +3898,7 @@
           "spellId": 568,
           "slug": "crimson_gaze",
           "name": "Crimson Gaze",
-          "description": "Challenge one enemy. Gain extra enmity below half of the Vampire\u2019s HP.",
+          "description": "Challenge one enemy. Gain extra enmity below half of the Vampire’s HP.",
           "groupTag": "vampire",
           "magicCategory": "black",
           "serverGroup": 2,
@@ -4597,7 +4597,7 @@
           "spellId": 619,
           "slug": "legion_assault",
           "name": "Legion Assault",
-          "description": "Order ready followers to strike the lead\u2019s current enemy together. Melee followers must be close. A Gravehound hits harder against wounded foes.",
+          "description": "Order ready followers to strike the lead’s current enemy together. Melee followers must be close. A Gravehound hits harder against wounded foes.",
           "groupTag": "shared",
           "magicCategory": "black",
           "serverGroup": 2,

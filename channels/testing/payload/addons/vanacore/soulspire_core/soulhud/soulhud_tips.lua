@@ -226,7 +226,7 @@ E.valkyrie = {
         core = 'Only your actions take Sins. Absolve draws one ailment per marked ally. Mass Absolution can take several.',
         scale = 'Carry 3 Sins at level 10, 5 at 40 and 7 at 70. Duplicates share a penalty. Hover a name to see every ailment and blessing.',
         live = function(c) return ('%d of %d Sin slots used.'):format(num(c.kv, 'sins'), num(c.kv, 'families')) end,
-        nxt = function(c) return 'Purification releases the oldest Sin for HP and MP. Hover the oldest Sin to see the queue.' end,
+        nxt = function(c) return 'Active Sin debuffs and Ally Blessings appear below. Purification releases the oldest Sin.' end,
     },
 }
 

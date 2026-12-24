@@ -367,6 +367,8 @@ def build_testing_manifest(
         ("plugin", payload_root / "plugins" / "ashita4", payload_root / "plugins" / "ashita4"),
         ("addon", payload_root / "addons" / "ashita4", payload_root / "addons" / "ashita4"),
     ]
+    if (repo_root / "addons" / "vanacore").is_dir():
+        override_roots.append(("addon", payload_root / "addons" / "vanacore", payload_root / "addons"))
 
     overrides: dict[tuple[str, str], dict[str, object]] = {}
     for category, scan_root, target_base in override_roots:

@@ -17,7 +17,7 @@
       "file": "abilities.json",
       "recordCount": 837,
       "schemaVersion": 1,
-      "sha256": "6e33df7bc8f003a3f3fc1f1442e6a1a8b5832af0b7197f927cb1076b9374e790",
+      "sha256": "45012b20c1d8465df0ba7850dcf5ed5def524c4d56b069b1456fd524d782b941",
       "size": 283752
     },
     "equipment": {
@@ -31,7 +31,7 @@
       "file": "souls.json",
       "recordCount": 66,
       "schemaVersion": 1,
-      "sha256": "bc2b82d6ecace4b56b9c44e8f1c7c633fedafdac74a56306c841e803f8a575d6",
+      "sha256": "de80d2b55ad7a1d2cbe52affd7c960eed7eda26925c99dcacfe19fe1dc6523d2",
       "size": 128125
     },
     "talents": {
@@ -57,7 +57,7 @@
     }
   },
   "protocolVersion": 2,
-  "registryHash": "c6ae63bf0c992106",
+  "registryHash": "c20f02f44193fdb5",
   "registryVersion": "2026.11.22-66-souls-approved",
   "schemaVersion": 1
 }

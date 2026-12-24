@@ -29,19 +29,35 @@ class WhiteMageContent(unittest.TestCase):
         lua.globals().layout = str(CORE / "soulhud/soulhud_layout.lua")
         lua.execute("""
             local build=dofile(layout).build
-            local kv={bank='100,100,100', cov=2, draw=2, families=7, polearm=1,
-                queue='55', sight='A:0002011,B:000200a,C:0080000,D:8002000', sins=2}
+            local kv={bank='100,100,100', bless='AllyA:718512,AllyB:41e', cov=2, draw=2, families=7, polearm=1,
+                queue='575', relief=30, self='000201', sight='A:0002011,B:000200a,C:0080000,D:8002000', sins=3}
             local result=build('valkyrie',kv)
             local rows=result.sight
-            assert(result.pips.right=='Protection' and result.bar.cur==2)
-            assert(#rows[1].text <= 34 and rows[1].text:find('TP 100%%') and rows[2].detail:find('Gluttony'))
-            assert(rows[3].text:find('Absolve draws 2'))
-            assert(rows[4].text:find('Silence') and rows[4].detail:find('Poison'))
-            assert(rows[5].text:find('Fast Cast') and rows[5].text:find('Lust'))
-            assert(rows[6].text:find('Poison') and rows[7].text:find('Regen'))
-            assert(rows[8].text:find('ineligible') and rows[9].text:find('far'))
-            kv.draw,kv.sins,kv.sight=0,7,'A:0002010'
-            assert(build('valkyrie',kv).sight[3].text:find('Release a Sin'))
+            assert(result.pips.right=='Protection' and result.bar.cur==3)
+            -- 1: Reserves
+            assert(#rows[1].text <= 34 and rows[1].text:find('TP 100%%'))
+            -- 2..4: Active Sin Debuffs on the Intercessor (header + Gluttony x2 + Lust with 30% relief)
+            assert(rows[2].tone=='warn' and rows[2].text:find('Sin Debuffs %(3/7%)') and rows[2].text:find('Next: Gluttony'))
+            assert(rows[2].detail:find('Burden Bearer relief: %-30%%'))
+            assert(rows[3].tone=='warn' and rows[3].text:find('> Gluttony x2') and rows[3].text:find('%-5 HP/tick'))
+            assert(rows[4].tone=='warn' and rows[4].text:find('Lust') and rows[4].text:find('%+9%% WHM MP'))
+            -- 5: Active self ailments on the Intercessor
+            assert(rows[5].tone=='warn' and rows[5].text:find('You %(debuff%)') and rows[5].text:find('Silence %+1'))
+            assert(rows[5].detail:find('Poison') and rows[5].detail:find('cannot Absolve self'))
+            -- 6..8: Active Ally Blessings granted by eating their Sin
+            assert(rows[6].tone=='buff' and rows[6].text:find('Ally Blessings') and rows[6].text:find('3 active'))
+            assert(rows[7].tone=='buff' and rows[7].text:find('%+ AllyA') and rows[7].text:find('Fast Cast 24s') and rows[7].text:find('Regen 18s'))
+            assert(rows[7].detail:find('%+10%% Fast Cast') and rows[7].detail:find('%[from Lust%]'))
+            assert(rows[8].tone=='buff' and rows[8].text:find('%+ AllyB') and rows[8].text:find('Haste 30s'))
+            -- 9..15: Divine Sight absorbable ailments preview
+            assert(rows[9].text:find('Absolve draws 2'))
+            assert(rows[10].text:find('Silence') and rows[10].detail:find('Poison'))
+            assert(rows[11].text:find('Fast Cast') and rows[11].text:find('Lust'))
+            assert(rows[12].text:find('Poison') and rows[13].text:find('Regen'))
+            assert(rows[14].text:find('ineligible') and rows[15].text:find('far'))
+            kv.draw,kv.sins,kv.queue,kv.bless,kv.self,kv.sight=0,7,'5555555','','','A:0002010'
+            local fullRows=build('valkyrie',kv).sight
+            assert(fullRows[4].text:find('Release a Sin'))
             assert(not build('bishop',kv).sight)
         """)
 

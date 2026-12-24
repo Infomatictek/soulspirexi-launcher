@@ -1069,6 +1069,366 @@
       "category": "soul_guides",
       "promoteToBaseOnStableRelease": true,
       "reason": "Offer all 66 Soul guides inside Soul Sanctum."
+    },
+    "addons/ashita4/kazenoeye/assets/status_icons/661.png": {
+      "kind": "testing_only",
+      "category": "thornveil_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Thornveil enemy hex status icons synced from the canonical status manifest for Testing."
+    },
+    "addons/ashita4/kazenoeye/assets/status_icons/662.png": {
+      "kind": "testing_only",
+      "category": "thornveil_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Thornveil enemy hex status icons synced from the canonical status manifest for Testing."
+    },
+    "addons/ashita4/kazenoeye/assets/status_icons/663.png": {
+      "kind": "testing_only",
+      "category": "thornveil_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Thornveil enemy hex status icons synced from the canonical status manifest for Testing."
+    },
+    "addons/ashita4/kazenoeye/assets/status_icons/664.png": {
+      "kind": "testing_only",
+      "category": "thornveil_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Thornveil enemy hex status icons synced from the canonical status manifest for Testing."
+    },
+    "addons/ashita4/kazenoeye/assets/status_icons/665.png": {
+      "kind": "testing_only",
+      "category": "thornveil_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Thornveil enemy hex status icons synced from the canonical status manifest for Testing."
+    },
+    "addons/ashita4/kazenoeye/assets/status_icons/666.png": {
+      "kind": "testing_only",
+      "category": "thornveil_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Thornveil enemy hex status icons synced from the canonical status manifest for Testing."
+    },
+    "addons/ashita4/kazenoeye/assets/status_icons/667.png": {
+      "kind": "testing_only",
+      "category": "thornveil_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Thornveil enemy hex status icons synced from the canonical status manifest for Testing."
+    },
+    "addons/ashita4/kazenoeye/assets/status_icons/668.png": {
+      "kind": "testing_only",
+      "category": "thornveil_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Thornveil enemy hex status icons synced from the canonical status manifest for Testing."
+    },
+    "addons/ashita4/kazenoeye/assets/status_icons/669.png": {
+      "kind": "testing_only",
+      "category": "thornveil_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Thornveil enemy hex status icons synced from the canonical status manifest for Testing."
+    },
+    "addons/ashita4/kazenoeye/assets/status_icons/670.png": {
+      "kind": "testing_only",
+      "category": "thornveil_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Thornveil enemy hex status icons synced from the canonical status manifest for Testing."
+    },
+    "addons/ashita4/kazenoeye/assets/status_icons/671.png": {
+      "kind": "testing_only",
+      "category": "thornveil_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Thornveil enemy hex status icons synced from the canonical status manifest for Testing."
+    },
+    "addons/ashita4/kazenoeye/assets/status_icons/672.png": {
+      "kind": "testing_only",
+      "category": "thornveil_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Thornveil enemy hex status icons synced from the canonical status manifest for Testing."
+    },
+    "addons/ashita4/kazenoeye/assets/status_icons/673.png": {
+      "kind": "testing_only",
+      "category": "thornveil_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Thornveil enemy hex status icons synced from the canonical status manifest for Testing."
+    },
+    "addons/ashita4/kazenoeye/assets/status_icons/674.png": {
+      "kind": "testing_only",
+      "category": "intercessor_sin_statuses",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Intercessor carried Sin debuff icons for native status bar and Soul HUD strip on Testing."
+    },
+    "addons/ashita4/kazenoeye/assets/status_icons/675.png": {
+      "kind": "testing_only",
+      "category": "intercessor_sin_statuses",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Intercessor carried Sin debuff icons for native status bar and Soul HUD strip on Testing."
+    },
+    "addons/ashita4/kazenoeye/assets/status_icons/676.png": {
+      "kind": "testing_only",
+      "category": "intercessor_sin_statuses",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Intercessor carried Sin debuff icons for native status bar and Soul HUD strip on Testing."
+    },
+    "addons/ashita4/kazenoeye/assets/status_icons/677.png": {
+      "kind": "testing_only",
+      "category": "intercessor_sin_statuses",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Intercessor carried Sin debuff icons for native status bar and Soul HUD strip on Testing."
+    },
+    "addons/ashita4/kazenoeye/assets/status_icons/678.png": {
+      "kind": "testing_only",
+      "category": "intercessor_sin_statuses",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Intercessor carried Sin debuff icons for native status bar and Soul HUD strip on Testing."
+    },
+    "addons/ashita4/kazenoeye/assets/status_icons/679.png": {
+      "kind": "testing_only",
+      "category": "intercessor_sin_statuses",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Intercessor carried Sin debuff icons for native status bar and Soul HUD strip on Testing."
+    },
+    "addons/ashita4/kazenoeye/assets/status_icons/680.png": {
+      "kind": "testing_only",
+      "category": "intercessor_sin_statuses",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Intercessor carried Sin debuff icons for native status bar and Soul HUD strip on Testing."
+    },
+    "addons/ashita4/soulspire_soulhud/assets/status_icons/661.png": {
+      "kind": "testing_only",
+      "category": "thornveil_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Thornveil enemy hex status icons synced from the canonical status manifest for Testing."
+    },
+    "addons/ashita4/soulspire_soulhud/assets/status_icons/662.png": {
+      "kind": "testing_only",
+      "category": "thornveil_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Thornveil enemy hex status icons synced from the canonical status manifest for Testing."
+    },
+    "addons/ashita4/soulspire_soulhud/assets/status_icons/663.png": {
+      "kind": "testing_only",
+      "category": "thornveil_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Thornveil enemy hex status icons synced from the canonical status manifest for Testing."
+    },
+    "addons/ashita4/soulspire_soulhud/assets/status_icons/664.png": {
+      "kind": "testing_only",
+      "category": "thornveil_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Thornveil enemy hex status icons synced from the canonical status manifest for Testing."
+    },
+    "addons/ashita4/soulspire_soulhud/assets/status_icons/665.png": {
+      "kind": "testing_only",
+      "category": "thornveil_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Thornveil enemy hex status icons synced from the canonical status manifest for Testing."
+    },
+    "addons/ashita4/soulspire_soulhud/assets/status_icons/666.png": {
+      "kind": "testing_only",
+      "category": "thornveil_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Thornveil enemy hex status icons synced from the canonical status manifest for Testing."
+    },
+    "addons/ashita4/soulspire_soulhud/assets/status_icons/667.png": {
+      "kind": "testing_only",
+      "category": "thornveil_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Thornveil enemy hex status icons synced from the canonical status manifest for Testing."
+    },
+    "addons/ashita4/soulspire_soulhud/assets/status_icons/668.png": {
+      "kind": "testing_only",
+      "category": "thornveil_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Thornveil enemy hex status icons synced from the canonical status manifest for Testing."
+    },
+    "addons/ashita4/soulspire_soulhud/assets/status_icons/669.png": {
+      "kind": "testing_only",
+      "category": "thornveil_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Thornveil enemy hex status icons synced from the canonical status manifest for Testing."
+    },
+    "addons/ashita4/soulspire_soulhud/assets/status_icons/670.png": {
+      "kind": "testing_only",
+      "category": "thornveil_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Thornveil enemy hex status icons synced from the canonical status manifest for Testing."
+    },
+    "addons/ashita4/soulspire_soulhud/assets/status_icons/671.png": {
+      "kind": "testing_only",
+      "category": "thornveil_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Thornveil enemy hex status icons synced from the canonical status manifest for Testing."
+    },
+    "addons/ashita4/soulspire_soulhud/assets/status_icons/672.png": {
+      "kind": "testing_only",
+      "category": "thornveil_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Thornveil enemy hex status icons synced from the canonical status manifest for Testing."
+    },
+    "addons/ashita4/soulspire_soulhud/assets/status_icons/673.png": {
+      "kind": "testing_only",
+      "category": "thornveil_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Thornveil enemy hex status icons synced from the canonical status manifest for Testing."
+    },
+    "addons/ashita4/soulspire_soulhud/assets/status_icons/674.png": {
+      "kind": "testing_only",
+      "category": "intercessor_sin_statuses",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Intercessor carried Sin debuff icons for native status bar and Soul HUD strip on Testing."
+    },
+    "addons/ashita4/soulspire_soulhud/assets/status_icons/675.png": {
+      "kind": "testing_only",
+      "category": "intercessor_sin_statuses",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Intercessor carried Sin debuff icons for native status bar and Soul HUD strip on Testing."
+    },
+    "addons/ashita4/soulspire_soulhud/assets/status_icons/676.png": {
+      "kind": "testing_only",
+      "category": "intercessor_sin_statuses",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Intercessor carried Sin debuff icons for native status bar and Soul HUD strip on Testing."
+    },
+    "addons/ashita4/soulspire_soulhud/assets/status_icons/677.png": {
+      "kind": "testing_only",
+      "category": "intercessor_sin_statuses",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Intercessor carried Sin debuff icons for native status bar and Soul HUD strip on Testing."
+    },
+    "addons/ashita4/soulspire_soulhud/assets/status_icons/678.png": {
+      "kind": "testing_only",
+      "category": "intercessor_sin_statuses",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Intercessor carried Sin debuff icons for native status bar and Soul HUD strip on Testing."
+    },
+    "addons/ashita4/soulspire_soulhud/assets/status_icons/679.png": {
+      "kind": "testing_only",
+      "category": "intercessor_sin_statuses",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Intercessor carried Sin debuff icons for native status bar and Soul HUD strip on Testing."
+    },
+    "addons/ashita4/soulspire_soulhud/assets/status_icons/680.png": {
+      "kind": "testing_only",
+      "category": "intercessor_sin_statuses",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Intercessor carried Sin debuff icons for native status bar and Soul HUD strip on Testing."
+    },
+    "addons/vanacore/soulspire_core/assets/status_icons/661.png": {
+      "kind": "testing_only",
+      "category": "thornveil_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Thornveil enemy hex status icons synced from the canonical status manifest for Testing."
+    },
+    "addons/vanacore/soulspire_core/assets/status_icons/662.png": {
+      "kind": "testing_only",
+      "category": "thornveil_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Thornveil enemy hex status icons synced from the canonical status manifest for Testing."
+    },
+    "addons/vanacore/soulspire_core/assets/status_icons/663.png": {
+      "kind": "testing_only",
+      "category": "thornveil_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Thornveil enemy hex status icons synced from the canonical status manifest for Testing."
+    },
+    "addons/vanacore/soulspire_core/assets/status_icons/664.png": {
+      "kind": "testing_only",
+      "category": "thornveil_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Thornveil enemy hex status icons synced from the canonical status manifest for Testing."
+    },
+    "addons/vanacore/soulspire_core/assets/status_icons/665.png": {
+      "kind": "testing_only",
+      "category": "thornveil_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Thornveil enemy hex status icons synced from the canonical status manifest for Testing."
+    },
+    "addons/vanacore/soulspire_core/assets/status_icons/666.png": {
+      "kind": "testing_only",
+      "category": "thornveil_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Thornveil enemy hex status icons synced from the canonical status manifest for Testing."
+    },
+    "addons/vanacore/soulspire_core/assets/status_icons/667.png": {
+      "kind": "testing_only",
+      "category": "thornveil_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Thornveil enemy hex status icons synced from the canonical status manifest for Testing."
+    },
+    "addons/vanacore/soulspire_core/assets/status_icons/668.png": {
+      "kind": "testing_only",
+      "category": "thornveil_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Thornveil enemy hex status icons synced from the canonical status manifest for Testing."
+    },
+    "addons/vanacore/soulspire_core/assets/status_icons/669.png": {
+      "kind": "testing_only",
+      "category": "thornveil_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Thornveil enemy hex status icons synced from the canonical status manifest for Testing."
+    },
+    "addons/vanacore/soulspire_core/assets/status_icons/670.png": {
+      "kind": "testing_only",
+      "category": "thornveil_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Thornveil enemy hex status icons synced from the canonical status manifest for Testing."
+    },
+    "addons/vanacore/soulspire_core/assets/status_icons/671.png": {
+      "kind": "testing_only",
+      "category": "thornveil_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Thornveil enemy hex status icons synced from the canonical status manifest for Testing."
+    },
+    "addons/vanacore/soulspire_core/assets/status_icons/672.png": {
+      "kind": "testing_only",
+      "category": "thornveil_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Thornveil enemy hex status icons synced from the canonical status manifest for Testing."
+    },
+    "addons/vanacore/soulspire_core/assets/status_icons/673.png": {
+      "kind": "testing_only",
+      "category": "thornveil_status_overlay",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Thornveil enemy hex status icons synced from the canonical status manifest for Testing."
+    },
+    "addons/vanacore/soulspire_core/assets/status_icons/674.png": {
+      "kind": "testing_only",
+      "category": "intercessor_sin_statuses",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Intercessor carried Sin debuff icons for native status bar and Soul HUD strip on Testing."
+    },
+    "addons/vanacore/soulspire_core/assets/status_icons/675.png": {
+      "kind": "testing_only",
+      "category": "intercessor_sin_statuses",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Intercessor carried Sin debuff icons for native status bar and Soul HUD strip on Testing."
+    },
+    "addons/vanacore/soulspire_core/assets/status_icons/676.png": {
+      "kind": "testing_only",
+      "category": "intercessor_sin_statuses",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Intercessor carried Sin debuff icons for native status bar and Soul HUD strip on Testing."
+    },
+    "addons/vanacore/soulspire_core/assets/status_icons/677.png": {
+      "kind": "testing_only",
+      "category": "intercessor_sin_statuses",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Intercessor carried Sin debuff icons for native status bar and Soul HUD strip on Testing."
+    },
+    "addons/vanacore/soulspire_core/assets/status_icons/678.png": {
+      "kind": "testing_only",
+      "category": "intercessor_sin_statuses",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Intercessor carried Sin debuff icons for native status bar and Soul HUD strip on Testing."
+    },
+    "addons/vanacore/soulspire_core/assets/status_icons/679.png": {
+      "kind": "testing_only",
+      "category": "intercessor_sin_statuses",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Intercessor carried Sin debuff icons for native status bar and Soul HUD strip on Testing."
+    },
+    "addons/vanacore/soulspire_core/assets/status_icons/680.png": {
+      "kind": "testing_only",
+      "category": "intercessor_sin_statuses",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Intercessor carried Sin debuff icons for native status bar and Soul HUD strip on Testing."
     }
   }
 }
