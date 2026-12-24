@@ -11477,7 +11477,7 @@
       "name": "COR Flintlock Dual Pistols (AkimboRA v3.7 Compact 75%)",
       "description": "Optional visual-only dual-pistol ranged attack and Mariner hip-holster overlay for COR Flintlock (75% compact scale, 7 player skeletons, 26 firearm models). Disabled by default to avoid affecting other Souls.",
       "overlayFolder": "flintlock-akimbo-compact",
-      "defaultEnabled": false,
+      "defaultEnabled": true,
       "soulGate": {
         "job": 17,
         "branch": 1,
@@ -13430,7 +13430,8 @@
           "sha256": "d9a8daab8b37dac929f333f579a545656c94cc92cd104c95cb3378de34a51ab1",
           "size": 112256
         }
-      ]
+      ],
+      "required": true
     }
   ],
   "registry": {
@@ -13687,5 +13688,7 @@
         "ROM/118/111.DAT": "BA35B544623D7D6501DC15B5BF15B33A6BDB6FDC4E2ECBF06F8DBA038DDF932B"
       }
     }
-  ]
+  ],
+  "version": "2.2.3-testing.101",
+  "notes": "Close the game and run Sync / Repair on Testing. Intercessor now displays active Sin debuffs (with icons and exact penalties), self ailments, and active Ally Blessings with countdown timers after eating allies' Sins."
 }
