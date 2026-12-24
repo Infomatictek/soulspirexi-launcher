@@ -290,6 +290,8 @@ def build_testing_manifest(
     testing_manifest["channel"] = "testing"
     testing_manifest["candidateId"] = candidate
     testing_manifest["manifestVersion"] = manifest_version
+    testing_manifest["version"] = manifest_version
+    testing_manifest["notes"] = testing_notes
     testing_manifest["minLauncherVersion"] = "2.1.0"
     testing_manifest["serverCompatibility"] = {
         "version": server_version,
@@ -367,6 +369,8 @@ def build_testing_manifest(
         ("plugin", payload_root / "plugins" / "ashita4", payload_root / "plugins" / "ashita4"),
         ("addon", payload_root / "addons" / "ashita4", payload_root / "addons" / "ashita4"),
     ]
+    if (repo_root / "addons" / "vanacore").is_dir():
+        override_roots.append(("addon", payload_root / "addons" / "vanacore", payload_root / "addons"))
 
     overrides: dict[tuple[str, str], dict[str, object]] = {}
     for category, scan_root, target_base in override_roots:
@@ -428,6 +432,8 @@ def build_testing_manifest(
     # Compatibility belongs to the Testing package, never inherit Stable's profiles.
     out_path = testing_dir / "manifest.json"
     previous = json.loads(out_path.read_text(encoding="utf-8")) if out_path.is_file() else {}
+    if isinstance(previous.get("optionalOverlays"), list):
+        testing_manifest["optionalOverlays"] = previous["optionalOverlays"]
     if modern_client_json is not None and modern_client_json.is_file():
         testing_manifest["modernClient"] = json.loads(modern_client_json.read_text(encoding="utf-8"))
     elif isinstance(previous.get("modernClient"), dict):

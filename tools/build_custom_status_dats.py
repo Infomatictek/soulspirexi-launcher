@@ -15,9 +15,14 @@ import json
 import math
 import shutil
 import struct
+import zlib
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+try:
+    from PIL import Image, ImageDraw
+except ImportError:
+    Image = None
+    ImageDraw = None
 
 RECORD_SIZE = 6144
 TEXT_OFFSET = 0x2C
@@ -175,7 +180,133 @@ def draw_motif(draw: ImageDraw.ImageDraw, motif: str, accent: tuple[int, int, in
         draw.polygon([p(16, 8), p(23, 16), p(16, 24), p(9, 16)], fill=accent, outline=hi)
 
 
-def render_icon(entry: dict) -> Image.Image:
+class SimpleIcon:
+    """Minimal pure-Python 32x32 RGBA canvas + PNG encoder fallback when Pillow is unavailable."""
+
+    def __init__(self, width: int = 32, height: int = 32) -> None:
+        self.width = width
+        self.height = height
+        self.pixels: list[list[tuple[int, int, int, int]]] = [
+            [(0, 0, 0, 0) for _ in range(width)] for _ in range(height)
+        ]
+
+    def set_px(self, x: int, y: int, rgba: tuple[int, int, int, int]) -> None:
+        if 0 <= x < self.width and 0 <= y < self.height:
+            self.pixels[y][x] = rgba
+
+    def rect(self, x0: int, y0: int, x1: int, y1: int, fill: tuple[int, int, int, int]) -> None:
+        for y in range(max(0, y0), min(self.height, y1 + 1)):
+            for x in range(max(0, x0), min(self.width, x1 + 1)):
+                self.pixels[y][x] = fill
+
+    def line(self, x0: float, y0: float, x1: float, y1: float, color: tuple[int, int, int, int], radius: float = 1.0) -> None:
+        steps = max(1, int(max(abs(x1 - x0), abs(y1 - y0)) * 2))
+        r2 = radius * radius
+        for step in range(steps + 1):
+            t = step / steps
+            px = x0 + (x1 - x0) * t
+            py = y0 + (y1 - y0) * t
+            for yy in range(int(py - radius - 1), int(py + radius + 2)):
+                for xx in range(int(px - radius - 1), int(px + radius + 2)):
+                    if (xx - px) ** 2 + (yy - py) ** 2 <= r2:
+                        self.set_px(xx, yy, color)
+
+    def circle(self, cx: float, cy: float, r: float, color: tuple[int, int, int, int], outline: bool = False, width: float = 1.6) -> None:
+        inner = max(0.0, r - width)
+        for y in range(self.height):
+            for x in range(self.width):
+                d = math.hypot(x - cx, y - cy)
+                if outline:
+                    if inner <= d <= r:
+                        self.pixels[y][x] = color
+                elif d <= r:
+                    self.pixels[y][x] = color
+
+    def diamond(self, cx: float, cy: float, rx: float, ry: float, color: tuple[int, int, int, int]) -> None:
+        for y in range(self.height):
+            for x in range(self.width):
+                if abs(x - cx) / rx + abs(y - cy) / ry <= 1.0:
+                    self.pixels[y][x] = color
+
+    def to_png_bytes(self) -> bytes:
+        def chunk(tag: bytes, data: bytes) -> bytes:
+            return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data) & 0xFFFFFFFF)
+
+        raw = bytearray()
+        for y in range(self.height):
+            raw.append(0)
+            for x in range(self.width):
+                raw.extend(self.pixels[y][x])
+        ihdr = struct.pack(">IIBBBBB", self.width, self.height, 8, 6, 0, 0, 0)
+        return (
+            b"\x89PNG\r\n\x1a\n"
+            + chunk(b"IHDR", ihdr)
+            + chunk(b"IDAT", zlib.compress(bytes(raw), 9))
+            + chunk(b"IEND", b"")
+        )
+
+    def save(self, path: Path, format: str = "PNG") -> None:
+        Path(path).write_bytes(self.to_png_bytes())
+
+
+def render_icon_fallback(entry: dict) -> SimpleIcon:
+    theme = entry["visualTheme"]
+    role = theme["role"]
+    border_rgb = hex_to_rgb(theme["border"])
+    accent_rgb = hex_to_rgb(theme["accent"])
+    hi_rgb = mix_rgb(accent_rgb, (255, 255, 255), 0.55)
+    rim_dark = mix_rgb(border_rgb, (0, 0, 0), 0.5)
+    bg_dark = (28, 10, 14, 240) if role == "debuff" else (12, 16, 28, 240)
+    border = (*border_rgb, 255)
+    dark = (*rim_dark, 255)
+    accent = (*accent_rgb, 255)
+    hi = (*hi_rgb, 255)
+
+    img = SimpleIcon(32, 32)
+    img.rect(2, 2, 29, 29, dark)
+    img.rect(3, 3, 28, 28, border)
+    img.rect(5, 5, 26, 26, bg_dark)
+    if role == "debuff":
+        for cx, cy in ((4, 4), (27, 4), (4, 27), (27, 27)):
+            img.rect(cx - 1, cy - 1, cx + 1, cy + 1, border)
+
+    motif = theme.get("motif", "")
+    if motif == "severed_blade":
+        img.line(9, 22, 15, 16, accent, 1.8)
+        img.line(17, 14, 22, 9, hi, 1.8)
+        img.line(12, 12, 20, 20, (255, 80, 60, 255), 1.4)
+    elif motif == "shattered_armor":
+        img.rect(10, 9, 21, 20, accent)
+        img.diamond(15.5, 20, 6, 4.5, accent)
+        img.line(16, 9, 14, 15, (25, 10, 10, 255), 1.4)
+        img.line(14, 15, 18, 18, (25, 10, 10, 255), 1.4)
+        img.line(18, 18, 14, 23, (25, 10, 10, 255), 1.4)
+    elif motif == "astral_ring":
+        img.circle(15.5, 15.5, 8.0, accent, outline=True, width=2.2)
+        img.diamond(15.5, 15.5, 4.0, 4.0, hi)
+    elif motif == "chain_burst":
+        img.circle(12.5, 15.5, 5.5, accent, outline=True, width=1.8)
+        img.circle(18.5, 15.5, 5.5, hi, outline=True, width=1.8)
+    elif motif == "crosshair_expose":
+        img.circle(15.5, 15.5, 7.0, accent, outline=True, width=1.8)
+        img.line(15.5, 7, 15.5, 11.5, hi, 1.1)
+        img.line(15.5, 19.5, 15.5, 24, hi, 1.1)
+        img.line(7, 15.5, 11.5, 15.5, hi, 1.1)
+        img.line(19.5, 15.5, 24, 15.5, hi, 1.1)
+        img.circle(15.5, 15.5, 2.2, hi)
+    elif motif == "cosmic_sigil":
+        img.diamond(15.5, 15.5, 8.0, 8.0, accent)
+        img.circle(15.5, 15.5, 4.2, hi, outline=True, width=1.5)
+        img.circle(15.5, 15.5, 1.8, bg_dark)
+    else:
+        img.diamond(15.5, 15.5, 7.5, 7.5, accent)
+        img.diamond(15.5, 15.5, 3.8, 3.8, hi)
+    return img
+
+
+def render_icon(entry: dict):
+    if Image is None or ImageDraw is None:
+        return render_icon_fallback(entry)
     theme = entry["visualTheme"]
     role = theme["role"]
     border_rgb = hex_to_rgb(theme["border"])
@@ -207,8 +338,17 @@ def render_icon(entry: dict) -> Image.Image:
     return img.resize((32, 32), Image.Resampling.LANCZOS)
 
 
-def encode_icon_pixels(img: Image.Image) -> bytes:
+def encode_icon_pixels(img) -> bytes:
     """Encode 32x32 RGBA image into bottom-up BGRA with FFXI 0x00..0x80 alpha."""
+    if isinstance(img, SimpleIcon):
+        buf = bytearray()
+        for y in range(31, -1, -1):
+            for x in range(32):
+                r, g, b, a = img.pixels[y][x]
+                ffxi_a = (a * 128 + 127) // 255
+                buf.extend((b, g, r, ffxi_a))
+        assert len(buf) == PIXEL_SIZE
+        return bytes(buf)
     rgba = img.convert("RGBA")
     px = rgba.load()
     buf = bytearray()
@@ -221,7 +361,7 @@ def encode_icon_pixels(img: Image.Image) -> bytes:
     return bytes(buf)
 
 
-def build_record(entry: dict, img: Image.Image) -> bytes:
+def build_record(entry: dict, img) -> bytes:
     icon_id = entry["iconId"]
     tooltip = entry["tooltip"]
 
@@ -400,6 +540,16 @@ def build_catalog_lua(effects: list[dict]) -> str:
     return "\n".join(lines)
 
 
+def build_vanacore_catalog_lua(effects: list[dict]) -> str:
+    # Testing uses Bishop Ward for the legacy Solace Ward slot.
+    return build_catalog_lua([
+        dict(e, displayName="Bishop Ward", soulKey="bishop",
+             tooltip="Absorbs incoming damage and reduces damage taken by 8%.")
+        if e["effectId"] == 860 and e["key"] == "SOLACE_WARD" else e
+        for e in effects
+    ])
+
+
 # The original table contains slots 0..639. Both forms of the server's status
 # packet can represent 640..766. 767 has the empty-slot low byte (0xff).
 FIRST_EXTENDED_SLOT = 640
@@ -424,6 +574,8 @@ def write_testing_overlay(repo: Path, effects: list[dict]) -> None:
     icons = bytearray((overlay / "119/57.DAT").read_bytes())
     if len(icons) != FIRST_EXTENDED_SLOT * RECORD_SIZE:
         raise ValueError("Unexpected base icon table size; review extended slot allocations")
+    existing_testing_dat_path = payload / "dat-overlay/ROM/119/57.DAT"
+    existing_testing_dat = existing_testing_dat_path.read_bytes() if existing_testing_dat_path.is_file() else b""
     names = (overlay / "180/102.DAT").read_bytes()
     # Guard against reusing a named slot added to the base client.
     body = names[D_MSG_HEADER_SIZE:]
@@ -442,16 +594,27 @@ def write_testing_overlay(repo: Path, effects: list[dict]) -> None:
         "vanacore/soulspire_core": "soulhud/status_catalog.lua",
     }
     catalog = build_catalog_lua(effects)
+    vanacore_catalog = build_vanacore_catalog_lua(effects)
     for root, filename in targets.items():
         target = payload / "addons" / root / filename
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(catalog, encoding="utf-8", newline="\n")
+        content = vanacore_catalog if root == "vanacore/soulspire_core" else catalog
+        target.write_text(content, encoding="utf-8", newline="\n")
 
     for entry in sorted(extended, key=lambda e: e["iconId"]):
         slot = entry["iconId"]
-        image = render_icon(entry)
         offset = slot * RECORD_SIZE
         icons.extend(bytes(offset - len(icons)))
+        # Preserve already-shipped Pillow-rendered Testing records/PNGs when Pillow is absent.
+        has_existing = (
+            Image is None
+            and len(existing_testing_dat) >= offset + RECORD_SIZE
+            and all((payload / "addons" / root / "assets/status_icons" / f"{slot}.png").is_file() for root in targets)
+        )
+        if has_existing:
+            icons.extend(existing_testing_dat[offset : offset + RECORD_SIZE])
+            continue
+        image = render_icon(entry)
         icons.extend(build_record(entry, image))
         for root in targets:
             icon_dir = payload / "addons" / root / "assets/status_icons"

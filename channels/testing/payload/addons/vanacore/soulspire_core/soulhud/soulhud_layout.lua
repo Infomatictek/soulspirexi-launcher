@@ -232,27 +232,106 @@ local ailments = {
 local otherEffects = {'Doom','Petrification','Curse','Curse II','Bind','Sleep','Sleep II','Magic Def Down'}
 local sins = {'Wrath','Pride','Greed','Envy','Gluttony','Sloth','Lust'}
 local blessings = {'Attack Up','Defense Up','Refresh','Haste','Regen','Accuracy Up','Fast Cast'}
-local costs = {'Attack down','Defense down','Refresh down','Slower attacks','HP drain','Accuracy down','MP cost up'}
+local blessDetails = {
+    '+10% Attack', '+10% Defense', '+3 MP/tick', '+10% Haste',
+    '+10 HP/tick', '+15 Accuracy', '+10% Fast Cast',
+}
+local sinBase = {16, 16, 2, 12, 6, 16, 12}
+local sinFmt = {
+    '-%d Attack', '-%d Defense', '-%d Refresh', '+%d%% Delay',
+    '-%d HP/tick', '-%d Accuracy', '+%d%% WHM MP',
+}
 local covenants = {'Might','Protection','Wisdom','Life'}
+
+local function sinPenalty(id, relief)
+    local loss = math.ceil(sinBase[id] * (100 - relief) / 100)
+    return sinFmt[id]:format(loss)
+end
 
 BESPOKE.valkyrie = function(kv)
     local count, limit = num(kv,'sins'), num(kv,'families')
     if limit == 0 then return {} end
     local ready = num(kv,'polearm') == 1
+    local relief = num(kv,'relief')
     local lines = {}
     local function line(text, tone, detail)
         lines[#lines+1] = { text=text, tone=tone, detail=detail }
     end
     local hp, mp, tp = str(kv,'bank'):match('^(%d+),(%d+),(%d+)$')
     if hp then line(('Reserves  HP %s%% MP %s%% TP %s%%'):format(hp,mp,tp)) end
-    local carried = {}
+
+    -- Active Sin debuffs on the Intercessor (all families visible, oldest marked).
+    local queueIds, order, counts = {}, {}, {}
     for k in str(kv,'queue'):gmatch('[1-7]') do
         local id = tonumber(k)
-        carried[#carried+1] = sins[id] .. ' - ' .. costs[id]
+        queueIds[#queueIds+1] = id
+        if not counts[id] then
+            counts[id] = 0
+            order[#order+1] = id
+        end
+        counts[id] = counts[id] + 1
     end
-    if #carried > 0 then
-        line('Oldest: ' .. carried[1], 'warn', table.concat(carried,'\n'))
+    if #queueIds > 0 then
+        local oldestId = queueIds[1]
+        local qLines = {}
+        for i, id in ipairs(queueIds) do
+            qLines[#qLines+1] = ('%d. %s (%s)%s'):format(i, sins[id], sinPenalty(id, relief), i == 1 and '  [next]' or '')
+        end
+        if relief > 0 then qLines[#qLines+1] = ('Burden Bearer relief: -%d%% penalty'):format(relief) end
+        line(('Sin Debuffs (%d/%d)  Next: %s'):format(count, limit, sins[oldestId]), 'warn', table.concat(qLines, '\n'))
+        for _, id in ipairs(order) do
+            local pen = sinPenalty(id, relief)
+            local stack = counts[id] > 1 and (' x' .. counts[id]) or ''
+            local det = { sins[id] .. stack .. ': ' .. pen }
+            if counts[id] > 1 then det[#det+1] = 'Duplicates share one burden until all copies are released.' end
+            if id == oldestId then det[#det+1] = 'Oldest Sin: released next by Purification, Expiation or Spear of Atonement.' end
+            line((id == oldestId and '> ' or '  ') .. sins[id] .. stack .. '   ' .. pen, 'warn', table.concat(det, '\n'))
+        end
     end
+
+    -- Active regular ailments/debuffs on the Intercessor itself.
+    local selfHex = str(kv,'self')
+    if selfHex ~= '' then
+        local smask = tonumber(selfHex, 16) or 0
+        local selfAll = {}
+        for i, a in ipairs(ailments) do
+            if math.floor(smask / 2^(i-1)) % 2 == 1 then selfAll[#selfAll+1] = a[1] end
+        end
+        for i, effect in ipairs(otherEffects) do
+            if math.floor(smask / 2^(14+i)) % 2 == 1 then selfAll[#selfAll+1] = effect end
+        end
+        if #selfAll > 0 then
+            local extra = #selfAll > 1 and (' +' .. (#selfAll-1)) or ''
+            local det = table.concat(selfAll, ', ') .. '\nActive debuffs on you (cannot Absolve self)'
+            line('You (debuff)  ' .. selfAll[1] .. extra, 'warn', det)
+        end
+    end
+
+    -- Active ally blessings granted by eating their Sin via Absolve / Mass Absolution.
+    local blessRows, blessTotal = {}, 0
+    for name, pairsStr in str(kv,'bless'):gmatch('([%w_%-]+):([%x]+)') do
+        local tags, det = {}, {}
+        for idStr, remHex in pairsStr:gmatch('([1-7])(%x%x)') do
+            local bId, rem = tonumber(idStr), tonumber(remHex, 16)
+            if bId and blessings[bId] and rem and rem > 0 then
+                tags[#tags+1] = ('%s %ds'):format(blessings[bId], rem)
+                det[#det+1] = ('%s (%s) - %ds  [from %s]'):format(blessings[bId], blessDetails[bId], rem, sins[bId])
+                blessTotal = blessTotal + 1
+            end
+        end
+        if #tags > 0 then
+            local summary = #tags == 1 and tags[1]
+                or (#tags == 2 and (tags[1] .. ', ' .. tags[2]) or (tags[1] .. ' +' .. (#tags - 1)))
+            blessRows[#blessRows+1] = { text = '+ ' .. name .. '   ' .. summary, detail = table.concat(det, '\n') }
+        end
+    end
+    if #blessRows > 0 then
+        line(('Ally Blessings   %d active'):format(blessTotal), 'buff')
+        for _, br in ipairs(blessRows) do
+            line(br.text, 'buff', br.detail)
+        end
+    end
+
     local draw = num(kv,'draw')
     local hint = not ready and 'Equip polearm' or count >= limit and 'Release a Sin'
         or draw > 0 and ('Absolve draws ' .. draw) or 'Nothing in reach'

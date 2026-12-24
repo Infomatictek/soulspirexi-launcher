@@ -160,7 +160,7 @@ end
 local function powerBadge(power)
     power = tonumber(power) or 0
     if power <= 0 then return '' end
-    if power <= 5 then return ('x%d'):format(power) end
+    if power <= 7 then return ('x%d'):format(power) end
     return ('%d%%'):format(math.min(power, 999))
 end
 
@@ -713,7 +713,9 @@ function M.render(imgui, ctx)
         -- Always visible on Intercessor, including the compact layout.
         for index, row in ipairs(data.sight or {}) do
             local x, y = wx + pad*s, wy + (sightTop + (index-1)*17)*s
-            local color = row.tone == 'active' and goldU32 or row.tone == 'warn' and abgr(C.warn, alpha)
+            local color = row.tone == 'active' and goldU32
+                or row.tone == 'buff' and abgr(C.success, alpha)
+                or row.tone == 'warn' and abgr(C.warn, alpha)
                 or row.tone == 'dim' and dimU32 or txtU32
             drawText(imgui, dl, x, y, color, fitText(imgui, row.text, innerW*s, 0.78*s), 0.78*s, 'l', alpha)
             if row.detail then
@@ -722,7 +724,8 @@ function M.render(imgui, ctx)
                 if imgui.IsItemHovered() then
                     local lines = {}
                     for detail in row.detail:gmatch('[^\n]+') do lines[#lines+1] = {text=detail} end
-                    styledTooltip(imgui, C.gold, row.text, lines)
+                    local accent = row.tone == 'warn' and C.warn or row.tone == 'buff' and C.success or C.gold
+                    styledTooltip(imgui, accent, row.text, lines)
                 end
             end
         end

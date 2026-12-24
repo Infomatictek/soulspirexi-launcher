@@ -33,9 +33,12 @@ class WarriorStatuses(unittest.TestCase):
     def test_native_and_addon_resources(self):
         entries = json.loads((ROOT / "tools/custom_status_manifest.json").read_text("utf-8"))["effects"]
         warrior = [e for e in entries if 885 <= e["effectId"] <= 905]
+        sins = [e for e in entries if 919 <= e["effectId"] <= 925]
+        extended = [e for e in entries if e["iconId"] >= 640]
         self.assertEqual({e["effectId"] for e in warrior}, set(range(885, 906)))
-        slots = {e["iconId"] for e in warrior}
-        self.assertEqual(len(slots), len(warrior))
+        self.assertEqual({e["effectId"] for e in sins}, set(range(919, 926)))
+        slots = {e["iconId"] for e in extended}
+        self.assertEqual(len(slots), len(extended))
         names = name_records(PAYLOAD / "dat-overlay/ROM/180/102.DAT")
         original_names = name_records(BASE / "180/102.DAT")
         original_icons = (BASE / "119/57.DAT").read_bytes()
@@ -59,7 +62,7 @@ class WarriorStatuses(unittest.TestCase):
 
         self.assertEqual(installed("dat", "ROM/119/57.DAT"), icons)
         self.assertEqual(installed("dat", "ROM/180/102.DAT"), (PAYLOAD / "dat-overlay/ROM/180/102.DAT").read_bytes())
-        for entry in warrior:
+        for entry in extended:
             slot = entry["iconId"]
             with self.subTest(effect=entry["displayName"], slot=slot):
                 self.assertTrue(640 <= slot < 767)
