@@ -115,6 +115,10 @@ local list = {
     { effectId = 923, iconId = 678, name = 'Sin: Gluttony', tooltip = 'HP is steadily drained by a carried Sin of Gluttony.', isDebuff = true, soulKey = 'valkyrie', isShared = false },
     { effectId = 924, iconId = 679, name = 'Sin: Sloth', tooltip = 'Accuracy is reduced by a carried Sin of Sloth.', isDebuff = true, soulKey = 'valkyrie', isShared = false },
     { effectId = 925, iconId = 680, name = 'Sin: Lust', tooltip = 'White Magic MP cost is increased by a carried Sin of Lust.', isDebuff = true, soulKey = 'valkyrie', isShared = false },
+    { effectId = 926, iconId = 681, name = 'Covenant of Might', tooltip = 'Lending or receiving Attack through Covenant of Might.', isDebuff = false, soulKey = 'valkyrie', isShared = false },
+    { effectId = 927, iconId = 682, name = 'Guard Covenant', tooltip = 'Lending or receiving Defense through Guard Covenant.', isDebuff = false, soulKey = 'valkyrie', isShared = false },
+    { effectId = 928, iconId = 683, name = 'Covenant of Wisdom', tooltip = 'Lending or receiving Magic Attack through Covenant of Wisdom.', isDebuff = false, soulKey = 'valkyrie', isShared = false },
+    { effectId = 929, iconId = 684, name = 'Covenant of Life', tooltip = 'Channeling HP every 3 seconds to share MP with nearby allies.', isDebuff = false, soulKey = 'valkyrie', isShared = false },
 }
 for _, e in ipairs(list) do
     byEffectId[e.effectId] = e

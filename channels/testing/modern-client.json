@@ -16,7 +16,7 @@
     "packageSize": 96579135,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Close the game and run Sync / Repair on Testing. Intercessor now displays active Sin debuffs (with icons and exact penalties), self ailments, and active Ally Blessings with countdown timers after eating allies' Sins."
+    "notes": "Close the game and run Sync / Repair on Testing. Intercessor now displays Covenant status icons (Might, Guard, Wisdom, Life), stacks duplicate Sin burdens, builds Sins on Polearm melee hits/crits, empowers debuff WSs by spending 1 Sin, and logs MP restored by Blood Offering, Soul Transfer, and Final Confession."
   },
   "compat": {
     "profile": "compat",
@@ -29,7 +29,7 @@
     "packageSize": 96579135,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Close the game and run Sync / Repair on Testing. Intercessor now displays active Sin debuffs (with icons and exact penalties), self ailments, and active Ally Blessings with countdown timers after eating allies' Sins."
+    "notes": "Close the game and run Sync / Repair on Testing. Intercessor now displays Covenant status icons (Might, Guard, Wisdom, Life), stacks duplicate Sin burdens, builds Sins on Polearm melee hits/crits, empowers debuff WSs by spending 1 Sin, and logs MP restored by Blood Offering, Soul Transfer, and Final Confession."
   },
   "native": {
     "profile": "native",
@@ -42,8 +42,8 @@
     "packageSize": 96579135,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Close the game and run Sync / Repair on Testing. Intercessor now displays active Sin debuffs (with icons and exact penalties), self ailments, and active Ally Blessings with countdown timers after eating allies' Sins.",
+    "notes": "Close the game and run Sync / Repair on Testing. Intercessor now displays Covenant status icons (Might, Guard, Wisdom, Life), stacks duplicate Sin burdens, builds Sins on Polearm melee hits/crits, empowers debuff WSs by spending 1 Sin, and logs MP restored by Blood Offering, Soul Transfer, and Final Confession.",
     "independentFlintlockModels": true
   },
-  "manifestVersion": "2.2.3-testing.101"
+  "manifestVersion": "2.2.3-testing.102"
 }

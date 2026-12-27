@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.101",
+  "manifestVersion": "2.2.3-testing.102",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
-    "version": "main-intercessor-hud-0147",
+    "version": "main-intercessor-covenants-0148",
     "branch": "main",
-    "commit": "28a3c6720cfdcd9316fb96f8ea72a2d99816dd8a",
+    "commit": "91e6fffa0427864c5d6a8a87b34f2e325a1d52ca",
     "dockerImage": "soulspirexi/server:main",
     "crystalJobsHooks": 27,
-    "notes": "Close the game and run Sync / Repair on Testing. Intercessor now displays active Sin debuffs (with icons and exact penalties), self ailments, and active Ally Blessings with countdown timers after eating allies' Sins."
+    "notes": "Close the game and run Sync / Repair on Testing. Intercessor now displays Covenant status icons (Might, Guard, Wisdom, Life), stacks duplicate Sin burdens, builds Sins on Polearm melee hits/crits, empowers debuff WSs by spending 1 Sin, and logs MP restored by Blood Offering, Soul Transfer, and Final Confession."
   },
   "serverName": "SoulspireXI",
   "tagline": "Faerie Companions (Eos & Titania) \u2022 Job Specs \u2022 4-Tier Weaponskill Talent Trees",
@@ -53,15 +53,15 @@
       "category": "dat",
       "sourcePath": "channels/testing/payload/dat-overlay/ROM/119/57.DAT",
       "targetPath": "ROM/119/57.DAT",
-      "sha256": "7c9416c9e388d33886675f3b6c1d7d481f8aa694a1fe70917084b59e2611821a",
-      "size": 4184064
+      "sha256": "d56f3cdce6598af21d4a77fc4ddb404cc27b5b2d4c1d8e8807083f6e48754502",
+      "size": 4208640
     },
     {
       "category": "dat",
       "sourcePath": "channels/testing/payload/dat-overlay/ROM/180/102.DAT",
       "targetPath": "ROM/180/102.DAT",
-      "sha256": "dcdbf4c23952df5a167edec2e164947f01b3b6755e9f3c64ee0ab3842141b55c",
-      "size": 107532
+      "sha256": "a27019f7cfd52e8959f54718b5272b2c96d3bed0bf290a2b692b05c50ae59c24",
+      "size": 107652
     },
     {
       "category": "dat",
@@ -459,14 +459,14 @@
       "category": "plugin",
       "sourcePath": "channels/testing/payload/plugins/ashita4/data/soul-identities.json",
       "targetPath": "data/soul-identities.json",
-      "sha256": "7f36b75ba38f3873eaf9770ca5295061b9ffcd00181219ebcc17d41ab19547ef",
+      "sha256": "ce250f36e436af34cd8cc573a32d5e183a7de2fe690045bc22742eb0d94eede5",
       "size": 6606
     },
     {
       "category": "plugin",
       "sourcePath": "channels/testing/payload/plugins/ashita4/data/soul-weapon-config.json",
       "targetPath": "data/soul-weapon-config.json",
-      "sha256": "9f5c5c56801754d79edf15a3f4e3d471ee9d1400bfea8e95a94f1abb0d6af927",
+      "sha256": "31b39c955d986f86a5e79690150156f6b7dfbdd22292028f970b3e5ef3819ee2",
       "size": 12718
     },
     {
@@ -5835,8 +5835,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/ashita4/kazenoeye/status_catalog.lua",
       "targetPath": "kazenoeye/status_catalog.lua",
-      "sha256": "24999077b55cb732733de5b4e1d598241e1771bf898f53867cb001951f110ff5",
-      "size": 21363
+      "sha256": "304ed330441d36da1f8bbd5e25e58aea6de004e5fe6109ca1464126c85b8781e",
+      "size": 22140
     },
     {
       "category": "addon",
@@ -6031,14 +6031,14 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_core/cache/manifest.json",
       "targetPath": "soulspire_core/cache/manifest.json",
-      "sha256": "4cda2a4a6a3c3cefb63d76e8be62e31fb3fc95515c8aa675a37996282613c991",
+      "sha256": "11fe5312d1981cf476e7b6e4dbf37bba1b07f072f2e7cfc54334ad4db432ad6e",
       "size": 1976
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_core/cache/souls.json",
       "targetPath": "soulspire_core/cache/souls.json",
-      "sha256": "ee710ff4fd6b8498e08368f30b106f11c1cdc93c515ce23685f6e841701f70c1",
+      "sha256": "2dd3ee0ef3ffec695c0774e07fbc8f411b7c1ec442bf0a09094ef031ea616de5",
       "size": 128977
     },
     {
@@ -7921,8 +7921,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_soulhud/status_catalog.lua",
       "targetPath": "soulspire_soulhud/status_catalog.lua",
-      "sha256": "24999077b55cb732733de5b4e1d598241e1771bf898f53867cb001951f110ff5",
-      "size": 21363
+      "sha256": "304ed330441d36da1f8bbd5e25e58aea6de004e5fe6109ca1464126c85b8781e",
+      "size": 22140
     },
     {
       "category": "addon",
@@ -9636,8 +9636,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/abilities.json",
       "targetPath": "vanacore/soulspire_core/cache/abilities.json",
-      "sha256": "45012b20c1d8465df0ba7850dcf5ed5def524c4d56b069b1456fd524d782b941",
-      "size": 283752
+      "sha256": "a449ca628fe88989d547c638253fed835e3b92e73c6f7e1076ea48b58e910432",
+      "size": 284000
     },
     {
       "category": "addon",
@@ -9650,14 +9650,14 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/manifest.json",
       "targetPath": "vanacore/soulspire_core/cache/manifest.json",
-      "sha256": "e6907e6d957dc47ad34b06a7beef3ab19f03d071e258c4e58dcb4eb2dda95d95",
+      "sha256": "e21d21dda56c612d8b7b4374a8469b3c26339fbc7d5b55d3823d72137042b49e",
       "size": 1976
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/souls.json",
       "targetPath": "vanacore/soulspire_core/cache/souls.json",
-      "sha256": "de80d2b55ad7a1d2cbe52affd7c960eed7eda26925c99dcacfe19fe1dc6523d2",
+      "sha256": "0819636a83e076e1879b0fa93332382647e377eda4efcc0050417b325e76aba6",
       "size": 128125
     },
     {
@@ -9874,29 +9874,29 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-dynamic-spellbooks.json",
       "targetPath": "vanacore/soulspire_core/data/soul-dynamic-spellbooks.json",
-      "sha256": "40c06dc2fd8cf1b0cd88ebd46722343be810c48dea5b0603c93aa5b67ae5b841",
+      "sha256": "45c8be6747160e2636459bbab0056dab9829c32625c091da2ed662867fb3f81c",
       "size": 189425
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-identities.json",
       "targetPath": "vanacore/soulspire_core/data/soul-identities.json",
-      "sha256": "7f36b75ba38f3873eaf9770ca5295061b9ffcd00181219ebcc17d41ab19547ef",
+      "sha256": "ce250f36e436af34cd8cc573a32d5e183a7de2fe690045bc22742eb0d94eede5",
       "size": 6606
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-weapon-config.json",
       "targetPath": "vanacore/soulspire_core/data/soul-weapon-config.json",
-      "sha256": "9f5c5c56801754d79edf15a3f4e3d471ee9d1400bfea8e95a94f1abb0d6af927",
+      "sha256": "31b39c955d986f86a5e79690150156f6b7dfbdd22292028f970b3e5ef3819ee2",
       "size": 12718
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_actions.tsv",
       "targetPath": "vanacore/soulspire_core/data/soul_actions.tsv",
-      "sha256": "10705519f95baaf0883c49dfc8e417b882fffef7fb1ab701bbb8c113bc042832",
-      "size": 52766
+      "sha256": "530d6a8d99947a15975ffa83f6f95e7e29b1fe35728f76dd954be862690823ce",
+      "size": 53014
     },
     {
       "category": "addon",
@@ -10000,8 +10000,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/soulhud_layout.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_layout.lua",
-      "sha256": "f415800edb58ab369edab6d37f0a1a7484cad0932122335eb5a742e47a2ebbba",
-      "size": 66557
+      "sha256": "fdfe5e68d67f21154a98bec3e6d429b625a7f3919775e9bff15dff93027dd4a3",
+      "size": 66659
     },
     {
       "category": "addon",
@@ -10084,8 +10084,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/status_catalog.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/status_catalog.lua",
-      "sha256": "908545a1321955693b5cf9d2ce4359899a3da7751d7cd7787683ef26fd05af68",
-      "size": 21368
+      "sha256": "8fb9414937d55d8de9377c11e2e98a5ebb2e73d94a1242bcf3f632dcde684222",
+      "size": 22145
     },
     {
       "category": "addon",
@@ -10411,6 +10411,34 @@
     },
     {
       "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/ashita4/kazenoeye/assets/status_icons/681.png",
+      "targetPath": "kazenoeye/assets/status_icons/681.png",
+      "sha256": "023fe5943a3f0c6aaaff9054da9bf37c0efc0c4c1ed71d93ad134bc184c6707f",
+      "size": 170
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/ashita4/kazenoeye/assets/status_icons/682.png",
+      "targetPath": "kazenoeye/assets/status_icons/682.png",
+      "sha256": "4a6b99172b551c5a506ad10c69f5f85224d7e2b3c1e73b58c19d0cddd285990b",
+      "size": 175
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/ashita4/kazenoeye/assets/status_icons/683.png",
+      "targetPath": "kazenoeye/assets/status_icons/683.png",
+      "sha256": "27c4c9dd522ca636b181b3ce7222801737e2406bdf1ee713e80ce6fa6753916c",
+      "size": 205
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/ashita4/kazenoeye/assets/status_icons/684.png",
+      "targetPath": "kazenoeye/assets/status_icons/684.png",
+      "sha256": "333ca7740ff77d6d4ff7c816eb064cbe9825cb275003ceb84c5d555690a6bddd",
+      "size": 202
+    },
+    {
+      "category": "addon",
       "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_soulhud/assets/status_icons/640.png",
       "targetPath": "soulspire_soulhud/assets/status_icons/640.png",
       "sha256": "ecb5271d2ba5a16bc848b964e424a7b30db4cb6f2e9a663ba1f7ed08ab23aac5",
@@ -10695,6 +10723,34 @@
       "targetPath": "soulspire_soulhud/assets/status_icons/680.png",
       "sha256": "0a8478aecfa3c4ab397c70042191994c9a59eaa15fac69c2e0631411d86e55ce",
       "size": 218
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_soulhud/assets/status_icons/681.png",
+      "targetPath": "soulspire_soulhud/assets/status_icons/681.png",
+      "sha256": "023fe5943a3f0c6aaaff9054da9bf37c0efc0c4c1ed71d93ad134bc184c6707f",
+      "size": 170
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_soulhud/assets/status_icons/682.png",
+      "targetPath": "soulspire_soulhud/assets/status_icons/682.png",
+      "sha256": "4a6b99172b551c5a506ad10c69f5f85224d7e2b3c1e73b58c19d0cddd285990b",
+      "size": 175
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_soulhud/assets/status_icons/683.png",
+      "targetPath": "soulspire_soulhud/assets/status_icons/683.png",
+      "sha256": "27c4c9dd522ca636b181b3ce7222801737e2406bdf1ee713e80ce6fa6753916c",
+      "size": 205
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_soulhud/assets/status_icons/684.png",
+      "targetPath": "soulspire_soulhud/assets/status_icons/684.png",
+      "sha256": "333ca7740ff77d6d4ff7c816eb064cbe9825cb275003ceb84c5d555690a6bddd",
+      "size": 202
     },
     {
       "category": "addon",
@@ -10999,6 +11055,34 @@
     },
     {
       "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/assets/status_icons/681.png",
+      "targetPath": "vanacore/soulspire_core/assets/status_icons/681.png",
+      "sha256": "023fe5943a3f0c6aaaff9054da9bf37c0efc0c4c1ed71d93ad134bc184c6707f",
+      "size": 170
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/assets/status_icons/682.png",
+      "targetPath": "vanacore/soulspire_core/assets/status_icons/682.png",
+      "sha256": "4a6b99172b551c5a506ad10c69f5f85224d7e2b3c1e73b58c19d0cddd285990b",
+      "size": 175
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/assets/status_icons/683.png",
+      "targetPath": "vanacore/soulspire_core/assets/status_icons/683.png",
+      "sha256": "27c4c9dd522ca636b181b3ce7222801737e2406bdf1ee713e80ce6fa6753916c",
+      "size": 205
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/assets/status_icons/684.png",
+      "targetPath": "vanacore/soulspire_core/assets/status_icons/684.png",
+      "sha256": "333ca7740ff77d6d4ff7c816eb064cbe9825cb275003ceb84c5d555690a6bddd",
+      "size": 202
+    },
+    {
+      "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/arcane_torrent.lua",
       "targetPath": "vanacore/soulspire_core/core/arcane_torrent.lua",
       "sha256": "eeefb2cf43569fe36e7e526b7119cd8a43e832c48958c8e967478f03b458b94e",
@@ -11050,8 +11134,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_guides.lua",
       "targetPath": "vanacore/soulspire_core/data/soul_guides.lua",
-      "sha256": "81be9f271b10ee45a6a4ba07d981da735a51683220db15ccca4a727b49c3e77b",
-      "size": 404655
+      "sha256": "46f1b1e1df3ca9d5bf129b8d2bf57ece62252c5029a0daea52397263fd3806ef",
+      "size": 405062
     },
     {
       "category": "addon",
@@ -13436,7 +13520,7 @@
   ],
   "registry": {
     "version": "2026.11.22-66-souls-approved",
-    "hash": "c20f02f44193fdb5",
+    "hash": "d715e3091d615a3e",
     "idLockStatus": "locked",
     "nativeDllCompiledHash": "cf86aa59ff8d16c6",
     "nativeDllSha256": "e85092d753aabb50554ad7633435d3987b4179024e93c8dc7225e8f75c866e08",
@@ -13449,12 +13533,14 @@
     "protocolVersion": 2,
     "contentVersion": "2026.11.22-66-souls-approved+c6ae63bf.192c8fd5d21c",
     "contentHash": "192c8fd5d21c",
-    "registryHash": "c20f02f44193fdb5",
+    "registryHash": "d715e3091d615a3e",
     "manifestTargetPath": "soulspire_core/cache/manifest.json",
-    "manifestSha256": "4cda2a4a6a3c3cefb63d76e8be62e31fb3fc95515c8aa675a37996282613c991",
+    "manifestSha256": "11fe5312d1981cf476e7b6e4dbf37bba1b07f072f2e7cfc54334ad4db432ad6e",
     "packageCount": 6
   },
   "candidateId": "default-27hook",
+  "version": "2.2.3-testing.102",
+  "notes": "Close the game and run Sync / Repair on Testing. Intercessor now displays Covenant status icons (Might, Guard, Wisdom, Life), stacks duplicate Sin burdens, builds Sins on Polearm melee hits/crits, empowers debuff WSs by spending 1 Sin, and logs MP restored by Blood Offering, Soul Transfer, and Final Confession.",
   "modernClient": {
     "engine": "vanacore",
     "version": "0.9.57-soulspire",
@@ -13473,7 +13559,7 @@
       "packageSize": 96579135,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Close the game and run Sync / Repair on Testing. Intercessor now displays active Sin debuffs (with icons and exact penalties), self ailments, and active Ally Blessings with countdown timers after eating allies' Sins."
+      "notes": "Close the game and run Sync / Repair on Testing. Intercessor now displays Covenant status icons (Might, Guard, Wisdom, Life), stacks duplicate Sin burdens, builds Sins on Polearm melee hits/crits, empowers debuff WSs by spending 1 Sin, and logs MP restored by Blood Offering, Soul Transfer, and Final Confession."
     },
     "compat": {
       "profile": "compat",
@@ -13486,7 +13572,7 @@
       "packageSize": 96579135,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Close the game and run Sync / Repair on Testing. Intercessor now displays active Sin debuffs (with icons and exact penalties), self ailments, and active Ally Blessings with countdown timers after eating allies' Sins."
+      "notes": "Close the game and run Sync / Repair on Testing. Intercessor now displays Covenant status icons (Might, Guard, Wisdom, Life), stacks duplicate Sin burdens, builds Sins on Polearm melee hits/crits, empowers debuff WSs by spending 1 Sin, and logs MP restored by Blood Offering, Soul Transfer, and Final Confession."
     },
     "native": {
       "profile": "native",
@@ -13499,10 +13585,10 @@
       "packageSize": 96579135,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Close the game and run Sync / Repair on Testing. Intercessor now displays active Sin debuffs (with icons and exact penalties), self ailments, and active Ally Blessings with countdown timers after eating allies' Sins.",
+      "notes": "Close the game and run Sync / Repair on Testing. Intercessor now displays Covenant status icons (Might, Guard, Wisdom, Life), stacks duplicate Sin burdens, builds Sins on Polearm melee hits/crits, empowers debuff WSs by spending 1 Sin, and logs MP restored by Blood Offering, Soul Transfer, and Final Confession.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.101"
+    "manifestVersion": "2.2.3-testing.102"
   },
   "retailCompatibility": [
     {
@@ -13511,8 +13597,8 @@
       "version": "30261204_0",
       "adapter": "dec26",
       "packageSha256": "7520f8234b04624860de4b155be32a489b5323308cd1eb22634308ffd7d7a243",
-      "registryHash": "c20f02f44193fdb5",
-      "identityHash": "c20f02f44193fdb5",
+      "registryHash": "d715e3091d615a3e",
+      "identityHash": "d715e3091d615a3e",
       "sha256": "B450DD1FE70208AF15B3FFB4E39B1F30F5FCCEB44229647CC4A3EE45A9A9758C",
       "size": 2918224,
       "timestamp": 1796291403,
@@ -13572,8 +13658,8 @@
       "version": "30261204_0",
       "adapter": "dec26",
       "packageSha256": "7520f8234b04624860de4b155be32a489b5323308cd1eb22634308ffd7d7a243",
-      "registryHash": "c20f02f44193fdb5",
-      "identityHash": "c20f02f44193fdb5",
+      "registryHash": "d715e3091d615a3e",
+      "identityHash": "d715e3091d615a3e",
       "sha256": "B450DD1FE70208AF15B3FFB4E39B1F30F5FCCEB44229647CC4A3EE45A9A9758C",
       "size": 2918224,
       "timestamp": 1796291403,
@@ -13633,8 +13719,8 @@
       "version": "30261204_0",
       "adapter": "dec26",
       "packageSha256": "7520f8234b04624860de4b155be32a489b5323308cd1eb22634308ffd7d7a243",
-      "registryHash": "c20f02f44193fdb5",
-      "identityHash": "c20f02f44193fdb5",
+      "registryHash": "d715e3091d615a3e",
+      "identityHash": "d715e3091d615a3e",
       "sha256": "B450DD1FE70208AF15B3FFB4E39B1F30F5FCCEB44229647CC4A3EE45A9A9758C",
       "size": 2918224,
       "timestamp": 1796291403,
@@ -13688,7 +13774,5 @@
         "ROM/118/111.DAT": "BA35B544623D7D6501DC15B5BF15B33A6BDB6FDC4E2ECBF06F8DBA038DDF932B"
       }
     }
-  ],
-  "version": "2.2.3-testing.101",
-  "notes": "Close the game and run Sync / Repair on Testing. Intercessor now displays active Sin debuffs (with icons and exact penalties), self ailments, and active Ally Blessings with countdown timers after eating allies' Sins."
+  ]
 }
