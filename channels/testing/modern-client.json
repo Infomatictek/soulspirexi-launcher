@@ -8,42 +8,42 @@
   "baseline": {
     "profile": "baseline",
     "version": "0.9.57",
-    "tag": "v0.9.57-soulspire-native.55",
-    "commitSha": "e9f3a0bb45f426c37b21a2bac0375ad99e84dcbf",
+    "tag": "v0.9.57-soulspire-native.56",
+    "commitSha": "d9ee182dd9b6aeadc7b64bd039feb3d13621d0c0",
     "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.55/soulspirexi-client-experimental-0.9.57-e9f3a0bb45-win32.zip",
-    "packageSha256": "7520f8234b04624860de4b155be32a489b5323308cd1eb22634308ffd7d7a243",
-    "packageSize": 96579135,
+    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.56/soulspirexi-client-experimental-0.9.57-d9ee182dd9-win32.zip",
+    "packageSha256": "a5c9f89e69d20bd1566d805c5fb66501272bc1854408302fc48486f2078478ba",
+    "packageSize": 96579807,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Close the game and run Sync / Repair on Testing. Intercessor now displays Covenant status icons (Might, Guard, Wisdom, Life), stacks duplicate Sin burdens, builds Sins on Polearm melee hits/crits, empowers debuff WSs by spending 1 Sin, and logs MP restored by Blood Offering, Soul Transfer, and Final Confession."
+    "notes": "Close the game and run Sync / Repair on Testing. At level 10, equip a bow in Main, arrows in Ammo and a scroll in Ranged. Every landed arrow carries its spell. Add a focus for Attunement Arrow and echoes. Authorized testers can pick up missing scrolls at a city Starter Weapons Moogle."
   },
   "compat": {
     "profile": "compat",
     "version": "0.9.57",
-    "tag": "v0.9.57-soulspire-native.55",
-    "commitSha": "e9f3a0bb45f426c37b21a2bac0375ad99e84dcbf",
+    "tag": "v0.9.57-soulspire-native.56",
+    "commitSha": "d9ee182dd9b6aeadc7b64bd039feb3d13621d0c0",
     "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.55/soulspirexi-client-experimental-0.9.57-e9f3a0bb45-win32.zip",
-    "packageSha256": "7520f8234b04624860de4b155be32a489b5323308cd1eb22634308ffd7d7a243",
-    "packageSize": 96579135,
+    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.56/soulspirexi-client-experimental-0.9.57-d9ee182dd9-win32.zip",
+    "packageSha256": "a5c9f89e69d20bd1566d805c5fb66501272bc1854408302fc48486f2078478ba",
+    "packageSize": 96579807,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Close the game and run Sync / Repair on Testing. Intercessor now displays Covenant status icons (Might, Guard, Wisdom, Life), stacks duplicate Sin burdens, builds Sins on Polearm melee hits/crits, empowers debuff WSs by spending 1 Sin, and logs MP restored by Blood Offering, Soul Transfer, and Final Confession."
+    "notes": "Close the game and run Sync / Repair on Testing. At level 10, equip a bow in Main, arrows in Ammo and a scroll in Ranged. Every landed arrow carries its spell. Add a focus for Attunement Arrow and echoes. Authorized testers can pick up missing scrolls at a city Starter Weapons Moogle."
   },
   "native": {
     "profile": "native",
     "version": "0.9.57",
-    "tag": "v0.9.57-soulspire-native.55",
-    "commitSha": "e9f3a0bb45f426c37b21a2bac0375ad99e84dcbf",
+    "tag": "v0.9.57-soulspire-native.56",
+    "commitSha": "d9ee182dd9b6aeadc7b64bd039feb3d13621d0c0",
     "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.55/soulspirexi-client-experimental-0.9.57-e9f3a0bb45-win32.zip",
-    "packageSha256": "7520f8234b04624860de4b155be32a489b5323308cd1eb22634308ffd7d7a243",
-    "packageSize": 96579135,
+    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.56/soulspirexi-client-experimental-0.9.57-d9ee182dd9-win32.zip",
+    "packageSha256": "a5c9f89e69d20bd1566d805c5fb66501272bc1854408302fc48486f2078478ba",
+    "packageSize": 96579807,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Close the game and run Sync / Repair on Testing. Intercessor now displays Covenant status icons (Might, Guard, Wisdom, Life), stacks duplicate Sin burdens, builds Sins on Polearm melee hits/crits, empowers debuff WSs by spending 1 Sin, and logs MP restored by Blood Offering, Soul Transfer, and Final Confession.",
+    "notes": "Close the game and run Sync / Repair on Testing. At level 10, equip a bow in Main, arrows in Ammo and a scroll in Ranged. Every landed arrow carries its spell. Add a focus for Attunement Arrow and echoes. Authorized testers can pick up missing scrolls at a city Starter Weapons Moogle.",
     "independentFlintlockModels": true
   },
-  "manifestVersion": "2.2.3-testing.102"
+  "manifestVersion": "2.2.3-testing.103"
 }
