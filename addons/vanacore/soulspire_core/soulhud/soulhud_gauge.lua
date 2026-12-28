@@ -336,7 +336,7 @@ function M.render(imgui, ctx)
     anim.lastClock = now
 
     local data = layoutMod.build(entry.key, ctx.kv, ctx.def, ctx.rt, entry.role) or {}
-    local tctx = { kv = data.values or ctx.kv or {}, lvl = tonumber(ctx.level) or 0, boost = ctx.boost }
+    local tctx = { kv = ctx.kv or {}, lvl = tonumber(ctx.level) or 0, boost = ctx.boost }
 
     -- Status buffs (hidden in Minimal mode for maximum combat clarity)
     local buffs = {}
@@ -363,8 +363,6 @@ function M.render(imgui, ctx)
 
     local pad = (mode == 'minimal') and 4 or PAD
     local chassisH = pad + MED + pad + deckH
-    local sightTop = chassisH
-    if data.sight and #data.sight > 0 then chassisH = chassisH + #data.sight * 17 + 4 end
     local stripTop = chassisH + STRIP_GAP
     local totalW   = pad + innerW + pad
     local totalH   = (rows > 0) and (stripTop + rows * ROW_H + 4) or (chassisH + 2)
@@ -706,60 +704,6 @@ function M.render(imgui, ctx)
                         alpha     = alpha,
                         rounding  = 3,
                     })
-                end
-            end
-        end
-
-        -- Party and target rows belong to the combat display. Leave the
-        -- expanded resource deck and status icons in their original lanes.
-        for index, row in ipairs(data.sight or {}) do
-            local x, y = wx + pad * s, wy + (sightTop + (index - 1) * 17) * s
-            local width, fs = innerW * s, 0.78 * s
-            local color = row.tone == 'active' and goldU32
-                or row.tone == 'buff' and abgr(C.success, alpha)
-                or row.tone == 'warn' and abgr(C.warn, alpha)
-                or row.tone == 'dim' and dimU32 or txtU32
-            if row.chips then
-                local pitch = width / #row.chips
-                for i, chip in ipairs(row.chips) do
-                    local left, right = x + (i - 1) * pitch + s, x + i * pitch - s
-                    local lit = chip.full and goldU32 or abgr(C.cyan, alpha)
-                    dl:AddRectFilled({ left, y }, { right, y + 15 * s }, abgr(pal.deep, 0.90 * alpha), 3)
-                    dl:AddRect({ left, y }, { right, y + 15 * s }, chip.active and lit or abgr(C.border, alpha), 3, 0, 1)
-                    drawText(imgui, dl, (left + right) / 2, y + s, chip.active and lit or dimU32,
-                        fitText(imgui, chip.label, pitch - 5 * s, 0.70 * s), 0.70 * s, 'c', alpha)
-                end
-            else
-                local left, right = x, x + width
-                if row.focus then
-                    dl:AddRect({ x, y }, { right, y + 16 * s }, goldU32, 3, 0, 1)
-                end
-                if row.copy ~= nil then
-                    -- Draw overlapping pages so no extra icon atlas is needed.
-                    local icon = row.copy and goldU32 or abgr(C.text_dim, 0.45 * alpha)
-                    dl:AddRect({ x + 4 * s, y + 3 * s }, { x + 10 * s, y + 10 * s }, icon, 1, 0, 1)
-                    dl:AddRect({ x + 7 * s, y + 6 * s }, { x + 13 * s, y + 13 * s }, icon, 1, 0, 1)
-                    left = left + 18 * s
-                elseif row.trap then
-                    dl:AddRectFilled({ x + 2 * s, y + 4 * s }, { x + 10 * s, y + 12 * s }, color, 2)
-                    left = left + 14 * s
-                end
-                if row.right then
-                    local label = fitText(imgui, row.right, width * 0.57, fs)
-                    local rw = F and F.measureText and F.measureText(imgui, label, fs) or #label * 7 * fs
-                    drawText(imgui, dl, right - 4 * s, y, color, label, fs, 'r', alpha)
-                    right = right - rw - 12 * s
-                end
-                drawText(imgui, dl, left, y, color, fitText(imgui, row.text, right - left, fs), fs, 'l', alpha)
-            end
-            if row.detail then
-                imgui.SetCursorScreenPos({ x, y })
-                imgui.Dummy({ width, 17 * s })
-                if imgui.IsItemHovered() then
-                    local lines = {}
-                    for detail in row.detail:gmatch('[^\n]+') do lines[#lines + 1] = { text = detail } end
-                    local accent = row.tone == 'warn' and C.warn or row.tone == 'buff' and C.success or C.gold
-                    styledTooltip(imgui, accent, row.text, lines)
                 end
             end
         end
