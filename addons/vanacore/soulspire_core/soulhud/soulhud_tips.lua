@@ -86,17 +86,55 @@ local ROLE_SCALE = {
 -- Soul header data (signature weapon + how it plays). Souls not listed fall back to their role text.
 -- ---------------------------------------------------------------------------------------------
 local SOULS = {
+    blackbelt = {
+        w = 'Hand-to-hand or bare fists',
+        p = 'Switch disciplines with Footwork. Iron Palm uses critical hits, Dancing Crane uses kicks and Flowing River links three skill families.',
+        scale = 'Every damaging hand-to-hand weapon skill returns 75 extra TP once. Footwear sets kick damage and delay in Crane.',
+    },
+    scarletweaver = {
+        w = 'One-handed sword',
+        p = 'Pair two elemental hits on the same foe. Use Arcane Focus to choose which fusion your next sword technique changes.',
+        scale = 'Up to three fusions share the board across all targets. Sword controls can work at zero TP.',
+    },
+    royaltactician = {
+        w = 'Any legal melee weapon',
+        p = 'Bind a rescue spell before combat, lend an early ability use or suspend part of a hit with Temporal Stasis.',
+        scale = 'More bindings and longer loan windows unlock as you level. Healing clears suspended damage before restoring HP.',
+    },
+    trickster = {
+        w = 'Dagger with optional second dagger',
+        p = 'Steal up to three stats and Momentum. Land dagger skills to sabotage enemy actions.',
+        scale = 'Nearby allies share each stolen benefit. Grand Heist shortens the wait between sabotage triggers.',
+    },
+    bandit = {
+        w = 'Dual daggers',
+        p = 'Watch for openings on the current foe. Match an opening to a dagger skill to deepen the corresponding injury.',
+        scale = 'Each of four injuries can reach rank three. Twelve ranks arm Fatal Flaw for your next attack skill.',
+    },
+    phantom = {
+        w = 'Dagger, crossbow and two bolts',
+        p = 'Pair a dagger with crossbow shots. Equip a status bolt in Sub and a damage bolt in Ammo. Use Pilfer to store a defense for Fence.',
+        scale = 'Slip strengthens after enemy hits. A real melee evade clears it and earns threat and TP at most once every two seconds.',
+    },
+    templar = {
+        w = 'Club and shield',
+        p = 'Use Consecrate or a damaging club skill to choose your sanctuary. Your shield heals a nearby ally on its own combat timer.',
+        scale = 'Nearby party injuries kindle Eternal Light. It strengthens healing and reduces spell costs without being spent.',
+    },
+    oathbreaker = {
+        w = 'Great sword with empty off hand',
+        p = 'Trade armor bonuses for offense. Condemn one foe and answer its attacks with a great sword strike.',
+        scale = 'Steel and Light share one accuracy check. When the enemy injures your party, Indictment adds Light to your next damaging sword action.',
+    },
     commander      = { w = 'Any weapon', p = 'Battlefield tactician. Weaves short-cooldown party and mark abilities that grow stronger as you level, at the cost of some swing uptime.' },
     berserker      = { w = 'Any weapon', p = 'Unrelenting fury. Berserk, Blood Rage and Warcry are pushed into heavy Attack, Double Attack and weaponskill damage.' },
     spartan        = { w = 'Polearm + Buckler', p = 'Frontline wall. Damage you take and block turns into Grit, which Polearm weaponskills cash in for big barriers and heavy threat.' },
     gladiator      = { w = 'Polearm + Buckler', p = 'Frontline wall. Damage you take and block turns into Grit, which Polearm weaponskills cash in for big barriers and heavy threat.' },
     sensei         = { w = 'Staff', p = 'Agile staff master. Dodges and parries incoming blows, ripostes misses, and anchors threat through Counterstance.' },
     chiweaver      = { w = 'Bare fists only', p = 'Empty-handed healer. Landing melee Chi bolts and ranged hand-to-hand weaponskills builds Chi Flow, which powers party-wide Chi Blast heals. Runs on zero MP.', scale = 'Runs purely on melee Chi Flow with zero MP. More Chi means stronger healing and more debuffs cleansed.' },
-    blackbelt      = { w = 'Hand-to-Hand', p = 'Pure hand-to-hand striker. Gives up weapon variety for relentless kicks, Double Attack, crits and constant weaponskill flow.' },
     bishop         = { w = 'Club (+ Shield)', p = 'Proactive white mage. Cure healing and overhealing become Solace Ward barriers, and Banish, Holy or Club weaponskills stack Sacred Grace.' },
     necromancer    = { w = 'Scythe', p = 'Commands undead thralls to tank and cast, drains life through weaponskills, and detonates thralls for burst damage.' },
     crimsonduelist = { w = '1H Sword, empty off-hand', p = 'Frontline duelist. Parries and ripostes, and gets tougher for every enfeeble on the enemy, backed by instant barriers.' },
-    templar        = { w = 'Club + Shield', p = 'Holy frontliner healer. Single-target Cures splash to the whole party as heal-over-time, and melee hits pulse extra healing.' },
     aegistemplar   = { w = 'Club + Shield', p = 'Silver Aegis guardian. Intercepts damage for nearby allies and builds Zeal from blocks to power holy auras.' },
     defender       = { w = 'Club + Shield', p = 'Silver Aegis guardian. Intercepts damage for nearby allies and builds Zeal from blocks to power holy auras.' },
     dreadnought    = { w = 'Scythe', p = 'Abyssal blood-knight. Drains turn into an HP pool and Blood Tithe, which become Dread Spikes shields; Scythe weaponskills heal you back.' },
@@ -156,6 +194,154 @@ end
 -- Gauge / pip tooltips for all ~40 wired Souls
 -- ---------------------------------------------------------------------------------------------
 local E = {}
+
+E.blackbelt = {
+    pips = {
+        core = 'Palm spends Pressure Point on a damaging skill. Crane spends Heavy Impact on a Kick attempt. River links different skill families.',
+        scale = 'A Palm opening lasts eight seconds. Follow-Through primes a Crane kick for ten seconds. River links last on the same engaged target.',
+        live = function(c)
+            local style = str(c.kv, 'style')
+            if style == 'Dancing Crane' then return str(c.kv, 'profile') .. ' footwear sets delay to ' .. num(c.kv, 'delay') .. '.' end
+            if style == 'Flowing River' then return ('Pattern %d of four. %d enhanced rounds left.'):format(num(c.kv, 'pattern'), num(c.kv, 'full')) end
+            return num(c.kv, 'point') > 0 and 'Pressure Point is open.' or 'A precision critical can open Pressure Point.'
+        end,
+    },
+    bar = {
+        core = 'Bank 1,000 TP for a weapon skill. Switching disciplines preserves TP and starts a fresh attack interval.',
+        scale = 'Martial Flow returns 75 extra TP once when the skill deals damage.',
+        live = function(c) return ('You have %d TP.'):format(num(c.kv, 'tp')) end,
+        nxt = function(c)
+            if num(c.kv, 'step') == 1 then return 'Use Combo before the next round or let Third Step steady your next opening punch.' end
+            if num(c.kv, 'heavy') > 0 then return 'A Kick skill can spend Heavy Impact for 20% more damage.' end
+        end,
+    },
+}
+
+E.scarletweaver = {
+    pips = {
+        core = 'Pair two spells on one target. The outlined fusion is selected. The overlapping pages dim once a fusion cannot be copied.',
+        scale = 'The three slots are shared across all enemies. A fusion stays on the enemy that received it.',
+        live = function(c) return ('%d of three ongoing slots occupied.'):format(num(c.kv, 'count')) end,
+        nxt = function(c)
+            if num(c.kv, 'count') == 3 then return 'Use Rupture to collect a remaining payout and free a slot.' end
+            return 'Reverberation can copy an eligible active fusion when there is space.'
+        end,
+    },
+    bar = {
+        core = 'A landed elemental spell leaves a memory for 60 combat seconds. A second element or the same element completes the pair.',
+        scale = 'Refract reserves two imprints in order. Each contributes its remaining share once.',
+        live = function(c)
+            local memory, second = str(c.kv, 'memory'), str(c.kv, 'memory2')
+            if memory == '' then return 'This target has no remembered element.' end
+            if second ~= '' then return memory .. ' first, then ' .. second .. '.' end
+            return memory .. ' remains for ' .. secs(num(c.kv, 'memory_time')) .. ' of combat.'
+        end,
+    },
+}
+
+E.royaltactician = {
+    pips = {
+        core = 'Each row belongs to one ally. II means preparation clocks are paused. A plus marks a second charge. Hover for the binding names.',
+        scale = 'Borrowed Time lets an eligible ability fire early. The old cooldown, new cooldown and any surcharge become the new wait.',
+        live = function(c) return ('%d nearby allies tracked, including you.'):format(num(c.kv, 'count')) end,
+        nxt = function(c)
+            if num(c.kv, 'bind_cd') > 0 then return 'All bindings share another ' .. secs(num(c.kv, 'bind_cd')) .. ' of cooldown.' end
+            return 'Prepare a response within the binding limits for your level.'
+        end,
+    },
+    bar = {
+        core = 'Stasis stores part of the damage up to a fixed HP cap. Recovery pays this balance before it raises HP.',
+        scale = 'The remaining balance returns over five payments three seconds apart. These can kill. Repayment and Verdict continue while preparation clocks pause.',
+        live = function(c)
+            local owed = 0
+            for i = 1, math.min(6, num(c.kv, 'count')) do owed = owed + num(c.kv, 'ally' .. i .. '_debt') end
+            return owed > 0 and (owed .. ' HP remains across the party.') or 'No unpaid HP in range.'
+        end,
+    },
+}
+
+E.trickster = {
+    pips = {
+        core = 'Steal Strength, Protection, Precision, Fortune or Resolve. A fourth distinct theft replaces the oldest. Momentum has its own timer.',
+        scale = 'One pool is divided among eligible allies. The counters show the TP, HP and MP actually shared.',
+        live = function(c) return ('%d TP, %d HP and %d MP shared.'):format(num(c.kv, 'tp_shared'), num(c.kv, 'hp_shared'), num(c.kv, 'mp_shared')) end,
+    },
+    bar = {
+        core = 'Momentum slows this enemy and grants nearby allies support Haste. A dagger skill can also plant one of two sabotage marks.',
+        scale = 'A theft lasts 90 seconds and a sabotage mark lasts 120. Grand Heist cuts the delay between sabotage triggers by one quarter.',
+        live = function(c) return num(c.kv, 'steal6') > 0 and 'Momentum is active.' or 'No Momentum on this foe.' end,
+    },
+}
+
+E.bandit = {
+    pips = {
+        core = 'Rend exploits a landed enemy hit. Cheap Shot exploits a missed attack or an evade. Splinter exploits spell completion, block, guard or parry. Aggravate exploits a TP move.',
+        scale = 'Distinct openings can coexist. The oldest matching one pays first. A complete miss keeps the preparation.',
+        live = function(c) return num(c.kv, 'fatal_flaw') == 1 and 'Fatal Flaw is armed.' or 'Watch for the next opening on this enemy.' end,
+    },
+    bar = {
+        core = 'Laceration, Fracture, Debilitation and Trauma each contribute up to three real ranks.',
+        scale = 'No Mercy uses the combined ranks without removing them. Coup de Grace values every present injury at rank three for that calculation.',
+        live = function(c) return ('%d of 12 true injury ranks.'):format(num(c.kv, 'severity')) end,
+    },
+}
+
+E.phantom = {
+    pips = {
+        core = 'Sub carries your status coating. Ammo carries damage bolts. Swap Sub without losing TP. A bolt weapon skill spends one damage bolt.',
+        scale = 'Slip builds after hits and lasts 15 seconds. A true melee evade clears all stacks and can earn TP and threat.',
+        live = function(c)
+            if num(c.kv, 'gear') == 0 then return 'Check the dagger, crossbow, Sub bolt and Ammo bolt.' end
+            return ('%s coating. Double-Cross chance %d%%.'):format(str(c.kv, 'coating'), num(c.kv, 'double_cross'))
+        end,
+    },
+    bar = {
+        core = 'Pilfer pockets a defense. Fence puts that defense into play. One trick can remain in reserve while another is active.',
+        scale = 'A completed enemy spell, TP move or eligible buff opens Hot Pocket for six seconds. Pilfer inside that window to improve the trick.',
+        live = function(c)
+            local mug = num(c.kv, 'mug')
+            if mug > 0 then return 'Mug effect lasts another ' .. secs(mug) .. '.' end
+            return num(c.kv, 'hot_pocket') > 0 and 'Hot Pocket is open.' or 'Wait for a hostile action to open Hot Pocket.'
+        end,
+    },
+}
+
+E.templar = {
+    pips = {
+        core = 'Grace heals, Resolve reduces damage, Purity resists and clears ailments, and Deliverance boosts direct cures on injured allies.',
+        scale = 'A buckler chooses a full pulse first, round shields transfer excess healing, kites help injured allies and towers protect after healing.',
+        live = function(c)
+            if str(c.kv, 'shield') == 'none' then return 'Equip a club and shield to resume healing.' end
+            local name = str(c.kv, 'beacon_name')
+            return name ~= '' and ('The next pulse is reserved for ' .. name .. '.') or 'The shield selects an injured ally within 16 yalms.'
+        end,
+    },
+    bar = {
+        core = 'Eternal Light rises from real enemy damage to nearby allies. The gauge always shows your earned amount.',
+        scale = 'At 100 Light, ordinary healing gains 40% and spell costs fall by 25%. Benediction grants temporary full Light and all four sanctuaries.',
+        live = function(c) return ('%d earned Light. %d effective Light.'):format(num(c.kv, 'light'), first(c.kv, 'effective_light', 'light')) end,
+        nxt = function(c)
+            local hold = num(c.kv, 'hold')
+            if hold > 0 then return 'Natural Light starts fading in ' .. secs(hold) .. ' without fresh damage.' end
+        end,
+    },
+}
+
+E.oathbreaker = {
+    pips = {
+        core = 'An enemy you are fighting can trigger Indictment by hurting you or a nearby ally. A stronger charge survives a weaker hit.',
+        scale = 'The next damaging sword action against that enemy spends the charge. Reckoning doubles its bonus. Vengeance scales it with TP.',
+        live = function(c)
+            local amount = num(c.kv, 'indict')
+            return amount > 0 and ('A %d%% Indictment is armed.'):format(amount) or 'No stored retaliation.'
+        end,
+    },
+    bar = {
+        core = 'Indictment lasts 30 seconds on this foe. A fresh hit renews the delay. Switching targets loses the charge.',
+        scale = 'Normal hits charge 100%, criticals 150%, damaging spells 175% and TP moves 200%. One action can supply only one charge.',
+        live = function(c) return ('Last sword action dealt %d steel and %d Light damage.'):format(num(c.kv, 'steel'), num(c.kv, 'holy')) end,
+    },
+}
 
 local WAR_STANCE_NAMES = {
     [0] = 'No Stance',
@@ -309,37 +495,6 @@ E.sensei = {
     },
 }
 
-E.blackbelt = {
-    pips = {
-        core  = 'Build: rotate Focus (+10% Crit, +15% Crit DMG), Footwork (+Kick Rate/DMG, +10% Attack), Boost (+100 TP, +15% next WSD) and Dodge (+10% Ability Haste). Spend: chain Hand-to-Hand weaponskills that refund +75 TP each.',
-        scale = 'Pure hand-to-hand damage: scales with H2H skill, STR/DEX, Kick Attacks and Multi-Attack. Restricted strictly to H2H or bare fists.',
-        live  = function(c)
-            local st = math.floor(num(c.kv, 'stances'))
-            return ('%d/4 martial forms active. Every Hand-to-Hand weaponskill refunds +75 TP on hit.'):format(st)
-        end,
-        nxt   = function(c)
-            if num(c.kv, 'focus_rem') <= 0 then return 'Activate Focus for +10% Crit Rate, +15% Crit Damage and +25 Accuracy.' end
-            if num(c.kv, 'footwork_rem') <= 0 then return 'Activate Footwork for +10% Attack and harder Kick Attacks.' end
-            return 'Tap Boost before every weaponskill for +100 TP and +15% weaponskill damage.'
-        end,
-    },
-    bar = {
-        core  = 'Hundred Fists and Footwork drive rapid multi-hit combos that feed constant weaponskills.',
-        scale = 'Hundred Fists also grants +25% Attack, +15% Crit Rate, +20% Double Attack and +20 Store TP on Black Belt.',
-        live  = function(c)
-            local hf = num(c.kv, 'hf_rem')
-            if hf > 0 then return ('Hundred Fists overdrive active for %s!'):format(secs(hf)) end
-            local fw = num(c.kv, 'footwork_rem')
-            if fw > 0 then return ('Footwork active for %s (+15 Kick DMG, +10%% Kick Rate, +10%% Attack).'):format(secs(fw)) end
-            local fc = math.max(num(c.kv, 'focus_rem'), num(c.kv, 'boost_rem'), num(c.kv, 'dodge_rem'))
-            if fc > 0 then return ('Martial buff window active for %s.'):format(secs(fc)) end
-            return 'No active form timer.'
-        end,
-        nxt   = function()
-            return 'Weave Boost and Chi Blast (+100 TP, -15% enemy DEF) between weaponskills.'
-        end,
-    },
-}
 
 E.chiweaver = {
     pips = {
@@ -533,38 +688,6 @@ E.aegistemplar = {
 }
 E.defender = E.aegistemplar
 
-E.templar = {
-    pips = {
-        core  = 'Build: Perpetual Majesty is always active at Lv10+, making every single-target Cure splash to the party within 15y at 100% power. Spend: melee hits and Club weaponskills pulse Beacon of Light heals to the lowest-HP ally and restore 5% Max MP.',
-        scale = 'Overhealing with Cure wraps allies in Light\'s Grace (heal-over-time). Wearing a Shield grants 100% Spell Interruption Rate Down.',
-        live  = function(c)
-            local sh = num(c.kv, 'shield') > 0
-            local aeg = num(c.kv, 'aegis_rem')
-            return ('Perpetual Majesty active (%s).%s'):format(
-                sh and 'Shield equipped: 100% SIRD' or 'Equip a Shield for 100% SIRD',
-                aeg > 0 and ' Crusader\'s Aegis is doubling your Beacon pulses!' or '')
-        end,
-        nxt   = function(c)
-            if num(c.kv, 'shield') <= 0 then return 'Equip a Club and Shield for 100% SIRD and Holy Radiance.' end
-            return 'Cast single-target Cures for party-wide splash + Light\'s Grace HoTs, and stay in melee for Beacon pulses.'
-        end,
-    },
-    bar = {
-        core  = 'Crusader\'s Aegis (25s CD) grants the party -15% damage taken, Knockback Immunity and doubles your Beacon of Light healing pulses for 10s.',
-        scale = 'Beacon heals 8/11/14/18% of your Max HP (doubled to 16/22/28/36% during Crusader\'s Aegis).',
-        live  = function(c)
-            local a = num(c.kv, 'aegis_rem')
-            if a > 0 then return ('Crusader\'s Aegis active for %s (-15%% party DT, Knockback Immune, 2x Beacon heals).'):format(secs(a)) end
-            local g = num(c.kv, 'grace_rem')
-            if g > 0 then return ('Light\'s Grace heal-over-time active for %s.'):format(secs(g)) end
-            return 'Crusader\'s Aegis is ready when its cooldown allows.'
-        end,
-        nxt   = function(c)
-            if num(c.kv, 'aegis_rem') > 0 then return 'Swing and use Club weaponskills now while Beacon healing is doubled.' end
-            return 'Use Holy Radiance (20s CD) or Crusader\'s Aegis (25s CD) when the party takes pressure.'
-        end,
-    },
-}
 
 E.dreadnought = {
     pips = {
