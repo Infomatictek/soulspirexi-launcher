@@ -87,7 +87,8 @@ def main():
         if path.read_bytes() != file.read_bytes():
             raise SystemExit(f'Unexpected HUD file: {path}')
     for file in [*('soulhud/' + f.name for f in hud), 'data/visibility.tsv', 'data/soul_actions.tsv',
-                 'data/soul_guides.lua', 'cache/manifest.json', 'cache/abilities.json', 'cache/souls.json']:
+                 'data/soul_guides.lua', 'data/soul-identities.json', 'data/soul-weapon-config.json',
+                 'data/soul-companions.json', 'cache/manifest.json', 'cache/abilities.json', 'cache/souls.json']:
         path = out / CORE / file
         hashes[path.relative_to(out).as_posix()] = hashlib.sha256(path.read_bytes()).hexdigest()
     inventory = out / 'private-overlay.json'
