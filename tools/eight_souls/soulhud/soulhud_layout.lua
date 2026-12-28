@@ -1146,10 +1146,39 @@ BESPOKE.arcanearcher = function(kv)
     local marked = elements[num(kv, 'mark_element')]
     local mark = num(kv, 'mark_rem')
     local cooldown = num(kv, 'arrow_cd')
-    local bar = mark > 0 and timerBar('mark', (marked or 'Elemental') .. ' Mark', mark, 'Expired', 14)
+    -- A scroll swap changes the next arrow, not the payoff on a live mark.
+    local echo = str(kv, 'echo')
+    local markLabel = (marked or 'Elemental') .. (echo ~= '' and ' / ' .. echo or ' Mark')
+    local bar = mark > 0 and timerBar('mark', markLabel, mark, 'Expired', 14)
         or timerBar('arrow', 'Attunement Arrow', cooldown, 'Ready', 16)
     local label = selected:upper() .. (cooldown > 0 and ('  ARROW %ds'):format(math.ceil(cooldown)) or '  ARROW READY')
-    return { pips = pips('Attunement', mark > 0 and 1 or 0, 1, 'azure', mark > 0, label), bar = bar }
+    local page, focus = str(kv, 'page'), str(kv, 'focus')
+    local sight
+    if page ~= '' then
+        local charged = focus == 'Seal' and num(kv, 'seal') == 1
+        local detail = 'Each damaging arrow carries this scroll. Equip a focus in Sub to add openings and echoes.'
+        if focus == 'Seal' then
+            focus = charged and 'Seal ready' or 'Seal empty'
+            detail = charged and 'Use a physical Archery skill on the foe that charged the Seal.'
+                or 'Land a bow shot to charge the Seal against that foe.'
+        elseif focus == 'Lens' then
+            detail = 'Shots deal more elemental damage. The mark grants half its damage bonus.'
+        elseif focus == 'Fork' then
+            detail = 'Shots deal extra elemental damage. The mark keeps its full damage bonus.'
+        end
+        local proc = str(kv, 'proc')
+        local text = page .. ' scroll' .. (focus ~= '' and '  /  ' .. focus or '')
+        if proc ~= '' then
+            detail = text .. '. ' .. detail
+            text = page .. '  /  ' .. proc
+        end
+        sight = { {
+            text = text,
+            tone = charged and 'active' or nil,
+            detail = detail,
+        } }
+    end
+    return { pips = pips('Attunement', mark > 0 and 1 or 0, 1, 'azure', mark > 0, label), bar = bar, sight = sight }
 end
 
 BESPOKE.huntsman = function(kv)
