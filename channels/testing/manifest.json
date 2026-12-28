@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.104",
+  "manifestVersion": "2.2.3-testing.105",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
     "version": "main-soul-levels",
@@ -9,7 +9,7 @@
     "commit": "7550afc875da317ad9987a46cfa160b457380a17",
     "dockerImage": "soulspirexi/server:main",
     "crystalJobsHooks": 27,
-    "notes": "Close the game and run Sync / Repair on Testing. In Status, choose Soul Levels below Job Levels. Use Left, Right or Confirm to browse all 66 Souls. A gold star marks each equipped Soul. Two dashes mean the job has not reached level 10."
+    "notes": "Fixes the cursor getting stuck on Soul Levels. Close the game and run Sync / Repair on Testing. Open Status, move down from Job Levels to Soul Levels and press Confirm. Use Left or Right to browse all 66 Souls."
   },
   "serverName": "SoulspireXI",
   "tagline": "Faerie Companions (Eos & Titania) • Job Specs • 4-Tier Weaponskill Talent Trees",
@@ -13539,8 +13539,8 @@
     "packageCount": 6
   },
   "candidateId": "default-27hook",
-  "version": "2.2.3-testing.104",
-  "notes": "Close the game and run Sync / Repair on Testing. In Status, choose Soul Levels below Job Levels. Use Left, Right or Confirm to browse all 66 Souls. A gold star marks each equipped Soul. Two dashes mean the job has not reached level 10.",
+  "version": "2.2.3-testing.105",
+  "notes": "Fixes the cursor getting stuck on Soul Levels. Close the game and run Sync / Repair on Testing. Open Status, move down from Job Levels to Soul Levels and press Confirm. Use Left or Right to browse all 66 Souls.",
   "modernClient": {
     "engine": "vanacore",
     "version": "0.9.57-soulspire",
@@ -13551,44 +13551,44 @@
     "baseline": {
       "profile": "baseline",
       "version": "0.9.57",
-      "tag": "v0.9.57-soulspire-native.57",
-      "commitSha": "14187e766c8777d7968bcf020986e900cb977a7b",
+      "tag": "v0.9.57-soulspire-native.58",
+      "commitSha": "50df908de63f38031a300f6b2711a71fa97fa4d4",
       "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.57/soulspirexi-client-experimental-0.9.57-14187e766c-win32.zip",
-      "packageSha256": "3efc5d8603ea5e262cb5c90cbef01f1c7288d8c686d5581e5dca1e06130b3d5e",
-      "packageSize": 96577345,
+      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.58/soulspirexi-client-experimental-0.9.57-50df908de6-win32.zip",
+      "packageSha256": "66da57ef4e953b8da1d94d712ff8f3d2222691e673ec0910003afa98ce63fe02",
+      "packageSize": 96576728,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Close the game and run Sync / Repair on Testing. In Status, choose Soul Levels below Job Levels. Use Left, Right or Confirm to browse all 66 Souls. A gold star marks each equipped Soul. Two dashes mean the job has not reached level 10."
+      "notes": "Fixes the cursor getting stuck on Soul Levels. Close the game and run Sync / Repair on Testing. Open Status, move down from Job Levels to Soul Levels and press Confirm. Use Left or Right to browse all 66 Souls."
     },
     "compat": {
       "profile": "compat",
       "version": "0.9.57",
-      "tag": "v0.9.57-soulspire-native.57",
-      "commitSha": "14187e766c8777d7968bcf020986e900cb977a7b",
+      "tag": "v0.9.57-soulspire-native.58",
+      "commitSha": "50df908de63f38031a300f6b2711a71fa97fa4d4",
       "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.57/soulspirexi-client-experimental-0.9.57-14187e766c-win32.zip",
-      "packageSha256": "3efc5d8603ea5e262cb5c90cbef01f1c7288d8c686d5581e5dca1e06130b3d5e",
-      "packageSize": 96577345,
+      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.58/soulspirexi-client-experimental-0.9.57-50df908de6-win32.zip",
+      "packageSha256": "66da57ef4e953b8da1d94d712ff8f3d2222691e673ec0910003afa98ce63fe02",
+      "packageSize": 96576728,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Close the game and run Sync / Repair on Testing. In Status, choose Soul Levels below Job Levels. Use Left, Right or Confirm to browse all 66 Souls. A gold star marks each equipped Soul. Two dashes mean the job has not reached level 10."
+      "notes": "Fixes the cursor getting stuck on Soul Levels. Close the game and run Sync / Repair on Testing. Open Status, move down from Job Levels to Soul Levels and press Confirm. Use Left or Right to browse all 66 Souls."
     },
     "native": {
       "profile": "native",
       "version": "0.9.57",
-      "tag": "v0.9.57-soulspire-native.57",
-      "commitSha": "14187e766c8777d7968bcf020986e900cb977a7b",
+      "tag": "v0.9.57-soulspire-native.58",
+      "commitSha": "50df908de63f38031a300f6b2711a71fa97fa4d4",
       "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.57/soulspirexi-client-experimental-0.9.57-14187e766c-win32.zip",
-      "packageSha256": "3efc5d8603ea5e262cb5c90cbef01f1c7288d8c686d5581e5dca1e06130b3d5e",
-      "packageSize": 96577345,
+      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.58/soulspirexi-client-experimental-0.9.57-50df908de6-win32.zip",
+      "packageSha256": "66da57ef4e953b8da1d94d712ff8f3d2222691e673ec0910003afa98ce63fe02",
+      "packageSize": 96576728,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Close the game and run Sync / Repair on Testing. In Status, choose Soul Levels below Job Levels. Use Left, Right or Confirm to browse all 66 Souls. A gold star marks each equipped Soul. Two dashes mean the job has not reached level 10.",
+      "notes": "Fixes the cursor getting stuck on Soul Levels. Close the game and run Sync / Repair on Testing. Open Status, move down from Job Levels to Soul Levels and press Confirm. Use Left or Right to browse all 66 Souls.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.104"
+    "manifestVersion": "2.2.3-testing.105"
   },
   "retailCompatibility": [
     {
@@ -13596,7 +13596,7 @@
       "region": "US",
       "version": "30261204_0",
       "adapter": "dec26",
-      "packageSha256": "3efc5d8603ea5e262cb5c90cbef01f1c7288d8c686d5581e5dca1e06130b3d5e",
+      "packageSha256": "66da57ef4e953b8da1d94d712ff8f3d2222691e673ec0910003afa98ce63fe02",
       "registryHash": "6b17bae45c34b02d",
       "identityHash": "6b17bae45c34b02d",
       "sha256": "B450DD1FE70208AF15B3FFB4E39B1F30F5FCCEB44229647CC4A3EE45A9A9758C",
@@ -13657,7 +13657,7 @@
       "region": "EU",
       "version": "30261204_0",
       "adapter": "dec26",
-      "packageSha256": "3efc5d8603ea5e262cb5c90cbef01f1c7288d8c686d5581e5dca1e06130b3d5e",
+      "packageSha256": "66da57ef4e953b8da1d94d712ff8f3d2222691e673ec0910003afa98ce63fe02",
       "registryHash": "6b17bae45c34b02d",
       "identityHash": "6b17bae45c34b02d",
       "sha256": "B450DD1FE70208AF15B3FFB4E39B1F30F5FCCEB44229647CC4A3EE45A9A9758C",
@@ -13718,7 +13718,7 @@
       "region": "JP",
       "version": "30261204_0",
       "adapter": "dec26",
-      "packageSha256": "3efc5d8603ea5e262cb5c90cbef01f1c7288d8c686d5581e5dca1e06130b3d5e",
+      "packageSha256": "66da57ef4e953b8da1d94d712ff8f3d2222691e673ec0910003afa98ce63fe02",
       "registryHash": "6b17bae45c34b02d",
       "identityHash": "6b17bae45c34b02d",
       "sha256": "B450DD1FE70208AF15B3FFB4E39B1F30F5FCCEB44229647CC4A3EE45A9A9758C",
