@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.103",
+  "manifestVersion": "2.2.3-testing.104",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
-    "version": "main-spellfletcher-support-scrolls-0149",
+    "version": "main-soul-levels",
     "branch": "main",
-    "commit": "2cf7a9e7aa8729dccb13bc0b928913b8a76844c0",
+    "commit": "d000ac2dededcdf97bc26cab13a48f8bf572afbc",
     "dockerImage": "soulspirexi/server:main",
     "crystalJobsHooks": 27,
-    "notes": "Close the game and run Sync / Repair on Testing. At level 10, equip a bow in Main, arrows in Ammo and a scroll in Ranged. Every landed arrow carries its spell. Add a focus for Attunement Arrow and echoes. Authorized testers can pick up missing scrolls at a city Starter Weapons Moogle."
+    "notes": "Close the game and run Sync / Repair on Testing. In Status, choose Soul Levels below Job Levels. Use Left, Right or Confirm to browse all 66 Souls. A gold star marks each equipped Soul. Two dashes mean the job has not reached level 10."
   },
   "serverName": "SoulspireXI",
   "tagline": "Faerie Companions (Eos & Titania) • Job Specs • 4-Tier Weaponskill Talent Trees",
@@ -13539,8 +13539,8 @@
     "packageCount": 6
   },
   "candidateId": "default-27hook",
-  "version": "2.2.3-testing.103",
-  "notes": "Close the game and run Sync / Repair on Testing. At level 10, equip a bow in Main, arrows in Ammo and a scroll in Ranged. Every landed arrow carries its spell. Add a focus for Attunement Arrow and echoes. Authorized testers can pick up missing scrolls at a city Starter Weapons Moogle.",
+  "version": "2.2.3-testing.104",
+  "notes": "Close the game and run Sync / Repair on Testing. In Status, choose Soul Levels below Job Levels. Use Left, Right or Confirm to browse all 66 Souls. A gold star marks each equipped Soul. Two dashes mean the job has not reached level 10.",
   "modernClient": {
     "engine": "vanacore",
     "version": "0.9.57-soulspire",
@@ -13551,44 +13551,44 @@
     "baseline": {
       "profile": "baseline",
       "version": "0.9.57",
-      "tag": "v0.9.57-soulspire-native.56",
-      "commitSha": "d9ee182dd9b6aeadc7b64bd039feb3d13621d0c0",
+      "tag": "v0.9.57-soulspire-native.57",
+      "commitSha": "14187e766c8777d7968bcf020986e900cb977a7b",
       "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.56/soulspirexi-client-experimental-0.9.57-d9ee182dd9-win32.zip",
-      "packageSha256": "a5c9f89e69d20bd1566d805c5fb66501272bc1854408302fc48486f2078478ba",
-      "packageSize": 96579807,
+      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.57/soulspirexi-client-experimental-0.9.57-14187e766c-win32.zip",
+      "packageSha256": "3efc5d8603ea5e262cb5c90cbef01f1c7288d8c686d5581e5dca1e06130b3d5e",
+      "packageSize": 96577345,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Close the game and run Sync / Repair on Testing. At level 10, equip a bow in Main, arrows in Ammo and a scroll in Ranged. Every landed arrow carries its spell. Add a focus for Attunement Arrow and echoes. Authorized testers can pick up missing scrolls at a city Starter Weapons Moogle."
+      "notes": "Close the game and run Sync / Repair on Testing. In Status, choose Soul Levels below Job Levels. Use Left, Right or Confirm to browse all 66 Souls. A gold star marks each equipped Soul. Two dashes mean the job has not reached level 10."
     },
     "compat": {
       "profile": "compat",
       "version": "0.9.57",
-      "tag": "v0.9.57-soulspire-native.56",
-      "commitSha": "d9ee182dd9b6aeadc7b64bd039feb3d13621d0c0",
+      "tag": "v0.9.57-soulspire-native.57",
+      "commitSha": "14187e766c8777d7968bcf020986e900cb977a7b",
       "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.56/soulspirexi-client-experimental-0.9.57-d9ee182dd9-win32.zip",
-      "packageSha256": "a5c9f89e69d20bd1566d805c5fb66501272bc1854408302fc48486f2078478ba",
-      "packageSize": 96579807,
+      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.57/soulspirexi-client-experimental-0.9.57-14187e766c-win32.zip",
+      "packageSha256": "3efc5d8603ea5e262cb5c90cbef01f1c7288d8c686d5581e5dca1e06130b3d5e",
+      "packageSize": 96577345,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Close the game and run Sync / Repair on Testing. At level 10, equip a bow in Main, arrows in Ammo and a scroll in Ranged. Every landed arrow carries its spell. Add a focus for Attunement Arrow and echoes. Authorized testers can pick up missing scrolls at a city Starter Weapons Moogle."
+      "notes": "Close the game and run Sync / Repair on Testing. In Status, choose Soul Levels below Job Levels. Use Left, Right or Confirm to browse all 66 Souls. A gold star marks each equipped Soul. Two dashes mean the job has not reached level 10."
     },
     "native": {
       "profile": "native",
       "version": "0.9.57",
-      "tag": "v0.9.57-soulspire-native.56",
-      "commitSha": "d9ee182dd9b6aeadc7b64bd039feb3d13621d0c0",
+      "tag": "v0.9.57-soulspire-native.57",
+      "commitSha": "14187e766c8777d7968bcf020986e900cb977a7b",
       "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.56/soulspirexi-client-experimental-0.9.57-d9ee182dd9-win32.zip",
-      "packageSha256": "a5c9f89e69d20bd1566d805c5fb66501272bc1854408302fc48486f2078478ba",
-      "packageSize": 96579807,
+      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.57/soulspirexi-client-experimental-0.9.57-14187e766c-win32.zip",
+      "packageSha256": "3efc5d8603ea5e262cb5c90cbef01f1c7288d8c686d5581e5dca1e06130b3d5e",
+      "packageSize": 96577345,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Close the game and run Sync / Repair on Testing. At level 10, equip a bow in Main, arrows in Ammo and a scroll in Ranged. Every landed arrow carries its spell. Add a focus for Attunement Arrow and echoes. Authorized testers can pick up missing scrolls at a city Starter Weapons Moogle.",
+      "notes": "Close the game and run Sync / Repair on Testing. In Status, choose Soul Levels below Job Levels. Use Left, Right or Confirm to browse all 66 Souls. A gold star marks each equipped Soul. Two dashes mean the job has not reached level 10.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.103"
+    "manifestVersion": "2.2.3-testing.104"
   },
   "retailCompatibility": [
     {
@@ -13596,7 +13596,7 @@
       "region": "US",
       "version": "30261204_0",
       "adapter": "dec26",
-      "packageSha256": "a5c9f89e69d20bd1566d805c5fb66501272bc1854408302fc48486f2078478ba",
+      "packageSha256": "3efc5d8603ea5e262cb5c90cbef01f1c7288d8c686d5581e5dca1e06130b3d5e",
       "registryHash": "6b17bae45c34b02d",
       "identityHash": "6b17bae45c34b02d",
       "sha256": "B450DD1FE70208AF15B3FFB4E39B1F30F5FCCEB44229647CC4A3EE45A9A9758C",
@@ -13657,7 +13657,7 @@
       "region": "EU",
       "version": "30261204_0",
       "adapter": "dec26",
-      "packageSha256": "a5c9f89e69d20bd1566d805c5fb66501272bc1854408302fc48486f2078478ba",
+      "packageSha256": "3efc5d8603ea5e262cb5c90cbef01f1c7288d8c686d5581e5dca1e06130b3d5e",
       "registryHash": "6b17bae45c34b02d",
       "identityHash": "6b17bae45c34b02d",
       "sha256": "B450DD1FE70208AF15B3FFB4E39B1F30F5FCCEB44229647CC4A3EE45A9A9758C",
@@ -13718,7 +13718,7 @@
       "region": "JP",
       "version": "30261204_0",
       "adapter": "dec26",
-      "packageSha256": "a5c9f89e69d20bd1566d805c5fb66501272bc1854408302fc48486f2078478ba",
+      "packageSha256": "3efc5d8603ea5e262cb5c90cbef01f1c7288d8c686d5581e5dca1e06130b3d5e",
       "registryHash": "6b17bae45c34b02d",
       "identityHash": "6b17bae45c34b02d",
       "sha256": "B450DD1FE70208AF15B3FFB4E39B1F30F5FCCEB44229647CC4A3EE45A9A9758C",
