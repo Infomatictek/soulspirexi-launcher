@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.104",
+  "manifestVersion": "2.2.3-testing.103",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
-    "version": "main-soul-levels",
+    "version": "main-spellfletcher-support-scrolls-0149",
     "branch": "main",
-    "commit": "d77610ed030fb4894264c2d24dcc693454e08686",
+    "commit": "2cf7a9e7aa8729dccb13bc0b928913b8a76844c0",
     "dockerImage": "soulspirexi/server:main",
     "crystalJobsHooks": 27,
-    "notes": "Open Status and choose Soul Levels beside Job Levels to see all 66 saved levels. Use the arrow shown on the button or click it. Gold marks equipped Souls."
+    "notes": "Close the game and run Sync / Repair on Testing. At level 10, equip a bow in Main, arrows in Ammo and a scroll in Ranged. Every landed arrow carries its spell. Add a focus for Attunement Arrow and echoes. Authorized testers can pick up missing scrolls at a city Starter Weapons Moogle."
   },
   "serverName": "SoulspireXI",
   "tagline": "Faerie Companions (Eos & Titania) • Job Specs • 4-Tier Weaponskill Talent Trees",
@@ -10091,8 +10091,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulspire_core.lua",
       "targetPath": "vanacore/soulspire_core/soulspire_core.lua",
-      "sha256": "e0386f91027ebb9c2db5e1c71b33877dfcd0b27eb5f0bd2bdf126e228627327a",
-      "size": 49909
+      "sha256": "a3db0bbfb94549e82be61a21f8da1891a521dfd525a221649191a8926dde68b2",
+      "size": 49201
     },
     {
       "category": "addon",
@@ -11108,13 +11108,6 @@
       "targetPath": "vanacore/soulspire_core/core/spell_names.lua",
       "sha256": "b741e779dc47f01aa13721be73599a4bd0c600e1f27be630c9c125d491cc29bc",
       "size": 8929
-    },
-    {
-      "category": "addon",
-      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/soul_levels.lua",
-      "targetPath": "vanacore/soulspire_core/core/soul_levels.lua",
-      "sha256": "cc737b75c1adde05987eefdd421c2545692441cda8bef477213374ff416ae0a8",
-      "size": 7924
     },
     {
       "category": "addon",
@@ -13546,8 +13539,8 @@
     "packageCount": 6
   },
   "candidateId": "default-27hook",
-  "version": "2.2.3-testing.104",
-  "notes": "Open Status and choose Soul Levels beside Job Levels to see all 66 saved levels. Use the arrow shown on the button or click it. Gold marks equipped Souls.",
+  "version": "2.2.3-testing.103",
+  "notes": "Close the game and run Sync / Repair on Testing. At level 10, equip a bow in Main, arrows in Ammo and a scroll in Ranged. Every landed arrow carries its spell. Add a focus for Attunement Arrow and echoes. Authorized testers can pick up missing scrolls at a city Starter Weapons Moogle.",
   "modernClient": {
     "engine": "vanacore",
     "version": "0.9.57-soulspire",
@@ -13566,7 +13559,7 @@
       "packageSize": 96579807,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Open Status and choose Soul Levels beside Job Levels to see all 66 saved levels. Use the arrow shown on the button or click it. Gold marks equipped Souls."
+      "notes": "Close the game and run Sync / Repair on Testing. At level 10, equip a bow in Main, arrows in Ammo and a scroll in Ranged. Every landed arrow carries its spell. Add a focus for Attunement Arrow and echoes. Authorized testers can pick up missing scrolls at a city Starter Weapons Moogle."
     },
     "compat": {
       "profile": "compat",
@@ -13579,7 +13572,7 @@
       "packageSize": 96579807,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Open Status and choose Soul Levels beside Job Levels to see all 66 saved levels. Use the arrow shown on the button or click it. Gold marks equipped Souls."
+      "notes": "Close the game and run Sync / Repair on Testing. At level 10, equip a bow in Main, arrows in Ammo and a scroll in Ranged. Every landed arrow carries its spell. Add a focus for Attunement Arrow and echoes. Authorized testers can pick up missing scrolls at a city Starter Weapons Moogle."
     },
     "native": {
       "profile": "native",
@@ -13592,10 +13585,10 @@
       "packageSize": 96579807,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Open Status and choose Soul Levels beside Job Levels to see all 66 saved levels. Use the arrow shown on the button or click it. Gold marks equipped Souls.",
+      "notes": "Close the game and run Sync / Repair on Testing. At level 10, equip a bow in Main, arrows in Ammo and a scroll in Ranged. Every landed arrow carries its spell. Add a focus for Attunement Arrow and echoes. Authorized testers can pick up missing scrolls at a city Starter Weapons Moogle.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.104"
+    "manifestVersion": "2.2.3-testing.103"
   },
   "retailCompatibility": [
     {

@@ -50,10 +50,9 @@ class ChannelPayloadReconciliationTests(unittest.TestCase):
         errors = pkg.verify_channel_policy(REPO_ROOT)
         self.assertEqual(errors, [])
         report = pkg.diff_report(REPO_ROOT)
-        self.assertEqual(report["totalOverrides"], 250)
+        self.assertEqual(report["totalOverrides"], 249)
         self.assertEqual(report["stableFreezeShadows"], 49)
-        self.assertEqual(report["testingOnly"], 201)
-        self.assertEqual(report["byCategory"]["soul_levels"]["testing_only"], 1)
+        self.assertEqual(report["testingOnly"], 200)
         self.assertEqual(report["byCategory"]["intercessor_sin_statuses"]["testing_only"], 21)
         self.assertEqual(report["byCategory"]["intercessor_covenant_statuses"]["testing_only"], 12)
         self.assertEqual(report["byCategory"]["thornveil_status_overlay"]["testing_only"], 39)
@@ -126,8 +125,8 @@ class ChannelPayloadReconciliationTests(unittest.TestCase):
 
             t1 = pkg.assemble_channel(REPO_ROOT, "testing", tmp_path / "testing_1")
             t2 = pkg.assemble_channel(REPO_ROOT, "testing", tmp_path / "testing_2")
-            self.assertEqual(t1["fileCount"], 1642)
-            self.assertEqual(t1["overriddenCount"], 250)
+            self.assertEqual(t1["fileCount"], 1641)
+            self.assertEqual(t1["overriddenCount"], 249)
             self.assertEqual(t1["treeSha256"], t2["treeSha256"])
             self.assertNotEqual(s1["treeSha256"], t1["treeSha256"])
 
@@ -153,7 +152,6 @@ class ChannelPayloadReconciliationTests(unittest.TestCase):
             scaling_test = REPO_ROOT / "tests" / "menu_scaling.lua"
             keyboard_test = REPO_ROOT / "tests" / "menu_keyboard.lua"
             row_test = REPO_ROOT / "tests" / "menu_row_limit.lua"
-            levels_test = REPO_ROOT / "tests" / "soul_levels.lua"
             guide_test = REPO_ROOT / "tests" / "soul_guides.lua"
             if LuaRuntime is not None:
                 prev_cwd = os.getcwd()
@@ -167,7 +165,6 @@ class ChannelPayloadReconciliationTests(unittest.TestCase):
                     LuaRuntime().execute(f"dofile({str(keyboard_test)!r})")
                     LuaRuntime().execute(f"dofile({str(row_test)!r})")
                     LuaRuntime().execute(f"dofile({str(guide_test)!r})")
-                    LuaRuntime().execute(f"dofile({str(levels_test)!r})")
                     os.chdir(core_dir)
                     for test_path in tests:
                         LuaRuntime().execute(f"dofile({str(test_path.relative_to(core_dir))!r})")
@@ -177,7 +174,7 @@ class ChannelPayloadReconciliationTests(unittest.TestCase):
                 luajit_bin = shutil.which("luajit")
                 if not luajit_bin:
                     self.skipTest("luajit/lupa not installed in this environment")
-                cases = [(testing_root, allocation_test), (socket, socket_test), (vana_core, scaling_test), (vana_core, keyboard_test), (vana_core, row_test), (vana_core, guide_test), (vana_core, levels_test)] + [(core_dir, path.relative_to(core_dir)) for path in tests]
+                cases = [(testing_root, allocation_test), (socket, socket_test), (vana_core, scaling_test), (vana_core, keyboard_test), (vana_core, row_test), (vana_core, guide_test)] + [(core_dir, path.relative_to(core_dir)) for path in tests]
                 for cwd, test_path in cases:
                     proc = subprocess.run(
                         [luajit_bin, str(test_path)],
