@@ -908,7 +908,7 @@ BESPOKE.arcanearcher = function(kv)
     local sight
     if page ~= '' then
         local charged = focus == 'Seal' and num(kv, 'seal') == 1
-        local detail
+        local detail = 'Each damaging arrow carries this scroll. Equip a focus in Sub to add openings and echoes.'
         if focus == 'Seal' then
             focus = charged and 'Seal ready' or 'Seal empty'
             detail = charged and 'Use a physical Archery skill on the foe that charged the Seal.'
@@ -918,8 +918,14 @@ BESPOKE.arcanearcher = function(kv)
         elseif focus == 'Fork' then
             detail = 'Shots deal extra elemental damage. The mark keeps its full damage bonus.'
         end
+        local proc = str(kv, 'proc')
+        local text = page .. ' scroll' .. (focus ~= '' and '  /  ' .. focus or '')
+        if proc ~= '' then
+            detail = text .. '. ' .. detail
+            text = page .. '  /  ' .. proc
+        end
         sight = { {
-            text = page .. ' scroll' .. (focus ~= '' and '  /  ' .. focus or ''),
+            text = text,
             tone = charged and 'active' or nil,
             detail = detail,
         } }

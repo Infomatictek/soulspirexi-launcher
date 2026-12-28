@@ -69,7 +69,8 @@ class SpellfletcherReady(unittest.TestCase):
         abilities = json.loads((root / "cache/abilities.json").read_bytes())["entries"]
         guide = next(row for row in json.loads((root / "cache/souls.json").read_bytes())["souls"]
                      if row["id"] == "rng_support")
-        self.assertIn("!fletch", " ".join(guide["highlights"]))
+        self.assertIn("Equipment", " ".join(guide["highlights"]))
+        self.assertNotIn("!fletch", " ".join(guide["highlights"]))
         self.assertEqual(set(guide["abilityIds"]), {f"rng_support_ability_{key}" for key in actions})
         matched = [a for a in abilities if a["id"] in guide["abilityIds"]]
         self.assertEqual(len(matched), 3)
@@ -80,6 +81,8 @@ class SpellfletcherReady(unittest.TestCase):
             self.assertIn("scroll", row["description"].lower())
         reader = (root / "data/soul_guides.lua").read_text(encoding="utf-8")
         section = reader.split('key = "arcanearcher"', 1)[1].split('} },', 1)[0]
+        self.assertNotIn("!fletch", section)
+        self.assertIn("180 seconds", section)
         for page in ("Cure", "Regen", "Refresh", "Erase", "Protect", "Shell", "Stoneskin", "Haste"):
             self.assertIn(page + " / ", section)
 
@@ -109,6 +112,10 @@ class SpellfletcherReady(unittest.TestCase):
             hud = update(live .. 'page=Cure;focus=Seal;seal=1')
             assert(hud.sight[1].text == 'Cure scroll  /  Seal ready' and hud.sight[1].tone == 'active')
             assert(hud.sight[1].detail:find('physical Archery'))
+            hud = update(live .. 'page=Cure;focus=;seal=0;proc=Lune +18')
+            assert(hud.sight[1].text == 'Cure  /  Lune +18' and hud.sight[1].detail:find('focus in Sub'))
+            hud = update(live .. 'page=Cure;focus=;seal=0')
+            assert(hud.sight[1].text == 'Cure scroll')
 
             hud = update('element=2;arrow_cd=8;mark_element=6;mark_rem=4;echo=Party heal;page=Blizzard;focus=Lens;seal=0')
             assert(hud.pips.right == 'ICE  ARROW 8s' and hud.bar.label == 'Water / Party heal')

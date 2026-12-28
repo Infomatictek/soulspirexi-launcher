@@ -1295,11 +1295,11 @@
       "canonicalKey": "arcanearcher",
       "displayName": "Spellfletcher",
       "highlights": [
-        "At level 10, use !fletch for one starter. Equip bow, focus, scroll and arrows. Stand still to shoot automatically. Only bow weapon skills spend arrows.",
-        "Choose Cure, Regen, Refresh, Erase, Protect, Shell, Stoneskin or Haste for help on impact within 15 yalms. Try !fletch guide cure.",
-        "Attunement Arrow marks one foe within 20 yalms. A matching party spell or skillchain boosts damage and releases one echo. The six elemental scrolls give stronger echoes.",
+        "At level 10, equip a bow in Main and arrows in Ammo. Choose a scroll in Equipment > Ranged > Inventory. Engage and stand still to shoot.",
+        "Each damaging arrow adds elemental damage or helps one nearby ally. Cure heals the lowest HP percentage. Haste spreads standard support Haste for 180 seconds.",
+        "Equip a focus in Sub. Attunement Arrow marks a foe and delivers full support within 15 yalms. A matching party spell or skillchain boosts damage and releases an echo.",
         "Solo, follow with a shot using the same scroll for its echo. A matching elemental bow skill can still claim the reduced damage bonus.",
-        "Cycle available scrolls with Next and Previous Attunement. Swapping clears a Seal charge but keeps an existing mark and its original echo."
+        "Use Next and Previous Attunement with a focus to cycle scrolls. Swapping keeps the original mark and echo. Only bow weapon skills spend arrows."
       ],
       "icon": "arcanearcher",
       "iconPath": null,
@@ -1313,7 +1313,7 @@
       "roleCategory": "support",
       "roleLabel": "Support",
       "spellIds": [],
-      "summary": "Bind a scroll to your bow. Land Attunement Arrow to help nearby players, then answer the mark for a second effect.",
+      "summary": "Each landed arrow carries your scroll's magic. Add a focus to help the party with Attunement Arrow and release a second effect when an ally answers.",
       "traitIds": [],
       "weaponMode": "vanilla",
       "weaponModeLabel": "Standard Job Weapons"
