@@ -10,6 +10,53 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 CORE = Path('addons/vanacore/soulspire_core')
 PAYLOAD = ROOT / 'channels/testing/payload'
+CACHE = CORE / 'cache'
+RECORDS = {'souls': 'souls', 'abilities': 'entries', 'equipment': 'items',
+           'talents': 'trees', 'ui_metadata': 'modules', 'weapon_skills': 'weaponSkills'}
+
+
+def verify_cache(out, server):
+    """Check the merged cache the client will actually read, including inherited files."""
+    manifest = json.loads((out / CACHE / 'manifest.json').read_bytes())
+    sync = json.loads((server / 'registry/sync_manifest.json').read_bytes())
+    kits = json.loads((server / 'registry/eight_souls.json').read_bytes())
+    if set(manifest['packages']) != set(RECORDS) or manifest['registryHash'] != sync['registryHash']:
+        raise SystemExit('Unexpected cache package set or registry hash')
+    if not manifest['contentHash'] or manifest['contentVersion'] != (
+            f"{sync['registryVersion']}+{sync['registryHash'][:8]}.{manifest['contentHash']}"):
+        raise SystemExit('Private cache version mismatch')
+    changed = {}
+    for name, field in RECORDS.items():
+        info = manifest['packages'][name]
+        if info['file'] != name + '.json':
+            raise SystemExit(f'Invalid package name for {name}')
+        relative = CACHE / info['file']
+        staged = name in ('souls', 'abilities')
+        # Testing only distributes its delta over the launcher's base payload.
+        path = out / relative
+        if not staged and not path.exists():
+            path = PAYLOAD / relative if (PAYLOAD / relative).exists() else ROOT / relative
+        raw = path.read_bytes()
+        if len(raw) != info['size'] or hashlib.sha256(raw).hexdigest() != info['sha256']:
+            raise SystemExit(f'Cache integrity failure in {name}')
+        package = json.loads(raw)
+        if (package['packageId'] != name or package['schemaVersion'] != info['schemaVersion'] or
+                len(package[field]) != info['recordCount']):
+            raise SystemExit(f'Incorrect cache schema or record count for {name}')
+        if staged:
+            if (any(package[key] != manifest[key] for key in ('registryHash', 'contentHash', 'contentVersion')) or
+                    manifest['counts'][name] != info['recordCount']):
+                raise SystemExit(f'Mismatched cache metadata in {name}')
+            changed[name] = package[field]
+    souls = {row['id']: row for row in changed['souls']}
+    for kit in kits:
+        sid = kit['soulId']
+        owned = [e for e in changed['abilities'] if e['soulId'] == sid]
+        if len(owned) != len(kit['actions']) + len(kit['traits']):
+            raise SystemExit(f'Incomplete action cache for {sid}')
+        for kind in ('ability', 'spell', 'trait'):
+            if souls[sid][kind + 'Ids'] != [e['id'] for e in owned if e['kind'] == kind]:
+                raise SystemExit(f'Stale {kind} reference for {sid}')
 
 
 def main():
@@ -21,9 +68,13 @@ def main():
     out = args.output.resolve()
     if out.is_relative_to(ROOT) or out.is_relative_to(args.server.resolve()):
         parser.error('Use a separate private staging directory')
-    cmd = [sys.executable, '-X', 'utf8', str(args.server / 'tools/compile_eight_souls.py'),
-           '--payload', str(PAYLOAD), '--overlay', str(out)]
-    subprocess.run(cmd + (['--check'] if args.check else []), check=True)
+    check = ['--check'] if args.check else []
+    tools = args.server / 'tools'
+    subprocess.run([sys.executable, '-X', 'utf8', str(tools / 'compile_eight_souls.py'),
+                    '--payload', str(PAYLOAD), '--overlay', str(out), *check], check=True)
+    subprocess.run([sys.executable, '-X', 'utf8', str(tools / 'compile_soul_guides.py'),
+                    str(out), *check], check=True)
+    verify_cache(out, args.server)
     hud = list((HERE / 'soulhud').glob('*.lua'))
     if len(hud) != 3:
         raise SystemExit('Incomplete HUD overlay')
@@ -36,7 +87,7 @@ def main():
         if path.read_bytes() != file.read_bytes():
             raise SystemExit(f'Unexpected HUD file: {path}')
     for file in [*('soulhud/' + f.name for f in hud), 'data/visibility.tsv', 'data/soul_actions.tsv',
-                 'cache/manifest.json', 'cache/abilities.json']:
+                 'data/soul_guides.lua', 'cache/manifest.json', 'cache/abilities.json', 'cache/souls.json']:
         path = out / CORE / file
         hashes[path.relative_to(out).as_posix()] = hashlib.sha256(path.read_bytes()).hexdigest()
     inventory = out / 'private-overlay.json'
@@ -46,7 +97,7 @@ def main():
         inventory.write_text(json.dumps(report, sort_keys=True, indent=2) + '\n', encoding='utf8')
     if json.loads(inventory.read_bytes()) != report:
         raise SystemExit('Stale private inventory')
-    print('Private overlay verified. 7 files, no channel changes.')
+    print(f'Private overlay verified. {len(hashes)} files, no channel changes.')
 
 
 if __name__ == '__main__':
