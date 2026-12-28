@@ -6,7 +6,7 @@
   "serverCompatibility": {
     "version": "main-soul-levels",
     "branch": "main",
-    "commit": "d000ac2dededcdf97bc26cab13a48f8bf572afbc",
+    "commit": "7550afc875da317ad9987a46cfa160b457380a17",
     "dockerImage": "soulspirexi/server:main",
     "crystalJobsHooks": 27,
     "notes": "Close the game and run Sync / Repair on Testing. In Status, choose Soul Levels below Job Levels. Use Left, Right or Confirm to browse all 66 Souls. A gold star marks each equipped Soul. Two dashes mean the job has not reached level 10."
