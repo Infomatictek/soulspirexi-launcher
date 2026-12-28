@@ -8,42 +8,42 @@
   "baseline": {
     "profile": "baseline",
     "version": "0.9.57",
-    "tag": "v0.9.57-soulspire-native.58",
-    "commitSha": "50df908de63f38031a300f6b2711a71fa97fa4d4",
+    "tag": "v0.9.57-soulspire-native.59",
+    "commitSha": "a3272f0ed0ec6fa927bf0835ac541ccfa62adc1b",
     "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.58/soulspirexi-client-experimental-0.9.57-50df908de6-win32.zip",
-    "packageSha256": "66da57ef4e953b8da1d94d712ff8f3d2222691e673ec0910003afa98ce63fe02",
-    "packageSize": 96576728,
+    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.59/soulspirexi-client-experimental-0.9.57-a3272f0ed0-win32.zip",
+    "packageSha256": "88129177658409edce6c7e49fbc9e66be2ec4aa596649ad6654d0a9d2cddb851",
+    "packageSize": 96577816,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Fixes the cursor getting stuck on Soul Levels. Close the game and run Sync / Repair on Testing. Open Status, move down from Job Levels to Soul Levels and press Confirm. Use Left or Right to browse all 66 Souls."
+    "notes": "Close the game and run Sync / Repair on Testing. Highlight Soul Levels in Status to see the saved levels for all 66 Souls. Use Left or Right to change pages."
   },
   "compat": {
     "profile": "compat",
     "version": "0.9.57",
-    "tag": "v0.9.57-soulspire-native.58",
-    "commitSha": "50df908de63f38031a300f6b2711a71fa97fa4d4",
+    "tag": "v0.9.57-soulspire-native.59",
+    "commitSha": "a3272f0ed0ec6fa927bf0835ac541ccfa62adc1b",
     "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.58/soulspirexi-client-experimental-0.9.57-50df908de6-win32.zip",
-    "packageSha256": "66da57ef4e953b8da1d94d712ff8f3d2222691e673ec0910003afa98ce63fe02",
-    "packageSize": 96576728,
+    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.59/soulspirexi-client-experimental-0.9.57-a3272f0ed0-win32.zip",
+    "packageSha256": "88129177658409edce6c7e49fbc9e66be2ec4aa596649ad6654d0a9d2cddb851",
+    "packageSize": 96577816,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Fixes the cursor getting stuck on Soul Levels. Close the game and run Sync / Repair on Testing. Open Status, move down from Job Levels to Soul Levels and press Confirm. Use Left or Right to browse all 66 Souls."
+    "notes": "Close the game and run Sync / Repair on Testing. Highlight Soul Levels in Status to see the saved levels for all 66 Souls. Use Left or Right to change pages."
   },
   "native": {
     "profile": "native",
     "version": "0.9.57",
-    "tag": "v0.9.57-soulspire-native.58",
-    "commitSha": "50df908de63f38031a300f6b2711a71fa97fa4d4",
+    "tag": "v0.9.57-soulspire-native.59",
+    "commitSha": "a3272f0ed0ec6fa927bf0835ac541ccfa62adc1b",
     "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.58/soulspirexi-client-experimental-0.9.57-50df908de6-win32.zip",
-    "packageSha256": "66da57ef4e953b8da1d94d712ff8f3d2222691e673ec0910003afa98ce63fe02",
-    "packageSize": 96576728,
+    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.59/soulspirexi-client-experimental-0.9.57-a3272f0ed0-win32.zip",
+    "packageSha256": "88129177658409edce6c7e49fbc9e66be2ec4aa596649ad6654d0a9d2cddb851",
+    "packageSize": 96577816,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Fixes the cursor getting stuck on Soul Levels. Close the game and run Sync / Repair on Testing. Open Status, move down from Job Levels to Soul Levels and press Confirm. Use Left or Right to browse all 66 Souls.",
+    "notes": "Close the game and run Sync / Repair on Testing. Highlight Soul Levels in Status to see the saved levels for all 66 Souls. Use Left or Right to change pages.",
     "independentFlintlockModels": true
   },
-  "manifestVersion": "2.2.3-testing.105"
+  "manifestVersion": "2.2.3-testing.106"
 }
