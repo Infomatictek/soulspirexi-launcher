@@ -243,8 +243,8 @@ local sinFmt = {
 }
 local covenants = {'Might','Protection','Wisdom','Life'}
 
-local function sinPenalty(id, relief)
-    local loss = math.ceil(sinBase[id] * (100 - relief) / 100)
+local function sinPenalty(id, relief, stacks)
+    local loss = math.ceil(sinBase[id] * (100 - relief) / 100) * (stacks or 1)
     return sinFmt[id]:format(loss)
 end
 
@@ -275,15 +275,16 @@ BESPOKE.valkyrie = function(kv)
         local oldestId = queueIds[1]
         local qLines = {}
         for i, id in ipairs(queueIds) do
-            qLines[#qLines+1] = ('%d. %s (%s)%s'):format(i, sins[id], sinPenalty(id, relief), i == 1 and '  [next]' or '')
+            qLines[#qLines+1] = ('%d. %s (%s)%s'):format(i, sins[id], sinPenalty(id, relief, 1), i == 1 and '  [next]' or '')
         end
         if relief > 0 then qLines[#qLines+1] = ('Burden Bearer relief: -%d%% penalty'):format(relief) end
         line(('Sin Debuffs (%d/%d)  Next: %s'):format(count, limit, sins[oldestId]), 'warn', table.concat(qLines, '\n'))
         for _, id in ipairs(order) do
-            local pen = sinPenalty(id, relief)
-            local stack = counts[id] > 1 and (' x' .. counts[id]) or ''
-            local det = { sins[id] .. stack .. ': ' .. pen }
-            if counts[id] > 1 then det[#det+1] = 'Duplicates share one burden until all copies are released.' end
+            local n = counts[id]
+            local pen = sinPenalty(id, relief, n)
+            local stack = n > 1 and (' x' .. n) or ''
+            local det = { sins[id] .. stack .. ': ' .. pen .. (n > 1 and (' (' .. sinPenalty(id, relief, 1) .. ' per stack)') or '') }
+            if n > 1 then det[#det+1] = 'Each stack adds its burden penalty until released.' end
             if id == oldestId then det[#det+1] = 'Oldest Sin: released next by Purification, Expiation or Spear of Atonement.' end
             line((id == oldestId and '> ' or '  ') .. sins[id] .. stack .. '   ' .. pen, 'warn', table.concat(det, '\n'))
         end

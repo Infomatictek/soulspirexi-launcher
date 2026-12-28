@@ -2957,6 +2957,114 @@
       "isDebuff": true,
       "isShared": false,
       "soulKey": "valkyrie"
+    },
+    {
+      "effectId": 926,
+      "iconId": 681,
+      "key": "INTERCESSOR_COVENANT_MIGHT",
+      "aliases": [],
+      "name": "intercessor_covenant_might",
+      "displayName": "Covenant of Might",
+      "tooltip": "Lending or receiving Attack through Covenant of Might.",
+      "flags": [
+        "DEATH",
+        "ON_ZONE",
+        "ON_JOBCHANGE",
+        "NO_CANCEL"
+      ],
+      "flagMask": 12583200,
+      "type": 0,
+      "minDuration": 0,
+      "visualTheme": {
+        "role": "offense",
+        "border": "#d97706",
+        "accent": "#fbbf24",
+        "motif": "covenant_might"
+      },
+      "isDebuff": false,
+      "isShared": false,
+      "soulKey": "valkyrie"
+    },
+    {
+      "effectId": 927,
+      "iconId": 682,
+      "key": "INTERCESSOR_COVENANT_PROTECTION",
+      "aliases": [],
+      "name": "intercessor_covenant_protection",
+      "displayName": "Guard Covenant",
+      "tooltip": "Lending or receiving Defense through Guard Covenant.",
+      "flags": [
+        "DEATH",
+        "ON_ZONE",
+        "ON_JOBCHANGE",
+        "NO_CANCEL"
+      ],
+      "flagMask": 12583200,
+      "type": 0,
+      "minDuration": 0,
+      "visualTheme": {
+        "role": "tank",
+        "border": "#0284c7",
+        "accent": "#38bdf8",
+        "motif": "covenant_guard"
+      },
+      "isDebuff": false,
+      "isShared": false,
+      "soulKey": "valkyrie"
+    },
+    {
+      "effectId": 928,
+      "iconId": 683,
+      "key": "INTERCESSOR_COVENANT_WISDOM",
+      "aliases": [],
+      "name": "intercessor_covenant_wisdom",
+      "displayName": "Covenant of Wisdom",
+      "tooltip": "Lending or receiving Magic Attack through Covenant of Wisdom.",
+      "flags": [
+        "DEATH",
+        "ON_ZONE",
+        "ON_JOBCHANGE",
+        "NO_CANCEL"
+      ],
+      "flagMask": 12583200,
+      "type": 0,
+      "minDuration": 0,
+      "visualTheme": {
+        "role": "support",
+        "border": "#7c3aed",
+        "accent": "#c084fc",
+        "motif": "covenant_wisdom"
+      },
+      "isDebuff": false,
+      "isShared": false,
+      "soulKey": "valkyrie"
+    },
+    {
+      "effectId": 929,
+      "iconId": 684,
+      "key": "INTERCESSOR_COVENANT_LIFE",
+      "aliases": [],
+      "name": "intercessor_covenant_life",
+      "displayName": "Covenant of Life",
+      "tooltip": "Channeling HP every 3 seconds to share MP with nearby allies.",
+      "flags": [
+        "DEATH",
+        "ON_ZONE",
+        "ON_JOBCHANGE",
+        "NO_CANCEL"
+      ],
+      "flagMask": 12583200,
+      "type": 0,
+      "minDuration": 0,
+      "visualTheme": {
+        "role": "healer",
+        "border": "#059669",
+        "accent": "#34d399",
+        "motif": "covenant_life"
+      },
+      "isDebuff": false,
+      "isShared": false,
+      "soulKey": "valkyrie"
     }
   ]
 }

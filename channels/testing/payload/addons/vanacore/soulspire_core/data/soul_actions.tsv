@@ -418,11 +418,11 @@ valkyrie	spell	112	Flagellation	Lash one enemy. On a hit, deliberately take Wrat
 valkyrie	spell	25	Weight of Sin	Strike one enemy using the Sins carried.
 valkyrie	spell	21	Heaven's Judgment	Deliver a powerful single-target Light strike.
 valkyrie	spell	30	Sevenfold Judgment	Consume all Sins for a decisive Light strike.
-valkyrie	weaponskill	112	Heaven's Pierce	Physical. Reduce the target's defense.
-valkyrie	weaponskill	113	Judgment Lance	Light hybrid. Reduce magic defense.
-valkyrie	weaponskill	114	Seraphic Impalement	Physical. Reduce attack.
+valkyrie	weaponskill	112	Heaven's Pierce	Physical. Reduce the target's defense. Spend one Sin if carried to strengthen and extend the debuff.
+valkyrie	weaponskill	113	Judgment Lance	Light hybrid. Reduce magic defense. Spend one Sin if carried to strengthen and extend the debuff.
+valkyrie	weaponskill	114	Seraphic Impalement	Physical. Reduce attack. Spend one Sin if carried to strengthen and extend the debuff.
 valkyrie	weaponskill	115	Spear of Atonement	Light hybrid. Spend one Sin on a damaging hit for greater power.
-valkyrie	weaponskill	116	Lance of Absolution	Light magic. Reduce magic evasion.
+valkyrie	weaponskill	116	Lance of Absolution	Light magic. Reduce magic evasion. Spend one Sin if carried to strengthen and extend the debuff.
 valkyrie	weaponskill	117	Divine Reckoning	Light hybrid. Gain power for each active Covenant.
 valkyrie	weaponskill	118	Fallen Star	Light magic. Spend all Sins on a damaging hit for greater power.
 valkyrie	weaponskill	119	Heavenfall	Light hybrid. Strengthen active Covenants for 15 seconds.
