@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "registryVersion": "2026.11.22-66-souls-approved",
-  "companionHash": "39cbc3dfa59fdf21",
+  "companionHash": "42f3aa283c0d17c7",
   "trustSpellBaseId": 896,
   "trustSpellLastSoulId": 961,
   "trustSpellMaxId": 1023,
@@ -567,7 +567,7 @@
       "iconAsset": "assets/crystals/arcanearcher.png",
       "iconId": 22,
       "iconIdV2": 1014,
-      "description": "Spellfletcher (RNG Support) - Select one of six elements and land an arrow to amplify one coordinated allied follow-up."
+      "description": "Spellfletcher (RNG Support) - Marks a foe with Attunement Arrow. Answer with a matching spell or skillchain for..."
     },
     {
       "spellId": 929,

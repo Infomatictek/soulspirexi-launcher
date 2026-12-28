@@ -4,7 +4,7 @@
   "idLockStatus": "locked",
   "minCoreSchemaVersion": 1,
   "packageId": "souls",
-  "registryHash": "c20f02f44193fdb5",
+  "registryHash": "847967997282d70c",
   "registryVersion": "2026.11.22-66-souls-approved",
   "schemaVersion": 1,
   "souls": [
@@ -1284,18 +1284,22 @@
     },
     {
       "abbreviation": "SFL",
-      "abilityIds": [],
+      "abilityIds": [
+        "rng_support_ability_569",
+        "rng_support_ability_570",
+        "rng_support_ability_571"
+      ],
       "branchId": 3,
       "calling": "tacticians",
       "callingTag": "Support",
       "canonicalKey": "arcanearcher",
       "displayName": "Spellfletcher",
       "highlights": [
-        "Engage and stand still to shoot automatically. Moving restarts the bow delay. Turning in place is safe.",
-        "Attunement Arrow works from Lv.10. A landed bow shot marks one enemy for 10/12/12/14 seconds at Lv.10/30/50/70+.",
-        "The first matching party spell or skillchain gains 12/15/18/20% damage at Lv.10/30/50/70+.",
-        "A solo Arcane Archer can claim its own mark with an elemental bow weapon skill at half the bonus.",
-        "One live mark per archer and per enemy. Misses start the recast without replacing a mark. Only bow weapon skills spend arrows."
+        "At level 10, use !fletch for one starter. Equip bow, focus, scroll and arrows. Stand still to shoot automatically. Only bow weapon skills spend arrows.",
+        "Choose Cure, Regen, Refresh, Erase, Protect, Shell, Stoneskin or Haste for help on impact within 15 yalms. Try !fletch guide cure.",
+        "Attunement Arrow marks one foe within 20 yalms. A matching party spell or skillchain boosts damage and releases one echo. The six elemental scrolls give stronger echoes.",
+        "Solo, follow with a shot using the same scroll for its echo. A matching elemental bow skill can still claim the reduced damage bonus.",
+        "Cycle available scrolls with Next and Previous Attunement. Swapping clears a Seal charge but keeps an existing mark and its original echo."
       ],
       "icon": "arcanearcher",
       "iconPath": null,
@@ -1309,7 +1313,7 @@
       "roleCategory": "support",
       "roleLabel": "Support",
       "spellIds": [],
-      "summary": "Select one of six elements and land an arrow to amplify one coordinated allied follow-up.",
+      "summary": "Bind a scroll to your bow. Land Attunement Arrow to help nearby players, then answer the mark for a second effect.",
       "traitIds": [],
       "weaponMode": "vanilla",
       "weaponModeLabel": "Standard Job Weapons"

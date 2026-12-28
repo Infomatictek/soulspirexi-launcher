@@ -3857,36 +3857,36 @@
     },
     {
       "actionId": 569,
-      "description": "Fire one attuned arrow to mark an enemy within 20 yalms. The next matching party spell or skillchain deals more damage. 16s recast.",
+      "description": "Mark a foe within 20 yalms. Support scrolls aid allies on hit. Match the element to unleash the scroll echo. 16s recast.",
       "id": "rng_support_ability_569",
-      "jobKey": "",
+      "jobKey": "RNG",
       "kind": "ability",
       "name": "Attunement Arrow",
-      "recast": "",
+      "recast": "16s",
       "soulId": "rng_support",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "actionId": 570,
-      "description": "Select the previous element for Attunement Arrow. 1s recast.",
+      "description": "Select the previous element or switch to the previous available scroll when bound. 1s recast.",
       "id": "rng_support_ability_570",
-      "jobKey": "",
+      "jobKey": "RNG",
       "kind": "ability",
       "name": "Previous Attunement",
-      "recast": "",
+      "recast": "1s",
       "soulId": "rng_support",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "actionId": 571,
-      "description": "Select the next element for Attunement Arrow. 1s recast.",
+      "description": "Select the next element or switch to the next available scroll when bound. 1s recast.",
       "id": "rng_support_ability_571",
-      "jobKey": "",
+      "jobKey": "RNG",
       "kind": "ability",
       "name": "Next Attunement",
-      "recast": "",
+      "recast": "1s",
       "soulId": "rng_support",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "description": "Unlocks at Lv. 75. Summons the apex Glacial Tusker Cehuetzi (60s shared recast) for enhanced pet-tank anchoring and enemy-offense debuffing via Rimetusk Gore.",
@@ -8872,7 +8872,7 @@
   "idLockStatus": "locked",
   "minCoreSchemaVersion": 1,
   "packageId": "abilities",
-  "registryHash": "c20f02f44193fdb5",
+  "registryHash": "847967997282d70c",
   "registryVersion": "2026.11.22-66-souls-approved",
   "schemaVersion": 1
 }
