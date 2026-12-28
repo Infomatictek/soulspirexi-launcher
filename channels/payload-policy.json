@@ -1429,6 +1429,78 @@
       "category": "intercessor_sin_statuses",
       "promoteToBaseOnStableRelease": true,
       "reason": "Intercessor carried Sin debuff icons for native status bar and Soul HUD strip on Testing."
+    },
+    "addons/ashita4/kazenoeye/assets/status_icons/681.png": {
+      "kind": "testing_only",
+      "category": "intercessor_covenant_statuses",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Intercessor active Covenant status icons for native status bar and Soul HUD strip on Testing."
+    },
+    "addons/ashita4/kazenoeye/assets/status_icons/682.png": {
+      "kind": "testing_only",
+      "category": "intercessor_covenant_statuses",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Intercessor active Covenant status icons for native status bar and Soul HUD strip on Testing."
+    },
+    "addons/ashita4/kazenoeye/assets/status_icons/683.png": {
+      "kind": "testing_only",
+      "category": "intercessor_covenant_statuses",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Intercessor active Covenant status icons for native status bar and Soul HUD strip on Testing."
+    },
+    "addons/ashita4/kazenoeye/assets/status_icons/684.png": {
+      "kind": "testing_only",
+      "category": "intercessor_covenant_statuses",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Intercessor active Covenant status icons for native status bar and Soul HUD strip on Testing."
+    },
+    "addons/ashita4/soulspire_soulhud/assets/status_icons/681.png": {
+      "kind": "testing_only",
+      "category": "intercessor_covenant_statuses",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Intercessor active Covenant status icons for native status bar and Soul HUD strip on Testing."
+    },
+    "addons/ashita4/soulspire_soulhud/assets/status_icons/682.png": {
+      "kind": "testing_only",
+      "category": "intercessor_covenant_statuses",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Intercessor active Covenant status icons for native status bar and Soul HUD strip on Testing."
+    },
+    "addons/ashita4/soulspire_soulhud/assets/status_icons/683.png": {
+      "kind": "testing_only",
+      "category": "intercessor_covenant_statuses",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Intercessor active Covenant status icons for native status bar and Soul HUD strip on Testing."
+    },
+    "addons/ashita4/soulspire_soulhud/assets/status_icons/684.png": {
+      "kind": "testing_only",
+      "category": "intercessor_covenant_statuses",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Intercessor active Covenant status icons for native status bar and Soul HUD strip on Testing."
+    },
+    "addons/vanacore/soulspire_core/assets/status_icons/681.png": {
+      "kind": "testing_only",
+      "category": "intercessor_covenant_statuses",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Intercessor active Covenant status icons for native status bar and Soul HUD strip on Testing."
+    },
+    "addons/vanacore/soulspire_core/assets/status_icons/682.png": {
+      "kind": "testing_only",
+      "category": "intercessor_covenant_statuses",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Intercessor active Covenant status icons for native status bar and Soul HUD strip on Testing."
+    },
+    "addons/vanacore/soulspire_core/assets/status_icons/683.png": {
+      "kind": "testing_only",
+      "category": "intercessor_covenant_statuses",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Intercessor active Covenant status icons for native status bar and Soul HUD strip on Testing."
+    },
+    "addons/vanacore/soulspire_core/assets/status_icons/684.png": {
+      "kind": "testing_only",
+      "category": "intercessor_covenant_statuses",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Intercessor active Covenant status icons for native status bar and Soul HUD strip on Testing."
     }
   }
 }

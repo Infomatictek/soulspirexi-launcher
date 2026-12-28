@@ -31,7 +31,7 @@
       "file": "souls.json",
       "recordCount": 66,
       "schemaVersion": 1,
-      "sha256": "ee710ff4fd6b8498e08368f30b106f11c1cdc93c515ce23685f6e841701f70c1",
+      "sha256": "2dd3ee0ef3ffec695c0774e07fbc8f411b7c1ec442bf0a09094ef031ea616de5",
       "size": 128977
     },
     "talents": {
@@ -57,7 +57,7 @@
     }
   },
   "protocolVersion": 2,
-  "registryHash": "c20f02f44193fdb5",
+  "registryHash": "d715e3091d615a3e",
   "registryVersion": "2026.11.22-66-souls-approved",
   "schemaVersion": 1
 }

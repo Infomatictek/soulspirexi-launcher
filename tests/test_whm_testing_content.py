@@ -39,7 +39,8 @@ class WhiteMageContent(unittest.TestCase):
             -- 2..4: Active Sin Debuffs on the Intercessor (header + Gluttony x2 + Lust with 30% relief)
             assert(rows[2].tone=='warn' and rows[2].text:find('Sin Debuffs %(3/7%)') and rows[2].text:find('Next: Gluttony'))
             assert(rows[2].detail:find('Burden Bearer relief: %-30%%'))
-            assert(rows[3].tone=='warn' and rows[3].text:find('> Gluttony x2') and rows[3].text:find('%-5 HP/tick'))
+            assert(rows[3].tone=='warn' and rows[3].text:find('> Gluttony x2') and rows[3].text:find('%-10 HP/tick'))
+            assert(rows[3].detail:find('%-5 HP/tick per stack'))
             assert(rows[4].tone=='warn' and rows[4].text:find('Lust') and rows[4].text:find('%+9%% WHM MP'))
             -- 5: Active self ailments on the Intercessor
             assert(rows[5].tone=='warn' and rows[5].text:find('You %(debuff%)') and rows[5].text:find('Silence %+1'))

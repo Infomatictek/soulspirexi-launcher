@@ -137,6 +137,27 @@ def draw_motif(draw: ImageDraw.ImageDraw, motif: str, accent: tuple[int, int, in
         draw.line([p(16, 12), p(16, 19)], fill=hi, width=2 * s)
         draw.line([p(13, 15), p(19, 15)], fill=hi, width=2 * s)
 
+    elif motif == "covenant_might":
+        draw.line([p(16, 7), p(16, 23)], fill=hi, width=3 * s)
+        draw.polygon([p(16, 6), p(19, 11), p(13, 11)], fill=hi)
+        draw.line([p(10, 19), p(22, 19)], fill=accent, width=2 * s)
+        draw.ellipse([p(14, 22), p(18, 26)], fill=accent)
+
+    elif motif == "covenant_guard":
+        pts = [p(16, 7), p(24, 11), p(22, 20), p(16, 25), p(10, 20), p(8, 11)]
+        draw.polygon(pts, fill=mix_rgb(accent, (20, 30, 45), 0.35), outline=hi)
+        draw.line([p(16, 10), p(16, 22)], fill=hi, width=2 * s)
+        draw.line([p(11, 15), p(21, 15)], fill=accent, width=2 * s)
+
+    elif motif == "covenant_wisdom":
+        draw.ellipse([p(8, 8), p(24, 24)], outline=accent, width=2 * s)
+        draw.polygon([p(16, 8), p(19, 14), p(24, 16), p(19, 18), p(16, 24), p(13, 18), p(8, 16), p(13, 14)], fill=hi)
+
+    elif motif == "covenant_life":
+        draw.ellipse([p(8, 8), p(24, 24)], outline=accent, width=2 * s)
+        draw.rectangle([p(14, 9), p(18, 23)], fill=hi)
+        draw.rectangle([p(9, 14), p(23, 18)], fill=hi)
+
     elif motif in ("light_cross", "chalice_glow", "angel_veil", "sanctuary_halo", "holy_crest"):
         draw.rectangle([p(14, 8), p(18, 24)], fill=hi)
         draw.rectangle([p(10, 12), p(22, 16)], fill=hi)
@@ -176,6 +197,24 @@ def draw_motif(draw: ImageDraw.ImageDraw, motif: str, accent: tuple[int, int, in
         draw.polygon([p(16, 7), p(24, 16), p(16, 25), p(8, 16)], fill=accent, outline=hi)
         draw.polygon([p(16, 11), p(20, 16), p(16, 21), p(12, 16)], fill=hi)
 
+    elif motif == "covenant_might":
+        img.line(15.5, 7, 15.5, 22, hi, 1.8)
+        img.diamond(15.5, 9, 3.0, 2.5, hi)
+        img.line(10, 19, 21, 19, accent, 1.5)
+        img.circle(15.5, 23.5, 2.0, accent)
+    elif motif == "covenant_guard":
+        img.rect(10, 9, 21, 19, accent)
+        img.diamond(15.5, 19.5, 5.8, 4.5, accent)
+        img.line(15.5, 10, 15.5, 22, hi, 1.2)
+        img.line(11, 15, 20, 15, hi, 1.2)
+    elif motif == "covenant_wisdom":
+        img.circle(15.5, 15.5, 8.0, accent, outline=True, width=1.8)
+        img.diamond(15.5, 15.5, 5.5, 5.5, hi)
+        img.circle(15.5, 15.5, 2.0, accent)
+    elif motif == "covenant_life":
+        img.circle(15.5, 15.5, 8.0, accent, outline=True, width=1.8)
+        img.rect(14, 9, 17, 22, hi)
+        img.rect(9, 14, 22, 17, hi)
     else:
         draw.polygon([p(16, 8), p(23, 16), p(16, 24), p(9, 16)], fill=accent, outline=hi)
 
@@ -298,6 +337,24 @@ def render_icon_fallback(entry: dict) -> SimpleIcon:
         img.diamond(15.5, 15.5, 8.0, 8.0, accent)
         img.circle(15.5, 15.5, 4.2, hi, outline=True, width=1.5)
         img.circle(15.5, 15.5, 1.8, bg_dark)
+    elif motif == "covenant_might":
+        img.line(15.5, 7, 15.5, 22, hi, 1.8)
+        img.diamond(15.5, 9, 3.0, 2.5, hi)
+        img.line(10, 19, 21, 19, accent, 1.5)
+        img.circle(15.5, 23.5, 2.0, accent)
+    elif motif == "covenant_guard":
+        img.rect(10, 9, 21, 19, accent)
+        img.diamond(15.5, 19.5, 5.8, 4.5, accent)
+        img.line(15.5, 10, 15.5, 22, hi, 1.2)
+        img.line(11, 15, 20, 15, hi, 1.2)
+    elif motif == "covenant_wisdom":
+        img.circle(15.5, 15.5, 8.0, accent, outline=True, width=1.8)
+        img.diamond(15.5, 15.5, 5.5, 5.5, hi)
+        img.circle(15.5, 15.5, 2.0, accent)
+    elif motif == "covenant_life":
+        img.circle(15.5, 15.5, 8.0, accent, outline=True, width=1.8)
+        img.rect(14, 9, 17, 22, hi)
+        img.rect(9, 14, 22, 17, hi)
     else:
         img.diamond(15.5, 15.5, 7.5, 7.5, accent)
         img.diamond(15.5, 15.5, 3.8, 3.8, hi)
@@ -329,6 +386,24 @@ def render_icon(entry: dict):
         # Corner crimson ticks
         for cx, cy in [(4 * s, 4 * s), (28 * s, 4 * s), (4 * s, 28 * s), (28 * s, 28 * s)]:
             draw.ellipse([cx - 2 * s, cy - 2 * s, cx + 2 * s, cy + 2 * s], fill=border_rgb)
+    elif motif == "covenant_might":
+        img.line(15.5, 7, 15.5, 22, hi, 1.8)
+        img.diamond(15.5, 9, 3.0, 2.5, hi)
+        img.line(10, 19, 21, 19, accent, 1.5)
+        img.circle(15.5, 23.5, 2.0, accent)
+    elif motif == "covenant_guard":
+        img.rect(10, 9, 21, 19, accent)
+        img.diamond(15.5, 19.5, 5.8, 4.5, accent)
+        img.line(15.5, 10, 15.5, 22, hi, 1.2)
+        img.line(11, 15, 20, 15, hi, 1.2)
+    elif motif == "covenant_wisdom":
+        img.circle(15.5, 15.5, 8.0, accent, outline=True, width=1.8)
+        img.diamond(15.5, 15.5, 5.5, 5.5, hi)
+        img.circle(15.5, 15.5, 2.0, accent)
+    elif motif == "covenant_life":
+        img.circle(15.5, 15.5, 8.0, accent, outline=True, width=1.8)
+        img.rect(14, 9, 17, 22, hi)
+        img.rect(9, 14, 22, 17, hi)
     else:
         draw.rounded_rectangle([2 * s, 2 * s, 30 * s, 30 * s], radius=5 * s, fill=bg_dark, outline=rim_dark, width=2 * s)
         draw.arc([2 * s, 2 * s, 30 * s, 30 * s], start=135, end=315, fill=rim_light, width=s)
@@ -650,6 +725,24 @@ def main() -> None:
             local_manifest.write_text(manifest_text, encoding="utf-8", newline="\n")
     elif local_manifest.exists():
         manifest_text = local_manifest.read_text(encoding="utf-8")
+    elif motif == "covenant_might":
+        img.line(15.5, 7, 15.5, 22, hi, 1.8)
+        img.diamond(15.5, 9, 3.0, 2.5, hi)
+        img.line(10, 19, 21, 19, accent, 1.5)
+        img.circle(15.5, 23.5, 2.0, accent)
+    elif motif == "covenant_guard":
+        img.rect(10, 9, 21, 19, accent)
+        img.diamond(15.5, 19.5, 5.8, 4.5, accent)
+        img.line(15.5, 10, 15.5, 22, hi, 1.2)
+        img.line(11, 15, 20, 15, hi, 1.2)
+    elif motif == "covenant_wisdom":
+        img.circle(15.5, 15.5, 8.0, accent, outline=True, width=1.8)
+        img.diamond(15.5, 15.5, 5.5, 5.5, hi)
+        img.circle(15.5, 15.5, 2.0, accent)
+    elif motif == "covenant_life":
+        img.circle(15.5, 15.5, 8.0, accent, outline=True, width=1.8)
+        img.rect(14, 9, 17, 22, hi)
+        img.rect(9, 14, 22, 17, hi)
     else:
         raise SystemExit(f"manifest not found: {args.manifest}")
     effects = sorted(json.loads(manifest_text)["effects"], key=lambda e: e["effectId"])
