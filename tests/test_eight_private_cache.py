@@ -1,0 +1,53 @@
+"""Check private cache verification against the actual Testing delta and inherited packages."""
+import hashlib
+import json
+from pathlib import Path
+import tempfile
+import unittest
+
+from tools.eight_souls import stage
+
+
+class PrivateCacheTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.out = Path(temp.name)
+        self.server = self.out / 'source'
+        self.cache = self.out / stage.CACHE
+        self.cache.mkdir(parents=True)
+        registry = self.server / 'registry'
+        registry.mkdir(parents=True)
+        self.meta = json.loads((stage.PAYLOAD / stage.CACHE / 'manifest.json').read_bytes())
+        self.meta.update(registryHash='0123456789abcdef', contentHash='abcdef123456',
+                         contentVersion='private+01234567.abcdef123456')
+        (registry / 'sync_manifest.json').write_text(
+            '{"registryHash":"0123456789abcdef","registryVersion":"private"}', encoding='utf8')
+        (registry / 'eight_souls.json').write_text(
+            '[{"soulId":"thf_tank","actions":[{}],"traits":[]}]', encoding='utf8')
+        self.soul = dict(id='thf_tank', abilityIds=['pilfer'], traitIds=[], spellIds=[])
+        self.package('souls', [self.soul])
+        self.package('abilities', [dict(soulId='thf_tank', kind='ability', id='pilfer')])
+
+    def package(self, name, rows):
+        pkg = {key: self.meta[key] for key in ('registryHash', 'contentHash', 'contentVersion')}
+        pkg.update(packageId=name, schemaVersion=1)
+        pkg[stage.RECORDS[name]] = rows
+        raw = json.dumps(pkg).encode()
+        (self.cache / (name + '.json')).write_bytes(raw)
+        self.meta['packages'][name].update(size=len(raw), sha256=hashlib.sha256(raw).hexdigest(),
+                                           recordCount=len(rows))
+        self.meta['counts'][name] = len(rows)
+        (self.cache / 'manifest.json').write_text(json.dumps(self.meta), encoding='utf8')
+
+    def test_inherited_files_are_verified(self):
+        stage.verify_cache(self.out, self.server)
+        (self.cache / 'equipment.json').write_bytes(b'{}')
+        with self.assertRaisesRegex(SystemExit, 'integrity failure in equipment'):
+            stage.verify_cache(self.out, self.server)
+
+    def test_stale_reference_rejected_even_with_matching_package_hash(self):
+        self.soul['abilityIds'] = ['retired_ability']
+        self.package('souls', [self.soul])
+        with self.assertRaisesRegex(SystemExit, 'Stale ability reference'):
+            stage.verify_cache(self.out, self.server)
