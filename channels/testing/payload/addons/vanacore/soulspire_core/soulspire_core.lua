@@ -77,6 +77,7 @@ local WeaponNames    = load_mod('weapon_names',   'core.weapon_names')
 local Torrent        = load_mod('arcane_torrent', 'core.arcane_torrent')
 local WhmTest        = load_mod('whm_test',       'core.whm_test')
 local Spartan        = load_mod('spartan',        'core.spartan')
+local SoulLevels     = load_mod('soul_levels',   'core.soul_levels')
 local BowReady       = load_mod('spellfletcher',  'core.spellfletcher')
 local SoulHudBridge  = load_mod('soulhud_bridge', 'core.soulhud_bridge')
 
@@ -607,6 +608,13 @@ end
 if type(vana) == 'table' and vana.events then
     vana.events.on('load', function()
         init_all()
+        if SoulLevels and vana.gameui and vana.gameui.windows then
+            for _, name in ipairs(vana.gameui.windows()) do SoulLevels.inspect(name) end
+        end
+    end)
+
+    vana.events.on('menu_open', function(e)
+        if SoulLevels then SoulLevels.inspect(e.name) end
     end)
 
     if SpellNames then SpellNames.register() end
@@ -689,6 +697,7 @@ if type(vana) == 'table' and vana.events then
             if soulhud then
                 soulhud:render(imgui, hub_open)
             end
+            if SoulLevels then SoulLevels.present(now, between_zones or hub_open) end
             if hub_open and ui then
                 ui:draw_hub()
                 if not focus:is_hub_open() then
@@ -715,6 +724,7 @@ if type(vana) == 'table' and vana.events then
             end
             return true
         end
+        if SoulLevels and SoulLevels.receive(e) then return true end
         if sf_actions then
             if type(sf_actions.handlePacketIn) == 'function' then
                 sf_actions.handlePacketIn(id, data, size)
@@ -787,6 +797,7 @@ if type(vana) == 'table' and vana.events then
             end
         end
         if id == 0x00A or id == 0x00B then
+            if SoulLevels then SoulLevels.reset() end
             if Spartan then pcall(Spartan.reset) end
             if BowReady then pcall(BowReady.reset) end
             if WhmTest then pcall(WhmTest.reset) end
@@ -1043,6 +1054,7 @@ if type(vana) == 'table' and vana.events then
     end)
 
     vana.events.on('zone_change', function()
+        if SoulLevels then SoulLevels.reset() end
         if Spartan then pcall(Spartan.reset) end
         if BowReady then pcall(BowReady.reset) end
         if WhmTest then pcall(WhmTest.reset) end
@@ -1051,6 +1063,7 @@ if type(vana) == 'table' and vana.events then
     end)
 
     vana.events.on('logout', function()
+        if SoulLevels then SoulLevels.reset() end
         if Spartan then pcall(Spartan.reset) end
         if BowReady then pcall(BowReady.reset) end
         if WhmTest then pcall(WhmTest.reset) end
@@ -1061,6 +1074,7 @@ if type(vana) == 'table' and vana.events then
     end)
 
     vana.events.on('unload', function()
+        if SoulLevels then SoulLevels.reset() end
         if Spartan then pcall(Spartan.reset) end
         if BowReady then pcall(BowReady.reset) end
         if WhmTest then pcall(WhmTest.reset) end

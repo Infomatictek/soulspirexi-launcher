@@ -980,6 +980,12 @@
       "promoteToBaseOnStableRelease": true,
       "reason": "Translate current White Mage weapon skill macros and local combat lines."
     },
+    "addons/vanacore/soulspire_core/core/soul_levels.lua": {
+      "kind": "testing_only",
+      "category": "soul_levels",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Show saved Soul levels beside Job Levels in the VanaCore Status menu."
+    },
     "addons/vanacore/soulspire_core/core/spellfletcher.lua": {
       "kind": "testing_only",
       "category": "spellfletcher_combat",
