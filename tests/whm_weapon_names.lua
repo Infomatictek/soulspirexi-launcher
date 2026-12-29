@@ -3,9 +3,18 @@ local core=arg[2] or 'channels/testing/payload/addons/vanacore/soulspire_core/'
 package.path=assert(arg[1])..'/addons/vanacore/libs/?.lua;'..package.path
 local resources=require('windower.res.weapon_skills')
 local callbacks,active,labels={},1,{}
-local visible=true
+local unlocks,level={},75
+for line in io.lines(core..'data/visibility.tsv') do
+    local soul,id,min=line:match('^(%w+)\tweaponskill\t(%d+)\t(%d+)\tunlock\r?$')
+    if soul then
+        unlocks[soul]=unlocks[soul] or {}
+        assert(not unlocks[soul][tonumber(id)],line)
+        unlocks[soul][tonumber(id)]=tonumber(min)
+    end
+end
+local rules
 local job=3
-local registry=dofile(core..'core/soul_registry_generated.lua')
+local registry=dofile((arg[3] or core)..'core/soul_registry_generated.lua')
 vana={
     events={on=function(key,fn) callbacks[key]=fn end},
     game={self=function() return 1 end,entity_by_id=function() return {name='Chime'} end},
@@ -13,7 +22,11 @@ vana={
         enabled=function() return true end,
         identity=function() return {known=true,job=job,branch=active} end,
         lookup_action=function(k,id) assert(k==3) return labels[id] end,
-        decide_visibility=function(k) assert(k==3) return visible and 'show' or 'hide' end,
+        decide_visibility=function(k,id)
+            assert(k==3)
+            if not rules[id] then return 'unmanaged' end
+            return level>=rules[id] and 'show' or 'hide'
+        end,
     },
 }
 dofile(core..'core/weapon_names.lua').register()
@@ -29,6 +42,8 @@ for line in io.lines(core..'data/soul_actions.tsv') do
         local profile=assert(registry.resolve(soul), soul)
         job,active=profile.jobId,profile.branchId
         id=tonumber(id)
+        rules=unlocks[soul] or {}
+        level=rules[id] or 75
         local native=assert(resources[id]).en
         labels={[id]={name=name}}
         local command='/ws "'..name..'" <t> <wait 1>'
@@ -37,15 +52,89 @@ for line in io.lines(core..'data/soul_actions.tsv') do
         check('text_in','Chime uses \030\001'..native..'.','Chime uses \030\001'..name..'.')
         check('text_in','You ready '..native..'.','You ready '..name..'.')
         check('text_in','Ally uses '..native..'.')
-        visible=false
+        level=level-1
         check('text_out',command)
-        visible=true
-        job,active=7,2
+        check('text_in','You ready '..native..'.')
+        level=75
+        if soul=='dreadnought' then
+            job,active=8,1
+            check('text_out',command)
+            job,active=8,3
+            check('text_out',command)
+        end
+        job,active=7,0
         check('text_out',command)
         job,active=2,3
         check('text_out',command)
         n=n+1
     end
 end
-assert(n==222, n)
+assert(n==238, n)
+do
+    local spells=require('windower.res.spells')
+    local function checkSpells(key, expected)
+        local profile=assert(registry.resolve(key))
+        rules,labels,job,active={},{},profile.jobId,profile.branchId
+        for line in io.lines(core..'data/visibility.tsv') do
+            local id,min=line:match('^'..key..'\tspell\t(%d+)\t(%d+)\tunlock\r?$')
+            if id then rules[tonumber(id)]=tonumber(min) end
+        end
+        vana.soulspire.lookup_action=function(k,id) assert(k==1) return active==profile.branchId and labels[id] or nil end
+        vana.soulspire.search_actions=function()
+            local out={}
+            for id in pairs(labels) do table.insert(out,{kind=1,id=id}) end
+            return out
+        end
+        vana.soulspire.companions_enabled=function() return false end
+        vana.soulspire.decide_visibility=function(k,id)
+            assert(k==1)
+            if active~=profile.branchId or not rules[id] then return 'unmanaged' end
+            return level>=rules[id] and 'show' or 'hide'
+        end
+        dofile((arg[3] or core)..'core/spell_names.lua').register()
+        local count=0
+        for line in io.lines(core..'data/soul_actions.tsv') do
+            local id,name=line:match('^'..key..'\tspell\t(%d+)\t([^\t]+)')
+            if id then
+                id=tonumber(id)
+                labels[id]={name=name}
+                local native=assert(spells[id]).en
+                local cmd='/ma "'..name..'" <t>'
+                level=assert(rules[id])
+                check('text_out',cmd,'/ma "'..native..'" <t>')
+                check('text_in','Chime casts '..native..'.','Chime casts '..name..'.')
+                level=level-1
+                check('text_out',cmd)
+                check('text_in','Chime casts '..native..'.')
+                level=75
+                for _,branch in ipairs({1,3}) do
+                    active=branch
+                    check('text_out',cmd)
+                    check('text_in','Chime casts '..native..'.')
+                end
+                active=profile.branchId
+                count=count+1
+            end
+        end
+        assert(count==expected,count)
+    end
+    checkSpells('dreadnought',12)
+    checkSpells('defender',3)
+    local layout=dofile(core..'soulhud/soulhud_layout.lua')
+    local veil=layout.build('dreadnought',{veil_hp=110,veil_max=210,veil_rem=6,spikes_hp=400,spite_rem=4})
+    assert(veil.pips.glow and veil.bar.max==210 and veil.bar.cur==110 and veil.bar.label=='Ashen Veil 6s' and veil.pips.right=='SPITE 4s')
+    local drk=layout.build('dreadnought',{tithe=3,spite_rem=9,spikes_hp=400})
+    assert(drk.pips.right=='SPITE 9s' and drk.pips.glow and drk.bar.cur==400)
+    assert(layout.build('dreadnought',{reap_rem=4,spite_rem=0}).pips.right=='REAP 4s')
+    local fresh=layout.build('dreadnought',{spikes_hp=130,spikes_max=130})
+    assert(fresh.bar.cur==fresh.bar.max and fresh.bar.max==130)
+    assert(layout.build('defender',{vow_rem=12}).pips.right=='Shelter 12s')
+    local ready=layout.build('defender',{zeal=5,debt_rem=8,retrib_rem=12,retrib_dur=12})
+    assert(ready.pips.right=='Debt Repaid 8s' and ready.pips.glow and ready.bar.max==12)
+    for _,duration in ipairs({6,8,12,15}) do
+        local bar=layout.build('defender',{retrib_rem=duration-2,retrib_dur=duration}).bar
+        assert(bar.cur==duration-2 and bar.max==duration,'ward timer must drain from its initial duration')
+    end
+    assert(not layout.build('aegistemplar',{debt_rem=0}).pips.right)
+end
 print('PASS macros, targets, waits and local combat lines for '..n..' techniques')

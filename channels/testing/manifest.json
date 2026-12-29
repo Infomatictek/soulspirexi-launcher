@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.109",
+  "manifestVersion": "2.2.3-testing.110",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
-    "version": "main-3bb39a99ef62",
+    "version": "main-de11c618aaf0",
     "branch": "main",
-    "commit": "3bb39a99ef629d96c20d5c55c22b4d7c884129df",
+    "commit": "de11c618aaf07c1b6948e906b34b6f71da0cfb03",
     "dockerImage": "soulspirexi/server:main",
     "crystalJobsHooks": 27,
-    "notes": "Updates Soul guides and unlock levels, restores Bladewheel skill help, and fixes combat meters and weapon skill macros. Install before using the matching Main update. Close the game and run Sync / Repair on Testing."
+    "notes": "Martyr and Dreadnought each gain eight automatic weapon skills. Equip a club and shield for three Martyr prayers or a scythe for twelve Dreadnought tank spells. Close the game and run Sync / Repair on Testing."
   },
   "serverName": "SoulspireXI",
   "tagline": "Faerie Companions (Eos & Titania) • Job Specs • 4-Tier Weaponskill Talent Trees",
@@ -9636,8 +9636,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/abilities.json",
       "targetPath": "vanacore/soulspire_core/cache/abilities.json",
-      "sha256": "e9b93e80584ad832dd99c5ad6b46b7e7ced5759bf49896d75940d4981c54684f",
-      "size": 371979
+      "sha256": "901d0d1d740a6cecd66a211289a395a9411575e37357506938304939f3ccce3a",
+      "size": 382423
     },
     {
       "category": "addon",
@@ -9650,15 +9650,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/manifest.json",
       "targetPath": "vanacore/soulspire_core/cache/manifest.json",
-      "sha256": "d2b0d02ce59bf5e5daf088427e6830371d1834109b8a4fb8a2c54422e365e7fd",
+      "sha256": "d6cb9d3fb110d6f57131ae6bbebc52983252f9ec7b0facde793bee77f1e77967",
       "size": 1978
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/souls.json",
       "targetPath": "vanacore/soulspire_core/cache/souls.json",
-      "sha256": "ed9413da39bae4784ee3d85eb2def906df2b06c45f07945e13a4cca95d6281db",
-      "size": 136268
+      "sha256": "8b3c556bb6e17875727bdb7e50695d419066b5de5a7a3e2a57f778be656c7c63",
+      "size": 134716
     },
     {
       "category": "addon",
@@ -9804,8 +9804,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/soulhud_bridge.lua",
       "targetPath": "vanacore/soulspire_core/core/soulhud_bridge.lua",
-      "sha256": "2d120a24e9a4e5e5c008256dfe5c77ea581aa096590b31ddd3285d7bffd0db5e",
-      "size": 22759
+      "sha256": "97de1bda812ef13ffa369db1e71f0331c7d1379d59dc3f35e478f96a3eebe6ff",
+      "size": 22972
     },
     {
       "category": "addon",
@@ -9867,8 +9867,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-companions.json",
       "targetPath": "vanacore/soulspire_core/data/soul-companions.json",
-      "sha256": "44ff5b78563f8abf8073e3585e1d77c5699627b038411e7b59ef26925dc9913a",
-      "size": 37091
+      "sha256": "4cac36df20b0cc5fe2f07a77f0ab0aad36889748b26344aa44001df128597798",
+      "size": 37098
     },
     {
       "category": "addon",
@@ -9895,15 +9895,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_actions.tsv",
       "targetPath": "vanacore/soulspire_core/data/soul_actions.tsv",
-      "sha256": "57b9903f81c42559f615922ebade577e6721e6541cc7213cf5bca24914f58fdd",
-      "size": 81209
+      "sha256": "c948de39cf764a781520ac4410cc15905f8c2e628c139e316c9fed7e257453f8",
+      "size": 85843
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/visibility.tsv",
       "targetPath": "vanacore/soulspire_core/data/visibility.tsv",
-      "sha256": "4f99383b371b2f0eb7bf0e3b71f39d11a6bae456dac794628db9c67333c12e06",
-      "size": 26141
+      "sha256": "703fdfd3a051687de4093294c5611b48a4a59990c169d4ec904bf17fcaa172e1",
+      "size": 27255
     },
     {
       "category": "addon",
@@ -10000,8 +10000,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/soulhud_layout.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_layout.lua",
-      "sha256": "7926a2b3fbe86cddcab11b8248058bf9ecb69c37e2532563fccf320bde06265c",
-      "size": 82958
+      "sha256": "726829c07ff85eb30f6be3ce71f261fa770f06cee101e3e52dbddb5e4e9e3a9c",
+      "size": 83613
     },
     {
       "category": "addon",
@@ -10042,8 +10042,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/soulhud_tips.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_tips.lua",
-      "sha256": "bb19ca2c5a11b6c87beb0045becc2841b479a7b2e355583a8ac1beb07225eddc",
-      "size": 110827
+      "sha256": "1de599b458a7e05093dfdd8a9e89a72ce6dddd07ce185f18520e136e3bfb14f8",
+      "size": 110979
     },
     {
       "category": "addon",
@@ -11120,8 +11120,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/weapon_names.lua",
       "targetPath": "vanacore/soulspire_core/core/weapon_names.lua",
-      "sha256": "812e32c392676aef84d9c94b3d3f9e579e85f9835515bac82b4c756df3d555b6",
-      "size": 3831
+      "sha256": "8b5eaf001881104209b75c4ae65f1df5ce52b34ce97f8b1f3115ba2180997919",
+      "size": 3902
     },
     {
       "category": "addon",
@@ -11134,8 +11134,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_guides.lua",
       "targetPath": "vanacore/soulspire_core/data/soul_guides.lua",
-      "sha256": "72a3a29999927bbeaa6e28ded3700b108bc9dfbf863f2a36f2d21eaf905c72d4",
-      "size": 407724
+      "sha256": "a6c8302af914efbc87d60001adfc144c44662bb78e877c7f7c950b6f86a0a471",
+      "size": 406047
     },
     {
       "category": "addon",
@@ -13539,8 +13539,8 @@
     "packageCount": 6
   },
   "candidateId": "default-27hook",
-  "version": "2.2.3-testing.109",
-  "notes": "Updates Soul guides and unlock levels, restores Bladewheel skill help, and fixes combat meters and weapon skill macros. Install before using the matching Main update. Close the game and run Sync / Repair on Testing.",
+  "version": "2.2.3-testing.110",
+  "notes": "Martyr and Dreadnought each gain eight automatic weapon skills. Equip a club and shield for three Martyr prayers or a scythe for twelve Dreadnought tank spells. Close the game and run Sync / Repair on Testing.",
   "modernClient": {
     "engine": "vanacore",
     "version": "0.9.57-soulspire",
@@ -13559,7 +13559,7 @@
       "packageSize": 96577816,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Updates Soul guides and unlock levels, restores Bladewheel skill help, and fixes combat meters and weapon skill macros. Install before using the matching Main update. Close the game and run Sync / Repair on Testing."
+      "notes": "Martyr and Dreadnought each gain eight automatic weapon skills. Equip a club and shield for three Martyr prayers or a scythe for twelve Dreadnought tank spells. Close the game and run Sync / Repair on Testing."
     },
     "compat": {
       "profile": "compat",
@@ -13572,7 +13572,7 @@
       "packageSize": 96577816,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Updates Soul guides and unlock levels, restores Bladewheel skill help, and fixes combat meters and weapon skill macros. Install before using the matching Main update. Close the game and run Sync / Repair on Testing."
+      "notes": "Martyr and Dreadnought each gain eight automatic weapon skills. Equip a club and shield for three Martyr prayers or a scythe for twelve Dreadnought tank spells. Close the game and run Sync / Repair on Testing."
     },
     "native": {
       "profile": "native",
@@ -13585,10 +13585,10 @@
       "packageSize": 96577816,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Updates Soul guides and unlock levels, restores Bladewheel skill help, and fixes combat meters and weapon skill macros. Install before using the matching Main update. Close the game and run Sync / Repair on Testing.",
+      "notes": "Martyr and Dreadnought each gain eight automatic weapon skills. Equip a club and shield for three Martyr prayers or a scythe for twelve Dreadnought tank spells. Close the game and run Sync / Repair on Testing.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.109"
+    "manifestVersion": "2.2.3-testing.110"
   },
   "retailCompatibility": [
     {

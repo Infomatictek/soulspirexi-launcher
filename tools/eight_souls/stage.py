@@ -78,6 +78,41 @@ def main():
     hud = list((HERE / 'soulhud').glob('*.lua'))
     if len(hud) != 3:
         raise SystemExit('Incomplete HUD overlay')
+    # Enable the new English macro / local log names only in this paired overlay.
+    names = CORE / 'core/weapon_names.lua'
+    source = (PAYLOAD / names).read_text(encoding='utf8')
+    before = 'if who.job == 7 then return who.branch == 1 or who.branch == 3 end'
+    after = 'if who.job == 7 then return who.branch == 1 or who.branch == 2 or who.branch == 3 end'
+    if before not in source and after not in source:
+        raise SystemExit('Review the Paladin macro gate in the paired client')
+    gate = 'if who.job == 8 then return who.branch == 2 end'
+    source = source.replace(before, after)
+    if gate not in source:
+        if 'who.job == 8' in source:
+            raise SystemExit('Review the Dark Knight macro gate in the paired client')
+        source = source.replace(after, after + '\n    ' + gate)
+    translated = source.encode('utf8')
+    if not args.check:
+        (out / names).parent.mkdir(parents=True, exist_ok=True)
+        (out / names).write_bytes(translated)
+    if (out / names).read_bytes() != translated:
+        raise SystemExit('Stale tank weapon name mapping')
+    # Keep the order of the compact barrier fields identical at both ends.
+    bridge = CORE / 'core/soulhud_bridge.lua'
+    source = (PAYLOAD / bridge).read_text(encoding='utf8')
+    marker = 'local compactHud =\n{\n'
+    fields = """    dreadnought = { 'tithe', 'tithe_rem', 'reap_rem', 'veil_hp', 'veil_rem', 'veil_max',
+        'spite_hp', 'spite_rem', 'carapace_rem', 'carapace_pow', 'bastion_rem', 'bastion_pow', 'spikes_hp', 'spikes_max' },
+"""
+    provider = args.server / 'modules/custom/lua/soulspire_soul_hud.lua'
+    if marker not in source or fields not in provider.read_text(encoding='utf8'):
+        raise SystemExit('Review the paired Dreadnought HUD fields')
+    if fields not in source:
+        source = source.replace(marker, marker + fields, 1)
+    if not args.check:
+        (out / bridge).write_bytes(source.encode('utf8'))
+    if (out / bridge).read_bytes() != source.encode('utf8'):
+        raise SystemExit('Stale Dreadnought HUD bridge')
     hashes = {}
     for file in hud:
         path = out / CORE / 'soulhud' / file.name
@@ -86,7 +121,7 @@ def main():
             path.write_bytes(file.read_bytes())
         if path.read_bytes() != file.read_bytes():
             raise SystemExit(f'Unexpected HUD file: {path}')
-    for file in [*('soulhud/' + f.name for f in hud), 'data/visibility.tsv', 'data/soul_actions.tsv',
+    for file in ['core/weapon_names.lua', 'core/soulhud_bridge.lua', *('soulhud/' + f.name for f in hud), 'data/visibility.tsv', 'data/soul_actions.tsv',
                  'data/soul_guides.lua', 'data/soul-identities.json', 'data/soul-weapon-config.json',
                  'data/soul-companions.json', 'cache/manifest.json', 'cache/abilities.json', 'cache/souls.json']:
         path = out / CORE / file

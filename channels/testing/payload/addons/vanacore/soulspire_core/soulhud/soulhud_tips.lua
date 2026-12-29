@@ -138,7 +138,7 @@ local SOULS = {
     crimsonduelist = { w = '1H Sword, empty off-hand', p = 'Pull with Briar Mantle. Use Malice to punish attacks on allies. Gain 1 MP every 3s engaged and 4% max MP per parry (minimum 2).' },
     aegistemplar   = { w = 'Club + Shield', p = 'Silver Aegis guardian. Intercepts damage for nearby allies and builds Zeal from blocks to power holy auras.' },
     defender       = { w = 'Club + Shield', p = 'Silver Aegis guardian. Intercepts damage for nearby allies and builds Zeal from blocks to power holy auras.' },
-    dreadnought    = { w = 'Scythe', p = 'Abyssal blood-knight. Drains turn into an HP pool and Blood Tithe, which become Dread Spikes shields; Scythe weaponskills heal you back.' },
+    dreadnought    = { w = 'Scythe', p = 'Sanguine Draw raises Blood-Pool. Absorb physical hits with Dread Spikes and magic with Ashen Veil.' },
     adventurer     = { w = 'Dual Dagger / Sword', p = 'Wandering troubadour. Dual-wield melee that builds Cadence, follows weaponskills with Sonic strikes and hastes the party with Encore.' },
     musician       = { w = 'Instrument + songs', p = 'Lyrical mage. Turns Threnodies, Requiems and Elegies into fast elemental nukes that can Magic Burst.' },
     minstrel       = { w = 'Instrument + songs', p = 'Song tank. Lullaby, Elegy and Requiem draw heavy threat while Minne, Paeon and Scherzo keep you alive.' },
@@ -521,35 +521,32 @@ E.crimsonduelist = {
 
 E.aegistemplar = {
     pips = {
-        core  = 'Build: blocking with a Shield, casting Flash, or using Shield Bash with Club + Shield equipped builds Aegis Zeal (up to 5). Spend: at 5 Zeal (or on Judgment Gavel / Club weaponskills), you detonate Holy Nova for AoE Light threat, +8% Max MP and a party -10% damage taken aura.',
-        scale = 'Divine Intercept passively redirects 25% of damage taken by nearby allies (40% during Aegis Consecration) onto you at a 20% discount.',
+        core  = 'Blocks, Divine Intercept and Dawn Toll build Zeal. Judgment Gavel grants three. Five Zeal empowers the next successful club skill, Flash, Shield Bash or Judgment Gavel.',
+        scale = 'Dawn Toll grants two Zeal at 2000 TP. At five Zeal, The Last Amen releases a stronger Holy Nova.',
         live  = function(c)
-            local z = math.floor(num(c.kv, 'zeal'))
-            if z <= 0 then return 'No Aegis Zeal yet. Block attacks, cast Flash or use Shield Bash with Club + Shield.' end
-            return ('%d/5 Aegis Zeal active.'):format(z)
+            local remaining = num(c.kv, 'debt_rem')
+            if remaining > 0 then return ('Debt Repaid has a third hit for %s.'):format(secs(remaining)) end
+            return ('%d/5 Zeal.'):format(num(c.kv, 'zeal'))
         end,
         nxt   = function(c)
-            local z = math.floor(num(c.kv, 'zeal'))
-            if z >= 5 then return 'Zeal is full! Detonate Holy Nova with a Club weaponskill or Judgment Gavel.' end
-            return ('%d more Zeal reaches the 5-stack Holy Nova threshold.'):format(5 - z)
+            local z = num(c.kv, 'zeal')
+            if z >= 5 then return 'Use Flash for Holy Nova or Sanctuary Bell at level 60 to heal and guard nearby allies.' end
+            return ('%d more Zeal to reach Holy Nova.'):format(5 - z)
         end,
     },
     bar = {
-        core  = 'Aegis Consecration increases your Divine Intercept redirect to 40% while granting party mitigation, and Holy Retribution protects nearby allies with -10% damage taken.',
-        scale = 'Scales with your Max HP, VIT, MND and Shield Block Rate.',
+        core  = 'Keep a club and shield equipped. Stay above 35% HP and within 10 yalms to intercept damage for allies.',
+        scale = 'Vow of Shelter doubles the next interception for one ally. Beacon of Dawn takes hate and heals the nearby ally under attack.',
         live  = function(c)
             local cr = num(c.kv, 'consec_rem')
-            if cr > 0 then return ('Aegis Consecration active for %s (40%% ally damage intercept).'):format(secs(cr)) end
+            if cr > 0 then return ('Aegis Consecration active for %s. Vesper Seal can guard the party.'):format(secs(cr)) end
             local rr = num(c.kv, 'retrib_rem')
-            if rr > 0 then return ('Holy Retribution aura (-10%% party damage taken) active for %s.'):format(secs(rr)) end
+            if rr > 0 then return ('Holy Retribution protects allies for %s.'):format(secs(rr)) end
             local zr = num(c.kv, 'zeal_rem')
-            if zr > 0 then return ('Aegis Zeal lasts %s.'):format(secs(zr)) end
+            if zr > 0 then return ('Zeal lasts %s.'):format(secs(zr)) end
             return 'No active Consecration or Retribution window.'
         end,
-        nxt   = function(c)
-            if num(c.kv, 'consec_rem') <= 0 then return 'Use Aegis Consecration before a party-wide attack to intercept 40% of ally damage.' end
-            return 'Keep blocking and weaving Club weaponskills to refresh Holy Retribution.'
-        end,
+        nxt = function() return 'Use Aegis Consecration before party damage. Follow an interception with Debt Repaid.' end,
     },
 }
 E.defender = E.aegistemplar
@@ -557,8 +554,8 @@ E.defender = E.aegistemplar
 
 E.dreadnought = {
     pips = {
-        core  = 'Build: Absorb spells and Abyssal Cleave add Blood Tithe (up to 3). Spend: Dread Spikes consumes Tithe to grow its HP shield from 25% up to 40% of your Max HP.',
-        scale = 'Drain II overcaps your Max HP by +25%, and Vampiric Scythe weaponskills cash in Blood Reap for heavy self-healing.',
+        core  = 'Grave Call, Crimson Harvest and Abyssal Cleave build Blood Tithe. Spend it on Dread Spikes or protect your party with Black Citadel.',
+        scale = 'Scythe attacks spend Blood Reap for extra healing. Blood Covenant trades HP for a barrier and keeps Blood Reap ready.',
         live  = function(c)
             local t = math.floor(num(c.kv, 'tithe'))
             local reap = num(c.kv, 'reap_rem')
@@ -568,14 +565,22 @@ E.dreadnought = {
         end,
         nxt   = function(c)
             local t = math.floor(num(c.kv, 'tithe'))
-            if t >= 3 then return 'Blood Tithe is full (40% Max HP Dread Spikes). Cast Dread Spikes now.' end
-            return ('Cast an Absorb spell or Abyssal Cleave (%d more) to max out Blood Tithe.'):format(3 - t)
+            if t >= 3 then return 'Cast Dread Spikes for a full barrier or land Red Reckoning at level 75 for a barrier and Blood-Pool.' end
+            return ('Gain %d more Blood Tithe. Crimson Harvest adds two at 2000 TP.'):format(3 - t)
         end,
     },
     bar = {
-        core  = 'Tracks your remaining Dread Spikes blood-shield HP, Dread Bastion / Blood Carapace ward timer, or Blood Reap window.',
+        core  = 'Tracks magic protection from Ashen Veil, physical protection from Dread Spikes and other defensive timers.',
         scale = 'Shields and drains scale off your Max HP and VIT, and each physical hit absorbed by Dread Spikes adds volatile threat.',
         live  = function(c)
+            local veil = num(c.kv, 'veil_hp')
+            if veil > 0 then
+                return ('Ashen Veil absorbs %d magic damage for %s. Dread Spikes has %d HP.'):format(veil, secs(num(c.kv, 'veil_rem')), num(c.kv, 'spikes_hp'))
+            end
+            local spite = num(c.kv, 'spite_rem')
+            if spite > 0 then
+                return ('Spiteful Reaping ready for %s. Stored %d damage.'):format(secs(spite), num(c.kv, 'spite_hp'))
+            end
             local sp = math.floor(num(c.kv, 'spikes_hp'))
             if sp > 0 then return ('Dread Spikes has %d HP of physical absorption remaining.'):format(sp) end
             local b = math.max(num(c.kv, 'bastion_rem'), num(c.kv, 'carapace_rem'))
@@ -585,7 +590,8 @@ E.dreadnought = {
             return 'No active Dread Spikes shield.'
         end,
         nxt   = function(c)
-            if num(c.kv, 'spikes_hp') <= 0 then return 'Keep Dread Spikes and Drain II (+25% Max HP overcap) up at all times.' end
+            if num(c.kv, 'spite_rem') > 0 then return 'Land Spiteful Reaping before the counter expires.' end
+            if num(c.kv, 'spikes_hp') <= 0 then return 'Raise Dread Spikes, or use Blood Covenant if healthy.' end
             return 'Use Scythe weaponskills while Blood Reap is active to refill your HP.'
         end,
     },

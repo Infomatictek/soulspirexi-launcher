@@ -16,7 +16,7 @@
     "packageSize": 96577816,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Updates Soul guides and unlock levels, restores Bladewheel skill help, and fixes combat meters and weapon skill macros. Install before using the matching Main update. Close the game and run Sync / Repair on Testing."
+    "notes": "Martyr and Dreadnought each gain eight automatic weapon skills. Equip a club and shield for three Martyr prayers or a scythe for twelve Dreadnought tank spells. Close the game and run Sync / Repair on Testing."
   },
   "compat": {
     "profile": "compat",
@@ -29,7 +29,7 @@
     "packageSize": 96577816,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Updates Soul guides and unlock levels, restores Bladewheel skill help, and fixes combat meters and weapon skill macros. Install before using the matching Main update. Close the game and run Sync / Repair on Testing."
+    "notes": "Martyr and Dreadnought each gain eight automatic weapon skills. Equip a club and shield for three Martyr prayers or a scythe for twelve Dreadnought tank spells. Close the game and run Sync / Repair on Testing."
   },
   "native": {
     "profile": "native",
@@ -42,8 +42,8 @@
     "packageSize": 96577816,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Updates Soul guides and unlock levels, restores Bladewheel skill help, and fixes combat meters and weapon skill macros. Install before using the matching Main update. Close the game and run Sync / Repair on Testing.",
+    "notes": "Martyr and Dreadnought each gain eight automatic weapon skills. Equip a club and shield for three Martyr prayers or a scythe for twelve Dreadnought tank spells. Close the game and run Sync / Repair on Testing.",
     "independentFlintlockModels": true
   },
-  "manifestVersion": "2.2.3-testing.109"
+  "manifestVersion": "2.2.3-testing.110"
 }

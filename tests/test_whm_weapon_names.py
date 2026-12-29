@@ -21,5 +21,8 @@ class WeaponNamesTests(unittest.TestCase):
                 resources[id] = {en = 'Retail Strike ' .. id}
             end
             package.loaded['windower.res.weapon_skills'] = resources
+            local spells = {}
+            for id = 1, 895 do spells[id] = {en = 'Retail Spell ' .. id} end
+            package.loaded['windower.res.spells'] = spells
         """)
         lua.execute(script.read_text(encoding="utf-8"))
