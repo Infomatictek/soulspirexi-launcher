@@ -22,7 +22,7 @@ if arg[4]=='pet-tanks' then
         local info=tips.element('huntsman','pips',context)
         assert(info[5].text:find('Call Wild',1,true))
         info=tips.element('huntsman','bar',context)
-        assert(info[4].text:find('No companion',1,true) and info[5].text:find('Summon',1,true))
+        assert(info[4].text:match('No companion out%.$') and info[5].text:find('Summon',1,true))
     end
     assert(layout.build('huntsman',{pet_id=1,quarry=8,read=3}).pips.label=='QUARRY 3/4')
     assert(layout.build('huntsman',{pet_id=3,quarry=8,read=4}).pips.label=='AXE WS READY')

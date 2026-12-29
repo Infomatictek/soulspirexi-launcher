@@ -760,13 +760,14 @@ E.huntsman = {
     },
     bar = {
         core  = 'Watch beast HP. Land techniques to heal your beast and grant it TP.',
-        scale = 'Cures on you also help your Tusker. Cover Trail passes half the hate from an ally\'s next cure to your Tusker.',
+        scale = 'Cures on you also help your Tusker. Cover Trail sends half the hate from an ally\'s next eligible cure to your Tusker. It covers all of Curaga.',
         live  = function(c)
             if fangboundPet(c) == 0 then
                 local status = {}
                 if num(c.kv, 'instinct') == 1 then status[#status+1] = 'Survival Instinct' end
                 if num(c.kv, 'stand') == 1 then status[#status+1] = 'Last Stand' end
                 if num(c.kv, 'dodges') > 0 then status[#status+1] = ('Reflexes x%d'):format(num(c.kv, 'dodges')) end
+                if #status == 0 then return 'No companion out.' end
                 return 'No companion out. ' .. table.concat(status, ', ')
             end
             return ('Companion is at %d%% HP.'):format(math.floor(num(c.kv, 'pet_hpp')))
