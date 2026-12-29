@@ -56,6 +56,10 @@ for line in io.lines(core..'data/soul_actions.tsv') do
         check('text_out',command)
         check('text_in','You ready '..native..'.')
         level=75
+        if soul=='vanguard' or soul=='alphawarden' or soul=='huntsman' then
+            active=active==1 and 2 or 1
+            check('text_out',command)
+        end
         if soul=='dreadnought' then
             job,active=8,1
             check('text_out',command)
@@ -69,7 +73,7 @@ for line in io.lines(core..'data/soul_actions.tsv') do
         n=n+1
     end
 end
-assert(n==238, n)
+assert(n==(arg[4]=='pet-tanks' and 278 or 238), n)
 do
     local spells=require('windower.res.spells')
     local function checkSpells(key, expected)

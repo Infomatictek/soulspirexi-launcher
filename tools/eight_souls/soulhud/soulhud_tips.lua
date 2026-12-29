@@ -143,7 +143,7 @@ local SOULS = {
     musician       = { w = 'Instrument + songs', p = 'Lyrical mage. Turns Threnodies, Requiems and Elegies into fast elemental nukes that can Magic Burst.' },
     minstrel       = { w = 'Instrument + songs', p = 'Song tank. Lullaby, Elegy and Requiem draw heavy threat while Minne, Paeon and Scherzo keep you alive.' },
     alphawarden    = { w = '1H Axe + Guardian Beast', p = 'Tank bonded to a guardian beast. Splits damage with your pet, mirrors heals to it, and uses reworked Ready skills for threat.' },
-    huntsman       = { w = 'Ranged weapon + pet', p = 'Pack ranger. Bond with a Glacial Tusker to hold bosses, or a Volcanic Saurian to boost the party\'s offense.' },
+    huntsman       = { w = 'Axe + dagger / ranged', p = 'Fight in melee beside a Tusker. Only a Saurian enables ranged attacks and party support.' },
     flintlock      = { w = 'Gun', p = 'Pure damage Corsair. Chambers a shot, detonates Powder Marks with Quick Draw, never runs out of bullets and never heals.' },
     gambler        = { w = 'Gun', p = 'Pure support Corsair. Rolls are made safer, Lucky and XI rolls overdrive, and Quick Draw tightens party ability cooldowns.' },
     buccaneer      = { w = '1H Sword + Gun', p = 'Pure tank Corsair. Single-target pistol shots hold threat and charge Grapeshot, which Quick Draw turns into a Stoneskin barrier.' },
@@ -736,24 +736,25 @@ E.minstrel = {
 
 E.huntsman = {
     pips = {
-        core  = 'Build: call a Glacial Tusker (Wild Raaz / Cehuetzi) to enter Tank mode, or a Volcanic Saurian (Stalker Raptor / Gabbrath) to enter Hybrid Pack Support mode. Spend: ranged attacks and weaponskills transfer 100% of your single-target threat to a Tusker, or pulse a 15y Attack/Accuracy aura from a Saurian.',
-        scale = 'Only ranged weapon skills spend ammo. No ranged distance penalty at Lv10+. Ranged weaponskills heal your active beast for 15-22% Max HP and grant it +250 TP.',
+        core  = 'Axe in Main and dagger in Sub give A+ skill in both hands outside Saurian mode. Fight beside your Tusker and transfer single-target hate to it.',
+        scale = 'A landed technique heals your beast and grants 250 TP. Use an axe with a Tusker or a bow or crossbow with a Saurian.',
         live  = function(c)
             local pid = math.floor(num(c.kv, 'pet_id'))
             if pid == 1 or pid == 3 then
-                return 'Glacial Tusker Mode (Tank): your beast has +40-70% HP, -30% DT and AoE immunity, and receives 100% of your single-target threat + 80% of Cures cast on you.'
+                return 'Glacial Tusker. Stay in melee. Use Rimetusk Gore to recover hate and heal your beast.'
             elseif pid == 2 or pid == 4 then
                 return 'Volcanic Saurian Mode (Hybrid Support): projects a 15y Primeval Pack aura (+8-20 ACC/RACC & +8-15% ATK/RATK) with -25 Enmity.'
             end
-            return 'No Huntsman companion summoned.'
+            return 'No beast summoned. Equip an axe and dagger.'
         end,
         nxt   = function(c)
             if num(c.kv, 'pet_id') <= 0 then return 'Call Wild Raaz/Cehuetzi to tank bosses, or Stalker Raptor/Gabbrath for party DPS.' end
-            return 'Fire Ranged weaponskills to heal your companion (15-22% HP) and feed it +250 TP.'
+            if c.kv.pet_mode == 'saurian' then return 'Use Pack Supper or Pack Lunch for extra healing.' end
+            return 'Use Tusk Escort to reinforce hate or Trail Ration to heal your Tusker.'
         end,
     },
     bar = {
-        core  = 'Tracks your active Tusker or Saurian companion\'s HP%. Warden\'s Ration heals your beast every time you land an Archery or Marksmanship weaponskill.',
+        core  = 'Watch beast HP. Heal it with axe techniques in melee or ranged techniques in Saurian mode.',
         scale = 'Cures cast on you while a Tusker is out also forward 80% of the heal (+100% overheal) directly to the Tusker.',
         live  = function(c)
             if num(c.kv, 'pet_id') <= 0 then return 'No companion out.' end

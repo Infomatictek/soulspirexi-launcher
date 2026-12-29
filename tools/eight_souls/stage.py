@@ -91,6 +91,12 @@ def main():
         if 'who.job == 8' in source:
             raise SystemExit('Review the Dark Knight macro gate in the paired client')
         source = source.replace(after, after + '\n    ' + gate)
+    pet_gates = ('if who.job == 9 or who.job == 11 then return who.branch == 2 end\n'
+                 '    if who.job == 18 then return who.branch == 1 end')
+    if pet_gates not in source:
+        if 'who.job == 9' in source or 'who.job == 11' in source or 'who.job == 18' in source:
+            raise SystemExit('Review the pet tank macro gates in the paired client')
+        source = source.replace(gate, gate + '\n    ' + pet_gates)
     translated = source.encode('utf8')
     if not args.check:
         (out / names).parent.mkdir(parents=True, exist_ok=True)
@@ -126,6 +132,8 @@ def main():
                  'data/soul-companions.json', 'cache/manifest.json', 'cache/abilities.json', 'cache/souls.json']:
         path = out / CORE / file
         hashes[path.relative_to(out).as_posix()] = hashlib.sha256(path.read_bytes()).hexdigest()
+    hints = Path('dat-overlay/ROM/181/74.DAT')
+    hashes[hints.as_posix()] = hashlib.sha256((out / hints).read_bytes()).hexdigest()
     inventory = out / 'private-overlay.json'
     report = dict(files=hashes, channel='private', signed=False,
                   inputManifest=hashlib.sha256((ROOT / 'channels/testing/manifest.json').read_bytes()).hexdigest())
