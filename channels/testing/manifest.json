@@ -4,9 +4,9 @@
   "manifestVersion": "2.2.3-testing.110",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
-    "version": "candidate-d49c1991cdaa",
+    "version": "candidate-86bcb44d160d",
     "branch": "feat/retire-ws-talents",
-    "commit": "d49c1991cdaa4e1c2804757a22155f7ecbf702eb",
+    "commit": "86bcb44d160d147ce0e91255d1dffa08c416ef31",
     "dockerImage": "",
     "crystalJobsHooks": 27,
     "notes": "Retires Weapon Mastery and Soul Talents. Use Soul Actions and the native Weapon Skills menu. Bladewheel uses a Main chakram. Pair with the Main update containing patch 0158."
@@ -6031,15 +6031,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_core/cache/manifest.json",
       "targetPath": "soulspire_core/cache/manifest.json",
-      "sha256": "f3fac7ba192dd40aaf14e754f7d651f0728e08910cd541138f0e402a734e7472",
+      "sha256": "5d58fe4a767eb646879748cb4ce223a475b827f060b89db7227ba2ffd0a0a1d7",
       "size": 1976
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_core/cache/souls.json",
       "targetPath": "soulspire_core/cache/souls.json",
-      "sha256": "53ba63da42c263d2f31bc656355ec90e7f01a2041ca1b018df0c5630eba50577",
-      "size": 129376
+      "sha256": "764c876bd956f2cc6a3c4afbcddff3fb03984e62d80969a9b883946d1289263f",
+      "size": 129163
     },
     {
       "category": "addon",
@@ -6227,8 +6227,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_core/soulspire_core.lua",
       "targetPath": "soulspire_core/soulspire_core.lua",
-      "sha256": "00373534a4d1124d5bfb1777bf54f4bb6312cc96865b79b356e8121e0b0693a9",
-      "size": 59116
+      "sha256": "da9064646f197d0ff082f2ec0e82f7ad4b2dea4839d9e2207720136f4364ce12",
+      "size": 59092
     },
     {
       "category": "addon",
@@ -9636,8 +9636,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/abilities.json",
       "targetPath": "vanacore/soulspire_core/cache/abilities.json",
-      "sha256": "8bd25ebf3475e497007d22a2057fafbd19be920f8f96f6642945ddf077d66680",
-      "size": 371835
+      "sha256": "a91c3ee68aa2a0ca5f2d7759404a9d360c9805e6a0877f8e22d151d6a559a230",
+      "size": 371931
     },
     {
       "category": "addon",
@@ -9650,15 +9650,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/manifest.json",
       "targetPath": "vanacore/soulspire_core/cache/manifest.json",
-      "sha256": "cf5082653c769eb984797b7dda4e4d4735dbdc8bd59ea55f99e76ddac9aada41",
+      "sha256": "bafd4c14c55d43bd4797e479b806dc08d31a89f5fe4dc9ad0088d5f30e8bbb68",
       "size": 1978
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/souls.json",
       "targetPath": "vanacore/soulspire_core/cache/souls.json",
-      "sha256": "52c8e9fe94d75a5de959db451a02645c144b5f2bb533c4ee39a7b9f6a23601ed",
-      "size": 136245
+      "sha256": "1bde4133af5d905b1e4f5ff20f86f875db19a42031d1812adb59c6674be2d419",
+      "size": 136270
     },
     {
       "category": "addon",
@@ -9895,8 +9895,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_actions.tsv",
       "targetPath": "vanacore/soulspire_core/data/soul_actions.tsv",
-      "sha256": "ec5e818b048dc8bd2a4044c65d509289691817d1e2c828ef65c04834094df492",
-      "size": 81065
+      "sha256": "3dd11dfde43c9ebfe2c48bca61ea78eb5bdbecf95385b042b3897aa6b953568c",
+      "size": 81161
     },
     {
       "category": "addon",
@@ -11134,8 +11134,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_guides.lua",
       "targetPath": "vanacore/soulspire_core/data/soul_guides.lua",
-      "sha256": "36f8d3819e11f8fb50e97e74578d0848b01a6ea2d9a08b9ad8cc545ff7eb3c0a",
-      "size": 407137
+      "sha256": "fe830a3a24e56263318075c1180f6f791745e48c7e18422c65bbc199c23809ff",
+      "size": 407184
     },
     {
       "category": "addon",
@@ -13531,11 +13531,11 @@
   "clientDataCache": {
     "schemaVersion": 1,
     "protocolVersion": 2,
-    "contentVersion": "2026.11.22-66-souls-approved+c6ae63bf.192c8fd5d21c",
-    "contentHash": "192c8fd5d21c",
+    "contentVersion": "2026.11.22-66-souls-approved+6b17bae4.f9c9c75cd657",
+    "contentHash": "f9c9c75cd657",
     "registryHash": "6b17bae45c34b02d",
     "manifestTargetPath": "soulspire_core/cache/manifest.json",
-    "manifestSha256": "f3fac7ba192dd40aaf14e754f7d651f0728e08910cd541138f0e402a734e7472",
+    "manifestSha256": "5d58fe4a767eb646879748cb4ce223a475b827f060b89db7227ba2ffd0a0a1d7",
     "packageCount": 6
   },
   "candidateId": "default-27hook",

@@ -767,15 +767,15 @@ astromancer	spell	218	World Ender	Follow Starfall. Requires 30% max MP. Spend al
 astromancer	spell	219	Starfall	Follow an elemental finisher on the same enemy. 10% max MP.
 astromancer	ability	587	Aether Draw	Restores 10% maximum MP. Self only. Recast 90s.
 astromancer	ability	818	Abandon Chain	Drop a pending continuation so you can start a new elemental chain.
-bladewheel	weaponskill	241	Pirouette Toss	Requires a Main chakram. Gain one Finishing Move, or two at 3000 TP.
-bladewheel	weaponskill	242	Whirling Waltz	Requires a Main chakram. Deal Light damage and heal nearby allies.
-bladewheel	weaponskill	243	Ricochet Tango	Requires a Main chakram. Throw a three-hit attack.
-bladewheel	weaponskill	244	Crimson Samba	Requires a Main chakram. Deal Dark damage and drain HP.
-bladewheel	weaponskill	245	Stutter Disc	Requires a Main chakram. Lower the target's magic evasion.
-bladewheel	weaponskill	246	Feathered Ring	Requires a Main chakram. Inflict Bewildered Daze. More TP improves critical chance.
-bladewheel	weaponskill	247	Bolero Cyclone	Requires a Main chakram. Deal Wind damage and lower evasion.
-bladewheel	weaponskill	248	Flamenco Finale	Requires a Main chakram. Spend all Finishing Moves for extra damage.
-bladewheel	weaponskill	249	Tarantella Storm	Requires a Main chakram. Five hits. A critical hit grants Haste Samba.
-bladewheel	weaponskill	250	Grand Jete	Requires a Main chakram. Lower the target's defense.
-bladewheel	weaponskill	251	Aurora Fandango	Requires a Main chakram. Four hits. Lower evasion and gain Haste Samba.
-bladewheel	weaponskill	252	Terpsichore Halo	Requires a Main chakram. Terpsichore's Halo. Light damage and Aftermath. TP extends its duration.
+bladewheel	weaponskill	241	Pirouette Toss	Lv. 10. Requires a Main chakram. Gain one Finishing Move, or two at 3000 TP.
+bladewheel	weaponskill	242	Whirling Waltz	Lv. 14. Requires a Main chakram. Deal Light damage and heal nearby allies.
+bladewheel	weaponskill	243	Ricochet Tango	Lv. 25. Requires a Main chakram. Throw a three-hit attack.
+bladewheel	weaponskill	244	Crimson Samba	Lv. 35. Requires a Main chakram. Deal Dark damage and drain HP.
+bladewheel	weaponskill	245	Stutter Disc	Lv. 44. Requires a Main chakram. Lower the target's magic evasion.
+bladewheel	weaponskill	246	Feathered Ring	Lv. 52. Requires a Main chakram. Inflict Bewildered Daze. More TP improves critical chance.
+bladewheel	weaponskill	247	Bolero Cyclone	Lv. 57. Requires a Main chakram. Deal Wind damage and lower evasion.
+bladewheel	weaponskill	248	Flamenco Finale	Lv. 64. Requires a Main chakram. Spend all Finishing Moves for extra damage.
+bladewheel	weaponskill	249	Tarantella Storm	Lv. 74. Requires a Main chakram. Five hits. A critical hit grants Haste Samba.
+bladewheel	weaponskill	250	Grand Jete	Lv. 75. Requires a Main chakram. Lower the target's defense.
+bladewheel	weaponskill	251	Aurora Fandango	Lv. 75. Requires a Main chakram. Four hits. Lower evasion and gain Haste Samba.
+bladewheel	weaponskill	252	Terpsichore Halo	Lv. 75. Requires a Main chakram. Terpsichore's Halo. Light damage and Aftermath. TP extends its duration.

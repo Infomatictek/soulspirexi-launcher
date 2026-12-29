@@ -1,6 +1,6 @@
 {
-  "contentHash": "118ab4cc4ce6",
-  "contentVersion": "2026.11.22-66-souls-approved+6b17bae4.118ab4cc4ce6",
+  "contentHash": "fc3e38791a56",
+  "contentVersion": "2026.11.22-66-souls-approved+6b17bae4.fc3e38791a56",
   "entitiesVersion": "2026.11.22-phase4-complete",
   "idLockStatus": "locked",
   "minCoreSchemaVersion": 1,
@@ -2669,7 +2669,7 @@
       "highlights": [
         "Stand still and face the enemy to throw. Moving restarts the delay.",
         "Equip a second chakram in Sub to alternate hands. Leave Ranged empty.",
-        "Equip a chakram in Main to use the 12 Bladewheel Throwing weapon skills."
+        "Equip a chakram in Main. More skills unlock as Throwing rises, with all 12 available at level 75."
       ],
       "icon": "bladewheel",
       "iconPath": "crystalsocket/assets/bladewheel.png",

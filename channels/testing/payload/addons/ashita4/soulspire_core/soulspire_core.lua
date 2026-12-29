@@ -654,7 +654,7 @@ ashita.events.register('command', 'soulspire_core_command', function(e)
             log(('  [%.2fs] req=%d op=%s ws=%d out=%s lat=%.1fms pkts=%d bytes=%d ret=%d cache=%s reason=%s'):format(
                 r.completedAt or 0, r.reqId or 0, tostring(r.op), r.wsId or 0, tostring(r.outcome),
                 r.latencyMs or 0, r.packetsIn or 0, r.bytesIn or 0, r.retries or 0,
-                tostring(r.cacheHit), r.protocolVersion or 1, tostring(r.timeoutReason or 'none')
+                tostring(r.cacheHit), tostring(r.timeoutReason or 'none')
             ))
         end
     elseif sub == 'debug' then

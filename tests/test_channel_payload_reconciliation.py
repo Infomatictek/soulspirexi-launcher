@@ -145,6 +145,7 @@ class ChannelPayloadReconciliationTests(unittest.TestCase):
             legacy = {"mouse_lifecycle_test.lua", "soulspire_core_test.lua", "sync_reliability_test.lua"}
             core_cases = [(stable_core if path.name in legacy else core_dir, path.relative_to(core_dir))
                           for path in tests]
+            core_cases.append((core_dir, REPO_ROOT / "tests/ashita_without_talents.lua"))
             try:
                 from lupa.luajit21 import LuaRuntime  # type: ignore[import-not-found]
             except ImportError:
