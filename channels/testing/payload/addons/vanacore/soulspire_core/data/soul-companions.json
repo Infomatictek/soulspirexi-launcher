@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "registryVersion": "2026.11.22-66-souls-approved",
-  "companionHash": "e5c70020b4151a9f",
+  "companionHash": "e2b54d9a5b56ebb9",
   "trustSpellBaseId": 896,
   "trustSpellLastSoulId": 961,
   "trustSpellMaxId": 1023,
@@ -108,7 +108,7 @@
       "iconAsset": "assets/crystals/blackbelt.png",
       "iconId": 22,
       "iconIdV2": 1010,
-      "description": "Wayfarer (MNK Damage) - Pure Hand-to-Hand striker (Lv10+): restricted strictly to Hand-to-Hand weapons or bare..."
+      "description": "Wayfarer (MNK Damage) - Choose Iron Palm against evasion, Dancing Crane against armor or Flowing River in a long fight."
     },
     {
       "spellId": 902,
@@ -244,7 +244,7 @@
       "iconAsset": "assets/crystals/royaltactician.png",
       "iconId": 22,
       "iconIdV2": 1014,
-      "description": "Arbiter (RDM Support) - Choose a useful enfeeble, then make the tactical decision of who receives your order."
+      "description": "Arbiter (RDM Support) - Prepare Haste, Refresh and Phalanx, then reserve Stasis for the tank."
     },
     {
       "spellId": 910,
@@ -257,11 +257,11 @@
       "displayName": "Conflux",
       "abbreviation": "CFL",
       "roleCategory": "dps",
-      "positioningProfile": "backline_16y",
+      "positioningProfile": "melee",
       "iconAsset": "assets/crystals/scarletweaver.png",
       "iconId": 22,
       "iconIdV2": 1010,
-      "description": "Conflux (RDM Damage) - Commit to one offensive form. Yin focuses elemental spell damage. Yang focuses ordinary Sword..."
+      "description": "Conflux (RDM Damage) - Pair Ice and Lightning for Shatter on short fights. Use Fire and Wind for Wildfire on durable..."
     },
     {
       "spellId": 911,
@@ -278,7 +278,7 @@
       "iconAsset": "assets/crystals/trickster.png",
       "iconId": 22,
       "iconIdV2": 1014,
-      "description": "Trickster (THF Support) - Position behind the party member who should take threat, and weaken the enemy with..."
+      "description": "Trickster (THF Support) - Steal Momentum first, then choose Strength against melee or Resolve against magic."
     },
     {
       "spellId": 912,
@@ -295,7 +295,7 @@
       "iconAsset": "assets/crystals/bandit.png",
       "iconId": 22,
       "iconIdV2": 1010,
-      "description": "Opportunist (THF Damage) - Time a landed Dagger or Sword weapon skill to exploit a weakness and reclaim TP."
+      "description": "Opportunist (THF Damage) - Watch for a natural opening. Use Find the Gap to supply a missing one."
     },
     {
       "spellId": 913,
@@ -312,7 +312,7 @@
       "iconAsset": "assets/crystals/phantom.png",
       "iconId": 22,
       "iconIdV2": 1000,
-      "description": "Phantom (THF Tank) - A Dagger or Katana evasion tank that opens with direct threat and maintains it as enemy swings..."
+      "description": "Phantom (THF Tank) - Pull with Pilfer and protect allies with a stolen trick."
     },
     {
       "spellId": 914,
@@ -329,7 +329,7 @@
       "iconAsset": "assets/crystals/templar.png",
       "iconId": 22,
       "iconIdV2": 1038,
-      "description": "Lightkeeper (PLD Healer) - Frontline Holy Light & Perpetual Majesty AoE Cure Crusader (Lv10+, Club+Shield): splashes..."
+      "description": "Lightkeeper (PLD Healer) - Hold Grace in melee. Keep the shield pulse on the most exposed injured ally."
     },
     {
       "spellId": 915,
@@ -363,7 +363,7 @@
       "iconAsset": "assets/crystals/oathbreaker.png",
       "iconId": 22,
       "iconIdV2": 1010,
-      "description": "Oathbreaker (PLD Damage) - Commit before combat to vulnerable Great Sword pressure or a reactive retaliation vow."
+      "description": "Oathbreaker (PLD Damage) - Maintain the three blessings and condemn the main enemy."
     },
     {
       "spellId": 917,

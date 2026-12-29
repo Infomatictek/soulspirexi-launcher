@@ -162,36 +162,6 @@ astromancer	spell	210	Worldsplitter	Earth Ancient Magic against one enemy. Costs
 astromancer	spell	212	Thunderstar	Thunder Ancient Magic against one enemy. Costs 22% max MP. 18s shared recovery. Can trigger Astral Saturation.
 astromancer	spell	214	Tidal Cataclysm	Water Ancient Magic against one enemy. Costs 22% max MP. 18s shared recovery. Can trigger Astral Saturation.
 astromancer	ability	587	Gather Aether	Recover 10% of your maximum MP. 90s recast.
-scarletweaver	spell	144	Searing Needle	Single-target flame stitch. Yin increases its damage. 3s recast.
-scarletweaver	spell	149	Rime Stitch	Single-target frost stitch. Yin increases its damage. 3s recast.
-scarletweaver	spell	154	Gale Needle	Single-target wind stitch. Yin increases its damage. 3s recast.
-scarletweaver	spell	159	Copper Stitch	Single-target earth stitch. Yin increases its damage. 3s recast.
-scarletweaver	spell	164	Storm Needle	Single-target lightning stitch. Yin increases its damage. 3s recast.
-scarletweaver	spell	169	Tide Stitch	Single-target tidal stitch. Yin increases its damage. 3s recast.
-scarletweaver	spell	145	Scarlet Spindle	Stronger single-target flame weave. Yin increases its damage. 6s recast.
-scarletweaver	spell	165	Violet Shuttle	Stronger single-target lightning weave. Yin increases its damage. 7s recast.
-scarletweaver	spell	156	Tempest Loom	Commit to a strong single-target wind weave. Yin increases its damage. 12s recast.
-scarletweaver	ability	759	Spellweave	Enter Yin to strengthen your Scarlet Weaver spells. In combat, both forms share a 12s recast and a 2s recovery.
-scarletweaver	ability	786	Bladeweave	Enter Yang to strengthen regular main-hand sword hits. In combat, both forms share a 12s recast and a 2s recovery.
-royaltactician	spell	56	Break Stride	Hinder one enemy attack speed. Landing this opens Advance. 20s recast.
-royaltactician	spell	58	Seize Initiative	Interfere with one enemy action. Landing this opens Advance. 10s recast.
-royaltactician	spell	254	Obscure Aim	Reduce one enemy accuracy. Landing this opens Recompose. 10s recast.
-royaltactician	spell	59	Quiet Front	Stop one enemy from casting magic. Landing this opens Recompose. 10s recast.
-royaltactician	spell	260	Unravel Defense	Remove one enemy enhancement and reopen the last order you issued. 10s recast.
-royaltactician	ability	787	Issue Order	Issue the order opened by your latest successful enfeeble. Costs no MP. Targets one party member or yourself. 18s recast.
-bandit	ability	556	Back Alley Strike	Prepare a critical strike from behind. Lasts up to 20s. 45s recast.
-bandit	ability	557	Find the Gap	Read one enemy for a personal opening that qualifies your next landed weapon skill for Opportunism. Lasts 15s. 24s recast.
-trickster	ability	588	Pass the Blame	Route your next qualifying hit or weapon skill threat to the party member between you and your enemy. Lasts up to 20s. 35s recast.
-phantom	ability	553	Phantom's Dare	Challenge one enemy for threat and guard one magical or breath hit within 6s. 15y range. 18s recast.
-oathbreaker	spell	28	Ashen Judgment	Strike one enemy with light from range. Costs 15 MP. 15s recast.
-oathbreaker	ability	560	Vow of Condemnation	Commit before combat to stronger Great Sword swings and 10% more damage taken from enemies. Vows share a 5s recast.
-oathbreaker	ability	767	Vow of Absolution	Commit before combat to retaliation. Losing at least 8% max HP to one enemy hit opens an empowered Reckoning. Vows share a 5s recast.
-oathbreaker	ability	558	Reckoning	Strike with your Great Sword. An armed retaliation doubles damage against the enemy that hit you. 18s recast.
-oathbreaker	ability	1774	Forsaken Grace	Convert eligible defensive and restorative gear bonuses into offensive power.
-oathbreaker	ability	1775	Divine Blade	Ordinary great sword attacks deal 60% physical and 40% Light damage before defenses.
-oathbreaker	ability	1776	Divine Critical	A critical swing increases its Light damage by 25%.
-oathbreaker	ability	1777	Retribution	Damage from your engaged enemy to you or a nearby ally readies Divine Indictment.
-oathbreaker	ability	1778	Communion	During Divine Communion, the first damaging swing of each round restores MP.
 shinobi	spell	338	Shadow Squadron: Ichi	Summon 2 offensive shadow clones against your engaged enemy (max 5 active, 25-30s, zero defensive shadows). 20s recast.
 shinobi	spell	339	Shadow Squadron: Ni	Summon 3 offensive shadow clones against your engaged enemy (max 5 active, 25-30s, zero defensive shadows). 30s recast.
 shinobi	spell	320	False Assault	Squad feint strike that creates a 12s Opening (+25% potency or +2s duration on your next different squad command). Advances tactical phase. 12s recast.
@@ -401,9 +371,6 @@ chiweaver	ability	787	Quiet Current	Spend 12 Chi to restore MP to another party 
 chiweaver	ability	941	Resonant Chi	Burst with Light and heal allies within 16 yalms of you.
 chiweaver	ability	942	Tranquil Lotus	Heal nearby allies and grant Regen, improved healing received and lower enmity for 15s.
 chiweaver	ability	943	Inner Harmony	Strengthen Chi bolts and healing pulses for 18s.
-blackbelt	ability	549	Dodge	Gain ability haste and Subtle Blow for 60s. No evasion bonus.
-blackbelt	ability	550	Recenter	While engaged, spend 150 TP to remove Attack Down from yourself. No healing. 45s recast.
-blackbelt	weaponskill	1	Combo	During Third Step, end Combo with a stronger kick. Otherwise the next round spends Third Step on a more accurate lead punch.
 valkyrie	ability	543	Covenant of Might	Lend Attack to nearby allies at the cost of your own. Repeat to end or choose another Covenant.
 valkyrie	ability	545	Guard Covenant	Lend Defense to nearby allies at the cost of your own. Repeat to end or choose another Covenant.
 valkyrie	ability	549	Covenant of Wisdom	Lend Magic Attack to nearby allies at the cost of your own. Repeat to end or choose another Covenant.
@@ -500,6 +467,20 @@ huntsman	ability	1717	Warden's Ration	Heal your beast and grant it TP with arche
 huntsman	ability	1718	Primeval Pack	Increase maximum HP and ranged skill. Gain Store TP while your beast is active.
 huntsman	ability	1719	Apex Bond	Choose a tusker to hold enemies or a saurian to strengthen your party.
 skyborn	ability	1770	Guarded Landing	Raise maximum HP and polearm skill. Intercept a hit with Skyward Guard from level 30 to gain a ward.
+scarletweaver	ability	784	Arcane Focus	Cycle through active fusions on this enemy. Newest first.
+scarletweaver	spell	144	Searing Needle	Deal Fire damage. Leave an imprint or complete the waiting pair.
+scarletweaver	spell	149	Rime Stitch	Deal Ice damage. Leave an imprint or complete the waiting pair.
+scarletweaver	spell	154	Gale Needle	Deal Wind damage. Leave an imprint or complete the waiting pair.
+scarletweaver	spell	159	Copper Stitch	Deal Earth damage. Leave an imprint or complete the waiting pair.
+scarletweaver	spell	164	Storm Needle	Deal Lightning damage. Leave an imprint or complete the waiting pair.
+scarletweaver	spell	169	Tide Stitch	Deal Water damage. Leave an imprint or complete the waiting pair.
+scarletweaver	weaponskill	32	Rupture	End the selected fusion for 50-100% of its remaining damage now.
+scarletweaver	weaponskill	33	Reverberation	Copy 20-80% into a free slot. Each original can be copied once.
+scarletweaver	weaponskill	34	Refract	Salvage 25-100% as two imprints for your next two spells.
+scarletweaver	weaponskill	35	Confluence	Combine two or three effects in one slot. Keep 60-100% of each.
+scarletweaver	spell	145	Scarlet Spindle	Deal Fire damage and leave a Fire imprint. The slower cast hits harder than Searing Needle.
+scarletweaver	spell	165	Violet Shuttle	Deal Lightning damage and leave a Lightning imprint. Pair with Ice for immediate Shatter.
+scarletweaver	spell	156	Tempest Loom	Deal Wind damage and leave a Wind imprint. Pair with Fire for a stronger Wildfire.
 scarletweaver	ability	1774	Spell Memory	An elemental hit leaves an imprint on this enemy for 60 combat seconds. A full resist leaves memory unchanged.
 scarletweaver	ability	1775	Spell Fusion	Pair two elemental hits on a foe to create a fusion. Up to three ongoing effects can stay active.
 scarletweaver	ability	1776	Arcane Control	Manipulate active fusions with a sword at any TP. These skills give no TP and start no skillchains.
@@ -509,12 +490,92 @@ scarletweaver	ability	1779	Fusion Mastery	Increase the power of new fusions by 8
 scarletweaver	ability	1780	Sword Cadence	Gain 10 Store TP on regular sword swings.
 scarletweaver	ability	1781	Elemental Aim	Gain 20 magic accuracy on elemental spells and their fusions.
 scarletweaver	ability	1782	Exact Cut	Gain 20 accuracy on the four sword techniques.
+royaltactician	ability	759	Composure	Double your own core buff durations and gain accuracy.
+royaltactician	ability	532	Chainspell	Cast instantly for 30s. Preparation and debt timers still apply.
+royaltactician	spell	57	Haste	Speed up attacks by 10% to 25%, based on level. Does not stack with Steal Momentum.
+royaltactician	spell	109	Refresh	Restore 2 / 2 / 3 / 3 / 4 / 5 / 5 / 6 MP every 3s of active time.
+royaltactician	spell	106	Phalanx	Subtract 5 / 8 / 12 / 17 / 22 / 27 / 32 / 35 damage per qualifying hit, down to zero.
+royaltactician	spell	108	Regen	Restore 5 / 8 / 11 / 14 / 17 / 20 / 23 / 25 HP every 3s of active time.
+royaltactician	spell	43	Protect	Raise defense by 10 / 12 / 14 / 16 / 18 / 20 / 22 / 25%.
+royaltactician	spell	48	Shell	Reduce magic damage by 5 / 7 / 9 / 11 / 13 / 15 / 18 / 20%.
+royaltactician	spell	60	Barfire	Raise Fire resistance by 20 / 30 / 40 / 55 / 70 / 85 / 95 / 100. Replace the prior elemental ward.
+royaltactician	spell	61	Barblizzard	Raise Ice resistance by 20 / 30 / 40 / 55 / 70 / 85 / 95 / 100. Replace the prior elemental ward.
+royaltactician	spell	62	Baraero	Raise Wind resistance by 20 / 30 / 40 / 55 / 70 / 85 / 95 / 100. Replace the prior elemental ward.
+royaltactician	spell	63	Barstone	Raise Earth resistance by 20 / 30 / 40 / 55 / 70 / 85 / 95 / 100. Replace the prior elemental ward.
+royaltactician	spell	64	Barthunder	Raise Lightning resistance by 20 / 30 / 40 / 55 / 70 / 85 / 95 / 100. Replace the prior elemental ward.
+royaltactician	spell	65	Barwater	Raise Water resistance by 20 / 30 / 40 / 55 / 70 / 85 / 95 / 100. Replace the prior elemental ward.
+royaltactician	spell	1	Cure	Restore 40% of a healer's Cure I. Low-cost top-up.
+royaltactician	spell	23	Dia	Reduce defense by 5% and deal 1 Light damage every 3s. Echoes skip sleeping targets. Existing ticks wake normally.
+royaltactician	spell	258	Bind	Root one susceptible enemy. Direct damage ends the root. No silence or stun.
+royaltactician	spell	96	Perpetuate	Extend this caster's core enhancements by 25 / 30 / 35 / 40s at 10 / 30 / 50 / 75.
+royaltactician	spell	99	Borrowed Time	Lend one early use of an eligible job ability. Apply the remaining cooldown plus the new recast and surcharge.
+royaltactician	spell	107	Temporal Stasis	First hostile hit opens a 25-45s deferral window including that hit. Recast begins on activation.
+royaltactician	spell	113	Bind: Cure	Cross below 30% HP and survive. Restore 12% maximum HP as a fixed rescue, already adjusted for this role.
+royaltactician	spell	114	Bind: Phalanx	After a physical hit costing at least 12% max HP, apply single-target Phalanx for 90s.
+royaltactician	spell	115	Bind: Reflect	On hostile magic damage, intercept the current hit with one Arcane Mirror charge.
+royaltactician	weaponskill	144	Second Hand	Extend each ally's shortest core buff by 15-35s.
+royaltactician	weaponskill	145	Pendulum	Recover 4-10% of your own max MP.
+royaltactician	spell	2	Cure II	Restore 40% of a healer's Cure II.
+royaltactician	spell	116	Arcane Mirror	Prevent 25 / 30 / 35 / 40 / 40 / 45 / 50 / 50% of a damaging spell and return the prevented amount once to its caster.
+royaltactician	spell	72	Barsleep	Raise Sleep resistance by 10 / 15 / 20 / 25 / 35 / 45 / 50 at 20-75. Replace the prior status ward.
+royaltactician	spell	73	Barpoison	Raise Poison resistance by 10 / 15 / 20 / 25 / 35 / 45 / 50 at 20-75. Replace the prior status ward.
+royaltactician	spell	74	Barparalyze	Raise Paralysis resistance by 10 / 15 / 20 / 25 / 35 / 45 / 50 at 20-75. Replace the prior status ward.
+royaltactician	spell	75	Barblind	Raise Blindness resistance by 10 / 15 / 20 / 25 / 35 / 45 / 50 at 20-75. Replace the prior status ward.
+royaltactician	spell	76	Barsilence	Raise Silence resistance by 10 / 15 / 20 / 25 / 35 / 45 / 50 at 20-75. Replace the prior status ward.
+royaltactician	spell	77	Barpetrify	Raise Petrification resistance by 10 / 15 / 20 / 25 / 35 / 45 / 50 at 20-75. Replace the prior status ward.
+royaltactician	spell	78	Barvirus	Raise Disease resistance by 10 / 15 / 20 / 25 / 35 / 45 / 50 at 20-75. Replace the prior status ward.
+royaltactician	spell	117	Quicken	At 20 / 40 / 60 / 75 add 10 / 15 / 20 / 25 Fast Cast and Snapshot and cut attack delay by 5 / 7 / 9 / 10%.
+royaltactician	spell	118	Bind: Erase	Remove a newly landed Erase-eligible effect immediately after application.
+royaltactician	weaponskill	146	Minute Hand	Speed up a busy caster's next spell by 10-30%.
+royaltactician	spell	216	Gravity	Reduce movement speed 25%. No attack-speed or evasion penalty.
+royaltactician	ability	787	Spontaneity	Give an ally one instant cast within 15s. Normal MP cost.
+royaltactician	spell	253	Sleep	Sleep one susceptible enemy. Damage wakes it.
+royaltactician	spell	119	Crimson Spikes	Return Fire damage when an enemy lands a melee attack. Recover 1 to 3 MP per hit.
+royaltactician	spell	3	Cure III	Restore 40% of a healer's Cure III.
+royaltactician	spell	260	Spellsteal	Remove one eligible enhancement. Grant a matching party benefit within 16y from the theft table.
+royaltactician	spell	110	Bind: Refresh	Cross below 20% MP. Apply the current Refresh amount for 90s on this ally.
+royaltactician	weaponskill	147	Borrowed Edge	Keep an unused loan available for 10-30s longer.
+royaltactician	spell	143	Erase	Remove one eligible Erase effect by server priority. Leave protected mechanics intact.
+royaltactician	spell	111	Twin Weave	Echo the next direct spell, cure or damaging weapon skill on one target at 20% to 35% power.
+royaltactician	ability	595	Convert	Swap your own HP and MP. Check your remaining MP first.
+royaltactician	spell	44	Bind: Haste	On natural expiry of Haste, restore it for 90s. No trigger on dispel or overwrite.
+royaltactician	weaponskill	148	Hourglass	Extend one active Stasis by 3-7s. No new capacity.
+royaltactician	spell	45	Temporal Anchor	On expiry or below 30% HP, restore part of the HP lost to enemies, up to 25% of maximum HP.
+royaltactician	spell	259	Sleep II	Longer single-target sleep. Damage wakes it. Sleep I cannot shorten it.
+royaltactician	spell	4	Cure IV	Restore 40% of a healer's Cure IV. Use when one large heal must also pay debt.
+royaltactician	spell	46	Bind: Ward	After elemental damage give +100 resistance to that element for 60s.
+royaltactician	weaponskill	149	Reprise	Strengthen the next eligible bound spell by 10-30%.
+royaltactician	spell	54	Prismatic Mirror	One charge per ally.
+royaltactician	spell	84	Prismatic Bar	Raise all elemental and status resistances and reduce incoming breath damage for the party.
+royaltactician	spell	47	Bind: Quicken	After a valid combat ability give this ally 30s of Quicken. Exclude menu selection and borrowed abilities.
+royaltactician	weaponskill	150	Meridian Cut	Add 8-16% to the next allied elemental burst within 30s.
+royaltactician	spell	55	Sovereign Seal	Each ally ignores one ordinary dispel action against this caster's enhancements.
+royaltactician	spell	49	Bind: Stasis	Survive a hit crossing below 20% HP. Start 30s of 40% suspension, capped at 40% max HP, from the next hit.
+royaltactician	spell	97	Grand Verdict	Fill core timers.
+royaltactician	weaponskill	151	Midnight Bell	Heal 5-12% for allies in Stasis or repayment. Debt comes first.
 royaltactician	ability	1774	Forethought	Preserve eligible enchantments while their recipient is out of combat.
 royaltactician	ability	1775	Expansive Magic	Share core enhancements with party members within 16 yalms. Composure extends your own buffs.
 royaltactician	ability	1776	Healing Support	Cures restore 40% of the usual healer amount before the target's bonuses.
 royaltactician	ability	1777	Timecraft	Gain Fast Cast, Enhancing Magic skill, maximum MP and Refresh as you level.
 royaltactician	ability	1778	Arcane Economy	Reduce the MP cost of core enhancements, time spells and bindings. The saving grows with your level.
 royaltactician	ability	1779	Binding Chain	Bind two different reactions to one hostile action. Protection resolves before recovery.
+trickster	ability	553	Steal Strength	Take Attack for the party. Share a timer with the next four thefts.
+trickster	ability	740	Steal Protection	Take Defense. A good second choice on a physical pull.
+trickster	ability	833	Steal Precision	Take Accuracy when party attacks are missing.
+trickster	ability	840	Steal Fortune	Take critical rate for an offensive window.
+trickster	ability	662	Steal Resolve	Take Magic Defense Bonus against casters.
+trickster	ability	673	Steal Momentum	Slow your foe and give the party Haste. Has its own slot and timer.
+trickster	ability	680	Pickpocket	Divide up to 100 + twice your level in enemy TP.
+trickster	ability	682	Steal Essence	Divide up to 10 + your level in enemy MP.
+trickster	ability	596	Pass the Blame	Send the next damaging round's or skill's hate to a chosen ally.
+trickster	ability	788	Grand Heist	For 60s improve stat theft, sabotage timing and passive taxes.
+trickster	weaponskill	16	Rigged Blade	Cut a normal attack by 20-40% every 15s.
+trickster	weaponskill	17	Sleight of Hand	Take another 10-20 points of enemy TP gain. Combined cap 40%.
+trickster	weaponskill	18	Underhand Strike	Cut a TP move by 10-20% every 30s.
+trickster	weaponskill	19	Distraction	Cut an offensive spell by 15-30% every 20s.
+trickster	weaponskill	20	False Promise	Divert 15-35% of an enemy heal to your party every 20s.
+trickster	weaponskill	23	Double Cross	Reduce critical bonus damage and raise party critical rate.
+trickster	weaponskill	24	Expose the Fraud	Punish evasion, blocks or a defense buff with 5-12% more damage taken.
 trickster	ability	1774	Grand Larceny	Steal up to three different attributes from your engaged foe for your party.
 trickster	ability	1775	Unfair Exchange	Divert part of your engaged foe's HP, MP and TP gains to party members.
 trickster	ability	1776	Counterfeit	Copy an eligible enemy buff to your party for 60 seconds.
@@ -525,12 +586,41 @@ trickster	ability	1538	Evasion Bonus	Gain up to 20 evasion as you level.
 trickster	ability	1603	Subtle Blow	Your direct attacks give enemies less TP.
 trickster	ability	1782	Low Profile	Reduce the enmity your actions generate.
 trickster	ability	1555	Treasure Hunter	Gain Treasure Hunter I at level 10 and II at 50.
+bandit	ability	553	Gap: Overextend	Find the Gap. Force Overextended on your foe. All six choices share a recast.
+bandit	ability	740	Gap: Exposed	Find the Gap. Force Exposed on your foe. All six choices share a recast.
+bandit	ability	833	Gap: Distracted	Find the Gap. Force Distracted on your foe. All six choices share a recast.
+bandit	ability	840	Gap: Exhausted	Find the Gap. Force Exhausted on your foe. All six choices share a recast.
+bandit	ability	662	Gap: Predictable	Find the Gap. Force Predictable on your foe. All six choices share a recast.
+bandit	ability	673	Gap: Unbalanced	Find the Gap. Force Unbalanced on your foe. All six choices share a recast.
+bandit	weaponskill	16	Rend	After the foe lands a hit, deepen Laceration for more dagger damage.
+bandit	weaponskill	17	Splinter	After a cast, block, guard or parry, deepen Fracture to bypass armor.
+bandit	weaponskill	18	Cheap Shot	After a miss or evade, deepen Debilitation and crit on first contact.
+bandit	weaponskill	19	Aggravate	After a TP move, deepen Trauma for stronger weapon skills.
+bandit	weaponskill	20	No Mercy	Gain 3% per rank, or 4% from level 70. All injuries stay in place.
+bandit	ability	556	Twist the Knife	Add an extra injury rank on your next useful exploit.
+bandit	ability	588	Play Dirty	Use another opening if your next injury skill lacks a match.
+bandit	ability	667	Ruthless Intent	Add 3% damage per real rank to your next landed skill.
+bandit	ability	668	Coup de Grace	No Mercy treats each existing injury as III for one hit sequence.
 bandit	ability	1774	Opportunism	Watch the engaged foe's actions to create openings for your dagger techniques.
 bandit	ability	1775	Dismantling	Use Rend, Splinter, Cheap Shot and Aggravate to build four different injuries.
 bandit	ability	1776	Dirty Fighting	A matching dagger technique consumes an opening on a damaging hit for an immediate bonus.
 bandit	ability	1777	Fatal Flaw	Raise all four injuries to rank III to add a precision hit to subsequent damaging techniques.
 bandit	ability	1778	Dagger Training	Gain dagger skill, accuracy and DEX as you level.
 bandit	ability	1554	Dual Wield	Use two daggers together. Their attack delay falls by up to 25%.
+phantom	ability	553	Pilfer	Challenge at 15y. Strip a buff if possible and always pocket a trick.
+phantom	ability	555	Fence	Spend the pocketed trick. Use it before the 30s pocket expires.
+phantom	ability	557	Mug	Strike, drain HP and TP, then soften physical hits for 8s.
+phantom	ability	596	Accomplice	Take half an ally's hate on your foe and arm two Slip stacks.
+phantom	weaponskill	208	Point-Blank Shot	Fire one empowered status bolt. Bloody for healing, Holy for undead.
+phantom	weaponskill	209	Smoke Volley	Challenge engaged attackers and cut Accuracy. Damage only the target.
+phantom	weaponskill	16	Feinting Cut	Set a minimum of 1-3 Slip stacks before a heavy string.
+phantom	weaponskill	210	Cutpurse Shot	Take up to 100-300 TP and apply a coating.
+phantom	ability	554	Flee	Gain 50% movement speed for 20s without losing hate.
+phantom	weaponskill	17	Sleight of Hand	Extend a trick by 4-8s or stock one if both slots are empty.
+phantom	weaponskill	212	Viper's Veil	Reduce the next magic or breath hit within 30s by 50-90%.
+phantom	weaponskill	23	Double Cross	Land two dagger and bolt pairs. Both bolts can apply their coating.
+phantom	ability	533	Perfect Dodge	Evade eligible physical attacks for 30s. Magic still lands.
+phantom	weaponskill	24	Grand Heist	Unleash an enhanced trick, a heavy bolt and 20s of extra Evasion.
 phantom	ability	1774	Paired Assault	Each round pairs a dagger swing with a close-range bolt. Each strike checks accuracy separately.
 phantom	ability	1775	Double-Cross	Roll once each round for an extra dagger and bolt pair. Triple Attack improves the chance.
 phantom	ability	1776	Bolt Belt	Equip a status bolt in Sub as a coating. Switching directly between valid coatings preserves TP.
@@ -538,6 +628,28 @@ phantom	ability	1769	Elusive Presence	Evade an enemy melee attack to gain enmity
 phantom	ability	1778	Slip	Taking a physical hit grants one stack of damage reduction. Hold up to three stacks.
 phantom	ability	1779	Grand Larceny	Enemy spells, TP moves and eligible buffs open Hot Pocket for six seconds.
 phantom	ability	1552	Triple Attack	Triple Attack improves Double-Cross instead of adding a separate triple swing.
+templar	ability	559	Grace	Consecrate your shield with Grace. All four blessings share a recast.
+templar	ability	560	Resolve	Consecrate your shield with Resolve. All four blessings share a recast.
+templar	ability	604	Purity	Consecrate your shield with Purity. All four blessings share a recast.
+templar	ability	669	Deliverance	Consecrate your shield with Deliverance. All four blessings share a recast.
+templar	ability	787	Beacon of Light	Direct the next shield pulse to one injured ally within 30s.
+templar	ability	785	Salvation Shield	Restore 25-40% HP and reduce damage by 15% for 20s.
+templar	ability	790	Holy Radiance	Heal the party in 16y for 12% HP before Light.
+templar	ability	534	Benediction	Heal 60%, cleanse and run all four sanctuaries at full Light for 30s.
+templar	spell	1	Holy Mend	Heal one ally for a base 15% max HP. Use for a small wound between shield pulses.
+templar	spell	2	Restoration	Heal one ally for a base 35% max HP. Start early when the incoming damage is predictable.
+templar	spell	28	Sacred Flame	Deal Light damage to a single enemy.
+templar	spell	14	Cleansing Light	Remove the highest-priority eligible ailment. Ignore protected encounter effects.
+templar	weaponskill	160	Hallowed Strike	Grace. Heal the most injured ally for 8-16% before Light.
+templar	weaponskill	161	Unbroken Faith	Resolve. Give the lowest-HP ally 8-16% protection for 15s.
+templar	weaponskill	162	Pure Judgment	Purity. Cleanse one to three ailments from one ally.
+templar	weaponskill	165	Dawnbringer	Deliverance. Rescue the most injured ally for 12-24% before Light.
+templar	ability	670	Chivalry	Recover 15-30% of max MP. Keep your Light and TP.
+templar	spell	3	Light's Embrace	Regenerate 2% max HP every 3s for ten ticks. Snapshot the ordinary Light bonus on cast.
+templar	ability	705	Absolution	Cleanse up to three ailments from one ally.
+templar	spell	21	Consecration	Deal Light damage every three seconds for 30 seconds. The target can resist each pulse.
+templar	ability	767	Crusader's Aegis	Strengthen your chosen sanctuary for 30s. The bonus follows switches.
+templar	spell	4	Intervention	Heal a base 25% max HP at 75% HP or higher. Increase linearly to 50% max HP at 25% HP or lower.
 templar	ability	1774	Eternal Light	Gain up to 100 Light from enemy damage to nearby party members. Spend it on protection and healing.
 templar	ability	1775	Living Sanctuary	Share a persistent aura within 16 yalms. Start in Grace and switch with Consecrate or a club skill.
 templar	ability	1561	Shield Mastery	Your shield pulses on a separate combat timer. You do not need to block or attack to trigger it.
@@ -546,6 +658,63 @@ templar	ability	1778	Quiet Vigil	Shield pulses generate 15% of ordinary healing 
 templar	ability	1779	Lasting Light	Light starts to fade after 45 seconds without qualifying damage.
 templar	ability	1780	Shelter	Grace and Purity pulse 10% faster when an ally in range is below half HP.
 templar	ability	1781	Holy Sanctuary	Increase the base power of sanctuary effects by 10% before applying Light.
+oathbreaker	ability	789	Condemnation	Mark one foe for 90s. Raise divine damage and Indictment power.
+oathbreaker	ability	560	Forsake	Turn your remaining gear Defense into Attack for 30s.
+oathbreaker	ability	558	Reckoning	Strike at 4y and spend a pending Indictment at double strength.
+oathbreaker	ability	534	Heaven's Wrath	Raise conversion and divine damage for 30s. No immunity.
+oathbreaker	spell	21	Smite I	Deal Light damage at a low MP cost.
+oathbreaker	spell	28	Ashen Judgment	Deal 50% more Light damage if the enemy hit an eligible ally with a spell in the last 15 seconds.
+oathbreaker	spell	100	Consecration I	Increase physical Attack by 8%. Never convert the granted Attack again.
+oathbreaker	spell	101	Sanctify I	Gain 6% divine damage and 10 divine magic accuracy.
+oathbreaker	spell	97	Divine Communion	Enable Communion's once-per-round MP return. Renew before long pulls.
+oathbreaker	weaponskill	48	Judgment Cleave	70% steel. Reliable against Light resistance.
+oathbreaker	weaponskill	49	Heavenfall	60% Light. Favor it against heavy armor.
+oathbreaker	spell	22	Smite II	Deal moderate Light damage to a single enemy.
+oathbreaker	spell	102	Consecration II	Increase physical Attack by 12%.
+oathbreaker	weaponskill	50	Sanctuary Break	Gain up to 25% on both halves from converted Defense.
+oathbreaker	ability	767	Merciless Light	Empower divine strikes, criticals and Indictments for 45s.
+oathbreaker	spell	103	Sanctify II	Gain 9% divine damage and 16 divine magic accuracy.
+oathbreaker	spell	112	Banishment	Deal heavy Light damage. Converted magic defense adds up to 25% more damage.
+oathbreaker	weaponskill	51	Vengeance	Spend a pending Indictment at 1.75-3.50x strength.
+oathbreaker	spell	29	Smite III	Deal strong Light damage to a single enemy.
+oathbreaker	spell	104	Consecration III	Increase physical Attack by 16%.
+oathbreaker	ability	790	Relentless Light	Gain great sword accuracy, divine accuracy and interruption resistance.
+oathbreaker	spell	105	Sanctify III	Gain 12% divine damage and 22 divine magic accuracy.
+oathbreaker	weaponskill	52	Excommunication	Ignore 15-45% magic defense bonus for the Light component.
+oathbreaker	spell	30	Smite IV	Deal severe Light damage to a single enemy.
+oathbreaker	spell	310	Consecration IV	Increase physical Attack by 20%.
+oathbreaker	spell	311	Sanctify IV	Gain 15% divine damage and 30 divine magic accuracy.
+oathbreaker	weaponskill	53	Final Verdict	Add 10-20% to both halves against a condemned enemy.
+oathbreaker	ability	1774	Forsaken Grace	Convert eligible defensive and restorative gear bonuses into offensive power.
+oathbreaker	ability	1775	Divine Blade	Ordinary great sword attacks deal 60% physical and 40% Light damage before defenses.
+oathbreaker	ability	1776	Divine Critical	A critical swing increases its Light damage by 25%.
+oathbreaker	ability	1777	Retribution	Damage from your engaged enemy to you or a nearby ally readies Divine Indictment.
+oathbreaker	ability	1778	Communion	During Divine Communion, the first damaging swing of each round restores MP.
+blackbelt	ability	739	Iron Palm	Footwork. Strike pressure points with slower, heavier punches.
+blackbelt	ability	765	Dancing Crane	Footwork. Specialize in fast kicks and armor penetration.
+blackbelt	ability	781	Flowing River	Footwork. Alternate Fist, Kick and Impact to earn Perfect Sequence.
+blackbelt	ability	551	Boost	Prime one skill for criticals, a stronger kick or a stronger link.
+blackbelt	ability	548	Focus	Raise Accuracy and your discipline's specialty for 30s.
+blackbelt	ability	529	Hundred Fists	Accelerate your current discipline for 30s. Style locks until it ends.
+blackbelt	weaponskill	1	Combo	Fist. Spend Third Step on the last punch.
+blackbelt	weaponskill	8	Dragon Kick	Kick. Palm can guarantee a final critical.
+blackbelt	weaponskill	2	Shoulder Tackle	Impact. Try to interrupt a susceptible caster.
+blackbelt	ability	549	Dodge	An evade triggers your discipline's opening.
+blackbelt	ability	550	Recenter	Spend 150 TP while engaged to remove Attack Down.
+blackbelt	weaponskill	3	One Inch Punch	Impact. Bypass 10-30% Defense.
+blackbelt	weaponskill	4	Backhand Blow	Fist. Two chances to land a critical.
+blackbelt	weaponskill	5	Raging Fists	Fist. All five punches can crit.
+blackbelt	weaponskill	6	Spinning Attack	Kick. Two accurate heel strikes on one foe.
+blackbelt	ability	594	Chi Blast	Attack at 15y. On damage gain 100 TP and attempt Defense Down.
+blackbelt	ability	552	Counterstance	Gain counters at the cost of half your Defense.
+blackbelt	weaponskill	7	Howling Fist	Impact. Gain 15-35% Attack for this skill.
+blackbelt	weaponskill	13	Tornado Kick	Kick. Land both openers to strengthen the third.
+blackbelt	weaponskill	9	Asuran Fists	Fist. Eight accurate hits. Quest unlock.
+blackbelt	weaponskill	11	Ascetic's Fury	Impact. Two critical rolls. Native unlock.
+blackbelt	ability	664	Formless Strikes	Merit. Use non-elemental ordinary attacks against physical resistance.
+blackbelt	weaponskill	10	Final Heaven	Impact. Palm empowers the finisher. Weapon required.
+blackbelt	weaponskill	14	Victory Smite	Fist. Four critical rolls. Native unlock.
+blackbelt	weaponskill	15	Shijin Spiral	Fist. Build Accuracy for 20s. Native unlock.
 blackbelt	ability	1559	Martial Arts	Improve hand-to-hand skill, attack, accuracy, Store TP, Subtle Blow and kick rate with each rank.
 blackbelt	ability	1775	Martial Flow	Gain 75 TP once per damaging hand-to-hand technique, in addition to normal hit returns.
 blackbelt	ability	1776	Precision	In Iron Palm, each point of natural critical rate over 100% adds one point of critical damage.

@@ -112,8 +112,8 @@ local SOULS = {
         scale = 'Each of four injuries can reach rank three. Twelve ranks arm Fatal Flaw for your next attack skill.',
     },
     phantom = {
-        w = 'Dagger, crossbow and two bolts',
-        p = 'Pair a dagger with crossbow shots. Equip a status bolt in Sub and a damage bolt in Ammo. Use Pilfer to store a defense for Fence.',
+        w = 'Dagger, crossbow and bolts',
+        p = 'Your crossbow fires during melee. Put ordinary bolts in Ammo. Sub can be empty or hold a status bolt.',
         scale = 'Slip strengthens after enemy hits. A real melee evade clears it and earns threat and TP at most once every two seconds.',
     },
     templar = {
@@ -289,10 +289,10 @@ E.bandit = {
 
 E.phantom = {
     pips = {
-        core = 'Sub carries your status coating. Ammo carries damage bolts. Swap Sub without losing TP. A bolt weapon skill spends one damage bolt.',
+        core = 'Each dagger round fires a bolt for free. Bolt weapon skills spend one ordinary bolt from Ammo. Swap coatings in Sub without losing TP.',
         scale = 'Slip builds after hits and lasts 15 seconds. A true melee evade clears all stacks and can earn TP and threat.',
         live = function(c)
-            if num(c.kv, 'gear') == 0 then return 'Check the dagger, crossbow, Sub bolt and Ammo bolt.' end
+            if num(c.kv, 'gear') == 0 then return 'Equip a dagger, crossbow and ordinary bolts in Ammo. Leave Sub empty or use a status bolt.' end
             return ('%s coating. Double-Cross chance %d%%.'):format(str(c.kv, 'coating'), num(c.kv, 'double_cross'))
         end,
     },
@@ -312,7 +312,8 @@ E.templar = {
         core = 'Grace heals, Resolve reduces damage, Purity resists and clears ailments, and Deliverance boosts direct cures on injured allies.',
         scale = 'A buckler chooses a full pulse first, round shields transfer excess healing, kites help injured allies and towers protect after healing.',
         live = function(c)
-            if str(c.kv, 'shield') == 'none' then return 'Equip a club and shield to resume healing.' end
+            local shield = str(c.kv, 'shield')
+            if shield == '' or shield == 'none' then return 'Equip a club and shield to resume healing.' end
             local name = str(c.kv, 'beacon_name')
             return name ~= '' and ('The next pulse is reserved for ' .. name .. '.') or 'The shield selects an injured ally within 16 yalms.'
         end,

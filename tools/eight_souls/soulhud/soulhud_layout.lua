@@ -779,8 +779,8 @@ BESPOKE.phantom = function(kv)
     local stored, active = str(kv, 'pocket'), str(kv, 'trick')
     local coating = str(kv, 'coating')
     if not gear then
-        note(rows, 'Dagger + crossbow', 'Check both bolts', 'warn',
-            'Equip a status bolt in Sub and a damage bolt in Ammo. Changing Sub preserves TP.')
+        note(rows, 'Dagger + crossbow', 'Check Ammo / Sub', 'warn',
+            'Put ordinary bolts in Ammo. Leave Sub empty or equip a status bolt there.')
     end
     if stored ~= '' then
         note(rows, 'Pocket   ' .. stored .. (num(kv, 'enhanced') > 0 and ' +' or ''),
@@ -797,7 +797,7 @@ BESPOKE.phantom = function(kv)
     local bar = hot > 0 and timerBar('hot_pocket', 'Hot Pocket', hot, 'Closed', 6)
         or timerBar('slip', 'Slip', num(kv, 'slip_rem'), 'No stacks', 15)
     return {
-        pips = pips('Slip', slip, 3, 'azure', hot > 0, gear and (coating .. '   ' .. num(kv, 'double_cross') .. '% extra pair') or 'Check loadout'),
+        pips = pips('Slip', slip, 3, 'azure', hot > 0, gear and (coating .. '   ' .. num(kv, 'double_cross') .. '% pair') or 'Check loadout'),
         bar = bar, sight = rows,
     }
 end
@@ -915,7 +915,7 @@ BESPOKE.royaltactician = function(kv)
     local timing = num(kv, 'chain') > 0 and ('Chain ' .. clock(num(kv, 'chain'))) or ('Bind ' .. clock(bind))
     local bar = cap > 0 and meter('balance', 'Deferred HP', debt, cap, 0, debt .. ' / ' .. cap)
         or timerBar('composure', 'Composure', num(kv, 'composure'), 'Idle', 7200)
-    return { pips = badge(prepared .. ' bindings', timing, debt > 0), bar = bar, sight = rows }
+    return { pips = badge(prepared .. (prepared == 1 and ' binding' or ' bindings'), timing, debt > 0), bar = bar, sight = rows }
 end
 
 BESPOKE.crimsonduelist = function(kv)

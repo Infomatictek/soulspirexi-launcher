@@ -1215,9 +1215,9 @@ DataService.SOUL_ELIGIBLE_SKILLS = {
     royaltactician = { 3 },
     scarletweaver  = { 3 },
     -- THF
-    bandit         = { 2, 3 },
-    trickster      = { 2, 3 },
-    phantom        = { 2, 9 },
+    bandit         = { 2 },
+    trickster      = { 2 },
+    phantom        = { 2, 26 },
     -- PLD
     defender       = { 3, 11 },
     templar        = { 11 },
