@@ -16,7 +16,7 @@
     "packageSize": 96577816,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Restores the names and help text for all five level 10 Oathbreaker traits. Close the game, run Sync / Repair on Testing, then open Abilities > Job Traits."
+    "notes": "Restores Job Traits names and help for Oathbreaker, Wayfarer, Conflux, Arbiter, Trickster, Opportunist, Phantom and Lightkeeper. Close the game, run Sync / Repair on Testing, then open Abilities > Job Traits."
   },
   "compat": {
     "profile": "compat",
@@ -29,7 +29,7 @@
     "packageSize": 96577816,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Restores the names and help text for all five level 10 Oathbreaker traits. Close the game, run Sync / Repair on Testing, then open Abilities > Job Traits."
+    "notes": "Restores Job Traits names and help for Oathbreaker, Wayfarer, Conflux, Arbiter, Trickster, Opportunist, Phantom and Lightkeeper. Close the game, run Sync / Repair on Testing, then open Abilities > Job Traits."
   },
   "native": {
     "profile": "native",
@@ -42,7 +42,7 @@
     "packageSize": 96577816,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Restores the names and help text for all five level 10 Oathbreaker traits. Close the game, run Sync / Repair on Testing, then open Abilities > Job Traits.",
+    "notes": "Restores Job Traits names and help for Oathbreaker, Wayfarer, Conflux, Arbiter, Trickster, Opportunist, Phantom and Lightkeeper. Close the game, run Sync / Repair on Testing, then open Abilities > Job Traits.",
     "independentFlintlockModels": true
   },
   "manifestVersion": "2.2.3-testing.107"

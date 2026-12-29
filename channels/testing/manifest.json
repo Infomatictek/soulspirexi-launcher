@@ -9,7 +9,7 @@
     "commit": "7550afc875da317ad9987a46cfa160b457380a17",
     "dockerImage": "soulspirexi/server:main",
     "crystalJobsHooks": 27,
-    "notes": "Restores the names and help text for all five level 10 Oathbreaker traits. Close the game, run Sync / Repair on Testing, then open Abilities > Job Traits."
+    "notes": "Restores Job Traits names and help for Oathbreaker, Wayfarer, Conflux, Arbiter, Trickster, Opportunist, Phantom and Lightkeeper. Close the game, run Sync / Repair on Testing, then open Abilities > Job Traits."
   },
   "serverName": "SoulspireXI",
   "tagline": "Faerie Companions (Eos & Titania) • Job Specs • 4-Tier Weaponskill Talent Trees",
@@ -9636,8 +9636,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/abilities.json",
       "targetPath": "vanacore/soulspire_core/cache/abilities.json",
-      "sha256": "2d542c6ab80022da5d9412a6e44800796f0f7fee89ef8a481c8fee9a18bb68a9",
-      "size": 285688
+      "sha256": "9374f73074ac8c5a8dd6421ee7a2a8d064f3c1c6dfd6368b8dd95056d55cdd2d",
+      "size": 303207
     },
     {
       "category": "addon",
@@ -9650,15 +9650,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/manifest.json",
       "targetPath": "vanacore/soulspire_core/cache/manifest.json",
-      "sha256": "bc897e56878ffe65ac4682cde62856898361b21dde8085e6b5bfc38e7745c1fe",
+      "sha256": "d6ea64581c064efc13e862c38164c89501b27ebbf2ff32e131a6bb8ead822016",
       "size": 1976
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/souls.json",
       "targetPath": "vanacore/soulspire_core/cache/souls.json",
-      "sha256": "2d337003758b90dc7c230cb7e208cce4706b11bbf7fe367b9de7901b5f44987f",
-      "size": 128692
+      "sha256": "030f77709551ad49ff7de880840470fd7b333f417f3c13d50460a170ae151ab9",
+      "size": 130400
     },
     {
       "category": "addon",
@@ -9895,15 +9895,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_actions.tsv",
       "targetPath": "vanacore/soulspire_core/data/soul_actions.tsv",
-      "sha256": "43343f6d3f41975756782e03006318215bc84c6dee05feef2ef25eb75c435a03",
-      "size": 53630
+      "sha256": "f6a275711d2e16cd1c629ea0cc6b35a5de64f73f4478013a3ff452be8b02bda7",
+      "size": 60152
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/visibility.tsv",
       "targetPath": "vanacore/soulspire_core/data/visibility.tsv",
-      "sha256": "d8f8021c0c7551b6e4345aae05f095790c230958bb6ed26673c97906a7bc36cb",
-      "size": 17329
+      "sha256": "f9db7b1a0b934f61941d2306e0f275a1fc8b5a024f7f14a49da8292df222b86f",
+      "size": 19197
     },
     {
       "category": "addon",
@@ -13540,7 +13540,7 @@
   },
   "candidateId": "default-27hook",
   "version": "2.2.3-testing.107",
-  "notes": "Restores the names and help text for all five level 10 Oathbreaker traits. Close the game, run Sync / Repair on Testing, then open Abilities > Job Traits.",
+  "notes": "Restores Job Traits names and help for Oathbreaker, Wayfarer, Conflux, Arbiter, Trickster, Opportunist, Phantom and Lightkeeper. Close the game, run Sync / Repair on Testing, then open Abilities > Job Traits.",
   "modernClient": {
     "engine": "vanacore",
     "version": "0.9.57-soulspire",
@@ -13559,7 +13559,7 @@
       "packageSize": 96577816,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Restores the names and help text for all five level 10 Oathbreaker traits. Close the game, run Sync / Repair on Testing, then open Abilities > Job Traits."
+      "notes": "Restores Job Traits names and help for Oathbreaker, Wayfarer, Conflux, Arbiter, Trickster, Opportunist, Phantom and Lightkeeper. Close the game, run Sync / Repair on Testing, then open Abilities > Job Traits."
     },
     "compat": {
       "profile": "compat",
@@ -13572,7 +13572,7 @@
       "packageSize": 96577816,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Restores the names and help text for all five level 10 Oathbreaker traits. Close the game, run Sync / Repair on Testing, then open Abilities > Job Traits."
+      "notes": "Restores Job Traits names and help for Oathbreaker, Wayfarer, Conflux, Arbiter, Trickster, Opportunist, Phantom and Lightkeeper. Close the game, run Sync / Repair on Testing, then open Abilities > Job Traits."
     },
     "native": {
       "profile": "native",
@@ -13585,7 +13585,7 @@
       "packageSize": 96577816,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Restores the names and help text for all five level 10 Oathbreaker traits. Close the game, run Sync / Repair on Testing, then open Abilities > Job Traits.",
+      "notes": "Restores Job Traits names and help for Oathbreaker, Wayfarer, Conflux, Arbiter, Trickster, Opportunist, Phantom and Lightkeeper. Close the game, run Sync / Repair on Testing, then open Abilities > Job Traits.",
       "independentFlintlockModels": true
     },
     "manifestVersion": "2.2.3-testing.107"

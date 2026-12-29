@@ -1,6 +1,6 @@
 {
-  "contentHash": "f98a481d3a34",
-  "contentVersion": "2026.11.22-66-souls-approved+6b17bae4.f98a481d3a34",
+  "contentHash": "8efbdc71f470",
+  "contentVersion": "2026.11.22-66-souls-approved+6b17bae4.8efbdc71f470",
   "entitiesVersion": "2026.11.22-phase4-complete",
   "entries": [
     {
@@ -3252,6 +3252,94 @@
       "unlockLevel": 10
     },
     {
+      "actionId": 1774,
+      "description": "Gain up to 100 Light from enemy damage to nearby party members. Spend it on protection and healing.",
+      "id": "pld_healer_trait_1774",
+      "jobKey": "PLD",
+      "kind": "trait",
+      "name": "Eternal Light",
+      "recast": "",
+      "soulId": "pld_healer",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 1775,
+      "description": "Share a persistent aura within 16 yalms. Start in Grace and switch with Consecrate or a club skill.",
+      "id": "pld_healer_trait_1775",
+      "jobKey": "PLD",
+      "kind": "trait",
+      "name": "Living Sanctuary",
+      "recast": "",
+      "soulId": "pld_healer",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 1561,
+      "description": "Your shield pulses on a separate combat timer. You do not need to block or attack to trigger it.",
+      "id": "pld_healer_trait_1561",
+      "jobKey": "PLD",
+      "kind": "trait",
+      "name": "Shield Mastery",
+      "recast": "",
+      "soulId": "pld_healer",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 1777,
+      "description": "Gain MND, MP, Healing and Divine skill, Cure Potency and Fast Cast. Healing builds less enmity.",
+      "id": "pld_healer_trait_1777",
+      "jobKey": "PLD",
+      "kind": "trait",
+      "name": "Frontline Healer",
+      "recast": "",
+      "soulId": "pld_healer",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 1778,
+      "description": "Shield pulses generate 15% of ordinary healing enmity.",
+      "id": "pld_healer_trait_1778",
+      "jobKey": "PLD",
+      "kind": "trait",
+      "name": "Quiet Vigil",
+      "recast": "",
+      "soulId": "pld_healer",
+      "unlockLevel": 30
+    },
+    {
+      "actionId": 1779,
+      "description": "Light starts to fade after 45 seconds without qualifying damage.",
+      "id": "pld_healer_trait_1779",
+      "jobKey": "PLD",
+      "kind": "trait",
+      "name": "Lasting Light",
+      "recast": "",
+      "soulId": "pld_healer",
+      "unlockLevel": 60
+    },
+    {
+      "actionId": 1780,
+      "description": "Grace and Purity pulse 10% faster when an ally in range is below half HP.",
+      "id": "pld_healer_trait_1780",
+      "jobKey": "PLD",
+      "kind": "trait",
+      "name": "Shelter",
+      "recast": "",
+      "soulId": "pld_healer",
+      "unlockLevel": 70
+    },
+    {
+      "actionId": 1781,
+      "description": "Increase the base power of sanctuary effects by 10% before applying Light.",
+      "id": "pld_healer_trait_1781",
+      "jobKey": "PLD",
+      "kind": "trait",
+      "name": "Holy Sanctuary",
+      "recast": "",
+      "soulId": "pld_healer",
+      "unlockLevel": 75
+    },
+    {
       "description": "Consecrates a 10y aura for 10s (25s recast), raising Block Rate, expanding Divine Intercept coverage, pulsing area enmity, and healing you from blocked hits.",
       "id": "pld_tank_ability_aegis-consecration",
       "jobKey": "PLD",
@@ -4739,6 +4827,72 @@
       "unlockLevel": 1
     },
     {
+      "actionId": 1774,
+      "description": "Watch the engaged foe's actions to create openings for your dagger techniques.",
+      "id": "thf_dps_trait_1774",
+      "jobKey": "THF",
+      "kind": "trait",
+      "name": "Opportunism",
+      "recast": "",
+      "soulId": "thf_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 1775,
+      "description": "Use Rend, Splinter, Cheap Shot and Aggravate to build four different injuries.",
+      "id": "thf_dps_trait_1775",
+      "jobKey": "THF",
+      "kind": "trait",
+      "name": "Dismantling",
+      "recast": "",
+      "soulId": "thf_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 1776,
+      "description": "A matching dagger technique consumes an opening on a damaging hit for an immediate bonus.",
+      "id": "thf_dps_trait_1776",
+      "jobKey": "THF",
+      "kind": "trait",
+      "name": "Dirty Fighting",
+      "recast": "",
+      "soulId": "thf_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 1777,
+      "description": "Raise all four injuries to rank III to add a precision hit to subsequent damaging techniques.",
+      "id": "thf_dps_trait_1777",
+      "jobKey": "THF",
+      "kind": "trait",
+      "name": "Fatal Flaw",
+      "recast": "",
+      "soulId": "thf_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 1778,
+      "description": "Gain dagger skill, accuracy and DEX as you level.",
+      "id": "thf_dps_trait_1778",
+      "jobKey": "THF",
+      "kind": "trait",
+      "name": "Dagger Training",
+      "recast": "",
+      "soulId": "thf_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 1554,
+      "description": "Use two daggers together. Their attack delay falls by up to 25%.",
+      "id": "thf_dps_trait_1554",
+      "jobKey": "THF",
+      "kind": "trait",
+      "name": "Dual Wield",
+      "recast": "",
+      "soulId": "thf_dps",
+      "unlockLevel": 10
+    },
+    {
       "actionId": 588,
       "description": "Route your next qualifying hit or weapon skill threat to the party member between you and your enemy. Lasts up to 20s. 35s recast.",
       "id": "thf_support_ability_588",
@@ -4748,6 +4902,116 @@
       "recast": "",
       "soulId": "thf_support",
       "unlockLevel": 1
+    },
+    {
+      "actionId": 1774,
+      "description": "Steal up to three different attributes from your engaged foe for your party.",
+      "id": "thf_support_trait_1774",
+      "jobKey": "THF",
+      "kind": "trait",
+      "name": "Grand Larceny",
+      "recast": "",
+      "soulId": "thf_support",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 1775,
+      "description": "Divert part of your engaged foe's HP, MP and TP gains to party members.",
+      "id": "thf_support_trait_1775",
+      "jobKey": "THF",
+      "kind": "trait",
+      "name": "Unfair Exchange",
+      "recast": "",
+      "soulId": "thf_support",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 1776,
+      "description": "Copy an eligible enemy buff to your party for 60 seconds.",
+      "id": "thf_support_trait_1776",
+      "jobKey": "THF",
+      "kind": "trait",
+      "name": "Counterfeit",
+      "recast": "",
+      "soulId": "thf_support",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 1777,
+      "description": "Keep two different sabotages on one foe for up to 120 seconds. A third replaces the oldest.",
+      "id": "thf_support_trait_1777",
+      "jobKey": "THF",
+      "kind": "trait",
+      "name": "Dirty Tricks",
+      "recast": "",
+      "soulId": "thf_support",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 1554,
+      "description": "Equip a second dagger to reduce attack delay by up to 25%.",
+      "id": "thf_support_trait_1554",
+      "jobKey": "THF",
+      "kind": "trait",
+      "name": "Dual Mastery",
+      "recast": "",
+      "soulId": "thf_support",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 1779,
+      "description": "Gain dagger skill, accuracy and DEX as you level.",
+      "id": "thf_support_trait_1779",
+      "jobKey": "THF",
+      "kind": "trait",
+      "name": "Dagger Mastery",
+      "recast": "",
+      "soulId": "thf_support",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 1538,
+      "description": "Gain up to 20 evasion as you level.",
+      "id": "thf_support_trait_1538",
+      "jobKey": "THF",
+      "kind": "trait",
+      "name": "Evasion Bonus",
+      "recast": "",
+      "soulId": "thf_support",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 1603,
+      "description": "Your direct attacks give enemies less TP.",
+      "id": "thf_support_trait_1603",
+      "jobKey": "THF",
+      "kind": "trait",
+      "name": "Subtle Blow",
+      "recast": "",
+      "soulId": "thf_support",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 1782,
+      "description": "Reduce the enmity your actions generate.",
+      "id": "thf_support_trait_1782",
+      "jobKey": "THF",
+      "kind": "trait",
+      "name": "Low Profile",
+      "recast": "",
+      "soulId": "thf_support",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 1555,
+      "description": "Gain Treasure Hunter I at level 10 and II at 50.",
+      "id": "thf_support_trait_1555",
+      "jobKey": "THF",
+      "kind": "trait",
+      "name": "Treasure Hunter",
+      "recast": "",
+      "soulId": "thf_support",
+      "unlockLevel": 10
     },
     {
       "actionId": 553,
@@ -4761,8 +5025,41 @@
       "unlockLevel": 1
     },
     {
+      "actionId": 1774,
+      "description": "Each round pairs a dagger swing with a close-range bolt. Each strike checks accuracy separately.",
+      "id": "thf_tank_trait_1774",
+      "jobKey": "THF",
+      "kind": "trait",
+      "name": "Paired Assault",
+      "recast": "",
+      "soulId": "thf_tank",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 1775,
+      "description": "Roll once each round for an extra dagger and bolt pair. Triple Attack improves the chance.",
+      "id": "thf_tank_trait_1775",
+      "jobKey": "THF",
+      "kind": "trait",
+      "name": "Double-Cross",
+      "recast": "",
+      "soulId": "thf_tank",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 1776,
+      "description": "Equip a status bolt in Sub as a coating. Switching directly between valid coatings preserves TP.",
+      "id": "thf_tank_trait_1776",
+      "jobKey": "THF",
+      "kind": "trait",
+      "name": "Bolt Belt",
+      "recast": "",
+      "soulId": "thf_tank",
+      "unlockLevel": 10
+    },
+    {
       "actionId": 1769,
-      "description": "Raise maximum HP and evasion. Evading melee attacks with a dagger or katana builds enmity.",
+      "description": "Evade an enemy melee attack to gain enmity and TP. Can trigger once every two seconds.",
       "id": "thf_tank_trait_1769",
       "jobKey": "THF",
       "kind": "trait",
@@ -4770,6 +5067,39 @@
       "recast": "",
       "soulId": "thf_tank",
       "unlockLevel": 10
+    },
+    {
+      "actionId": 1778,
+      "description": "Taking a physical hit grants one stack of damage reduction. Hold up to three stacks.",
+      "id": "thf_tank_trait_1778",
+      "jobKey": "THF",
+      "kind": "trait",
+      "name": "Slip",
+      "recast": "",
+      "soulId": "thf_tank",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 1779,
+      "description": "Enemy spells, TP moves and eligible buffs open Hot Pocket for six seconds.",
+      "id": "thf_tank_trait_1779",
+      "jobKey": "THF",
+      "kind": "trait",
+      "name": "Grand Larceny",
+      "recast": "",
+      "soulId": "thf_tank",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 1552,
+      "description": "Triple Attack improves Double-Cross instead of adding a separate triple swing.",
+      "id": "thf_tank_trait_1552",
+      "jobKey": "THF",
+      "kind": "trait",
+      "name": "Triple Attack",
+      "recast": "",
+      "soulId": "thf_tank",
+      "unlockLevel": 55
     },
     {
       "description": "Shortened to a 15s recast with zero self-HP loss. Restores a targeted ally's MP.",
@@ -6043,6 +6373,105 @@
       "unlockLevel": 50
     },
     {
+      "actionId": 1774,
+      "description": "An elemental hit leaves an imprint on this enemy for 60 combat seconds. A full resist leaves memory unchanged.",
+      "id": "rdm_dps_trait_1774",
+      "jobKey": "RDM",
+      "kind": "trait",
+      "name": "Spell Memory",
+      "recast": "",
+      "soulId": "rdm_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 1775,
+      "description": "Pair two elemental hits on a foe to create a fusion. Up to three ongoing effects can stay active.",
+      "id": "rdm_dps_trait_1775",
+      "jobKey": "RDM",
+      "kind": "trait",
+      "name": "Spell Fusion",
+      "recast": "",
+      "soulId": "rdm_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 1776,
+      "description": "Manipulate active fusions with a sword at any TP. These skills give no TP and start no skillchains.",
+      "id": "rdm_dps_trait_1776",
+      "jobKey": "RDM",
+      "kind": "trait",
+      "name": "Arcane Control",
+      "recast": "",
+      "soulId": "rdm_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 1777,
+      "description": "Gain sword skill, accuracy, DEX, INT and magic attack as you level.",
+      "id": "rdm_dps_trait_1777",
+      "jobKey": "RDM",
+      "kind": "trait",
+      "name": "Duelist Training",
+      "recast": "",
+      "soulId": "rdm_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 1778,
+      "description": "Spend 10% less MP on your spells. Save at least 1 MP. The discount reaches 15% at level 75.",
+      "id": "rdm_dps_trait_1778",
+      "jobKey": "RDM",
+      "kind": "trait",
+      "name": "Economy",
+      "recast": "",
+      "soulId": "rdm_dps",
+      "unlockLevel": 20
+    },
+    {
+      "actionId": 1779,
+      "description": "Increase the power of new fusions by 8%, rising to 16% at level 70 and 20% at 75.",
+      "id": "rdm_dps_trait_1779",
+      "jobKey": "RDM",
+      "kind": "trait",
+      "name": "Fusion Mastery",
+      "recast": "",
+      "soulId": "rdm_dps",
+      "unlockLevel": 30
+    },
+    {
+      "actionId": 1780,
+      "description": "Gain 10 Store TP on regular sword swings.",
+      "id": "rdm_dps_trait_1780",
+      "jobKey": "RDM",
+      "kind": "trait",
+      "name": "Sword Cadence",
+      "recast": "",
+      "soulId": "rdm_dps",
+      "unlockLevel": 40
+    },
+    {
+      "actionId": 1781,
+      "description": "Gain 20 magic accuracy on elemental spells and their fusions.",
+      "id": "rdm_dps_trait_1781",
+      "jobKey": "RDM",
+      "kind": "trait",
+      "name": "Elemental Aim",
+      "recast": "",
+      "soulId": "rdm_dps",
+      "unlockLevel": 50
+    },
+    {
+      "actionId": 1782,
+      "description": "Gain 20 accuracy on the four sword techniques.",
+      "id": "rdm_dps_trait_1782",
+      "jobKey": "RDM",
+      "kind": "trait",
+      "name": "Exact Cut",
+      "recast": "",
+      "soulId": "rdm_dps",
+      "unlockLevel": 60
+    },
+    {
       "actionId": 254,
       "description": "Reduce one enemy accuracy. Landing this opens Recompose. 10s recast.",
       "id": "rdm_support_spell_254",
@@ -6146,6 +6575,72 @@
       "recast": "10s",
       "soulId": "rdm_support",
       "unlockLevel": 30
+    },
+    {
+      "actionId": 1774,
+      "description": "Preserve eligible enchantments while their recipient is out of combat.",
+      "id": "rdm_support_trait_1774",
+      "jobKey": "RDM",
+      "kind": "trait",
+      "name": "Forethought",
+      "recast": "",
+      "soulId": "rdm_support",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 1775,
+      "description": "Share core enhancements with party members within 16 yalms. Composure extends your own buffs.",
+      "id": "rdm_support_trait_1775",
+      "jobKey": "RDM",
+      "kind": "trait",
+      "name": "Expansive Magic",
+      "recast": "",
+      "soulId": "rdm_support",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 1776,
+      "description": "Cures restore 40% of the usual healer amount before the target's bonuses.",
+      "id": "rdm_support_trait_1776",
+      "jobKey": "RDM",
+      "kind": "trait",
+      "name": "Healing Support",
+      "recast": "",
+      "soulId": "rdm_support",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 1777,
+      "description": "Gain Fast Cast, Enhancing Magic skill, maximum MP and Refresh as you level.",
+      "id": "rdm_support_trait_1777",
+      "jobKey": "RDM",
+      "kind": "trait",
+      "name": "Timecraft",
+      "recast": "",
+      "soulId": "rdm_support",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 1778,
+      "description": "Reduce the MP cost of core enhancements, time spells and bindings. The saving grows with your level.",
+      "id": "rdm_support_trait_1778",
+      "jobKey": "RDM",
+      "kind": "trait",
+      "name": "Arcane Economy",
+      "recast": "",
+      "soulId": "rdm_support",
+      "unlockLevel": 30
+    },
+    {
+      "actionId": 1779,
+      "description": "Bind two different reactions to one hostile action. Protection resolves before recovery.",
+      "id": "rdm_support_trait_1779",
+      "jobKey": "RDM",
+      "kind": "trait",
+      "name": "Binding Chain",
+      "recast": "",
+      "soulId": "rdm_support",
+      "unlockLevel": 50
     },
     {
       "actionId": 159,
@@ -6705,16 +7200,6 @@
       "unlockLevel": 1
     },
     {
-      "description": "Use fists or hand-to-hand weapons to set up Third Step.",
-      "id": "mnk_dps_trait_wayfarer-s-mastery",
-      "jobKey": "MNK",
-      "kind": "trait",
-      "name": "Wayfarer's Mastery",
-      "recast": "",
-      "soulId": "mnk_dps",
-      "unlockLevel": 1
-    },
-    {
       "description": "Fight barehanded at range and heal allies around you.",
       "id": "mnk_healer_trait_stillwater-s-pulse",
       "jobKey": "MNK",
@@ -6745,16 +7230,6 @@
       "recast": "",
       "soulId": "nin_tank",
       "unlockLevel": 10
-    },
-    {
-      "description": "Always active at Lv. 10+ with no lockout: single-target Cures splash at full potency to party members within 15y, and overhealing grants Light's Grace regeneration for 10s.",
-      "id": "pld_healer_trait_perpetual-majesty",
-      "jobKey": "PLD",
-      "kind": "trait",
-      "name": "Perpetual Majesty",
-      "recast": "",
-      "soulId": "pld_healer",
-      "unlockLevel": 1
     },
     {
       "actionId": 1701,
@@ -8084,6 +8559,127 @@
       "jobKey": "MNK",
       "kind": "weaponskill",
       "name": "Combo",
+      "recast": "",
+      "soulId": "mnk_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 1559,
+      "description": "Improve hand-to-hand skill, attack, accuracy, Store TP, Subtle Blow and kick rate with each rank.",
+      "id": "mnk_dps_trait_1559",
+      "jobKey": "MNK",
+      "kind": "trait",
+      "name": "Martial Arts",
+      "recast": "",
+      "soulId": "mnk_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 1775,
+      "description": "Gain 75 TP once per damaging hand-to-hand technique, in addition to normal hit returns.",
+      "id": "mnk_dps_trait_1775",
+      "jobKey": "MNK",
+      "kind": "trait",
+      "name": "Martial Flow",
+      "recast": "",
+      "soulId": "mnk_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 1776,
+      "description": "In Iron Palm, each point of natural critical rate over 100% adds one point of critical damage.",
+      "id": "mnk_dps_trait_1776",
+      "jobKey": "MNK",
+      "kind": "trait",
+      "name": "Precision",
+      "recast": "",
+      "soulId": "mnk_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 1777,
+      "description": "In Iron Palm, the first critical hit of a round can open an eight-second Pressure Point on that foe.",
+      "id": "mnk_dps_trait_1777",
+      "jobKey": "MNK",
+      "kind": "trait",
+      "name": "Anatomy",
+      "recast": "",
+      "soulId": "mnk_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 1778,
+      "description": "In Dancing Crane, footwear sets kick damage, delay and defense penetration.",
+      "id": "mnk_dps_trait_1778",
+      "jobKey": "MNK",
+      "kind": "trait",
+      "name": "Footwork Mastery",
+      "recast": "",
+      "soulId": "mnk_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 1779,
+      "description": "In Dancing Crane, empty footwear gives the fastest kick interval and five extra points of hit chance.",
+      "id": "mnk_dps_trait_1779",
+      "jobKey": "MNK",
+      "kind": "trait",
+      "name": "Barefoot Mastery",
+      "recast": "",
+      "soulId": "mnk_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 1780,
+      "description": "A landed Crane kick can trigger a second kick at half power with its own accuracy check.",
+      "id": "mnk_dps_trait_1780",
+      "jobKey": "MNK",
+      "kind": "trait",
+      "name": "Follow-Through",
+      "recast": "",
+      "soulId": "mnk_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 1781,
+      "description": "A landed Follow-Through grants 20% more damage to the next Kick technique for ten seconds.",
+      "id": "mnk_dps_trait_1781",
+      "jobKey": "MNK",
+      "kind": "trait",
+      "name": "Heavy Impact",
+      "recast": "",
+      "soulId": "mnk_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 1782,
+      "description": "In Flowing River, link different techniques on one foe. The previous and current families set the bonus.",
+      "id": "mnk_dps_trait_1782",
+      "jobKey": "MNK",
+      "kind": "trait",
+      "name": "Unbroken Rhythm",
+      "recast": "",
+      "soulId": "mnk_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 1783,
+      "description": "Land a punch then a kick in one River round. Enhance Combo's last hit or your next opening punch.",
+      "id": "mnk_dps_trait_1783",
+      "jobKey": "MNK",
+      "kind": "trait",
+      "name": "Third Step",
+      "recast": "",
+      "soulId": "mnk_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 1784,
+      "description": "Land three different families in sequence for a stronger finishing hit and three full River rounds.",
+      "id": "mnk_dps_trait_1784",
+      "jobKey": "MNK",
+      "kind": "trait",
+      "name": "Perfect Sequence",
       "recast": "",
       "soulId": "mnk_dps",
       "unlockLevel": 10
