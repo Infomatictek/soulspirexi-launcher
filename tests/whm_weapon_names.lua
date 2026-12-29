@@ -3,7 +3,16 @@ local core=arg[2] or 'channels/testing/payload/addons/vanacore/soulspire_core/'
 package.path=assert(arg[1])..'/addons/vanacore/libs/?.lua;'..package.path
 local resources=require('windower.res.weapon_skills')
 local callbacks,active,labels={},1,{}
-local visible=true
+local unlocks,level={},75
+for line in io.lines(core..'data/visibility.tsv') do
+    local soul,id,min=line:match('^(%w+)\tweaponskill\t(%d+)\t(%d+)\tunlock\r?$')
+    if soul then
+        unlocks[soul]=unlocks[soul] or {}
+        assert(not unlocks[soul][tonumber(id)],line)
+        unlocks[soul][tonumber(id)]=tonumber(min)
+    end
+end
+local rules
 local job=3
 local registry=dofile((arg[3] or core)..'core/soul_registry_generated.lua')
 vana={
@@ -13,7 +22,11 @@ vana={
         enabled=function() return true end,
         identity=function() return {known=true,job=job,branch=active} end,
         lookup_action=function(k,id) assert(k==3) return labels[id] end,
-        decide_visibility=function(k) assert(k==3) return visible and 'show' or 'hide' end,
+        decide_visibility=function(k,id)
+            assert(k==3)
+            if not rules[id] then return 'unmanaged' end
+            return level>=rules[id] and 'show' or 'hide'
+        end,
     },
 }
 dofile(core..'core/weapon_names.lua').register()
@@ -29,6 +42,8 @@ for line in io.lines(core..'data/soul_actions.tsv') do
         local profile=assert(registry.resolve(soul), soul)
         job,active=profile.jobId,profile.branchId
         id=tonumber(id)
+        rules=unlocks[soul] or {}
+        level=rules[id] or 75
         local native=assert(resources[id]).en
         labels={[id]={name=name}}
         local command='/ws "'..name..'" <t> <wait 1>'
@@ -37,9 +52,10 @@ for line in io.lines(core..'data/soul_actions.tsv') do
         check('text_in','Chime uses \030\001'..native..'.','Chime uses \030\001'..name..'.')
         check('text_in','You ready '..native..'.','You ready '..name..'.')
         check('text_in','Ally uses '..native..'.')
-        visible=false
+        level=level-1
         check('text_out',command)
-        visible=true
+        check('text_in','You ready '..native..'.')
+        level=75
         job,active=7,arg[3] and 0 or 2
         check('text_out',command)
         job,active=2,3
@@ -50,8 +66,12 @@ end
 assert(n==(arg[3] and 230 or 222), n)
 if arg[3] then
     local layout=dofile(core..'soulhud/soulhud_layout.lua')
-    local ready=layout.build('defender',{zeal=5,debt_rem=8,retrib_rem=12})
+    local ready=layout.build('defender',{zeal=5,debt_rem=8,retrib_rem=12,retrib_dur=12})
     assert(ready.pips.right=='Debt Repaid 8s' and ready.pips.glow and ready.bar.max==12)
+    for _,duration in ipairs({6,8,12,15}) do
+        local bar=layout.build('defender',{retrib_rem=duration-2,retrib_dur=duration}).bar
+        assert(bar.cur==duration-2 and bar.max==duration,'ward timer must drain from its initial duration')
+    end
     assert(not layout.build('aegistemplar',{debt_rem=0}).pips.right)
 end
 print('PASS macros, targets, waits and local combat lines for '..n..' techniques')

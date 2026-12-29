@@ -956,7 +956,8 @@ BESPOKE.aegistemplar = function(kv)
     if cRem > 0 then
         bar = timerBar('consec', 'Consecration', cRem, 'Idle', 10)
     elseif rRem > 0 then
-        bar = timerBar('retrib', 'Holy Retribution', rRem, 'Idle', math.max(8, rRem))
+        local duration = num(kv, 'retrib_dur')
+        bar = timerBar('retrib', 'Holy Retribution', rRem, 'Idle', duration > 0 and duration or nil)
     else
         bar = timerBar('zeal', 'Aegis Zeal', zRem, 'Idle', 30)
     end
