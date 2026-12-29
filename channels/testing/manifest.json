@@ -4,9 +4,9 @@
   "manifestVersion": "2.2.3-testing.110",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
-    "version": "main-d02b03cd6c6f",
+    "version": "main-de11c618aaf0",
     "branch": "main",
-    "commit": "d02b03cd6c6f2f86be8baa896d1dae9bc18d879b",
+    "commit": "de11c618aaf07c1b6948e906b34b6f71da0cfb03",
     "dockerImage": "soulspirexi/server:main",
     "crystalJobsHooks": 27,
     "notes": "Martyr and Dreadnought each gain eight automatic weapon skills. Equip a club and shield for three Martyr prayers or a scythe for twelve Dreadnought tank spells. Close the game and run Sync / Repair on Testing."
