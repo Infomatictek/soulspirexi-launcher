@@ -4,9 +4,9 @@
   "manifestVersion": "2.2.3-testing.111",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
-    "version": "main-3923df3a4f8f",
+    "version": "main-ba7210df315a",
     "branch": "main",
-    "commit": "3923df3a4f8f665d11a5dc7c13c7285bf21db90b",
+    "commit": "ba7210df315a5c9d3c29015fee1128633bafa33d",
     "dockerImage": "soulspirexi/server:main",
     "crystalJobsHooks": 27,
     "notes": "Alpha Warden, Fangbound and Ironlink gain level-based weapon skills. Fangbound tanks with an axe and offhand dagger. Use Hunter's Mark to track one foe and Hunter's Whistle to direct your companion. Close the game and run Sync / Repair on Testing."
@@ -11134,8 +11134,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_guides.lua",
       "targetPath": "vanacore/soulspire_core/data/soul_guides.lua",
-      "sha256": "40372bd585d26e9c26d8264d307854b4c265bb26ae08f484f465a3571bd4f7e1",
-      "size": 410555
+      "sha256": "cb7d6fcac80ab6d89c92490c435db764828158bafb553f1863a51a1b367c8f77",
+      "size": 410635
     },
     {
       "category": "addon",
