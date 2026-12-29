@@ -951,7 +951,8 @@ BESPOKE.aegistemplar = function(kv)
     local rRem  = num(kv, 'retrib_rem')
     local zRem  = num(kv, 'zeal_rem')
     local debt = num(kv, 'debt_rem')
-    local right = debt > 0 and ('Debt Repaid %ds'):format(debt) or nil
+    local vow = num(kv, 'vow_rem')
+    local right = vow > 0 and ('Shelter %ds'):format(vow) or debt > 0 and ('Debt Repaid %ds'):format(debt) or nil
     local bar
     if cRem > 0 then
         bar = timerBar('consec', 'Consecration', cRem, 'Idle', 10)
@@ -1039,9 +1040,9 @@ BESPOKE.dreadnought = function(kv)
     local bar
     local veil = num(kv, 'veil_hp')
     if veil > 0 then
-        bar = { key = 'veil', label = ('Ashen Veil %ds'):format(num(kv, 'veil_rem')), cur = veil, fmt = 'num', idle = 'Idle' }
+        bar = { key = 'veil', label = ('Ashen Veil %ds'):format(num(kv, 'veil_rem')), cur = veil, max = math.max(veil, num(kv, 'veil_max')), fmt = 'num', idle = 'Idle' }
     elseif spikes > 0 then
-        bar = { key = 'spikes', label = 'Dread Spikes', cur = spikes, fmt = 'num', idle = 'Idle' }
+        bar = { key = 'spikes', label = 'Dread Spikes', cur = spikes, max = math.max(spikes, num(kv, 'spikes_max')), fmt = 'num', idle = 'Idle' }
     elseif bRem > 0 or cRem > 0 then
         bar = timerBar('ward', bRem >= cRem and 'Dread Bastion' or 'Blood Carapace', math.max(bRem, cRem), 'Idle', 15)
     else
@@ -1049,7 +1050,7 @@ BESPOKE.dreadnought = function(kv)
             math.max(reap, num(kv, 'tithe_rem')), 'Idle', 30)
     end
     return {
-        pips = pips('Tithe', tithe, 3, 'crimson', tithe >= 3 or reap > 0, right),
+        pips = pips('Tithe', tithe, 3, 'crimson', tithe >= 3 or reap > 0 or spite > 0, right),
         bar  = bar,
     }
 end

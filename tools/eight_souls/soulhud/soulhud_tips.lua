@@ -530,13 +530,13 @@ E.aegistemplar = {
         end,
         nxt   = function(c)
             local z = num(c.kv, 'zeal')
-            if z >= 5 then return 'Holy Nova ready. Use The Last Amen at level 75 for a 12s party ward.' end
+            if z >= 5 then return 'Use Flash for Holy Nova or Sanctuary Bell at level 60 to heal and guard nearby allies.' end
             return ('%d more Zeal to reach Holy Nova.'):format(5 - z)
         end,
     },
     bar = {
         core  = 'Keep a club and shield equipped. Stay above 35% HP and within 10 yalms to intercept damage for allies.',
-        scale = 'Second Heart doubles your personal heal at 35% HP or lower.',
+        scale = 'Vow of Shelter doubles the next interception for one ally. Beacon of Dawn takes hate and heals the nearby ally under attack.',
         live  = function(c)
             local cr = num(c.kv, 'consec_rem')
             if cr > 0 then return ('Aegis Consecration active for %s. Vesper Seal can guard the party.'):format(secs(cr)) end
