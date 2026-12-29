@@ -745,7 +745,7 @@ E.huntsman = {
             elseif pid == 2 or pid == 4 then
                 return 'Volcanic Saurian Mode (Hybrid Support): projects a 15y Primeval Pack aura (+8-20 ACC/RACC & +8-15% ATK/RATK) with -25 Enmity.'
             end
-            return 'No beast summoned. Equip an axe and dagger.'
+            return 'No beast summoned. Equip an axe and dagger. Last Trail gives you your fallen beast\'s enmity.'
         end,
         nxt   = function(c)
             if num(c.kv, 'pet_id') <= 0 then return 'Call Wild Raaz/Cehuetzi to tank bosses, or Stalker Raptor/Gabbrath for party DPS.' end

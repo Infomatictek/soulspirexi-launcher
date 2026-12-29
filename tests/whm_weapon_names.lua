@@ -13,6 +13,15 @@ if arg[4]=='pet-tanks' then
         assert(layout.build('huntsman',{pet_id=i,sweep='1'}).pips.right=='SWEEP')
     end
     assert(layout.build('huntsman',{pet_id=0,sweep=1}).pips.right=='CALL BEAST')
+    assert(layout.build('huntsman',{pet_id=9,sweep=1}).pips.right=='CALL BEAST')
+    local tips=dofile(core..'soulhud/soulhud_tips.lua')
+    local lines=tips.element('huntsman','pips',{kv={pet_id=0}})
+    assert(lines[2].text:find("Hunter's Whistle",1,true) and lines[4].text:find('Last Trail',1,true))
+    local visible=0
+    for row in io.lines(core..'data/visibility.tsv') do
+        if row:match('^huntsman\tability\t568\t10\tunlock\r?$') then visible=visible+1 end
+    end
+    assert(visible==1)
     local count=0
     for row in io.lines(core..'data/soul_actions.tsv') do
         if row:match('^huntsman\tability\t568\t') then

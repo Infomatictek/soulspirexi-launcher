@@ -1129,13 +1129,7 @@ end
 -- =============================================================================
 -- 10. RNG: huntsman
 -- =============================================================================
-local HUNTSMAN_PETS = {
-    [0] = { 'NO COMPANION', 'CALL BEAST' },
-    [1] = { 'WILD RAAZ', 'TANK' },
-    [2] = { 'RAPTOR', 'PACK DPS' },
-    [3] = { 'CEHUETZI', 'APEX TANK' },
-    [4] = { 'GABBRATH', 'APEX DPS' },
-}
+local HUNTSMAN_PETS = { 'WILD RAAZ', 'RAPTOR', 'CEHUETZI', 'GABBRATH' }
 
 BESPOKE.sniper = function(kv)
     local aim = num(kv, 'aim_rem')
@@ -1193,18 +1187,18 @@ end
 BESPOKE.huntsman = function(kv)
     local pid  = math.floor(num(kv, 'pet_id'))
     local hpp  = num(kv, 'pet_hpp')
-    local info = HUNTSMAN_PETS[pid] or HUNTSMAN_PETS[0]
-    local mode = pid > 0 and (num(kv, 'sweep') == 1 and 'SWEEP' or 'FOCUS') or info[2]
+    local name = HUNTSMAN_PETS[pid]
+    local mode = name ~= nil and (num(kv, 'sweep') == 1 and 'SWEEP' or 'FOCUS') or 'CALL BEAST'
     return {
-        pips = badge(info[1], mode, pid > 0),
+        pips = badge(name or 'NO COMPANION', mode, name ~= nil),
         bar  = {
             key   = 'pet_hp',
-            label = pid > 0 and (info[1] .. ' HP') or 'Companion',
-            cur   = pid > 0 and hpp or 0,
+            label = name ~= nil and (name .. ' HP') or 'Companion',
+            cur   = name ~= nil and hpp or 0,
             max   = 100,
             fmt   = 'pct',
             idle  = 'Offline',
-            warn  = pid > 0 and hpp < 25,
+            warn  = name ~= nil and hpp < 25,
         },
     }
 end
