@@ -4,9 +4,9 @@
   "manifestVersion": "2.2.3-testing.109",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
-    "version": "main-phantom-151",
+    "version": "main-3bb39a99ef62",
     "branch": "main",
-    "commit": "f306dafd027e841ee51e52bdb168e1b1cc595af0",
+    "commit": "3bb39a99ef629d96c20d5c55c22b4d7c884129df",
     "dockerImage": "soulspirexi/server:main",
     "crystalJobsHooks": 27,
     "notes": "Updates Soul guides and unlock levels, restores Bladewheel skill help, and fixes combat meters and weapon skill macros. Install before using the matching Main update. Close the game and run Sync / Repair on Testing."
