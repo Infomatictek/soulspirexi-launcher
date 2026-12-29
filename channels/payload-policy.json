@@ -1519,6 +1519,42 @@
       "category": "intercessor_covenant_statuses",
       "promoteToBaseOnStableRelease": true,
       "reason": "Intercessor active Covenant status icons for native status bar and Soul HUD strip on Testing."
+    },
+    "addons/ashita4/soulspire_core/core/registry.lua": {
+      "kind": "stable_freeze_shadow",
+      "category": "ws_talent_retirement",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Remove weaponskill talent menus and requests on Testing while preserving Stable."
+    },
+    "addons/ashita4/soulspire_core/core/ui.lua": {
+      "kind": "stable_freeze_shadow",
+      "category": "ws_talent_retirement",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Remove weaponskill talent menus and requests on Testing while preserving Stable."
+    },
+    "addons/ashita4/soulspire_core/soulspire_core.lua": {
+      "kind": "stable_freeze_shadow",
+      "category": "ws_talent_retirement",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Remove weaponskill talent menus and requests on Testing while preserving Stable."
+    },
+    "addons/ashita4/soulspire_talents/soulspire_talents.lua": {
+      "kind": "stable_freeze_shadow",
+      "category": "ws_talent_retirement",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Remove weaponskill talent menus and requests on Testing while preserving Stable."
+    },
+    "addons/vanacore/soulspire_core/core/registry.lua": {
+      "kind": "stable_freeze_shadow",
+      "category": "ws_talent_retirement",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Remove weaponskill talent menus and requests on Testing while preserving Stable."
+    },
+    "addons/vanacore/soulspire_core/core/ui.lua": {
+      "kind": "stable_freeze_shadow",
+      "category": "ws_talent_retirement",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Remove weaponskill talent menus and requests on Testing while preserving Stable."
     }
   }
 }

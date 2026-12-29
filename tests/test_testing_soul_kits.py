@@ -62,7 +62,8 @@ class TestingKits(unittest.TestCase):
             # Intercessor projects its unlocked ability carriers on the server.
             if key[:2] == ("dnc_dps", "weaponskill") and 241 <= key[2] <= 252:
                 self.assertNotIn(key, levels)
-                self.assertIn("tier 1", help_text)
+                self.assertIn("Main chakram", help_text)
+                self.assertNotIn("talent", help_text.lower())
                 self.assertEqual(index[key]["description"], help_text)
             elif key not in levels:
                 self.assertEqual(key[:2], ("whm_support", "ability"))

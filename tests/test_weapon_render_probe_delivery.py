@@ -21,7 +21,6 @@ def sha256_file(path: pathlib.Path) -> tuple[str, int]:
 class WeaponRenderProbeDeliveryTest(unittest.TestCase):
     def test_manifests_match_disk_probe_and_core_sha256(self) -> None:
         probe_sha, probe_size = sha256_file(PROBE_LUA)
-        core_sha, core_size = sha256_file(CORE_LUA)
 
         for manifest_path in (STABLE_MANIFEST, TESTING_MANIFEST):
             data = json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -32,7 +31,10 @@ class WeaponRenderProbeDeliveryTest(unittest.TestCase):
             self.assertEqual(probe_entry["sha256"], probe_sha, f"probe SHA-256 mismatch in {manifest_path}")
             self.assertEqual(probe_entry["size"], probe_size, f"probe size mismatch in {manifest_path}")
 
-            core_entry = by_source.get("addons/ashita4/soulspire_core/soulspire_core.lua")
+            root = REPO_ROOT if manifest_path == STABLE_MANIFEST else manifest_path.parent / "payload"
+            core = root / CORE_LUA.relative_to(REPO_ROOT)
+            core_sha, core_size = sha256_file(core)
+            core_entry = by_source.get(core.relative_to(REPO_ROOT).as_posix())
             self.assertIsNotNone(core_entry, f"soulspire_core.lua missing from {manifest_path.name}")
             self.assertEqual(core_entry["sha256"], core_sha, f"soulspire_core SHA-256 mismatch in {manifest_path}")
             self.assertEqual(core_entry["size"], core_size, f"soulspire_core size mismatch in {manifest_path}")

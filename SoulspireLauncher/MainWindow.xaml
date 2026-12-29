@@ -228,7 +228,6 @@
 
                                     <CheckBox Content="Remember password (Windows DPAPI encrypted)" IsChecked="{Binding RememberPassword}" />
                                     <CheckBox Content="Auto-login via xiloader arguments" IsChecked="{Binding AutoLogin}" />
-                                    <CheckBox Content="Auto-load soulspire_talents (/talents)" IsChecked="{Binding AutoLoadTalentsAddon}" />
                                     <CheckBox Content="Auto-load crystalsocket (Equipment Soul Crystal UI)" IsChecked="{Binding AutoLoadCrystalSocketAddon}" />
                                     <CheckBox Content="Auto-load metrics DPS parser (/metrics)" IsChecked="{Binding AutoLoadMetricsAddon}" />
                                     <CheckBox Content="Auto-load checker (/check exact mob levels)" IsChecked="{Binding AutoLoadCheckerAddon}" />
@@ -818,23 +817,6 @@
                                         </Grid>
                                     </Border>
 
-                                    <Border Background="{StaticResource BgCardAlt}" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,0,8,8">
-                                        <Grid>
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="*" />
-                                                <ColumnDefinition Width="10" />
-                                                <ColumnDefinition Width="Auto" />
-                                            </Grid.ColumnDefinitions>
-                                            <StackPanel Grid.Column="0">
-                                                <TextBlock Text="soulspire_talents Addon" FontWeight="Bold" FontSize="13" />
-                                                <TextBlock Text="Ashita v4 ImGui Talent Tree UI (/talents)" Foreground="{StaticResource TextSecondary}" FontSize="11.5" />
-                                            </StackPanel>
-                                            <TextBlock Grid.Column="2" Text="{Binding Diagnostics.TalentsAddonSynced, Converter={StaticResource BoolToReadyText}}"
-                                                       Foreground="{Binding Diagnostics.TalentsAddonSynced, Converter={StaticResource BoolToStatusBrush}}"
-                                                       FontWeight="Bold" FontSize="12" VerticalAlignment="Center" />
-                                        </Grid>
-                                    </Border>
-
                                     <Border Background="{StaticResource BgCardAlt}" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,0,0,8">
                                         <Grid>
                                             <Grid.ColumnDefinitions>
@@ -1091,14 +1073,13 @@
 
                         <Border Grid.Column="0" Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1" CornerRadius="8" Padding="20">
                             <StackPanel>
-                                <TextBlock Text="SOULSPIRE CORE &amp; SOULFORGE" FontSize="14" FontWeight="Bold" Foreground="{StaticResource GoldAccent}" Margin="0,0,0,8" />
+                                <TextBlock Text="SOULSPIRE CORE" FontSize="14" FontWeight="Bold" Foreground="{StaticResource GoldAccent}" Margin="0,0,0,8" />
                                 <TextBlock TextWrapping="Wrap" Foreground="{StaticResource TextSecondary}" FontSize="13" Margin="0,0,0,12">
-                                    Manage all 66 Soul Crystals, all 219 Weapon Skill talent trees, Skillchain augments, Soul Talents, and Soul Actions directly inside Soulspire Core — open it from the in-game Commands menu (Soulspire) or via slash command.
+                                    Choose your Soul and review its actions in Soulspire Core. Open Soulspire from the in-game Commands menu or use a slash command.
                                 </TextBlock>
                                 <Border Background="{StaticResource AbyssBrush}" CornerRadius="6" Padding="12" Margin="0,0,0,12">
                                     <StackPanel>
                                         <TextBlock Text="/soulspire  (or /ss) — Choose Souls in Character → Soul Sanctum" FontFamily="Consolas" FontSize="12.5" Foreground="{StaticResource CyanAccent}" Margin="0,0,0,4" />
-                                        <TextBlock Text="/soulforge  (or /talents) — Open Weapon Mastery &amp; Soulforge" FontFamily="Consolas" FontSize="12.5" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,4" />
                                         <TextBlock Text="/crystals — Open Soul Sanctum (Socket &amp; Inspect Souls)" FontFamily="Consolas" FontSize="12.5" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,4" />
                                         <TextBlock Text="/soulhud  /  /soulhud config — Toggle or customize your Soul HUD" FontFamily="Consolas" FontSize="12.5" Foreground="{StaticResource TextPrimary}" />
                                     </StackPanel>

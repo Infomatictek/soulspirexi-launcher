@@ -413,11 +413,6 @@ public sealed class AshitaConfigGenerator
             }
         }
 
-        if (settings.AutoLoadTalentsAddon)
-        {
-            EnsureLine(lines, "/addon load soulspire_talents", insertAtTop: false);
-        }
-
         if (settings.AutoLoadCrystalSocketAddon)
         {
             EnsureLine(lines, "/addon load crystalsocket", insertAtTop: false);

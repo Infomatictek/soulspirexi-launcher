@@ -16,6 +16,15 @@ vana = {
 }
 local core = dofile('soulspire_core.lua')
 handlers.load()
+local registry = require('core.registry').new()
+assert(registry:find_index('character') and registry:find_index('abilities'))
+for _, name in ipairs({'weapon_mastery','soul_talents','soulforge','talents','forge','ws'}) do
+    assert(not registry:find_index(name), name)
+end
+for _, command in ipairs({'/talents','/soulforge','/soulspire talents','/soulspire soulforge','/soulspire soultalents'}) do
+    handlers.command({command=command})
+    assert(not held and not core.get_state().focus:is_hub_open(), command)
+end
 local key = handlers.key
 local function open()
     assert(handlers.command({command = '/soulspire'}))
@@ -23,6 +32,13 @@ local function open()
 end
 assert(not key(27, 1, false))
 open()
+local focus = core.get_state().focus
+assert(focus:active_module().id == 'character')
+focus:switch_module(1)
+assert(focus:active_module().id == 'abilities')
+focus:switch_module(1)
+assert(focus:active_module().id == 'character')
+assert(not package.loaded['soulforge.soulforge_state'] and not package.loaded['modules.soul_talents'])
 assert(not key(27, 0xC0010001, false))
 assert(not key(27, -1073676287, false))
 assert(not key(27, 1, true))

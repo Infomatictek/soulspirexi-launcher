@@ -16,7 +16,7 @@
     "packageSize": 96577816,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Updates Soul guides and unlock levels, restores Bladewheel skill help, and fixes combat meters and weapon skill macros. Install before using the matching Main update. Close the game and run Sync / Repair on Testing."
+    "notes": "Retires Weapon Mastery and Soul Talents. Use Soul Actions and the native Weapon Skills menu. Bladewheel uses a Main chakram. Pair with the Main update containing patch 0158."
   },
   "compat": {
     "profile": "compat",
@@ -29,7 +29,7 @@
     "packageSize": 96577816,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Updates Soul guides and unlock levels, restores Bladewheel skill help, and fixes combat meters and weapon skill macros. Install before using the matching Main update. Close the game and run Sync / Repair on Testing."
+    "notes": "Retires Weapon Mastery and Soul Talents. Use Soul Actions and the native Weapon Skills menu. Bladewheel uses a Main chakram. Pair with the Main update containing patch 0158."
   },
   "native": {
     "profile": "native",
@@ -42,8 +42,8 @@
     "packageSize": 96577816,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Updates Soul guides and unlock levels, restores Bladewheel skill help, and fixes combat meters and weapon skill macros. Install before using the matching Main update. Close the game and run Sync / Repair on Testing.",
+    "notes": "Retires Weapon Mastery and Soul Talents. Use Soul Actions and the native Weapon Skills menu. Bladewheel uses a Main chakram. Pair with the Main update containing patch 0158.",
     "independentFlintlockModels": true
   },
-  "manifestVersion": "2.2.3-testing.109"
+  "manifestVersion": "2.2.3-testing.110"
 }

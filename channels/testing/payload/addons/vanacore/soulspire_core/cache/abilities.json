@@ -1,6 +1,6 @@
 {
-  "contentHash": "28cf1b595d2b",
-  "contentVersion": "2026.11.22-66-souls-approved+6b17bae4.28cf1b595d2b",
+  "contentHash": "118ab4cc4ce6",
+  "contentVersion": "2026.11.22-66-souls-approved+6b17bae4.118ab4cc4ce6",
   "entitiesVersion": "2026.11.22-phase4-complete",
   "entries": [
     {
@@ -10822,7 +10822,7 @@
     },
     {
       "actionId": 241,
-      "description": "Invest in a tier 1 talent to unlock. Gain one Finishing Move, or two at 3000 TP.",
+      "description": "Requires a Main chakram. Gain one Finishing Move, or two at 3000 TP.",
       "id": "dnc_dps_weaponskill_241",
       "jobKey": "DNC",
       "kind": "weaponskill",
@@ -10833,7 +10833,7 @@
     },
     {
       "actionId": 242,
-      "description": "Invest in a tier 1 talent to unlock. Deal Light damage and heal nearby allies.",
+      "description": "Requires a Main chakram. Deal Light damage and heal nearby allies.",
       "id": "dnc_dps_weaponskill_242",
       "jobKey": "DNC",
       "kind": "weaponskill",
@@ -10844,7 +10844,7 @@
     },
     {
       "actionId": 243,
-      "description": "Invest in a tier 1 talent to unlock. Throw a three-hit attack.",
+      "description": "Requires a Main chakram. Throw a three-hit attack.",
       "id": "dnc_dps_weaponskill_243",
       "jobKey": "DNC",
       "kind": "weaponskill",
@@ -10855,7 +10855,7 @@
     },
     {
       "actionId": 244,
-      "description": "Invest in a tier 1 talent to unlock. Deal Dark damage and drain HP.",
+      "description": "Requires a Main chakram. Deal Dark damage and drain HP.",
       "id": "dnc_dps_weaponskill_244",
       "jobKey": "DNC",
       "kind": "weaponskill",
@@ -10866,7 +10866,7 @@
     },
     {
       "actionId": 245,
-      "description": "Invest in a tier 1 talent to unlock. Lower the target's magic evasion.",
+      "description": "Requires a Main chakram. Lower the target's magic evasion.",
       "id": "dnc_dps_weaponskill_245",
       "jobKey": "DNC",
       "kind": "weaponskill",
@@ -10877,7 +10877,7 @@
     },
     {
       "actionId": 246,
-      "description": "Invest in a tier 1 talent to unlock. Inflict Bewildered Daze. More TP improves critical chance.",
+      "description": "Requires a Main chakram. Inflict Bewildered Daze. More TP improves critical chance.",
       "id": "dnc_dps_weaponskill_246",
       "jobKey": "DNC",
       "kind": "weaponskill",
@@ -10888,7 +10888,7 @@
     },
     {
       "actionId": 247,
-      "description": "Invest in a tier 1 talent to unlock. Deal Wind damage and lower evasion.",
+      "description": "Requires a Main chakram. Deal Wind damage and lower evasion.",
       "id": "dnc_dps_weaponskill_247",
       "jobKey": "DNC",
       "kind": "weaponskill",
@@ -10899,7 +10899,7 @@
     },
     {
       "actionId": 248,
-      "description": "Invest in a tier 1 talent to unlock. Spend all Finishing Moves for extra damage.",
+      "description": "Requires a Main chakram. Spend all Finishing Moves for extra damage.",
       "id": "dnc_dps_weaponskill_248",
       "jobKey": "DNC",
       "kind": "weaponskill",
@@ -10910,7 +10910,7 @@
     },
     {
       "actionId": 249,
-      "description": "Invest in a tier 1 talent to unlock. Five hits. A critical hit grants Haste Samba.",
+      "description": "Requires a Main chakram. Five hits. A critical hit grants Haste Samba.",
       "id": "dnc_dps_weaponskill_249",
       "jobKey": "DNC",
       "kind": "weaponskill",
@@ -10921,7 +10921,7 @@
     },
     {
       "actionId": 250,
-      "description": "Invest in a tier 1 talent to unlock. Lower the target's defense.",
+      "description": "Requires a Main chakram. Lower the target's defense.",
       "id": "dnc_dps_weaponskill_250",
       "jobKey": "DNC",
       "kind": "weaponskill",
@@ -10932,7 +10932,7 @@
     },
     {
       "actionId": 251,
-      "description": "Invest in a tier 1 talent to unlock. Four hits. Lower evasion and gain Haste Samba.",
+      "description": "Requires a Main chakram. Four hits. Lower evasion and gain Haste Samba.",
       "id": "dnc_dps_weaponskill_251",
       "jobKey": "DNC",
       "kind": "weaponskill",
@@ -10943,7 +10943,7 @@
     },
     {
       "actionId": 252,
-      "description": "Invest in a tier 1 talent to unlock. Terpsichore's Halo. Light damage and Aftermath. TP extends its duration.",
+      "description": "Requires a Main chakram. Terpsichore's Halo. Light damage and Aftermath. TP extends its duration.",
       "id": "dnc_dps_weaponskill_252",
       "jobKey": "DNC",
       "kind": "weaponskill",

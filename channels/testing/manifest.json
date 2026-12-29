@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.109",
+  "manifestVersion": "2.2.3-testing.110",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
-    "version": "main-3bb39a99ef62",
-    "branch": "main",
-    "commit": "3bb39a99ef629d96c20d5c55c22b4d7c884129df",
-    "dockerImage": "soulspirexi/server:main",
+    "version": "candidate-d49c1991cdaa",
+    "branch": "feat/retire-ws-talents",
+    "commit": "d49c1991cdaa4e1c2804757a22155f7ecbf702eb",
+    "dockerImage": "",
     "crystalJobsHooks": 27,
-    "notes": "Updates Soul guides and unlock levels, restores Bladewheel skill help, and fixes combat meters and weapon skill macros. Install before using the matching Main update. Close the game and run Sync / Repair on Testing."
+    "notes": "Retires Weapon Mastery and Soul Talents. Use Soul Actions and the native Weapon Skills menu. Bladewheel uses a Main chakram. Pair with the Main update containing patch 0158."
   },
   "serverName": "SoulspireXI",
-  "tagline": "Faerie Companions (Eos & Titania) • Job Specs • 4-Tier Weaponskill Talent Trees",
+  "tagline": "Soul Crystals • Soul Actions • Faerie Companions",
   "defaultHost": "play.soulspirexi.com",
   "useHairpin": false,
   "ports": {
@@ -6148,10 +6148,10 @@
     },
     {
       "category": "addon",
-      "sourcePath": "addons/ashita4/soulspire_core/core/registry.lua",
+      "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_core/core/registry.lua",
       "targetPath": "soulspire_core/core/registry.lua",
-      "sha256": "eb8d3cfa2d2355f166bf07023fff9d28bff0276e4dd664d7267218e1020f51c2",
-      "size": 9905
+      "sha256": "a63f7e1fa8cb5660f2e73c3a6067172c2820b39c7853f41f1d9322d40ed6b22c",
+      "size": 8510
     },
     {
       "category": "addon",
@@ -6176,10 +6176,10 @@
     },
     {
       "category": "addon",
-      "sourcePath": "addons/ashita4/soulspire_core/core/ui.lua",
+      "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_core/core/ui.lua",
       "targetPath": "soulspire_core/core/ui.lua",
-      "sha256": "922777bc5b403abf62c7efaf41c538675f3bf627244bbfd3dae72b369f5c62b8",
-      "size": 29784
+      "sha256": "051e117aa39e73412a0082db3f8cb58172ca6ace494f61188560294aee688995",
+      "size": 29526
     },
     {
       "category": "addon",
@@ -6225,10 +6225,10 @@
     },
     {
       "category": "addon",
-      "sourcePath": "addons/ashita4/soulspire_core/soulspire_core.lua",
+      "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_core/soulspire_core.lua",
       "targetPath": "soulspire_core/soulspire_core.lua",
-      "sha256": "02f5b7987b1cf41954657ac5d9df5fda5d030f8257a8c3bf79a65709d6f4dca3",
-      "size": 65159
+      "sha256": "00373534a4d1124d5bfb1777bf54f4bb6312cc96865b79b356e8121e0b0693a9",
+      "size": 59116
     },
     {
       "category": "addon",
@@ -8248,10 +8248,10 @@
     },
     {
       "category": "addon",
-      "sourcePath": "addons/ashita4/soulspire_talents/soulspire_talents.lua",
+      "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_talents/soulspire_talents.lua",
       "targetPath": "soulspire_talents/soulspire_talents.lua",
-      "sha256": "d4a885e175ab6925fc13e1e58c8075c90119e7ea9887bf5aea3b43c97c5039dd",
-      "size": 12097
+      "sha256": "80a3c9e2c656a8970fe86cb7f72a750b1b962a801a85822334e41ce47cbb6a4d",
+      "size": 275
     },
     {
       "category": "addon",
@@ -9636,8 +9636,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/abilities.json",
       "targetPath": "vanacore/soulspire_core/cache/abilities.json",
-      "sha256": "e9b93e80584ad832dd99c5ad6b46b7e7ced5759bf49896d75940d4981c54684f",
-      "size": 371979
+      "sha256": "8bd25ebf3475e497007d22a2057fafbd19be920f8f96f6642945ddf077d66680",
+      "size": 371835
     },
     {
       "category": "addon",
@@ -9650,15 +9650,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/manifest.json",
       "targetPath": "vanacore/soulspire_core/cache/manifest.json",
-      "sha256": "d2b0d02ce59bf5e5daf088427e6830371d1834109b8a4fb8a2c54422e365e7fd",
+      "sha256": "cf5082653c769eb984797b7dda4e4d4735dbdc8bd59ea55f99e76ddac9aada41",
       "size": 1978
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/souls.json",
       "targetPath": "vanacore/soulspire_core/cache/souls.json",
-      "sha256": "ed9413da39bae4784ee3d85eb2def906df2b06c45f07945e13a4cca95d6281db",
-      "size": 136268
+      "sha256": "52c8e9fe94d75a5de959db451a02645c144b5f2bb533c4ee39a7b9f6a23601ed",
+      "size": 136245
     },
     {
       "category": "addon",
@@ -9774,10 +9774,10 @@
     },
     {
       "category": "addon",
-      "sourcePath": "addons/vanacore/soulspire_core/core/registry.lua",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/registry.lua",
       "targetPath": "vanacore/soulspire_core/core/registry.lua",
-      "sha256": "4409821b570ddd8d6fe28e46896b29348bbad207659b1a08f0fe287191536832",
-      "size": 10280
+      "sha256": "c3f669d7aa094701343d331896e4b87997a0c320c3a4a5374614e2324e658bb0",
+      "size": 8885
     },
     {
       "category": "addon",
@@ -9816,10 +9816,10 @@
     },
     {
       "category": "addon",
-      "sourcePath": "addons/vanacore/soulspire_core/core/ui.lua",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/ui.lua",
       "targetPath": "vanacore/soulspire_core/core/ui.lua",
-      "sha256": "176a79df90a777516864bceee7415c63a0c7d7b6ffcf2fa9d9eb831d4b00e0c8",
-      "size": 38805
+      "sha256": "d88fbf381e27874eb0266d000394a42b96d8370d7373f33d502c6365b3e3ed8a",
+      "size": 38537
     },
     {
       "category": "addon",
@@ -9895,8 +9895,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_actions.tsv",
       "targetPath": "vanacore/soulspire_core/data/soul_actions.tsv",
-      "sha256": "57b9903f81c42559f615922ebade577e6721e6541cc7213cf5bca24914f58fdd",
-      "size": 81209
+      "sha256": "ec5e818b048dc8bd2a4044c65d509289691817d1e2c828ef65c04834094df492",
+      "size": 81065
     },
     {
       "category": "addon",
@@ -10091,8 +10091,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulspire_core.lua",
       "targetPath": "vanacore/soulspire_core/soulspire_core.lua",
-      "sha256": "a3db0bbfb94549e82be61a21f8da1891a521dfd525a221649191a8926dde68b2",
-      "size": 49201
+      "sha256": "fa74a1e628a35279ffdaa975c9b5cfb1801e423acd5a43ab3609c0108259a61c",
+      "size": 43906
     },
     {
       "category": "addon",
@@ -11134,8 +11134,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_guides.lua",
       "targetPath": "vanacore/soulspire_core/data/soul_guides.lua",
-      "sha256": "72a3a29999927bbeaa6e28ded3700b108bc9dfbf863f2a36f2d21eaf905c72d4",
-      "size": 407724
+      "sha256": "36f8d3819e11f8fb50e97e74578d0848b01a6ea2d9a08b9ad8cc545ff7eb3c0a",
+      "size": 407137
     },
     {
       "category": "addon",
@@ -13539,8 +13539,8 @@
     "packageCount": 6
   },
   "candidateId": "default-27hook",
-  "version": "2.2.3-testing.109",
-  "notes": "Updates Soul guides and unlock levels, restores Bladewheel skill help, and fixes combat meters and weapon skill macros. Install before using the matching Main update. Close the game and run Sync / Repair on Testing.",
+  "version": "2.2.3-testing.110",
+  "notes": "Retires Weapon Mastery and Soul Talents. Use Soul Actions and the native Weapon Skills menu. Bladewheel uses a Main chakram. Pair with the Main update containing patch 0158.",
   "modernClient": {
     "engine": "vanacore",
     "version": "0.9.57-soulspire",
@@ -13559,7 +13559,7 @@
       "packageSize": 96577816,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Updates Soul guides and unlock levels, restores Bladewheel skill help, and fixes combat meters and weapon skill macros. Install before using the matching Main update. Close the game and run Sync / Repair on Testing."
+      "notes": "Retires Weapon Mastery and Soul Talents. Use Soul Actions and the native Weapon Skills menu. Bladewheel uses a Main chakram. Pair with the Main update containing patch 0158."
     },
     "compat": {
       "profile": "compat",
@@ -13572,7 +13572,7 @@
       "packageSize": 96577816,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Updates Soul guides and unlock levels, restores Bladewheel skill help, and fixes combat meters and weapon skill macros. Install before using the matching Main update. Close the game and run Sync / Repair on Testing."
+      "notes": "Retires Weapon Mastery and Soul Talents. Use Soul Actions and the native Weapon Skills menu. Bladewheel uses a Main chakram. Pair with the Main update containing patch 0158."
     },
     "native": {
       "profile": "native",
@@ -13585,10 +13585,10 @@
       "packageSize": 96577816,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Updates Soul guides and unlock levels, restores Bladewheel skill help, and fixes combat meters and weapon skill macros. Install before using the matching Main update. Close the game and run Sync / Repair on Testing.",
+      "notes": "Retires Weapon Mastery and Soul Talents. Use Soul Actions and the native Weapon Skills menu. Bladewheel uses a Main chakram. Pair with the Main update containing patch 0158.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.109"
+    "manifestVersion": "2.2.3-testing.110"
   },
   "retailCompatibility": [
     {

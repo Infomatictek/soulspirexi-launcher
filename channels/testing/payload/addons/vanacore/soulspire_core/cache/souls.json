@@ -1,6 +1,6 @@
 {
-  "contentHash": "28cf1b595d2b",
-  "contentVersion": "2026.11.22-66-souls-approved+6b17bae4.28cf1b595d2b",
+  "contentHash": "118ab4cc4ce6",
+  "contentVersion": "2026.11.22-66-souls-approved+6b17bae4.118ab4cc4ce6",
   "entitiesVersion": "2026.11.22-phase4-complete",
   "idLockStatus": "locked",
   "minCoreSchemaVersion": 1,
@@ -2669,7 +2669,7 @@
       "highlights": [
         "Stand still and face the enemy to throw. Moving restarts the delay.",
         "Equip a second chakram in Sub to alternate hands. Leave Ranged empty.",
-        "Invest in a tier 1 talent to unlock a Throwing weapon skill. Equip a chakram in Main to use it."
+        "Equip a chakram in Main to use the 12 Bladewheel Throwing weapon skills."
       ],
       "icon": "bladewheel",
       "iconPath": "crystalsocket/assets/bladewheel.png",

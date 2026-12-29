@@ -50,8 +50,9 @@ class ChannelPayloadReconciliationTests(unittest.TestCase):
         errors = pkg.verify_channel_policy(REPO_ROOT)
         self.assertEqual(errors, [])
         report = pkg.diff_report(REPO_ROOT)
-        self.assertEqual(report["totalOverrides"], 252)
-        self.assertEqual(report["stableFreezeShadows"], 52)
+        self.assertEqual(report["totalOverrides"], 258)
+        self.assertEqual(report["stableFreezeShadows"], 58)
+        self.assertEqual(report["byCategory"]["ws_talent_retirement"]["stable_freeze_shadow"], 6)
         self.assertEqual(report["byCategory"]["soul_hud_decks"]["stable_freeze_shadow"], 3)
         self.assertEqual(report["testingOnly"], 200)
         self.assertEqual(report["byCategory"]["intercessor_sin_statuses"]["testing_only"], 21)
@@ -127,7 +128,7 @@ class ChannelPayloadReconciliationTests(unittest.TestCase):
             t1 = pkg.assemble_channel(REPO_ROOT, "testing", tmp_path / "testing_1")
             t2 = pkg.assemble_channel(REPO_ROOT, "testing", tmp_path / "testing_2")
             self.assertEqual(t1["fileCount"], 1641)
-            self.assertEqual(t1["overriddenCount"], 252)
+            self.assertEqual(t1["overriddenCount"], 258)
             self.assertEqual(t1["treeSha256"], t2["treeSha256"])
             self.assertNotEqual(s1["treeSha256"], t1["treeSha256"])
 
@@ -136,10 +137,14 @@ class ChannelPayloadReconciliationTests(unittest.TestCase):
             self.assertEqual((tmp_path / "testing_1" / weapon).read_bytes(),
                              (REPO_ROOT / "channels/testing/payload" / weapon).read_bytes())
 
-            # Verify all 11 soulspire_core LuaJIT tests pass on the assembled Testing tree
+            # The legacy tab and talent fixtures exercise the frozen Stable UI.
             core_dir = tmp_path / "testing_1" / "addons" / "ashita4" / "soulspire_core"
             tests = sorted((core_dir / "tests").glob("*_test.lua"))
             self.assertEqual(len(tests), 11)
+            stable_core = tmp_path / "stable_1" / "addons" / "ashita4" / "soulspire_core"
+            legacy = {"mouse_lifecycle_test.lua", "soulspire_core_test.lua", "sync_reliability_test.lua"}
+            core_cases = [(stable_core if path.name in legacy else core_dir, path.relative_to(core_dir))
+                          for path in tests]
             try:
                 from lupa.luajit21 import LuaRuntime  # type: ignore[import-not-found]
             except ImportError:
@@ -147,7 +152,7 @@ class ChannelPayloadReconciliationTests(unittest.TestCase):
 
             vana_core = tmp_path / "testing_1" / "addons" / "vanacore" / "soulspire_core"
             testing_root = tmp_path / "testing_1"
-            allocation_test = vana_core / "tests" / "test_soulforge_allocation.lua"
+            allocation_test = stable_core.parents[1] / "vanacore/soulspire_core/tests/test_soulforge_allocation.lua"
             socket = testing_root / "addons" / "ashita4" / "crystalsocket"
             socket_test = socket / "tests" / "weapon_config_test.lua"
             scaling_test = REPO_ROOT / "tests" / "menu_scaling.lua"
@@ -157,7 +162,7 @@ class ChannelPayloadReconciliationTests(unittest.TestCase):
             if LuaRuntime is not None:
                 prev_cwd = os.getcwd()
                 try:
-                    os.chdir(testing_root)
+                    os.chdir(tmp_path / "stable_1")
                     LuaRuntime().execute(f"dofile({str(allocation_test)!r})")
                     os.chdir(socket)
                     LuaRuntime().execute(f"dofile({str(socket_test)!r})")
@@ -166,16 +171,16 @@ class ChannelPayloadReconciliationTests(unittest.TestCase):
                     LuaRuntime().execute(f"dofile({str(keyboard_test)!r})")
                     LuaRuntime().execute(f"dofile({str(row_test)!r})")
                     LuaRuntime().execute(f"dofile({str(guide_test)!r})")
-                    os.chdir(core_dir)
-                    for test_path in tests:
-                        LuaRuntime().execute(f"dofile({str(test_path.relative_to(core_dir))!r})")
+                    for cwd, test_path in core_cases:
+                        os.chdir(cwd)
+                        LuaRuntime().execute(f"dofile({str(test_path)!r})")
                 finally:
                     os.chdir(prev_cwd)
             else:
                 luajit_bin = shutil.which("luajit")
                 if not luajit_bin:
                     self.skipTest("luajit/lupa not installed in this environment")
-                cases = [(testing_root, allocation_test), (socket, socket_test), (vana_core, scaling_test), (vana_core, keyboard_test), (vana_core, row_test), (vana_core, guide_test)] + [(core_dir, path.relative_to(core_dir)) for path in tests]
+                cases = [(tmp_path / "stable_1", allocation_test), (socket, socket_test), (vana_core, scaling_test), (vana_core, keyboard_test), (vana_core, row_test), (vana_core, guide_test)] + core_cases
                 for cwd, test_path in cases:
                     proc = subprocess.run(
                         [luajit_bin, str(test_path)],
