@@ -1,6 +1,57 @@
 -- Pass the matching VanaCore source or extracted runtime root as argument 1.
 local core=arg[2] or 'channels/testing/payload/addons/vanacore/soulspire_core/'
 package.path=assert(arg[1])..'/addons/vanacore/libs/?.lua;'..package.path
+do
+    local launcher=assert((arg[3] or core):match('^(.*)channels/testing/payload/'))
+    package.path=launcher..'addons/vanacore/soulspire_core/?.lua;'..package.path
+    local service=dofile(core..'core/data_service.lua')
+    local skills=service.resolve_eligible_weapon_skills('RNG','huntsman')
+    assert(skills[5] and skills[25] and skills[26] and not skills[2])
+    local layout=dofile(core..'soulhud/soulhud_layout.lua')
+    for i=1,4 do
+        assert(layout.build('huntsman',{pet_id=i,sweep='0'}).pips.right=='FOCUS')
+        assert(layout.build('huntsman',{pet_id=i,sweep='1'}).pips.right=='SWEEP')
+    end
+    assert(layout.build('huntsman',{pet_id=0,sweep=1}).pips.right=='CALL BEAST')
+    assert(layout.build('huntsman',{pet_id=9,sweep=1}).pips.right=='CALL BEAST')
+    local tips=dofile(core..'soulhud/soulhud_tips.lua')
+    local lines=tips.element('huntsman','pips',{kv={pet_id=0}})
+    assert(lines[2].text:find("Hunter's Whistle",1,true) and lines[4].text:find('Last Trail',1,true))
+    for _,id in ipairs({0,9}) do
+        local context={kv={pet_id=id}}
+        local info=tips.element('huntsman','pips',context)
+        assert(info[5].text:find('Call Wild',1,true))
+        info=tips.element('huntsman','bar',context)
+        assert(info[4].text:match('No companion out%.$') and info[5].text:find('Summon',1,true))
+    end
+    assert(layout.build('huntsman',{pet_id=1,quarry=8,read=3}).pips.label=='QUARRY 3/4')
+    assert(layout.build('huntsman',{pet_id=3,quarry=8,read=4}).pips.label=='AXE WS READY')
+    local defense=layout.build('huntsman',{pet_id=0,quarry=8,ward=1,instinct=1}).pips
+    assert(defense.label=='GUARD READY' and defense.right=='INSTINCT')
+    local levels={[568]=10,[569]=40,[764]=10,[765]=30,[777]=10,[784]=20,[785]=25,[790]=50,[799]=15}
+    for id,names in pairs({[3]={'Polar Roar','Brain Freeze','Glacial Tomb'},[4]={'Searing Serration','Tyrannical Blow','Pyroclastic Surge'}}) do
+        local live=tips.element('huntsman','pips',{kv={pet_id=id}})[4].text
+        for _,name in ipairs(names) do assert(live:find(name,1,true),name) end
+    end
+    local visible=0
+    for row in io.lines(core..'data/visibility.tsv') do
+        local id,level=row:match('^huntsman\tability\t(%d+)\t(%d+)\tunlock\r?$')
+        if levels[tonumber(id)] then
+            assert(levels[tonumber(id)]==tonumber(level))
+            levels[tonumber(id)]=nil
+            visible=visible+1
+        end
+    end
+    assert(visible==9)
+    local count=0
+    for row in io.lines(core..'data/soul_actions.tsv') do
+        if row:match('^huntsman\tability\t568\t') then
+            assert(row:find("Hunter's Whistle",1,true))
+            count=count+1
+        end
+    end
+    assert(count==1)
+end
 local resources=require('windower.res.weapon_skills')
 local callbacks,active,labels={},1,{}
 local unlocks,level={},75
@@ -56,6 +107,10 @@ for line in io.lines(core..'data/soul_actions.tsv') do
         check('text_out',command)
         check('text_in','You ready '..native..'.')
         level=75
+        if soul=='vanguard' or soul=='alphawarden' or soul=='huntsman' then
+            active=active==1 and 2 or 1
+            check('text_out',command)
+        end
         if soul=='dreadnought' then
             job,active=8,1
             check('text_out',command)
@@ -69,7 +124,7 @@ for line in io.lines(core..'data/soul_actions.tsv') do
         n=n+1
     end
 end
-assert(n==238, n)
+assert(n==278, n)
 do
     local spells=require('windower.res.spells')
     local function checkSpells(key, expected)

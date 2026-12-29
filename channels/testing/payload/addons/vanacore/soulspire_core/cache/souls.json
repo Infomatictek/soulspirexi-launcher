@@ -1,6 +1,6 @@
 {
-  "contentHash": "d1aa133027d9",
-  "contentVersion": "2026.11.22-66-souls-approved+6b17bae4.d1aa133027d9",
+  "contentHash": "26b5f9db326f",
+  "contentVersion": "2026.11.22-66-souls-approved+6b17bae4.26b5f9db326f",
   "entitiesVersion": "2026.11.22-phase4-complete",
   "idLockStatus": "locked",
   "minCoreSchemaVersion": 1,
@@ -1638,7 +1638,16 @@
         "rng_tank_ability_primeval-takedown",
         "rng_tank_ability_rimetusk-gore",
         "rng_tank_ability_saurian-rend",
-        "rng_tank_ability_stay"
+        "rng_tank_ability_stay",
+        "rng_tank_ability_568",
+        "rng_tank_ability_569",
+        "rng_tank_ability_764",
+        "rng_tank_ability_765",
+        "rng_tank_ability_777",
+        "rng_tank_ability_784",
+        "rng_tank_ability_785",
+        "rng_tank_ability_790",
+        "rng_tank_ability_799"
       ],
       "branchId": 2,
       "calling": "vanguard",
@@ -1646,11 +1655,12 @@
       "canonicalKey": "huntsman",
       "displayName": "Fangbound",
       "highlights": [
-        "Lv.10 QoL: Auto-equips Crossbow & Bolts if empty, only ranged weapon skills spend ammo, zero ranged distance penalty; +12/16/20/25% HP, +15/25/35/50 Archery/Marksmanship, +12/20/28/38 RACC, +15/22/30/40% Snapshot/Rapid Shot, +8/12/16/22 Store TP with active pet.",
-        "Warden's Ration: Ranged WSs heal your active beast for 15/18/20/22% Beast Max HP and grant +250 Pet TP.",
-        "Glacial Tusker (Wild Raaz Lv.10+ / Cehuetzi Lv.75): Tier 6 -60% DMG Dealt (0.12x WS, 0.25x Pet Mobskill), +40..70% Pet HP, -30% Pet DT, 100% AoE/Conal immunity, +60..120 Pet Enmity, 100% Master->Pet enmity transfer & 80% Cure (+100% overheal) forwarding.",
-        "Volcanic Saurian (Stalker Raptor Lv.10+ / Gabbrath Lv.75): Tier 2 Hybrid -25% DMG Dealt (0.50x WS) + -25 Enmity, 15y Party Pack Aura (+8..20 ACC/RACC & +8..15% ATK/RATK).",
-        "100% Single-Target JAs: Rimetusk Gore, Saurian Rend, Primeval Takedown."
+        "Equip a one-handed axe in Main and a dagger in Sub for Dual Wield and A+ melee proficiency outside Saurian stance.",
+        "Call Wild Raaz or Cehuetzi to hold hate. Fight beside your Tusker in melee and use Rimetusk Gore to recover hate.",
+        "Call a Saurian to switch to bow or crossbow techniques and support nearby allies.",
+        "Mark a foe and land four melee hits. Land an axe technique to guard yourself and your Tusker against its next damaging TP move.",
+        "Last Trail inherits your fallen companion's hate. Survival Instinct protects you while you fight on foot.",
+        "Warden's Ration heals your beast and grants it TP when a technique deals damage."
       ],
       "icon": "huntsman",
       "iconPath": "crystalsocket/assets/huntsman.png",
@@ -1664,14 +1674,15 @@
       "roleCategory": "tank",
       "roleLabel": "Modal Beastmaster Ranger",
       "spellIds": [],
-      "summary": "Modal Pet-Tank & Pack Ranger who bonds with Glacial Tuskers (Wild Raaz / Cehuetzi) to anchor bosses or Volcanic Saurians (Stalker Raptor / Gabbrath) to empower party offense.",
+      "summary": "Track a quarry with axe and dagger beside your Tusker. Take over when it falls or call a Saurian for ranged support.",
       "traitIds": [
         "rng_tank_trait_apex-bond",
         "rng_tank_trait_primeval-pack",
-        "rng_tank_trait_warden-s-ration"
+        "rng_tank_trait_warden-s-ration",
+        "rng_tank_trait_dual_wield"
       ],
       "weaponMode": "vanilla",
-      "weaponModeLabel": "Standard Job Weapons"
+      "weaponModeLabel": "Axe and dagger with a Tusker. Bow or crossbow with a Saurian."
     },
     {
       "abbreviation": "SFL",

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "registryVersion": "2026.11.22-66-souls-approved",
-  "companionHash": "4fba52c1b78f914a",
+  "companionHash": "c23685a4b82c9e87",
   "trustSpellBaseId": 896,
   "trustSpellLastSoulId": 961,
   "trustSpellMaxId": 1023,
@@ -550,7 +550,7 @@
       "iconAsset": "assets/crystals/huntsman.png",
       "iconId": 22,
       "iconIdV2": 1000,
-      "description": "Fangbound (RNG Tank) - Modal Pet-Tank & Pack Ranger who bonds with Glacial Tuskers (Wild Raaz / Cehuetzi) to anchor..."
+      "description": "Fangbound (RNG Tank) - Track a quarry with axe and dagger beside your Tusker. Take over when it falls or call a..."
     },
     {
       "spellId": 928,

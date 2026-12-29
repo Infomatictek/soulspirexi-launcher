@@ -91,12 +91,30 @@ def main():
         if 'who.job == 8' in source:
             raise SystemExit('Review the Dark Knight macro gate in the paired client')
         source = source.replace(after, after + '\n    ' + gate)
+    pet_gates = ('if who.job == 9 or who.job == 11 then return who.branch == 2 end\n'
+                 '    if who.job == 18 then return who.branch == 1 end')
+    if pet_gates not in source:
+        if 'who.job == 9' in source or 'who.job == 11' in source or 'who.job == 18' in source:
+            raise SystemExit('Review the pet tank macro gates in the paired client')
+        source = source.replace(gate, gate + '\n    ' + pet_gates)
     translated = source.encode('utf8')
     if not args.check:
         (out / names).parent.mkdir(parents=True, exist_ok=True)
         (out / names).write_bytes(translated)
     if (out / names).read_bytes() != translated:
         raise SystemExit('Stale tank weapon name mapping')
+    # Axe techniques are available alongside the two Saurian weapon families.
+    service = CORE / 'core/data_service.lua'
+    source = (PAYLOAD / service).read_text(encoding='utf8')
+    old = '    huntsman       = { 25, 26 },'
+    current = '    huntsman       = { 5, 25, 26 },'
+    if source.count(old) + source.count(current) != 1:
+        raise SystemExit('Review the paired Fangbound weapon families')
+    expected = source.replace(old, current).encode('utf8')
+    if not args.check:
+        (out / service).write_bytes(expected)
+    if (out / service).read_bytes() != expected:
+        raise SystemExit('Stale Fangbound weapon families')
     # Keep the order of the compact barrier fields identical at both ends.
     bridge = CORE / 'core/soulhud_bridge.lua'
     source = (PAYLOAD / bridge).read_text(encoding='utf8')
@@ -121,11 +139,13 @@ def main():
             path.write_bytes(file.read_bytes())
         if path.read_bytes() != file.read_bytes():
             raise SystemExit(f'Unexpected HUD file: {path}')
-    for file in ['core/weapon_names.lua', 'core/soulhud_bridge.lua', *('soulhud/' + f.name for f in hud), 'data/visibility.tsv', 'data/soul_actions.tsv',
+    for file in ['core/weapon_names.lua', 'core/data_service.lua', 'core/soulhud_bridge.lua', *('soulhud/' + f.name for f in hud), 'data/visibility.tsv', 'data/soul_actions.tsv',
                  'data/soul_guides.lua', 'data/soul-identities.json', 'data/soul-weapon-config.json',
                  'data/soul-companions.json', 'cache/manifest.json', 'cache/abilities.json', 'cache/souls.json']:
         path = out / CORE / file
         hashes[path.relative_to(out).as_posix()] = hashlib.sha256(path.read_bytes()).hexdigest()
+    hints = Path('dat-overlay/ROM/181/74.DAT')
+    hashes[hints.as_posix()] = hashlib.sha256((out / hints).read_bytes()).hexdigest()
     inventory = out / 'private-overlay.json'
     report = dict(files=hashes, channel='private', signed=False,
                   inputManifest=hashlib.sha256((ROOT / 'channels/testing/manifest.json').read_bytes()).hexdigest())

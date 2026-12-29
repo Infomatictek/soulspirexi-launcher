@@ -446,9 +446,6 @@ alphawarden	ability	1702	Alpha's Soul-Link	Call guardian beasts without jugs and
 dreadnought	ability	1703	Dreadnought's Carapace	Improve parrying, scythe skill and dark magic as you level.
 miragesentinel	ability	1704	Mirage Rhythm	Equip two daggers to improve attack speed, parrying and Subtle Blow.
 buccaneer	ability	1715	Blackwake Bulwark	Replace party rolls with Galleon's Roll to protect yourself.
-huntsman	ability	1717	Warden's Ration	Heal your beast and grant it TP with archery and marksmanship weapon skills.
-huntsman	ability	1718	Primeval Pack	Increase maximum HP and ranged skill. Gain Store TP while your beast is active.
-huntsman	ability	1719	Apex Bond	Choose a tusker to hold enemies or a saurian to strengthen your party.
 skyborn	ability	1770	Guarded Landing	Raise maximum HP and polearm skill. Intercept a hit with Skyward Guard from level 30 to gain a ward.
 scarletweaver	ability	784	Arcane Focus	Cycle through active fusions on this enemy. Newest first.
 scarletweaver	spell	144	Searing Needle	Deal Fire damage. Leave an imprint or complete the waiting pair.
@@ -767,6 +764,58 @@ astromancer	spell	218	World Ender	Follow Starfall. Requires 30% max MP. Spend al
 astromancer	spell	219	Starfall	Follow an elemental finisher on the same enemy. 10% max MP.
 astromancer	ability	587	Aether Draw	Restores 10% maximum MP. Self only. Recast 90s.
 astromancer	ability	818	Abandon Chain	Drop a pending continuation so you can start a new elemental chain.
+huntsman	ability	1717	Warden's Ration	Land axe techniques with a Tusker or ranged techniques with a Saurian to heal your beast and grant it TP.
+huntsman	ability	1718	Primeval Pack	Gain HP. A beast grants Store TP. Axe and offhand dagger grant A+ skill outside Saurian stance.
+huntsman	ability	1719	Apex Bond	Last Trail inherits a fallen beast's hate. Survival Instinct grants evasion and damage reduction for 15s.
+huntsman	ability	568	Hunter's Whistle	Switch beast TP moves between Focus (one foe) and Sweep (nearby enemies fighting your party within 5 yalms).
+alphawarden	weaponskill	64	Den Keeper	Hold the enemy on you. Gain extra enmity.
+alphawarden	weaponskill	65	Field Dressing	Restore extra HP to your Guardian.
+alphawarden	weaponskill	66	Burr Cutter	Remove Slow, Paralysis or Blindness from your Guardian. TP increases count.
+alphawarden	weaponskill	67	Shell Shelter	Shield your Guardian with Stoneskin for 30s. Preserves existing shields.
+alphawarden	weaponskill	68	Fresh Scent	Give your Guardian extra TP.
+alphawarden	weaponskill	69	Cornered Beast	Strike harder while your Guardian is below half HP.
+alphawarden	weaponskill	70	Hide Stitch	Drain some of the damage dealt as HP for yourself.
+alphawarden	weaponskill	71	Last Territory	Gain extra enmity. Gain twice as much below half HP.
+huntsman	weaponskill	64	Tusk Escort	Build hate for your engaged Tusker on this foe, or for yourself without a beast.
+huntsman	weaponskill	65	Trail Ration	Heal your Tusker, or yourself without a beast.
+huntsman	weaponskill	66	Ice Scraper	Clear Slow, Paralysis or Blindness from your Tusker, or yourself without a beast. TP increases count.
+huntsman	weaponskill	67	Frost Mantle	Give your Tusker Stoneskin for 30s, or yourself without a beast. Keeps existing shields.
+huntsman	weaponskill	68	Trail Breaker	Cut away Bind or Weight on yourself.
+huntsman	weaponskill	69	Ivory Rush	Give your Tusker extra TP.
+huntsman	weaponskill	70	Snowblind Cut	A precise strike with greatly increased accuracy.
+huntsman	weaponskill	71	Winter Rescue	Heal your Tusker, or yourself without a beast. Double the bonus below half HP.
+huntsman	weaponskill	192	Scale Seeker	Strike with increased accuracy.
+huntsman	weaponskill	193	Pack Supper	Restore extra HP to your Saurian.
+huntsman	weaponskill	194	Clean Feather	Clear Slow, Paralysis or Blindness from your Saurian. TP increases count.
+huntsman	weaponskill	196	Flame Quill	Give your Saurian extra TP.
+huntsman	weaponskill	197	False Trail	Shed some of your enmity.
+huntsman	weaponskill	198	Ashen Hide	Give your Saurian Stoneskin for 30s. Preserves existing shields.
+huntsman	weaponskill	199	Ember Volley	Strike harder while your Saurian is below half HP.
+huntsman	weaponskill	200	Caldera	Strike harder against enemies below half HP.
+huntsman	weaponskill	208	Flint Eye	Strike with increased accuracy.
+huntsman	weaponskill	209	Pack Lunch	Restore extra HP to your Saurian.
+huntsman	weaponskill	210	Purge Bolt	Clear Slow, Paralysis or Blindness from your Saurian. TP increases count.
+huntsman	weaponskill	212	Spark Bolt	Give your Saurian extra TP.
+huntsman	weaponskill	213	Smoke Trail	Shed some of your enmity.
+huntsman	weaponskill	214	Cinder Coat	Give your Saurian Stoneskin for 30s. Preserves existing shields.
+huntsman	weaponskill	215	Furnace Bolt	Strike harder while your Saurian is below half HP.
+huntsman	weaponskill	216	Eruption	Strike harder against enemies below half HP.
+vanguard	weaponskill	1	Rivet Driver	Build enmity for Valoredge while it fights this enemy.
+vanguard	weaponskill	2	Patch Panel	Repair extra HP on Valoredge.
+vanguard	weaponskill	3	Purge Valve	Clear Slow, Paralysis or Blindness from Valoredge. TP increases count.
+vanguard	weaponskill	4	Capacitor	Charge Valoredge with extra TP.
+vanguard	weaponskill	5	Ceramic Plate	Give Valoredge Stoneskin for 30s. Preserves existing shields.
+vanguard	weaponskill	6	Impact Clutch	Drive harder while you are below half HP.
+vanguard	weaponskill	7	Return Circuit	Recover a share of damage dealt as your own HP.
+vanguard	weaponskill	8	Full Rebuild	Repair extra HP on Valoredge. Double the bonus below half frame HP.
+huntsman	ability	569	Shadowbind	Bind one foe for up to 30s. No ranged weapon or ammo needed.
+huntsman	ability	764	Field Dressing	Restore 25% of your maximum HP.
+huntsman	ability	765	Hunter's Reflexes	Avoid damage from the next three physical hits within 30s.
+huntsman	ability	777	Hunter's Mark	Mark one foe for 90s. Land four melee hits and an axe technique to guard its next damaging TP move.
+huntsman	ability	784	Predator's Feint	Lower attack and accuracy for 20s.
+huntsman	ability	785	Cover Trail	For 30s, your Tusker takes half the hate from an ally's next eligible cure, including all targets of Curaga.
+huntsman	ability	790	Last Stand	Without a companion, gain defense and parry for 20s or until you summon.
+huntsman	ability	799	Hamstring	With axe and dagger in melee range, slow attacks and movement for 20s.
 defender	ability	951	Aegis Consecration	For 10s, block more, heal on blocks and intercept 40% of nearby party damage. Club and shield required. Recast 25s.
 defender	ability	952	Judgment Gavel	Strike and weaken an enemy within 4 yalms. Take hate and gain 3 Zeal. Club and shield required. Recast 20s.
 defender	weaponskill	160	Dawn Toll	Ring the bell for Light damage and 1 Zeal, or 2 at 2000 TP. Liquefaction.
