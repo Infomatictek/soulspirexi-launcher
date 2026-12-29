@@ -17,11 +17,28 @@ if arg[4]=='pet-tanks' then
     local tips=dofile(core..'soulhud/soulhud_tips.lua')
     local lines=tips.element('huntsman','pips',{kv={pet_id=0}})
     assert(lines[2].text:find("Hunter's Whistle",1,true) and lines[4].text:find('Last Trail',1,true))
+    for _,id in ipairs({0,9}) do
+        local context={kv={pet_id=id}}
+        local info=tips.element('huntsman','pips',context)
+        assert(info[5].text:find('Call Wild',1,true))
+        info=tips.element('huntsman','bar',context)
+        assert(info[4].text:find('No companion',1,true) and info[5].text:find('Summon',1,true))
+    end
+    assert(layout.build('huntsman',{pet_id=1,quarry=8,read=3}).pips.label=='QUARRY 3/4')
+    assert(layout.build('huntsman',{pet_id=3,quarry=8,read=4}).pips.label=='AXE WS READY')
+    local defense=layout.build('huntsman',{pet_id=0,quarry=8,ward=1,instinct=1}).pips
+    assert(defense.label=='GUARD READY' and defense.right=='INSTINCT')
+    local levels={[568]=10,[569]=40,[764]=10,[765]=30,[777]=10,[784]=20,[785]=25,[790]=50,[799]=15}
     local visible=0
     for row in io.lines(core..'data/visibility.tsv') do
-        if row:match('^huntsman\tability\t568\t10\tunlock\r?$') then visible=visible+1 end
+        local id,level=row:match('^huntsman\tability\t(%d+)\t(%d+)\tunlock\r?$')
+        if levels[tonumber(id)] then
+            assert(levels[tonumber(id)]==tonumber(level))
+            levels[tonumber(id)]=nil
+            visible=visible+1
+        end
     end
-    assert(visible==1)
+    assert(visible==9)
     local count=0
     for row in io.lines(core..'data/soul_actions.tsv') do
         if row:match('^huntsman\tability\t568\t') then

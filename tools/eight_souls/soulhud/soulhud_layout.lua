@@ -1189,8 +1189,19 @@ BESPOKE.huntsman = function(kv)
     local hpp  = num(kv, 'pet_hpp')
     local name = HUNTSMAN_PETS[pid]
     local mode = name ~= nil and (num(kv, 'sweep') == 1 and 'SWEEP' or 'FOCUS') or 'CALL BEAST'
+    local label = name or 'NO COMPANION'
+    local read = num(kv, 'read')
+    local ward = num(kv, 'ward') == 1
+    if num(kv, 'quarry') > 0 and pid ~= 2 and pid ~= 4 then
+        label = ward and 'GUARD READY' or read >= 4 and 'AXE WS READY' or ('QUARRY %d/4'):format(read)
+    end
+    if not name then
+        if num(kv, 'instinct') == 1 then mode = 'INSTINCT'
+        elseif num(kv, 'stand') == 1 then mode = 'LAST STAND'
+        elseif num(kv, 'dodges') > 0 then mode = ('REFLEX x%d'):format(num(kv, 'dodges')) end
+    end
     return {
-        pips = badge(name or 'NO COMPANION', mode, name ~= nil),
+        pips = badge(label, mode, name ~= nil or ward or read >= 4 or mode ~= 'CALL BEAST'),
         bar  = {
             key   = 'pet_hp',
             label = name ~= nil and (name .. ' HP') or 'Companion',

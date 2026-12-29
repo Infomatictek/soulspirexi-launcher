@@ -734,35 +734,46 @@ E.minstrel = {
     },
 }
 
+local function fangboundPet(c)
+    local id = math.floor(num(c.kv, 'pet_id'))
+    return id >= 1 and id <= 4 and id or 0
+end
+
 E.huntsman = {
     pips = {
-        core  = 'Axe in Main and dagger in Sub give A+ skill in both hands outside Saurian mode. Fight beside your Tusker and transfer single-target hate to it.',
-        scale = "Hunter's Whistle switches automatic beast TP moves between Focus and Sweep. Sweep also hits nearby enemies fighting your party within 5 yalms of your beast.",
+        core  = "Hunter's Mark tracks one foe. Land four melee hits with axe and dagger, then land an axe weapon skill to guard its next damaging TP move.",
+        scale = "Hunter's Whistle switches automatic TP moves between Focus and Sweep. Sweep hits nearby foes fighting your party within 5 yalms of the beast.",
         live  = function(c)
-            local pid = math.floor(num(c.kv, 'pet_id'))
-            if pid == 1 or pid == 3 then
-                return 'Glacial Tusker. Stay in melee. Use Rimetusk Gore to recover hate and heal your beast.'
-            elseif pid == 2 or pid == 4 then
-                return 'Volcanic Saurian Mode (Hybrid Support): projects a 15y Primeval Pack aura (+8-20 ACC/RACC & +8-15% ATK/RATK) with -25 Enmity.'
-            end
-            return 'No beast summoned. Equip an axe and dagger. Last Trail gives you your fallen beast\'s enmity.'
+            local pid = fangboundPet(c)
+            if pid == 0 then return "No beast summoned. Last Trail gives you your fallen beast's enmity." end
+            local role = (pid == 1 or pid == 3) and 'Tusker holds hate. Stay in melee.' or 'Saurian boosts nearby allies. Use bow or crossbow.'
+            return role .. ' Last Trail passes its hate to you if it falls.'
         end,
         nxt   = function(c)
-            if num(c.kv, 'pet_id') <= 0 then return 'Call Wild Raaz/Cehuetzi to tank bosses, or Stalker Raptor/Gabbrath for party DPS.' end
-            if c.kv.pet_mode == 'saurian' then return 'Use Pack Supper or Pack Lunch for extra healing.' end
-            return 'Use Tusk Escort to reinforce hate or Trail Ration to heal your Tusker.'
+            local pid = fangboundPet(c)
+            if pid == 2 or pid == 4 then return 'Use Pack Supper or Pack Lunch for extra healing.' end
+            if num(c.kv, 'ward') == 1 then return 'Read the Quarry reduces damage to you and your Tusker by 40% on the next TP move from your mark.' end
+            if num(c.kv, 'read') >= 4 then return 'Land an axe weapon skill on your mark to prepare Read the Quarry.' end
+            if pid == 0 then return 'Call Wild Raaz or Cehuetzi when ready. Use Field Dressing and Trail Ration while waiting.' end
+            return "Use Hunter's Mark, then stay on your quarry. Tusk Escort reinforces hate and Trail Ration heals your Tusker."
         end,
     },
     bar = {
-        core  = 'Watch beast HP. Heal it with axe techniques in melee or ranged techniques in Saurian mode.',
-        scale = 'Cures cast on you while a Tusker is out also forward 80% of the heal (+100% overheal) directly to the Tusker.',
+        core  = 'Watch beast HP. Land techniques to heal your beast and grant it TP.',
+        scale = 'Cures on you also help your Tusker. Cover Trail passes half the hate from an ally\'s next cure to your Tusker.',
         live  = function(c)
-            if num(c.kv, 'pet_id') <= 0 then return 'No companion out.' end
+            if fangboundPet(c) == 0 then
+                local status = {}
+                if num(c.kv, 'instinct') == 1 then status[#status+1] = 'Survival Instinct' end
+                if num(c.kv, 'stand') == 1 then status[#status+1] = 'Last Stand' end
+                if num(c.kv, 'dodges') > 0 then status[#status+1] = ('Reflexes x%d'):format(num(c.kv, 'dodges')) end
+                return 'No companion out. ' .. table.concat(status, ', ')
+            end
             return ('Companion is at %d%% HP.'):format(math.floor(num(c.kv, 'pet_hpp')))
         end,
         nxt   = function(c)
-            if num(c.kv, 'pet_id') <= 0 then return 'Summon a Tusker or Saurian companion.' end
-            return 'Use Rimetusk Gore, Saurian Rend and Primeval Takedown on cooldown.'
+            if fangboundPet(c) == 0 then return 'Summon a Tusker when ready. Until then, axe skills can heal, shield and cleanse you.' end
+            return 'Use Rimetusk Gore with a Tusker or Saurian Rend with a Saurian.'
         end,
     },
 }
