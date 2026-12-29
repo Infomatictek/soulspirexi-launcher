@@ -1590,6 +1590,29 @@ E.lifebinder = {
     },
 }
 
+-- The gauge title already shows the live value. Explain how to act on it.
+local gaugeHelp =
+{
+    zealot = "Fire divine staff shots up to 13 yalms away and spend MP on single-target Light spells.",
+    astromancer = "Build a chain in one element, then finish it. Magic Bursts advance the chain faster.",
+    channeler = "Sustain a party buff with Arcane Torrent. React to events affecting your allies and enemies.",
+    reaper = "A Scythe executioner who times powerful single-target strikes as enemies recover from their own attacks.",
+    scourge = "Choose one curse to dampen a dangerous enemy action, with a short ward against explicit dark immunity.",
+    untamed = "Fight alongside an offensive hare and trade TP as you land attacks against the same enemy.",
+    beastspeaker = "Identify your quarry's physical weakness and ask your tracker to open it up for your party's regular attacks.",
+    sniper = "A deliberate marksman who commits to one high-precision shot with a gun or crossbow.",
+    arcanearcher = "Each landed arrow carries your scroll's magic. Add a focus to help the party with Attunement Arrow and release a second effect when an ally answers.",
+    nightblade = "React to enemy telegraphs with a seal that disrupts one hostile spell or weakens one physical move.",
+    lancer = "A polearm specialist whose long, clear launch lanes give stronger vault strikes and a jump follow-through.",
+    skyborn = "A polearm tank who opens with an enmity challenge and times a short guard without leaving melee.",
+    primalist = "Commit an avatar's element to a single target and exploit the enemy's weakest elemental resistance.",
+    herald = "Invite a party to follow your avatar's element. Each member has a separate opportunity to strengthen one matching hit.",
+    warmage = "Read one enemy and select the monster technique that best answers its defenses.",
+    archivist = "Observe one enemy, record an exact hostile action, and prepare a specific countermeasure for an ally.",
+    diviner = "Use your position and a fixed anchor to create a lane of physical and magical accuracy for your party.",
+    terramancer = "Predict a claimed quarry's position and erupt a single-target fault beneath it.",
+}
+
 local KEY_GEM = { pips = true, bar = true }
 
 local function build(def, which, ctx)
@@ -1609,7 +1632,11 @@ end
 
 function M.element(soulKey, which, ctx)
     local def = E[soulKey]
-    if not def or not KEY_GEM[which] then return nil end
+    if not KEY_GEM[which] then return nil end
+    if not def then
+        local help = gaugeHelp[soulKey]
+        return help and { L('How It Plays', help) } or nil
+    end
     if not def[which] then which = def.pips and 'pips' or 'bar' end
     ctx = ctx or {}
     ctx.kv = ctx.kv or {}
@@ -1617,7 +1644,7 @@ function M.element(soulKey, which, ctx)
 end
 
 function M.isWired(soulKey)
-    return E[soulKey] ~= nil
+    return E[soulKey] ~= nil or gaugeHelp[soulKey] ~= nil
 end
 
 -- ---------------------------------------------------------------------------------------------

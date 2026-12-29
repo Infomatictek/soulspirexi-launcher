@@ -5,11 +5,7 @@ local resources=require('windower.res.weapon_skills')
 local callbacks,active,labels={},1,{}
 local visible=true
 local job=3
-local profiles={
-    crimsonduelist={5,1}, commander={1,1}, berserker={1,2}, spartan={1,3},
-    bishop={3,1}, zealot={3,2},
-    astromancer={4,1}, channeler={4,2}, necromancer={4,3},
-}
+local registry=dofile(core..'core/soul_registry_generated.lua')
 vana={
     events={on=function(key,fn) callbacks[key]=fn end},
     game={self=function() return 1 end,entity_by_id=function() return {name='Chime'} end},
@@ -29,8 +25,9 @@ end
 local n=0
 for line in io.lines(core..'data/soul_actions.tsv') do
     local soul,id,name=line:match('^(%w+)\tweaponskill\t(%d+)\t([^\t]+)')
-    if profiles[soul] then
-        job,active=unpack(profiles[soul])
+    if soul and soul~='blackbelt' and tonumber(id)<=216 then
+        local profile=assert(registry.resolve(soul), soul)
+        job,active=profile.jobId,profile.branchId
         id=tonumber(id)
         local native=assert(resources[id]).en
         labels={[id]={name=name}}
@@ -43,12 +40,12 @@ for line in io.lines(core..'data/soul_actions.tsv') do
         visible=false
         check('text_out',command)
         visible=true
-        job,active=5,2
+        job,active=7,2
         check('text_out',command)
-        job,active=3,3
+        job,active=2,3
         check('text_out',command)
         n=n+1
     end
 end
-assert(n==160, n)
-print('PASS Thornveil, WAR, BLM and WHM macros, targets, waits and local combat lines for 160 techniques')
+assert(n==222, n)
+print('PASS macros, targets, waits and local combat lines for '..n..' techniques')

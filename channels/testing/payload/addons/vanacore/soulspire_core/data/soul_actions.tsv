@@ -146,22 +146,6 @@ spartan	weaponskill	116	Rim Salute	Rattle the rim to clear Paralysis from one al
 spartan	weaponskill	117	Deep Footing	Thrust harder while holding at least 50 Grit.
 spartan	weaponskill	118	Guard Rotation	Spend 20 Grit on a hit. Restores HP if wounded. Usable at full HP.
 spartan	weaponskill	119	The Narrow Pass	Draw heavy enmity when below half your HP.
-astromancer	spell	144	Cinder	Fire probe. Damage aligns Ancient Invocation to this element. 6 MP. 3s recast.
-astromancer	spell	149	Rime	Ice probe. Damage aligns Ancient Invocation to this element. 8 MP. 3s recast.
-astromancer	spell	154	Gale	Wind probe. Damage aligns Ancient Invocation to this element. 6 MP. 3s recast.
-astromancer	spell	159	Bedrock	Earth probe. Damage aligns Ancient Invocation to this element. 4 MP. 3s recast.
-astromancer	spell	164	Static Spark	Thunder probe. Damage aligns Ancient Invocation to this element. 9 MP. 3s recast.
-astromancer	spell	169	Tsunami	Water probe. Damage aligns Ancient Invocation to this element. 5 MP. 3s recast.
-astromancer	spell	160	Ancient Invocation	Invoke Ancient Magic in your last damaging probe element, or earth by default. Costs 16% max MP. 18s shared recovery.
-astromancer	spell	235	Elemental Survey	Read the weakest elemental resistances of one enemy. Costs 2% max MP. 30s recast.
-astromancer	spell	261	Starway	Return to your home point. Costs 100 MP. 10s recast.
-astromancer	spell	204	Solar Collapse	Fire Ancient Magic against one enemy. Costs 22% max MP. 18s shared recovery. Can trigger Astral Saturation.
-astromancer	spell	206	Rimefall	Ice Ancient Magic against one enemy. Costs 22% max MP. 18s shared recovery. Can trigger Astral Saturation.
-astromancer	spell	208	Skybreak	Wind Ancient Magic against one enemy. Costs 22% max MP. 18s shared recovery. Can trigger Astral Saturation.
-astromancer	spell	210	Worldsplitter	Earth Ancient Magic against one enemy. Costs 22% max MP. 18s shared recovery. Can trigger Astral Saturation.
-astromancer	spell	212	Thunderstar	Thunder Ancient Magic against one enemy. Costs 22% max MP. 18s shared recovery. Can trigger Astral Saturation.
-astromancer	spell	214	Tidal Cataclysm	Water Ancient Magic against one enemy. Costs 22% max MP. 18s shared recovery. Can trigger Astral Saturation.
-astromancer	ability	587	Gather Aether	Recover 10% of your maximum MP. 90s recast.
 shinobi	spell	338	Shadow Squadron: Ichi	Summon 2 offensive shadow clones against your engaged enemy (max 5 active, 25-30s, zero defensive shadows). 20s recast.
 shinobi	spell	339	Shadow Squadron: Ni	Summon 3 offensive shadow clones against your engaged enemy (max 5 active, 25-30s, zero defensive shadows). 30s recast.
 shinobi	spell	320	False Assault	Squad feint strike that creates a 12s Opening (+25% potency or +2s duration on your next different squad command). Advances tactical phase. 12s recast.
@@ -340,7 +324,6 @@ channeler	ability	527	Attune Replenishment	Violet beam. Restore party MP and TP 
 channeler	ability	827	Attune Preservation	Blue beam. Reduce damage taken by the party. Only active during Torrent or Cascade.
 channeler	ability	812	Dual Attunement	Choose a different secondary Current. Shares the Torrent Current cooldown.
 channeler	ability	1023	Direct Conduit	Choose a party recipient for the next Enemy support reaction or Confluence within 8s.
-astromancer	ability	818	Abandon Chain	Drop a pending continuation so you can start a new elemental chain.
 magus	ability	819	Restore Spells	Restore your baseline Blue Magic set while alive and out of combat.
 medic	ability	820	Dismiss Faerie	Release your summoned Eos or Titania.
 sage	ability	820	Dismiss Faerie	Release your summoned Eos or Titania.
@@ -726,3 +709,73 @@ blackbelt	ability	1781	Heavy Impact	A landed Follow-Through grants 20% more dama
 blackbelt	ability	1782	Unbroken Rhythm	In Flowing River, link different techniques on one foe. The previous and current families set the bonus.
 blackbelt	ability	1783	Third Step	Land a punch then a kick in one River round. Enhance Combo's last hit or your next opening punch.
 blackbelt	ability	1784	Perfect Sequence	Land three different families in sequence for a stronger finishing hit and three full River rounds.
+astromancer	spell	144	Cinder	Fire chain, stage 1. Start on one enemy. 1% max MP.
+astromancer	spell	145	Ember	Fire chain, stage 2. Continue on the same enemy. 1.5% max MP.
+astromancer	spell	146	Wildfire	Fire chain, stage 3. Continue on the same enemy. 2.5% max MP.
+astromancer	spell	147	Inferno	Fire chain, stage 4. Continue on the same enemy. 3% max MP.
+astromancer	spell	149	Rime	Ice chain, stage 1. Start on one enemy. 1% max MP.
+astromancer	spell	150	Frostbite	Ice chain, stage 2. Continue on the same enemy. 1.5% max MP.
+astromancer	spell	151	Glacier	Ice chain, stage 3. Continue on the same enemy. 2.5% max MP.
+astromancer	spell	152	Whiteout	Ice chain, stage 4. Continue on the same enemy. 3% max MP.
+astromancer	spell	154	Gale	Wind chain, stage 1. Start on one enemy. 1% max MP.
+astromancer	spell	155	Squall	Wind chain, stage 2. Continue on the same enemy. 1.5% max MP.
+astromancer	spell	156	Cyclone	Wind chain, stage 3. Continue on the same enemy. 2.5% max MP.
+astromancer	spell	157	Tempest	Wind chain, stage 4. Continue on the same enemy. 3% max MP.
+astromancer	spell	159	Pebble	Earth chain, stage 1. Start on one enemy. 1% max MP.
+astromancer	spell	160	Tremor	Earth chain, stage 2. Continue on the same enemy. 1.5% max MP.
+astromancer	spell	161	Rupture	Earth chain, stage 3. Continue on the same enemy. 2.5% max MP.
+astromancer	spell	162	Cataclysm	Earth chain, stage 4. Continue on the same enemy. 3% max MP.
+astromancer	spell	164	Spark	Lightning chain, stage 1. Start on one enemy. 1% max MP.
+astromancer	spell	165	Arc Flash	Lightning chain, stage 2. Continue on the same enemy. 1.5% max MP.
+astromancer	spell	166	Thunderbolt	Lightning chain, stage 3. Continue on the same enemy. 2.5% max MP.
+astromancer	spell	167	Supercell	Lightning chain, stage 4. Continue on the same enemy. 3% max MP.
+astromancer	spell	169	Ripple	Water chain, stage 1. Start on one enemy. 1% max MP.
+astromancer	spell	170	Torrent	Water chain, stage 2. Continue on the same enemy. 1.5% max MP.
+astromancer	spell	171	Deluge	Water chain, stage 3. Continue on the same enemy. 2.5% max MP.
+astromancer	spell	172	Tsunami	Water chain, stage 4. Continue on the same enemy. 3% max MP.
+astromancer	spell	174	Firestorm	Fire area damage. Does not advance the chain. 3% max MP.
+astromancer	spell	175	Heatwave	Fire area damage. Does not advance the chain. 6% max MP.
+astromancer	spell	176	Firefall	Fire area damage. Does not advance the chain. 10% max MP.
+astromancer	spell	179	Snowfall	Ice area damage. Does not advance the chain. 3% max MP.
+astromancer	spell	180	Hailstorm	Ice area damage. Does not advance the chain. 6% max MP.
+astromancer	spell	181	Deep Winter	Ice area damage. Does not advance the chain. 10% max MP.
+astromancer	spell	184	Wind Shear	Wind area damage. Does not advance the chain. 3% max MP.
+astromancer	spell	185	Whirlwind	Wind area damage. Does not advance the chain. 6% max MP.
+astromancer	spell	186	Vortex	Wind area damage. Does not advance the chain. 10% max MP.
+astromancer	spell	189	Aftershock	Earth area damage. Does not advance the chain. 3% max MP.
+astromancer	spell	190	Landslide	Earth area damage. Does not advance the chain. 6% max MP.
+astromancer	spell	191	Earthshake	Earth area damage. Does not advance the chain. 10% max MP.
+astromancer	spell	194	Static Field	Lightning area damage. Does not advance the chain. 3% max MP.
+astromancer	spell	195	Chain Bolt	Lightning area damage. Does not advance the chain. 6% max MP.
+astromancer	spell	196	Thunderstorm	Lightning area damage. Does not advance the chain. 10% max MP.
+astromancer	spell	199	Downpour	Water area damage. Does not advance the chain. 3% max MP.
+astromancer	spell	200	Tidal Wave	Water area damage. Does not advance the chain. 6% max MP.
+astromancer	spell	201	Great Flood	Water area damage. Does not advance the chain. 10% max MP.
+astromancer	spell	204	Solar Flare	Fire chain, stage 5. Continue on the same enemy. 3% max MP.
+astromancer	spell	205	Supernova	Finish the Fire chain on the same enemy. 12% max MP.
+astromancer	spell	206	Rimefall	Ice chain, stage 5. Continue on the same enemy. 3% max MP.
+astromancer	spell	207	Zero Point	Finish the Ice chain on the same enemy. 12% max MP.
+astromancer	spell	208	Skybreak	Wind chain, stage 5. Continue on the same enemy. 3% max MP.
+astromancer	spell	209	Skyfall	Finish the Wind chain on the same enemy. 12% max MP.
+astromancer	spell	210	Earthrend	Earth chain, stage 5. Continue on the same enemy. 3% max MP.
+astromancer	spell	211	Worldsplit	Finish the Earth chain on the same enemy. 12% max MP.
+astromancer	spell	212	Thunderstar	Lightning chain, stage 5. Continue on the same enemy. 3% max MP.
+astromancer	spell	213	Wrathbolt	Finish the Lightning chain on the same enemy. 12% max MP.
+astromancer	spell	214	Maelstrom	Water chain, stage 5. Continue on the same enemy. 3% max MP.
+astromancer	spell	215	Abyssal Tide	Finish the Water chain on the same enemy. 12% max MP.
+astromancer	spell	218	World Ender	Follow Starfall. Requires 30% max MP. Spend all MP for area damage and enter Astral Rebirth for 30s.
+astromancer	spell	219	Starfall	Follow an elemental finisher on the same enemy. 10% max MP.
+astromancer	ability	587	Aether Draw	Restores 10% maximum MP. Self only. Recast 90s.
+astromancer	ability	818	Abandon Chain	Drop a pending continuation so you can start a new elemental chain.
+bladewheel	weaponskill	241	Pirouette Toss	Invest in a tier 1 talent to unlock. Gain one Finishing Move, or two at 3000 TP.
+bladewheel	weaponskill	242	Whirling Waltz	Invest in a tier 1 talent to unlock. Deal Light damage and heal nearby allies.
+bladewheel	weaponskill	243	Ricochet Tango	Invest in a tier 1 talent to unlock. Throw a three-hit attack.
+bladewheel	weaponskill	244	Crimson Samba	Invest in a tier 1 talent to unlock. Deal Dark damage and drain HP.
+bladewheel	weaponskill	245	Stutter Disc	Invest in a tier 1 talent to unlock. Lower the target's magic evasion.
+bladewheel	weaponskill	246	Feathered Ring	Invest in a tier 1 talent to unlock. Inflict Bewildered Daze. More TP improves critical chance.
+bladewheel	weaponskill	247	Bolero Cyclone	Invest in a tier 1 talent to unlock. Deal Wind damage and lower evasion.
+bladewheel	weaponskill	248	Flamenco Finale	Invest in a tier 1 talent to unlock. Spend all Finishing Moves for extra damage.
+bladewheel	weaponskill	249	Tarantella Storm	Invest in a tier 1 talent to unlock. Five hits. A critical hit grants Haste Samba.
+bladewheel	weaponskill	250	Grand Jete	Invest in a tier 1 talent to unlock. Lower the target's defense.
+bladewheel	weaponskill	251	Aurora Fandango	Invest in a tier 1 talent to unlock. Four hits. Lower evasion and gain Haste Samba.
+bladewheel	weaponskill	252	Terpsichore Halo	Invest in a tier 1 talent to unlock. Terpsichore's Halo. Light damage and Aftermath. TP extends its duration.

@@ -1,6 +1,6 @@
 {
-  "contentHash": "88a57b437986",
-  "contentVersion": "2026.11.22-66-souls-approved+6b17bae4.88a57b437986",
+  "contentHash": "28cf1b595d2b",
+  "contentVersion": "2026.11.22-66-souls-approved+6b17bae4.28cf1b595d2b",
   "entitiesVersion": "2026.11.22-phase4-complete",
   "entries": [
     {
@@ -1588,236 +1588,15 @@
       "unlockLevel": 75
     },
     {
-      "actionId": 587,
-      "description": "Recover 10% of your maximum MP. 90s recast.",
-      "id": "blm_dps_ability_587",
-      "jobKey": "",
-      "kind": "ability",
-      "name": "Gather Aether",
-      "recast": "",
-      "soulId": "blm_dps",
-      "unlockLevel": 1
-    },
-    {
-      "description": "Heavy armor-shattering cleave (25s shared recast, 15y) that lowers enemy Defense and Magic Defense Bonus while generating massive enmity.",
-      "id": "blm_tank_ability_aegis-schism",
-      "jobKey": "BLM",
-      "kind": "ability",
-      "name": "Aegis Schism",
-      "recast": "25s",
-      "soulId": "blm_tank",
-      "unlockLevel": 75
-    },
-    {
-      "description": "Single-target Dark burst (25s shared recast, 15y) that inflicts Blind and generates enmity.",
-      "id": "blm_tank_ability_black-cloud",
-      "jobKey": "BLM",
-      "kind": "ability",
-      "name": "Black Cloud",
-      "recast": "25s",
-      "soulId": "blm_tank",
-      "unlockLevel": 20
-    },
-    {
-      "description": "Vampiric slash (25s shared recast, 15y) that drains damage dealt as pet HP and generates enmity.",
-      "id": "blm_tank_ability_blood-saber",
-      "jobKey": "BLM",
-      "kind": "ability",
-      "name": "Blood Saber",
-      "recast": "25s",
-      "soulId": "blm_tank",
-      "unlockLevel": 50
-    },
-    {
-      "description": "Surrounds your tank thrall with a Stoneskin barrier, Defense Boost, and Spikes (25s shared recast).",
-      "id": "blm_tank_ability_bone-aegis",
-      "jobKey": "BLM",
-      "kind": "ability",
-      "name": "Bone Aegis",
-      "recast": "25s",
-      "soulId": "blm_tank",
-      "unlockLevel": 35
-    },
-    {
-      "description": "Sacrifices your active Undead thrall (45s recast), imploding it onto your single engaged target for heavy Dark damage and Bio without pulling nearby mobs.",
-      "id": "blm_tank_ability_corpse-explosion",
-      "jobKey": "BLM",
-      "kind": "ability",
-      "name": "Corpse Explosion",
-      "recast": "45s",
-      "soulId": "blm_tank",
-      "unlockLevel": 10
-    },
-    {
-      "description": "Grants the party Attack Boost, Magic Attack Boost, and Haste for 90s (25s shared recast).",
-      "id": "blm_tank_ability_covenant-of-ash",
-      "jobKey": "BLM",
-      "kind": "ability",
-      "name": "Covenant of Ash",
-      "recast": "25s",
-      "soulId": "blm_tank",
-      "unlockLevel": 20
-    },
-    {
-      "description": "Inflicts Evasion Down, Magic Evasion Down, and Slow on the target while granting the party an Accuracy Boost (25s shared recast, 20y).",
-      "id": "blm_tank_ability_curse-of-the-fallen",
-      "jobKey": "BLM",
-      "kind": "ability",
-      "name": "Curse of the Fallen",
-      "recast": "25s",
-      "soulId": "blm_tank",
-      "unlockLevel": 35
-    },
-    {
-      "description": "Heavy Dark burst (25s shared recast, 20y) that empowers the party with Critical Hit Rate and Regain.",
-      "id": "blm_tank_ability_danse-macabre",
-      "jobKey": "BLM",
-      "kind": "ability",
-      "name": "Danse Macabre",
-      "recast": "25s",
-      "soulId": "blm_tank",
-      "unlockLevel": 75
-    },
-    {
-      "description": "Commands your active thrall to engage and attack the target. (Unlocked at Lv. 10 by Necromancer).",
-      "id": "blm_tank_ability_fight",
-      "jobKey": "BLM",
-      "kind": "ability",
-      "name": "Fight",
-      "recast": "5s",
-      "soulId": "blm_tank",
-      "unlockLevel": 10
-    },
-    {
-      "description": "High-enmity undead taunt (25s shared recast, 15y) that also inflicts Attack Down.",
-      "id": "blm_tank_ability_grave-provoke",
-      "jobKey": "BLM",
-      "kind": "ability",
-      "name": "Grave Provoke",
-      "recast": "25s",
-      "soulId": "blm_tank",
-      "unlockLevel": 10
-    },
-    {
-      "description": "Commands your Undead Mage or Corse (30s recast, 20y) to cast a Dark burst that drains MP for the master, heals the thrall, and inflicts Magic Defense Down if Corse.",
-      "id": "blm_tank_ability_grim-incantations",
-      "jobKey": "BLM",
-      "kind": "ability",
-      "name": "Grim Incantations",
-      "recast": "30s",
-      "soulId": "blm_tank",
-      "unlockLevel": 10
-    },
-    {
-      "description": "Commands your Undead Warrior or Dullahan (30s recast, 15y) to unleash a heavy physical cleave that heals the thrall and inflicts Defense Down if Dullahan.",
-      "id": "blm_tank_ability_grim-reaping",
-      "jobKey": "BLM",
-      "kind": "ability",
-      "name": "Grim Reaping",
-      "recast": "30s",
-      "soulId": "blm_tank",
-      "unlockLevel": 10
-    },
-    {
-      "description": "Commands your active thrall to disengage and follow you. (Unlocked at Lv. 10 by Necromancer).",
-      "id": "blm_tank_ability_heel",
-      "jobKey": "BLM",
-      "kind": "ability",
-      "name": "Heel",
-      "recast": "5s",
-      "soulId": "blm_tank",
-      "unlockLevel": 10
-    },
-    {
-      "description": "Unresistable Dark bolt (25s shared recast, 20y) that applies Necrotic Brand, lowering enemy Defense and Magic Defense Bonus for party DPS.",
-      "id": "blm_tank_ability_necrotic-bolt",
-      "jobKey": "BLM",
-      "kind": "ability",
-      "name": "Necrotic Bolt",
-      "recast": "25s",
-      "soulId": "blm_tank",
-      "unlockLevel": 10
-    },
-    {
-      "description": "Commands your active thrall to execute a special ability. (Unlocked at Lv. 10 by Necromancer).",
-      "id": "blm_tank_ability_sic",
-      "jobKey": "BLM",
-      "kind": "ability",
-      "name": "Sic",
-      "recast": "90s",
-      "soulId": "blm_tank",
-      "unlockLevel": 10
-    },
-    {
-      "description": "Dark burst (25s shared recast, 20y) that siphons HP, MP, and TP to the entire party.",
-      "id": "blm_tank_ability_soul-harvest",
-      "jobKey": "BLM",
-      "kind": "ability",
-      "name": "Soul Harvest",
-      "recast": "25s",
-      "soulId": "blm_tank",
-      "unlockLevel": 50
-    },
-    {
-      "description": "Commands your active thrall to hold position and regenerate. (Unlocked at Lv. 10 by Necromancer).",
-      "id": "blm_tank_ability_stay",
-      "jobKey": "BLM",
-      "kind": "ability",
-      "name": "Stay",
-      "recast": "5s",
-      "soulId": "blm_tank",
-      "unlockLevel": 10
-    },
-    {
-      "description": "Lv. 75 capstone summon (60s shared recast): calls an elite Corse archmage thrall with enhanced Grim Incantations.",
-      "id": "blm_tank_ability_summon-corse-lv-75",
-      "jobKey": "BLM",
-      "kind": "ability",
-      "name": "Summon Corse (Lv.75)",
-      "recast": "60s",
-      "soulId": "blm_tank",
-      "unlockLevel": 75
-    },
-    {
-      "description": "Lv. 75 capstone summon (60s shared recast): calls an elite headless Dullahan knight thrall with enhanced Grim Reaping.",
-      "id": "blm_tank_ability_summon-dullahan-lv-75",
-      "jobKey": "BLM",
-      "kind": "ability",
-      "name": "Summon Dullahan (Lv.75)",
-      "recast": "60s",
-      "soulId": "blm_tank",
-      "unlockLevel": 75
-    },
-    {
-      "description": "Summons a Skeleton Mage thrall (BLM/DRK) that casts Dark and Elemental spells and supports party offense. Shares a 60s recast with other summons.",
-      "id": "blm_tank_ability_summon-undead-mage",
-      "jobKey": "BLM",
-      "kind": "ability",
-      "name": "Summon Undead Mage",
-      "recast": "60s",
-      "soulId": "blm_tank",
-      "unlockLevel": 10
-    },
-    {
-      "description": "Summons a Skeleton Warrior thrall (WAR/DRK) that tanks and cleaves enemies. Shares a 60s recast with other summons.",
-      "id": "blm_tank_ability_summon-undead-warrior",
-      "jobKey": "BLM",
-      "kind": "ability",
-      "name": "Summon Undead Warrior",
-      "recast": "60s",
-      "soulId": "blm_tank",
-      "unlockLevel": 10
-    },
-    {
       "actionId": 606,
       "description": "Assess your engaged enemy. For eight seconds, matching Blue Magic gains damage against its least-resistant available categories. 12s recast.",
       "id": "blu_dps_ability_606",
-      "jobKey": "",
+      "jobKey": "BLU",
       "kind": "ability",
       "name": "Assess Prey",
       "recast": "",
       "soulId": "blu_dps",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "description": "Spreads eligible Blue Magic buffs to the party with a shortened 20s recast and uninterruptible casting while active.",
@@ -1933,100 +1712,100 @@
       "actionId": 1184,
       "description": "Your beast strikes your shared enemy. A landed hit returns TP to you when the link is ready. Costs one charge.",
       "id": "bst_dps_ability_1184",
-      "jobKey": "",
+      "jobKey": "BST",
       "kind": "ability",
       "name": "Raking Kick",
       "recast": "",
       "soulId": "bst_dps",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "actionId": 564,
       "description": "Strike your beast's target with an axe. A landed hit feeds TP to your beast when the link is ready. 8s recast.",
       "id": "bst_dps_ability_564",
-      "jobKey": "",
+      "jobKey": "BST",
       "kind": "ability",
       "name": "Pack Rend",
       "recast": "",
       "soulId": "bst_dps",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "actionId": 581,
       "description": "Order your beast to attack one enemy. 5s recast.",
       "id": "bst_dps_ability_581",
-      "jobKey": "",
+      "jobKey": "BST",
       "kind": "ability",
       "name": "Set Quarry",
       "recast": "",
       "soulId": "bst_dps",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "actionId": 582,
       "description": "Call your beast back to your side. 5s recast.",
       "id": "bst_dps_ability_582",
-      "jobKey": "",
+      "jobKey": "BST",
       "kind": "ability",
       "name": "Fall Back",
       "recast": "",
       "soulId": "bst_dps",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "actionId": 583,
       "description": "Dismiss your active companion. 5s recast.",
       "id": "bst_dps_ability_583",
-      "jobKey": "",
+      "jobKey": "BST",
       "kind": "ability",
       "name": "Dismiss Beast",
       "recast": "",
       "soulId": "bst_dps",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "actionId": 590,
       "description": "Spend pet food from the ammo slot to heal your companion. 90s recast.",
       "id": "bst_dps_ability_590",
-      "jobKey": "",
+      "jobKey": "BST",
       "kind": "ability",
       "name": "Feed Beast",
       "recast": "",
       "soulId": "bst_dps",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "actionId": 597,
       "description": "Summon a hare companion without spending a jug. 300s recast.",
       "id": "bst_dps_ability_597",
-      "jobKey": "",
+      "jobKey": "BST",
       "kind": "ability",
       "name": "Call Packmate",
       "recast": "",
       "soulId": "bst_dps",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "actionId": 763,
       "description": "Open your companion's technique list.",
       "id": "bst_dps_ability_763",
-      "jobKey": "",
+      "jobKey": "BST",
       "kind": "ability",
       "name": "Pack Commands",
       "recast": "",
       "soulId": "bst_dps",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "actionId": 899,
       "description": "Summon a replacement hare companion on a separate cooldown. 1200s recast.",
       "id": "bst_dps_ability_899",
-      "jobKey": "",
+      "jobKey": "BST",
       "kind": "ability",
       "name": "Rally Packmate",
       "recast": "",
       "soulId": "bst_dps",
-      "unlockLevel": 1
+      "unlockLevel": 30
     },
     {
       "description": "Unlocks at Lv. 30. Provides a separate summon cooldown to call your companion back into the fight without consuming a jug.",
@@ -2092,78 +1871,78 @@
       "actionId": 565,
       "description": "Identify the enemy family and its weakest physical damage type within 15 yalms. 10s recast.",
       "id": "bst_support_ability_565",
-      "jobKey": "",
+      "jobKey": "BST",
       "kind": "ability",
       "name": "Read Quarry",
       "recast": "",
       "soulId": "bst_support",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "actionId": 566,
       "description": "Order your tracker to expose the chosen weakness on its next landed melee hit within six seconds. 25s recast.",
       "id": "bst_support_ability_566",
-      "jobKey": "",
+      "jobKey": "BST",
       "kind": "ability",
       "name": "Expose Quarry",
       "recast": "",
       "soulId": "bst_support",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "actionId": 581,
       "description": "Send your tracker after the selected enemy. 5s recast.",
       "id": "bst_support_ability_581",
-      "jobKey": "",
+      "jobKey": "BST",
       "kind": "ability",
       "name": "Track Quarry",
       "recast": "",
       "soulId": "bst_support",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "actionId": 582,
       "description": "Call your tracker back to your side. 5s recast.",
       "id": "bst_support_ability_582",
-      "jobKey": "",
+      "jobKey": "BST",
       "kind": "ability",
       "name": "Recall Tracker",
       "recast": "",
       "soulId": "bst_support",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "actionId": 583,
       "description": "Dismiss your active tracker. 5s recast.",
       "id": "bst_support_ability_583",
-      "jobKey": "",
+      "jobKey": "BST",
       "kind": "ability",
       "name": "Release Tracker",
       "recast": "",
       "soulId": "bst_support",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "actionId": 585,
       "description": "Cycle the recorded weakness through blunt, slashing, and piercing for your next exposure. 1s recast.",
       "id": "bst_support_ability_585",
-      "jobKey": "",
+      "jobKey": "BST",
       "kind": "ability",
       "name": "Choose Weakness",
       "recast": "",
       "soulId": "bst_support",
-      "unlockLevel": 1
+      "unlockLevel": 50
     },
     {
       "actionId": 597,
       "description": "Summon your mandragora tracker without spending a jug. 300s recast.",
       "id": "bst_support_ability_597",
-      "jobKey": "",
+      "jobKey": "BST",
       "kind": "ability",
       "name": "Call Tracker",
       "recast": "",
       "soulId": "bst_support",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "description": "Summons your loyal mandragora tracker without requiring a jug. (Unlocked at Lv. 10 by Wildsavant.)",
@@ -2809,23 +2588,23 @@
       "actionId": 578,
       "description": "Leap and strike with your polearm. From Lv.50, a landed long vault can strengthen this hit against the same enemy. 60s recast.",
       "id": "drg_dps_ability_578",
-      "jobKey": "",
+      "jobKey": "DRG",
       "kind": "ability",
       "name": "Piercing Jump",
       "recast": "",
       "soulId": "drg_dps",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "actionId": 579,
       "description": "Vault to an enemy 4 to 12 yalms away and strike with your polearm. A longer lane hits harder. Blocked terrain gives a three-second retry. 18s recast.",
       "id": "drg_dps_ability_579",
-      "jobKey": "",
+      "jobKey": "DRG",
       "kind": "ability",
       "name": "Spineshatter Vault",
       "recast": "",
       "soulId": "drg_dps",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "description": "120s recast: leaping Polearm strike that deals damage while shedding enmity.",
@@ -2931,23 +2710,23 @@
       "actionId": 577,
       "description": "Brace for 1.5 seconds to soften one direct hit. Stay targetable and hold enmity. From Lv.30, intercepting a hit creates a short ward. 20s recast.",
       "id": "drg_tank_ability_577",
-      "jobKey": "",
+      "jobKey": "DRG",
       "kind": "ability",
       "name": "Skyward Guard",
       "recast": "",
       "soulId": "drg_tank",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "actionId": 578,
       "description": "Challenge one enemy from up to 15 yalms and build immediate enmity. 16s recast.",
       "id": "drg_tank_ability_578",
-      "jobKey": "",
+      "jobKey": "DRG",
       "kind": "ability",
       "name": "Grounding Cry",
       "recast": "",
       "soulId": "drg_tank",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "description": "60s recast: leaps into the air to deliver a Polearm strike while maintaining frontline pressure.",
@@ -2974,23 +2753,23 @@
       "actionId": 589,
       "description": "Strike with your Scythe. Land during enemy recovery for greater damage, with a finishing bonus from Lv.50. 16s recast.",
       "id": "drk_dps_ability_589",
-      "jobKey": "",
+      "jobKey": "DRK",
       "kind": "ability",
       "name": "Finality",
       "recast": "",
       "soulId": "drk_dps",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "actionId": 562,
       "description": "Recover MP while your current enemy bears one of your curses or immunity wards. 24s recast.",
       "id": "drk_support_ability_562",
-      "jobKey": "",
+      "jobKey": "DRK",
       "kind": "ability",
       "name": "Rite of Malice",
       "recast": "",
       "soulId": "drk_support",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "description": "Strikes a target within 8y (25s recast) for heavy threat, a 2s Stun, a Breach defense/magic-defense debuff, MP recovery, and 1 Blood Tithe stack.",
@@ -3016,12 +2795,12 @@
       "actionId": 857,
       "description": "Collapse your pending fault without a refund. 10s recast.",
       "id": "geo_dps_ability_857",
-      "jobKey": "",
+      "jobKey": "GEO",
       "kind": "ability",
       "name": "Cancel Fault",
       "recast": "",
       "soulId": "geo_dps",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "description": "25s recast (Party, 15y AoE, 12s): grants party damage reduction and Knockback Immunity while causing your qualifying spells and weapon skills to pulse additional party healing.",
@@ -3047,49 +2826,28 @@
       "actionId": 857,
       "description": "Remove your corridor and end its bonuses immediately.",
       "id": "geo_support_ability_857",
-      "jobKey": "",
+      "jobKey": "GEO",
       "kind": "ability",
       "name": "Recall Meridian",
       "recast": "",
       "soulId": "geo_support",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "actionId": 859,
       "description": "Move the anchor to your current position and keep the original expiry. 20s recast.",
       "id": "geo_support_ability_859",
-      "jobKey": "",
+      "jobKey": "GEO",
       "kind": "ability",
       "name": "Meridian Shift",
       "recast": "",
       "soulId": "geo_support",
-      "unlockLevel": 1
+      "unlockLevel": 30
     },
     {
       "actionId": 1000,
       "description": "Reduces living shadows' native autoattack interval by 25% for 8s while preserving staggered attack timing. Integrates with tactical phases. 30s recast.",
       "id": "nin_dps_ability_1000",
-      "jobKey": "",
-      "kind": "ability",
-      "name": "Phantom Assault",
-      "recast": "",
-      "soulId": "nin_dps",
-      "unlockLevel": 1
-    },
-    {
-      "actionId": 999,
-      "description": "Every living shadow launches one staggered single-target physical strike at your engaged enemy. Integrates with Opening and tactical phases. 90s recast.",
-      "id": "nin_dps_ability_999",
-      "jobKey": "",
-      "kind": "ability",
-      "name": "Shadow Legion",
-      "recast": "",
-      "soulId": "nin_dps",
-      "unlockLevel": 1
-    },
-    {
-      "description": "30s recast (8s duration): accelerates the attack cadence of all living shadow clones and advances your tactical cycle.",
-      "id": "nin_dps_ability_phantom-assault",
       "jobKey": "NIN",
       "kind": "ability",
       "name": "Phantom Assault",
@@ -3098,8 +2856,9 @@
       "unlockLevel": 10
     },
     {
-      "description": "90s recast (12y range): commands all living shadow clones to unleash a staggered full-squad burst integrated into your tactical cycle.",
-      "id": "nin_dps_ability_shadow-legion",
+      "actionId": 999,
+      "description": "Every living shadow launches one staggered single-target physical strike at your engaged enemy. Integrates with Opening and tactical phases. 90s recast.",
+      "id": "nin_dps_ability_999",
       "jobKey": "NIN",
       "kind": "ability",
       "name": "Shadow Legion",
@@ -3111,12 +2870,12 @@
       "actionId": 761,
       "description": "Prepare for 8 seconds. Your next valid seal cast takes 0.25 seconds. 45s recast.",
       "id": "nin_support_ability_761",
-      "jobKey": "",
+      "jobKey": "NIN",
       "kind": "ability",
       "name": "Quick Read",
       "recast": "",
       "soulId": "nin_support",
-      "unlockLevel": 1
+      "unlockLevel": 30
     },
     {
       "description": "45s recast: makes your next Ninjutsu instant with heavily amplified threat, a 2s Stun, and an Expose debuff that lowers enemy Magic Evasion.",
@@ -3712,23 +3471,23 @@
       "actionId": 569,
       "description": "Aim for 3 seconds, then fire one powerful gun or crossbow shot within 20 yalms. Movement can cancel aim. 12s recast.",
       "id": "rng_dps_ability_569",
-      "jobKey": "",
+      "jobKey": "RNG",
       "kind": "ability",
       "name": "Sightline Shot",
       "recast": "",
       "soulId": "rng_dps",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "actionId": 571,
       "description": "Toggle a 4-second aim for greater Sightline Shot damage. 5s recast.",
       "id": "rng_dps_ability_571",
-      "jobKey": "",
+      "jobKey": "RNG",
       "kind": "ability",
       "name": "Deep Sight",
       "recast": "",
       "soulId": "rng_dps",
-      "unlockLevel": 1
+      "unlockLevel": 50
     },
     {
       "actionId": 569,
@@ -4277,166 +4036,166 @@
       "actionId": 726,
       "description": "Watch one enemy for 12 seconds and record its next completed hostile spell or technique. 6s recast.",
       "id": "sch_support_ability_726",
-      "jobKey": "",
+      "jobKey": "SCH",
       "kind": "ability",
       "name": "Record",
       "recast": "",
       "soulId": "sch_support",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "actionId": 745,
       "description": "Cycle between your live records to select a different countermeasure. 1s recast.",
       "id": "sch_support_ability_745",
-      "jobKey": "",
+      "jobKey": "SCH",
       "kind": "ability",
       "name": "Index Pages",
       "recast": "",
       "soulId": "sch_support",
-      "unlockLevel": 1
+      "unlockLevel": 50
     },
     {
       "actionId": 1028,
       "description": "Command Carbuncle to strike one enemy with light. The matching Challenge can empower this strike. 18s base recast.",
       "id": "smn_dps_ability_1028",
-      "jobKey": "",
+      "jobKey": "SMN",
       "kind": "ability",
       "name": "Astral Comet",
       "recast": "",
       "soulId": "smn_dps",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "actionId": 1057,
       "description": "Command Ifrit to strike one enemy with fire. The matching Challenge can empower this strike. 18s base recast.",
       "id": "smn_dps_ability_1057",
-      "jobKey": "",
+      "jobKey": "SMN",
       "kind": "ability",
       "name": "Inferno Brand",
       "recast": "",
       "soulId": "smn_dps",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "actionId": 1073,
       "description": "Command Titan to strike one enemy with earth. The matching Challenge can empower this strike. 18s base recast.",
       "id": "smn_dps_ability_1073",
-      "jobKey": "",
+      "jobKey": "SMN",
       "kind": "ability",
       "name": "Fault Strike",
       "recast": "",
       "soulId": "smn_dps",
-      "unlockLevel": 1
+      "unlockLevel": 30
     },
     {
       "actionId": 1089,
       "description": "Command Leviathan to strike one enemy with water. The matching Challenge can empower this strike. 18s base recast.",
       "id": "smn_dps_ability_1089",
-      "jobKey": "",
+      "jobKey": "SMN",
       "kind": "ability",
       "name": "Undertow",
       "recast": "",
       "soulId": "smn_dps",
-      "unlockLevel": 1
+      "unlockLevel": 30
     },
     {
       "actionId": 1105,
       "description": "Command Garuda to strike one enemy with wind. The matching Challenge can empower this strike. 18s base recast.",
       "id": "smn_dps_ability_1105",
-      "jobKey": "",
+      "jobKey": "SMN",
       "kind": "ability",
       "name": "Gale Rend",
       "recast": "",
       "soulId": "smn_dps",
-      "unlockLevel": 1
+      "unlockLevel": 30
     },
     {
       "actionId": 1121,
       "description": "Command Shiva to strike one enemy with ice. The matching Challenge can empower this strike. 18s base recast.",
       "id": "smn_dps_ability_1121",
-      "jobKey": "",
+      "jobKey": "SMN",
       "kind": "ability",
       "name": "Glacial Edge",
       "recast": "",
       "soulId": "smn_dps",
-      "unlockLevel": 1
+      "unlockLevel": 30
     },
     {
       "actionId": 1137,
       "description": "Command Ramuh to strike one enemy with thunder. The matching Challenge can empower this strike. 18s base recast.",
       "id": "smn_dps_ability_1137",
-      "jobKey": "",
+      "jobKey": "SMN",
       "kind": "ability",
       "name": "Storm Lance",
       "recast": "",
       "soulId": "smn_dps",
-      "unlockLevel": 1
+      "unlockLevel": 30
     },
     {
       "actionId": 600,
       "description": "Send your avatar after an enemy and commit its element to the next matching pact. 20s recast.",
       "id": "smn_dps_ability_600",
-      "jobKey": "",
+      "jobKey": "SMN",
       "kind": "ability",
       "name": "Challenge Aspect",
       "recast": "",
       "soulId": "smn_dps",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "actionId": 601,
       "description": "Call your avatar back and close any open Challenge. 5s recast.",
       "id": "smn_dps_ability_601",
-      "jobKey": "",
+      "jobKey": "SMN",
       "kind": "ability",
       "name": "Recall Avatar",
       "recast": "",
       "soulId": "smn_dps",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "actionId": 602,
       "description": "Dismiss your avatar and close any open Challenge. 5s recast.",
       "id": "smn_dps_ability_602",
-      "jobKey": "",
+      "jobKey": "SMN",
       "kind": "ability",
       "name": "End Manifestation",
       "recast": "",
       "soulId": "smn_dps",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "actionId": 603,
       "description": "Open the active avatar's elemental pact menu.",
       "id": "smn_dps_ability_603",
-      "jobKey": "",
+      "jobKey": "SMN",
       "kind": "ability",
       "name": "Elemental Pacts",
       "recast": "",
       "soulId": "smn_dps",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "actionId": 744,
       "description": "Cycle the first avatar loan slot from Lv. 30 through 49. 1s recast.",
       "id": "smn_dps_ability_744",
-      "jobKey": "",
+      "jobKey": "SMN",
       "kind": "ability",
       "name": "Attune First Prime",
       "recast": "",
       "soulId": "smn_dps",
-      "unlockLevel": 1
+      "unlockLevel": 30
     },
     {
       "actionId": 808,
       "description": "Cycle the second avatar loan slot from Lv. 30 through 49. 1s recast.",
       "id": "smn_dps_ability_808",
-      "jobKey": "",
+      "jobKey": "SMN",
       "kind": "ability",
       "name": "Attune Second Prime",
       "recast": "",
       "soulId": "smn_dps",
-      "unlockLevel": 1
+      "unlockLevel": 30
     },
     {
       "description": "22s recast (15y party AoE): delivers a major party heal, cleanses up to 3 debuffs, and applies Reraise III to party members.",
@@ -4462,133 +4221,133 @@
       "actionId": 1028,
       "description": "Command an elemental strike that can claim your Astral Accord. 20s base recast.",
       "id": "smn_support_ability_1028",
-      "jobKey": "",
+      "jobKey": "SMN",
       "kind": "ability",
       "name": "Light Response",
       "recast": "",
       "soulId": "smn_support",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "actionId": 1057,
       "description": "Command an elemental strike that can claim your Astral Accord. 20s base recast.",
       "id": "smn_support_ability_1057",
-      "jobKey": "",
+      "jobKey": "SMN",
       "kind": "ability",
       "name": "Flame Response",
       "recast": "",
       "soulId": "smn_support",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "actionId": 1073,
       "description": "Command an elemental strike that can claim your Astral Accord. 20s base recast.",
       "id": "smn_support_ability_1073",
-      "jobKey": "",
+      "jobKey": "SMN",
       "kind": "ability",
       "name": "Stone Response",
       "recast": "",
       "soulId": "smn_support",
-      "unlockLevel": 1
+      "unlockLevel": 50
     },
     {
       "actionId": 1089,
       "description": "Command an elemental strike that can claim your Astral Accord. 20s base recast.",
       "id": "smn_support_ability_1089",
-      "jobKey": "",
+      "jobKey": "SMN",
       "kind": "ability",
       "name": "Tidal Response",
       "recast": "",
       "soulId": "smn_support",
-      "unlockLevel": 1
+      "unlockLevel": 50
     },
     {
       "actionId": 1105,
       "description": "Command an elemental strike that can claim your Astral Accord. 20s base recast.",
       "id": "smn_support_ability_1105",
-      "jobKey": "",
+      "jobKey": "SMN",
       "kind": "ability",
       "name": "Wind Response",
       "recast": "",
       "soulId": "smn_support",
-      "unlockLevel": 1
+      "unlockLevel": 30
     },
     {
       "actionId": 1121,
       "description": "Command an elemental strike that can claim your Astral Accord. 20s base recast.",
       "id": "smn_support_ability_1121",
-      "jobKey": "",
+      "jobKey": "SMN",
       "kind": "ability",
       "name": "Frost Response",
       "recast": "",
       "soulId": "smn_support",
-      "unlockLevel": 1
+      "unlockLevel": 30
     },
     {
       "actionId": 1137,
       "description": "Command an elemental strike that can claim your Astral Accord. 20s base recast.",
       "id": "smn_support_ability_1137",
-      "jobKey": "",
+      "jobKey": "SMN",
       "kind": "ability",
       "name": "Storm Response",
       "recast": "",
       "soulId": "smn_support",
-      "unlockLevel": 1
+      "unlockLevel": 50
     },
     {
       "actionId": 600,
       "description": "Send your avatar after the selected enemy. 5s recast.",
       "id": "smn_support_ability_600",
-      "jobKey": "",
+      "jobKey": "SMN",
       "kind": "ability",
       "name": "Send Envoy",
       "recast": "",
       "soulId": "smn_support",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "actionId": 601,
       "description": "Call your avatar back to your side. 5s recast.",
       "id": "smn_support_ability_601",
-      "jobKey": "",
+      "jobKey": "SMN",
       "kind": "ability",
       "name": "Recall Envoy",
       "recast": "",
       "soulId": "smn_support",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "actionId": 602,
       "description": "Dismiss your avatar and end its Astral Accord. 5s recast.",
       "id": "smn_support_ability_602",
-      "jobKey": "",
+      "jobKey": "SMN",
       "kind": "ability",
       "name": "Dismiss Envoy",
       "recast": "",
       "soulId": "smn_support",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "actionId": 603,
       "description": "Open the active avatar's elemental response menu.",
       "id": "smn_support_ability_603",
-      "jobKey": "",
+      "jobKey": "SMN",
       "kind": "ability",
       "name": "Envoy Responses",
       "recast": "",
       "soulId": "smn_support",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "actionId": 762,
       "description": "Snapshot nearby party members for one matching elemental hit. Costs 8% max MP. 30s recast.",
       "id": "smn_support_ability_762",
-      "jobKey": "",
+      "jobKey": "SMN",
       "kind": "ability",
       "name": "Astral Accord",
       "recast": "",
       "soulId": "smn_support",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "description": "Shortened to a 15s recast with zero self-HP loss. Restores a targeted ally's MP.",
@@ -4631,494 +4390,9 @@
       "unlockLevel": 10
     },
     {
-      "actionId": 144,
-      "description": "Fire probe. Damage aligns Ancient Invocation to this element. 6 MP. 3s recast.",
-      "id": "blm_dps_spell_144",
-      "jobKey": "",
-      "kind": "spell",
-      "name": "Cinder",
-      "recast": "",
-      "soulId": "blm_dps",
-      "unlockLevel": 1
-    },
-    {
-      "actionId": 149,
-      "description": "Ice probe. Damage aligns Ancient Invocation to this element. 8 MP. 3s recast.",
-      "id": "blm_dps_spell_149",
-      "jobKey": "",
-      "kind": "spell",
-      "name": "Rime",
-      "recast": "",
-      "soulId": "blm_dps",
-      "unlockLevel": 1
-    },
-    {
-      "actionId": 154,
-      "description": "Wind probe. Damage aligns Ancient Invocation to this element. 6 MP. 3s recast.",
-      "id": "blm_dps_spell_154",
-      "jobKey": "",
-      "kind": "spell",
-      "name": "Gale",
-      "recast": "",
-      "soulId": "blm_dps",
-      "unlockLevel": 1
-    },
-    {
-      "actionId": 159,
-      "description": "Earth probe. Damage aligns Ancient Invocation to this element. 4 MP. 3s recast.",
-      "id": "blm_dps_spell_159",
-      "jobKey": "",
-      "kind": "spell",
-      "name": "Bedrock",
-      "recast": "",
-      "soulId": "blm_dps",
-      "unlockLevel": 1
-    },
-    {
-      "actionId": 160,
-      "description": "Invoke Ancient Magic in your last damaging probe element, or earth by default. Costs 16% max MP. 18s shared recovery.",
-      "id": "blm_dps_spell_160",
-      "jobKey": "",
-      "kind": "spell",
-      "name": "Ancient Invocation",
-      "recast": "",
-      "soulId": "blm_dps",
-      "unlockLevel": 1
-    },
-    {
-      "actionId": 164,
-      "description": "Thunder probe. Damage aligns Ancient Invocation to this element. 9 MP. 3s recast.",
-      "id": "blm_dps_spell_164",
-      "jobKey": "",
-      "kind": "spell",
-      "name": "Static Spark",
-      "recast": "",
-      "soulId": "blm_dps",
-      "unlockLevel": 1
-    },
-    {
-      "actionId": 169,
-      "description": "Water probe. Damage aligns Ancient Invocation to this element. 5 MP. 3s recast.",
-      "id": "blm_dps_spell_169",
-      "jobKey": "",
-      "kind": "spell",
-      "name": "Tsunami",
-      "recast": "",
-      "soulId": "blm_dps",
-      "unlockLevel": 1
-    },
-    {
-      "actionId": 204,
-      "description": "Fire Ancient Magic against one enemy. Costs 22% max MP. 18s shared recovery. Can trigger Astral Saturation.",
-      "id": "blm_dps_spell_204",
-      "jobKey": "",
-      "kind": "spell",
-      "name": "Solar Collapse",
-      "recast": "",
-      "soulId": "blm_dps",
-      "unlockLevel": 1
-    },
-    {
-      "actionId": 206,
-      "description": "Ice Ancient Magic against one enemy. Costs 22% max MP. 18s shared recovery. Can trigger Astral Saturation.",
-      "id": "blm_dps_spell_206",
-      "jobKey": "",
-      "kind": "spell",
-      "name": "Rimefall",
-      "recast": "",
-      "soulId": "blm_dps",
-      "unlockLevel": 1
-    },
-    {
-      "actionId": 208,
-      "description": "Wind Ancient Magic against one enemy. Costs 22% max MP. 18s shared recovery. Can trigger Astral Saturation.",
-      "id": "blm_dps_spell_208",
-      "jobKey": "",
-      "kind": "spell",
-      "name": "Skybreak",
-      "recast": "",
-      "soulId": "blm_dps",
-      "unlockLevel": 1
-    },
-    {
-      "actionId": 210,
-      "description": "Earth Ancient Magic against one enemy. Costs 22% max MP. 18s shared recovery. Can trigger Astral Saturation.",
-      "id": "blm_dps_spell_210",
-      "jobKey": "",
-      "kind": "spell",
-      "name": "Worldsplitter",
-      "recast": "",
-      "soulId": "blm_dps",
-      "unlockLevel": 1
-    },
-    {
-      "actionId": 212,
-      "description": "Thunder Ancient Magic against one enemy. Costs 22% max MP. 18s shared recovery. Can trigger Astral Saturation.",
-      "id": "blm_dps_spell_212",
-      "jobKey": "",
-      "kind": "spell",
-      "name": "Thunderstar",
-      "recast": "",
-      "soulId": "blm_dps",
-      "unlockLevel": 1
-    },
-    {
-      "actionId": 214,
-      "description": "Water Ancient Magic against one enemy. Costs 22% max MP. 18s shared recovery. Can trigger Astral Saturation.",
-      "id": "blm_dps_spell_214",
-      "jobKey": "",
-      "kind": "spell",
-      "name": "Tidal Cataclysm",
-      "recast": "",
-      "soulId": "blm_dps",
-      "unlockLevel": 1
-    },
-    {
-      "actionId": 235,
-      "description": "Read the weakest elemental resistances of one enemy. Costs 2% max MP. 30s recast.",
-      "id": "blm_dps_spell_235",
-      "jobKey": "",
-      "kind": "spell",
-      "name": "Elemental Survey",
-      "recast": "",
-      "soulId": "blm_dps",
-      "unlockLevel": 1
-    },
-    {
-      "actionId": 261,
-      "description": "Return to your home point. Costs 100 MP. 10s recast.",
-      "id": "blm_dps_spell_261",
-      "jobKey": "",
-      "kind": "spell",
-      "name": "Starway",
-      "recast": "",
-      "soulId": "blm_dps",
-      "unlockLevel": 1
-    },
-    {
-      "description": "Lv. 10 single-target Ancient Magic (4.5s cast, 18s shared Ancient recovery). Unleashes the element of your last damaging probe (defaulting to Earth).",
-      "id": "blm_dps_spell_ancient-invocation",
-      "jobKey": "BLM",
-      "kind": "spell",
-      "name": "Ancient Invocation",
-      "recast": "18s",
-      "soulId": "blm_dps",
-      "unlockLevel": 10
-    },
-    {
-      "description": "Lv. 10 Earth probe (4 MP, 1.5s cast, 3s recast). Dealing damage aligns Ancient Invocation to Earth.",
-      "id": "blm_dps_spell_bedrock",
-      "jobKey": "BLM",
-      "kind": "spell",
-      "name": "Bedrock",
-      "recast": "3s",
-      "soulId": "blm_dps",
-      "unlockLevel": 10
-    },
-    {
-      "description": "Lv. 10 Fire probe (6 MP, 1.5s cast, 3s recast). Dealing damage aligns Ancient Invocation to Fire.",
-      "id": "blm_dps_spell_cinder",
-      "jobKey": "BLM",
-      "kind": "spell",
-      "name": "Cinder",
-      "recast": "3s",
-      "soulId": "blm_dps",
-      "unlockLevel": 10
-    },
-    {
-      "description": "Lv. 30 diagnostic spell (1s cast, 30s recast). Reads the target's lowest resistance ranks across all six probe elements.",
-      "id": "blm_dps_spell_elemental-survey",
-      "jobKey": "BLM",
-      "kind": "spell",
-      "name": "Elemental Survey",
-      "recast": "30s",
-      "soulId": "blm_dps",
-      "unlockLevel": 30
-    },
-    {
-      "description": "Lv. 10 Wind probe (6 MP, 1.5s cast, 3s recast). Dealing damage aligns Ancient Invocation to Wind.",
-      "id": "blm_dps_spell_gale",
-      "jobKey": "BLM",
-      "kind": "spell",
-      "name": "Gale",
-      "recast": "3s",
-      "soulId": "blm_dps",
-      "unlockLevel": 10
-    },
-    {
-      "description": "Lv. 10 Ice probe (8 MP, 1.5s cast, 3s recast). Dealing damage aligns Ancient Invocation to Ice.",
-      "id": "blm_dps_spell_rime",
-      "jobKey": "BLM",
-      "kind": "spell",
-      "name": "Rime",
-      "recast": "3s",
-      "soulId": "blm_dps",
-      "unlockLevel": 10
-    },
-    {
-      "description": "Lv. 50 fixed-element Ice Ancient Magic (7s cast, 18s shared Ancient recovery). Grows stronger at Lv. 70.",
-      "id": "blm_dps_spell_rimefall",
-      "jobKey": "BLM",
-      "kind": "spell",
-      "name": "Rimefall",
-      "recast": "18s",
-      "soulId": "blm_dps",
-      "unlockLevel": 50
-    },
-    {
-      "description": "Lv. 50 fixed-element Wind Ancient Magic (7s cast, 18s shared Ancient recovery). Grows stronger at Lv. 70.",
-      "id": "blm_dps_spell_skybreak",
-      "jobKey": "BLM",
-      "kind": "spell",
-      "name": "Skybreak",
-      "recast": "18s",
-      "soulId": "blm_dps",
-      "unlockLevel": 50
-    },
-    {
-      "description": "Lv. 50 fixed-element Fire Ancient Magic (7s cast, 18s shared Ancient recovery). Grows stronger at Lv. 70.",
-      "id": "blm_dps_spell_solar-collapse",
-      "jobKey": "BLM",
-      "kind": "spell",
-      "name": "Solar Collapse",
-      "recast": "18s",
-      "soulId": "blm_dps",
-      "unlockLevel": 50
-    },
-    {
-      "description": "Lv. 30 utility spell (100 MP, 4s cast, 10s recast). Out-of-combat astral travel back to your home point.",
-      "id": "blm_dps_spell_starway",
-      "jobKey": "BLM",
-      "kind": "spell",
-      "name": "Starway",
-      "recast": "10s",
-      "soulId": "blm_dps",
-      "unlockLevel": 30
-    },
-    {
-      "description": "Lv. 10 Thunder probe (9 MP, 1.5s cast, 3s recast). Dealing damage aligns Ancient Invocation to Thunder.",
-      "id": "blm_dps_spell_static-spark",
-      "jobKey": "BLM",
-      "kind": "spell",
-      "name": "Static Spark",
-      "recast": "3s",
-      "soulId": "blm_dps",
-      "unlockLevel": 10
-    },
-    {
-      "description": "Lv. 50 fixed-element Thunder Ancient Magic (7s cast, 18s shared Ancient recovery). Grows stronger at Lv. 70.",
-      "id": "blm_dps_spell_thunderstar",
-      "jobKey": "BLM",
-      "kind": "spell",
-      "name": "Thunderstar",
-      "recast": "18s",
-      "soulId": "blm_dps",
-      "unlockLevel": 50
-    },
-    {
-      "description": "Lv. 50 fixed-element Water Ancient Magic (7s cast, 18s shared Ancient recovery). Grows stronger at Lv. 70.",
-      "id": "blm_dps_spell_tidal-cataclysm",
-      "jobKey": "BLM",
-      "kind": "spell",
-      "name": "Tidal Cataclysm",
-      "recast": "18s",
-      "soulId": "blm_dps",
-      "unlockLevel": 50
-    },
-    {
-      "description": "Lv. 10 Water probe (5 MP, 1.5s cast, 3s recast). Dealing damage aligns Ancient Invocation to Water.",
-      "id": "blm_dps_spell_tsunami",
-      "jobKey": "BLM",
-      "kind": "spell",
-      "name": "Tsunami",
-      "recast": "3s",
-      "soulId": "blm_dps",
-      "unlockLevel": 10
-    },
-    {
-      "description": "Lv. 50 fixed-element Earth Ancient Magic (7s cast, 18s shared Ancient recovery). Grows stronger at Lv. 70.",
-      "id": "blm_dps_spell_worldsplitter",
-      "jobKey": "BLM",
-      "kind": "spell",
-      "name": "Worldsplitter",
-      "recast": "18s",
-      "soulId": "blm_dps",
-      "unlockLevel": 50
-    },
-    {
       "actionId": 527,
       "description": "Cut one enemy with a heavy slashing strike. Costs 24 MP. 13s recast.",
       "id": "blu_dps_spell_527",
-      "jobKey": "",
-      "kind": "spell",
-      "name": "Iron Cleave",
-      "recast": "",
-      "soulId": "blu_dps",
-      "unlockLevel": 1
-    },
-    {
-      "actionId": 529,
-      "description": "Strike one enemy three times with blunt force. Costs 16 MP. 12s recast.",
-      "id": "blu_dps_spell_529",
-      "jobKey": "",
-      "kind": "spell",
-      "name": "Skullbreaker Volley",
-      "recast": "",
-      "soulId": "blu_dps",
-      "unlockLevel": 1
-    },
-    {
-      "actionId": 543,
-      "description": "Deliver a deep slashing bite to one enemy. Costs 25 MP. 17s recast.",
-      "id": "blu_dps_spell_543",
-      "jobKey": "",
-      "kind": "spell",
-      "name": "Serrated Bite",
-      "recast": "",
-      "soulId": "blu_dps",
-      "unlockLevel": 1
-    },
-    {
-      "actionId": 551,
-      "description": "Pierce one enemy with a quick Blue Magic thrust. Costs 5 MP. 7s recast.",
-      "id": "blu_dps_spell_551",
-      "jobKey": "",
-      "kind": "spell",
-      "name": "Needle Lunge",
-      "recast": "",
-      "soulId": "blu_dps",
-      "unlockLevel": 1
-    },
-    {
-      "actionId": 554,
-      "description": "Shear one enemy with a heavy slashing finisher. Costs 32 MP. 20s recast.",
-      "id": "blu_dps_spell_554",
-      "jobKey": "",
-      "kind": "spell",
-      "name": "Guillotine Shears",
-      "recast": "",
-      "soulId": "blu_dps",
-      "unlockLevel": 1
-    },
-    {
-      "actionId": 569,
-      "description": "Land three blunt strikes on one enemy from up to eight yalms. Costs 28 MP. 16s recast.",
-      "id": "blu_dps_spell_569",
-      "jobKey": "",
-      "kind": "spell",
-      "name": "Gale Knuckle",
-      "recast": "",
-      "soulId": "blu_dps",
-      "unlockLevel": 1
-    },
-    {
-      "actionId": 577,
-      "description": "Slash one enemy with a cutting kick. Costs 5 MP. 7s recast.",
-      "id": "blu_dps_spell_577",
-      "jobKey": "",
-      "kind": "spell",
-      "name": "Razor Heel",
-      "recast": "",
-      "soulId": "blu_dps",
-      "unlockLevel": 1
-    },
-    {
-      "actionId": 591,
-      "description": "Focus fire on one enemy within ten yalms. Costs 36 MP. 20s recast.",
-      "id": "blu_dps_spell_591",
-      "jobKey": "",
-      "kind": "spell",
-      "name": "Furnace Breath",
-      "recast": "",
-      "soulId": "blu_dps",
-      "unlockLevel": 1
-    },
-    {
-      "actionId": 597,
-      "description": "Crush one enemy with a blunt Blue Magic strike. Costs 6 MP. 7s recast.",
-      "id": "blu_dps_spell_597",
-      "jobKey": "",
-      "kind": "spell",
-      "name": "Briar Hammer",
-      "recast": "",
-      "soulId": "blu_dps",
-      "unlockLevel": 1
-    },
-    {
-      "actionId": 626,
-      "description": "Hurl a concentrated fire charge at one enemy. Costs 26 MP. 16s recast.",
-      "id": "blu_dps_spell_626",
-      "jobKey": "",
-      "kind": "spell",
-      "name": "Ember Charge",
-      "recast": "",
-      "soulId": "blu_dps",
-      "unlockLevel": 1
-    },
-    {
-      "actionId": 644,
-      "description": "Strike one enemy with lightning. Costs 30 MP. 18s recast.",
-      "id": "blu_dps_spell_644",
-      "jobKey": "",
-      "kind": "spell",
-      "name": "Storm Gaze",
-      "recast": "",
-      "soulId": "blu_dps",
-      "unlockLevel": 1
-    },
-    {
-      "description": "Single-target blunt Blue Magic strike for Assimilator (6 MP, 7s recast, Lv. 10).",
-      "id": "blu_dps_spell_briar-hammer",
-      "jobKey": "BLU",
-      "kind": "spell",
-      "name": "Briar Hammer",
-      "recast": "7s",
-      "soulId": "blu_dps",
-      "unlockLevel": 10
-    },
-    {
-      "description": "Single-target Fire elemental Blue Magic spell for Assimilator (26 MP, 16s recast, Lv. 50).",
-      "id": "blu_dps_spell_ember-charge",
-      "jobKey": "BLU",
-      "kind": "spell",
-      "name": "Ember Charge",
-      "recast": "16s",
-      "soulId": "blu_dps",
-      "unlockLevel": 50
-    },
-    {
-      "description": "High-impact single-target Fire elemental Blue Magic spell for Assimilator (36 MP, 20s recast, Lv. 70).",
-      "id": "blu_dps_spell_furnace-breath",
-      "jobKey": "BLU",
-      "kind": "spell",
-      "name": "Furnace Breath",
-      "recast": "20s",
-      "soulId": "blu_dps",
-      "unlockLevel": 70
-    },
-    {
-      "description": "Upgraded three-hit single-target blunt Blue Magic strike for Assimilator (28 MP, 16s recast, Lv. 50).",
-      "id": "blu_dps_spell_gale-knuckle",
-      "jobKey": "BLU",
-      "kind": "spell",
-      "name": "Gale Knuckle",
-      "recast": "16s",
-      "soulId": "blu_dps",
-      "unlockLevel": 50
-    },
-    {
-      "description": "High-impact single-target slashing Blue Magic finisher for Assimilator (32 MP, 20s recast, Lv. 70).",
-      "id": "blu_dps_spell_guillotine-shears",
-      "jobKey": "BLU",
-      "kind": "spell",
-      "name": "Guillotine Shears",
-      "recast": "20s",
-      "soulId": "blu_dps",
-      "unlockLevel": 70
-    },
-    {
-      "description": "Heavy single-target slashing Blue Magic strike for Assimilator (24 MP, 13s recast, Lv. 30).",
-      "id": "blu_dps_spell_iron-cleave",
       "jobKey": "BLU",
       "kind": "spell",
       "name": "Iron Cleave",
@@ -5127,38 +4401,9 @@
       "unlockLevel": 30
     },
     {
-      "description": "Single-target piercing Blue Magic strike for Assimilator (5 MP, 7s recast, Lv. 10).",
-      "id": "blu_dps_spell_needle-lunge",
-      "jobKey": "BLU",
-      "kind": "spell",
-      "name": "Needle Lunge",
-      "recast": "7s",
-      "soulId": "blu_dps",
-      "unlockLevel": 10
-    },
-    {
-      "description": "Single-target slashing Blue Magic strike for Assimilator (5 MP, 7s recast, Lv. 10).",
-      "id": "blu_dps_spell_razor-heel",
-      "jobKey": "BLU",
-      "kind": "spell",
-      "name": "Razor Heel",
-      "recast": "7s",
-      "soulId": "blu_dps",
-      "unlockLevel": 10
-    },
-    {
-      "description": "Upgraded single-target slashing Blue Magic strike for Assimilator (25 MP, 17s recast, Lv. 50).",
-      "id": "blu_dps_spell_serrated-bite",
-      "jobKey": "BLU",
-      "kind": "spell",
-      "name": "Serrated Bite",
-      "recast": "17s",
-      "soulId": "blu_dps",
-      "unlockLevel": 50
-    },
-    {
-      "description": "Three-hit single-target blunt Blue Magic strike for Assimilator (16 MP, 12s recast, Lv. 30).",
-      "id": "blu_dps_spell_skullbreaker-volley",
+      "actionId": 529,
+      "description": "Strike one enemy three times with blunt force. Costs 16 MP. 12s recast.",
+      "id": "blu_dps_spell_529",
       "jobKey": "BLU",
       "kind": "spell",
       "name": "Skullbreaker Volley",
@@ -5167,8 +4412,97 @@
       "unlockLevel": 30
     },
     {
-      "description": "High-impact single-target Lightning elemental Blue Magic spell for Assimilator (30 MP, 18s recast, Lv. 70).",
-      "id": "blu_dps_spell_storm-gaze",
+      "actionId": 543,
+      "description": "Deliver a deep slashing bite to one enemy. Costs 25 MP. 17s recast.",
+      "id": "blu_dps_spell_543",
+      "jobKey": "BLU",
+      "kind": "spell",
+      "name": "Serrated Bite",
+      "recast": "17s",
+      "soulId": "blu_dps",
+      "unlockLevel": 50
+    },
+    {
+      "actionId": 551,
+      "description": "Pierce one enemy with a quick Blue Magic thrust. Costs 5 MP. 7s recast.",
+      "id": "blu_dps_spell_551",
+      "jobKey": "BLU",
+      "kind": "spell",
+      "name": "Needle Lunge",
+      "recast": "7s",
+      "soulId": "blu_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 554,
+      "description": "Shear one enemy with a heavy slashing finisher. Costs 32 MP. 20s recast.",
+      "id": "blu_dps_spell_554",
+      "jobKey": "BLU",
+      "kind": "spell",
+      "name": "Guillotine Shears",
+      "recast": "20s",
+      "soulId": "blu_dps",
+      "unlockLevel": 70
+    },
+    {
+      "actionId": 569,
+      "description": "Land three blunt strikes on one enemy from up to eight yalms. Costs 28 MP. 16s recast.",
+      "id": "blu_dps_spell_569",
+      "jobKey": "BLU",
+      "kind": "spell",
+      "name": "Gale Knuckle",
+      "recast": "16s",
+      "soulId": "blu_dps",
+      "unlockLevel": 50
+    },
+    {
+      "actionId": 577,
+      "description": "Slash one enemy with a cutting kick. Costs 5 MP. 7s recast.",
+      "id": "blu_dps_spell_577",
+      "jobKey": "BLU",
+      "kind": "spell",
+      "name": "Razor Heel",
+      "recast": "7s",
+      "soulId": "blu_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 591,
+      "description": "Focus fire on one enemy within ten yalms. Costs 36 MP. 20s recast.",
+      "id": "blu_dps_spell_591",
+      "jobKey": "BLU",
+      "kind": "spell",
+      "name": "Furnace Breath",
+      "recast": "20s",
+      "soulId": "blu_dps",
+      "unlockLevel": 70
+    },
+    {
+      "actionId": 597,
+      "description": "Crush one enemy with a blunt Blue Magic strike. Costs 6 MP. 7s recast.",
+      "id": "blu_dps_spell_597",
+      "jobKey": "BLU",
+      "kind": "spell",
+      "name": "Briar Hammer",
+      "recast": "7s",
+      "soulId": "blu_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 626,
+      "description": "Hurl a concentrated fire charge at one enemy. Costs 26 MP. 16s recast.",
+      "id": "blu_dps_spell_626",
+      "jobKey": "BLU",
+      "kind": "spell",
+      "name": "Ember Charge",
+      "recast": "16s",
+      "soulId": "blu_dps",
+      "unlockLevel": 50
+    },
+    {
+      "actionId": 644,
+      "description": "Strike one enemy with lightning. Costs 30 MP. 18s recast.",
+      "id": "blu_dps_spell_644",
       "jobKey": "BLU",
       "kind": "spell",
       "name": "Storm Gaze",
@@ -5180,16 +4514,6 @@
       "actionId": 245,
       "description": "Strike one enemy with darkness from range. Enemy recovery increases the damage. Costs 12 MP. 12s recast.",
       "id": "drk_dps_spell_245",
-      "jobKey": "",
-      "kind": "spell",
-      "name": "Grave Toll",
-      "recast": "",
-      "soulId": "drk_dps",
-      "unlockLevel": 1
-    },
-    {
-      "description": "Ranged single-target dark magic spell (Lv. 10, 12 MP, 1.5s cast, 12s recast) that deals significantly increased damage during enemy Recovery without healing or consuming Finality's opening.",
-      "id": "drk_dps_spell_grave-toll",
       "jobKey": "DRK",
       "kind": "spell",
       "name": "Grave Toll",
@@ -5201,121 +4525,39 @@
       "actionId": 230,
       "description": "Curse one enemy to dampen its damaging spells for 24 seconds. Shares a 12s recast with other curses.",
       "id": "drk_support_spell_230",
-      "jobKey": "",
+      "jobKey": "DRK",
       "kind": "spell",
       "name": "Ash",
-      "recast": "",
+      "recast": "12s",
       "soulId": "drk_support",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "actionId": 266,
       "description": "Curse one enemy to dampen its physical TP moves for 24 seconds. Shares a 12s recast with other curses.",
       "id": "drk_support_spell_266",
-      "jobKey": "",
+      "jobKey": "DRK",
       "kind": "spell",
       "name": "Withering",
-      "recast": "",
+      "recast": "12s",
       "soulId": "drk_support",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "actionId": 271,
       "description": "Curse one enemy to reduce its own combat healing for 24 seconds. Shares a 12s recast with other curses.",
       "id": "drk_support_spell_271",
-      "jobKey": "",
-      "kind": "spell",
-      "name": "Famine",
-      "recast": "",
-      "soulId": "drk_support",
-      "unlockLevel": 1
-    },
-    {
-      "description": "Curses a single enemy (10 MP, 12s shared recast, up to 24s) to weaken its qualifying direct damaging spells; against dark-immune targets, can leave a brief 8s single-use ward.",
-      "id": "drk_support_spell_ash",
-      "jobKey": "DRK",
-      "kind": "spell",
-      "name": "Ash",
-      "recast": "12s",
-      "soulId": "drk_support",
-      "unlockLevel": 10
-    },
-    {
-      "description": "Unlocks at Lv. 30. Curses a single enemy (10 MP, 12s shared recast, up to 24s) to reduce its qualifying combat self-healing; against dark-immune targets, can leave a brief 8s single-use ward.",
-      "id": "drk_support_spell_famine",
       "jobKey": "DRK",
       "kind": "spell",
       "name": "Famine",
       "recast": "12s",
       "soulId": "drk_support",
       "unlockLevel": 30
-    },
-    {
-      "description": "Curses a single enemy (10 MP, 12s shared recast, up to 24s) to weaken its qualifying physical and ranged special techniques; against dark-immune targets, can leave a brief 8s single-use ward.",
-      "id": "drk_support_spell_withering",
-      "jobKey": "DRK",
-      "kind": "spell",
-      "name": "Withering",
-      "recast": "12s",
-      "soulId": "drk_support",
-      "unlockLevel": 10
     },
     {
       "actionId": 159,
       "description": "Strike one enemy with earth magic and establish your claim. Costs 3 MP. 4s recast.",
       "id": "geo_dps_spell_159",
-      "jobKey": "",
-      "kind": "spell",
-      "name": "Stone Chip",
-      "recast": "",
-      "soulId": "geo_dps",
-      "unlockLevel": 1
-    },
-    {
-      "actionId": 160,
-      "description": "Mark your claimed enemy's position for a two-second delayed eruption. Costs 7% max MP. Shared 8s recast.",
-      "id": "geo_dps_spell_160",
-      "jobKey": "",
-      "kind": "spell",
-      "name": "Shallow Fault",
-      "recast": "",
-      "soulId": "geo_dps",
-      "unlockLevel": 1
-    },
-    {
-      "actionId": 161,
-      "description": "Mark your claimed enemy's position for a stronger four-second delayed eruption. Costs 12% max MP. Shared 8s recast.",
-      "id": "geo_dps_spell_161",
-      "jobKey": "",
-      "kind": "spell",
-      "name": "Deep Fault",
-      "recast": "",
-      "soulId": "geo_dps",
-      "unlockLevel": 1
-    },
-    {
-      "description": "Unlocks at Lv. 30 (8s shared recast, 18y range, 4s fuse): arms a heavier, longer-fuse earthen fault beneath a claimed quarry for major single-target earth damage if the target holds position.",
-      "id": "geo_dps_spell_deep-fault",
-      "jobKey": "GEO",
-      "kind": "spell",
-      "name": "Deep Fault",
-      "recast": "8s",
-      "soulId": "geo_dps",
-      "unlockLevel": 30
-    },
-    {
-      "description": "8s shared recast (18y range, 2s fuse): arms a single-target earthen fault beneath a claimed quarry for earth damage if the original target stays within 3y horizontally and vertically.",
-      "id": "geo_dps_spell_shallow-fault",
-      "jobKey": "GEO",
-      "kind": "spell",
-      "name": "Shallow Fault",
-      "recast": "8s",
-      "soulId": "geo_dps",
-      "unlockLevel": 10
-    },
-    {
-      "description": "3 MP, 4s recast: quick single-target earth spell used to claim targets and weave damage between fault eruptions.",
-      "id": "geo_dps_spell_stone-chip",
       "jobKey": "GEO",
       "kind": "spell",
       "name": "Stone Chip",
@@ -5324,40 +4566,31 @@
       "unlockLevel": 10
     },
     {
-      "actionId": 159,
-      "description": "Strike one enemy with earth magic. Costs 4 MP. 5s recast.",
-      "id": "geo_support_spell_159",
-      "jobKey": "",
-      "kind": "spell",
-      "name": "Ley Spark",
-      "recast": "",
-      "soulId": "geo_support",
-      "unlockLevel": 1
-    },
-    {
-      "actionId": 783,
-      "description": "Anchor a point beneath you. Move 3-15 yalms away to form an accuracy corridor for your party. Costs 0 MP. 18s recast.",
-      "id": "geo_support_spell_783",
-      "jobKey": "",
-      "kind": "spell",
-      "name": "Lay Meridian",
-      "recast": "",
-      "soulId": "geo_support",
-      "unlockLevel": 1
-    },
-    {
-      "description": "0 MP, 18s recast: places a fixed meridian anchor at your current location for 30s (40s at Lv. 70+). Step 3–15y away to form an active accuracy corridor for party members along the line.",
-      "id": "geo_support_spell_lay-meridian",
+      "actionId": 160,
+      "description": "Mark your claimed enemy's position for a two-second delayed eruption. Costs 7% max MP. Shared 8s recast.",
+      "id": "geo_dps_spell_160",
       "jobKey": "GEO",
       "kind": "spell",
-      "name": "Lay Meridian",
-      "recast": "18s",
-      "soulId": "geo_support",
+      "name": "Shallow Fault",
+      "recast": "8s",
+      "soulId": "geo_dps",
       "unlockLevel": 10
     },
     {
-      "description": "4 MP, 5s recast: single-target earth filler spell for contributing damage while holding corridor alignment.",
-      "id": "geo_support_spell_ley-spark",
+      "actionId": 161,
+      "description": "Mark your claimed enemy's position for a stronger four-second delayed eruption. Costs 12% max MP. Shared 8s recast.",
+      "id": "geo_dps_spell_161",
+      "jobKey": "GEO",
+      "kind": "spell",
+      "name": "Deep Fault",
+      "recast": "8s",
+      "soulId": "geo_dps",
+      "unlockLevel": 30
+    },
+    {
+      "actionId": 159,
+      "description": "Strike one enemy with earth magic. Costs 4 MP. 5s recast.",
+      "id": "geo_support_spell_159",
       "jobKey": "GEO",
       "kind": "spell",
       "name": "Ley Spark",
@@ -5366,106 +4599,20 @@
       "unlockLevel": 10
     },
     {
-      "actionId": 320,
-      "description": "Squad feint strike that creates a 12s Opening (+25% potency or +2s duration on your next different squad command). Advances tactical phase. 12s recast.",
-      "id": "nin_dps_spell_320",
-      "jobKey": "",
+      "actionId": 783,
+      "description": "Anchor a point beneath you. Move 3-15 yalms away to form an accuracy corridor for your party. Costs 0 MP. 18s recast.",
+      "id": "geo_support_spell_783",
+      "jobKey": "GEO",
       "kind": "spell",
-      "name": "False Assault",
-      "recast": "",
-      "soulId": "nin_dps",
-      "unlockLevel": 1
-    },
-    {
-      "actionId": 323,
-      "description": "Shifts living shadows into an alternating fast/heavy attack rhythm for 10s, scaling with squad size (2-5 clones). Advances tactical phase. 16s recast.",
-      "id": "nin_dps_spell_323",
-      "jobKey": "",
-      "kind": "spell",
-      "name": "Mirror Step",
-      "recast": "",
-      "soulId": "nin_dps",
-      "unlockLevel": 1
-    },
-    {
-      "actionId": 326,
-      "description": "Orders surviving shadows to execute rapid staggered single-target physical strikes against your engaged enemy. Advances or triggers Cascade. 14s recast.",
-      "id": "nin_dps_spell_326",
-      "jobKey": "",
-      "kind": "spell",
-      "name": "Crosscut",
-      "recast": "",
-      "soulId": "nin_dps",
-      "unlockLevel": 1
-    },
-    {
-      "actionId": 329,
-      "description": "Locks living shadows onto your engaged enemy for 12s (+ACC/+melee, refreshes focus, extends active phase +4s). No enemy debuff. 18s recast.",
-      "id": "nin_dps_spell_329",
-      "jobKey": "",
-      "kind": "spell",
-      "name": "Shadow Pin",
-      "recast": "",
-      "soulId": "nin_dps",
-      "unlockLevel": 1
-    },
-    {
-      "actionId": 332,
-      "description": "High-tempo escalating sequential strikes across living shadows (requires 2+ clones for full relay chain). Advances or triggers Cascade. 22s recast.",
-      "id": "nin_dps_spell_332",
-      "jobKey": "",
-      "kind": "spell",
-      "name": "Thunder Relay",
-      "recast": "",
-      "soulId": "nin_dps",
-      "unlockLevel": 1
-    },
-    {
-      "actionId": 335,
-      "description": "High-commitment single-target finisher scaling with living clones (1-5) and consuming your active tactical phase for peak burst. 45s recast.",
-      "id": "nin_dps_spell_335",
-      "jobKey": "",
-      "kind": "spell",
-      "name": "Final Mirage",
-      "recast": "",
-      "soulId": "nin_dps",
-      "unlockLevel": 1
-    },
-    {
-      "actionId": 338,
-      "description": "Summon 2 offensive shadow clones against your engaged enemy (max 5 active, 25-30s, zero defensive shadows). 20s recast.",
-      "id": "nin_dps_spell_338",
-      "jobKey": "",
-      "kind": "spell",
-      "name": "Shadow Squadron: Ichi",
-      "recast": "",
-      "soulId": "nin_dps",
-      "unlockLevel": 1
-    },
-    {
-      "actionId": 339,
-      "description": "Summon 3 offensive shadow clones against your engaged enemy (max 5 active, 25-30s, zero defensive shadows). 30s recast.",
-      "id": "nin_dps_spell_339",
-      "jobKey": "",
-      "kind": "spell",
-      "name": "Shadow Squadron: Ni",
-      "recast": "",
-      "soulId": "nin_dps",
-      "unlockLevel": 1
-    },
-    {
-      "description": "Lv. 10 zero-tool squad command (14s recast): orders your shadow clones to deliver rapid single-target strikes.",
-      "id": "nin_dps_spell_crosscut",
-      "jobKey": "NIN",
-      "kind": "spell",
-      "name": "Crosscut",
-      "recast": "14s",
-      "soulId": "nin_dps",
+      "name": "Lay Meridian",
+      "recast": "18s",
+      "soulId": "geo_support",
       "unlockLevel": 10
     },
     {
-      "description": "Lv. 10 zero-tool squad command (12s recast): executes a feint strike and opens a 12s Opening window that empowers your next different squad command.",
-      "id": "nin_dps_spell_false-assault",
+      "actionId": 320,
+      "description": "Squad feint strike that creates a 12s Opening (+25% potency or +2s duration on your next different squad command). Advances tactical phase. 12s recast.",
+      "id": "nin_dps_spell_320",
       "jobKey": "NIN",
       "kind": "spell",
       "name": "False Assault",
@@ -5474,18 +4621,9 @@
       "unlockLevel": 10
     },
     {
-      "description": "Lv. 70 zero-tool squad command (45s recast): high-commitment finisher that consumes your current tactical phase for a decisive squad strike.",
-      "id": "nin_dps_spell_final-mirage",
-      "jobKey": "NIN",
-      "kind": "spell",
-      "name": "Final Mirage",
-      "recast": "45s",
-      "soulId": "nin_dps",
-      "unlockLevel": 70
-    },
-    {
-      "description": "Lv. 10 zero-tool squad command (16s recast): initiates a 10s alternating fast-and-heavy strike cadence that scales with your active squad size.",
-      "id": "nin_dps_spell_mirror-step",
+      "actionId": 323,
+      "description": "Shifts living shadows into an alternating fast/heavy attack rhythm for 10s, scaling with squad size (2-5 clones). Advances tactical phase. 16s recast.",
+      "id": "nin_dps_spell_323",
       "jobKey": "NIN",
       "kind": "spell",
       "name": "Mirror Step",
@@ -5494,8 +4632,20 @@
       "unlockLevel": 10
     },
     {
-      "description": "Lv. 30 zero-tool squad command (18s recast): locks onto the target for 12s with heightened Accuracy and melee pressure while extending your active tactical phase.",
-      "id": "nin_dps_spell_shadow-pin",
+      "actionId": 326,
+      "description": "Orders surviving shadows to execute rapid staggered single-target physical strikes against your engaged enemy. Advances or triggers Cascade. 14s recast.",
+      "id": "nin_dps_spell_326",
+      "jobKey": "NIN",
+      "kind": "spell",
+      "name": "Crosscut",
+      "recast": "14s",
+      "soulId": "nin_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 329,
+      "description": "Locks living shadows onto your engaged enemy for 12s (+ACC/+melee, refreshes focus, extends active phase +4s). No enemy debuff. 18s recast.",
+      "id": "nin_dps_spell_329",
       "jobKey": "NIN",
       "kind": "spell",
       "name": "Shadow Pin",
@@ -5504,28 +4654,9 @@
       "unlockLevel": 30
     },
     {
-      "description": "Lv. 10 zero-tool Ninjutsu (20s recast): summons 2 offensive shadow clones (up to 5 active, 25-30s lifetime) that independently attack your engaged target.",
-      "id": "nin_dps_spell_shadow-squadron-ichi",
-      "jobKey": "NIN",
-      "kind": "spell",
-      "name": "Shadow Squadron: Ichi",
-      "recast": "20s",
-      "soulId": "nin_dps",
-      "unlockLevel": 10
-    },
-    {
-      "description": "Lv. 37 zero-tool Ninjutsu (30s recast): summons 3 offensive shadow clones (up to 5 active, 25-30s lifetime) that independently attack your engaged target.",
-      "id": "nin_dps_spell_shadow-squadron-ni",
-      "jobKey": "NIN",
-      "kind": "spell",
-      "name": "Shadow Squadron: Ni",
-      "recast": "30s",
-      "soulId": "nin_dps",
-      "unlockLevel": 37
-    },
-    {
-      "description": "Lv. 50 zero-tool squad command (22s recast): triggers an escalating sequential relay attack across 2 or more living clones.",
-      "id": "nin_dps_spell_thunder-relay",
+      "actionId": 332,
+      "description": "High-tempo escalating sequential strikes across living shadows (requires 2+ clones for full relay chain). Advances or triggers Cascade. 22s recast.",
+      "id": "nin_dps_spell_332",
       "jobKey": "NIN",
       "kind": "spell",
       "name": "Thunder Relay",
@@ -5534,61 +4665,42 @@
       "unlockLevel": 50
     },
     {
+      "actionId": 335,
+      "description": "High-commitment single-target finisher scaling with living clones (1-5) and consuming your active tactical phase for peak burst. 45s recast.",
+      "id": "nin_dps_spell_335",
+      "jobKey": "NIN",
+      "kind": "spell",
+      "name": "Final Mirage",
+      "recast": "45s",
+      "soulId": "nin_dps",
+      "unlockLevel": 70
+    },
+    {
+      "actionId": 338,
+      "description": "Summon 2 offensive shadow clones against your engaged enemy (max 5 active, 25-30s, zero defensive shadows). 20s recast.",
+      "id": "nin_dps_spell_338",
+      "jobKey": "NIN",
+      "kind": "spell",
+      "name": "Shadow Squadron: Ichi",
+      "recast": "20s",
+      "soulId": "nin_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 339,
+      "description": "Summon 3 offensive shadow clones against your engaged enemy (max 5 active, 25-30s, zero defensive shadows). 30s recast.",
+      "id": "nin_dps_spell_339",
+      "jobKey": "NIN",
+      "kind": "spell",
+      "name": "Shadow Squadron: Ni",
+      "recast": "30s",
+      "soulId": "nin_dps",
+      "unlockLevel": 37
+    },
+    {
       "actionId": 320,
       "description": "Strike one enemy with fire. Uses no ninja tools. 10s recast.",
       "id": "nin_support_spell_320",
-      "jobKey": "",
-      "kind": "spell",
-      "name": "Signal Flare",
-      "recast": "",
-      "soulId": "nin_support",
-      "unlockLevel": 1
-    },
-    {
-      "actionId": 341,
-      "description": "Seal a hostile spell within 15 yalms. An interruptible spell can be stopped. If it completes, its direct damage is reduced. Shared cooldown: 20 seconds, 18 from Lv.50.",
-      "id": "nin_support_spell_341",
-      "jobKey": "",
-      "kind": "spell",
-      "name": "Severing Seal",
-      "recast": "",
-      "soulId": "nin_support",
-      "unlockLevel": 1
-    },
-    {
-      "actionId": 344,
-      "description": "Seal a readied enemy technique within 15 yalms. Physical damage from that move is reduced. Shared cooldown: 20 seconds, 18 from Lv.50.",
-      "id": "nin_support_spell_344",
-      "jobKey": "",
-      "kind": "spell",
-      "name": "Blunting Seal",
-      "recast": "",
-      "soulId": "nin_support",
-      "unlockLevel": 1
-    },
-    {
-      "description": "Lv. 10 zero-tool reactive seal (0 MP, 15y range, 20s shared recast / 18s at Lv. 50+): answers a telegraphed physical enemy technique to dampen its damage across your party, with a 3s retry on mismatch.",
-      "id": "nin_support_spell_blunting-seal",
-      "jobKey": "NIN",
-      "kind": "spell",
-      "name": "Blunting Seal",
-      "recast": "20s",
-      "soulId": "nin_support",
-      "unlockLevel": 10
-    },
-    {
-      "description": "Lv. 10 zero-tool reactive seal (0 MP, 15y range, 20s shared recast / 18s at Lv. 50+): interrupts susceptible enemy spell casts on a full landing or reduces the spell's direct damage if it completes, with a 3s retry on mismatch.",
-      "id": "nin_support_spell_severing-seal",
-      "jobKey": "NIN",
-      "kind": "spell",
-      "name": "Severing Seal",
-      "recast": "20s",
-      "soulId": "nin_support",
-      "unlockLevel": 10
-    },
-    {
-      "description": "Lv. 10 zero-tool Ninjutsu (0 MP, 10s recast): quick single-target fire filler spell for dealing damage between enemy telegraphs.",
-      "id": "nin_support_spell_signal-flare",
       "jobKey": "NIN",
       "kind": "spell",
       "name": "Signal Flare",
@@ -5597,40 +4709,31 @@
       "unlockLevel": 10
     },
     {
-      "actionId": 159,
-      "description": "Strike one enemy with earth magic between observations. Costs 4 MP. 6s recast.",
-      "id": "sch_support_spell_159",
-      "jobKey": "",
+      "actionId": 341,
+      "description": "Seal a hostile spell within 15 yalms. An interruptible spell can be stopped. If it completes, its direct damage is reduced. Shared cooldown: 20 seconds, 18 from Lv.50.",
+      "id": "nin_support_spell_341",
+      "jobKey": "NIN",
       "kind": "spell",
-      "name": "Margin Note",
-      "recast": "",
-      "soulId": "sch_support",
-      "unlockLevel": 1
-    },
-    {
-      "actionId": 99,
-      "description": "Give one party member a page against your selected recorded action. One exact matching action deals less damage. 15s recast.",
-      "id": "sch_support_spell_99",
-      "jobKey": "",
-      "kind": "spell",
-      "name": "File Countermeasure",
-      "recast": "",
-      "soulId": "sch_support",
-      "unlockLevel": 1
-    },
-    {
-      "description": "0 MP, 15s recast (15y range expanding to 20y at Lv. 30): files a one-use countermeasure on yourself or a party member that reduces damage from the exact recorded enemy action for 20s (25s at Lv. 70+).",
-      "id": "sch_support_spell_file-countermeasure",
-      "jobKey": "SCH",
-      "kind": "spell",
-      "name": "File Countermeasure",
-      "recast": "15s",
-      "soulId": "sch_support",
+      "name": "Severing Seal",
+      "recast": "20s",
+      "soulId": "nin_support",
       "unlockLevel": 10
     },
     {
-      "description": "4 MP, 0.5s cast, 6s recast: quick single-target earth spell used as filler between Record observations and countermeasure filings.",
-      "id": "sch_support_spell_margin-note",
+      "actionId": 344,
+      "description": "Seal a readied enemy technique within 15 yalms. Physical damage from that move is reduced. Shared cooldown: 20 seconds, 18 from Lv.50.",
+      "id": "nin_support_spell_344",
+      "jobKey": "NIN",
+      "kind": "spell",
+      "name": "Blunting Seal",
+      "recast": "20s",
+      "soulId": "nin_support",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 159,
+      "description": "Strike one enemy with earth magic between observations. Costs 4 MP. 6s recast.",
+      "id": "sch_support_spell_159",
       "jobKey": "SCH",
       "kind": "spell",
       "name": "Margin Note",
@@ -5639,148 +4742,89 @@
       "unlockLevel": 10
     },
     {
+      "actionId": 99,
+      "description": "Give one party member a page against your selected recorded action. One exact matching action deals less damage. 15s recast.",
+      "id": "sch_support_spell_99",
+      "jobKey": "SCH",
+      "kind": "spell",
+      "name": "File Countermeasure",
+      "recast": "15s",
+      "soulId": "sch_support",
+      "unlockLevel": 10
+    },
+    {
       "actionId": 296,
       "description": "Summon Carbuncle for its light pact. Costs 5 MP. 5s recast.",
       "id": "smn_dps_spell_296",
-      "jobKey": "",
+      "jobKey": "SMN",
       "kind": "spell",
       "name": "Call Carbuncle",
-      "recast": "",
+      "recast": "5s",
       "soulId": "smn_dps",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "actionId": 298,
       "description": "Summon Ifrit for its fire pact. Costs 5 MP. 5s recast.",
       "id": "smn_dps_spell_298",
-      "jobKey": "",
+      "jobKey": "SMN",
       "kind": "spell",
       "name": "Call Ifrit",
-      "recast": "",
+      "recast": "5s",
       "soulId": "smn_dps",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "actionId": 299,
       "description": "Summon Titan for its earth pact. Select a loan from Lv. 30 or use the full roster from Lv. 50. Costs 5 MP. 5s recast.",
       "id": "smn_dps_spell_299",
-      "jobKey": "",
+      "jobKey": "SMN",
       "kind": "spell",
       "name": "Call Titan",
-      "recast": "",
+      "recast": "5s",
       "soulId": "smn_dps",
-      "unlockLevel": 1
+      "unlockLevel": 30
     },
     {
       "actionId": 300,
       "description": "Summon Leviathan for its water pact. Select a loan from Lv. 30 or use the full roster from Lv. 50. Costs 5 MP. 5s recast.",
       "id": "smn_dps_spell_300",
-      "jobKey": "",
+      "jobKey": "SMN",
       "kind": "spell",
       "name": "Call Leviathan",
-      "recast": "",
+      "recast": "5s",
       "soulId": "smn_dps",
-      "unlockLevel": 1
+      "unlockLevel": 30
     },
     {
       "actionId": 301,
       "description": "Summon Garuda for its wind pact. Select a loan from Lv. 30 or use the full roster from Lv. 50. Costs 5 MP. 5s recast.",
       "id": "smn_dps_spell_301",
-      "jobKey": "",
+      "jobKey": "SMN",
       "kind": "spell",
       "name": "Call Garuda",
-      "recast": "",
+      "recast": "5s",
       "soulId": "smn_dps",
-      "unlockLevel": 1
+      "unlockLevel": 30
     },
     {
       "actionId": 302,
       "description": "Summon Shiva for its ice pact. Select a loan from Lv. 30 or use the full roster from Lv. 50. Costs 5 MP. 5s recast.",
       "id": "smn_dps_spell_302",
-      "jobKey": "",
+      "jobKey": "SMN",
       "kind": "spell",
       "name": "Call Shiva",
-      "recast": "",
+      "recast": "5s",
       "soulId": "smn_dps",
-      "unlockLevel": 1
+      "unlockLevel": 30
     },
     {
       "actionId": 303,
       "description": "Summon Ramuh for its thunder pact. Select a loan from Lv. 30 or use the full roster from Lv. 50. Costs 5 MP. 5s recast.",
       "id": "smn_dps_spell_303",
-      "jobKey": "",
-      "kind": "spell",
-      "name": "Call Ramuh",
-      "recast": "",
-      "soulId": "smn_dps",
-      "unlockLevel": 1
-    },
-    {
-      "description": "Lv. 10 (5 MP, 5s recast): summons Carbuncle to channel Light-elemental single-target pacts and Challenge Aspect windows.",
-      "id": "smn_dps_spell_call-carbuncle",
-      "jobKey": "SMN",
-      "kind": "spell",
-      "name": "Call Carbuncle",
-      "recast": "5s",
-      "soulId": "smn_dps",
-      "unlockLevel": 10
-    },
-    {
-      "description": "Lv. 30 Prime attunement / Lv. 50 full roster (5 MP, 5s recast): summons Garuda for Wind-elemental single-target pacts.",
-      "id": "smn_dps_spell_call-garuda",
-      "jobKey": "SMN",
-      "kind": "spell",
-      "name": "Call Garuda",
-      "recast": "5s",
-      "soulId": "smn_dps",
-      "unlockLevel": 30
-    },
-    {
-      "description": "Lv. 10 (5 MP, 5s recast): summons Ifrit to channel Fire-elemental single-target pacts and Challenge Aspect windows.",
-      "id": "smn_dps_spell_call-ifrit",
-      "jobKey": "SMN",
-      "kind": "spell",
-      "name": "Call Ifrit",
-      "recast": "5s",
-      "soulId": "smn_dps",
-      "unlockLevel": 10
-    },
-    {
-      "description": "Lv. 30 Prime attunement / Lv. 50 full roster (5 MP, 5s recast): summons Leviathan for Water-elemental single-target pacts.",
-      "id": "smn_dps_spell_call-leviathan",
-      "jobKey": "SMN",
-      "kind": "spell",
-      "name": "Call Leviathan",
-      "recast": "5s",
-      "soulId": "smn_dps",
-      "unlockLevel": 30
-    },
-    {
-      "description": "Lv. 30 Prime attunement / Lv. 50 full roster (5 MP, 5s recast): summons Ramuh for Lightning-elemental single-target pacts.",
-      "id": "smn_dps_spell_call-ramuh",
       "jobKey": "SMN",
       "kind": "spell",
       "name": "Call Ramuh",
-      "recast": "5s",
-      "soulId": "smn_dps",
-      "unlockLevel": 30
-    },
-    {
-      "description": "Lv. 30 Prime attunement / Lv. 50 full roster (5 MP, 5s recast): summons Shiva for Ice-elemental single-target pacts.",
-      "id": "smn_dps_spell_call-shiva",
-      "jobKey": "SMN",
-      "kind": "spell",
-      "name": "Call Shiva",
-      "recast": "5s",
-      "soulId": "smn_dps",
-      "unlockLevel": 30
-    },
-    {
-      "description": "Lv. 30 Prime attunement / Lv. 50 full roster (5 MP, 5s recast): summons Titan for Earth-elemental single-target pacts.",
-      "id": "smn_dps_spell_call-titan",
-      "jobKey": "SMN",
-      "kind": "spell",
-      "name": "Call Titan",
       "recast": "5s",
       "soulId": "smn_dps",
       "unlockLevel": 30
@@ -5789,145 +4833,75 @@
       "actionId": 296,
       "description": "Invite Carbuncle for its elemental Accord. Costs 5 MP. 5s recast.",
       "id": "smn_support_spell_296",
-      "jobKey": "",
+      "jobKey": "SMN",
       "kind": "spell",
       "name": "Invite Carbuncle",
-      "recast": "",
+      "recast": "5s",
       "soulId": "smn_support",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "actionId": 298,
       "description": "Invite Ifrit for its elemental Accord. Costs 5 MP. 5s recast.",
       "id": "smn_support_spell_298",
-      "jobKey": "",
+      "jobKey": "SMN",
       "kind": "spell",
       "name": "Invite Ifrit",
-      "recast": "",
+      "recast": "5s",
       "soulId": "smn_support",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "actionId": 299,
       "description": "Invite Titan for its elemental Accord. Costs 5 MP. 5s recast.",
       "id": "smn_support_spell_299",
-      "jobKey": "",
+      "jobKey": "SMN",
       "kind": "spell",
       "name": "Invite Titan",
-      "recast": "",
+      "recast": "5s",
       "soulId": "smn_support",
-      "unlockLevel": 1
+      "unlockLevel": 50
     },
     {
       "actionId": 300,
       "description": "Invite Leviathan for its elemental Accord. Costs 5 MP. 5s recast.",
       "id": "smn_support_spell_300",
-      "jobKey": "",
+      "jobKey": "SMN",
       "kind": "spell",
       "name": "Invite Leviathan",
-      "recast": "",
+      "recast": "5s",
       "soulId": "smn_support",
-      "unlockLevel": 1
+      "unlockLevel": 50
     },
     {
       "actionId": 301,
       "description": "Invite Garuda for its elemental Accord. Costs 5 MP. 5s recast.",
       "id": "smn_support_spell_301",
-      "jobKey": "",
+      "jobKey": "SMN",
       "kind": "spell",
       "name": "Invite Garuda",
-      "recast": "",
+      "recast": "5s",
       "soulId": "smn_support",
-      "unlockLevel": 1
+      "unlockLevel": 30
     },
     {
       "actionId": 302,
       "description": "Invite Shiva for its elemental Accord. Costs 5 MP. 5s recast.",
       "id": "smn_support_spell_302",
-      "jobKey": "",
+      "jobKey": "SMN",
       "kind": "spell",
       "name": "Invite Shiva",
-      "recast": "",
+      "recast": "5s",
       "soulId": "smn_support",
-      "unlockLevel": 1
+      "unlockLevel": 30
     },
     {
       "actionId": 303,
       "description": "Invite Ramuh for its elemental Accord. Costs 5 MP. 5s recast.",
       "id": "smn_support_spell_303",
-      "jobKey": "",
-      "kind": "spell",
-      "name": "Invite Ramuh",
-      "recast": "",
-      "soulId": "smn_support",
-      "unlockLevel": 1
-    },
-    {
-      "description": "Calls forth Carbuncle as your Light-element envoy (5 MP, 5s recast, Lv. 10).",
-      "id": "smn_support_spell_invite-carbuncle",
-      "jobKey": "SMN",
-      "kind": "spell",
-      "name": "Invite Carbuncle",
-      "recast": "5s",
-      "soulId": "smn_support",
-      "unlockLevel": 10
-    },
-    {
-      "description": "Calls forth Garuda as your Wind-element envoy (5 MP, 5s recast, Lv. 30).",
-      "id": "smn_support_spell_invite-garuda",
-      "jobKey": "SMN",
-      "kind": "spell",
-      "name": "Invite Garuda",
-      "recast": "5s",
-      "soulId": "smn_support",
-      "unlockLevel": 30
-    },
-    {
-      "description": "Calls forth Ifrit as your Fire-element envoy (5 MP, 5s recast, Lv. 10).",
-      "id": "smn_support_spell_invite-ifrit",
-      "jobKey": "SMN",
-      "kind": "spell",
-      "name": "Invite Ifrit",
-      "recast": "5s",
-      "soulId": "smn_support",
-      "unlockLevel": 10
-    },
-    {
-      "description": "Calls forth Leviathan as your Water-element envoy (5 MP, 5s recast, Lv. 50).",
-      "id": "smn_support_spell_invite-leviathan",
-      "jobKey": "SMN",
-      "kind": "spell",
-      "name": "Invite Leviathan",
-      "recast": "5s",
-      "soulId": "smn_support",
-      "unlockLevel": 50
-    },
-    {
-      "description": "Calls forth Ramuh as your Lightning-element envoy (5 MP, 5s recast, Lv. 50).",
-      "id": "smn_support_spell_invite-ramuh",
       "jobKey": "SMN",
       "kind": "spell",
       "name": "Invite Ramuh",
-      "recast": "5s",
-      "soulId": "smn_support",
-      "unlockLevel": 50
-    },
-    {
-      "description": "Calls forth Shiva as your Ice-element envoy (5 MP, 5s recast, Lv. 30).",
-      "id": "smn_support_spell_invite-shiva",
-      "jobKey": "SMN",
-      "kind": "spell",
-      "name": "Invite Shiva",
-      "recast": "5s",
-      "soulId": "smn_support",
-      "unlockLevel": 30
-    },
-    {
-      "description": "Calls forth Titan as your Earth-element envoy (5 MP, 5s recast, Lv. 50).",
-      "id": "smn_support_spell_invite-titan",
-      "jobKey": "SMN",
-      "kind": "spell",
-      "name": "Invite Titan",
       "recast": "5s",
       "soulId": "smn_support",
       "unlockLevel": 50
@@ -5973,7 +4947,7 @@
       "name": "Azure Diffusion",
       "recast": "",
       "soulId": "blu_healer",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "description": "Unlocks wielding a weapon in each hand and reduces dual-wield attack delay.",
@@ -5983,7 +4957,7 @@
       "name": "Dual Wield",
       "recast": "",
       "soulId": "blu_healer",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "actionId": 1698,
@@ -6015,7 +4989,7 @@
       "name": "Dual Wield",
       "recast": "",
       "soulId": "brd_dps",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "description": "Grants Dual Wield and growing DEX, CHR, Attack, Accuracy, and Critical Hit rate; enables Dagger/Sword Cadence stacking, song-scaled Sonic weapon-skill follow-ups, and Encore haste.",
@@ -6025,7 +4999,7 @@
       "name": "Skald's Tempo",
       "recast": "",
       "soulId": "brd_dps",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "description": "Converts Threnodies, Requiems, Elegies, and Magic Finale into CHR- and MAB-scaled magical nukes capable of Magic Bursting, builds Cantor's Resonance, protects party buff songs from being overwritten, and scales your casting stats and Refresh with level.",
@@ -6035,7 +5009,7 @@
       "name": "Cantor's Resonance",
       "recast": "",
       "soulId": "brd_support",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "actionId": 1693,
@@ -6067,7 +5041,7 @@
       "name": "Flintlock Deadeye",
       "recast": "",
       "soulId": "cor_ranged_dps",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "description": "Non-bust rolls (1–10) maintain a high Safe Standing baseline, while Lucky and XI hits trigger Overdrive potency, clear Bust, and pulse TP and MP to party members within 15y.",
@@ -6077,7 +5051,7 @@
       "name": "High Roller Stakes",
       "recast": "",
       "soulId": "cor_support",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "actionId": 1715,
@@ -6098,7 +5072,7 @@
       "name": "Crimson Waltz",
       "recast": "",
       "soulId": "dnc_healer",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "actionId": 1554,
@@ -6130,7 +5104,7 @@
       "name": "Wyrmblood Breath",
       "recast": "",
       "soulId": "drg_healer",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "actionId": 1703,
@@ -6151,7 +5125,7 @@
       "name": "Sylvan Bloom",
       "recast": "",
       "soulId": "geo_healer",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "description": "Fight barehanded at range and heal allies around you.",
@@ -6161,7 +5135,7 @@
       "name": "Stillwater's Pulse",
       "recast": "",
       "soulId": "mnk_healer",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "actionId": 1679,
@@ -6204,7 +5178,7 @@
       "name": "Tandem's Rhythm",
       "recast": "",
       "soulId": "pup_dps",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "description": "Equips your automaton with built-in White Magic (Cure I–V, Erase, and status removal), full Overload Immunity, and Light/Water/Earth Maneuver directives backed by Hand-to-Hand Aether Cell generation.",
@@ -6214,7 +5188,7 @@
       "name": "Clockwork Medic",
       "recast": "",
       "soulId": "pup_healer",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "actionId": 1700,
@@ -6279,7 +5253,7 @@
       "name": "Runic Brand",
       "recast": "",
       "soulId": "run_dps",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "description": "Unlocks 3-Rune Mastery at Lv. 10+, transforms Vivacious Pulse into a 15s Party AoE heal with Rune-driven boons, enables Runic Lifetap on melee attacks, and projects Regen spells to nearby allies.",
@@ -6289,7 +5263,7 @@
       "name": "Sacred Pulse",
       "recast": "",
       "soulId": "run_healer",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "actionId": 1686,
@@ -6310,7 +5284,7 @@
       "name": "Oisoya Mastery",
       "recast": "",
       "soulId": "sam_ranged_dps",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "description": "Requires a Great Katana: empowers 20s Hagakure Iaijutsu Sundering draw-slashes, party-wide Ashura's Edge auras, and Onimaru Blood-Quench Skillchain recovery surges.",
@@ -6320,7 +5294,7 @@
       "name": "Onimaru's Command",
       "recast": "",
       "soulId": "sam_support",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "actionId": 1694,
@@ -6341,7 +5315,7 @@
       "name": "Heliarch's Wisdom",
       "recast": "",
       "soulId": "sch_dps",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "description": "Unlocks Call Eos, extends Addendum: White to 2 hours, accelerates Sublimation charging without HP drain, and grants free 10y AoE coverage on qualifying Cure and Regen spells.",
@@ -6351,7 +5325,7 @@
       "name": "Chirurgeon's Grace",
       "recast": "",
       "soulId": "sch_healer",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "description": "Projects the 15y Celestial Sanctuary Regen, Refresh, and mitigation aura from your active Avatar, eliminates Avatar perpetuation cost, shortens Blood Pact: Ward recasts, and triggers Starlight Mend party and Avatar heals on Wards and Staff/Club weapon skills.",
@@ -6361,7 +5335,7 @@
       "name": "Astral Sanctuary",
       "recast": "",
       "soulId": "smn_healer",
-      "unlockLevel": 1
+      "unlockLevel": 10
     },
     {
       "description": "Equip a club and shield to use Afflatus Solace or Afflatus Misery. Cast Vigil Ward or Chapel Ward to protect allies.",
@@ -7086,17 +6060,6 @@
       "name": "Direct Conduit",
       "recast": "0s",
       "soulId": "blm_support",
-      "unlockLevel": 10
-    },
-    {
-      "actionId": 818,
-      "description": "Drop a pending continuation so you can start a new elemental chain.",
-      "id": "blm_dps_ability_818",
-      "jobKey": "BLM",
-      "kind": "ability",
-      "name": "Abandon Chain",
-      "recast": "0s",
-      "soulId": "blm_dps",
       "unlockLevel": 10
     },
     {
@@ -11168,6 +10131,2003 @@
       "recast": "",
       "soulId": "mnk_dps",
       "unlockLevel": 10
+    },
+    {
+      "actionId": 144,
+      "description": "Fire chain, stage 1. Start on one enemy. 1% max MP.",
+      "id": "blm_dps_spell_144",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Cinder",
+      "recast": "3s",
+      "soulId": "blm_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 145,
+      "description": "Fire chain, stage 2. Continue on the same enemy. 1.5% max MP.",
+      "id": "blm_dps_spell_145",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Ember",
+      "recast": "3s",
+      "soulId": "blm_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 146,
+      "description": "Fire chain, stage 3. Continue on the same enemy. 2.5% max MP.",
+      "id": "blm_dps_spell_146",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Wildfire",
+      "recast": "3s",
+      "soulId": "blm_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 147,
+      "description": "Fire chain, stage 4. Continue on the same enemy. 3% max MP.",
+      "id": "blm_dps_spell_147",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Inferno",
+      "recast": "3s",
+      "soulId": "blm_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 149,
+      "description": "Ice chain, stage 1. Start on one enemy. 1% max MP.",
+      "id": "blm_dps_spell_149",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Rime",
+      "recast": "3s",
+      "soulId": "blm_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 150,
+      "description": "Ice chain, stage 2. Continue on the same enemy. 1.5% max MP.",
+      "id": "blm_dps_spell_150",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Frostbite",
+      "recast": "3s",
+      "soulId": "blm_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 151,
+      "description": "Ice chain, stage 3. Continue on the same enemy. 2.5% max MP.",
+      "id": "blm_dps_spell_151",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Glacier",
+      "recast": "3s",
+      "soulId": "blm_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 152,
+      "description": "Ice chain, stage 4. Continue on the same enemy. 3% max MP.",
+      "id": "blm_dps_spell_152",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Whiteout",
+      "recast": "3s",
+      "soulId": "blm_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 154,
+      "description": "Wind chain, stage 1. Start on one enemy. 1% max MP.",
+      "id": "blm_dps_spell_154",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Gale",
+      "recast": "3s",
+      "soulId": "blm_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 155,
+      "description": "Wind chain, stage 2. Continue on the same enemy. 1.5% max MP.",
+      "id": "blm_dps_spell_155",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Squall",
+      "recast": "3s",
+      "soulId": "blm_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 156,
+      "description": "Wind chain, stage 3. Continue on the same enemy. 2.5% max MP.",
+      "id": "blm_dps_spell_156",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Cyclone",
+      "recast": "3s",
+      "soulId": "blm_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 157,
+      "description": "Wind chain, stage 4. Continue on the same enemy. 3% max MP.",
+      "id": "blm_dps_spell_157",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Tempest",
+      "recast": "3s",
+      "soulId": "blm_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 159,
+      "description": "Earth chain, stage 1. Start on one enemy. 1% max MP.",
+      "id": "blm_dps_spell_159",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Pebble",
+      "recast": "3s",
+      "soulId": "blm_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 160,
+      "description": "Earth chain, stage 2. Continue on the same enemy. 1.5% max MP.",
+      "id": "blm_dps_spell_160",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Tremor",
+      "recast": "3s",
+      "soulId": "blm_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 161,
+      "description": "Earth chain, stage 3. Continue on the same enemy. 2.5% max MP.",
+      "id": "blm_dps_spell_161",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Rupture",
+      "recast": "3s",
+      "soulId": "blm_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 162,
+      "description": "Earth chain, stage 4. Continue on the same enemy. 3% max MP.",
+      "id": "blm_dps_spell_162",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Cataclysm",
+      "recast": "3s",
+      "soulId": "blm_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 164,
+      "description": "Lightning chain, stage 1. Start on one enemy. 1% max MP.",
+      "id": "blm_dps_spell_164",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Spark",
+      "recast": "3s",
+      "soulId": "blm_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 165,
+      "description": "Lightning chain, stage 2. Continue on the same enemy. 1.5% max MP.",
+      "id": "blm_dps_spell_165",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Arc Flash",
+      "recast": "3s",
+      "soulId": "blm_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 166,
+      "description": "Lightning chain, stage 3. Continue on the same enemy. 2.5% max MP.",
+      "id": "blm_dps_spell_166",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Thunderbolt",
+      "recast": "3s",
+      "soulId": "blm_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 167,
+      "description": "Lightning chain, stage 4. Continue on the same enemy. 3% max MP.",
+      "id": "blm_dps_spell_167",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Supercell",
+      "recast": "3s",
+      "soulId": "blm_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 169,
+      "description": "Water chain, stage 1. Start on one enemy. 1% max MP.",
+      "id": "blm_dps_spell_169",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Ripple",
+      "recast": "3s",
+      "soulId": "blm_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 170,
+      "description": "Water chain, stage 2. Continue on the same enemy. 1.5% max MP.",
+      "id": "blm_dps_spell_170",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Torrent",
+      "recast": "3s",
+      "soulId": "blm_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 171,
+      "description": "Water chain, stage 3. Continue on the same enemy. 2.5% max MP.",
+      "id": "blm_dps_spell_171",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Deluge",
+      "recast": "3s",
+      "soulId": "blm_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 172,
+      "description": "Water chain, stage 4. Continue on the same enemy. 3% max MP.",
+      "id": "blm_dps_spell_172",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Tsunami",
+      "recast": "3s",
+      "soulId": "blm_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 174,
+      "description": "Fire area damage. Does not advance the chain. 3% max MP.",
+      "id": "blm_dps_spell_174",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Firestorm",
+      "recast": "3s",
+      "soulId": "blm_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 175,
+      "description": "Fire area damage. Does not advance the chain. 6% max MP.",
+      "id": "blm_dps_spell_175",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Heatwave",
+      "recast": "3s",
+      "soulId": "blm_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 176,
+      "description": "Fire area damage. Does not advance the chain. 10% max MP.",
+      "id": "blm_dps_spell_176",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Firefall",
+      "recast": "3s",
+      "soulId": "blm_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 179,
+      "description": "Ice area damage. Does not advance the chain. 3% max MP.",
+      "id": "blm_dps_spell_179",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Snowfall",
+      "recast": "3s",
+      "soulId": "blm_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 180,
+      "description": "Ice area damage. Does not advance the chain. 6% max MP.",
+      "id": "blm_dps_spell_180",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Hailstorm",
+      "recast": "3s",
+      "soulId": "blm_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 181,
+      "description": "Ice area damage. Does not advance the chain. 10% max MP.",
+      "id": "blm_dps_spell_181",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Deep Winter",
+      "recast": "3s",
+      "soulId": "blm_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 184,
+      "description": "Wind area damage. Does not advance the chain. 3% max MP.",
+      "id": "blm_dps_spell_184",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Wind Shear",
+      "recast": "3s",
+      "soulId": "blm_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 185,
+      "description": "Wind area damage. Does not advance the chain. 6% max MP.",
+      "id": "blm_dps_spell_185",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Whirlwind",
+      "recast": "3s",
+      "soulId": "blm_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 186,
+      "description": "Wind area damage. Does not advance the chain. 10% max MP.",
+      "id": "blm_dps_spell_186",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Vortex",
+      "recast": "3s",
+      "soulId": "blm_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 189,
+      "description": "Earth area damage. Does not advance the chain. 3% max MP.",
+      "id": "blm_dps_spell_189",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Aftershock",
+      "recast": "3s",
+      "soulId": "blm_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 190,
+      "description": "Earth area damage. Does not advance the chain. 6% max MP.",
+      "id": "blm_dps_spell_190",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Landslide",
+      "recast": "3s",
+      "soulId": "blm_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 191,
+      "description": "Earth area damage. Does not advance the chain. 10% max MP.",
+      "id": "blm_dps_spell_191",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Earthshake",
+      "recast": "3s",
+      "soulId": "blm_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 194,
+      "description": "Lightning area damage. Does not advance the chain. 3% max MP.",
+      "id": "blm_dps_spell_194",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Static Field",
+      "recast": "3s",
+      "soulId": "blm_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 195,
+      "description": "Lightning area damage. Does not advance the chain. 6% max MP.",
+      "id": "blm_dps_spell_195",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Chain Bolt",
+      "recast": "3s",
+      "soulId": "blm_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 196,
+      "description": "Lightning area damage. Does not advance the chain. 10% max MP.",
+      "id": "blm_dps_spell_196",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Thunderstorm",
+      "recast": "3s",
+      "soulId": "blm_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 199,
+      "description": "Water area damage. Does not advance the chain. 3% max MP.",
+      "id": "blm_dps_spell_199",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Downpour",
+      "recast": "3s",
+      "soulId": "blm_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 200,
+      "description": "Water area damage. Does not advance the chain. 6% max MP.",
+      "id": "blm_dps_spell_200",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Tidal Wave",
+      "recast": "3s",
+      "soulId": "blm_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 201,
+      "description": "Water area damage. Does not advance the chain. 10% max MP.",
+      "id": "blm_dps_spell_201",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Great Flood",
+      "recast": "3s",
+      "soulId": "blm_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 204,
+      "description": "Fire chain, stage 5. Continue on the same enemy. 3% max MP.",
+      "id": "blm_dps_spell_204",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Solar Flare",
+      "recast": "3s",
+      "soulId": "blm_dps",
+      "unlockLevel": 35
+    },
+    {
+      "actionId": 205,
+      "description": "Finish the Fire chain on the same enemy. 12% max MP.",
+      "id": "blm_dps_spell_205",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Supernova",
+      "recast": "3s",
+      "soulId": "blm_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 206,
+      "description": "Ice chain, stage 5. Continue on the same enemy. 3% max MP.",
+      "id": "blm_dps_spell_206",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Rimefall",
+      "recast": "3s",
+      "soulId": "blm_dps",
+      "unlockLevel": 35
+    },
+    {
+      "actionId": 207,
+      "description": "Finish the Ice chain on the same enemy. 12% max MP.",
+      "id": "blm_dps_spell_207",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Zero Point",
+      "recast": "3s",
+      "soulId": "blm_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 208,
+      "description": "Wind chain, stage 5. Continue on the same enemy. 3% max MP.",
+      "id": "blm_dps_spell_208",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Skybreak",
+      "recast": "3s",
+      "soulId": "blm_dps",
+      "unlockLevel": 35
+    },
+    {
+      "actionId": 209,
+      "description": "Finish the Wind chain on the same enemy. 12% max MP.",
+      "id": "blm_dps_spell_209",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Skyfall",
+      "recast": "3s",
+      "soulId": "blm_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 210,
+      "description": "Earth chain, stage 5. Continue on the same enemy. 3% max MP.",
+      "id": "blm_dps_spell_210",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Earthrend",
+      "recast": "3s",
+      "soulId": "blm_dps",
+      "unlockLevel": 35
+    },
+    {
+      "actionId": 211,
+      "description": "Finish the Earth chain on the same enemy. 12% max MP.",
+      "id": "blm_dps_spell_211",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Worldsplit",
+      "recast": "3s",
+      "soulId": "blm_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 212,
+      "description": "Lightning chain, stage 5. Continue on the same enemy. 3% max MP.",
+      "id": "blm_dps_spell_212",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Thunderstar",
+      "recast": "3s",
+      "soulId": "blm_dps",
+      "unlockLevel": 35
+    },
+    {
+      "actionId": 213,
+      "description": "Finish the Lightning chain on the same enemy. 12% max MP.",
+      "id": "blm_dps_spell_213",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Wrathbolt",
+      "recast": "3s",
+      "soulId": "blm_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 214,
+      "description": "Water chain, stage 5. Continue on the same enemy. 3% max MP.",
+      "id": "blm_dps_spell_214",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Maelstrom",
+      "recast": "3s",
+      "soulId": "blm_dps",
+      "unlockLevel": 35
+    },
+    {
+      "actionId": 215,
+      "description": "Finish the Water chain on the same enemy. 12% max MP.",
+      "id": "blm_dps_spell_215",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Abyssal Tide",
+      "recast": "3s",
+      "soulId": "blm_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 218,
+      "description": "Follow Starfall. Requires 30% max MP. Spend all MP for area damage and enter Astral Rebirth for 30s.",
+      "id": "blm_dps_spell_218",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "World Ender",
+      "recast": "3s",
+      "soulId": "blm_dps",
+      "unlockLevel": 75
+    },
+    {
+      "actionId": 219,
+      "description": "Follow an elemental finisher on the same enemy. 10% max MP.",
+      "id": "blm_dps_spell_219",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Starfall",
+      "recast": "3s",
+      "soulId": "blm_dps",
+      "unlockLevel": 65
+    },
+    {
+      "actionId": 587,
+      "description": "Restores 10% maximum MP. Self only. Recast 90s.",
+      "id": "blm_dps_ability_587",
+      "jobKey": "BLM",
+      "kind": "ability",
+      "name": "Aether Draw",
+      "recast": "90s",
+      "soulId": "blm_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 818,
+      "description": "Drop a pending continuation so you can start a new elemental chain.",
+      "id": "blm_dps_ability_818",
+      "jobKey": "BLM",
+      "kind": "ability",
+      "name": "Abandon Chain",
+      "recast": "",
+      "soulId": "blm_dps",
+      "unlockLevel": 10
+    },
+    {
+      "description": "Commands your active thrall to engage and attack the target. (Unlocked at Lv. 10 by Necromancer).",
+      "id": "blm_tank_ability_fight",
+      "jobKey": "BLM",
+      "kind": "ability",
+      "name": "Fight",
+      "recast": "5s",
+      "soulId": "blm_tank",
+      "unlockLevel": 10
+    },
+    {
+      "description": "Commands your active thrall to disengage and follow you. (Unlocked at Lv. 10 by Necromancer).",
+      "id": "blm_tank_ability_heel",
+      "jobKey": "BLM",
+      "kind": "ability",
+      "name": "Heel",
+      "recast": "5s",
+      "soulId": "blm_tank",
+      "unlockLevel": 10
+    },
+    {
+      "description": "Dismiss your active undead.",
+      "id": "blm_tank_ability_leave",
+      "jobKey": "BLM",
+      "kind": "ability",
+      "name": "Leave",
+      "recast": "",
+      "soulId": "blm_tank",
+      "unlockLevel": 10
+    },
+    {
+      "description": "Commands your active thrall to execute a special ability. (Unlocked at Lv. 10 by Necromancer).",
+      "id": "blm_tank_ability_sic",
+      "jobKey": "BLM",
+      "kind": "ability",
+      "name": "Sic",
+      "recast": "90s",
+      "soulId": "blm_tank",
+      "unlockLevel": 10
+    },
+    {
+      "description": "Commands your active thrall to hold position and regenerate. (Unlocked at Lv. 10 by Necromancer).",
+      "id": "blm_tank_ability_stay",
+      "jobKey": "BLM",
+      "kind": "ability",
+      "name": "Stay",
+      "recast": "5s",
+      "soulId": "blm_tank",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 241,
+      "description": "Invest in a tier 1 talent to unlock. Gain one Finishing Move, or two at 3000 TP.",
+      "id": "dnc_dps_weaponskill_241",
+      "jobKey": "DNC",
+      "kind": "weaponskill",
+      "name": "Pirouette Toss",
+      "recast": "",
+      "soulId": "dnc_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 242,
+      "description": "Invest in a tier 1 talent to unlock. Deal Light damage and heal nearby allies.",
+      "id": "dnc_dps_weaponskill_242",
+      "jobKey": "DNC",
+      "kind": "weaponskill",
+      "name": "Whirling Waltz",
+      "recast": "",
+      "soulId": "dnc_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 243,
+      "description": "Invest in a tier 1 talent to unlock. Throw a three-hit attack.",
+      "id": "dnc_dps_weaponskill_243",
+      "jobKey": "DNC",
+      "kind": "weaponskill",
+      "name": "Ricochet Tango",
+      "recast": "",
+      "soulId": "dnc_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 244,
+      "description": "Invest in a tier 1 talent to unlock. Deal Dark damage and drain HP.",
+      "id": "dnc_dps_weaponskill_244",
+      "jobKey": "DNC",
+      "kind": "weaponskill",
+      "name": "Crimson Samba",
+      "recast": "",
+      "soulId": "dnc_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 245,
+      "description": "Invest in a tier 1 talent to unlock. Lower the target's magic evasion.",
+      "id": "dnc_dps_weaponskill_245",
+      "jobKey": "DNC",
+      "kind": "weaponskill",
+      "name": "Stutter Disc",
+      "recast": "",
+      "soulId": "dnc_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 246,
+      "description": "Invest in a tier 1 talent to unlock. Inflict Bewildered Daze. More TP improves critical chance.",
+      "id": "dnc_dps_weaponskill_246",
+      "jobKey": "DNC",
+      "kind": "weaponskill",
+      "name": "Feathered Ring",
+      "recast": "",
+      "soulId": "dnc_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 247,
+      "description": "Invest in a tier 1 talent to unlock. Deal Wind damage and lower evasion.",
+      "id": "dnc_dps_weaponskill_247",
+      "jobKey": "DNC",
+      "kind": "weaponskill",
+      "name": "Bolero Cyclone",
+      "recast": "",
+      "soulId": "dnc_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 248,
+      "description": "Invest in a tier 1 talent to unlock. Spend all Finishing Moves for extra damage.",
+      "id": "dnc_dps_weaponskill_248",
+      "jobKey": "DNC",
+      "kind": "weaponskill",
+      "name": "Flamenco Finale",
+      "recast": "",
+      "soulId": "dnc_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 249,
+      "description": "Invest in a tier 1 talent to unlock. Five hits. A critical hit grants Haste Samba.",
+      "id": "dnc_dps_weaponskill_249",
+      "jobKey": "DNC",
+      "kind": "weaponskill",
+      "name": "Tarantella Storm",
+      "recast": "",
+      "soulId": "dnc_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 250,
+      "description": "Invest in a tier 1 talent to unlock. Lower the target's defense.",
+      "id": "dnc_dps_weaponskill_250",
+      "jobKey": "DNC",
+      "kind": "weaponskill",
+      "name": "Grand Jete",
+      "recast": "",
+      "soulId": "dnc_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 251,
+      "description": "Invest in a tier 1 talent to unlock. Four hits. Lower evasion and gain Haste Samba.",
+      "id": "dnc_dps_weaponskill_251",
+      "jobKey": "DNC",
+      "kind": "weaponskill",
+      "name": "Aurora Fandango",
+      "recast": "",
+      "soulId": "dnc_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 252,
+      "description": "Invest in a tier 1 talent to unlock. Terpsichore's Halo. Light damage and Aftermath. TP extends its duration.",
+      "id": "dnc_dps_weaponskill_252",
+      "jobKey": "DNC",
+      "kind": "weaponskill",
+      "name": "Terpsichore Halo",
+      "recast": "",
+      "soulId": "dnc_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 715,
+      "description": "Call a Wight. Brace against repeated blows and hold attackers with bone and shield.",
+      "id": "blm_tank_spell_715",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Raise Wight",
+      "recast": "30s",
+      "soulId": "blm_tank",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 716,
+      "description": "Call a Lich. Wear down one enemy with lingering dark magic.",
+      "id": "blm_tank_spell_716",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Raise Lich",
+      "recast": "30s",
+      "soulId": "blm_tank",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 717,
+      "description": "Deals dark damage to one enemy. Landing damage restores HP to your Wight through Harbinger’s Drain.",
+      "id": "blm_tank_spell_717",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Deathbolt",
+      "recast": "8s",
+      "soulId": "blm_tank",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 718,
+      "description": "Sacrifices a portion of your own HP to restore health to your active undead.",
+      "id": "blm_tank_spell_718",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Life Funnel",
+      "recast": "15s",
+      "soulId": "blm_tank",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 719,
+      "description": "Drains life force from an enemy, dealing dark damage and restoring your HP.",
+      "id": "blm_tank_spell_719",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Drain Essence",
+      "recast": "20s",
+      "soulId": "blm_tank",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 720,
+      "description": "Return your undead to your side and switch to Manual.",
+      "id": "blm_tank_spell_720",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Recall Dead",
+      "recast": "20s",
+      "soulId": "blm_tank",
+      "unlockLevel": 25
+    },
+    {
+      "actionId": 721,
+      "description": "Sacrifices your active undead to unleash concentrated single-target dark burst damage and Bio.",
+      "id": "blm_tank_spell_721",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Corpse Explosion",
+      "recast": "45s",
+      "soulId": "blm_tank",
+      "unlockLevel": 30
+    },
+    {
+      "actionId": 722,
+      "description": "Restores a recently defeated undead to battle. Cannot restore sacrificed undead.",
+      "id": "blm_tank_spell_722",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Reanimate",
+      "recast": "90s",
+      "soulId": "blm_tank",
+      "unlockLevel": 50
+    },
+    {
+      "actionId": 723,
+      "description": "Dullahan only. Commands your Dullahan to deliver a heavy physical strike that sustains its vitality.",
+      "id": "blm_tank_spell_723",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Grave Cleaver",
+      "recast": "18s",
+      "soulId": "blm_tank",
+      "unlockLevel": 75
+    },
+    {
+      "actionId": 724,
+      "description": "Command your undead tank to provoke one enemy and weaken its attack.",
+      "id": "blm_tank_spell_724",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Grave Challenge",
+      "recast": "20s",
+      "soulId": "blm_tank",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 725,
+      "description": "Dullahan only. Commands your Dullahan to restrain an enemy with spectral chains, applying Bind.",
+      "id": "blm_tank_spell_725",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Gravebind",
+      "recast": "30s",
+      "soulId": "blm_tank",
+      "unlockLevel": 75
+    },
+    {
+      "actionId": 726,
+      "description": "Dullahan only. Reinforces your Dullahan's armor with a protective bone barrier and temporary defense boost.",
+      "id": "blm_tank_spell_726",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Ossify",
+      "recast": "45s",
+      "soulId": "blm_tank",
+      "unlockLevel": 75
+    },
+    {
+      "actionId": 727,
+      "description": "Transfer most of your enmity on one enemy to your undead tank.",
+      "id": "blm_tank_spell_727",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Soul Transfer",
+      "recast": "30s",
+      "soulId": "blm_tank",
+      "unlockLevel": 40
+    },
+    {
+      "actionId": 728,
+      "description": "Dullahan only. Commands your Dullahan to temporarily intercept qualifying single-target damage aimed at an ally.",
+      "id": "blm_tank_spell_728",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Deathguard",
+      "recast": "60s",
+      "soulId": "blm_tank",
+      "unlockLevel": 75
+    },
+    {
+      "actionId": 729,
+      "description": "Dullahan only. Empowers your Dullahan with rapid consecutive strikes and increased attack speed.",
+      "id": "blm_tank_spell_729",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Relentless Dead",
+      "recast": "60s",
+      "soulId": "blm_tank",
+      "unlockLevel": 75
+    },
+    {
+      "actionId": 730,
+      "description": "Dullahan only. Bolster physical defense for 20 seconds and hasten the Dullahan.",
+      "id": "blm_tank_spell_730",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Death March",
+      "recast": "120s",
+      "soulId": "blm_tank",
+      "unlockLevel": 75
+    },
+    {
+      "actionId": 731,
+      "description": "Corse only. Commands your Corse to unleash concentrated single-target dark magic damage.",
+      "id": "blm_tank_spell_731",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Soul Rend",
+      "recast": "18s",
+      "soulId": "blm_tank",
+      "unlockLevel": 75
+    },
+    {
+      "actionId": 732,
+      "description": "Corse only. Mark one enemy for your Corse. Soul Rend deals extra damage to it for 30 seconds.",
+      "id": "blm_tank_spell_732",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Wither",
+      "recast": "25s",
+      "soulId": "blm_tank",
+      "unlockLevel": 75
+    },
+    {
+      "actionId": 733,
+      "description": "Corse only. Commands your Corse to disrupt qualifying enemy spellcasting with Silence.",
+      "id": "blm_tank_spell_733",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Death Silence",
+      "recast": "30s",
+      "soulId": "blm_tank",
+      "unlockLevel": 75
+    },
+    {
+      "actionId": 734,
+      "description": "Corse only. Empowers your Corse's spellcasting potency and magic accuracy.",
+      "id": "blm_tank_spell_734",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Profane Wisdom",
+      "recast": "45s",
+      "soulId": "blm_tank",
+      "unlockLevel": 75
+    },
+    {
+      "actionId": 735,
+      "description": "Corse only. Draws vitality from your Corse to restore a bounded portion of your MP.",
+      "id": "blm_tank_spell_735",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Soul Siphon",
+      "recast": "45s",
+      "soulId": "blm_tank",
+      "unlockLevel": 75
+    },
+    {
+      "actionId": 747,
+      "description": "Corse only. Primes your Corse to echo your next qualifying offensive Necromancy spell once.",
+      "id": "blm_tank_spell_747",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Spell Echo",
+      "recast": "60s",
+      "soulId": "blm_tank",
+      "unlockLevel": 75
+    },
+    {
+      "actionId": 748,
+      "description": "Corse only. Apply a lingering dark wound without weakening resistance to party spells.",
+      "id": "blm_tank_spell_748",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Lingering Curse",
+      "recast": "45s",
+      "soulId": "blm_tank",
+      "unlockLevel": 75
+    },
+    {
+      "actionId": 749,
+      "description": "Corse only. Temporarily unleashes your Corse's dark arcane power for heightened spell damage and casting speed.",
+      "id": "blm_tank_spell_749",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Archlich Ascension",
+      "recast": "120s",
+      "soulId": "blm_tank",
+      "unlockLevel": 75
+    },
+    {
+      "actionId": 624,
+      "description": "Toggle Assist or Manual. Assist follows your engaged target. Manual leaves targeting to you.",
+      "id": "blm_tank_spell_624",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Grave Orders",
+      "recast": "5s",
+      "soulId": "blm_tank",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 756,
+      "description": "Call a Dullahan. Intercept threats and withstand heavy physical attacks.",
+      "id": "blm_tank_spell_756",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Raise Dullahan",
+      "recast": "30s",
+      "soulId": "blm_tank",
+      "unlockLevel": 75
+    },
+    {
+      "actionId": 757,
+      "description": "Call a Corse. Echo dark spells for short bursts of damage.",
+      "id": "blm_tank_spell_757",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Raise Corse",
+      "recast": "30s",
+      "soulId": "blm_tank",
+      "unlockLevel": 75
+    },
+    {
+      "actionId": 758,
+      "description": "Wight only. For 12 seconds, physical hits on the Wight build extra enmity against each attacker.",
+      "id": "blm_tank_spell_758",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Bone Rattle",
+      "recast": "30s",
+      "soulId": "blm_tank",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 759,
+      "description": "Wight only. Brace the Wight for 15 seconds to blunt physical hits. Protection improves with level.",
+      "id": "blm_tank_spell_759",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Shield Brace",
+      "recast": "20s",
+      "soulId": "blm_tank",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 760,
+      "description": "Wight only. Draw extra enmity from one enemy attacking someone else.",
+      "id": "blm_tank_spell_760",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Hollow Clatter",
+      "recast": "25s",
+      "soulId": "blm_tank",
+      "unlockLevel": 40
+    },
+    {
+      "actionId": 761,
+      "description": "Wight only. Your next scythe weapon skill within 25 seconds makes the Wight challenge its target.",
+      "id": "blm_tank_spell_761",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Grave Tempo",
+      "recast": "60s",
+      "soulId": "blm_tank",
+      "unlockLevel": 50
+    },
+    {
+      "actionId": 762,
+      "description": "Wight only. For 12 seconds, physical hits repair the Wight slightly. Once per second.",
+      "id": "blm_tank_spell_762",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Bone Cage",
+      "recast": "60s",
+      "soulId": "blm_tank",
+      "unlockLevel": 60
+    },
+    {
+      "actionId": 763,
+      "description": "Wight only. For 20 seconds, blunt repeated physical hits and return enmity to each attacker.",
+      "id": "blm_tank_spell_763",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Riot of Bones",
+      "recast": "120s",
+      "soulId": "blm_tank",
+      "unlockLevel": 75
+    },
+    {
+      "actionId": 764,
+      "description": "Lich only. Afflict the current enemy with dark damage every three seconds for 24 seconds while the Lich attacks it.",
+      "id": "blm_tank_spell_764",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Grave Fever",
+      "recast": "30s",
+      "soulId": "blm_tank",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 765,
+      "description": "Lich only. Drain one enemy to restore the Lich. More effective below half HP.",
+      "id": "blm_tank_spell_765",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Draw Marrow",
+      "recast": "25s",
+      "soulId": "blm_tank",
+      "unlockLevel": 35
+    },
+    {
+      "actionId": 766,
+      "description": "Lich only. A dark bite that grows stronger as the enemy loses HP.",
+      "id": "blm_tank_spell_766",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Hunger",
+      "recast": "30s",
+      "soulId": "blm_tank",
+      "unlockLevel": 40
+    },
+    {
+      "actionId": 767,
+      "description": "Lich only. The Lich follows your next scythe weapon skill on its target with one dark strike within 25 seconds.",
+      "id": "blm_tank_spell_767",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Funeral Bell",
+      "recast": "60s",
+      "soulId": "blm_tank",
+      "unlockLevel": 50
+    },
+    {
+      "actionId": 607,
+      "description": "Lich only. Trade 15% of the Lich HP pool for a dark strike. Requires more than 30% HP.",
+      "id": "blm_tank_spell_607",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Pale Flame",
+      "recast": "45s",
+      "soulId": "blm_tank",
+      "unlockLevel": 60
+    },
+    {
+      "actionId": 609,
+      "description": "Lich only. For 20 seconds the Lich deals periodic dark damage to its current target.",
+      "id": "blm_tank_spell_609",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Endless Night",
+      "recast": "120s",
+      "soulId": "blm_tank",
+      "unlockLevel": 75
+    },
+    {
+      "actionId": 514,
+      "description": "Call a Gravehound to hunt wounded prey.",
+      "id": "blm_tank_spell_514",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Raise Gravehound",
+      "recast": "30s",
+      "soulId": "blm_tank",
+      "unlockLevel": 20
+    },
+    {
+      "actionId": 516,
+      "description": "Call a Bhoot to absorb hostile magic.",
+      "id": "blm_tank_spell_516",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Raise Bhoot",
+      "recast": "30s",
+      "soulId": "blm_tank",
+      "unlockLevel": 30
+    },
+    {
+      "actionId": 518,
+      "description": "Call a Draugar to follow your scythe weapon skills.",
+      "id": "blm_tank_spell_518",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Raise Draugar",
+      "recast": "30s",
+      "soulId": "blm_tank",
+      "unlockLevel": 40
+    },
+    {
+      "actionId": 520,
+      "description": "Call a Vampire to hold enemies through life drain.",
+      "id": "blm_tank_spell_520",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Raise Vampire",
+      "recast": "30s",
+      "soulId": "blm_tank",
+      "unlockLevel": 50
+    },
+    {
+      "actionId": 523,
+      "description": "Gravehound only. Bite one enemy. Damage increases below 30% enemy HP.",
+      "id": "blm_tank_spell_523",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Rend Flesh",
+      "recast": "20s",
+      "soulId": "blm_tank",
+      "unlockLevel": 20
+    },
+    {
+      "actionId": 525,
+      "description": "Gravehound only. For 20 seconds, Rend Flesh gains its finishing bonus at any HP.",
+      "id": "blm_tank_spell_525",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Blood Scent",
+      "recast": "45s",
+      "soulId": "blm_tank",
+      "unlockLevel": 35
+    },
+    {
+      "actionId": 526,
+      "description": "Gravehound only. Bite one enemy to restore the Gravehound. Stronger against wounded prey.",
+      "id": "blm_tank_spell_526",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Carrion Bite",
+      "recast": "45s",
+      "soulId": "blm_tank",
+      "unlockLevel": 55
+    },
+    {
+      "actionId": 528,
+      "description": "Gravehound only. For 25 seconds both Gravehound bites deal extra damage.",
+      "id": "blm_tank_spell_528",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Wild Hunt",
+      "recast": "120s",
+      "soulId": "blm_tank",
+      "unlockLevel": 75
+    },
+    {
+      "actionId": 546,
+      "description": "Bhoot only. For 12 seconds, taking magic damage draws enmity from the attacker.",
+      "id": "blm_tank_spell_546",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Haunting Mist",
+      "recast": "35s",
+      "soulId": "blm_tank",
+      "unlockLevel": 30
+    },
+    {
+      "actionId": 550,
+      "description": "Bhoot only. Halve the next magic hit taken by the Bhoot within 15 seconds.",
+      "id": "blm_tank_spell_550",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Spectral Veil",
+      "recast": "45s",
+      "soulId": "blm_tank",
+      "unlockLevel": 45
+    },
+    {
+      "actionId": 552,
+      "description": "Bhoot only. Challenge one enemy. Draw extra enmity if the Bhoot recently took magic damage.",
+      "id": "blm_tank_spell_552",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Hollow Wail",
+      "recast": "30s",
+      "soulId": "blm_tank",
+      "unlockLevel": 60
+    },
+    {
+      "actionId": 553,
+      "description": "Bhoot only. For 18 seconds, reduce incoming magic damage by 40%. Does not stack with Spectral Veil.",
+      "id": "blm_tank_spell_553",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Ethereal Shroud",
+      "recast": "120s",
+      "soulId": "blm_tank",
+      "unlockLevel": 75
+    },
+    {
+      "actionId": 556,
+      "description": "Draugar only. The Draugar delivers a heavy physical strike to one enemy.",
+      "id": "blm_tank_spell_556",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Grave Hew",
+      "recast": "25s",
+      "soulId": "blm_tank",
+      "unlockLevel": 40
+    },
+    {
+      "actionId": 558,
+      "description": "Draugar only. Follow your next successful scythe weapon skill within 25 seconds against the same enemy.",
+      "id": "blm_tank_spell_558",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Twin Reaping",
+      "recast": "45s",
+      "soulId": "blm_tank",
+      "unlockLevel": 50
+    },
+    {
+      "actionId": 559,
+      "description": "Draugar only. Empower the next Grave Hew within 20 seconds.",
+      "id": "blm_tank_spell_559",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Rusting Edge",
+      "recast": "60s",
+      "soulId": "blm_tank",
+      "unlockLevel": 60
+    },
+    {
+      "actionId": 562,
+      "description": "Draugar only. Follow successful scythe weapon skills on the same enemy for 20 seconds. Does not stack with Twin Reaping.",
+      "id": "blm_tank_spell_562",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Final Harvest",
+      "recast": "120s",
+      "soulId": "blm_tank",
+      "unlockLevel": 75
+    },
+    {
+      "actionId": 566,
+      "description": "Vampire only. Drain one enemy to heal the Vampire. Healing increases below half HP.",
+      "id": "blm_tank_spell_566",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Blood Feast",
+      "recast": "25s",
+      "soulId": "blm_tank",
+      "unlockLevel": 50
+    },
+    {
+      "actionId": 568,
+      "description": "Vampire only. Challenge one enemy. Gain extra enmity below half of the Vampire’s HP.",
+      "id": "blm_tank_spell_568",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Crimson Gaze",
+      "recast": "30s",
+      "soulId": "blm_tank",
+      "unlockLevel": 55
+    },
+    {
+      "actionId": 571,
+      "description": "Vampire only. For 15 seconds, the Vampire recovers a little HP after physical hits, at most once per second.",
+      "id": "blm_tank_spell_571",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Blood Pact",
+      "recast": "55s",
+      "soulId": "blm_tank",
+      "unlockLevel": 60
+    },
+    {
+      "actionId": 580,
+      "description": "Vampire only. Survive the next lethal physical hit within 15 seconds at 1 HP.",
+      "id": "blm_tank_spell_580",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Immortal Blood",
+      "recast": "120s",
+      "soulId": "blm_tank",
+      "unlockLevel": 75
+    },
+    {
+      "actionId": 583,
+      "description": "Outside combat, open or close the list of followers. Bind one at level 20 and two at 40. Each undead deals less damage in a group.",
+      "id": "blm_tank_spell_583",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Muster Dead",
+      "recast": "2s",
+      "soulId": "blm_tank",
+      "unlockLevel": 20
+    },
+    {
+      "actionId": 586,
+      "description": "Add a Lich to your group. During Legion Assault it strikes from range with dark magic. Only the lead grants commands.",
+      "id": "blm_tank_spell_586",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Bind Lich",
+      "recast": "5s",
+      "soulId": "blm_tank",
+      "unlockLevel": 20
+    },
+    {
+      "actionId": 590,
+      "description": "Add a Gravehound to your group. During Legion Assault it bites harder against wounded enemies. Only the lead grants commands.",
+      "id": "blm_tank_spell_590",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Bind Gravehound",
+      "recast": "5s",
+      "soulId": "blm_tank",
+      "unlockLevel": 20
+    },
+    {
+      "actionId": 600,
+      "description": "Add a Draugar to your group. During Legion Assault it cleaves one enemy at close range. Only the lead grants commands.",
+      "id": "blm_tank_spell_600",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Bind Draugar",
+      "recast": "5s",
+      "soulId": "blm_tank",
+      "unlockLevel": 40
+    },
+    {
+      "actionId": 601,
+      "description": "Add a Corse to your group. During Legion Assault it lashes one enemy with dark magic. Only the lead grants commands.",
+      "id": "blm_tank_spell_601",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Bind Corse",
+      "recast": "5s",
+      "soulId": "blm_tank",
+      "unlockLevel": 75
+    },
+    {
+      "actionId": 602,
+      "description": "Release all followers and restore your lead to full power. Your lead stays with you.",
+      "id": "blm_tank_spell_602",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Dismiss Legion",
+      "recast": "2s",
+      "soulId": "blm_tank",
+      "unlockLevel": 20
+    },
+    {
+      "actionId": 619,
+      "description": "Order ready followers to strike the lead’s current enemy together. Melee followers must be close. A Gravehound hits harder against wounded foes.",
+      "id": "blm_tank_spell_619",
+      "jobKey": "BLM",
+      "kind": "spell",
+      "name": "Legion Assault",
+      "recast": "30s",
+      "soulId": "blm_tank",
+      "unlockLevel": 20
+    },
+    {
+      "actionId": 625,
+      "description": "Slow movement for 30s and draw high enmity. Counter its physical hits for 90s. Engage with a sword and empty off hand for 1 MP every 3s.",
+      "id": "rdm_tank_spell_625",
+      "jobKey": "RDM",
+      "kind": "spell",
+      "name": "Briar Mantle",
+      "recast": "30s",
+      "soulId": "rdm_tank",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 700,
+      "description": "Bleed a foe for 18s. Each tick draws enmity. Damage wakes sleeping enemies.",
+      "id": "rdm_tank_spell_700",
+      "jobKey": "RDM",
+      "kind": "spell",
+      "name": "Wicked Thorn",
+      "recast": "12s",
+      "soulId": "rdm_tank",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 701,
+      "description": "Blind one enemy for 25s to reduce its accuracy.",
+      "id": "rdm_tank_spell_701",
+      "jobKey": "RDM",
+      "kind": "spell",
+      "name": "Veil of Dusk",
+      "recast": "15s",
+      "soulId": "rdm_tank",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 702,
+      "description": "Lower physical attack for 25s. Stronger attack penalties take priority.",
+      "id": "rdm_tank_spell_702",
+      "jobKey": "RDM",
+      "kind": "spell",
+      "name": "Withering Grasp",
+      "recast": "15s",
+      "soulId": "rdm_tank",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 703,
+      "description": "For 25s, punish this foe with thorns and extra hate when it attacks someone else.",
+      "id": "rdm_tank_spell_703",
+      "jobKey": "RDM",
+      "kind": "spell",
+      "name": "Malice",
+      "recast": "20s",
+      "soulId": "rdm_tank",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 704,
+      "description": "Lower magic evasion for 30s to help your next enfeebles land.",
+      "id": "rdm_tank_spell_704",
+      "jobKey": "RDM",
+      "kind": "spell",
+      "name": "Brittle Will",
+      "recast": "15s",
+      "soulId": "rdm_tank",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 705,
+      "description": "Reduce critical hit chance for 30s.",
+      "id": "rdm_tank_spell_705",
+      "jobKey": "RDM",
+      "kind": "spell",
+      "name": "Hollow Fang",
+      "recast": "20s",
+      "soulId": "rdm_tank",
+      "unlockLevel": 12
+    },
+    {
+      "actionId": 706,
+      "description": "Make damage more likely to interrupt this foe's casting for 30s.",
+      "id": "rdm_tank_spell_706",
+      "jobKey": "RDM",
+      "kind": "spell",
+      "name": "Witchbane",
+      "recast": "20s",
+      "soulId": "rdm_tank",
+      "unlockLevel": 14
+    },
+    {
+      "actionId": 627,
+      "description": "Slow one foe and lower its accuracy for 30s. Generates high enmity.",
+      "id": "rdm_tank_spell_627",
+      "jobKey": "RDM",
+      "kind": "spell",
+      "name": "Thornbind",
+      "recast": "20s",
+      "soulId": "rdm_tank",
+      "unlockLevel": 15
+    },
+    {
+      "actionId": 707,
+      "description": "Bind a foe for up to 8s. Damage can break the roots.",
+      "id": "rdm_tank_spell_707",
+      "jobKey": "RDM",
+      "kind": "spell",
+      "name": "Grasping Roots",
+      "recast": "30s",
+      "soulId": "rdm_tank",
+      "unlockLevel": 17
+    },
+    {
+      "actionId": 708,
+      "description": "Silence a susceptible caster for up to 12s.",
+      "id": "rdm_tank_spell_708",
+      "jobKey": "RDM",
+      "kind": "spell",
+      "name": "Pall of Silence",
+      "recast": "40s",
+      "soulId": "rdm_tank",
+      "unlockLevel": 19
+    },
+    {
+      "actionId": 630,
+      "description": "Lower attack for 30s and raise a barrier worth 15% of max HP for 45s. Breaking it returns damage and grants two Thorn Charges.",
+      "id": "rdm_tank_spell_630",
+      "jobKey": "RDM",
+      "kind": "spell",
+      "name": "Roseguard",
+      "recast": "30s",
+      "soulId": "rdm_tank",
+      "unlockLevel": 20
+    },
+    {
+      "actionId": 709,
+      "description": "Reduce double, triple and quadruple attack chances for 30s.",
+      "id": "rdm_tank_spell_709",
+      "jobKey": "RDM",
+      "kind": "spell",
+      "name": "Crippling Hex",
+      "recast": "25s",
+      "soulId": "rdm_tank",
+      "unlockLevel": 22
+    },
+    {
+      "actionId": 710,
+      "description": "Steal up to 12 MP from a living foe with MP. Cannot drain undead.",
+      "id": "rdm_tank_spell_710",
+      "jobKey": "RDM",
+      "kind": "spell",
+      "name": "Leeching Briar",
+      "recast": "45s",
+      "soulId": "rdm_tank",
+      "unlockLevel": 24
+    },
+    {
+      "actionId": 635,
+      "description": "Blind one foe for 20s. For 20s, 35% of thorn damage against it builds your Thorn Ward.",
+      "id": "rdm_tank_spell_635",
+      "jobKey": "RDM",
+      "kind": "spell",
+      "name": "Bloodthorn",
+      "recast": "45s",
+      "soulId": "rdm_tank",
+      "unlockLevel": 25
+    },
+    {
+      "actionId": 711,
+      "description": "Generate 25% more enmity against this enemy for 25s.",
+      "id": "rdm_tank_spell_711",
+      "jobKey": "RDM",
+      "kind": "spell",
+      "name": "Dreadmark",
+      "recast": "30s",
+      "soulId": "rdm_tank",
+      "unlockLevel": 27
+    },
+    {
+      "actionId": 712,
+      "description": "Lower accuracy of physical and ranged TP moves for 25s.",
+      "id": "rdm_tank_spell_712",
+      "jobKey": "RDM",
+      "kind": "spell",
+      "name": "Fractured Focus",
+      "recast": "30s",
+      "soulId": "rdm_tank",
+      "unlockLevel": 29
+    },
+    {
+      "actionId": 639,
+      "description": "Slow attacks and movement within 8 yalms of the target for 20s. Generates high enmity.",
+      "id": "rdm_tank_spell_639",
+      "jobKey": "RDM",
+      "kind": "spell",
+      "name": "Briarfield",
+      "recast": "30s",
+      "soulId": "rdm_tank",
+      "unlockLevel": 30
+    },
+    {
+      "actionId": 713,
+      "description": "Extend your lasting hexes on this foe by 12s, up to 60s remaining. Excludes hard control.",
+      "id": "rdm_tank_spell_713",
+      "jobKey": "RDM",
+      "kind": "spell",
+      "name": "Hexweave",
+      "recast": "45s",
+      "soulId": "rdm_tank",
+      "unlockLevel": 32
+    },
+    {
+      "actionId": 714,
+      "description": "Sleep one susceptible foe for up to 15s. Damage wakes it.",
+      "id": "rdm_tank_spell_714",
+      "jobKey": "RDM",
+      "kind": "spell",
+      "name": "Nightshade",
+      "recast": "45s",
+      "soulId": "rdm_tank",
+      "unlockLevel": 34
+    },
+    {
+      "actionId": 649,
+      "description": "Lower magic accuracy and slow casting for 30s. Reduce magic damage from this foe by 20% and counter its spells.",
+      "id": "rdm_tank_spell_649",
+      "jobKey": "RDM",
+      "kind": "spell",
+      "name": "Spellthorn",
+      "recast": "45s",
+      "soulId": "rdm_tank",
+      "unlockLevel": 35
+    },
+    {
+      "actionId": 857,
+      "description": "Dispel one removable beneficial effect from the enemy.",
+      "id": "rdm_tank_spell_857",
+      "jobKey": "RDM",
+      "kind": "spell",
+      "name": "Severance",
+      "recast": "20s",
+      "soulId": "rdm_tank",
+      "unlockLevel": 37
+    },
+    {
+      "actionId": 858,
+      "description": "For 30s, retaliate when the enemy completes a TP move.",
+      "id": "rdm_tank_spell_858",
+      "jobKey": "RDM",
+      "kind": "spell",
+      "name": "Thornlash",
+      "recast": "35s",
+      "soulId": "rdm_tank",
+      "unlockLevel": 39
+    },
+    {
+      "actionId": 676,
+      "description": "Spend all Thorn Charges to bind one foe for 6 to 14s and build a 30s Thorn Ward worth 5% of max HP per charge. Requires ward space.",
+      "id": "rdm_tank_spell_676",
+      "jobKey": "RDM",
+      "kind": "spell",
+      "name": "Crimson Bloom",
+      "recast": "30s",
+      "soulId": "rdm_tank",
+      "unlockLevel": 40
+    },
+    {
+      "actionId": 859,
+      "description": "Reduce TP move damage by 20% for 20s.",
+      "id": "rdm_tank_spell_859",
+      "jobKey": "RDM",
+      "kind": "spell",
+      "name": "Faltering Heart",
+      "recast": "35s",
+      "soulId": "rdm_tank",
+      "unlockLevel": 42
+    },
+    {
+      "actionId": 860,
+      "description": "Suppress HP regeneration for 30s. Existing Regen can resume afterward.",
+      "id": "rdm_tank_spell_860",
+      "jobKey": "RDM",
+      "kind": "spell",
+      "name": "Choking Vines",
+      "recast": "40s",
+      "soulId": "rdm_tank",
+      "unlockLevel": 44
+    },
+    {
+      "actionId": 691,
+      "description": "Lower physical and magic attack for 30s. Both effects count toward Hex-Mitigation.",
+      "id": "rdm_tank_spell_691",
+      "jobKey": "RDM",
+      "kind": "spell",
+      "name": "Withering Seal",
+      "recast": "30s",
+      "soulId": "rdm_tank",
+      "unlockLevel": 45
+    },
+    {
+      "actionId": 861,
+      "description": "Reduce magic attack and slow casting for 30s.",
+      "id": "rdm_tank_spell_861",
+      "jobKey": "RDM",
+      "kind": "spell",
+      "name": "Mindrot",
+      "recast": "35s",
+      "soulId": "rdm_tank",
+      "unlockLevel": 47
+    },
+    {
+      "actionId": 862,
+      "description": "Force a susceptible ordinary foe to focus on you for up to 5s. Its hate list is preserved.",
+      "id": "rdm_tank_spell_862",
+      "jobKey": "RDM",
+      "kind": "spell",
+      "name": "Puppet Strings",
+      "recast": "60s",
+      "soulId": "rdm_tank",
+      "unlockLevel": 49
+    },
+    {
+      "actionId": 750,
+      "description": "Snare and blind one foe for 30s. Counter its hits and retaliate when you parry it for 90s. Replaces your previous Mantle. High enmity.",
+      "id": "rdm_tank_spell_750",
+      "jobKey": "RDM",
+      "kind": "spell",
+      "name": "Briar Mantle II",
+      "recast": "30s",
+      "soulId": "rdm_tank",
+      "unlockLevel": 50
+    },
+    {
+      "actionId": 865,
+      "description": "Copy your Slow, snare, Blind and attack or accuracy penalties to nearby party attackers for up to 15s.",
+      "id": "rdm_tank_spell_865",
+      "jobKey": "RDM",
+      "kind": "spell",
+      "name": "Spreading Blight",
+      "recast": "45s",
+      "soulId": "rdm_tank",
+      "unlockLevel": 52
+    },
+    {
+      "actionId": 866,
+      "description": "Trade up to five of your lasting hexes for a 30s Thorn Ward. Each grants 5% of max HP. Requires ward space.",
+      "id": "rdm_tank_spell_866",
+      "jobKey": "RDM",
+      "kind": "spell",
+      "name": "Hexbreaker",
+      "recast": "45s",
+      "soulId": "rdm_tank",
+      "unlockLevel": 54
+    },
+    {
+      "actionId": 751,
+      "description": "Lower accuracy and challenge the target and nearby party attackers within 10 yalms of you. For 30s take 10% less damage and counter hits.",
+      "id": "rdm_tank_spell_751",
+      "jobKey": "RDM",
+      "kind": "spell",
+      "name": "Veil of Roses",
+      "recast": "60s",
+      "soulId": "rdm_tank",
+      "unlockLevel": 55
+    },
+    {
+      "actionId": 867,
+      "description": "For 30s, retaliate when a foe resists or removes one of your hexes.",
+      "id": "rdm_tank_spell_867",
+      "jobKey": "RDM",
+      "kind": "spell",
+      "name": "Crown of Thorns",
+      "recast": "60s",
+      "soulId": "rdm_tank",
+      "unlockLevel": 57
+    },
+    {
+      "actionId": 752,
+      "description": "Reduce movement speed, accuracy and attack for 25s within 8 yalms of the target.",
+      "id": "rdm_tank_spell_752",
+      "jobKey": "RDM",
+      "kind": "spell",
+      "name": "Thorn Prison",
+      "recast": "45s",
+      "soulId": "rdm_tank",
+      "unlockLevel": 60
+    },
+    {
+      "actionId": 868,
+      "description": "For 40s, your other hexes deal thorn damage and generate extra hate when they expire naturally.",
+      "id": "rdm_tank_spell_868",
+      "jobKey": "RDM",
+      "kind": "spell",
+      "name": "Malignant Bloom",
+      "recast": "60s",
+      "soulId": "rdm_tank",
+      "unlockLevel": 62
+    },
+    {
+      "actionId": 753,
+      "description": "Reduce TP gain for 30s. For 30s, 25% of damage taken from this foe builds your Thorn Ward.",
+      "id": "rdm_tank_spell_753",
+      "jobKey": "RDM",
+      "kind": "spell",
+      "name": "Sanguine Aegis",
+      "recast": "60s",
+      "soulId": "rdm_tank",
+      "unlockLevel": 65
+    },
+    {
+      "actionId": 869,
+      "description": "Suppress physical and magic attack, accuracy and attack speed for 20s.",
+      "id": "rdm_tank_spell_869",
+      "jobKey": "RDM",
+      "kind": "spell",
+      "name": "Eclipse",
+      "recast": "75s",
+      "soulId": "rdm_tank",
+      "unlockLevel": 67
+    },
+    {
+      "actionId": 754,
+      "description": "Lower defense for 30s. Each hit this foe lands on you triggers escalating retaliation, up to five steps.",
+      "id": "rdm_tank_spell_754",
+      "jobKey": "RDM",
+      "kind": "spell",
+      "name": "Blackthorn",
+      "recast": "45s",
+      "soulId": "rdm_tank",
+      "unlockLevel": 70
+    },
+    {
+      "actionId": 870,
+      "description": "Intensify your lasting numerical penalties by 10% per distinct hex, up to five. Each penalty can be intensified once.",
+      "id": "rdm_tank_spell_870",
+      "jobKey": "RDM",
+      "kind": "spell",
+      "name": "Final Withering",
+      "recast": "90s",
+      "soulId": "rdm_tank",
+      "unlockLevel": 72
+    },
+    {
+      "actionId": 755,
+      "description": "Slow attacks, snare and lower accuracy for 30s. Against this foe, take 25% less damage and retaliate with stronger thorns and high enmity. Recast 180s.",
+      "id": "rdm_tank_spell_755",
+      "jobKey": "RDM",
+      "kind": "spell",
+      "name": "Garden of Thorns",
+      "recast": "180s",
+      "soulId": "rdm_tank",
+      "unlockLevel": 75
     }
   ],
   "idLockStatus": "locked",

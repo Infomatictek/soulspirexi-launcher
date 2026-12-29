@@ -8,9 +8,12 @@ local function active()
     local api = vana.soulspire
     local who = api.enabled() and api.identity()
     if not who or not who.known then return false end
-    if who.job == 5 then return who.branch == 1 end
-    if who.job == 3 then return who.branch == 1 or who.branch == 2 end
-    return (who.job == 1 or who.job == 4) and (who.branch == 1 or who.branch == 2 or who.branch == 3)
+    -- Only named techniques on retail carriers need translation. Each
+    -- lookup below is scoped to the current job and branch by VanaCore.
+    if who.job == 2 then return who.branch == 1 or who.branch == 2 end
+    if who.job == 7 then return who.branch == 1 or who.branch == 3 end
+    return (who.job == 1 or who.job == 3 or who.job == 4 or who.job == 5 or who.job == 6)
+        and (who.branch == 1 or who.branch == 2 or who.branch == 3)
 end
 
 -- The native lookup selects the current Soul. Only cache the immutable

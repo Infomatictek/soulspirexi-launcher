@@ -30,6 +30,33 @@ local function split_char(str, sep)
     return out
 end
 
+-- Versioned positional groups leave room for Soul levels, equipment and status effects.
+-- Preserve empty positions, including absent optional fields. Append new fields only.
+local compactHud =
+{
+    channeler = { 'ally_id', 'ally_kind', 'ally_rem', 'enemy_id', 'enemy_kind', 'enemy_rem',
+        'rx_cd', 'attune_cd', 'conv_rem', 'trans_rem', 'siphon_cd', 'siphon_lock', 'echo' },
+    astromancer = { 'rb_rem', 'rb_phase', 'rb_pen', 'rb_tick', 'rb_snap', 'rb_granted', 'rb_total',
+        'rb_ticks', 'resolve_pct', 'we_bonus', 'recovery_cd', 'sat_rem', 'aether_cd' },
+    berserker = { 'da_overflow', 'due_missing', 'due_bonus_bp', 'cleave_ready', 'recoil', 'recoil_actual',
+        'surge_rem', 'avatar_rem', 'frenzy_rem', 'pursuit_rem', 'momentum_rem', 'due_rem' },
+    necromancer = { 'thrall_id', 'thrall_mode', 'thrall_role', 'thrall_hpp', 'thrall_mpp', 'dark_pact',
+        'reanimate_ready', 'reanimate_rem', 'ce_cd', 'reanim_cd', 'cap_cd' },
+}
+
+local function expandFields(key, kv)
+    local fields = compactHud[key]
+    if not fields or type(kv) ~= 'table' or type(kv.h1) ~= 'string' then return kv end
+    local expanded, index = {}, 1
+    for k, value in pairs(kv) do expanded[k] = value end
+    for value in (kv.h1 .. ','):gmatch('([^,]*),') do
+        if not fields[index] then break end
+        if value ~= '' then expanded[fields[index]] = value end
+        index = index + 1
+    end
+    return expanded
+end
+
 local function parse_kv(raw)
     local kv = {}
     if type(raw) ~= 'string' or raw == '' then
@@ -230,7 +257,7 @@ function M:_apply_hud_payload(soul_key, job_id, unlocked, kv, now)
         end
     end
     if type(kv) == 'table' then
-        st.kv = kv
+        st.kv = expandFields(st.soul_key, kv)
     end
     if self.character_mod and self.character_mod.observe_progression then
         self.character_mod:observe_progression(job_id, type(kv) == 'table' and kv.sp1 or nil)
@@ -307,7 +334,7 @@ function M:refresh(now)
             end
             if type(snap.kv) == 'table' and next(snap.kv) ~= nil then
                 if snap_ms ~= st.updated or next(st.kv) == nil then
-                    st.kv = snap.kv
+                    st.kv = expandFields(st.soul_key, snap.kv)
                     self.pending_progression_key = snap.kv.sp1 and snap.soul_key or nil
                     self.sync_at = ts
                     if self.buffstrip_mod and self.buffstrip_mod.applyKv then

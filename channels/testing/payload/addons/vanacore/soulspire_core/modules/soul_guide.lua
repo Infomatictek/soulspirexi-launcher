@@ -6,7 +6,8 @@ Guide.__index = Guide
 function Guide.open(selected, job, service)
     local index, first = nil, nil
     for i, row in ipairs(roster) do
-        if row.key == selected then index = i end
+        if row.key == selected or row.id == selected or
+           (selected == 'aegistemplar' and row.key == 'defender') then index = i end
         if row.job == job and not first then first = i end
     end
     return setmetatable({ service = service, index = index or first or 1, page = 1, pages = 1 }, Guide)
@@ -35,11 +36,12 @@ function Guide:paragraphs()
     local entry = roster[self.index]
     if not self.reference then return entry.lines end
 
-    local lines = {}
+    local lines, hasSpells = {}, false
     if self.service and self.service.get_abilities_for_soul then
         local ok, actions = pcall(self.service.get_abilities_for_soul, self.service, entry.id)
         if ok and type(actions) == 'table' then
             for _, action in ipairs(actions) do
+                if action.kind == 'spell' then hasSpells = true end
                 local level = tonumber(action.unlockLevel)
                 local title = (level and ('Lv. ' .. level .. ' ') or '') .. action.name
                 local recast = action.recast or ''
@@ -56,7 +58,8 @@ function Guide:paragraphs()
     local fallback = #lines == 0
     for _, line in ipairs(entry.lines) do
         if line:sub(1, 1) == '#' then
-            include = line == '#Thorn Magic by level' or (fallback and line:lower():find('^#key mechanics'))
+            include = (not hasSpells and line == '#Thorn Magic by level')
+                or (fallback and line:lower():find('^#key mechanics'))
         end
         if include then lines[#lines + 1] = line end
     end

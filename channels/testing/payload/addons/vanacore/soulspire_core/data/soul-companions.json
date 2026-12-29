@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "registryVersion": "2026.11.22-66-souls-approved",
-  "companionHash": "e2b54d9a5b56ebb9",
+  "companionHash": "58fe9979bda7a5f3",
   "trustSpellBaseId": 896,
   "trustSpellLastSoulId": 961,
   "trustSpellMaxId": 1023,
@@ -74,7 +74,7 @@
       "iconAsset": "assets/crystals/sensei.png",
       "iconId": 22,
       "iconIdV2": 1000,
-      "description": "Sensei (MNK Tank) - Agile staff master (Lv10+): evades and parries incoming blows with a Staff, ripostes missed or..."
+      "description": "Sensei (MNK Tank) - Guard with a staff and draw enemies away from your allies."
     },
     {
       "spellId": 900,
@@ -91,7 +91,7 @@
       "iconAsset": "assets/crystals/chiweaver.png",
       "iconId": 22,
       "iconIdV2": 1038,
-      "description": "Stillwater (MNK Healer) - Bare-handed Chi channeler (Lv10+): cannot equip weapons in Main or Sub slots, firing dual..."
+      "description": "Stillwater (MNK Healer) - Fight barehanded at range and heal allies around you."
     },
     {
       "spellId": 901,
@@ -142,7 +142,7 @@
       "iconAsset": "assets/crystals/zealot.png",
       "iconId": 22,
       "iconIdV2": 1010,
-      "description": "Penitent (WHM Damage) - Fight in melee to refill MP with Staff Communion. Spend it on powerful light magic against a..."
+      "description": "Penitent (WHM Damage) - Fire divine staff shots up to 13 yalms away and spend MP on single-target Light spells."
     },
     {
       "spellId": 904,
@@ -176,7 +176,7 @@
       "iconAsset": "assets/crystals/astromancer.png",
       "iconId": 22,
       "iconIdV2": 1010,
-      "description": "Goetist (BLM Damage) - Read an enemy with elemental probes and commit to one decisive, single-target Ancient Magic cast."
+      "description": "Goetist (BLM Damage) - Build a chain in one element, then finish it. Magic Bursts advance the chain faster."
     },
     {
       "spellId": 906,
@@ -193,7 +193,7 @@
       "iconAsset": "assets/crystals/channeler.png",
       "iconId": 22,
       "iconIdV2": 1014,
-      "description": "Channeler (BLM Support) - Give one ally a faster, cheaper cast by committing your own casting window."
+      "description": "Channeler (BLM Support) - Sustain a party buff with Arcane Torrent. React to events affecting your allies and enemies."
     },
     {
       "spellId": 907,
@@ -210,7 +210,7 @@
       "iconAsset": "assets/crystals/necromancer.png",
       "iconId": 22,
       "iconIdV2": 1000,
-      "description": "Necromancer (BLM Tank) - Scythe-wielding Black Mage who commands undead tank and ranged dark caster summons, drains..."
+      "description": "Necromancer (BLM Tank) - Raise one of eight undead. Your active companion changes the spells available in Magic."
     },
     {
       "spellId": 908,
@@ -227,7 +227,7 @@
       "iconAsset": "assets/crystals/crimsonduelist.png",
       "iconId": 22,
       "iconIdV2": 1000,
-      "description": "Thornveil (RDM Tank) - Frontline duelist tank (Lv10+): requires a 1H Sword with an empty off-hand to unlock Fencer..."
+      "description": "Thornveil (RDM Tank) - Only custom enemy hexes. No cures or Regen. Sword and empty off hand grant 1 MP every 3s..."
     },
     {
       "spellId": 909,
@@ -958,7 +958,7 @@
       "iconAsset": "assets/crystals/bladewheel.png",
       "iconId": 22,
       "iconIdV2": 1010,
-      "description": "Bladewheel (DNC Damage) - Ranged chakram spec: auto-attacks with your chakram when out of melee range (or at all..."
+      "description": "Bladewheel (DNC Damage) - Throw a Main chakram automatically at any distance up to 20 yalms. Add a second chakram in..."
     },
     {
       "spellId": 952,
