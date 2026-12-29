@@ -13,6 +13,8 @@ local function active()
     if who.job == 2 then return who.branch == 1 or who.branch == 2 end
     if who.job == 7 then return who.branch == 1 or who.branch == 2 or who.branch == 3 end
     if who.job == 8 then return who.branch == 2 end
+    if who.job == 9 or who.job == 11 then return who.branch == 2 end
+    if who.job == 18 then return who.branch == 1 end
     return (who.job == 1 or who.job == 3 or who.job == 4 or who.job == 5 or who.job == 6)
         and (who.branch == 1 or who.branch == 2 or who.branch == 3)
 end

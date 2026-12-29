@@ -1,8 +1,8 @@
 -- Pass the matching VanaCore source or extracted runtime root as argument 1.
 local core=arg[2] or 'channels/testing/payload/addons/vanacore/soulspire_core/'
 package.path=assert(arg[1])..'/addons/vanacore/libs/?.lua;'..package.path
-if arg[4]=='pet-tanks' then
-    local launcher=assert(arg[3]:match('^(.*)channels/testing/payload/'))
+do
+    local launcher=assert((arg[3] or core):match('^(.*)channels/testing/payload/'))
     package.path=launcher..'addons/vanacore/soulspire_core/?.lua;'..package.path
     local service=dofile(core..'core/data_service.lua')
     local skills=service.resolve_eligible_weapon_skills('RNG','huntsman')
@@ -29,6 +29,10 @@ if arg[4]=='pet-tanks' then
     local defense=layout.build('huntsman',{pet_id=0,quarry=8,ward=1,instinct=1}).pips
     assert(defense.label=='GUARD READY' and defense.right=='INSTINCT')
     local levels={[568]=10,[569]=40,[764]=10,[765]=30,[777]=10,[784]=20,[785]=25,[790]=50,[799]=15}
+    for id,names in pairs({[3]={'Polar Roar','Brain Freeze','Glacial Tomb'},[4]={'Searing Serration','Tyrannical Blow','Pyroclastic Surge'}}) do
+        local live=tips.element('huntsman','pips',{kv={pet_id=id}})[4].text
+        for _,name in ipairs(names) do assert(live:find(name,1,true),name) end
+    end
     local visible=0
     for row in io.lines(core..'data/visibility.tsv') do
         local id,level=row:match('^huntsman\tability\t(%d+)\t(%d+)\tunlock\r?$')
@@ -120,7 +124,7 @@ for line in io.lines(core..'data/soul_actions.tsv') do
         n=n+1
     end
 end
-assert(n==(arg[4]=='pet-tanks' and 278 or 238), n)
+assert(n==278, n)
 do
     local spells=require('windower.res.spells')
     local function checkSpells(key, expected)

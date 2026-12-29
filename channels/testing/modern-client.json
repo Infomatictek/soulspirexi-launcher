@@ -16,7 +16,7 @@
     "packageSize": 96577816,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Martyr and Dreadnought each gain eight automatic weapon skills. Equip a club and shield for three Martyr prayers or a scythe for twelve Dreadnought tank spells. Close the game and run Sync / Repair on Testing."
+    "notes": "Alpha Warden, Fangbound and Ironlink gain level-based weapon skills. Fangbound tanks with an axe and offhand dagger. Use Hunter's Mark to track one foe and Hunter's Whistle to direct your companion. Close the game and run Sync / Repair on Testing."
   },
   "compat": {
     "profile": "compat",
@@ -29,7 +29,7 @@
     "packageSize": 96577816,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Martyr and Dreadnought each gain eight automatic weapon skills. Equip a club and shield for three Martyr prayers or a scythe for twelve Dreadnought tank spells. Close the game and run Sync / Repair on Testing."
+    "notes": "Alpha Warden, Fangbound and Ironlink gain level-based weapon skills. Fangbound tanks with an axe and offhand dagger. Use Hunter's Mark to track one foe and Hunter's Whistle to direct your companion. Close the game and run Sync / Repair on Testing."
   },
   "native": {
     "profile": "native",
@@ -42,8 +42,8 @@
     "packageSize": 96577816,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Martyr and Dreadnought each gain eight automatic weapon skills. Equip a club and shield for three Martyr prayers or a scythe for twelve Dreadnought tank spells. Close the game and run Sync / Repair on Testing.",
+    "notes": "Alpha Warden, Fangbound and Ironlink gain level-based weapon skills. Fangbound tanks with an axe and offhand dagger. Use Hunter's Mark to track one foe and Hunter's Whistle to direct your companion. Close the game and run Sync / Repair on Testing.",
     "independentFlintlockModels": true
   },
-  "manifestVersion": "2.2.3-testing.110"
+  "manifestVersion": "2.2.3-testing.111"
 }

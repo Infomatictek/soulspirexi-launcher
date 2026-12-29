@@ -746,6 +746,8 @@ E.huntsman = {
         live  = function(c)
             local pid = fangboundPet(c)
             if pid == 0 then return "No beast summoned. Last Trail gives you your fallen beast's enmity." end
+            if pid == 3 then return 'Cehuetzi at 75. Polar Roar draws hate, Brain Freeze lowers accuracy and Glacial Tomb slows. Last Trail passes hate to you on death.' end
+            if pid == 4 then return 'Gabbrath at 75. Searing Serration lowers defense, Tyrannical Blow hits hard and Pyroclastic Surge lowers evasion. Last Trail passes hate to you on death.' end
             local role = (pid == 1 or pid == 3) and 'Tusker holds hate. Stay in melee.' or 'Saurian boosts nearby allies. Use bow or crossbow.'
             return role .. ' Last Trail passes its hate to you if it falls.'
         end,

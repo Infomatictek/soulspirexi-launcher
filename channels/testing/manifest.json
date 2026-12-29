@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.110",
+  "manifestVersion": "2.2.3-testing.111",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
-    "version": "main-de11c618aaf0",
+    "version": "main-3923df3a4f8f",
     "branch": "main",
-    "commit": "de11c618aaf07c1b6948e906b34b6f71da0cfb03",
+    "commit": "3923df3a4f8f665d11a5dc7c13c7285bf21db90b",
     "dockerImage": "soulspirexi/server:main",
     "crystalJobsHooks": 27,
-    "notes": "Martyr and Dreadnought each gain eight automatic weapon skills. Equip a club and shield for three Martyr prayers or a scythe for twelve Dreadnought tank spells. Close the game and run Sync / Repair on Testing."
+    "notes": "Alpha Warden, Fangbound and Ironlink gain level-based weapon skills. Fangbound tanks with an axe and offhand dagger. Use Hunter's Mark to track one foe and Hunter's Whistle to direct your companion. Close the game and run Sync / Repair on Testing."
   },
   "serverName": "SoulspireXI",
   "tagline": "Faerie Companions (Eos & Titania) • Job Specs • 4-Tier Weaponskill Talent Trees",
@@ -81,7 +81,7 @@
       "category": "dat",
       "sourcePath": "channels/testing/payload/dat-overlay/ROM/181/74.DAT",
       "targetPath": "ROM/181/74.DAT",
-      "sha256": "a5041b65cbb11bc118da013faed30ebe001951b042eca48b2e6e001fa2451cfb",
+      "sha256": "2be96143579768a6043b3981b84127763aa2b0cdffa7ad9d58f557d7ae7368f9",
       "size": 1507392
     },
     {
@@ -9636,8 +9636,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/abilities.json",
       "targetPath": "vanacore/soulspire_core/cache/abilities.json",
-      "sha256": "901d0d1d740a6cecd66a211289a395a9411575e37357506938304939f3ccce3a",
-      "size": 382423
+      "sha256": "6d62f719840427d21269236c27fc0904bdd07dc9800e22f2f0a3a5750091e2af",
+      "size": 397566
     },
     {
       "category": "addon",
@@ -9650,15 +9650,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/manifest.json",
       "targetPath": "vanacore/soulspire_core/cache/manifest.json",
-      "sha256": "d6cb9d3fb110d6f57131ae6bbebc52983252f9ec7b0facde793bee77f1e77967",
+      "sha256": "68a8f6db093c6d259627802fa303509ed391de87da3f1b5839fbc02e18413746",
       "size": 1978
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/souls.json",
       "targetPath": "vanacore/soulspire_core/cache/souls.json",
-      "sha256": "8b3c556bb6e17875727bdb7e50695d419066b5de5a7a3e2a57f778be656c7c63",
-      "size": 134716
+      "sha256": "59fda4e3d65eccfbbb7a063f6dff87778035e9ebff738ad5da4eacdb4691c07c",
+      "size": 134796
     },
     {
       "category": "addon",
@@ -9706,8 +9706,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/data_service.lua",
       "targetPath": "vanacore/soulspire_core/core/data_service.lua",
-      "sha256": "73cd6caed04891b4be872272d82ad6e63b76315e21c4250c97eb6cb04d3c2193",
-      "size": 56496
+      "sha256": "730615e2b04b0e67577ac506253996e3f72bd91d1ca149c86fd0ad95b71fa8a7",
+      "size": 56499
     },
     {
       "category": "addon",
@@ -9867,8 +9867,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-companions.json",
       "targetPath": "vanacore/soulspire_core/data/soul-companions.json",
-      "sha256": "4cac36df20b0cc5fe2f07a77f0ab0aad36889748b26344aa44001df128597798",
-      "size": 37098
+      "sha256": "cb16ebcf7e07c984bf15322d4b6e1d9b9c5c0b245bba065a6b92e2794113474b",
+      "size": 37094
     },
     {
       "category": "addon",
@@ -9895,15 +9895,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_actions.tsv",
       "targetPath": "vanacore/soulspire_core/data/soul_actions.tsv",
-      "sha256": "c948de39cf764a781520ac4410cc15905f8c2e628c139e316c9fed7e257453f8",
-      "size": 85843
+      "sha256": "f27c1af77d9502137653b5a5334e4ca28ccea85f358fb7b7dafada15fbe257ed",
+      "size": 90415
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/visibility.tsv",
       "targetPath": "vanacore/soulspire_core/data/visibility.tsv",
-      "sha256": "703fdfd3a051687de4093294c5611b48a4a59990c169d4ec904bf17fcaa172e1",
-      "size": 27255
+      "sha256": "10c2fc97c366494ae44027b1327044a3558a30e1c9141fe57cc3e38674fcb25e",
+      "size": 28926
     },
     {
       "category": "addon",
@@ -10000,8 +10000,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/soulhud_layout.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_layout.lua",
-      "sha256": "726829c07ff85eb30f6be3ce71f261fa770f06cee101e3e52dbddb5e4e9e3a9c",
-      "size": 83613
+      "sha256": "99631873d76feee3c53f02a0f3c3bc8f545bf8e5a2ba0954afc166e1506bb1cb",
+      "size": 84123
     },
     {
       "category": "addon",
@@ -10042,8 +10042,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/soulhud_tips.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_tips.lua",
-      "sha256": "1de599b458a7e05093dfdd8a9e89a72ce6dddd07ce185f18520e136e3bfb14f8",
-      "size": 110979
+      "sha256": "e13ad150459aa1dc15d1e81fa60b0c5604f3ba8b80fc92662ea99173b8421e75",
+      "size": 111988
     },
     {
       "category": "addon",
@@ -11120,8 +11120,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/weapon_names.lua",
       "targetPath": "vanacore/soulspire_core/core/weapon_names.lua",
-      "sha256": "8b5eaf001881104209b75c4ae65f1df5ce52b34ce97f8b1f3115ba2180997919",
-      "size": 3902
+      "sha256": "987fecb5fb54bad12b12f4588c80978e6de84307ee129d6148b0e7b2600905a4",
+      "size": 4024
     },
     {
       "category": "addon",
@@ -11134,8 +11134,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_guides.lua",
       "targetPath": "vanacore/soulspire_core/data/soul_guides.lua",
-      "sha256": "a6c8302af914efbc87d60001adfc144c44662bb78e877c7f7c950b6f86a0a471",
-      "size": 406047
+      "sha256": "40372bd585d26e9c26d8264d307854b4c265bb26ae08f484f465a3571bd4f7e1",
+      "size": 410555
     },
     {
       "category": "addon",
@@ -13539,8 +13539,8 @@
     "packageCount": 6
   },
   "candidateId": "default-27hook",
-  "version": "2.2.3-testing.110",
-  "notes": "Martyr and Dreadnought each gain eight automatic weapon skills. Equip a club and shield for three Martyr prayers or a scythe for twelve Dreadnought tank spells. Close the game and run Sync / Repair on Testing.",
+  "version": "2.2.3-testing.111",
+  "notes": "Alpha Warden, Fangbound and Ironlink gain level-based weapon skills. Fangbound tanks with an axe and offhand dagger. Use Hunter's Mark to track one foe and Hunter's Whistle to direct your companion. Close the game and run Sync / Repair on Testing.",
   "modernClient": {
     "engine": "vanacore",
     "version": "0.9.57-soulspire",
@@ -13559,7 +13559,7 @@
       "packageSize": 96577816,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Martyr and Dreadnought each gain eight automatic weapon skills. Equip a club and shield for three Martyr prayers or a scythe for twelve Dreadnought tank spells. Close the game and run Sync / Repair on Testing."
+      "notes": "Alpha Warden, Fangbound and Ironlink gain level-based weapon skills. Fangbound tanks with an axe and offhand dagger. Use Hunter's Mark to track one foe and Hunter's Whistle to direct your companion. Close the game and run Sync / Repair on Testing."
     },
     "compat": {
       "profile": "compat",
@@ -13572,7 +13572,7 @@
       "packageSize": 96577816,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Martyr and Dreadnought each gain eight automatic weapon skills. Equip a club and shield for three Martyr prayers or a scythe for twelve Dreadnought tank spells. Close the game and run Sync / Repair on Testing."
+      "notes": "Alpha Warden, Fangbound and Ironlink gain level-based weapon skills. Fangbound tanks with an axe and offhand dagger. Use Hunter's Mark to track one foe and Hunter's Whistle to direct your companion. Close the game and run Sync / Repair on Testing."
     },
     "native": {
       "profile": "native",
@@ -13585,10 +13585,10 @@
       "packageSize": 96577816,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Martyr and Dreadnought each gain eight automatic weapon skills. Equip a club and shield for three Martyr prayers or a scythe for twelve Dreadnought tank spells. Close the game and run Sync / Repair on Testing.",
+      "notes": "Alpha Warden, Fangbound and Ironlink gain level-based weapon skills. Fangbound tanks with an axe and offhand dagger. Use Hunter's Mark to track one foe and Hunter's Whistle to direct your companion. Close the game and run Sync / Repair on Testing.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.110"
+    "manifestVersion": "2.2.3-testing.111"
   },
   "retailCompatibility": [
     {
