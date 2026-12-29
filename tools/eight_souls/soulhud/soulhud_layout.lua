@@ -1033,9 +1033,14 @@ BESPOKE.dreadnought = function(kv)
     local bRem   = num(kv, 'bastion_rem')
     local cRem   = num(kv, 'carapace_rem')
     local spikes = num(kv, 'spikes_hp')
-    local right  = reap > 0 and ('REAP ' .. math.ceil(reap) .. 's') or ('TITHE %d/3'):format(tithe)
+    local spite  = num(kv, 'spite_rem')
+    local right  = spite > 0 and ('SPITE %ds'):format(spite)
+        or reap > 0 and ('REAP ' .. math.ceil(reap) .. 's') or ('TITHE %d/3'):format(tithe)
     local bar
-    if spikes > 0 then
+    local veil = num(kv, 'veil_hp')
+    if veil > 0 then
+        bar = { key = 'veil', label = ('Ashen Veil %ds'):format(num(kv, 'veil_rem')), cur = veil, fmt = 'num', idle = 'Idle' }
+    elseif spikes > 0 then
         bar = { key = 'spikes', label = 'Dread Spikes', cur = spikes, fmt = 'num', idle = 'Idle' }
     elseif bRem > 0 or cRem > 0 then
         bar = timerBar('ward', bRem >= cRem and 'Dread Bastion' or 'Blood Carapace', math.max(bRem, cRem), 'Idle', 15)

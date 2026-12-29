@@ -85,12 +85,18 @@ def main():
     after = 'if who.job == 7 then return who.branch == 1 or who.branch == 2 or who.branch == 3 end'
     if before not in source and after not in source:
         raise SystemExit('Review the Paladin macro gate in the paired client')
-    translated = source.replace(before, after).encode('utf8')
+    gate = 'if who.job == 8 then return who.branch == 2 end'
+    source = source.replace(before, after)
+    if gate not in source:
+        if 'who.job == 8' in source:
+            raise SystemExit('Review the Dark Knight macro gate in the paired client')
+        source = source.replace(after, after + '\n    ' + gate)
+    translated = source.encode('utf8')
     if not args.check:
         (out / names).parent.mkdir(parents=True, exist_ok=True)
         (out / names).write_bytes(translated)
     if (out / names).read_bytes() != translated:
-        raise SystemExit('Stale Martyr weapon name mapping')
+        raise SystemExit('Stale tank weapon name mapping')
     hashes = {}
     for file in hud:
         path = out / CORE / 'soulhud' / file.name

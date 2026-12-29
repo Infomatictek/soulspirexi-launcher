@@ -138,7 +138,7 @@ local SOULS = {
     crimsonduelist = { w = '1H Sword, empty off-hand', p = 'Pull with Briar Mantle. Use Malice to punish attacks on allies. Gain 1 MP every 3s engaged and 4% max MP per parry (minimum 2).' },
     aegistemplar   = { w = 'Club + Shield', p = 'Silver Aegis guardian. Intercepts damage for nearby allies and builds Zeal from blocks to power holy auras.' },
     defender       = { w = 'Club + Shield', p = 'Silver Aegis guardian. Intercepts damage for nearby allies and builds Zeal from blocks to power holy auras.' },
-    dreadnought    = { w = 'Scythe', p = 'Abyssal blood-knight. Drains turn into an HP pool and Blood Tithe, which become Dread Spikes shields; Scythe weaponskills heal you back.' },
+    dreadnought    = { w = 'Scythe', p = 'Sanguine Draw raises Blood-Pool. Absorb physical hits with Dread Spikes and magic with Ashen Veil.' },
     adventurer     = { w = 'Dual Dagger / Sword', p = 'Wandering troubadour. Dual-wield melee that builds Cadence, follows weaponskills with Sonic strikes and hastes the party with Encore.' },
     musician       = { w = 'Instrument + songs', p = 'Lyrical mage. Turns Threnodies, Requiems and Elegies into fast elemental nukes that can Magic Burst.' },
     minstrel       = { w = 'Instrument + songs', p = 'Song tank. Lullaby, Elegy and Requiem draw heavy threat while Minne, Paeon and Scherzo keep you alive.' },
@@ -554,8 +554,8 @@ E.defender = E.aegistemplar
 
 E.dreadnought = {
     pips = {
-        core  = 'Build: Absorb spells and Abyssal Cleave add Blood Tithe (up to 3). Spend: Dread Spikes consumes Tithe to grow its HP shield from 25% up to 40% of your Max HP.',
-        scale = 'Drain II overcaps your Max HP by +25%, and Vampiric Scythe weaponskills cash in Blood Reap for heavy self-healing.',
+        core  = 'Grave Call, Crimson Harvest and Abyssal Cleave build Blood Tithe. Spend it on Dread Spikes or protect your party with Black Citadel.',
+        scale = 'Scythe attacks spend Blood Reap for extra healing. Blood Covenant trades HP for a barrier and keeps Blood Reap ready.',
         live  = function(c)
             local t = math.floor(num(c.kv, 'tithe'))
             local reap = num(c.kv, 'reap_rem')
@@ -565,14 +565,22 @@ E.dreadnought = {
         end,
         nxt   = function(c)
             local t = math.floor(num(c.kv, 'tithe'))
-            if t >= 3 then return 'Blood Tithe is full (40% Max HP Dread Spikes). Cast Dread Spikes now.' end
-            return ('Cast an Absorb spell or Abyssal Cleave (%d more) to max out Blood Tithe.'):format(3 - t)
+            if t >= 3 then return 'Cast Dread Spikes for a full barrier or land Red Reckoning at level 75 for a barrier and Blood-Pool.' end
+            return ('Gain %d more Blood Tithe. Crimson Harvest adds two at 2000 TP.'):format(3 - t)
         end,
     },
     bar = {
-        core  = 'Tracks your remaining Dread Spikes blood-shield HP, Dread Bastion / Blood Carapace ward timer, or Blood Reap window.',
+        core  = 'Tracks magic protection from Ashen Veil, physical protection from Dread Spikes and other defensive timers.',
         scale = 'Shields and drains scale off your Max HP and VIT, and each physical hit absorbed by Dread Spikes adds volatile threat.',
         live  = function(c)
+            local veil = num(c.kv, 'veil_hp')
+            if veil > 0 then
+                return ('Ashen Veil absorbs %d magic damage for %s. Dread Spikes has %d HP.'):format(veil, secs(num(c.kv, 'veil_rem')), num(c.kv, 'spikes_hp'))
+            end
+            local spite = num(c.kv, 'spite_rem')
+            if spite > 0 then
+                return ('Spiteful Reaping ready for %s. Stored %d damage.'):format(secs(spite), num(c.kv, 'spite_hp'))
+            end
             local sp = math.floor(num(c.kv, 'spikes_hp'))
             if sp > 0 then return ('Dread Spikes has %d HP of physical absorption remaining.'):format(sp) end
             local b = math.max(num(c.kv, 'bastion_rem'), num(c.kv, 'carapace_rem'))
@@ -582,7 +590,8 @@ E.dreadnought = {
             return 'No active Dread Spikes shield.'
         end,
         nxt   = function(c)
-            if num(c.kv, 'spikes_hp') <= 0 then return 'Keep Dread Spikes and Drain II (+25% Max HP overcap) up at all times.' end
+            if num(c.kv, 'spite_rem') > 0 then return 'Land Spiteful Reaping before the counter expires.' end
+            if num(c.kv, 'spikes_hp') <= 0 then return 'Raise Dread Spikes, or use Blood Covenant if healthy.' end
             return 'Use Scythe weaponskills while Blood Reap is active to refill your HP.'
         end,
     },
