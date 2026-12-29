@@ -767,6 +767,41 @@ astromancer	spell	218	World Ender	Follow Starfall. Requires 30% max MP. Spend al
 astromancer	spell	219	Starfall	Follow an elemental finisher on the same enemy. 10% max MP.
 astromancer	ability	587	Aether Draw	Restores 10% maximum MP. Self only. Recast 90s.
 astromancer	ability	818	Abandon Chain	Drop a pending continuation so you can start a new elemental chain.
+defender	ability	951	Aegis Consecration	For 10s, block more, heal on blocks and intercept 40% of nearby party damage. Club and shield required. Recast 25s.
+defender	ability	952	Judgment Gavel	Strike and weaken an enemy within 4 yalms. Take hate and gain 3 Zeal. Club and shield required. Recast 20s.
+defender	weaponskill	160	Dawn Toll	Ring the bell for Light damage and 1 Zeal, or 2 at 2000 TP. Liquefaction.
+defender	weaponskill	161	Mercy's Reach	Strike with Light and heal the most injured nearby ally. More TP increases healing. Transfixion.
+defender	weaponskill	162	Chain of Vows	Two blows draw extra enmity and lower Attack for 15s. Reverberation.
+defender	weaponskill	163	Second Heart	Restore your HP and MP. Double the personal heal at 35% HP or lower. More TP increases recovery.
+defender	weaponskill	164	Choir of Wards	Restore party MP and clear one ailment per ally within 10 yalms. Removes Silence, Paralysis or Poison, in that order.
+defender	weaponskill	165	Vesper Seal	Deal Light damage and lower Magic Attack for 15s. Guard the party for 6s during Aegis Consecration. Distortion.
+defender	weaponskill	166	Debt Repaid	Strike twice. Intercepting damage lets you add a third blow once within 10s. Fragmentation.
+defender	weaponskill	167	The Last Amen	Three blows guard the party for 6s. At 5 Zeal, release a stronger Holy Nova and guard allies for 12s. Impaction.
+defender	spell	94	Vow of Shelter	Choose a nearby ally. For 15s, your next intercept for them prevents twice as much damage and grants 2 Zeal.
+defender	spell	286	Beacon of Dawn	Take hate from an enemy at range. Heal the nearby party member it was attacking and gain 1 Zeal.
+defender	spell	493	Sanctuary Bell	Spend 5 Zeal to heal the party within 10 yalms and grant Holy Retribution for 12s. No enemy needed.
+dreadnought	ability	961	Abyssal Cleave	Take hate, weaken defenses and gain 1 Blood Tithe. Requires a scythe. Range 8 yalms. Recast 25s.
+dreadnought	ability	962	Dread Bastion	Reduce damage, resist knockback and strengthen Scythe healing for 12s. Recast 60s.
+dreadnought	weaponskill	96	Crimson Harvest	Drain HP and build 1 Blood Tithe, or 2 at 2000 TP or more. Scission.
+dreadnought	weaponskill	97	Gravehook	Hook the enemy with your scythe and take hate from an ally. Reverberation.
+dreadnought	weaponskill	98	Bone Grinder	Strike twice. Cripple the enemy and lower Defense for 15s. Induration.
+dreadnought	weaponskill	99	Blood Covenant	Spend HP on hit to raise or repair Dread Spikes. Costs nothing at low HP or full barrier. Compression.
+dreadnought	weaponskill	100	Hollow Feast	Sweep enemies fighting your party within 4 yalms of the target. Drain HP from up to five foes. Detonation.
+dreadnought	weaponskill	101	Spiteful Reaping	Turn damage absorbed by Dread Spikes into a stronger strike. Land it within 10s of absorption. Fragmentation.
+dreadnought	weaponskill	102	Deathless	Cut four times and heal yourself. The more HP you are missing, the more you recover. Distortion.
+dreadnought	weaponskill	103	Red Reckoning	Strike twice. Spend 3 Blood Tithe on hit for extra damage, a fresh Blood-Pool and empowered Dread Spikes. Gravitation.
+dreadnought	spell	43	Blood Bond	Spend your HP to give another party member Stoneskin for 15s. Requires healthy HP. Cannot replace Stoneskin.
+dreadnought	spell	54	Black Citadel	Spend Blood Tithe to guard allies within 10 yalms for 12s. More stacks strengthen the ward. Requires 1 stack.
+dreadnought	spell	246	Sanguine Draw	Drain HP from a living enemy. Excess healing becomes a temporary Blood-Pool for 30s.
+dreadnought	spell	247	Hollow Levy	Draw hate and recover MP. Each Blood Tithe increases the return without spending stacks.
+dreadnought	spell	249	Ashen Veil	Raise a magic-only barrier for 8s. Blood Tithe strengthens it without spending stacks.
+dreadnought	spell	252	Heartstop	Try to stun an enemy. Prepare Blood Reap for extra healing on your next draining Scythe strike within 12s.
+dreadnought	spell	254	Grave Call	Call one enemy off an ally at range and build 1 Blood Tithe.
+dreadnought	spell	258	Coffin Chains	Draw hate and try to bind a stray enemy. Gain 1 Blood Tithe even if it resists.
+dreadnought	spell	266	Sunder Might	Weaken physical attacks for 20s and gain 1 Blood Tithe. Reinforce an active Dread Spikes barrier.
+dreadnought	spell	270	Witchbane	Lower Magic Attack for 20s and gain 1 Blood Tithe. Raise Ashen Veil against the next spell.
+dreadnought	spell	275	War Tax	Steal up to 300 enemy TP to delay a special attack. Gain 1 Blood Tithe if any TP is taken.
+dreadnought	spell	277	Dread Spikes	Trade HP for a physical barrier. Spend all Blood Tithe to strengthen it. Absorbing damage builds hate.
 bladewheel	weaponskill	241	Pirouette Toss	Invest in a tier 1 talent to unlock. Gain one Finishing Move, or two at 3000 TP.
 bladewheel	weaponskill	242	Whirling Waltz	Invest in a tier 1 talent to unlock. Deal Light damage and heal nearby allies.
 bladewheel	weaponskill	243	Ricochet Tango	Invest in a tier 1 talent to unlock. Throw a three-hit attack.

@@ -1,6 +1,6 @@
 {
-  "contentHash": "28cf1b595d2b",
-  "contentVersion": "2026.11.22-66-souls-approved+6b17bae4.28cf1b595d2b",
+  "contentHash": "d1aa133027d9",
+  "contentVersion": "2026.11.22-66-souls-approved+6b17bae4.d1aa133027d9",
   "entitiesVersion": "2026.11.22-phase4-complete",
   "entries": [
     {
@@ -2772,26 +2772,6 @@
       "unlockLevel": 10
     },
     {
-      "description": "Strikes a target within 8y (25s recast) for heavy threat, a 2s Stun, a Breach defense/magic-defense debuff, MP recovery, and 1 Blood Tithe stack.",
-      "id": "drk_tank_ability_abyssal-cleave",
-      "jobKey": "DRK",
-      "kind": "ability",
-      "name": "Abyssal Cleave",
-      "recast": "25s",
-      "soulId": "drk_tank",
-      "unlockLevel": 10
-    },
-    {
-      "description": "Activates a 12s abyssal fortress stance (60s recast) granting strong damage reduction, Knockback immunity, heightened enmity, periodic AoE threat pulses every 2s, and greatly amplified Vampiric Scythe weapon-skill healing.",
-      "id": "drk_tank_ability_dread-bastion",
-      "jobKey": "DRK",
-      "kind": "ability",
-      "name": "Dread Bastion",
-      "recast": "60s",
-      "soulId": "drk_tank",
-      "unlockLevel": 10
-    },
-    {
       "actionId": 857,
       "description": "Collapse your pending fault without a refund. 10s recast.",
       "id": "geo_dps_ability_857",
@@ -2915,26 +2895,6 @@
       "name": "Yonin",
       "recast": "180s*",
       "soulId": "nin_tank",
-      "unlockLevel": 10
-    },
-    {
-      "description": "Consecrates a 10y aura for 10s (25s recast), raising Block Rate, expanding Divine Intercept coverage, pulsing area enmity, and healing you from blocked hits.",
-      "id": "pld_tank_ability_aegis-consecration",
-      "jobKey": "PLD",
-      "kind": "ability",
-      "name": "Aegis Consecration",
-      "recast": "25s",
-      "soulId": "pld_tank",
-      "unlockLevel": 10
-    },
-    {
-      "description": "Strikes an enemy within 4y (20s recast) for VIT/MND-scaled blunt damage, briefly stunning and weakening the target while granting 3 Zeal.",
-      "id": "pld_tank_ability_judgment-gavel",
-      "jobKey": "PLD",
-      "kind": "ability",
-      "name": "Judgment Gavel",
-      "recast": "20s",
-      "soulId": "pld_tank",
       "unlockLevel": 10
     },
     {
@@ -10768,6 +10728,391 @@
       "name": "Abandon Chain",
       "recast": "",
       "soulId": "blm_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 951,
+      "description": "For 10s, block more, heal on blocks and intercept 40% of nearby party damage. Club and shield required. Recast 25s.",
+      "id": "pld_tank_ability_951",
+      "jobKey": "PLD",
+      "kind": "ability",
+      "name": "Aegis Consecration",
+      "recast": "25s",
+      "soulId": "pld_tank",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 952,
+      "description": "Strike and weaken an enemy within 4 yalms. Take hate and gain 3 Zeal. Club and shield required. Recast 20s.",
+      "id": "pld_tank_ability_952",
+      "jobKey": "PLD",
+      "kind": "ability",
+      "name": "Judgment Gavel",
+      "recast": "20s",
+      "soulId": "pld_tank",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 160,
+      "description": "Ring the bell for Light damage and 1 Zeal, or 2 at 2000 TP. Liquefaction.",
+      "id": "pld_tank_weaponskill_160",
+      "jobKey": "PLD",
+      "kind": "weaponskill",
+      "name": "Dawn Toll",
+      "recast": "",
+      "soulId": "pld_tank",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 161,
+      "description": "Strike with Light and heal the most injured nearby ally. More TP increases healing. Transfixion.",
+      "id": "pld_tank_weaponskill_161",
+      "jobKey": "PLD",
+      "kind": "weaponskill",
+      "name": "Mercy's Reach",
+      "recast": "",
+      "soulId": "pld_tank",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 162,
+      "description": "Two blows draw extra enmity and lower Attack for 15s. Reverberation.",
+      "id": "pld_tank_weaponskill_162",
+      "jobKey": "PLD",
+      "kind": "weaponskill",
+      "name": "Chain of Vows",
+      "recast": "",
+      "soulId": "pld_tank",
+      "unlockLevel": 20
+    },
+    {
+      "actionId": 163,
+      "description": "Restore your HP and MP. Double the personal heal at 35% HP or lower. More TP increases recovery.",
+      "id": "pld_tank_weaponskill_163",
+      "jobKey": "PLD",
+      "kind": "weaponskill",
+      "name": "Second Heart",
+      "recast": "",
+      "soulId": "pld_tank",
+      "unlockLevel": 30
+    },
+    {
+      "actionId": 164,
+      "description": "Restore party MP and clear one ailment per ally within 10 yalms. Removes Silence, Paralysis or Poison, in that order.",
+      "id": "pld_tank_weaponskill_164",
+      "jobKey": "PLD",
+      "kind": "weaponskill",
+      "name": "Choir of Wards",
+      "recast": "",
+      "soulId": "pld_tank",
+      "unlockLevel": 40
+    },
+    {
+      "actionId": 165,
+      "description": "Deal Light damage and lower Magic Attack for 15s. Guard the party for 6s during Aegis Consecration. Distortion.",
+      "id": "pld_tank_weaponskill_165",
+      "jobKey": "PLD",
+      "kind": "weaponskill",
+      "name": "Vesper Seal",
+      "recast": "",
+      "soulId": "pld_tank",
+      "unlockLevel": 60
+    },
+    {
+      "actionId": 166,
+      "description": "Strike twice. Intercepting damage lets you add a third blow once within 10s. Fragmentation.",
+      "id": "pld_tank_weaponskill_166",
+      "jobKey": "PLD",
+      "kind": "weaponskill",
+      "name": "Debt Repaid",
+      "recast": "",
+      "soulId": "pld_tank",
+      "unlockLevel": 50
+    },
+    {
+      "actionId": 167,
+      "description": "Three blows guard the party for 6s. At 5 Zeal, release a stronger Holy Nova and guard allies for 12s. Impaction.",
+      "id": "pld_tank_weaponskill_167",
+      "jobKey": "PLD",
+      "kind": "weaponskill",
+      "name": "The Last Amen",
+      "recast": "",
+      "soulId": "pld_tank",
+      "unlockLevel": 75
+    },
+    {
+      "actionId": 94,
+      "description": "Choose a nearby ally. For 15s, your next intercept for them prevents twice as much damage and grants 2 Zeal.",
+      "id": "pld_tank_spell_94",
+      "jobKey": "PLD",
+      "kind": "spell",
+      "name": "Vow of Shelter",
+      "recast": "30s",
+      "soulId": "pld_tank",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 286,
+      "description": "Take hate from an enemy at range. Heal the nearby party member it was attacking and gain 1 Zeal.",
+      "id": "pld_tank_spell_286",
+      "jobKey": "PLD",
+      "kind": "spell",
+      "name": "Beacon of Dawn",
+      "recast": "20s",
+      "soulId": "pld_tank",
+      "unlockLevel": 30
+    },
+    {
+      "actionId": 493,
+      "description": "Spend 5 Zeal to heal the party within 10 yalms and grant Holy Retribution for 12s. No enemy needed.",
+      "id": "pld_tank_spell_493",
+      "jobKey": "PLD",
+      "kind": "spell",
+      "name": "Sanctuary Bell",
+      "recast": "30s",
+      "soulId": "pld_tank",
+      "unlockLevel": 60
+    },
+    {
+      "actionId": 961,
+      "description": "Take hate, weaken defenses and gain 1 Blood Tithe. Requires a scythe. Range 8 yalms. Recast 25s.",
+      "id": "drk_tank_ability_961",
+      "jobKey": "DRK",
+      "kind": "ability",
+      "name": "Abyssal Cleave",
+      "recast": "25s",
+      "soulId": "drk_tank",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 962,
+      "description": "Reduce damage, resist knockback and strengthen Scythe healing for 12s. Recast 60s.",
+      "id": "drk_tank_ability_962",
+      "jobKey": "DRK",
+      "kind": "ability",
+      "name": "Dread Bastion",
+      "recast": "60s",
+      "soulId": "drk_tank",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 96,
+      "description": "Drain HP and build 1 Blood Tithe, or 2 at 2000 TP or more. Scission.",
+      "id": "drk_tank_weaponskill_96",
+      "jobKey": "DRK",
+      "kind": "weaponskill",
+      "name": "Crimson Harvest",
+      "recast": "",
+      "soulId": "drk_tank",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 97,
+      "description": "Hook the enemy with your scythe and take hate from an ally. Reverberation.",
+      "id": "drk_tank_weaponskill_97",
+      "jobKey": "DRK",
+      "kind": "weaponskill",
+      "name": "Gravehook",
+      "recast": "",
+      "soulId": "drk_tank",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 98,
+      "description": "Strike twice. Cripple the enemy and lower Defense for 15s. Induration.",
+      "id": "drk_tank_weaponskill_98",
+      "jobKey": "DRK",
+      "kind": "weaponskill",
+      "name": "Bone Grinder",
+      "recast": "",
+      "soulId": "drk_tank",
+      "unlockLevel": 20
+    },
+    {
+      "actionId": 99,
+      "description": "Spend HP on hit to raise or repair Dread Spikes. Costs nothing at low HP or full barrier. Compression.",
+      "id": "drk_tank_weaponskill_99",
+      "jobKey": "DRK",
+      "kind": "weaponskill",
+      "name": "Blood Covenant",
+      "recast": "",
+      "soulId": "drk_tank",
+      "unlockLevel": 30
+    },
+    {
+      "actionId": 100,
+      "description": "Sweep enemies fighting your party within 4 yalms of the target. Drain HP from up to five foes. Detonation.",
+      "id": "drk_tank_weaponskill_100",
+      "jobKey": "DRK",
+      "kind": "weaponskill",
+      "name": "Hollow Feast",
+      "recast": "",
+      "soulId": "drk_tank",
+      "unlockLevel": 40
+    },
+    {
+      "actionId": 101,
+      "description": "Turn damage absorbed by Dread Spikes into a stronger strike. Land it within 10s of absorption. Fragmentation.",
+      "id": "drk_tank_weaponskill_101",
+      "jobKey": "DRK",
+      "kind": "weaponskill",
+      "name": "Spiteful Reaping",
+      "recast": "",
+      "soulId": "drk_tank",
+      "unlockLevel": 50
+    },
+    {
+      "actionId": 102,
+      "description": "Cut four times and heal yourself. The more HP you are missing, the more you recover. Distortion.",
+      "id": "drk_tank_weaponskill_102",
+      "jobKey": "DRK",
+      "kind": "weaponskill",
+      "name": "Deathless",
+      "recast": "",
+      "soulId": "drk_tank",
+      "unlockLevel": 60
+    },
+    {
+      "actionId": 103,
+      "description": "Strike twice. Spend 3 Blood Tithe on hit for extra damage, a fresh Blood-Pool and empowered Dread Spikes. Gravitation.",
+      "id": "drk_tank_weaponskill_103",
+      "jobKey": "DRK",
+      "kind": "weaponskill",
+      "name": "Red Reckoning",
+      "recast": "",
+      "soulId": "drk_tank",
+      "unlockLevel": 75
+    },
+    {
+      "actionId": 43,
+      "description": "Spend your HP to give another party member Stoneskin for 15s. Requires healthy HP. Cannot replace Stoneskin.",
+      "id": "drk_tank_spell_43",
+      "jobKey": "DRK",
+      "kind": "spell",
+      "name": "Blood Bond",
+      "recast": "5s",
+      "soulId": "drk_tank",
+      "unlockLevel": 30
+    },
+    {
+      "actionId": 54,
+      "description": "Spend Blood Tithe to guard allies within 10 yalms for 12s. More stacks strengthen the ward. Requires 1 stack.",
+      "id": "drk_tank_spell_54",
+      "jobKey": "DRK",
+      "kind": "spell",
+      "name": "Black Citadel",
+      "recast": "30s",
+      "soulId": "drk_tank",
+      "unlockLevel": 75
+    },
+    {
+      "actionId": 246,
+      "description": "Drain HP from a living enemy. Excess healing becomes a temporary Blood-Pool for 30s.",
+      "id": "drk_tank_spell_246",
+      "jobKey": "DRK",
+      "kind": "spell",
+      "name": "Sanguine Draw",
+      "recast": "30s",
+      "soulId": "drk_tank",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 247,
+      "description": "Draw hate and recover MP. Each Blood Tithe increases the return without spending stacks.",
+      "id": "drk_tank_spell_247",
+      "jobKey": "DRK",
+      "kind": "spell",
+      "name": "Hollow Levy",
+      "recast": "60s",
+      "soulId": "drk_tank",
+      "unlockLevel": 25
+    },
+    {
+      "actionId": 249,
+      "description": "Raise a magic-only barrier for 8s. Blood Tithe strengthens it without spending stacks.",
+      "id": "drk_tank_spell_249",
+      "jobKey": "DRK",
+      "kind": "spell",
+      "name": "Ashen Veil",
+      "recast": "10s",
+      "soulId": "drk_tank",
+      "unlockLevel": 15
+    },
+    {
+      "actionId": 252,
+      "description": "Try to stun an enemy. Prepare Blood Reap for extra healing on your next draining Scythe strike within 12s.",
+      "id": "drk_tank_spell_252",
+      "jobKey": "DRK",
+      "kind": "spell",
+      "name": "Heartstop",
+      "recast": "45s",
+      "soulId": "drk_tank",
+      "unlockLevel": 35
+    },
+    {
+      "actionId": 254,
+      "description": "Call one enemy off an ally at range and build 1 Blood Tithe.",
+      "id": "drk_tank_spell_254",
+      "jobKey": "DRK",
+      "kind": "spell",
+      "name": "Grave Call",
+      "recast": "10s",
+      "soulId": "drk_tank",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 258,
+      "description": "Draw hate and try to bind a stray enemy. Gain 1 Blood Tithe even if it resists.",
+      "id": "drk_tank_spell_258",
+      "jobKey": "DRK",
+      "kind": "spell",
+      "name": "Coffin Chains",
+      "recast": "40s",
+      "soulId": "drk_tank",
+      "unlockLevel": 20
+    },
+    {
+      "actionId": 266,
+      "description": "Weaken physical attacks for 20s and gain 1 Blood Tithe. Reinforce an active Dread Spikes barrier.",
+      "id": "drk_tank_spell_266",
+      "jobKey": "DRK",
+      "kind": "spell",
+      "name": "Sunder Might",
+      "recast": "60s",
+      "soulId": "drk_tank",
+      "unlockLevel": 40
+    },
+    {
+      "actionId": 270,
+      "description": "Lower Magic Attack for 20s and gain 1 Blood Tithe. Raise Ashen Veil against the next spell.",
+      "id": "drk_tank_spell_270",
+      "jobKey": "DRK",
+      "kind": "spell",
+      "name": "Witchbane",
+      "recast": "60s",
+      "soulId": "drk_tank",
+      "unlockLevel": 60
+    },
+    {
+      "actionId": 275,
+      "description": "Steal up to 300 enemy TP to delay a special attack. Gain 1 Blood Tithe if any TP is taken.",
+      "id": "drk_tank_spell_275",
+      "jobKey": "DRK",
+      "kind": "spell",
+      "name": "War Tax",
+      "recast": "60s",
+      "soulId": "drk_tank",
+      "unlockLevel": 50
+    },
+    {
+      "actionId": 277,
+      "description": "Trade HP for a physical barrier. Spend all Blood Tithe to strengthen it. Absorbing damage builds hate.",
+      "id": "drk_tank_spell_277",
+      "jobKey": "DRK",
+      "kind": "spell",
+      "name": "Dread Spikes",
+      "recast": "45s",
+      "soulId": "drk_tank",
       "unlockLevel": 10
     },
     {

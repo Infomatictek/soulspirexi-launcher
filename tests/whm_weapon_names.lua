@@ -62,15 +62,15 @@ for line in io.lines(core..'data/soul_actions.tsv') do
             job,active=8,3
             check('text_out',command)
         end
-        job,active=7,arg[3] and 0 or 2
+        job,active=7,0
         check('text_out',command)
         job,active=2,3
         check('text_out',command)
         n=n+1
     end
 end
-assert(n==(arg[3] and 238 or 222), n)
-if arg[3] then
+assert(n==238, n)
+do
     local spells=require('windower.res.spells')
     local function checkSpells(key, expected)
         local profile=assert(registry.resolve(key))
@@ -91,7 +91,7 @@ if arg[3] then
             if active~=profile.branchId or not rules[id] then return 'unmanaged' end
             return level>=rules[id] and 'show' or 'hide'
         end
-        dofile(arg[3]..'core/spell_names.lua').register()
+        dofile((arg[3] or core)..'core/spell_names.lua').register()
         local count=0
         for line in io.lines(core..'data/soul_actions.tsv') do
             local id,name=line:match('^'..key..'\tspell\t(%d+)\t([^\t]+)')

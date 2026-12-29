@@ -1,6 +1,6 @@
 {
-  "contentHash": "28cf1b595d2b",
-  "contentVersion": "2026.11.22-66-souls-approved+6b17bae4.28cf1b595d2b",
+  "contentHash": "d1aa133027d9",
+  "contentVersion": "2026.11.22-66-souls-approved+6b17bae4.d1aa133027d9",
   "entitiesVersion": "2026.11.22-phase4-complete",
   "idLockStatus": "locked",
   "minCoreSchemaVersion": 1,
@@ -1132,8 +1132,8 @@
     {
       "abbreviation": "MRT",
       "abilityIds": [
-        "pld_tank_ability_aegis-consecration",
-        "pld_tank_ability_judgment-gavel"
+        "pld_tank_ability_951",
+        "pld_tank_ability_952"
       ],
       "branchId": 2,
       "calling": "vanguard",
@@ -1141,11 +1141,9 @@
       "canonicalKey": "defender",
       "displayName": "Martyr",
       "highlights": [
-        "Passives (Lv10/30/50/70+): +14/18/22/26% Max HP, +8/14/20/26 VIT & MND, +14/20/26/32% DEF, -8/12/16/20% DT, +25/35/45/60 Enmity & +25/35/45/60% Enmity Retention, +15/20/25/30% Cure Potency Received.",
-        "Club & Shield Mastery: +15/25/35/50 Club & Shield skill, +3/5/7/9 Shield DEF Bonus, +12/18/24/30% Block (+10% w/ Club+Shield), +20/30/40/50 Shield Mastery TP, 100% SIRD w/ Shield.",
-        "Divine Intercept: While Shield+Club equipped & >35% HP, redirects 25% of party damage within 10y (40% in Consecration) onto PLD (-20% dmg, capped at 12%/18% Max HP per hit and 30%/40% per 1.5s AoE window).",
-        "Zeal & Holy Retribution (Max 5): Blocking or intercepting grants +1 Zeal; at 5 Zeal, Flash / Shield Bash / Club WS detonates Holy Nova (+8% Max MP, party -10% DT for 8s, heavy enmity).",
-        "Club WS Engine & JAs: Club WSs scale off VIT+MND, inflict -15% ATK/MATK Down (Skullbreaker/Brainshaker), and restore party HP/MP; enhances Sentinel, Rampart, Chivalry, and Invincible."
+        "Keep your Paladin spells and learn three Martyr prayers as you level.",
+        "Use Vow of Shelter to shield an ally and Beacon of Dawn to draw their attacker away.",
+        "Spend five Zeal on Sanctuary Bell for healing and protection even between fights."
       ],
       "icon": "aegistemplar",
       "iconPath": "crystalsocket/assets/aegistemplar.png",
@@ -1158,8 +1156,12 @@
       "reqLevel": 10,
       "roleCategory": "tank",
       "roleLabel": "Party-Intercepting Holy Bastion",
-      "spellIds": [],
-      "summary": "Order of the Silver Aegis tank (Lv10+): requires a Club + Shield to unlock Divine Intercept (absorbing 25% of damage taken by nearby party members), Zeal stack generation on block/intercept, and Holy Retribution party auras.",
+      "spellIds": [
+        "pld_tank_spell_94",
+        "pld_tank_spell_286",
+        "pld_tank_spell_493"
+      ],
+      "summary": "Protect allies with a club and shield. Divine Intercept builds Zeal for Holy Nova or Sanctuary Bell.",
       "traitIds": [
         "pld_tank_trait_aegis-devotion"
       ],
@@ -1263,8 +1265,8 @@
     {
       "abbreviation": "DRN",
       "abilityIds": [
-        "drk_tank_ability_abyssal-cleave",
-        "drk_tank_ability_dread-bastion"
+        "drk_tank_ability_961",
+        "drk_tank_ability_962"
       ],
       "branchId": 2,
       "calling": "vanguard",
@@ -1272,11 +1274,10 @@
       "canonicalKey": "dreadnought",
       "displayName": "Dreadnought",
       "highlights": [
-        "Passives (Lv10/30/50/70+): +15/20/25/32% Max HP, +8/14/20/26 VIT & INT, +12/18/24/30% DEF, -8/11/14/18% DT, +60/80/100/120 Enmity & +25/35/45/60% Enmity Retention.",
-        "Scythe & Dark Magic Mastery: +15/25/35/50 Scythe & Dark Magic skill, +10/14/18/22% Parry Rate (Inquartata), -20/30/40/50% Dark Magic Cast Time & 100% SIRD on Dark Magic.",
-        "Blood-Pool, Blood Tithe & Dread Spikes: Drain II (12 MP, 30s CD) scales off 12/15/18/22% Max HP + VIT (+25% Max HP overcap 30s); Absorb-STR/VIT/TP/ACC (18s shared CD, instant) restore +6% Max MP & grant +1 Blood Tithe (max 3); Dread Spikes (45s CD, no MP, 10% Current HP cost) builds 25% + 5%/Tithe Max HP shield (up to 40%).",
-        "Scythe WS Reap & Souleater: Scythe WSs heal 5/6/7/8% Max HP (10/12/14/16% w/ Drain II or Souleater; 2x in Dread Bastion), extend Drain II +6s, and inflict Cripple (-15% ATTP / -15 MATT / -20 ACC, 15s); Souleater (45s CD, 12s, -12% DT) spends 2% HP/hit for VE + Blood Tithe + Blood Reap (+20% WS heal).",
-        "JAs: Abyssal Cleave (25s CD, 2s Stun, heavy VE, Breach -15% DEF/-15 MDEF, +8% MP, +1 Blood Tithe); Dread Bastion (60s CD, 12s: -18% DT, Knockback Immune, +35 Enmity, 2s AoE VE pulses, 2x WS heal); Blood Weapon (+4% Max HP/swing, +50 Enmity, -20% DT); Arcane Circle (shared Ward -10% DMG/+25 MEVA)."
+        "Twelve tank spells cover pulling, control, recovery and protection.",
+        "Use Dread Spikes for physical blows and Ashen Veil for magic.",
+        "Spend three stacks on Red Reckoning for yourself or Black Citadel for the party.",
+        "Eight scythe skills unlock as you level."
       ],
       "icon": "dreadnought",
       "iconPath": "crystalsocket/assets/dreadnought.png",
@@ -1289,8 +1290,21 @@
       "reqLevel": 10,
       "roleCategory": "tank",
       "roleLabel": "Blood-Pool & Dread Spikes Tank",
-      "spellIds": [],
-      "summary": "Abyssal blood-knight tank (Lv10+): requires a Scythe to unlock Max-HP scaled Drain II Blood-Pool overcap, Blood Tithe Absorb weaving, costed Dread Spikes barriers, and Scythe WS Blood Reap sustain.",
+      "spellIds": [
+        "drk_tank_spell_43",
+        "drk_tank_spell_54",
+        "drk_tank_spell_246",
+        "drk_tank_spell_247",
+        "drk_tank_spell_249",
+        "drk_tank_spell_252",
+        "drk_tank_spell_254",
+        "drk_tank_spell_258",
+        "drk_tank_spell_266",
+        "drk_tank_spell_270",
+        "drk_tank_spell_275",
+        "drk_tank_spell_277"
+      ],
+      "summary": "Wield a scythe and build Blood Tithe to guard the party. Turn damage absorbed by Dread Spikes into a counterattack.",
       "traitIds": [
         "drk_tank_trait_dreadnought-s-carapace"
       ],

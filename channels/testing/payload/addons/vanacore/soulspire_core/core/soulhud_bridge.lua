@@ -34,6 +34,8 @@ end
 -- Preserve empty positions, including absent optional fields. Append new fields only.
 local compactHud =
 {
+    dreadnought = { 'tithe', 'tithe_rem', 'reap_rem', 'veil_hp', 'veil_rem', 'veil_max',
+        'spite_hp', 'spite_rem', 'carapace_rem', 'carapace_pow', 'bastion_rem', 'bastion_pow', 'spikes_hp', 'spikes_max' },
     channeler = { 'ally_id', 'ally_kind', 'ally_rem', 'enemy_id', 'enemy_kind', 'enemy_rem',
         'rx_cd', 'attune_cd', 'conv_rem', 'trans_rem', 'siphon_cd', 'siphon_lock', 'echo' },
     astromancer = { 'rb_rem', 'rb_phase', 'rb_pen', 'rb_tick', 'rb_snap', 'rb_granted', 'rb_total',
