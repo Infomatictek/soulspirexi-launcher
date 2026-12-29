@@ -1,5 +1,6 @@
 {
-  "contentVersion": "2026.11.22-66-souls-approved+c6ae63bf.192c8fd5d21c",
+  "contentHash": "8efbdc71f470",
+  "contentVersion": "2026.11.22-66-souls-approved+6b17bae4.8efbdc71f470",
   "entitiesVersion": "2026.11.22-phase4-complete",
   "idLockStatus": "locked",
   "minCoreSchemaVersion": 1,
@@ -250,7 +251,17 @@
       "spellIds": [],
       "summary": "Use fists or hand-to-hand weapons to set up Third Step.",
       "traitIds": [
-        "mnk_dps_trait_wayfarer-s-mastery"
+        "mnk_dps_trait_1559",
+        "mnk_dps_trait_1775",
+        "mnk_dps_trait_1776",
+        "mnk_dps_trait_1777",
+        "mnk_dps_trait_1778",
+        "mnk_dps_trait_1779",
+        "mnk_dps_trait_1780",
+        "mnk_dps_trait_1781",
+        "mnk_dps_trait_1782",
+        "mnk_dps_trait_1783",
+        "mnk_dps_trait_1784"
       ],
       "weaponMode": "vanilla",
       "weaponModeLabel": "Standard Job Weapons"
@@ -624,7 +635,14 @@
         "rdm_support_spell_unravel-defense"
       ],
       "summary": "Choose a useful enfeeble, then make the tactical decision of who receives your order.",
-      "traitIds": [],
+      "traitIds": [
+        "rdm_support_trait_1774",
+        "rdm_support_trait_1775",
+        "rdm_support_trait_1776",
+        "rdm_support_trait_1777",
+        "rdm_support_trait_1778",
+        "rdm_support_trait_1779"
+      ],
       "weaponMode": "vanilla",
       "weaponModeLabel": "Standard Job Weapons"
     },
@@ -664,7 +682,17 @@
         "rdm_dps_spell_violet-shuttle"
       ],
       "summary": "Commit to one offensive form. Yin focuses elemental spell damage. Yang focuses ordinary Sword swings.",
-      "traitIds": [],
+      "traitIds": [
+        "rdm_dps_trait_1774",
+        "rdm_dps_trait_1775",
+        "rdm_dps_trait_1776",
+        "rdm_dps_trait_1777",
+        "rdm_dps_trait_1778",
+        "rdm_dps_trait_1779",
+        "rdm_dps_trait_1780",
+        "rdm_dps_trait_1781",
+        "rdm_dps_trait_1782"
+      ],
       "weaponMode": "vanilla",
       "weaponModeLabel": "Standard Job Weapons"
     },
@@ -694,7 +722,18 @@
       "roleLabel": "Support",
       "spellIds": [],
       "summary": "Position behind the party member who should take threat, and weaken the enemy with well-timed weapon skills.",
-      "traitIds": [],
+      "traitIds": [
+        "thf_support_trait_1774",
+        "thf_support_trait_1775",
+        "thf_support_trait_1776",
+        "thf_support_trait_1777",
+        "thf_support_trait_1554",
+        "thf_support_trait_1779",
+        "thf_support_trait_1538",
+        "thf_support_trait_1603",
+        "thf_support_trait_1782",
+        "thf_support_trait_1555"
+      ],
       "weaponMode": "vanilla",
       "weaponModeLabel": "Standard Job Weapons"
     },
@@ -724,7 +763,14 @@
       "roleLabel": "Damage",
       "spellIds": [],
       "summary": "Time a landed Dagger or Sword weapon skill to exploit a weakness and reclaim TP.",
-      "traitIds": [],
+      "traitIds": [
+        "thf_dps_trait_1774",
+        "thf_dps_trait_1775",
+        "thf_dps_trait_1776",
+        "thf_dps_trait_1777",
+        "thf_dps_trait_1778",
+        "thf_dps_trait_1554"
+      ],
       "weaponMode": "vanilla",
       "weaponModeLabel": "Standard Job Weapons"
     },
@@ -755,7 +801,13 @@
       "spellIds": [],
       "summary": "A Dagger or Katana evasion tank that opens with direct threat and maintains it as enemy swings miss.",
       "traitIds": [
-        "thf_tank_trait_1769"
+        "thf_tank_trait_1774",
+        "thf_tank_trait_1775",
+        "thf_tank_trait_1776",
+        "thf_tank_trait_1769",
+        "thf_tank_trait_1778",
+        "thf_tank_trait_1779",
+        "thf_tank_trait_1552"
       ],
       "weaponMode": "vanilla",
       "weaponModeLabel": "Standard Job Weapons"
@@ -794,7 +846,14 @@
       "spellIds": [],
       "summary": "Frontline Holy Light & Perpetual Majesty AoE Cure Crusader (Lv10+, Club+Shield): splashes single-target Cures party-wide with Light's Grace HoTs, pulses Beacon of Light on melee/WS, and protects allies with Crusader's Aegis.",
       "traitIds": [
-        "pld_healer_trait_perpetual-majesty"
+        "pld_healer_trait_1774",
+        "pld_healer_trait_1775",
+        "pld_healer_trait_1561",
+        "pld_healer_trait_1777",
+        "pld_healer_trait_1778",
+        "pld_healer_trait_1779",
+        "pld_healer_trait_1780",
+        "pld_healer_trait_1781"
       ],
       "weaponMode": "vanilla",
       "weaponModeLabel": "Standard Job Weapons"
@@ -867,7 +926,13 @@
         "pld_dps_spell_ashen-judgment"
       ],
       "summary": "Commit before combat to vulnerable Great Sword pressure or a reactive retaliation vow.",
-      "traitIds": [],
+      "traitIds": [
+        "pld_dps_trait_1774",
+        "pld_dps_trait_1775",
+        "pld_dps_trait_1776",
+        "pld_dps_trait_1777",
+        "pld_dps_trait_1778"
+      ],
       "weaponMode": "vanilla",
       "weaponModeLabel": "Standard Job Weapons"
     },

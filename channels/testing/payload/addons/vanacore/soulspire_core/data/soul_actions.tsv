@@ -187,6 +187,11 @@ oathbreaker	spell	28	Ashen Judgment	Strike one enemy with light from range. Cost
 oathbreaker	ability	560	Vow of Condemnation	Commit before combat to stronger Great Sword swings and 10% more damage taken from enemies. Vows share a 5s recast.
 oathbreaker	ability	767	Vow of Absolution	Commit before combat to retaliation. Losing at least 8% max HP to one enemy hit opens an empowered Reckoning. Vows share a 5s recast.
 oathbreaker	ability	558	Reckoning	Strike with your Great Sword. An armed retaliation doubles damage against the enemy that hit you. 18s recast.
+oathbreaker	ability	1774	Forsaken Grace	Convert eligible defensive and restorative gear bonuses into offensive power.
+oathbreaker	ability	1775	Divine Blade	Ordinary great sword attacks deal 60% physical and 40% Light damage before defenses.
+oathbreaker	ability	1776	Divine Critical	A critical swing increases its Light damage by 25%.
+oathbreaker	ability	1777	Retribution	Damage from your engaged enemy to you or a nearby ally readies Divine Indictment.
+oathbreaker	ability	1778	Communion	During Divine Communion, the first damaging swing of each round restores MP.
 shinobi	spell	338	Shadow Squadron: Ichi	Summon 2 offensive shadow clones against your engaged enemy (max 5 active, 25-30s, zero defensive shadows). 20s recast.
 shinobi	spell	339	Shadow Squadron: Ni	Summon 3 offensive shadow clones against your engaged enemy (max 5 active, 25-30s, zero defensive shadows). 30s recast.
 shinobi	spell	320	False Assault	Squad feint strike that creates a 12s Opening (+25% potency or +2s duration on your next different squad command). Advances tactical phase. 12s recast.
@@ -494,5 +499,61 @@ buccaneer	ability	1715	Blackwake Bulwark	Replace party rolls with Galleon's Roll
 huntsman	ability	1717	Warden's Ration	Heal your beast and grant it TP with archery and marksmanship weapon skills.
 huntsman	ability	1718	Primeval Pack	Increase maximum HP and ranged skill. Gain Store TP while your beast is active.
 huntsman	ability	1719	Apex Bond	Choose a tusker to hold enemies or a saurian to strengthen your party.
-phantom	ability	1769	Elusive Presence	Raise maximum HP and evasion. Evading melee attacks with a dagger or katana builds enmity.
 skyborn	ability	1770	Guarded Landing	Raise maximum HP and polearm skill. Intercept a hit with Skyward Guard from level 30 to gain a ward.
+scarletweaver	ability	1774	Spell Memory	An elemental hit leaves an imprint on this enemy for 60 combat seconds. A full resist leaves memory unchanged.
+scarletweaver	ability	1775	Spell Fusion	Pair two elemental hits on a foe to create a fusion. Up to three ongoing effects can stay active.
+scarletweaver	ability	1776	Arcane Control	Manipulate active fusions with a sword at any TP. These skills give no TP and start no skillchains.
+scarletweaver	ability	1777	Duelist Training	Gain sword skill, accuracy, DEX, INT and magic attack as you level.
+scarletweaver	ability	1778	Economy	Spend 10% less MP on your spells. Save at least 1 MP. The discount reaches 15% at level 75.
+scarletweaver	ability	1779	Fusion Mastery	Increase the power of new fusions by 8%, rising to 16% at level 70 and 20% at 75.
+scarletweaver	ability	1780	Sword Cadence	Gain 10 Store TP on regular sword swings.
+scarletweaver	ability	1781	Elemental Aim	Gain 20 magic accuracy on elemental spells and their fusions.
+scarletweaver	ability	1782	Exact Cut	Gain 20 accuracy on the four sword techniques.
+royaltactician	ability	1774	Forethought	Preserve eligible enchantments while their recipient is out of combat.
+royaltactician	ability	1775	Expansive Magic	Share core enhancements with party members within 16 yalms. Composure extends your own buffs.
+royaltactician	ability	1776	Healing Support	Cures restore 40% of the usual healer amount before the target's bonuses.
+royaltactician	ability	1777	Timecraft	Gain Fast Cast, Enhancing Magic skill, maximum MP and Refresh as you level.
+royaltactician	ability	1778	Arcane Economy	Reduce the MP cost of core enhancements, time spells and bindings. The saving grows with your level.
+royaltactician	ability	1779	Binding Chain	Bind two different reactions to one hostile action. Protection resolves before recovery.
+trickster	ability	1774	Grand Larceny	Steal up to three different attributes from your engaged foe for your party.
+trickster	ability	1775	Unfair Exchange	Divert part of your engaged foe's HP, MP and TP gains to party members.
+trickster	ability	1776	Counterfeit	Copy an eligible enemy buff to your party for 60 seconds.
+trickster	ability	1777	Dirty Tricks	Keep two different sabotages on one foe for up to 120 seconds. A third replaces the oldest.
+trickster	ability	1554	Dual Mastery	Equip a second dagger to reduce attack delay by up to 25%.
+trickster	ability	1779	Dagger Mastery	Gain dagger skill, accuracy and DEX as you level.
+trickster	ability	1538	Evasion Bonus	Gain up to 20 evasion as you level.
+trickster	ability	1603	Subtle Blow	Your direct attacks give enemies less TP.
+trickster	ability	1782	Low Profile	Reduce the enmity your actions generate.
+trickster	ability	1555	Treasure Hunter	Gain Treasure Hunter I at level 10 and II at 50.
+bandit	ability	1774	Opportunism	Watch the engaged foe's actions to create openings for your dagger techniques.
+bandit	ability	1775	Dismantling	Use Rend, Splinter, Cheap Shot and Aggravate to build four different injuries.
+bandit	ability	1776	Dirty Fighting	A matching dagger technique consumes an opening on a damaging hit for an immediate bonus.
+bandit	ability	1777	Fatal Flaw	Raise all four injuries to rank III to add a precision hit to subsequent damaging techniques.
+bandit	ability	1778	Dagger Training	Gain dagger skill, accuracy and DEX as you level.
+bandit	ability	1554	Dual Wield	Use two daggers together. Their attack delay falls by up to 25%.
+phantom	ability	1774	Paired Assault	Each round pairs a dagger swing with a close-range bolt. Each strike checks accuracy separately.
+phantom	ability	1775	Double-Cross	Roll once each round for an extra dagger and bolt pair. Triple Attack improves the chance.
+phantom	ability	1776	Bolt Belt	Equip a status bolt in Sub as a coating. Switching directly between valid coatings preserves TP.
+phantom	ability	1769	Elusive Presence	Evade an enemy melee attack to gain enmity and TP. Can trigger once every two seconds.
+phantom	ability	1778	Slip	Taking a physical hit grants one stack of damage reduction. Hold up to three stacks.
+phantom	ability	1779	Grand Larceny	Enemy spells, TP moves and eligible buffs open Hot Pocket for six seconds.
+phantom	ability	1552	Triple Attack	Triple Attack improves Double-Cross instead of adding a separate triple swing.
+templar	ability	1774	Eternal Light	Gain up to 100 Light from enemy damage to nearby party members. Spend it on protection and healing.
+templar	ability	1775	Living Sanctuary	Share a persistent aura within 16 yalms. Start in Grace and switch with Consecrate or a club skill.
+templar	ability	1561	Shield Mastery	Your shield pulses on a separate combat timer. You do not need to block or attack to trigger it.
+templar	ability	1777	Frontline Healer	Gain MND, MP, Healing and Divine skill, Cure Potency and Fast Cast. Healing builds less enmity.
+templar	ability	1778	Quiet Vigil	Shield pulses generate 15% of ordinary healing enmity.
+templar	ability	1779	Lasting Light	Light starts to fade after 45 seconds without qualifying damage.
+templar	ability	1780	Shelter	Grace and Purity pulse 10% faster when an ally in range is below half HP.
+templar	ability	1781	Holy Sanctuary	Increase the base power of sanctuary effects by 10% before applying Light.
+blackbelt	ability	1559	Martial Arts	Improve hand-to-hand skill, attack, accuracy, Store TP, Subtle Blow and kick rate with each rank.
+blackbelt	ability	1775	Martial Flow	Gain 75 TP once per damaging hand-to-hand technique, in addition to normal hit returns.
+blackbelt	ability	1776	Precision	In Iron Palm, each point of natural critical rate over 100% adds one point of critical damage.
+blackbelt	ability	1777	Anatomy	In Iron Palm, the first critical hit of a round can open an eight-second Pressure Point on that foe.
+blackbelt	ability	1778	Footwork Mastery	In Dancing Crane, footwear sets kick damage, delay and defense penetration.
+blackbelt	ability	1779	Barefoot Mastery	In Dancing Crane, empty footwear gives the fastest kick interval and five extra points of hit chance.
+blackbelt	ability	1780	Follow-Through	A landed Crane kick can trigger a second kick at half power with its own accuracy check.
+blackbelt	ability	1781	Heavy Impact	A landed Follow-Through grants 20% more damage to the next Kick technique for ten seconds.
+blackbelt	ability	1782	Unbroken Rhythm	In Flowing River, link different techniques on one foe. The previous and current families set the bonus.
+blackbelt	ability	1783	Third Step	Land a punch then a kick in one River round. Enhance Combo's last hit or your next opening punch.
+blackbelt	ability	1784	Perfect Sequence	Land three different families in sequence for a stronger finishing hit and three full River rounds.

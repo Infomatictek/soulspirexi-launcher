@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.106",
+  "manifestVersion": "2.2.3-testing.107",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
     "version": "main-soul-levels",
@@ -9,7 +9,7 @@
     "commit": "7550afc875da317ad9987a46cfa160b457380a17",
     "dockerImage": "soulspirexi/server:main",
     "crystalJobsHooks": 27,
-    "notes": "Close the game and run Sync / Repair on Testing. Highlight Soul Levels in Status to see the saved levels for all 66 Souls. Use Left or Right to change pages."
+    "notes": "Restores Job Traits names and help for Oathbreaker, Wayfarer, Conflux, Arbiter, Trickster, Opportunist, Phantom and Lightkeeper. Close the game, run Sync / Repair on Testing, then open Abilities > Job Traits."
   },
   "serverName": "SoulspireXI",
   "tagline": "Faerie Companions (Eos & Titania) • Job Specs • 4-Tier Weaponskill Talent Trees",
@@ -9636,8 +9636,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/abilities.json",
       "targetPath": "vanacore/soulspire_core/cache/abilities.json",
-      "sha256": "6963e49686cb383558f16d38c2760a310ca075b6b2ce4028420322b5cda7a507",
-      "size": 284070
+      "sha256": "9374f73074ac8c5a8dd6421ee7a2a8d064f3c1c6dfd6368b8dd95056d55cdd2d",
+      "size": 303207
     },
     {
       "category": "addon",
@@ -9650,15 +9650,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/manifest.json",
       "targetPath": "vanacore/soulspire_core/cache/manifest.json",
-      "sha256": "5d5816f54482cbe777bd6387ad30067ac891a208c1d70b038707ac68b5a3e07c",
+      "sha256": "d6ea64581c064efc13e862c38164c89501b27ebbf2ff32e131a6bb8ead822016",
       "size": 1976
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/souls.json",
       "targetPath": "vanacore/soulspire_core/cache/souls.json",
-      "sha256": "916d731c579b547686ccccc2029c4b87fd71b8e0075acc14c5e6e091815cdbc5",
-      "size": 128503
+      "sha256": "030f77709551ad49ff7de880840470fd7b333f417f3c13d50460a170ae151ab9",
+      "size": 130400
     },
     {
       "category": "addon",
@@ -9895,15 +9895,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_actions.tsv",
       "targetPath": "vanacore/soulspire_core/data/soul_actions.tsv",
-      "sha256": "e06b2eea23cb1215cf1a466ebeffd41a04a9974352201ffeb2ef5391b3669336",
-      "size": 53065
+      "sha256": "f6a275711d2e16cd1c629ea0cc6b35a5de64f73f4478013a3ff452be8b02bda7",
+      "size": 60152
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/visibility.tsv",
       "targetPath": "vanacore/soulspire_core/data/visibility.tsv",
-      "sha256": "63a2fe08148fb6d80aa20ecc95d2fdfabe23e1f9fbab79c7d045963617dce420",
-      "size": 17154
+      "sha256": "f9db7b1a0b934f61941d2306e0f275a1fc8b5a024f7f14a49da8292df222b86f",
+      "size": 19197
     },
     {
       "category": "addon",
@@ -13539,8 +13539,8 @@
     "packageCount": 6
   },
   "candidateId": "default-27hook",
-  "version": "2.2.3-testing.106",
-  "notes": "Close the game and run Sync / Repair on Testing. Highlight Soul Levels in Status to see the saved levels for all 66 Souls. Use Left or Right to change pages.",
+  "version": "2.2.3-testing.107",
+  "notes": "Restores Job Traits names and help for Oathbreaker, Wayfarer, Conflux, Arbiter, Trickster, Opportunist, Phantom and Lightkeeper. Close the game, run Sync / Repair on Testing, then open Abilities > Job Traits.",
   "modernClient": {
     "engine": "vanacore",
     "version": "0.9.57-soulspire",
@@ -13559,7 +13559,7 @@
       "packageSize": 96577816,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Close the game and run Sync / Repair on Testing. Highlight Soul Levels in Status to see the saved levels for all 66 Souls. Use Left or Right to change pages."
+      "notes": "Restores Job Traits names and help for Oathbreaker, Wayfarer, Conflux, Arbiter, Trickster, Opportunist, Phantom and Lightkeeper. Close the game, run Sync / Repair on Testing, then open Abilities > Job Traits."
     },
     "compat": {
       "profile": "compat",
@@ -13572,7 +13572,7 @@
       "packageSize": 96577816,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Close the game and run Sync / Repair on Testing. Highlight Soul Levels in Status to see the saved levels for all 66 Souls. Use Left or Right to change pages."
+      "notes": "Restores Job Traits names and help for Oathbreaker, Wayfarer, Conflux, Arbiter, Trickster, Opportunist, Phantom and Lightkeeper. Close the game, run Sync / Repair on Testing, then open Abilities > Job Traits."
     },
     "native": {
       "profile": "native",
@@ -13585,10 +13585,10 @@
       "packageSize": 96577816,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Close the game and run Sync / Repair on Testing. Highlight Soul Levels in Status to see the saved levels for all 66 Souls. Use Left or Right to change pages.",
+      "notes": "Restores Job Traits names and help for Oathbreaker, Wayfarer, Conflux, Arbiter, Trickster, Opportunist, Phantom and Lightkeeper. Close the game, run Sync / Repair on Testing, then open Abilities > Job Traits.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.106"
+    "manifestVersion": "2.2.3-testing.107"
   },
   "retailCompatibility": [
     {
