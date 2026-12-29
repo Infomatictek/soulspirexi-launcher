@@ -103,6 +103,18 @@ def main():
         (out / names).write_bytes(translated)
     if (out / names).read_bytes() != translated:
         raise SystemExit('Stale tank weapon name mapping')
+    # Axe techniques are available alongside the two Saurian weapon families.
+    service = CORE / 'core/data_service.lua'
+    source = (PAYLOAD / service).read_text(encoding='utf8')
+    old = '    huntsman       = { 25, 26 },'
+    current = '    huntsman       = { 5, 25, 26 },'
+    if source.count(old) + source.count(current) != 1:
+        raise SystemExit('Review the paired Fangbound weapon families')
+    expected = source.replace(old, current).encode('utf8')
+    if not args.check:
+        (out / service).write_bytes(expected)
+    if (out / service).read_bytes() != expected:
+        raise SystemExit('Stale Fangbound weapon families')
     # Keep the order of the compact barrier fields identical at both ends.
     bridge = CORE / 'core/soulhud_bridge.lua'
     source = (PAYLOAD / bridge).read_text(encoding='utf8')
@@ -127,7 +139,7 @@ def main():
             path.write_bytes(file.read_bytes())
         if path.read_bytes() != file.read_bytes():
             raise SystemExit(f'Unexpected HUD file: {path}')
-    for file in ['core/weapon_names.lua', 'core/soulhud_bridge.lua', *('soulhud/' + f.name for f in hud), 'data/visibility.tsv', 'data/soul_actions.tsv',
+    for file in ['core/weapon_names.lua', 'core/data_service.lua', 'core/soulhud_bridge.lua', *('soulhud/' + f.name for f in hud), 'data/visibility.tsv', 'data/soul_actions.tsv',
                  'data/soul_guides.lua', 'data/soul-identities.json', 'data/soul-weapon-config.json',
                  'data/soul-companions.json', 'cache/manifest.json', 'cache/abilities.json', 'cache/souls.json']:
         path = out / CORE / file

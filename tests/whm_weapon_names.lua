@@ -1,6 +1,13 @@
 -- Pass the matching VanaCore source or extracted runtime root as argument 1.
 local core=arg[2] or 'channels/testing/payload/addons/vanacore/soulspire_core/'
 package.path=assert(arg[1])..'/addons/vanacore/libs/?.lua;'..package.path
+if arg[4]=='pet-tanks' then
+    local launcher=assert(arg[3]:match('^(.*)channels/testing/payload/'))
+    package.path=launcher..'addons/vanacore/soulspire_core/?.lua;'..package.path
+    local service=dofile(core..'core/data_service.lua')
+    local skills=service.resolve_eligible_weapon_skills('RNG','huntsman')
+    assert(skills[5] and skills[25] and skills[26] and not skills[2])
+end
 local resources=require('windower.res.weapon_skills')
 local callbacks,active,labels={},1,{}
 local unlocks,level={},75
