@@ -521,35 +521,32 @@ E.crimsonduelist = {
 
 E.aegistemplar = {
     pips = {
-        core  = 'Build: blocking with a Shield, casting Flash, or using Shield Bash with Club + Shield equipped builds Aegis Zeal (up to 5). Spend: at 5 Zeal (or on Judgment Gavel / Club weaponskills), you detonate Holy Nova for AoE Light threat, +8% Max MP and a party -10% damage taken aura.',
-        scale = 'Divine Intercept passively redirects 25% of damage taken by nearby allies (40% during Aegis Consecration) onto you at a 20% discount.',
+        core  = 'Blocks, Divine Intercept and Dawn Toll build Zeal. Judgment Gavel grants three. Five Zeal empowers the next successful club skill, Flash, Shield Bash or Judgment Gavel.',
+        scale = 'Dawn Toll grants two Zeal at 2000 TP. At five Zeal, The Last Amen releases a stronger Holy Nova.',
         live  = function(c)
-            local z = math.floor(num(c.kv, 'zeal'))
-            if z <= 0 then return 'No Aegis Zeal yet. Block attacks, cast Flash or use Shield Bash with Club + Shield.' end
-            return ('%d/5 Aegis Zeal active.'):format(z)
+            local remaining = num(c.kv, 'debt_rem')
+            if remaining > 0 then return ('Debt Repaid has a third hit for %s.'):format(secs(remaining)) end
+            return ('%d/5 Zeal.'):format(num(c.kv, 'zeal'))
         end,
         nxt   = function(c)
-            local z = math.floor(num(c.kv, 'zeal'))
-            if z >= 5 then return 'Zeal is full! Detonate Holy Nova with a Club weaponskill or Judgment Gavel.' end
-            return ('%d more Zeal reaches the 5-stack Holy Nova threshold.'):format(5 - z)
+            local z = num(c.kv, 'zeal')
+            if z >= 5 then return 'Holy Nova ready. Use The Last Amen at level 75 for a 12s party ward.' end
+            return ('%d more Zeal to reach Holy Nova.'):format(5 - z)
         end,
     },
     bar = {
-        core  = 'Aegis Consecration increases your Divine Intercept redirect to 40% while granting party mitigation, and Holy Retribution protects nearby allies with -10% damage taken.',
-        scale = 'Scales with your Max HP, VIT, MND and Shield Block Rate.',
+        core  = 'Keep a club and shield equipped. Stay above 35% HP and within 10 yalms to intercept damage for allies.',
+        scale = 'Second Heart doubles your personal heal at 35% HP or lower.',
         live  = function(c)
             local cr = num(c.kv, 'consec_rem')
-            if cr > 0 then return ('Aegis Consecration active for %s (40%% ally damage intercept).'):format(secs(cr)) end
+            if cr > 0 then return ('Aegis Consecration active for %s. Vesper Seal can guard the party.'):format(secs(cr)) end
             local rr = num(c.kv, 'retrib_rem')
-            if rr > 0 then return ('Holy Retribution aura (-10%% party damage taken) active for %s.'):format(secs(rr)) end
+            if rr > 0 then return ('Holy Retribution protects allies for %s.'):format(secs(rr)) end
             local zr = num(c.kv, 'zeal_rem')
-            if zr > 0 then return ('Aegis Zeal lasts %s.'):format(secs(zr)) end
+            if zr > 0 then return ('Zeal lasts %s.'):format(secs(zr)) end
             return 'No active Consecration or Retribution window.'
         end,
-        nxt   = function(c)
-            if num(c.kv, 'consec_rem') <= 0 then return 'Use Aegis Consecration before a party-wide attack to intercept 40% of ally damage.' end
-            return 'Keep blocking and weaving Club weaponskills to refresh Holy Retribution.'
-        end,
+        nxt = function() return 'Use Aegis Consecration before party damage. Follow an interception with Debt Repaid.' end,
     },
 }
 E.defender = E.aegistemplar

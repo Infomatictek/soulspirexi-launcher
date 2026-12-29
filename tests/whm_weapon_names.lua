@@ -5,7 +5,7 @@ local resources=require('windower.res.weapon_skills')
 local callbacks,active,labels={},1,{}
 local visible=true
 local job=3
-local registry=dofile(core..'core/soul_registry_generated.lua')
+local registry=dofile((arg[3] or core)..'core/soul_registry_generated.lua')
 vana={
     events={on=function(key,fn) callbacks[key]=fn end},
     game={self=function() return 1 end,entity_by_id=function() return {name='Chime'} end},
@@ -40,12 +40,18 @@ for line in io.lines(core..'data/soul_actions.tsv') do
         visible=false
         check('text_out',command)
         visible=true
-        job,active=7,2
+        job,active=7,arg[3] and 0 or 2
         check('text_out',command)
         job,active=2,3
         check('text_out',command)
         n=n+1
     end
 end
-assert(n==222, n)
+assert(n==(arg[3] and 230 or 222), n)
+if arg[3] then
+    local layout=dofile(core..'soulhud/soulhud_layout.lua')
+    local ready=layout.build('defender',{zeal=5,debt_rem=8,retrib_rem=12})
+    assert(ready.pips.right=='Debt Repaid 8s' and ready.pips.glow and ready.bar.max==12)
+    assert(not layout.build('aegistemplar',{debt_rem=0}).pips.right)
+end
 print('PASS macros, targets, waits and local combat lines for '..n..' techniques')

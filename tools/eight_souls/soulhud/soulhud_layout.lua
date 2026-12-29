@@ -950,16 +950,18 @@ BESPOKE.aegistemplar = function(kv)
     local cRem  = num(kv, 'consec_rem')
     local rRem  = num(kv, 'retrib_rem')
     local zRem  = num(kv, 'zeal_rem')
+    local debt = num(kv, 'debt_rem')
+    local right = debt > 0 and ('Debt Repaid %ds'):format(debt) or nil
     local bar
     if cRem > 0 then
-        bar = timerBar('consec', 'Consecration', cRem, 'Idle', 15)
+        bar = timerBar('consec', 'Consecration', cRem, 'Idle', 10)
     elseif rRem > 0 then
-        bar = timerBar('retrib', 'Holy Retribution', rRem, 'Idle', 8)
+        bar = timerBar('retrib', 'Holy Retribution', rRem, 'Idle', math.max(8, rRem))
     else
         bar = timerBar('zeal', 'Aegis Zeal', zRem, 'Idle', 30)
     end
     return {
-        pips = pips('Zeal', zeal, 5, 'gold', zeal >= 5),
+        pips = pips('Zeal', zeal, 5, 'gold', zeal >= 5, right),
         bar  = bar,
     }
 end

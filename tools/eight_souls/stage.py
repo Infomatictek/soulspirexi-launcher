@@ -78,6 +78,19 @@ def main():
     hud = list((HERE / 'soulhud').glob('*.lua'))
     if len(hud) != 3:
         raise SystemExit('Incomplete HUD overlay')
+    # Enable the new English macro / local log names only in this paired overlay.
+    names = CORE / 'core/weapon_names.lua'
+    source = (PAYLOAD / names).read_text(encoding='utf8')
+    before = 'if who.job == 7 then return who.branch == 1 or who.branch == 3 end'
+    after = 'if who.job == 7 then return who.branch == 1 or who.branch == 2 or who.branch == 3 end'
+    if before not in source and after not in source:
+        raise SystemExit('Review the Paladin macro gate in the paired client')
+    translated = source.replace(before, after).encode('utf8')
+    if not args.check:
+        (out / names).parent.mkdir(parents=True, exist_ok=True)
+        (out / names).write_bytes(translated)
+    if (out / names).read_bytes() != translated:
+        raise SystemExit('Stale Martyr weapon name mapping')
     hashes = {}
     for file in hud:
         path = out / CORE / 'soulhud' / file.name
@@ -86,7 +99,7 @@ def main():
             path.write_bytes(file.read_bytes())
         if path.read_bytes() != file.read_bytes():
             raise SystemExit(f'Unexpected HUD file: {path}')
-    for file in [*('soulhud/' + f.name for f in hud), 'data/visibility.tsv', 'data/soul_actions.tsv',
+    for file in ['core/weapon_names.lua', *('soulhud/' + f.name for f in hud), 'data/visibility.tsv', 'data/soul_actions.tsv',
                  'data/soul_guides.lua', 'data/soul-identities.json', 'data/soul-weapon-config.json',
                  'data/soul-companions.json', 'cache/manifest.json', 'cache/abilities.json', 'cache/souls.json']:
         path = out / CORE / file
