@@ -7,6 +7,20 @@ if arg[4]=='pet-tanks' then
     local service=dofile(core..'core/data_service.lua')
     local skills=service.resolve_eligible_weapon_skills('RNG','huntsman')
     assert(skills[5] and skills[25] and skills[26] and not skills[2])
+    local layout=dofile(core..'soulhud/soulhud_layout.lua')
+    for i=1,4 do
+        assert(layout.build('huntsman',{pet_id=i,sweep='0'}).pips.right=='FOCUS')
+        assert(layout.build('huntsman',{pet_id=i,sweep='1'}).pips.right=='SWEEP')
+    end
+    assert(layout.build('huntsman',{pet_id=0,sweep=1}).pips.right=='CALL BEAST')
+    local count=0
+    for row in io.lines(core..'data/soul_actions.tsv') do
+        if row:match('^huntsman\tability\t568\t') then
+            assert(row:find("Hunter's Whistle",1,true))
+            count=count+1
+        end
+    end
+    assert(count==1)
 end
 local resources=require('windower.res.weapon_skills')
 local callbacks,active,labels={},1,{}

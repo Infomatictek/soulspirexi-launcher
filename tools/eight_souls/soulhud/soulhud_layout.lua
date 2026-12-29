@@ -1194,8 +1194,9 @@ BESPOKE.huntsman = function(kv)
     local pid  = math.floor(num(kv, 'pet_id'))
     local hpp  = num(kv, 'pet_hpp')
     local info = HUNTSMAN_PETS[pid] or HUNTSMAN_PETS[0]
+    local mode = pid > 0 and (num(kv, 'sweep') == 1 and 'SWEEP' or 'FOCUS') or info[2]
     return {
-        pips = badge(info[1], info[2], pid > 0),
+        pips = badge(info[1], mode, pid > 0),
         bar  = {
             key   = 'pet_hp',
             label = pid > 0 and (info[1] .. ' HP') or 'Companion',

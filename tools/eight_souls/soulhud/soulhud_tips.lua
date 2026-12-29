@@ -737,7 +737,7 @@ E.minstrel = {
 E.huntsman = {
     pips = {
         core  = 'Axe in Main and dagger in Sub give A+ skill in both hands outside Saurian mode. Fight beside your Tusker and transfer single-target hate to it.',
-        scale = 'A landed technique heals your beast and grants 250 TP. Use an axe with a Tusker or a bow or crossbow with a Saurian.',
+        scale = "Hunter's Whistle switches automatic beast TP moves between Focus and Sweep. Sweep also hits nearby enemies fighting your party within 5 yalms of your beast.",
         live  = function(c)
             local pid = math.floor(num(c.kv, 'pet_id'))
             if pid == 1 or pid == 3 then
