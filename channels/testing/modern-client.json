@@ -16,7 +16,7 @@
     "packageSize": 96577816,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Restores Job Traits names and help for Oathbreaker, Wayfarer, Conflux, Arbiter, Trickster, Opportunist, Phantom and Lightkeeper. Close the game, run Sync / Repair on Testing, then open Abilities > Job Traits."
+    "notes": "Updates action menus, help, guides and HUDs for Conflux, Arbiter, Trickster, Opportunist, Phantom, Lightkeeper, Oathbreaker and Wayfarer. For Phantom, equip a dagger, crossbow and ordinary bolts in Ammo. Sub is optional for a status bolt. Close the game and run Sync / Repair on Testing."
   },
   "compat": {
     "profile": "compat",
@@ -29,7 +29,7 @@
     "packageSize": 96577816,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Restores Job Traits names and help for Oathbreaker, Wayfarer, Conflux, Arbiter, Trickster, Opportunist, Phantom and Lightkeeper. Close the game, run Sync / Repair on Testing, then open Abilities > Job Traits."
+    "notes": "Updates action menus, help, guides and HUDs for Conflux, Arbiter, Trickster, Opportunist, Phantom, Lightkeeper, Oathbreaker and Wayfarer. For Phantom, equip a dagger, crossbow and ordinary bolts in Ammo. Sub is optional for a status bolt. Close the game and run Sync / Repair on Testing."
   },
   "native": {
     "profile": "native",
@@ -42,8 +42,8 @@
     "packageSize": 96577816,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Restores Job Traits names and help for Oathbreaker, Wayfarer, Conflux, Arbiter, Trickster, Opportunist, Phantom and Lightkeeper. Close the game, run Sync / Repair on Testing, then open Abilities > Job Traits.",
+    "notes": "Updates action menus, help, guides and HUDs for Conflux, Arbiter, Trickster, Opportunist, Phantom, Lightkeeper, Oathbreaker and Wayfarer. For Phantom, equip a dagger, crossbow and ordinary bolts in Ammo. Sub is optional for a status bolt. Close the game and run Sync / Repair on Testing.",
     "independentFlintlockModels": true
   },
-  "manifestVersion": "2.2.3-testing.107"
+  "manifestVersion": "2.2.3-testing.108"
 }

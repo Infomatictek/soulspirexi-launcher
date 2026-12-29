@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.107",
+  "manifestVersion": "2.2.3-testing.108",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
     "version": "main-soul-levels",
@@ -9,7 +9,7 @@
     "commit": "7550afc875da317ad9987a46cfa160b457380a17",
     "dockerImage": "soulspirexi/server:main",
     "crystalJobsHooks": 27,
-    "notes": "Restores Job Traits names and help for Oathbreaker, Wayfarer, Conflux, Arbiter, Trickster, Opportunist, Phantom and Lightkeeper. Close the game, run Sync / Repair on Testing, then open Abilities > Job Traits."
+    "notes": "Updates action menus, help, guides and HUDs for Conflux, Arbiter, Trickster, Opportunist, Phantom, Lightkeeper, Oathbreaker and Wayfarer. For Phantom, equip a dagger, crossbow and ordinary bolts in Ammo. Sub is optional for a status bolt. Close the game and run Sync / Repair on Testing."
   },
   "serverName": "SoulspireXI",
   "tagline": "Faerie Companions (Eos & Titania) • Job Specs • 4-Tier Weaponskill Talent Trees",
@@ -9636,8 +9636,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/abilities.json",
       "targetPath": "vanacore/soulspire_core/cache/abilities.json",
-      "sha256": "9374f73074ac8c5a8dd6421ee7a2a8d064f3c1c6dfd6368b8dd95056d55cdd2d",
-      "size": 303207
+      "sha256": "7f5e6aabfc291934923d4a25e73453e0a7bbbab0e409b497da18225251b65ae5",
+      "size": 348689
     },
     {
       "category": "addon",
@@ -9650,15 +9650,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/manifest.json",
       "targetPath": "vanacore/soulspire_core/cache/manifest.json",
-      "sha256": "d6ea64581c064efc13e862c38164c89501b27ebbf2ff32e131a6bb8ead822016",
-      "size": 1976
+      "sha256": "28323cc687873d3ca9f6a6e2cd53ad44d837e497cc4a82a387ba612fafbabb91",
+      "size": 1978
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/souls.json",
       "targetPath": "vanacore/soulspire_core/cache/souls.json",
-      "sha256": "030f77709551ad49ff7de880840470fd7b333f417f3c13d50460a170ae151ab9",
-      "size": 130400
+      "sha256": "c90c14c61c695c7b76d625f2145750532b7db5cfc4ed60d64f97ee39dcfaec77",
+      "size": 133428
     },
     {
       "category": "addon",
@@ -9706,8 +9706,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/data_service.lua",
       "targetPath": "vanacore/soulspire_core/core/data_service.lua",
-      "sha256": "71f646318bdaed95b1ba3b8a8cd396248baaa284054fb779dc45323f7934bdf6",
-      "size": 56501
+      "sha256": "73cd6caed04891b4be872272d82ad6e63b76315e21c4250c97eb6cb04d3c2193",
+      "size": 56496
     },
     {
       "category": "addon",
@@ -9867,8 +9867,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-companions.json",
       "targetPath": "vanacore/soulspire_core/data/soul-companions.json",
-      "sha256": "4159744a3df9e97a08e4d3148bc8c4376243c0c0cc15817ada531bbd2204a0a2",
-      "size": 37295
+      "sha256": "06ade425b1964a1f3b6cdc741ef865b22b66df4a82b6269c916a62b0c34181ba",
+      "size": 37178
     },
     {
       "category": "addon",
@@ -9895,15 +9895,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_actions.tsv",
       "targetPath": "vanacore/soulspire_core/data/soul_actions.tsv",
-      "sha256": "f6a275711d2e16cd1c629ea0cc6b35a5de64f73f4478013a3ff452be8b02bda7",
-      "size": 60152
+      "sha256": "6709788a2f9f18688bab9db0570dc14eb6d14f3a8a1d27465f1895a2b5d84045",
+      "size": 76531
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/visibility.tsv",
       "targetPath": "vanacore/soulspire_core/data/visibility.tsv",
-      "sha256": "f9db7b1a0b934f61941d2306e0f275a1fc8b5a024f7f14a49da8292df222b86f",
-      "size": 19197
+      "sha256": "fedb20c5f9d9541e5c68a701152c5fceb283b1edac3d451b02be8724bd106ef7",
+      "size": 24829
     },
     {
       "category": "addon",
@@ -9993,15 +9993,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/soulhud_gauge.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_gauge.lua",
-      "sha256": "509613bb5d2c0acf78c171d1b858ff93dfa624c81fedc5cc6b955d7588133fc4",
-      "size": 35941
+      "sha256": "6db1ab862af6c838ef4ea6d9cb987a9103dfaa2ba422b464ce5104b45218a6db",
+      "size": 38102
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/soulhud_layout.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_layout.lua",
-      "sha256": "0aacd4cc78c52b5f0536aa6dc346d383ee393ae3ef3f087daec72d8c085a8db4",
-      "size": 68055
+      "sha256": "7926a2b3fbe86cddcab11b8248058bf9ecb69c37e2532563fccf320bde06265c",
+      "size": 82958
     },
     {
       "category": "addon",
@@ -10042,8 +10042,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/soulhud_tips.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_tips.lua",
-      "sha256": "e27f1af64835b79176790dda9b44b7f8f3952d4a5bd58dac3bad25facfa3aa55",
-      "size": 99443
+      "sha256": "78dcf955ce5fd5b83d3e59e7afe625811b9ecb3a54e31f17b33c6048b5b3c738",
+      "size": 108459
     },
     {
       "category": "addon",
@@ -11134,8 +11134,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_guides.lua",
       "targetPath": "vanacore/soulspire_core/data/soul_guides.lua",
-      "sha256": "68c972a9fe5988d3826daf006d581213b45b59a05ec5383491495b67c8d7879e",
-      "size": 406083
+      "sha256": "a15d13eac61b1565634fa607285bf2819d89b4fd4c9ce174e45335ae5e488609",
+      "size": 407728
     },
     {
       "category": "addon",
@@ -13539,8 +13539,8 @@
     "packageCount": 6
   },
   "candidateId": "default-27hook",
-  "version": "2.2.3-testing.107",
-  "notes": "Restores Job Traits names and help for Oathbreaker, Wayfarer, Conflux, Arbiter, Trickster, Opportunist, Phantom and Lightkeeper. Close the game, run Sync / Repair on Testing, then open Abilities > Job Traits.",
+  "version": "2.2.3-testing.108",
+  "notes": "Updates action menus, help, guides and HUDs for Conflux, Arbiter, Trickster, Opportunist, Phantom, Lightkeeper, Oathbreaker and Wayfarer. For Phantom, equip a dagger, crossbow and ordinary bolts in Ammo. Sub is optional for a status bolt. Close the game and run Sync / Repair on Testing.",
   "modernClient": {
     "engine": "vanacore",
     "version": "0.9.57-soulspire",
@@ -13559,7 +13559,7 @@
       "packageSize": 96577816,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Restores Job Traits names and help for Oathbreaker, Wayfarer, Conflux, Arbiter, Trickster, Opportunist, Phantom and Lightkeeper. Close the game, run Sync / Repair on Testing, then open Abilities > Job Traits."
+      "notes": "Updates action menus, help, guides and HUDs for Conflux, Arbiter, Trickster, Opportunist, Phantom, Lightkeeper, Oathbreaker and Wayfarer. For Phantom, equip a dagger, crossbow and ordinary bolts in Ammo. Sub is optional for a status bolt. Close the game and run Sync / Repair on Testing."
     },
     "compat": {
       "profile": "compat",
@@ -13572,7 +13572,7 @@
       "packageSize": 96577816,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Restores Job Traits names and help for Oathbreaker, Wayfarer, Conflux, Arbiter, Trickster, Opportunist, Phantom and Lightkeeper. Close the game, run Sync / Repair on Testing, then open Abilities > Job Traits."
+      "notes": "Updates action menus, help, guides and HUDs for Conflux, Arbiter, Trickster, Opportunist, Phantom, Lightkeeper, Oathbreaker and Wayfarer. For Phantom, equip a dagger, crossbow and ordinary bolts in Ammo. Sub is optional for a status bolt. Close the game and run Sync / Repair on Testing."
     },
     "native": {
       "profile": "native",
@@ -13585,10 +13585,10 @@
       "packageSize": 96577816,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Restores Job Traits names and help for Oathbreaker, Wayfarer, Conflux, Arbiter, Trickster, Opportunist, Phantom and Lightkeeper. Close the game, run Sync / Repair on Testing, then open Abilities > Job Traits.",
+      "notes": "Updates action menus, help, guides and HUDs for Conflux, Arbiter, Trickster, Opportunist, Phantom, Lightkeeper, Oathbreaker and Wayfarer. For Phantom, equip a dagger, crossbow and ordinary bolts in Ammo. Sub is optional for a status bolt. Close the game and run Sync / Repair on Testing.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.107"
+    "manifestVersion": "2.2.3-testing.108"
   },
   "retailCompatibility": [
     {

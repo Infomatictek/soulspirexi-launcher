@@ -1,6 +1,8 @@
 """Check the actual Testing tables and character cache against Main's eight trait kits."""
 import json
 from pathlib import Path
+import shutil
+import subprocess
 import unittest
 
 
@@ -122,3 +124,70 @@ class EightSoulTraits(unittest.TestCase):
                     self.assertLessEqual(len(fields[0].encode("ascii")), 16, slot)
                     self.assertTrue(fields[1].strip(), slot)
                     self.assertLessEqual(len(fields[1].encode("ascii")), 120, slot)
+
+
+class EightSoulKits(unittest.TestCase):
+    # Ability carrier IDs are shared across branches. Check the name in each
+    # branch as well as the size of that Soul's full non-trait action list.
+    ACTIONS = {
+        "scarletweaver": (14, 784, "Arcane Focus"),
+        "royaltactician": (63, 759, "Composure"),
+        "trickster": (17, 553, "Steal Strength"),
+        "bandit": (15, 553, "Gap: Overextend"),
+        "phantom": (14, 553, "Pilfer"),
+        "templar": (22, 559, "Grace"),
+        "oathbreaker": (27, 789, "Condemnation"),
+        "blackbelt": (25, 739, "Iron Palm"),
+    }
+
+    def test_menu_and_unlocks_match_character_cache(self):
+        def rows(filename):
+            result = {}
+            for line in (CORE / "data" / filename).read_text(encoding="utf-8").splitlines():
+                fields = line.split("\t")
+                if fields[0] in KITS:
+                    key = fields[0], fields[1], int(fields[2])
+                    self.assertNotIn(key, result)
+                    result[key] = fields[3:]
+            return result
+
+        labels, rules = rows("soul_actions.tsv"), rows("visibility.tsv")
+        self.assertEqual(labels.keys(), rules.keys())
+        entries = json.loads((CORE / "cache/abilities.json").read_bytes())["entries"]
+        souls = {s["id"]: s for s in json.loads((CORE / "cache/souls.json").read_bytes())["souls"]}
+        guides = (CORE / "data/soul_guides.lua").read_text(encoding="utf-8")
+        for key, (count, slot, title) in self.ACTIONS.items():
+            with self.subTest(soul=key):
+                sid = KITS[key][2]
+                self.assertEqual(labels[key, "ability", slot][0], title)
+                owned = [e for e in entries if e["soulId"] == sid]
+                self.assertEqual(len(owned), count + len(KITS[key][3]))
+                self.assertEqual(len(owned), sum(k[0] == key for k in labels))
+                self.assertEqual(len({e["id"] for e in owned}), len(owned))
+                for kind in ("ability", "spell", "trait"):
+                    self.assertEqual(souls[sid][kind + "Ids"], [e["id"] for e in owned if e["kind"] == kind])
+                for entry in owned:
+                    kind, number = entry["kind"], entry["actionId"]
+                    self.assertEqual(entry["id"], f"{sid}_{kind}_{number}")
+                    row = key, "ability" if kind == "trait" else kind, number
+                    self.assertEqual(labels[row], [entry["name"], entry["description"]])
+                    self.assertEqual(rules[row], [str(entry["unlockLevel"]), "unlock"])
+                    for value, limit in zip(labels[row], (16, 120)):
+                        self.assertTrue(0 < len(value.strip().encode("ascii")) <= limit)
+                self.assertIn(f'key = "{key}", id = "{sid}"', guides)
+        self.assertNotIn("Spellweave", guides)
+        self.assertNotIn("Bladeweave", guides)
+        self.assertFalse(any("Yin" in fields[1] for row, fields in labels.items() if row[0] == "scarletweaver"))
+
+    def test_testing_hud_decodes_server_packets(self):
+        script = Path(__file__).with_name("eight_soul_hud.lua")
+        base = Path(__file__).resolve().parents[1] / "addons/vanacore/soulspire_core"
+        try:
+            from lupa.luajit21 import LuaRuntime
+        except ImportError:
+            binary = shutil.which("luajit")
+            if not binary:
+                self.skipTest("LuaJIT unavailable")
+            subprocess.run([binary, str(script), str(CORE), str(base)], check=True)
+        else:
+            LuaRuntime().eval("loadfile")(str(script))(str(CORE), str(base))

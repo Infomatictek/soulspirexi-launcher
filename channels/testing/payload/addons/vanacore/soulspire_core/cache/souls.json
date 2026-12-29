@@ -1,6 +1,6 @@
 {
-  "contentHash": "8efbdc71f470",
-  "contentVersion": "2026.11.22-66-souls-approved+6b17bae4.8efbdc71f470",
+  "contentHash": "88a57b437986",
+  "contentVersion": "2026.11.22-66-souls-approved+6b17bae4.88a57b437986",
   "entitiesVersion": "2026.11.22-phase4-complete",
   "idLockStatus": "locked",
   "minCoreSchemaVersion": 1,
@@ -172,7 +172,7 @@
       "jobId": 2,
       "jobKey": "MNK",
       "legacyAliases": [],
-      "lore": "A serene master of the quarterstaff and martial stillness who turns an opponent\u2019s own momentum into poise and unshakable footing.",
+      "lore": "A serene master of the quarterstaff and martial stillness who turns an opponent’s own momentum into poise and unshakable footing.",
       "reqLevel": 10,
       "roleCategory": "tank",
       "roleLabel": "Staff Evasion & Counter Tank",
@@ -225,8 +225,17 @@
     {
       "abbreviation": "WAY",
       "abilityIds": [
+        "mnk_dps_ability_739",
+        "mnk_dps_ability_765",
+        "mnk_dps_ability_781",
+        "mnk_dps_ability_551",
+        "mnk_dps_ability_548",
+        "mnk_dps_ability_529",
         "mnk_dps_ability_549",
-        "mnk_dps_ability_550"
+        "mnk_dps_ability_550",
+        "mnk_dps_ability_594",
+        "mnk_dps_ability_552",
+        "mnk_dps_ability_664"
       ],
       "branchId": 3,
       "calling": "strikers",
@@ -234,8 +243,9 @@
       "canonicalKey": "blackbelt",
       "displayName": "Wayfarer",
       "highlights": [
-        "Land a hand strike and a natural kick in the same round.",
-        "Use Combo before the next round or save TP for a steadier lead punch. Switching targets clears the step."
+        "Fight barehanded or equip a hand-to-hand weapon. Choose Iron Palm for critical hits or Dancing Crane for kicks.",
+        "In Flowing River, use Combo, Dragon Kick and Shoulder Tackle to link all three technique families.",
+        "Choose your discipline before Hundred Fists. You cannot switch until it ends."
       ],
       "icon": "blackbelt",
       "iconPath": "crystalsocket/assets/blackbelt.png",
@@ -249,7 +259,7 @@
       "roleCategory": "dps",
       "roleLabel": "Hand-to-Hand Martial DPS",
       "spellIds": [],
-      "summary": "Use fists or hand-to-hand weapons to set up Third Step.",
+      "summary": "Switch between Iron Palm, Dancing Crane and Flowing River. Chain fist, kick and impact techniques with hand-to-hand weapons or bare fists.",
       "traitIds": [
         "mnk_dps_trait_1559",
         "mnk_dps_trait_1775",
@@ -446,7 +456,7 @@
       "jobId": 4,
       "jobKey": "BLM",
       "legacyAliases": [],
-      "lore": "A stargazing archmage who reads celestial alignments to call down cataclysmic astral forces upon Vana\u2019diel\u2019s mightiest foes.",
+      "lore": "A stargazing archmage who reads celestial alignments to call down cataclysmic astral forces upon Vana’diel’s mightiest foes.",
       "reqLevel": 10,
       "roleCategory": "dps",
       "roleLabel": "Damage",
@@ -492,7 +502,7 @@
       "jobId": 4,
       "jobKey": "BLM",
       "legacyAliases": [],
-      "lore": "A selfless conduit of arcane current who binds their own aetheric flow to an ally, amplifying a fellow caster\u2019s grandest incantations.",
+      "lore": "A selfless conduit of arcane current who binds their own aetheric flow to an ally, amplifying a fellow caster’s grandest incantations.",
       "reqLevel": 10,
       "roleCategory": "support",
       "roleLabel": "Support",
@@ -532,7 +542,7 @@
       ],
       "branchId": 3,
       "calling": "vanguard",
-      "callingTag": "Tank \u00b7 Hybrid Support",
+      "callingTag": "Tank · Hybrid Support",
       "canonicalKey": "necromancer",
       "displayName": "Necromancer",
       "highlights": [
@@ -605,16 +615,21 @@
     },
     {
       "abbreviation": "ARB",
-      "abilityIds": [],
+      "abilityIds": [
+        "rdm_support_ability_759",
+        "rdm_support_ability_532",
+        "rdm_support_ability_787",
+        "rdm_support_ability_595"
+      ],
       "branchId": 2,
       "calling": "tacticians",
       "callingTag": "Support",
       "canonicalKey": "royaltactician",
       "displayName": "Arbiter",
       "highlights": [
-        "Break Stride and Seize Initiative open Advance. Obscure Aim and Quiet Front open Recompose.",
-        "Lv.30 Unravel Defense repeats the last issued order. Lv.50+ a full resist can grant a half-potency order.",
-        "A new enfeeble replaces the pending order. Same-kind orders use the highest potency already active on the recipient."
+        "Open with Haste and Refresh. Bind Cure to an ally who expects to take damage.",
+        "Temporal Stasis delays part of the damage. Heal the ally to pay it back before it comes due.",
+        "Borrowed Time lends one early ability use. The remaining cooldown carries over."
       ],
       "icon": "royaltactician",
       "iconPath": null,
@@ -623,18 +638,64 @@
       "jobId": 5,
       "jobKey": "RDM",
       "legacyAliases": [],
-      "lore": "A courtly strategist of San d\u2019Orian and Jeunoan tradition who reads the ebb of battle to issue decisive, tailored commands.",
+      "lore": "A courtly strategist of San d’Orian and Jeunoan tradition who reads the ebb of battle to issue decisive, tailored commands.",
       "reqLevel": 10,
       "roleCategory": "support",
       "roleLabel": "Support",
       "spellIds": [
-        "rdm_support_spell_break-stride",
-        "rdm_support_spell_obscure-aim",
-        "rdm_support_spell_quiet-front",
-        "rdm_support_spell_seize-initiative",
-        "rdm_support_spell_unravel-defense"
+        "rdm_support_spell_57",
+        "rdm_support_spell_109",
+        "rdm_support_spell_106",
+        "rdm_support_spell_108",
+        "rdm_support_spell_43",
+        "rdm_support_spell_48",
+        "rdm_support_spell_60",
+        "rdm_support_spell_61",
+        "rdm_support_spell_62",
+        "rdm_support_spell_63",
+        "rdm_support_spell_64",
+        "rdm_support_spell_65",
+        "rdm_support_spell_1",
+        "rdm_support_spell_23",
+        "rdm_support_spell_258",
+        "rdm_support_spell_96",
+        "rdm_support_spell_99",
+        "rdm_support_spell_107",
+        "rdm_support_spell_113",
+        "rdm_support_spell_114",
+        "rdm_support_spell_115",
+        "rdm_support_spell_2",
+        "rdm_support_spell_116",
+        "rdm_support_spell_72",
+        "rdm_support_spell_73",
+        "rdm_support_spell_74",
+        "rdm_support_spell_75",
+        "rdm_support_spell_76",
+        "rdm_support_spell_77",
+        "rdm_support_spell_78",
+        "rdm_support_spell_117",
+        "rdm_support_spell_118",
+        "rdm_support_spell_216",
+        "rdm_support_spell_253",
+        "rdm_support_spell_119",
+        "rdm_support_spell_3",
+        "rdm_support_spell_260",
+        "rdm_support_spell_110",
+        "rdm_support_spell_143",
+        "rdm_support_spell_111",
+        "rdm_support_spell_44",
+        "rdm_support_spell_45",
+        "rdm_support_spell_259",
+        "rdm_support_spell_4",
+        "rdm_support_spell_46",
+        "rdm_support_spell_54",
+        "rdm_support_spell_84",
+        "rdm_support_spell_47",
+        "rdm_support_spell_55",
+        "rdm_support_spell_49",
+        "rdm_support_spell_97"
       ],
-      "summary": "Choose a useful enfeeble, then make the tactical decision of who receives your order.",
+      "summary": "Prepare party enhancements and rescue spells. Lend allies an early ability use or delay incoming damage so healers can repay it.",
       "traitIds": [
         "rdm_support_trait_1774",
         "rdm_support_trait_1775",
@@ -648,16 +709,18 @@
     },
     {
       "abbreviation": "CFL",
-      "abilityIds": [],
+      "abilityIds": [
+        "rdm_dps_ability_784"
+      ],
       "branchId": 3,
       "calling": "strikers",
       "callingTag": "Damage",
       "canonicalKey": "scarletweaver",
       "displayName": "Conflux",
       "highlights": [
-        "Lv.10: Spellweave enters Yin and Bladeweave enters Yang. Start in Yang on activation.",
-        "Combat form changes share a 12s recast and a 2s offensive recovery. Change freely outside combat.",
-        "Lv.30/50/70 unlock stronger spells and raise the active form bonus from 15% to 18/22/25%."
+        "Equip a sword and land two elemental spells on the same foe to create a fusion.",
+        "Use Arcane Focus to choose a fusion. Rupture deals part of its remaining damage immediately.",
+        "Fusion weapon skills work even at zero TP. More TP strengthens the result."
       ],
       "icon": "scarletweaver",
       "iconPath": null,
@@ -671,17 +734,17 @@
       "roleCategory": "dps",
       "roleLabel": "Damage",
       "spellIds": [
-        "rdm_dps_spell_copper-stitch",
-        "rdm_dps_spell_gale-needle",
-        "rdm_dps_spell_rime-stitch",
-        "rdm_dps_spell_scarlet-spindle",
-        "rdm_dps_spell_searing-needle",
-        "rdm_dps_spell_storm-needle",
-        "rdm_dps_spell_tempest-loom",
-        "rdm_dps_spell_tide-stitch",
-        "rdm_dps_spell_violet-shuttle"
+        "rdm_dps_spell_144",
+        "rdm_dps_spell_149",
+        "rdm_dps_spell_154",
+        "rdm_dps_spell_159",
+        "rdm_dps_spell_164",
+        "rdm_dps_spell_169",
+        "rdm_dps_spell_145",
+        "rdm_dps_spell_165",
+        "rdm_dps_spell_156"
       ],
-      "summary": "Commit to one offensive form. Yin focuses elemental spell damage. Yang focuses ordinary Sword swings.",
+      "summary": "Pair six elements into 21 fusions. Use a sword to release, copy, split or combine the damage still waiting to land.",
       "traitIds": [
         "rdm_dps_trait_1774",
         "rdm_dps_trait_1775",
@@ -698,16 +761,27 @@
     },
     {
       "abbreviation": "TRK",
-      "abilityIds": [],
+      "abilityIds": [
+        "thf_support_ability_553",
+        "thf_support_ability_740",
+        "thf_support_ability_833",
+        "thf_support_ability_840",
+        "thf_support_ability_662",
+        "thf_support_ability_673",
+        "thf_support_ability_680",
+        "thf_support_ability_682",
+        "thf_support_ability_596",
+        "thf_support_ability_788"
+      ],
       "branchId": 1,
       "calling": "tacticians",
       "callingTag": "Support",
       "canonicalKey": "trickster",
       "displayName": "Trickster",
       "highlights": [
-        "Pass the Blame unlocks at Lv.10. Position an ally between yourself and the enemy to route threat.",
-        "A damaging Dagger or Sword WS applies 5/7/9/12% Attack Down for 16s, once every 20s.",
-        "A missed WS, an immunity or existing Attack Down keeps the cooldown available. Suppression works solo."
+        "Equip a dagger and steal up to three attributes for your party. Steal Momentum has its own timer.",
+        "Use Rigged Blade to weaken an incoming attack or Sleight of Hand to take more enemy TP.",
+        "Use Pass the Blame on your tank before your next damaging round or weapon skill."
       ],
       "icon": "trickster",
       "iconPath": null,
@@ -721,7 +795,7 @@
       "roleCategory": "support",
       "roleLabel": "Support",
       "spellIds": [],
-      "summary": "Position behind the party member who should take threat, and weaken the enemy with well-timed weapon skills.",
+      "summary": "Steal enemy attributes and share resources with your party. A single dagger lets you sabotage attacks and direct enmity to your tank.",
       "traitIds": [
         "thf_support_trait_1774",
         "thf_support_trait_1775",
@@ -739,16 +813,27 @@
     },
     {
       "abbreviation": "OPP",
-      "abilityIds": [],
+      "abilityIds": [
+        "thf_dps_ability_553",
+        "thf_dps_ability_740",
+        "thf_dps_ability_833",
+        "thf_dps_ability_840",
+        "thf_dps_ability_662",
+        "thf_dps_ability_673",
+        "thf_dps_ability_556",
+        "thf_dps_ability_588",
+        "thf_dps_ability_667",
+        "thf_dps_ability_668"
+      ],
       "branchId": 2,
       "calling": "strikers",
       "callingTag": "Damage",
       "canonicalKey": "bandit",
       "displayName": "Opportunist",
       "highlights": [
-        "Find the Gap creates a personal opening. Existing enemy Defense Down also qualifies.",
-        "Opportunism refunds 75/100/125/150 TP on a qualified damaging weapon skill. 12s personal lockout.",
-        "Back Alley Strike prepares a positional critical attack. Both actions unlock at Lv.10."
+        "Equip two daggers. After the enemy lands a hit, use Rend to deepen Laceration.",
+        "Use Find the Gap to open a weakness when the enemy will not give you one.",
+        "No Mercy gains damage from every injury rank and leaves the injuries in place."
       ],
       "icon": "bandit",
       "iconPath": null,
@@ -757,12 +842,12 @@
       "jobId": 6,
       "jobKey": "THF",
       "legacyAliases": [],
-      "lore": "A ruthless opportunist of back-alley steel who spots the faintest crack in a foe\u2019s guard and strikes without hesitation.",
+      "lore": "A ruthless opportunist of back-alley steel who spots the faintest crack in a foe’s guard and strikes without hesitation.",
       "reqLevel": 10,
       "roleCategory": "dps",
       "roleLabel": "Damage",
       "spellIds": [],
-      "summary": "Time a landed Dagger or Sword weapon skill to exploit a weakness and reclaim TP.",
+      "summary": "Exploit openings with two daggers. Build four lasting injuries, then use No Mercy to turn their combined severity into damage.",
       "traitIds": [
         "thf_dps_trait_1774",
         "thf_dps_trait_1775",
@@ -776,16 +861,23 @@
     },
     {
       "abbreviation": "PTM",
-      "abilityIds": [],
+      "abilityIds": [
+        "thf_tank_ability_553",
+        "thf_tank_ability_555",
+        "thf_tank_ability_557",
+        "thf_tank_ability_596",
+        "thf_tank_ability_554",
+        "thf_tank_ability_533"
+      ],
       "branchId": 3,
       "calling": "vanguard",
       "callingTag": "Tank",
       "canonicalKey": "phantom",
       "displayName": "Phantom",
       "highlights": [
-        "Phantom's Dare unlocks at Lv.10, adds base 180 CE / 650 VE, and arms a one-hit magic/breath guard for 6s.",
-        "Guard mitigation scales from 8% to 10/12/15%. Ordinary hits never spend it.",
-        "Genuine melee evades reinforce threat every 2s with a Dagger or Katana equipped."
+        "Equip a dagger in Main, a crossbow in Ranged and ordinary bolts in Ammo. Leave Sub empty or add a status bolt for its coating.",
+        "Pull with Pilfer, then use Fence within 30 seconds to spend the stolen trick.",
+        "Pilfer within six seconds of an enemy spell or special move to enhance the trick."
       ],
       "icon": "phantom",
       "iconPath": null,
@@ -799,7 +891,7 @@
       "roleCategory": "tank",
       "roleLabel": "Tank",
       "spellIds": [],
-      "summary": "A Dagger or Katana evasion tank that opens with direct threat and maintains it as enemy swings miss.",
+      "summary": "Hold enemy attention with a dagger and crossbow. Steal defensive tricks, evade attacks and choose a bolt coating for each threat.",
       "traitIds": [
         "thf_tank_trait_1774",
         "thf_tank_trait_1775",
@@ -815,10 +907,17 @@
     {
       "abbreviation": "LTK",
       "abilityIds": [
-        "pld_healer_ability_chivalry",
-        "pld_healer_ability_crusader-s-aegis",
-        "pld_healer_ability_holy-radiance",
-        "pld_healer_ability_majesty"
+        "pld_healer_ability_559",
+        "pld_healer_ability_560",
+        "pld_healer_ability_604",
+        "pld_healer_ability_669",
+        "pld_healer_ability_787",
+        "pld_healer_ability_785",
+        "pld_healer_ability_790",
+        "pld_healer_ability_534",
+        "pld_healer_ability_670",
+        "pld_healer_ability_705",
+        "pld_healer_ability_767"
       ],
       "branchId": 1,
       "calling": "tacticians",
@@ -826,11 +925,9 @@
       "canonicalKey": "templar",
       "displayName": "Lightkeeper",
       "highlights": [
-        "Passives (Lv10/30/50/70+): +14/18/22/26% HP & MP, +10/16/22/28 MND & VIT, +18/26/34/42% Cure Potency, +15/25/35/45% Fast Cast, -25/35/45/60 Enmity, +4/6/8/12 MP/tick Refresh, +10/14/18/22% Block, 100% SIRD w/ Shield.",
-        "Perpetual Majesty: Always active @ Lv10+ (0s lockout); single-target Cures splash to party (15y) at 100% potency; overhealing grants Light's Grace (15 + 2.2% Max HP/tick HoT, 10s).",
-        "Beacon of Light: Melee hits and Club WSs heal the lowest-HP ally (12y) for 8/11/14/18% PLD Max HP and restore +5% Max MP.",
-        "JA Enhancements: Divine Seal (20s CD, 2-debuff party cleanse), Chivalry (15s CD, 40% MP + 15% AoE heal), Rampart (-15% DT aura), Sanctuary Benediction (replaces Invincible: 100% party heal/cleanse + -20% DT).",
-        "Holy Radiance (20s CD, Club+Shield: 25% HP AoE heal + 2-debuff cleanse + 10% MP) & Crusader's Aegis (25s CD, 10s -15% DT + Knockback Immune + 2x Beacon)."
+        "Equip a club and shield. Choose Grace to heal, Resolve to guard, Purity to cleanse or Deliverance to aid recovery.",
+        "Use Beacon of Light to prioritize one ally. Cast Holy Mend when that ally needs a direct heal.",
+        "Party damage builds Light, which strengthens your healing and reduces spell costs."
       ],
       "icon": "templar",
       "iconPath": "crystalsocket/assets/templar.png",
@@ -843,8 +940,16 @@
       "reqLevel": 10,
       "roleCategory": "healer",
       "roleLabel": "Healer",
-      "spellIds": [],
-      "summary": "Frontline Holy Light & Perpetual Majesty AoE Cure Crusader (Lv10+, Club+Shield): splashes single-target Cures party-wide with Light's Grace HoTs, pulses Beacon of Light on melee/WS, and protects allies with Crusader's Aegis.",
+      "spellIds": [
+        "pld_healer_spell_1",
+        "pld_healer_spell_2",
+        "pld_healer_spell_28",
+        "pld_healer_spell_14",
+        "pld_healer_spell_3",
+        "pld_healer_spell_21",
+        "pld_healer_spell_4"
+      ],
+      "summary": "Consecrate your shield to heal, guard, cleanse or rescue allies. Build Light as your party takes damage to strengthen your cures.",
       "traitIds": [
         "pld_healer_trait_1774",
         "pld_healer_trait_1775",
@@ -883,7 +988,7 @@
       "jobId": 7,
       "jobKey": "PLD",
       "legacyAliases": [],
-      "lore": "An oathbound bastion of royal steel who steps willingly into harm\u2019s path, interposing shield and sacred vow between danger and comrades.",
+      "lore": "An oathbound bastion of royal steel who steps willingly into harm’s path, interposing shield and sacred vow between danger and comrades.",
       "reqLevel": 10,
       "roleCategory": "tank",
       "roleLabel": "Party-Intercepting Holy Bastion",
@@ -898,8 +1003,12 @@
     {
       "abbreviation": "OTB",
       "abilityIds": [
-        "pld_dps_ability_sentinel",
-        "pld_dps_ability_shield-bash"
+        "pld_dps_ability_789",
+        "pld_dps_ability_560",
+        "pld_dps_ability_558",
+        "pld_dps_ability_534",
+        "pld_dps_ability_767",
+        "pld_dps_ability_790"
       ],
       "branchId": 3,
       "calling": "strikers",
@@ -907,9 +1016,9 @@
       "canonicalKey": "oathbreaker",
       "displayName": "Oathbreaker",
       "highlights": [
-        "Condemn increases regular Great Sword damage by 10/13/16/18% and enemy damage received by 10%.",
-        "Absolve opens retaliation after a single enemy hit costs at least 8% max HP. It provides no mitigation.",
-        "Reckoning doubles against the enemy that opened retaliation. Vows can only change outside combat."
+        "Equip a great sword with an empty off hand. Use Condemnation to mark your target.",
+        "Strike the marked foe after it hits an ally to spend your Indictment.",
+        "Use !oathgear body to compare spare armor after defensive bonuses convert to damage."
       ],
       "icon": "oathbreaker",
       "iconPath": null,
@@ -923,9 +1032,23 @@
       "roleCategory": "dps",
       "roleLabel": "Damage",
       "spellIds": [
-        "pld_dps_spell_ashen-judgment"
+        "pld_dps_spell_21",
+        "pld_dps_spell_28",
+        "pld_dps_spell_100",
+        "pld_dps_spell_101",
+        "pld_dps_spell_97",
+        "pld_dps_spell_22",
+        "pld_dps_spell_102",
+        "pld_dps_spell_103",
+        "pld_dps_spell_112",
+        "pld_dps_spell_29",
+        "pld_dps_spell_104",
+        "pld_dps_spell_105",
+        "pld_dps_spell_30",
+        "pld_dps_spell_310",
+        "pld_dps_spell_311"
       ],
-      "summary": "Commit before combat to vulnerable Great Sword pressure or a reactive retaliation vow.",
+      "summary": "Turn armor into great sword and divine damage. Condemn an enemy and answer attacks against your party with an Indictment.",
       "traitIds": [
         "pld_dps_trait_1774",
         "pld_dps_trait_1775",
@@ -957,7 +1080,7 @@
       "jobId": 8,
       "jobKey": "DRK",
       "legacyAliases": [],
-      "lore": "A patient executioner of the curved scythe who watches for a foe\u2019s fleeting moment of vulnerability and harvests it in silence.",
+      "lore": "A patient executioner of the curved scythe who watches for a foe’s fleeting moment of vulnerability and harvests it in silence.",
       "reqLevel": 10,
       "roleCategory": "dps",
       "roleLabel": "Damage",
@@ -1027,7 +1150,7 @@
       "jobId": 8,
       "jobKey": "DRK",
       "legacyAliases": [],
-      "lore": "A feared hex-bearer who lays targeted maledictions upon a monster\u2019s deadliest nature, stifling ruin before it can unfold.",
+      "lore": "A feared hex-bearer who lays targeted maledictions upon a monster’s deadliest nature, stifling ruin before it can unfold.",
       "reqLevel": 10,
       "roleCategory": "support",
       "roleLabel": "Support",
@@ -1144,7 +1267,7 @@
         "Lv.10: Call Tracker, Track Quarry, Read Quarry, and Expose Quarry enable targeted party support from the first fight.",
         "Expose Quarry boosts two matching physical hits per party member at most, with a maximum of one claim per attack round.",
         "Known family bonus scales to 8/10/10/12%. Unknown family yields 4/4/4/6%. Exposure lasts 8 seconds, or 10 from Lv.50.",
-        "Lv.30: Observe the quarry\u2019s latest completed hostile action after a read. Lv.50: Choose Weakness overrides the next exposure type."
+        "Lv.30: Observe the quarry’s latest completed hostile action after a read. Lv.50: Choose Weakness overrides the next exposure type."
       ],
       "icon": "beastspeaker",
       "iconPath": null,
@@ -1153,12 +1276,12 @@
       "jobId": 9,
       "jobKey": "BST",
       "legacyAliases": [],
-      "lore": "A keen naturalist of Vana\u2019diel\u2019s ecosystems who reads a creature\u2019s lineage and guides companions toward its natural vulnerability.",
+      "lore": "A keen naturalist of Vana’diel’s ecosystems who reads a creature’s lineage and guides companions toward its natural vulnerability.",
       "reqLevel": 10,
       "roleCategory": "support",
       "roleLabel": "Support",
       "spellIds": [],
-      "summary": "Identify your quarry\u2019s physical weakness and ask your tracker to open it up for your party\u2019s regular attacks.",
+      "summary": "Identify your quarry’s physical weakness and ask your tracker to open it up for your party’s regular attacks.",
       "traitIds": [],
       "weaponMode": "vanilla",
       "weaponModeLabel": "Standard Job Weapons"
@@ -1222,7 +1345,7 @@
       "jobId": 10,
       "jobKey": "BRD",
       "legacyAliases": [],
-      "lore": "A concert virtuoso of Vana\u2019diel\u2019s ancient harmonies whose dramatic crescendos both uplift companions and shatter foes with sound.",
+      "lore": "A concert virtuoso of Vana’diel’s ancient harmonies whose dramatic crescendos both uplift companions and shatter foes with sound.",
       "reqLevel": 10,
       "roleCategory": "support",
       "roleLabel": "Magical Song Nuker",
@@ -1316,7 +1439,7 @@
       ],
       "branchId": 2,
       "calling": "vanguard",
-      "callingTag": "Tank \u00b7 Hybrid Support",
+      "callingTag": "Tank · Hybrid Support",
       "canonicalKey": "huntsman",
       "displayName": "Fangbound",
       "highlights": [
@@ -1616,7 +1739,7 @@
       "jobId": 13,
       "jobKey": "NIN",
       "legacyAliases": [],
-      "lore": "A vigilant watcher of the unseen clan who reads an enemy\u2019s smallest tell and seals away looming danger with swift hand-signs.",
+      "lore": "A vigilant watcher of the unseen clan who reads an enemy’s smallest tell and seals away looming danger with swift hand-signs.",
       "reqLevel": 10,
       "roleCategory": "support",
       "roleLabel": "Support",
@@ -1775,7 +1898,7 @@
         "smn_dps_spell_call-shiva",
         "smn_dps_spell_call-titan"
       ],
-      "summary": "Commit an avatar\u2019s element to a single target and exploit the enemy\u2019s weakest elemental resistance.",
+      "summary": "Commit an avatar’s element to a single target and exploit the enemy’s weakest elemental resistance.",
       "traitIds": [],
       "weaponMode": "vanilla",
       "weaponModeLabel": "Standard Job Weapons"
@@ -1828,9 +1951,9 @@
       "canonicalKey": "herald",
       "displayName": "Accordant",
       "highlights": [
-        "Lv.10: Invite Carbuncle or Ifrit, cast Astral Accord and follow through with the avatar\u2019s response.",
+        "Lv.10: Invite Carbuncle or Ifrit, cast Astral Accord and follow through with the avatar’s response.",
         "Astral Accord snapshots party members within 15 yalms, costs 8% Max MP and recasts in 30 seconds.",
-        "One matching direct elemental hit per member. Pets share their master\u2019s claim. The bonus scales to 8/10/10/12%.",
+        "One matching direct elemental hit per member. Pets share their master’s claim. The bonus scales to 8/10/10/12%.",
         "Shiva and Garuda open at Lv.30. Titan, Leviathan and Ramuh open at Lv.50. The window extends from 8 to 10 seconds at Lv.70."
       ],
       "icon": "herald",
@@ -1840,7 +1963,7 @@
       "jobId": 15,
       "jobKey": "SMN",
       "legacyAliases": [],
-      "lore": "A voice of the astral accords who announces an avatar\u2019s elemental chorus, uniting allies in a shared symphony of planar power.",
+      "lore": "A voice of the astral accords who announces an avatar’s elemental chorus, uniting allies in a shared symphony of planar power.",
       "reqLevel": 10,
       "roleCategory": "support",
       "roleLabel": "Support",
@@ -1853,7 +1976,7 @@
         "smn_support_spell_invite-shiva",
         "smn_support_spell_invite-titan"
       ],
-      "summary": "Invite a party to follow your avatar\u2019s element. Each member has a separate opportunity to strengthen one matching hit.",
+      "summary": "Invite a party to follow your avatar’s element. Each member has a separate opportunity to strengthen one matching hit.",
       "traitIds": [],
       "weaponMode": "vanilla",
       "weaponModeLabel": "Standard Job Weapons"
@@ -1879,7 +2002,7 @@
       "jobId": 16,
       "jobKey": "BLU",
       "legacyAliases": [],
-      "lore": "A calculating student of bestial lore who curates an arsenal of stolen monster arts to answer any foe\u2019s defenses.",
+      "lore": "A calculating student of bestial lore who curates an arsenal of stolen monster arts to answer any foe’s defenses.",
       "reqLevel": 10,
       "roleCategory": "dps",
       "roleLabel": "Damage",
@@ -2058,7 +2181,7 @@
       "jobId": 17,
       "jobKey": "COR",
       "legacyAliases": [],
-      "lore": "A daring fortune-weaver of ivory dice and phantom cards who steadies the crew\u2019s luck while flirting with audacious wagers.",
+      "lore": "A daring fortune-weaver of ivory dice and phantom cards who steadies the crew’s luck while flirting with audacious wagers.",
       "reqLevel": 10,
       "roleCategory": "support",
       "roleLabel": "Support",
@@ -2480,7 +2603,7 @@
       "jobId": 20,
       "jobKey": "SCH",
       "legacyAliases": [],
-      "lore": "A meticulous chronicler of monster lore who studies a foe\u2019s signature habits and drafts tailored countermeasures on the parchment of battle.",
+      "lore": "A meticulous chronicler of monster lore who studies a foe’s signature habits and drafts tailored countermeasures on the parchment of battle.",
       "reqLevel": 10,
       "roleCategory": "support",
       "roleLabel": "Support",
@@ -2502,7 +2625,7 @@
       "canonicalKey": "diviner",
       "displayName": "Meridian",
       "highlights": [
-        "Lv.10: Lay Meridian and step 3\u201315 yalms from your anchor to form a corridor granting +12 ACC and MACC.",
+        "Lv.10: Lay Meridian and step 3–15 yalms from your anchor to form a corridor granting +12 ACC and MACC.",
         "The corridor is two yalms from the segment center and within three vertical yalms of its interpolated height.",
         "Lv.30: Meridian Shift moves the anchor without extending duration. Scale to +20/+28/+35 ACC and MACC.",
         "Lv.50: Radius becomes 2.5 yalms. Lv.70: Lifetime increases from 30 to 40 seconds. Only the strongest covering corridor applies."
@@ -2593,7 +2716,7 @@
         "geo_dps_spell_shallow-fault",
         "geo_dps_spell_stone-chip"
       ],
-      "summary": "Predict a claimed quarry\u2019s position and erupt a single-target fault beneath it.",
+      "summary": "Predict a claimed quarry’s position and erupt a single-target fault beneath it.",
       "traitIds": [],
       "weaponMode": "vanilla",
       "weaponModeLabel": "Standard Job Weapons"
@@ -2715,7 +2838,7 @@
       "jobId": 22,
       "jobKey": "RUN",
       "legacyAliases": [],
-      "lore": "A stern sentinel of the Sacred City\u2019s arcane traditions who shifts effortlessly between honed swordplay and shimmering runic wards.",
+      "lore": "A stern sentinel of the Sacred City’s arcane traditions who shifts effortlessly between honed swordplay and shimmering runic wards.",
       "reqLevel": 10,
       "roleCategory": "tank",
       "roleLabel": "Hybrid Stance-Swapping Ward Tank",

@@ -91,6 +91,116 @@ local PUP_HEAD_NAMES = {
 
 local BESPOKE = {}
 
+-- Version 1. Positional fields keep OXHD below 224 bytes including the
+-- Soul key. A leading dollar marks plain text. Numbers are unsigned base 36.
+local fields = {
+    scarletweaver = 'count $memory $memory2 memory_time memory_target memory_fixed memory2_fixed'
+        .. ' $slot1 slot1_target slot1_next slot1_amount slot1_focus slot1_can_copy'
+        .. ' $slot2 slot2_target slot2_next slot2_amount slot2_focus slot2_can_copy'
+        .. ' $slot3 slot3_target slot3_next slot3_amount slot3_focus slot3_can_copy',
+    trickster = 'heist blame tp_shared hp_shared mp_shared steal1 steal2 steal3 steal4 steal5 steal6'
+        .. ' sabotage1 sabotage2 sabotage3 sabotage4 sabotage5 sabotage6 sabotage7 cool1 cool2 cool3 cool4 cool5 cool6 cool7',
+    bandit = 'openings laceration fracture debilitation trauma severity fatal_flaw twist dirty ruthless coup',
+    phantom = 'gear $coating slip slip_rem $pocket pocket_rem enhanced $trick trick_rem hot_pocket veil shield'
+        .. ' evade_cd double_cross mug pilfer_cd mug_cd accomplice_cd',
+    templar = 'light effective_light sanctuary hold $shield pulse beacon $beacon_name benediction aegis',
+    oathbreaker = 'condemned $condemned_name condemn_rem indict_source $indict_name indict indict_rem steel holy'
+        .. ' forsake converted forsake_bonus consecration sanctification communion',
+    blackbelt = '$style tp point heavy step pattern sequence boost focus hundred $links $profile full delay',
+}
+local columns = {}
+for key, list in pairs(fields) do
+    local defs = {}
+    for name in list:gmatch('%S+') do
+        local quoted = name:sub(1, 1) == '$'
+        defs[#defs + 1] = { key = quoted and name:sub(2) or name, text = quoted }
+    end
+    columns[key] = defs
+end
+local bindings = { 'Cure', 'Phalanx', 'Reflect', 'Erase', 'Refresh', 'Haste', 'Ward', 'Quicken', 'Stasis' }
+local enhancements = {
+    'Haste', 'Refresh', 'Phalanx', 'Regen', 'Protect', 'Shell',
+    'Barfire', 'Barblizzard', 'Baraero', 'Barstone', 'Barthunder', 'Barwater',
+    'Barsleep', 'Barpoison', 'Barparalyze', 'Barblind', 'Barsilence', 'Barpetrify', 'Barvirus',
+}
+
+-- The OXHD bridge delivers the same snapshot every frame until the next
+-- server update. Decode it once and never write through to the shared table.
+local function arbiterRow(kv, prefix, raw)
+    if #raw < 24 then return end
+    local function read(a, b) return tonumber(raw:sub(a, b or a), 36) or 0 end
+    local mask, names = read(1, 3), {}
+    for _, name in ipairs(bindings) do
+        local charge = mask % 3
+        if charge > 0 then names[#names + 1] = name .. (charge == 2 and ' x2' or '') end
+        mask = math.floor(mask / 3)
+    end
+    kv[prefix] = raw:sub(25)
+    kv[prefix .. '_bind'] = table.concat(names, ', ')
+    kv[prefix .. '_loan'] = read(4, 5)
+    kv[prefix .. '_debt'] = read(6, 9)
+    kv[prefix .. '_cap'] = read(10, 13)
+    kv[prefix .. '_ticks'] = read(14) % 6
+    kv[prefix .. '_paused'] = read(14) >= 6 and 1 or 0
+    kv[prefix .. '_active'] = read(15, 16)
+    kv[prefix .. '_armed'] = read(17, 18)
+    kv[prefix .. '_verdict'] = read(19, 20)
+    local nextBuff = enhancements[read(21)]
+    kv[prefix .. '_core'] = nextBuff and (nextBuff .. ' ' .. read(22, 24) .. 's') or ''
+end
+
+local lastKey, lastPacket, lastValues
+local function unpackState(key, packet)
+    if key == lastKey and packet == lastPacket then return lastValues end
+    local kv = {}
+    if type(packet) == 'string' and packet:sub(1, 1) == '1' and #packet <= 224 then
+        if key == 'royaltactician' then
+            kv.composure = tonumber(packet:sub(2, 4), 36) or 0
+            kv.chain = tonumber(packet:sub(5, 5), 36) or 0
+            kv.bind_cd = tonumber(packet:sub(6, 6), 36) or 0
+            kv.count = math.min(6, tonumber(packet:sub(7, 7), 36) or 0)
+            local i = 0
+            for line in packet:gmatch(',([^,]+)') do
+                if i >= kv.count then break end
+                i = i + 1
+                arbiterRow(kv, 'ally' .. i, line)
+            end
+        elseif columns[key] then
+            local tokens = (packet .. ','):gmatch('([^,]*),')
+            tokens()
+            for _, d in ipairs(columns[key]) do
+                local token = tokens() or ''
+                if d.text then kv[d.key] = token else kv[d.key] = tonumber(token, 36) or 0 end
+            end
+        end
+    end
+    lastKey, lastPacket, lastValues = key, packet, kv
+    return kv
+end
+
+local function clock(n, idle)
+    if n <= 0 then return idle or 'Ready' end
+    if n >= 60 then return ('%dm%02d'):format(math.floor(n / 60), n % 60) end
+    return math.ceil(n) .. 's'
+end
+
+local function note(rows, text, right, tone, detail)
+    local row = { text = text, right = right, tone = tone, detail = detail }
+    rows[#rows + 1] = row
+    return row
+end
+
+local function meter(key, label, cur, max, notches, right)
+    return { key = key, label = label, cur = cur, max = math.max(1, max), fmt = 'num', notches = notches, right = right }
+end
+
+local function identifier(kv, label, id)
+    local name = str(kv, label)
+    if name ~= '' then return name end
+    if num(kv, id) > 0 then return '#' .. num(kv, id) end
+    return ''
+end
+
 -- =============================================================================
 -- 1. WAR: commander, berserker, spartan (gladiator)
 -- =============================================================================
@@ -154,32 +264,40 @@ BESPOKE.sensei = function(kv)
 end
 
 BESPOKE.blackbelt = function(kv)
-    if kv.step then
-        local ready = num(kv, 'step') == 1
-        return { pips = badge('Third Step', ready and 'Ready' or 'Punch + kick', ready),
-            bar = { key='step', label=ready and (num(kv, 'step_tp') >= 1000 and 'Combo or lead' or 'Steady lead') or 'Build TP',
-                cur=num(kv, 'step_tp'), max=3000, fmt='frac', notches=3 } }
-    end
-    local focusRem = num(kv, 'focus_rem')
-    local footRem  = num(kv, 'footwork_rem')
-    local boostRem = num(kv, 'boost_rem')
-    local hfRem    = num(kv, 'hf_rem')
-    local dodgeRem = num(kv, 'dodge_rem')
-    local stances  = first(kv, 'stances')
-    if stances == 0 then
-        stances = (focusRem > 0 and 1 or 0) + (footRem > 0 and 1 or 0) + (boostRem > 0 and 1 or 0) + (math.max(dodgeRem, hfRem) > 0 and 1 or 0)
-    end
-    local bar
-    if hfRem > 0 then
-        bar = timerBar('hf', 'Hundred Fists', hfRem, 'Idle', 45)
-    elseif footRem > 0 then
-        bar = timerBar('fw', 'Footwork Stance', footRem, 'Idle', 60)
+    local style, tp = str(kv, 'style'), first(kv, 'tp', 'step_tp')
+    local rows, cue, ready = {}, '', false
+    if style == 'Dancing Crane' then
+        local heavy = num(kv, 'heavy')
+        ready = heavy > 0
+        cue = ready and ('Impact ' .. clock(heavy)) or 'Follow-Through'
+        local feet = str(kv, 'profile')
+        note(rows, feet ~= '' and feet or 'Footwear', 'Delay ' .. num(kv, 'delay'), ready and 'active' or nil,
+            'Follow-Through primes Heavy Impact for a Kick. A Fist or Impact skill keeps it ready.')
+    elseif style == 'Flowing River' then
+        ready = num(kv, 'step') > 0
+        cue = ready and 'Third Step' or ('Pattern ' .. num(kv, 'pattern') .. '/4')
+        local links, full = str(kv, 'links'), num(kv, 'full')
+        note(rows, links ~= '' and links or 'Start a sequence', ('%d/3 families'):format(num(kv, 'sequence')), nil,
+            'Land a different weapon skill to link its family. Use Fist, Kick and Impact in any order for Perfect Sequence.')
+        if full > 0 then note(rows, 'Perfect Sequence', full .. ' rounds', 'buff') end
     else
-        bar = timerBar('focus', 'Focus / Boost', math.max(focusRem, boostRem, dodgeRem), 'Ready', 60)
+        local point = num(kv, 'point')
+        style, ready = 'Iron Palm', point > 0
+        cue = ready and ('Point ' .. clock(point)) or 'Find a point'
+        note(rows, 'Pressure Point', ready and 'Spend on a hit' or 'Awaiting a critical', ready and 'active' or 'dim')
+    end
+    local boost, focus, fists = num(kv, 'boost'), num(kv, 'focus'), num(kv, 'hundred')
+    if boost + focus + fists > 0 then
+        local active = {}
+        if boost > 0 then active[#active + 1] = 'Boost ' .. clock(boost) end
+        if focus > 0 then active[#active + 1] = 'Focus ' .. clock(focus) end
+        if fists > 0 then active[#active + 1] = 'Fists ' .. clock(fists) end
+        note(rows, table.concat(active, '   '), nil, 'buff')
     end
     return {
-        pips = pips('Forms', stances, 4, 'crimson', hfRem > 0 or boostRem > 0),
-        bar  = bar,
+        pips = badge(style, cue, ready),
+        bar = meter('way_tp', 'TP', tp, 3000, 3, tp .. ' / 3000'),
+        sight = rows,
     }
 end
 
@@ -602,81 +720,202 @@ end
 -- 5. RDM: crimsonduelist
 -- =============================================================================
 BESPOKE.scarletweaver = function(kv)
-    local form = num(kv, 'form')
-    local recovery = num(kv, 'recovery_rem')
-    local recast = num(kv, 'switch_cd')
-    local aspect = form == 1 and 'YIN · SPELLS' or 'YANG · SWORD'
+    local rows, count = {}, math.min(3, num(kv, 'count'))
+    local memory, second = str(kv, 'memory'), str(kv, 'memory2')
+    local cue = memory ~= '' and memory or 'Cast an element'
+    if second ~= '' then cue = cue .. ' + ' .. second end
+    for i = 1, count do
+        local k = 'slot' .. i
+        local wait, amount = num(kv, k .. '_next'), num(kv, k .. '_amount')
+        local focus, copy = num(kv, k .. '_focus') == 1, num(kv, k .. '_can_copy') == 1
+        local detail = ('Target #%d. %d damage remains in the fusion.'):format(num(kv, k .. '_target'), amount)
+            .. '\n' .. (focus and 'Your sword controls this fusion.' or 'Use Arcane Focus to select another fusion.')
+            .. '\n' .. (copy and 'Reverberation needs an open slot.' or 'This fusion cannot be copied again.')
+        local row = note(rows, str(kv, k), amount .. ' HP   ' .. clock(wait, 'Now'), focus and 'active' or nil, detail)
+        row.focus, row.copy = focus, copy
+    end
+    if second ~= '' then
+        note(rows, 'Refract reserves', num(kv, 'memory_fixed') .. ' + ' .. num(kv, 'memory2_fixed') .. ' HP', 'buff',
+            memory .. ' and ' .. second .. ' remain in order. Each reserve applies once.')
+    end
     return {
-        pips = pips('Aspect', form > 0 and 1 or 0, 1, form == 1 and 'azure' or 'crimson',
-            recovery == 0, string.format('%s +%d%%', aspect, num(kv,'bonus'))),
-        bar = recovery > 0 and timerBar('recover', 'Aspect Recovery', recovery, 'Idle', 2)
-            or timerBar('switch', 'Aspect Change', recast, 'Ready', 12),
+        pips = pips('Fusions', count, 3, 'violet', count == 3, cue),
+        bar = meter('fusion_memory', second ~= '' and 'Reserved imprints' or 'Spell memory',
+            num(kv, 'memory_time'), 60, 0, clock(num(kv, 'memory_time'), 'Empty')),
+        sight = rows,
     }
 end
 
 BESPOKE.oathbreaker = function(kv)
-    local vow = num(kv, 'vow')
-    local retaliation = num(kv, 'retaliate_rem')
-    local reckoning = num(kv, 'reckoning_cd')
-    local switching = num(kv, 'vow_cd')
-    local label = vow == 1 and 'CONDEMN' or (vow == 2 and 'ABSOLVE' or 'CHOOSE VOW')
-    local bar = timerBar('reckon', 'Reckoning', reckoning, 'Ready', 18)
-    if retaliation > 0 then
-        bar = timerBar('retaliate', 'Retaliation', retaliation, 'Idle', 7)
-    elseif switching > 0 then
-        bar = timerBar('vow', 'Vow Change', switching, 'Ready', 5)
+    local rows, strength = {}, num(kv, 'indict')
+    local source = identifier(kv, 'indict_name', 'indict_source')
+    local mark, duration = identifier(kv, 'condemned_name', 'condemned'), num(kv, 'condemn_rem')
+    local forsake = num(kv, 'forsake')
+    if mark ~= '' and duration > 0 then
+        note(rows, 'Condemned   ' .. mark, clock(duration), 'active',
+            'Final Verdict gains damage against this target and leaves the mark intact.')
     end
-    return { pips = pips('Vow', vow > 0 and 1 or 0, 1, 'crimson', retaliation > 0, label), bar = bar }
+    local attack = num(kv, 'converted')
+    note(rows, 'DEF to Attack   +' .. attack, forsake > 0 and ('Forsake ' .. clock(forsake)) or 'Armor',
+        forsake > 0 and 'warn' or 'dim', 'Only equipped bonuses convert. Forsake adds '
+        .. num(kv, 'forsake_bonus') .. '% to the main Light portion of a sword strike.')
+    note(rows, 'Steel ' .. num(kv, 'steel'), 'Light ' .. num(kv, 'holy'), nil,
+        'The last damaging sword action. Light includes Divine Indictment if the hit spent it.')
+    local communion = num(kv, 'communion')
+    if communion > 0 or num(kv, 'consecration') + num(kv, 'sanctification') > 0 then
+        note(rows, 'Blessings ' .. num(kv, 'consecration') .. ' / ' .. num(kv, 'sanctification'),
+            'Communion ' .. clock(communion, 'Off'), 'buff', 'Ranks show Consecration followed by Sanctification.')
+    end
+    return {
+        pips = badge('Indictment', strength > 0 and (strength .. '% ready') or 'Waiting', strength > 0),
+        bar = timerBar('indict', source ~= '' and source:sub(1, 19) or 'Retaliation', num(kv, 'indict_rem'), 'No charge', 30),
+        sight = rows,
+    }
 end
 
 BESPOKE.phantom = function(kv)
-    local guard = num(kv, 'guard_rem')
-    local dare = num(kv, 'dare_cd')
-    local activeWeapon = num(kv, 'weapon') > 0
+    local rows, gear = {}, num(kv, 'gear') == 1
+    local slip, hot = num(kv, 'slip'), num(kv, 'hot_pocket')
+    local stored, active = str(kv, 'pocket'), str(kv, 'trick')
+    local coating = str(kv, 'coating')
+    if not gear then
+        note(rows, 'Dagger + crossbow', 'Check Ammo / Sub', 'warn',
+            'Put ordinary bolts in Ammo. Leave Sub empty or equip a status bolt there.')
+    end
+    if stored ~= '' then
+        note(rows, 'Pocket   ' .. stored .. (num(kv, 'enhanced') > 0 and ' +' or ''),
+            clock(num(kv, 'pocket_rem'), 'Spent'), 'buff', 'Use Fence before this trick expires.')
+    end
+    if active ~= '' then
+        local shield = num(kv, 'shield')
+        note(rows, 'Active   ' .. active, (shield > 0 and shield .. ' HP   ' or '') .. clock(num(kv, 'trick_rem'), 'Spent'), 'active')
+    end
+    if num(kv, 'veil') > 0 then note(rows, "Viper's Veil", clock(num(kv, 'veil')), 'buff') end
+    note(rows, 'Pilfer ' .. clock(num(kv, 'pilfer_cd')), 'Mug ' .. clock(num(kv, 'mug_cd')), hot > 0 and 'active' or nil,
+        'A pocketed trick and the current defense have separate timers. Hot Pocket strengthens a timely Pilfer.')
+    note(rows, 'Accomplice ' .. clock(num(kv, 'accomplice_cd')), 'Evade ' .. clock(num(kv, 'evade_cd')))
+    local bar = hot > 0 and timerBar('hot_pocket', 'Hot Pocket', hot, 'Closed', 6)
+        or timerBar('slip', 'Slip', num(kv, 'slip_rem'), 'No stacks', 15)
     return {
-        pips = pips('Evasion Threat', activeWeapon and num(kv, 'evade_cd') == 0 and 1 or 0, 1, 'azure', guard > 0,
-            activeWeapon and (guard > 0 and 'GUARD READY' or nil) or 'EQUIP DAGGER OR KATANA'),
-        bar = guard > 0 and timerBar('guard', 'Dare Guard', guard, 'Idle', 6)
-            or timerBar('dare', "Phantom's Dare", dare, 'Ready', 18),
+        pips = pips('Slip', slip, 3, 'azure', hot > 0, gear and (coating .. '   ' .. num(kv, 'double_cross') .. '% pair') or 'Check loadout'),
+        bar = bar, sight = rows,
     }
 end
+
+local theftTypes = { 'Strength', 'Protection', 'Precision', 'Fortune', 'Resolve' }
+local traps = { 'Rigged Blade', 'Sleight of Hand', 'Underhanded Strike', 'Distracting Flourish',
+                'False Promise', 'Double Cross', 'Expose the Fraud' }
 
 BESPOKE.trickster = function(kv)
-    local suppression = num(kv, 'suppress_cd')
-    local blamed = num(kv, 'blame_ready') > 0
-    local down = num(kv, 'target_down') > 0
+    local rows, thefts, sabotage = {}, {}, 0
+    local momentum, heist = num(kv, 'steal6'), num(kv, 'heist')
+    for i, name in ipairs(theftTypes) do
+        local remaining = num(kv, 'steal' .. i)
+        if remaining > 0 then thefts[#thefts + 1] = name .. ' ' .. clock(remaining) end
+    end
+    if #thefts > 0 then
+        note(rows, table.concat(thefts, '   '), nil, 'buff',
+            'The oldest of three thefts expires on a fourth choice. Momentum has its own slot.')
+    else
+        note(rows, 'Choose a stat to steal', '0 / 3', 'dim')
+    end
+    for i, name in ipairs(traps) do
+        local remaining, cool = num(kv, 'sabotage' .. i), num(kv, 'cool' .. i)
+        if remaining > 0 then
+            sabotage = sabotage + 1
+            local right = (cool > 0 and 'Next ' .. clock(cool) or 'Armed') .. '   ' .. clock(remaining)
+            note(rows, name, right, cool > 0 and 'dim' or 'active',
+                'The last timer is the mark duration. The trigger must be ready when the enemy acts.').trap = true
+        end
+    end
+    if sabotage == 0 then note(rows, 'Sabotage', '0 / 2', 'dim') end
+    note(rows, 'Shared', ('%d TP   %d HP   %d MP'):format(num(kv, 'tp_shared'), num(kv, 'hp_shared'), num(kv, 'mp_shared')))
+    local blame = num(kv, 'blame')
+    if blame > 0 then note(rows, 'Pass the Blame', clock(blame), 'active') end
     return {
-        pips = pips('Suppression', suppression == 0 and 1 or 0, 1, 'azure', blamed,
-            blamed and 'ALIGN WITH ALLY' or (down and 'ATTACK DOWN' or nil)),
-        bar = suppression > 0 and timerBar('suppress', 'Suppression', suppression, 'Ready', 20)
-            or timerBar('blame_cd', 'Pass the Blame', num(kv, 'blame_cd'), 'Ready', 35),
+        pips = pips('Thefts', #thefts, 3, 'violet', heist > 0,
+            heist > 0 and 'Grand Heist ' .. clock(heist) or (sabotage .. ' / 2 sabotage')),
+        bar = timerBar('momentum', 'Momentum', momentum, 'Inactive', 90),
+        sight = rows,
     }
 end
 
+local woundNames = { 'laceration', 'fracture', 'debilitation', 'trauma' }
+local woundTags = { 'Lac', 'Frac', 'Debil', 'Trauma' }
+local opportunities = { 'Over', 'Expo', 'Dist', 'Exh', 'Pred', 'Unbal' }
+local preparedNames = { 'twist', 'dirty', 'ruthless', 'coup' }
+local preparedLabels = { 'Twist', 'Dirty', 'Ruthless', 'Coup' }
+
 BESPOKE.bandit = function(kv)
-    local gap = num(kv, 'gap_rem')
-    local cooldown = num(kv, 'exploit_cd')
-    local exposed = gap > 0 or num(kv, 'exposed') > 0
+    local rows, mask = {}, num(kv, 'openings')
+    local severity, fatal = num(kv, 'severity'), num(kv, 'fatal_flaw') == 1
+    local ranks, windows, prep, count = {}, {}, {}, 0
+    for i, field in ipairs(woundNames) do
+        local rank = num(kv, field)
+        ranks[i] = { label = woundTags[i] .. ' ' .. rank, active = rank > 0, full = rank == 3 }
+        prep[i] = { label = preparedLabels[i], active = num(kv, preparedNames[i]) > 0 }
+    end
+    for i, name in ipairs(opportunities) do
+        local active = math.floor(mask / 2 ^ (i - 1)) % 2 == 1
+        windows[i] = { label = name, active = active }
+        if active then count = count + 1 end
+    end
+    note(rows, 'Injuries', nil, nil, 'Laceration, Fracture, Debilitation and Trauma each reach rank three.').chips = ranks
+    note(rows, 'Openings', nil, nil, 'Overextended feeds Rend. Distracted and Predictable feed Splinter.'
+        .. '\nExposed and Unbalanced feed Cheap Shot. Exhausted feeds Aggravate.').chips = windows
+    note(rows, 'Prepared actions', nil, nil, 'Twist the Knife, Play Dirty, Ruthless Intent and Coup de Grace wait on this enemy.').chips = prep
     return {
-        pips = pips('Opportunism', exposed and 1 or 0, 1, 'gold', exposed and cooldown == 0,
-            gap > 0 and 'PERSONAL GAP' or (exposed and 'DEFENSE DOWN' or 'NO OPENING')),
-        bar = cooldown > 0 and timerBar('exploit', 'Opportunism', cooldown, 'Ready', 12)
-            or (gap > 0 and timerBar('gap', 'Personal Gap', gap, 'Idle', 15)
-                or timerBar('gap_cd', 'Find the Gap', num(kv, 'gap_cd'), 'Ready', 24)),
+        pips = badge(fatal and 'Fatal Flaw' or 'Openings', count .. ' / 6', fatal),
+        bar = meter('severity', 'Injury ranks', severity, 12, 12, severity .. ' / 12'),
+        sight = rows,
     }
 end
 
 BESPOKE.royaltactician = function(kv)
-    local pending = num(kv, 'pending')
-    local duration = num(kv, 'pending_rem')
-    local cooldown = num(kv, 'order_cd')
-    local label = pending == 1 and 'Advance' or (pending == 2 and 'Recompose' or 'No order')
-    if num(kv, 'half') > 0 then label = label .. ' (half)' end
-    return {
-        pips = pips('Order', pending > 0 and 1 or 0, 1, 'gold', pending > 0 and cooldown == 0, label),
-        bar = duration > 0 and timerBar('order', 'Pending Order', duration, 'Idle', 6)
-            or timerBar('order_cd', 'Issue Order', cooldown, 'Ready', 18),
-    }
+    local rows, debt, cap, prepared = {}, 0, 0, 0
+    for i = 1, math.min(6, num(kv, 'count')) do
+        local k = 'ally' .. i
+        local name, bound = str(kv, k), str(kv, k .. '_bind')
+        local owed, limit, ticks = num(kv, k .. '_debt'), num(kv, k .. '_cap'), num(kv, k .. '_ticks')
+        local armed, active, loan = num(kv, k .. '_armed'), num(kv, k .. '_active'), num(kv, k .. '_loan')
+        local verdict, paused = num(kv, k .. '_verdict'), num(kv, k .. '_paused') > 0
+        debt, cap = debt + owed, cap + limit
+        local tags, timers, info = {}, {}, {}
+        for item in bound:gmatch('[^,]+') do
+            tags[#tags + 1] = item:match('%a%a?%a?') .. (item:find('x2', 1, true) and '+' or '')
+            prepared = prepared + 1
+        end
+        if #tags > 0 then info[#info + 1] = 'Bound ' .. bound end
+        if loan > 0 or verdict > 0 then
+            timers[#timers + 1] = 'Loan ' .. clock(math.max(loan, verdict))
+            info[#info + 1] = 'Early use adds the full next cooldown and any surcharge to the remaining time.'
+            if verdict > 0 then info[#info + 1] = 'Extra Verdict loan ends in ' .. clock(verdict) end
+        end
+        if ticks > 0 then
+            timers[#timers + 1] = ('%d HP / %d ticks'):format(owed, ticks)
+            info[#info + 1] = ('%d HP remains over %d ticks. Next payment %d HP.'):format(owed, ticks, math.ceil(owed / ticks))
+        elseif active > 0 then
+            timers[#timers + 1] = owed .. '/' .. limit .. ' ' .. clock(active)
+            info[#info + 1] = 'Stasis collects damage for ' .. clock(active) .. '. Healing pays the balance first.'
+        elseif armed > 0 then
+            timers[#timers + 1] = 'Armed ' .. clock(armed)
+            info[#info + 1] = 'Stasis will activate on the next hostile hit.'
+        end
+        if paused then info[#info + 1] = 'Forethought pauses preparation timers. Repayment and Verdict keep running.' end
+        local core = str(kv, k .. '_core')
+        if core ~= '' then info[#info + 1] = 'Next enhancement to expire is ' .. core end
+        local short = table.concat(tags, ' ', 1, math.min(3, #tags))
+        if #tags > 3 then short = short .. ' +' .. (#tags - 3) end
+        local title = (paused and 'II ' or '') .. name .. (#tags > 0 and '   ' .. short or '')
+        local status = #timers > 0 and table.concat(timers, '   ') or (core ~= '' and core or 'Open')
+        note(rows, title, status, ticks > 0 and 'warn' or active > 0 and 'active' or paused and 'dim' or nil,
+            #info > 0 and table.concat(info, '\n') or 'No bindings, loans or deferred damage on this ally.')
+    end
+    local bind = num(kv, 'bind_cd')
+    local timing = num(kv, 'chain') > 0 and ('Chain ' .. clock(num(kv, 'chain'))) or ('Bind ' .. clock(bind))
+    local bar = cap > 0 and meter('balance', 'Deferred HP', debt, cap, 0, debt .. ' / ' .. cap)
+        or timerBar('composure', 'Composure', num(kv, 'composure'), 'Idle', 7200)
+    return { pips = badge(prepared .. (prepared == 1 and ' binding' or ' bindings'), timing, debt > 0), bar = bar, sight = rows }
 end
 
 BESPOKE.crimsonduelist = function(kv)
@@ -726,23 +965,31 @@ BESPOKE.aegistemplar = function(kv)
 end
 BESPOKE.defender = BESPOKE.aegistemplar
 
+local sanctuaries = { 'Grace', 'Resolve', 'Purity', 'Deliverance' }
+
 BESPOKE.templar = function(kv)
-    local aRem   = num(kv, 'aegis_rem')
-    local gRem   = num(kv, 'grace_rem')
-    local dRem   = num(kv, 'dseal_rem')
-    local shield = num(kv, 'shield') > 0
-    local right  = aRem > 0 and '2x BEACON' or (shield and '100% SIRD' or 'ACTIVE')
-    local bar
-    if aRem > 0 then
-        bar = timerBar('aegis', "Crusader's Aegis", aRem, 'Idle', 15)
-    elseif gRem > 0 then
-        bar = timerBar('grace', "Light's Grace", gRem, 'Idle', 10)
-    else
-        bar = timerBar('dseal', 'Divine Seal', dRem, 'Ready', 60)
+    local rows, light = {}, num(kv, 'light')
+    local mode, shield = sanctuaries[num(kv, 'sanctuary')] or 'Grace', str(kv, 'shield')
+    local hold, nextPulse = num(kv, 'hold'), num(kv, 'pulse')
+    local beacon = identifier(kv, 'beacon_name', 'beacon')
+    local emergency, aegis = num(kv, 'benediction'), num(kv, 'aegis')
+    local equipped = shield ~= '' and shield ~= 'none'
+    local phase = light >= 75 and 'Divine' or light >= 50 and 'Radiant' or light >= 25 and 'Illuminated' or 'Kindled'
+    local cue = equipped and (shield .. (nextPulse > 0 and ' ' .. clock(nextPulse) or '')) or 'Check gear'
+    if not equipped then note(rows, 'Equip a club and shield', nil, 'warn') end
+    if emergency > 0 then
+        note(rows, 'All sanctuaries   100 Light', clock(emergency), 'active',
+            'Benediction temporarily gives full Light. The gauge keeps showing how much you earned.')
     end
+    if light > 0 then
+        note(rows, 'Natural Light', hold > 0 and 'Fades in ' .. clock(hold) or 'Fading 2 / sec', hold > 0 and 'dim' or 'warn')
+    end
+    if beacon ~= '' then note(rows, 'Beacon', beacon, 'buff', 'Reserves the next shield pulse for this injured ally.') end
+    if aegis > 0 then note(rows, "Crusader's Aegis", clock(aegis), 'active') end
     return {
-        pips = badge('MAJESTY AURA', right, aRem > 0 or gRem > 0),
-        bar  = bar,
+        pips = badge(mode, cue, emergency > 0 or aegis > 0),
+        bar = meter('light', phase .. ' Light', light, 100, 4, light .. ' / 100'),
+        sight = rows,
     }
 end
 
@@ -1623,8 +1870,12 @@ function M.build(soulKey, kv, _def, _rt, _role)
     kv = kv or {}
     local fn = BESPOKE[soulKey]
     if fn then
-        local ok, res = pcall(fn, kv)
-        if ok and type(res) == 'table' then return res end
+        local values = kv.e8 and unpackState(soulKey, kv.e8) or kv
+        local ok, res = pcall(fn, values)
+        if ok and type(res) == 'table' then
+            if kv.e8 then res.values = values end
+            return res
+        end
     end
     -- Unbuilt Souls (~26 Souls without custom server spec code) intentionally return `{}`
     -- so they render only the Soul Crystal medallion + compact Soul header pill.
