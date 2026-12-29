@@ -1,6 +1,6 @@
 {
-  "contentHash": "88a57b437986",
-  "contentVersion": "2026.11.22-66-souls-approved+6b17bae4.88a57b437986",
+  "contentHash": "28cf1b595d2b",
+  "contentVersion": "2026.11.22-66-souls-approved+6b17bae4.28cf1b595d2b",
   "entitiesVersion": "2026.11.22-phase4-complete",
   "idLockStatus": "locked",
   "minCoreSchemaVersion": 1,
@@ -12,11 +12,16 @@
     {
       "abbreviation": "CDR",
       "abilityIds": [
-        "war_support_ability_battle-cadence",
-        "war_support_ability_formation-bulwark",
-        "war_support_ability_rallying-horn",
-        "war_support_ability_tactical-breach",
-        "war_support_ability_warcry"
+        "war_support_ability_544",
+        "war_support_ability_1006",
+        "war_support_ability_1007",
+        "war_support_ability_1008",
+        "war_support_ability_1009",
+        "war_support_ability_908",
+        "war_support_ability_1010",
+        "war_support_ability_1011",
+        "war_support_ability_1013",
+        "war_support_ability_1012"
       ],
       "branchId": 1,
       "calling": "tacticians",
@@ -24,12 +29,9 @@
       "canonicalKey": "commander",
       "displayName": "Commander",
       "highlights": [
-        "Passives (Lv10/30/50+): +5/8/12% Max HP, +8/16/28 Attack, +6/12/20 Acc, +4/8/12 Store TP.",
-        "Early & Rapid Warcry (Lv10, 60s CD): Shares your single active WAR stance (Berserk, Defender, Aggressor, Retaliation, or Restraint) with the party.",
-        "Tactical Breach (Lv10, 20s CD, 10s, Enemy 15y): +12/18/24/30% Skillchain DMG, +8/12/16/20% Magic Burst & Crit DMG, +100/150/200/250 TP on SC close.",
-        "Formation: Bulwark (Lv10, 25s CD, 15s, Party 10y): Stacking Phalanx (8 + 0.45*Lv), +5/10/15/20 MDEF, +12/18/25/35 Status Resist, +30/50/75/100% Knockback Resist.",
-        "Battle Cadence (Lv10, 20s CD, 12s, Party 10y): +12/18/24/30 Subtle Blow (+0/0/5/10 SB II), +10/15/22/30 Conserve TP, +8/12/16/20% Cure Rcvd.",
-        "Rallying Horn (Lv10, 45s CD, 12s, Party 12y): Cleanses Slow/Bind (Lv30+ Weight/Para; Lv50+ DEF/MDEF Down; Lv70+ Atk/Acc Down), +5/7/9/12% HP, +75/125/175/250 TP, +8/10/12/15% Move Speed."
+        "Choose a weapon mastery for the fight. Equip two different one-handed weapons to combine their masteries.",
+        "Use Strike True for accuracy or Press the Attack for speed. Land attacks to refresh your commands.",
+        "Stay within 20 yalms of allies. Call to Arms lets you maintain two commands for a short time."
       ],
       "icon": "commander",
       "iconPath": "crystalsocket/assets/commander.png",
@@ -43,18 +45,27 @@
       "roleCategory": "support",
       "roleLabel": "Active Tactical Buffer",
       "spellIds": [],
-      "summary": "Active battlefield tactician (Lv10+): weaves short-cooldown party & mark JAs that scale stronger as you level (Lv10/30/50/70+), shares your active WAR stance with Warcry, and trades swing uptime for JA animation locks.",
+      "summary": "Choose weapon masteries and sustain battlefield commands through successful attacks.",
       "traitIds": [
-        "war_support_trait_commander-s-tactics"
+        "war_support_trait_140",
+        "war_support_trait_220",
+        "war_support_trait_221",
+        "war_support_trait_18",
+        "war_support_trait_222"
       ],
       "weaponMode": "vanilla",
-      "weaponModeLabel": "Standard Job Weapons"
+      "weaponModeLabel": "Adaptable weapon masteries"
     },
     {
       "abbreviation": "BRZ",
       "abilityIds": [
-        "war_dps_ability_bloodlust-surge",
-        "war_dps_ability_savage-cleave"
+        "war_dps_ability_912",
+        "war_dps_ability_913",
+        "war_dps_ability_1021",
+        "war_dps_ability_1022",
+        "war_dps_ability_1003",
+        "war_dps_ability_1004",
+        "war_dps_ability_1005"
       ],
       "branchId": 2,
       "calling": "strikers",
@@ -62,14 +73,9 @@
       "canonicalKey": "berserker",
       "displayName": "Berserker",
       "highlights": [
-        "Twin Executioner Axes (Lv10+): Dual-wield two separate Great Axes via the native Equipment menu (compact 1H axe visuals, balanced main/offhand damage, delay, TP, and main-only multi-attack).",
-        "Passives (Lv10/30/50+): +8/12/16% Attack, +6/10/14% Double Attack, +5/8/12% WS Damage, +5/10/15 Store TP.",
-        "Bloodlust Surge (Lv10, 25s CD, 10s, Self): +10/14/18/24% Attack% and +15/22/30/40% Double Attack Damage at -10% DEF%.",
-        "Savage Cleave (Lv10, 20s CD, Enemy 4y): Overstraining physical strike (0 TP gained) that inflicts 6/8/10/12% Max HP recoil.",
-        "Berserk: +10% extra Attack%, +60s duration, and instantly grants +300 TP on activation.",
-        "Aggressor: Removes -25 Evasion penalty and grants +5% Critical Hit Rate.",
-        "Blood Rage: +10% extra Critical Hit Rate and +15s duration.",
-        "Warcry: +8% extra Attack% potency."
+        "Equip a great axe in each hand. Use Bloodlust Surge when you can afford to lose Defense.",
+        "Savage Cleave costs HP and grants no TP. Let your healer know before using it at low HP.",
+        "Extra attacks grant no TP. Double Attack beyond the cap increases damage."
       ],
       "icon": "berserker",
       "iconPath": "crystalsocket/assets/berserker.png",
@@ -83,18 +89,24 @@
       "roleCategory": "dps",
       "roleLabel": "Fury / Heavy Burst DPS",
       "spellIds": [],
-      "summary": "Unrelenting fury (Lv10+): amplifies Berserk, Blood Rage, and Warcry with heavy Attack, Double Attack, and WSD.",
+      "summary": "Gain additional melee attacks and choose when to trade HP for Savage Cleave damage.",
       "traitIds": [
-        "war_dps_trait_berserker-s-fury"
+        "war_dps_trait_141"
       ],
       "weaponMode": "vanilla",
-      "weaponModeLabel": "Standard Job Weapons"
+      "weaponModeLabel": "Two great axes"
     },
     {
       "abbreviation": "SPT",
       "abilityIds": [
-        "war_tank_ability_impaling-thrust",
-        "war_tank_ability_phalanx-ward"
+        "war_tank_ability_1014",
+        "war_tank_ability_547",
+        "war_tank_ability_1015",
+        "war_tank_ability_1020",
+        "war_tank_ability_1016",
+        "war_tank_ability_1017",
+        "war_tank_ability_1018",
+        "war_tank_ability_1019"
       ],
       "branchId": 3,
       "calling": "vanguard",
@@ -102,15 +114,9 @@
       "canonicalKey": "spartan",
       "displayName": "Spartan",
       "highlights": [
-        "Passives (Lv10/30/50/70+): +12/16/20/25% Max HP, +8/14/20/26 VIT, +14/20/26/32% DEF (+12/24/36/48 Shield DEF), -8/11/14/18% Damage Taken, +60/80/100/120 Enmity, +20/30/40/50% Enmity Retention.",
-        "Phalanx Spear & Buckler Mastery: +15/25/35/50 Polearm & Shield skill, +10/16/22/28% Block Rate, +15/25/35/45 Shield TP. Real Size-1 Buckler: +10% Block and Iron Resolve cap 40% Max HP; empty SUB: 10% virtual Aspis Buckler block.",
-        "Spartan's Grit: taking damage or blocking grants +1 Grit (max 5). Any Polearm WS consumes all Grit for an Iron Resolve barrier (4/5/6/7% Max HP per stack, cap 35%/40%), heavy enmity, and Maim.",
-        "Impaling Thrust (Lv10, 20s CD, Enemy 8y, Polearm): Stun 2s (+5s Silence mid-cast), Maim, +2 Grit (+4 during Defender / Mighty Strikes).",
-        "Phalanx Ward (Lv10, 35s CD, 2 Grit, Self 12s, Polearm): +15/22/30/38% Block, -10/12/15/18% DT, +25/35/45/55 Enmity, Knockback Immunity, arms a Heavy Brace.",
-        "Spear-Wall Brace: Defender (15s CD) arms a Light Brace (-25% next hit, +1 Grit, Off-Balance). Heavy Brace: -50% next hit, Grit to 5, 2s Stun, Exposed Guard (+4s Silence vs spells).",
-        "Tactical Instinct: warns when your target crosses 750 TP or begins casting.",
-        "Tier 6 Tank: -60% Physical & Magical Damage Dealt, no negative ATTP/RATTP/WSD penalties.",
-        "WAR JAs: Warcry (party -8% DMG, +20 self Enmity, Adrenaline Surge below 50% HP), Provoke (Adrenaline Surge below 50% HP), Mighty Strikes (-25% DT, +50 Enmity, instant 5 Grit)."
+        "Equip a polearm and a size-1 buckler. Both are required for your combat kit.",
+        "Open with Javelin Throw. Use Provoke to regain the lead if an enemy turns on an ally.",
+        "Watch Grit and spend it on Brace while Provoke recharges."
       ],
       "icon": "spartan",
       "iconPath": "crystalsocket/assets/spartan.png",
@@ -126,7 +132,7 @@
       "roleCategory": "tank",
       "roleLabel": "Phalanx Spear-Wall & Grit Barrier Tank",
       "spellIds": [],
-      "summary": "Frontline phalanx tank (Lv10+): requires a Polearm paired with a Size-1 Buckler (or an empty SUB for a virtual Aspis Buckler) to unlock Spear-Wall Guard/Block, Spartan's Grit damage-to-barrier conversion, and charge-based Melee & Spell Brace deflection.",
+      "summary": "Equip a polearm and shield to earn Grit, time Brace and control enemy threat.",
       "traitIds": [
         "war_tank_trait_142",
         "war_tank_trait_223",
@@ -141,7 +147,7 @@
         "war_tank_trait_232"
       ],
       "weaponMode": "vanilla",
-      "weaponModeLabel": "Standard Job Weapons"
+      "weaponModeLabel": "Polearm and size-1 buckler"
     },
     {
       "abbreviation": "SEN",
@@ -182,7 +188,7 @@
         "mnk_tank_trait_sensei-s-flow"
       ],
       "weaponMode": "vanilla",
-      "weaponModeLabel": "Standard Job Weapons"
+      "weaponModeLabel": "Staff"
     },
     {
       "abbreviation": "STW",
@@ -220,7 +226,7 @@
         "mnk_healer_trait_stillwater-s-pulse"
       ],
       "weaponMode": "vanilla",
-      "weaponModeLabel": "Standard Job Weapons"
+      "weaponModeLabel": "Bare hands"
     },
     {
       "abbreviation": "WAY",
@@ -274,7 +280,7 @@
         "mnk_dps_trait_1784"
       ],
       "weaponMode": "vanilla",
-      "weaponModeLabel": "Standard Job Weapons"
+      "weaponModeLabel": "Hand-to-hand or bare hands"
     },
     {
       "abbreviation": "BSP",
@@ -438,16 +444,19 @@
     },
     {
       "abbreviation": "GOE",
-      "abilityIds": [],
+      "abilityIds": [
+        "blm_dps_ability_587",
+        "blm_dps_ability_818"
+      ],
       "branchId": 1,
       "calling": "strikers",
       "callingTag": "Damage",
       "canonicalKey": "astromancer",
       "displayName": "Goetist",
       "highlights": [
-        "Lv.10: Elemental probes set Ancient Invocation alignment. Gather Aether restores MP.",
-        "Lv.30: Read the target with Elemental Survey. Lv.50: Choose from six powerful Ancient Magic spells. Lv.70: Their power increases.",
-        "Ancient resolves into 18s shared recovery. Astral Saturation reduces the unique damage bonus of allied follow-up Ancients for 20s."
+        "Start with Cinder and follow the Fire chain through Inferno to Supernova. Area spells work independently.",
+        "Use Aether Draw to restore MP. Stage V spells join the chain at level 35.",
+        "Starfall unlocks at 65. At 75, World Ender spends all remaining MP and triggers Astral Rebirth."
       ],
       "icon": "astromancer",
       "iconPath": null,
@@ -461,39 +470,104 @@
       "roleCategory": "dps",
       "roleLabel": "Damage",
       "spellIds": [
-        "blm_dps_spell_ancient-invocation",
-        "blm_dps_spell_bedrock",
-        "blm_dps_spell_cinder",
-        "blm_dps_spell_elemental-survey",
-        "blm_dps_spell_gale",
-        "blm_dps_spell_rime",
-        "blm_dps_spell_rimefall",
-        "blm_dps_spell_skybreak",
-        "blm_dps_spell_solar-collapse",
-        "blm_dps_spell_starway",
-        "blm_dps_spell_static-spark",
-        "blm_dps_spell_thunderstar",
-        "blm_dps_spell_tidal-cataclysm",
-        "blm_dps_spell_tsunami",
-        "blm_dps_spell_worldsplitter"
+        "blm_dps_spell_144",
+        "blm_dps_spell_145",
+        "blm_dps_spell_146",
+        "blm_dps_spell_147",
+        "blm_dps_spell_149",
+        "blm_dps_spell_150",
+        "blm_dps_spell_151",
+        "blm_dps_spell_152",
+        "blm_dps_spell_154",
+        "blm_dps_spell_155",
+        "blm_dps_spell_156",
+        "blm_dps_spell_157",
+        "blm_dps_spell_159",
+        "blm_dps_spell_160",
+        "blm_dps_spell_161",
+        "blm_dps_spell_162",
+        "blm_dps_spell_164",
+        "blm_dps_spell_165",
+        "blm_dps_spell_166",
+        "blm_dps_spell_167",
+        "blm_dps_spell_169",
+        "blm_dps_spell_170",
+        "blm_dps_spell_171",
+        "blm_dps_spell_172",
+        "blm_dps_spell_174",
+        "blm_dps_spell_175",
+        "blm_dps_spell_176",
+        "blm_dps_spell_179",
+        "blm_dps_spell_180",
+        "blm_dps_spell_181",
+        "blm_dps_spell_184",
+        "blm_dps_spell_185",
+        "blm_dps_spell_186",
+        "blm_dps_spell_189",
+        "blm_dps_spell_190",
+        "blm_dps_spell_191",
+        "blm_dps_spell_194",
+        "blm_dps_spell_195",
+        "blm_dps_spell_196",
+        "blm_dps_spell_199",
+        "blm_dps_spell_200",
+        "blm_dps_spell_201",
+        "blm_dps_spell_204",
+        "blm_dps_spell_205",
+        "blm_dps_spell_206",
+        "blm_dps_spell_207",
+        "blm_dps_spell_208",
+        "blm_dps_spell_209",
+        "blm_dps_spell_210",
+        "blm_dps_spell_211",
+        "blm_dps_spell_212",
+        "blm_dps_spell_213",
+        "blm_dps_spell_214",
+        "blm_dps_spell_215",
+        "blm_dps_spell_218",
+        "blm_dps_spell_219"
       ],
-      "summary": "Read an enemy with elemental probes and commit to one decisive, single-target Ancient Magic cast.",
+      "summary": "Build a chain in one element, then finish it. Magic Bursts advance the chain faster.",
       "traitIds": [],
       "weaponMode": "vanilla",
-      "weaponModeLabel": "Standard Job Weapons"
+      "weaponModeLabel": "Staff"
     },
     {
       "abbreviation": "CNL",
-      "abilityIds": [],
+      "abilityIds": [
+        "blm_support_ability_513",
+        "blm_support_ability_514",
+        "blm_support_ability_515",
+        "blm_support_ability_516",
+        "blm_support_ability_517",
+        "blm_support_ability_518",
+        "blm_support_ability_519",
+        "blm_support_ability_521",
+        "blm_support_ability_522",
+        "blm_support_ability_523",
+        "blm_support_ability_524",
+        "blm_support_ability_526",
+        "blm_support_ability_646",
+        "blm_support_ability_780",
+        "blm_support_ability_802",
+        "blm_support_ability_806",
+        "blm_support_ability_811",
+        "blm_support_ability_520",
+        "blm_support_ability_525",
+        "blm_support_ability_527",
+        "blm_support_ability_827",
+        "blm_support_ability_812",
+        "blm_support_ability_1023"
+      ],
       "branchId": 2,
       "calling": "tacticians",
       "callingTag": "Hybrid Support",
       "canonicalKey": "channeler",
       "displayName": "Channeler",
       "highlights": [
-        "Lv.10: Use Conduit Link on one party caster, or self-link for a solo MP discount.",
-        "Lv.30: A successful allied cast relays 5% of its actual MP expenditure to you. Aether Tap drains enemy MP.",
-        "Later levels increase Link range and savings. Ancient Magic, instant casts and another Channeler cannot receive the allied link."
+        "Choose a buff in Torrent Current. Cast Arcane Torrent on an enemy to sustain it.",
+        "Watch the Ally and Enemy prompts. Target the affected ally or the responsible enemy for a reaction.",
+        "Switch buffs in Torrent Current without restarting the beam. Cast Arcane Torrent again to end it."
       ],
       "icon": "channeler",
       "iconPath": null,
@@ -507,38 +581,25 @@
       "roleCategory": "support",
       "roleLabel": "Support",
       "spellIds": [
-        "blm_support_spell_aether-tap",
-        "blm_support_spell_conduit-bolt"
+        "blm_support_spell_accelerate",
+        "blm_support_spell_conduit-bolt",
+        "blm_support_spell_arcane-torrent",
+        "blm_support_spell_arcane-cascade",
+        "blm_support_spell_aether-siphon"
       ],
-      "summary": "Give one ally a faster, cheaper cast by committing your own casting window.",
+      "summary": "Sustain a party buff with Arcane Torrent. React to events affecting your allies and enemies.",
       "traitIds": [],
       "weaponMode": "vanilla",
-      "weaponModeLabel": "Standard Job Weapons"
+      "weaponModeLabel": "Staff"
     },
     {
       "abbreviation": "NEC",
       "abilityIds": [
-        "blm_tank_ability_aegis-schism",
-        "blm_tank_ability_black-cloud",
-        "blm_tank_ability_blood-saber",
-        "blm_tank_ability_bone-aegis",
-        "blm_tank_ability_corpse-explosion",
-        "blm_tank_ability_covenant-of-ash",
-        "blm_tank_ability_curse-of-the-fallen",
-        "blm_tank_ability_danse-macabre",
         "blm_tank_ability_fight",
-        "blm_tank_ability_grave-provoke",
-        "blm_tank_ability_grim-incantations",
-        "blm_tank_ability_grim-reaping",
         "blm_tank_ability_heel",
-        "blm_tank_ability_necrotic-bolt",
+        "blm_tank_ability_leave",
         "blm_tank_ability_sic",
-        "blm_tank_ability_soul-harvest",
-        "blm_tank_ability_stay",
-        "blm_tank_ability_summon-corse-lv-75",
-        "blm_tank_ability_summon-dullahan-lv-75",
-        "blm_tank_ability_summon-undead-mage",
-        "blm_tank_ability_summon-undead-warrior"
+        "blm_tank_ability_stay"
       ],
       "branchId": 3,
       "calling": "vanguard",
@@ -546,13 +607,9 @@
       "canonicalKey": "necromancer",
       "displayName": "Necromancer",
       "highlights": [
-        "HP +10%, Scythe Skill raised to A+, and enhanced Occult Acumen.",
-        "Undead Warrior & Dullahan (Tank Mode): Tier 6 -60% DMG Dealt (0.12x WS), 100% Thrall AoE/Conal boss immunity, 100% Master-to-Thrall single-target enmity transfer, and 80% Cure (+100% overheal) forwarding.",
-        "Undead Mage & Corse (Caster Mode / No Pet): Tier 2 Hybrid -25% DMG Dealt (0.50x WS) & -20 Enmity; ranged Dark casters that empower party DPS via Grim Incantations.",
-        "Harbinger's Drain: Scythe WSs heal Tank Thralls for 16/18/20/22% Max HP (clamp-proof) or Caster Thralls for 25-50% of WS damage.",
-        "Dark Pact: While an undead summon is alive, gain Double Attack, Store TP, and Accuracy.",
-        "Corpse Explosion: Implodes your summon onto your single engaged target for concentrated Dark damage without pulling nearby mobs.",
-        "Grim Conversion: Converts MACC->ACC, MATT->ATT, Fast Cast->Haste, and Magic Burst Bonus->WSD (Elemental Celerity unchanged)."
+        "Equip a scythe and raise Wight before battle. Use Grave Challenge to hold the enemy and Shield Brace to absorb blows.",
+        "Choose Assist or Manual with Grave Orders. Your spell list changes with your lead undead.",
+        "Reanimate can recover a fallen undead. It cannot restore one sacrificed to Corpse Explosion."
       ],
       "icon": "necromancer",
       "iconPath": "crystalsocket/assets/necromancer.png",
@@ -565,15 +622,82 @@
       "reqLevel": 10,
       "roleCategory": "tank",
       "roleLabel": "Scythe & Undead Summoner",
-      "spellIds": [],
-      "summary": "Scythe-wielding Black Mage who commands undead tank and ranged dark caster summons, drains life through weaponskills, and detonates thralls with Corpse Explosion.",
+      "spellIds": [
+        "blm_tank_spell_715",
+        "blm_tank_spell_716",
+        "blm_tank_spell_717",
+        "blm_tank_spell_718",
+        "blm_tank_spell_719",
+        "blm_tank_spell_720",
+        "blm_tank_spell_721",
+        "blm_tank_spell_722",
+        "blm_tank_spell_723",
+        "blm_tank_spell_724",
+        "blm_tank_spell_725",
+        "blm_tank_spell_726",
+        "blm_tank_spell_727",
+        "blm_tank_spell_728",
+        "blm_tank_spell_729",
+        "blm_tank_spell_730",
+        "blm_tank_spell_731",
+        "blm_tank_spell_732",
+        "blm_tank_spell_733",
+        "blm_tank_spell_734",
+        "blm_tank_spell_735",
+        "blm_tank_spell_747",
+        "blm_tank_spell_748",
+        "blm_tank_spell_749",
+        "blm_tank_spell_624",
+        "blm_tank_spell_756",
+        "blm_tank_spell_757",
+        "blm_tank_spell_758",
+        "blm_tank_spell_759",
+        "blm_tank_spell_760",
+        "blm_tank_spell_761",
+        "blm_tank_spell_762",
+        "blm_tank_spell_763",
+        "blm_tank_spell_764",
+        "blm_tank_spell_765",
+        "blm_tank_spell_766",
+        "blm_tank_spell_767",
+        "blm_tank_spell_607",
+        "blm_tank_spell_609",
+        "blm_tank_spell_514",
+        "blm_tank_spell_516",
+        "blm_tank_spell_518",
+        "blm_tank_spell_520",
+        "blm_tank_spell_523",
+        "blm_tank_spell_525",
+        "blm_tank_spell_526",
+        "blm_tank_spell_528",
+        "blm_tank_spell_546",
+        "blm_tank_spell_550",
+        "blm_tank_spell_552",
+        "blm_tank_spell_553",
+        "blm_tank_spell_556",
+        "blm_tank_spell_558",
+        "blm_tank_spell_559",
+        "blm_tank_spell_562",
+        "blm_tank_spell_566",
+        "blm_tank_spell_568",
+        "blm_tank_spell_571",
+        "blm_tank_spell_580",
+        "blm_tank_spell_583",
+        "blm_tank_spell_586",
+        "blm_tank_spell_590",
+        "blm_tank_spell_600",
+        "blm_tank_spell_601",
+        "blm_tank_spell_602",
+        "blm_tank_spell_619"
+      ],
+      "summary": "Raise one of eight undead. Your active companion changes the spells available in Magic.",
       "traitIds": [
         "blm_tank_trait_dark-pact",
         "blm_tank_trait_grim-conversion",
         "blm_tank_trait_harbinger-s-drain"
       ],
       "weaponMode": "vanilla",
-      "weaponModeLabel": "Standard Job Weapons"
+      "weaponModeLabel": "Scythe"
     },
     {
       "abbreviation": "TVL",
@@ -605,13 +729,55 @@
       "reqLevel": 10,
       "roleCategory": "tank",
       "roleLabel": "Hex-Crippling Fencer & Barrier Weaver",
-      "spellIds": [],
+      "spellIds": [
+        "rdm_tank_spell_625",
+        "rdm_tank_spell_700",
+        "rdm_tank_spell_701",
+        "rdm_tank_spell_702",
+        "rdm_tank_spell_703",
+        "rdm_tank_spell_704",
+        "rdm_tank_spell_705",
+        "rdm_tank_spell_706",
+        "rdm_tank_spell_627",
+        "rdm_tank_spell_707",
+        "rdm_tank_spell_708",
+        "rdm_tank_spell_630",
+        "rdm_tank_spell_709",
+        "rdm_tank_spell_710",
+        "rdm_tank_spell_635",
+        "rdm_tank_spell_711",
+        "rdm_tank_spell_712",
+        "rdm_tank_spell_639",
+        "rdm_tank_spell_713",
+        "rdm_tank_spell_714",
+        "rdm_tank_spell_649",
+        "rdm_tank_spell_857",
+        "rdm_tank_spell_858",
+        "rdm_tank_spell_676",
+        "rdm_tank_spell_859",
+        "rdm_tank_spell_860",
+        "rdm_tank_spell_691",
+        "rdm_tank_spell_861",
+        "rdm_tank_spell_862",
+        "rdm_tank_spell_750",
+        "rdm_tank_spell_865",
+        "rdm_tank_spell_866",
+        "rdm_tank_spell_751",
+        "rdm_tank_spell_867",
+        "rdm_tank_spell_752",
+        "rdm_tank_spell_868",
+        "rdm_tank_spell_753",
+        "rdm_tank_spell_869",
+        "rdm_tank_spell_754",
+        "rdm_tank_spell_870",
+        "rdm_tank_spell_755"
+      ],
       "summary": "Only custom enemy hexes. No cures or Regen. Sword and empty off hand grant 1 MP every 3s while engaged and 4% max MP per parry (minimum 2).",
       "traitIds": [
         "rdm_tank_trait_crimson-riposte"
       ],
       "weaponMode": "vanilla",
-      "weaponModeLabel": "Standard Job Weapons"
+      "weaponModeLabel": "Sword and empty off hand"
     },
     {
       "abbreviation": "ARB",
@@ -757,7 +923,7 @@
         "rdm_dps_trait_1782"
       ],
       "weaponMode": "vanilla",
-      "weaponModeLabel": "Standard Job Weapons"
+      "weaponModeLabel": "Sword"
     },
     {
       "abbreviation": "TRK",
@@ -809,7 +975,7 @@
         "thf_support_trait_1555"
       ],
       "weaponMode": "vanilla",
-      "weaponModeLabel": "Standard Job Weapons"
+      "weaponModeLabel": "Dagger"
     },
     {
       "abbreviation": "OPP",
@@ -857,7 +1023,7 @@
         "thf_dps_trait_1554"
       ],
       "weaponMode": "vanilla",
-      "weaponModeLabel": "Standard Job Weapons"
+      "weaponModeLabel": "Two daggers"
     },
     {
       "abbreviation": "PTM",
@@ -902,7 +1068,7 @@
         "thf_tank_trait_1552"
       ],
       "weaponMode": "vanilla",
-      "weaponModeLabel": "Standard Job Weapons"
+      "weaponModeLabel": "Dagger, crossbow and ordinary bolts"
     },
     {
       "abbreviation": "LTK",
@@ -961,7 +1127,7 @@
         "pld_healer_trait_1781"
       ],
       "weaponMode": "vanilla",
-      "weaponModeLabel": "Standard Job Weapons"
+      "weaponModeLabel": "Club and shield"
     },
     {
       "abbreviation": "MRT",
@@ -1057,11 +1223,13 @@
         "pld_dps_trait_1778"
       ],
       "weaponMode": "vanilla",
-      "weaponModeLabel": "Standard Job Weapons"
+      "weaponModeLabel": "Great sword and empty off hand"
     },
     {
       "abbreviation": "HRB",
-      "abilityIds": [],
+      "abilityIds": [
+        "drk_dps_ability_589"
+      ],
       "branchId": 1,
       "calling": "strikers",
       "callingTag": "Damage",
@@ -1085,7 +1253,7 @@
       "roleCategory": "dps",
       "roleLabel": "Damage",
       "spellIds": [
-        "drk_dps_spell_grave-toll"
+        "drk_dps_spell_245"
       ],
       "summary": "A Scythe executioner who times powerful single-target strikes as enemies recover from their own attacks.",
       "traitIds": [],
@@ -1131,7 +1299,9 @@
     },
     {
       "abbreviation": "MLF",
-      "abilityIds": [],
+      "abilityIds": [
+        "drk_support_ability_562"
+      ],
       "branchId": 3,
       "calling": "tacticians",
       "callingTag": "Support",
@@ -1155,9 +1325,9 @@
       "roleCategory": "support",
       "roleLabel": "Support",
       "spellIds": [
-        "drk_support_spell_ash",
-        "drk_support_spell_famine",
-        "drk_support_spell_withering"
+        "drk_support_spell_230",
+        "drk_support_spell_266",
+        "drk_support_spell_271"
       ],
       "summary": "Choose one curse to dampen a dangerous enemy action, with a short ward against explicit dark immunity.",
       "traitIds": [],
@@ -1167,6 +1337,15 @@
     {
       "abbreviation": "PKM",
       "abilityIds": [
+        "bst_dps_ability_1184",
+        "bst_dps_ability_564",
+        "bst_dps_ability_581",
+        "bst_dps_ability_582",
+        "bst_dps_ability_583",
+        "bst_dps_ability_590",
+        "bst_dps_ability_597",
+        "bst_dps_ability_763",
+        "bst_dps_ability_899",
         "bst_dps_ability_bestial-loyalty",
         "bst_dps_ability_call-beast",
         "bst_dps_ability_fight",
@@ -1253,6 +1432,13 @@
     {
       "abbreviation": "WSV",
       "abilityIds": [
+        "bst_support_ability_565",
+        "bst_support_ability_566",
+        "bst_support_ability_581",
+        "bst_support_ability_582",
+        "bst_support_ability_583",
+        "bst_support_ability_585",
+        "bst_support_ability_597",
         "bst_support_ability_call-beast",
         "bst_support_ability_fight",
         "bst_support_ability_heel",
@@ -1394,7 +1580,10 @@
     },
     {
       "abbreviation": "SNP",
-      "abilityIds": [],
+      "abilityIds": [
+        "rng_dps_ability_569",
+        "rng_dps_ability_571"
+      ],
       "branchId": 1,
       "calling": "strikers",
       "callingTag": "Damage",
@@ -1504,7 +1693,7 @@
       "summary": "Each landed arrow carries your scroll's magic. Add a focus to help the party with Attunement Arrow and release a second effect when an ally answers.",
       "traitIds": [],
       "weaponMode": "vanilla",
-      "weaponModeLabel": "Standard Job Weapons"
+      "weaponModeLabel": "Bow, arrows, scroll and optional focus"
     },
     {
       "abbreviation": "RON",
@@ -1635,8 +1824,8 @@
     {
       "abbreviation": "SNI",
       "abilityIds": [
-        "nin_dps_ability_phantom-assault",
-        "nin_dps_ability_shadow-legion"
+        "nin_dps_ability_1000",
+        "nin_dps_ability_999"
       ],
       "branchId": 1,
       "calling": "strikers",
@@ -1665,14 +1854,14 @@
       "roleCategory": "dps",
       "roleLabel": "Damage",
       "spellIds": [
-        "nin_dps_spell_crosscut",
-        "nin_dps_spell_false-assault",
-        "nin_dps_spell_final-mirage",
-        "nin_dps_spell_mirror-step",
-        "nin_dps_spell_shadow-pin",
-        "nin_dps_spell_shadow-squadron-ichi",
-        "nin_dps_spell_shadow-squadron-ni",
-        "nin_dps_spell_thunder-relay"
+        "nin_dps_spell_320",
+        "nin_dps_spell_323",
+        "nin_dps_spell_326",
+        "nin_dps_spell_329",
+        "nin_dps_spell_332",
+        "nin_dps_spell_335",
+        "nin_dps_spell_338",
+        "nin_dps_spell_339"
       ],
       "summary": "Tier 1 Pure Physical DPS Ninja (Lv10+, Katana): shadow-clone commander that fields up to 5 offensive shadow clones via Shadow Squadron Ichi/Ni and sequences squad commands through a Feint -> Switch -> Cascade tactical cycle.",
       "traitIds": [],
@@ -1720,7 +1909,9 @@
     },
     {
       "abbreviation": "SHS",
-      "abilityIds": [],
+      "abilityIds": [
+        "nin_support_ability_761"
+      ],
       "branchId": 3,
       "calling": "tacticians",
       "callingTag": "Support",
@@ -1744,9 +1935,9 @@
       "roleCategory": "support",
       "roleLabel": "Support",
       "spellIds": [
-        "nin_support_spell_blunting-seal",
-        "nin_support_spell_severing-seal",
-        "nin_support_spell_signal-flare"
+        "nin_support_spell_320",
+        "nin_support_spell_341",
+        "nin_support_spell_344"
       ],
       "summary": "React to enemy telegraphs with a seal that disrupts one hostile spell or weakens one physical move.",
       "traitIds": [],
@@ -1756,6 +1947,8 @@
     {
       "abbreviation": "HLC",
       "abilityIds": [
+        "drg_dps_ability_578",
+        "drg_dps_ability_579",
         "drg_dps_ability_high-jump",
         "drg_dps_ability_jump"
       ],
@@ -1790,6 +1983,8 @@
     {
       "abbreviation": "DRW",
       "abilityIds": [
+        "drg_tank_ability_577",
+        "drg_tank_ability_578",
         "drg_tank_ability_jump"
       ],
       "branchId": 2,
@@ -1867,7 +2062,21 @@
     },
     {
       "abbreviation": "EID",
-      "abilityIds": [],
+      "abilityIds": [
+        "smn_dps_ability_1028",
+        "smn_dps_ability_1057",
+        "smn_dps_ability_1073",
+        "smn_dps_ability_1089",
+        "smn_dps_ability_1105",
+        "smn_dps_ability_1121",
+        "smn_dps_ability_1137",
+        "smn_dps_ability_600",
+        "smn_dps_ability_601",
+        "smn_dps_ability_602",
+        "smn_dps_ability_603",
+        "smn_dps_ability_744",
+        "smn_dps_ability_808"
+      ],
       "branchId": 1,
       "calling": "strikers",
       "callingTag": "Damage",
@@ -1890,13 +2099,13 @@
       "roleCategory": "dps",
       "roleLabel": "Damage",
       "spellIds": [
-        "smn_dps_spell_call-carbuncle",
-        "smn_dps_spell_call-garuda",
-        "smn_dps_spell_call-ifrit",
-        "smn_dps_spell_call-leviathan",
-        "smn_dps_spell_call-ramuh",
-        "smn_dps_spell_call-shiva",
-        "smn_dps_spell_call-titan"
+        "smn_dps_spell_296",
+        "smn_dps_spell_298",
+        "smn_dps_spell_299",
+        "smn_dps_spell_300",
+        "smn_dps_spell_301",
+        "smn_dps_spell_302",
+        "smn_dps_spell_303"
       ],
       "summary": "Commit an avatar’s element to a single target and exploit the enemy’s weakest elemental resistance.",
       "traitIds": [],
@@ -1944,7 +2153,20 @@
     },
     {
       "abbreviation": "ACD",
-      "abilityIds": [],
+      "abilityIds": [
+        "smn_support_ability_1028",
+        "smn_support_ability_1057",
+        "smn_support_ability_1073",
+        "smn_support_ability_1089",
+        "smn_support_ability_1105",
+        "smn_support_ability_1121",
+        "smn_support_ability_1137",
+        "smn_support_ability_600",
+        "smn_support_ability_601",
+        "smn_support_ability_602",
+        "smn_support_ability_603",
+        "smn_support_ability_762"
+      ],
       "branchId": 3,
       "calling": "tacticians",
       "callingTag": "Support",
@@ -1968,13 +2190,13 @@
       "roleCategory": "support",
       "roleLabel": "Support",
       "spellIds": [
-        "smn_support_spell_invite-carbuncle",
-        "smn_support_spell_invite-garuda",
-        "smn_support_spell_invite-ifrit",
-        "smn_support_spell_invite-leviathan",
-        "smn_support_spell_invite-ramuh",
-        "smn_support_spell_invite-shiva",
-        "smn_support_spell_invite-titan"
+        "smn_support_spell_296",
+        "smn_support_spell_298",
+        "smn_support_spell_299",
+        "smn_support_spell_300",
+        "smn_support_spell_301",
+        "smn_support_spell_302",
+        "smn_support_spell_303"
       ],
       "summary": "Invite a party to follow your avatar’s element. Each member has a separate opportunity to strengthen one matching hit.",
       "traitIds": [],
@@ -1983,7 +2205,9 @@
     },
     {
       "abbreviation": "ASM",
-      "abilityIds": [],
+      "abilityIds": [
+        "blu_dps_ability_606"
+      ],
       "branchId": 1,
       "calling": "strikers",
       "callingTag": "Damage",
@@ -2007,17 +2231,17 @@
       "roleCategory": "dps",
       "roleLabel": "Damage",
       "spellIds": [
-        "blu_dps_spell_briar-hammer",
-        "blu_dps_spell_ember-charge",
-        "blu_dps_spell_furnace-breath",
-        "blu_dps_spell_gale-knuckle",
-        "blu_dps_spell_guillotine-shears",
-        "blu_dps_spell_iron-cleave",
-        "blu_dps_spell_needle-lunge",
-        "blu_dps_spell_razor-heel",
-        "blu_dps_spell_serrated-bite",
-        "blu_dps_spell_skullbreaker-volley",
-        "blu_dps_spell_storm-gaze"
+        "blu_dps_spell_527",
+        "blu_dps_spell_529",
+        "blu_dps_spell_543",
+        "blu_dps_spell_551",
+        "blu_dps_spell_554",
+        "blu_dps_spell_569",
+        "blu_dps_spell_577",
+        "blu_dps_spell_591",
+        "blu_dps_spell_597",
+        "blu_dps_spell_626",
+        "blu_dps_spell_644"
       ],
       "summary": "Read one enemy and select the monster technique that best answers its defenses.",
       "traitIds": [],
@@ -2029,7 +2253,8 @@
       "abilityIds": [
         "blu_healer_ability_diffusion",
         "blu_healer_ability_osmotic-conduit",
-        "blu_healer_ability_white-wind-surge"
+        "blu_healer_ability_white-wind-surge",
+        "blu_healer_ability_819"
       ],
       "branchId": 2,
       "calling": "tacticians",
@@ -2442,12 +2667,9 @@
       "canonicalKey": "bladewheel",
       "displayName": "Bladewheel",
       "highlights": [
-        "Engage and stand still to throw automatically, even at point-blank range.",
-        "Moving restarts the throw delay. Turning in place keeps your progress.",
-        "Unlocks 12 custom Dancer Throwing weaponskills (Lv 5-75).",
-        "Steps and offensive Flourishes work up to 20 yalms.",
-        "Drain, Aspir, and Haste Samba trigger on ranged chakram hits.",
-        "Passive +R.Acc, +R.Atk, +Snapshot, +AGI, and +CHR."
+        "Stand still and face the enemy to throw. Moving restarts the delay.",
+        "Equip a second chakram in Sub to alternate hands. Leave Ranged empty.",
+        "Invest in a tier 1 talent to unlock a Throwing weapon skill. Equip a chakram in Main to use it."
       ],
       "icon": "bladewheel",
       "iconPath": "crystalsocket/assets/bladewheel.png",
@@ -2464,7 +2686,7 @@
       "summary": "Throw a Main chakram automatically at any distance up to 20 yalms. Add a second chakram in Sub to alternate hands. Steps, Flourishes and Sambas work at range.",
       "traitIds": [],
       "weaponMode": "vanilla",
-      "weaponModeLabel": "Standard Job Weapons"
+      "weaponModeLabel": "Chakram"
     },
     {
       "abbreviation": "DRV",
@@ -2514,7 +2736,8 @@
     {
       "abbreviation": "CRG",
       "abilityIds": [
-        "sch_healer_ability_call-eos"
+        "sch_healer_ability_call-eos",
+        "sch_healer_ability_820"
       ],
       "branchId": 1,
       "calling": "tacticians",
@@ -2549,7 +2772,8 @@
     {
       "abbreviation": "HEL",
       "abilityIds": [
-        "sch_dps_ability_call-titania"
+        "sch_dps_ability_call-titania",
+        "sch_dps_ability_820"
       ],
       "branchId": 2,
       "calling": "strikers",
@@ -2584,7 +2808,10 @@
     },
     {
       "abbreviation": "ARC",
-      "abilityIds": [],
+      "abilityIds": [
+        "sch_support_ability_726",
+        "sch_support_ability_745"
+      ],
       "branchId": 3,
       "calling": "tacticians",
       "callingTag": "Support",
@@ -2608,8 +2835,8 @@
       "roleCategory": "support",
       "roleLabel": "Support",
       "spellIds": [
-        "sch_support_spell_file-countermeasure",
-        "sch_support_spell_margin-note"
+        "sch_support_spell_159",
+        "sch_support_spell_99"
       ],
       "summary": "Observe one enemy, record an exact hostile action, and prepare a specific countermeasure for an ally.",
       "traitIds": [],
@@ -2618,7 +2845,10 @@
     },
     {
       "abbreviation": "MRD",
-      "abilityIds": [],
+      "abilityIds": [
+        "geo_support_ability_857",
+        "geo_support_ability_859"
+      ],
       "branchId": 1,
       "calling": "tacticians",
       "callingTag": "Support",
@@ -2642,8 +2872,8 @@
       "roleCategory": "support",
       "roleLabel": "Support",
       "spellIds": [
-        "geo_support_spell_lay-meridian",
-        "geo_support_spell_ley-spark"
+        "geo_support_spell_159",
+        "geo_support_spell_783"
       ],
       "summary": "Use your position and a fixed anchor to create a lane of physical and magical accuracy for your party.",
       "traitIds": [],
@@ -2689,7 +2919,9 @@
     },
     {
       "abbreviation": "SEI",
-      "abilityIds": [],
+      "abilityIds": [
+        "geo_dps_ability_857"
+      ],
       "branchId": 3,
       "calling": "strikers",
       "callingTag": "Damage",
@@ -2712,9 +2944,9 @@
       "roleCategory": "dps",
       "roleLabel": "Damage",
       "spellIds": [
-        "geo_dps_spell_deep-fault",
-        "geo_dps_spell_shallow-fault",
-        "geo_dps_spell_stone-chip"
+        "geo_dps_spell_159",
+        "geo_dps_spell_160",
+        "geo_dps_spell_161"
       ],
       "summary": "Predict a claimed quarry’s position and erupt a single-target fault beneath it.",
       "traitIds": [],

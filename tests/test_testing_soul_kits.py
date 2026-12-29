@@ -1,0 +1,148 @@
+"""Cross-check the actual VanaCore guide index, native labels and unlock tables."""
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import unittest
+
+
+CORE = Path(__file__).resolve().parents[1] / "channels/testing/payload/addons/vanacore/soulspire_core"
+
+
+def rows(name):
+    for line in (CORE / "data" / name).read_text(encoding="utf8").splitlines():
+        if line.strip() and not line.startswith("#"):
+            yield line.split("\t")
+
+
+class TestingKits(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.souls = json.loads((CORE / "cache/souls.json").read_bytes())["souls"]
+        cls.entries = json.loads((CORE / "cache/abilities.json").read_bytes())["entries"]
+        cls.aliases = {key: s["id"] for s in cls.souls
+                       for key in (s["internalKey"], s["canonicalKey"], *s["legacyAliases"])}
+
+    def test_every_character_reference_is_current_and_scoped(self):
+        self.assertEqual(len({s["id"] for s in self.souls}), 66)
+        self.assertEqual(len({e["id"] for e in self.entries}), len(self.entries))
+        self.assertEqual({s["id"] for s in self.souls}, {e["soulId"] for e in self.entries})
+        for soul in self.souls:
+            sid = soul["id"]
+            owned = [e for e in self.entries if e["soulId"] == sid]
+            with self.subTest(soul=sid):
+                self.assertEqual(len({(e["kind"], e["name"]) for e in owned}), len(owned))
+                for e in owned:
+                    self.assertEqual(e["jobKey"], soul["jobKey"], e["id"])
+                    self.assertGreaterEqual(e["unlockLevel"], soul["reqLevel"], e["id"])
+                    self.assertTrue(e["name"].strip() and e["description"].strip())
+                for kind in ("ability", "spell", "trait"):
+                    self.assertEqual(soul[kind + "Ids"], [e["id"] for e in owned if e["kind"] == kind])
+
+    def test_native_rows_match_guide_and_server_level_policy(self):
+        index = {}
+        for e in self.entries:
+            if "actionId" in e:
+                kind = "ability" if e["kind"] == "trait" else e["kind"]
+                key = (e["soulId"], kind, e["actionId"])
+                self.assertNotIn(key, index)
+                index[key] = e
+        levels = {}
+        for alias, kind, number, level, rule in rows("visibility.tsv"):
+            key = (self.aliases[alias], kind, int(number))
+            self.assertNotIn(key, levels)
+            levels[key] = int(level) if rule == "unlock" else None
+        seen = set()
+        for alias, kind, number, name, help_text, *_ in rows("soul_actions.tsv"):
+            key = (self.aliases[alias], kind, int(number))
+            self.assertNotIn(key, seen)
+            seen.add(key)
+            self.assertEqual(index[key]["name"], name, key)
+            self.assertTrue(help_text.strip(), key)
+            # Intercessor projects its unlocked ability carriers on the server.
+            if key[:2] == ("dnc_dps", "weaponskill") and 241 <= key[2] <= 252:
+                self.assertNotIn(key, levels)
+                self.assertIn("tier 1", help_text)
+                self.assertEqual(index[key]["description"], help_text)
+            elif key not in levels:
+                self.assertEqual(key[:2], ("whm_support", "ability"))
+                self.assertLess(key[2], 1536)
+            else:
+                self.assertEqual(index[key]["unlockLevel"], levels[key], key)
+
+        self.assertEqual({n for sid, kind, n in seen if sid == "dnc_dps" and kind == "weaponskill"},
+                         set(range(241, 253)))
+
+    def test_spellbooks_and_reworked_kits(self):
+        books = json.loads((CORE / "data/soul-dynamic-spellbooks.json").read_bytes())["spellbooks"]
+        for book in books:
+            spells = [(e["actionId"], e["name"], e["unlockLevel"]) for e in self.entries
+                      if e["soulId"] == book["soulId"] and e["kind"] == "spell"]
+            self.assertEqual(spells, [(x["spellId"], x["name"], x["unlockLevel"]) for x in book["spells"]])
+        abilities = {e["name"] for e in self.entries if e["soulId"] == "blm_tank" and e["kind"] == "ability"}
+        self.assertEqual(abilities, {"Fight", "Heel", "Leave", "Sic", "Stay"})
+        goe = {e["name"]: e["unlockLevel"] for e in self.entries
+               if e["soulId"] == "blm_dps" and e["kind"] == "spell"}
+        self.assertEqual(len(goe), 56)
+        self.assertEqual([goe[x] for x in ("Supernova", "Solar Flare", "Starfall", "World Ender")], [10, 35, 65, 75])
+        for sid, obsolete in (("war_support", "Battle Cadence"), ("blm_dps", "Ancient Invocation"),
+                              ("blm_support", "Conduit Link"), ("war_tank", "Impaling Thrust")):
+            self.assertNotIn(obsolete, str(next(s for s in self.souls if s["id"] == sid)))
+
+    def test_thorn_guide_fallback_only_when_spellbook_missing(self):
+        lua = shutil.which("luajit") or shutil.which("lua")
+        if not lua:
+            self.skipTest("Lua interpreter unavailable")
+        subprocess.run([lua, "-e", """
+            local guide = require('modules.soul_guide').open('crimsonduelist', 'RDM')
+            guide.reference = true
+            assert(table.concat(guide:paragraphs(), ' '):find('Thorn Magic by level'))
+            guide.service = { get_abilities_for_soul = function() return {
+                {kind='spell', name='Briar Mantle', description='Ready', unlockLevel=10}
+            } end }
+            local lines = guide:paragraphs()
+            assert(#lines == 2 and lines[1]:find('Briar Mantle'))
+        """], cwd=CORE, check=True)
+
+    def test_hud_aliases_expanded_decks_and_compact_updates(self):
+        lua = shutil.which("luajit") or shutil.which("lua")
+        if not lua:
+            self.skipTest("Lua interpreter unavailable")
+        subprocess.run([lua, "-e", """
+            local tips = dofile('soulhud/soulhud_tips.lua')
+            local layout = dofile('soulhud/soulhud_layout.lua')
+            local roster = require('data.soul_guides')
+            local guide = require('modules.soul_guide')
+            assert(#roster == 66)
+            for i, row in ipairs(roster) do
+                assert(guide.open(row.id).index == i)
+                assert(guide.open(row.key).index == i)
+                assert(layout.hasBespoke(row.key), row.key)
+                for _, part in ipairs({'bar', 'pips'}) do
+                    assert(tips.element(row.key, part, {kv={}}), row.key)
+                end
+            end
+            assert(roster[guide.open('aegistemplar').index].name == 'Martyr')
+            local defs = {}
+            for _, file in ipairs({'cor_flintlock','dnc_mirage_sentinel','ox_effect_souls'}) do
+                dofile('soulhud/souls/' .. file .. '.lua')({registerSoul=function(d) defs[d.key]=d end})
+            end
+            assert(defs.miragesentinel.branchId==3 and defs.miragesentinel.jobId==19)
+            assert(defs.spartan.resources[1].timerKey=='brace_rem')
+            assert(defs.flintlock.resources[2].chargeTime==10)
+            assert(defs.flintlock.resources[3].timerKey=='chamber_rem')
+            local bridge = require('core.soulhud_bridge').new('', '')
+            local function decode(key, fields)
+                bridge:_apply_hud_payload(key,4,true,{h1=fields,eq1='v'},1)
+                assert(bridge.state.kv.eq1=='v')
+                return bridge.state.kv
+            end
+            local c=decode('channeler','1,crisis,2,3,hostile_cast,4,5,6,7,15,8,9,1')
+            assert(c.trans_rem=='15' and c.enemy_kind=='hostile_cast')
+            local a=decode('astromancer','30,2,-50,200,1200,1080,1200,6,10,22,4,7,90')
+            assert(a.rb_granted=='1080' and a.we_bonus=='22' and a.aether_cd=='90')
+            assert(decode('berserker','2,3,4,1,6,7,8,9,10,11,12,13').due_rem=='13')
+            assert(decode('necromancer','1,wight,,90,0,0,0,1,2,3,4').thrall_hpp=='90')
+            bridge:_apply_hud_payload('channeler',4,true,{trans_rem='5'},2)
+            assert(bridge.state.kv.trans_rem=='5' and not bridge.state.kv.enemy_kind)
+        """], cwd=CORE, check=True)

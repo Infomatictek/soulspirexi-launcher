@@ -482,6 +482,24 @@
       "promoteToBaseOnStableRelease": true,
       "reason": "Testing HUD for Warrior, Goetist and Necromancer with Legion follower health."
     },
+    "addons/vanacore/soulspire_core/soulhud/souls/cor_flintlock.lua": {
+      "kind": "stable_freeze_shadow",
+      "category": "soul_hud_decks",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Testing .109 expanded combat gauges for Dervish, Flintlock and Spartan."
+    },
+    "addons/vanacore/soulspire_core/soulhud/souls/dnc_mirage_sentinel.lua": {
+      "kind": "stable_freeze_shadow",
+      "category": "soul_hud_decks",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Testing .109 expanded combat gauges for Dervish, Flintlock and Spartan."
+    },
+    "addons/vanacore/soulspire_core/soulhud/souls/ox_effect_souls.lua": {
+      "kind": "stable_freeze_shadow",
+      "category": "soul_hud_decks",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Testing .109 expanded combat gauges for Dervish, Flintlock and Spartan."
+    },
     "addons/vanacore/soulspire_core/soulhud/soulhud_tips.lua": {
       "kind": "stable_freeze_shadow",
       "category": "warrior_hud_lua",
