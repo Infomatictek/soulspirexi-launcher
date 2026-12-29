@@ -1,5 +1,6 @@
 {
-  "contentVersion": "2026.11.22-66-souls-approved+c6ae63bf.192c8fd5d21c",
+  "contentHash": "f98a481d3a34",
+  "contentVersion": "2026.11.22-66-souls-approved+6b17bae4.f98a481d3a34",
   "entitiesVersion": "2026.11.22-phase4-complete",
   "entries": [
     {
@@ -5794,6 +5795,61 @@
       "kind": "spell",
       "name": "Ashen Judgment",
       "recast": "15s",
+      "soulId": "pld_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 1774,
+      "description": "Convert eligible defensive and restorative gear bonuses into offensive power.",
+      "id": "pld_dps_trait_1774",
+      "jobKey": "PLD",
+      "kind": "trait",
+      "name": "Forsaken Grace",
+      "recast": "",
+      "soulId": "pld_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 1775,
+      "description": "Ordinary great sword attacks deal 60% physical and 40% Light damage before defenses.",
+      "id": "pld_dps_trait_1775",
+      "jobKey": "PLD",
+      "kind": "trait",
+      "name": "Divine Blade",
+      "recast": "",
+      "soulId": "pld_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 1776,
+      "description": "A critical swing increases its Light damage by 25%.",
+      "id": "pld_dps_trait_1776",
+      "jobKey": "PLD",
+      "kind": "trait",
+      "name": "Divine Critical",
+      "recast": "",
+      "soulId": "pld_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 1777,
+      "description": "Damage from your engaged enemy to you or a nearby ally readies Divine Indictment.",
+      "id": "pld_dps_trait_1777",
+      "jobKey": "PLD",
+      "kind": "trait",
+      "name": "Retribution",
+      "recast": "",
+      "soulId": "pld_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 1778,
+      "description": "During Divine Communion, the first damaging swing of each round restores MP.",
+      "id": "pld_dps_trait_1778",
+      "jobKey": "PLD",
+      "kind": "trait",
+      "name": "Communion",
+      "recast": "",
       "soulId": "pld_dps",
       "unlockLevel": 10
     },

@@ -187,6 +187,11 @@ oathbreaker	spell	28	Ashen Judgment	Strike one enemy with light from range. Cost
 oathbreaker	ability	560	Vow of Condemnation	Commit before combat to stronger Great Sword swings and 10% more damage taken from enemies. Vows share a 5s recast.
 oathbreaker	ability	767	Vow of Absolution	Commit before combat to retaliation. Losing at least 8% max HP to one enemy hit opens an empowered Reckoning. Vows share a 5s recast.
 oathbreaker	ability	558	Reckoning	Strike with your Great Sword. An armed retaliation doubles damage against the enemy that hit you. 18s recast.
+oathbreaker	ability	1774	Forsaken Grace	Convert eligible defensive and restorative gear bonuses into offensive power.
+oathbreaker	ability	1775	Divine Blade	Ordinary great sword attacks deal 60% physical and 40% Light damage before defenses.
+oathbreaker	ability	1776	Divine Critical	A critical swing increases its Light damage by 25%.
+oathbreaker	ability	1777	Retribution	Damage from your engaged enemy to you or a nearby ally readies Divine Indictment.
+oathbreaker	ability	1778	Communion	During Divine Communion, the first damaging swing of each round restores MP.
 shinobi	spell	338	Shadow Squadron: Ichi	Summon 2 offensive shadow clones against your engaged enemy (max 5 active, 25-30s, zero defensive shadows). 20s recast.
 shinobi	spell	339	Shadow Squadron: Ni	Summon 3 offensive shadow clones against your engaged enemy (max 5 active, 25-30s, zero defensive shadows). 30s recast.
 shinobi	spell	320	False Assault	Squad feint strike that creates a 12s Opening (+25% potency or +2s duration on your next different squad command). Advances tactical phase. 12s recast.

@@ -16,7 +16,7 @@
     "packageSize": 96577816,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Close the game and run Sync / Repair on Testing. Highlight Soul Levels in Status to see the saved levels for all 66 Souls. Use Left or Right to change pages."
+    "notes": "Restores the names and help text for all five level 10 Oathbreaker traits. Close the game, run Sync / Repair on Testing, then open Abilities > Job Traits."
   },
   "compat": {
     "profile": "compat",
@@ -29,7 +29,7 @@
     "packageSize": 96577816,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Close the game and run Sync / Repair on Testing. Highlight Soul Levels in Status to see the saved levels for all 66 Souls. Use Left or Right to change pages."
+    "notes": "Restores the names and help text for all five level 10 Oathbreaker traits. Close the game, run Sync / Repair on Testing, then open Abilities > Job Traits."
   },
   "native": {
     "profile": "native",
@@ -42,8 +42,8 @@
     "packageSize": 96577816,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Close the game and run Sync / Repair on Testing. Highlight Soul Levels in Status to see the saved levels for all 66 Souls. Use Left or Right to change pages.",
+    "notes": "Restores the names and help text for all five level 10 Oathbreaker traits. Close the game, run Sync / Repair on Testing, then open Abilities > Job Traits.",
     "independentFlintlockModels": true
   },
-  "manifestVersion": "2.2.3-testing.106"
+  "manifestVersion": "2.2.3-testing.107"
 }

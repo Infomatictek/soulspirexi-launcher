@@ -1,5 +1,6 @@
 {
-  "contentVersion": "2026.11.22-66-souls-approved+c6ae63bf.192c8fd5d21c",
+  "contentHash": "f98a481d3a34",
+  "contentVersion": "2026.11.22-66-souls-approved+6b17bae4.f98a481d3a34",
   "entitiesVersion": "2026.11.22-phase4-complete",
   "idLockStatus": "locked",
   "minCoreSchemaVersion": 1,
@@ -867,7 +868,13 @@
         "pld_dps_spell_ashen-judgment"
       ],
       "summary": "Commit before combat to vulnerable Great Sword pressure or a reactive retaliation vow.",
-      "traitIds": [],
+      "traitIds": [
+        "pld_dps_trait_1774",
+        "pld_dps_trait_1775",
+        "pld_dps_trait_1776",
+        "pld_dps_trait_1777",
+        "pld_dps_trait_1778"
+      ],
       "weaponMode": "vanilla",
       "weaponModeLabel": "Standard Job Weapons"
     },
