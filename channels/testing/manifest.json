@@ -4,9 +4,9 @@
   "manifestVersion": "2.2.3-testing.113",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
-    "version": "main-7f1dec5deeaf",
+    "version": "main-26bb899fa6ee",
     "branch": "main",
-    "commit": "7f1dec5deeaf75dc9d6f2e8650795682c3701ecb",
+    "commit": "26bb899fa6eed2134c4489ab72f3ce88151845aa",
     "dockerImage": "soulspirexi/server:main",
     "crystalJobsHooks": 27,
     "notes": "Adds 336 weapon skills for 40 Souls. Two skills unlock per supported weapon at level 10, then one each at levels 20, 30, 40, 50, 60 and 75. Base jobs can use the first skill for each supported weapon from level 1. Close the game and run Sync / Repair on Testing."
