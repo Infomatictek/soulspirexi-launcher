@@ -56,7 +56,7 @@ class DynamicSpellbookManifestTests(unittest.TestCase):
         self.assertTrue(thorn["preserveLearnedSpells"])
         self.assertEqual(len(thorn["spells"]), 41)
         self.assertEqual([sp["spellId"] for sp in thorn["spells"] if sp["unlockLevel"] == 10],
-                         [625, 700, 701, 702, 703, 704])
+                         [625, 700, 701, 702, 703, 704, 705, 706, 627, 707, 708])
         self.assertEqual(len({sp["spellId"] for sp in thorn["spells"]}), 41)
         for sp in thorn["spells"]:
             self.assertEqual((sp["serverSkill"], sp["clientMagicType"], sp["clientValidTargets"]), (35, 2, 32))

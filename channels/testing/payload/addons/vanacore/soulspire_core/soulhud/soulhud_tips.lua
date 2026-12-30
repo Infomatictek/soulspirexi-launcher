@@ -885,7 +885,7 @@ E.warlord = {
 
 E.kurogane = {
     pips = {
-        core  = 'Shinobi — Shadow Commander. Cast Shadow Squadron: Ichi (Lv10, 2 clones) or Ni (Lv37, 3 clones) while engaged to field up to 5 offensive shadows (25-30s lifetime, up to 170 HP at Lv75).',
+        core  = 'Shinobi — Shadow Commander. Cast Shadow Squadron: Ichi (Lv10, 2 clones) or Ni (Lv30, 3 clones) while engaged to field up to 5 offensive shadows (25-30s lifetime, up to 170 HP at Lv75).',
         scale = '2 distinct living clones landing real hits within 6s build Feint Ready (20s). Sequence different squad commands (False Assault, Mirror Step, Crosscut, Shadow Pin, Thunder Relay, Final Mirage, Shadow Legion, Phantom Assault) through Feint -> Switch -> Cascade.',
         live  = function(c)
             local n   = math.floor(num(c.kv, 'clones'))
@@ -905,7 +905,7 @@ E.kurogane = {
             local n  = math.floor(num(c.kv, 'clones'))
             local ph = math.floor(num(c.kv, 'phase'))
             local lc = type(c.kv.last_cmd) == 'string' and c.kv.last_cmd or ''
-            if n == 0 then return 'Engage your target and cast Shadow Squadron: Ichi (or Ni at Lv37) to summon clones.' end
+            if n == 0 then return 'Engage your target and cast Shadow Squadron: Ichi (or Ni at Lv30) to summon clones.' end
             if ph == 3 then
                 return lc ~= '' and ('Cascade Ready! Use any squad command other than %s (or Final Mirage at Lv70) to unleash Cascade!'):format(lc)
                     or 'Cascade Ready! Execute a qualifying squad command for a coordinated Cascade strike!'

@@ -23,6 +23,48 @@ class TestingKits(unittest.TestCase):
         cls.aliases = {key: s["id"] for s in cls.souls
                        for key in (s["internalKey"], s["canonicalKey"], *s["legacyAliases"])}
 
+    def test_level_30_menu_and_chain(self):
+        try:
+            from lupa.luajit21 import LuaRuntime
+        except ImportError:
+            self.skipTest("LuaJIT via lupa required")
+        lua = LuaRuntime()
+        lua.globals().core = CORE.as_posix()
+        visible, chain = lua.execute("""
+            local identity = {active=function() return {known=true,job=3,branch=3} end}
+            local actions = dofile(core..'/core/actions.lua').new('', identity)
+            local hud = dofile(core..'/soulhud/soulhud_layout.lua')
+            return function(id, level) return actions:check_visibility(2, id, level) end,
+                   function(level, stage)
+                       return hud.build('astromancer', {level=level,element=1,stage=stage,continuation=0}).pips
+                   end
+        """)
+        intercessor = {e["actionId"]: e["unlockLevel"] for e in self.entries
+                       if e["soulId"] == "whm_support" and e["kind"] == "ability"}
+        self.assertEqual(intercessor[551], 30)
+        for action, level in intercessor.items():
+            self.assertEqual(visible(action, level - 1), "hide", action)
+            self.assertEqual(visible(action, level), "show", action)
+        self.assertEqual(chain(29, 4).max, 4)
+        self.assertIn("NEXT Supernova", chain(29, 4).right)
+        for level in range(30, 36):
+            self.assertEqual(visible(551, level), "show")
+            self.assertEqual(chain(level, 4).max, 5)
+            self.assertIn("NEXT Solar Flare", chain(level, 4).right)
+            self.assertEqual(chain(level, 5).cur, 5)
+
+    def test_milestone_help(self):
+        highlights = {s["id"]: " ".join(s["highlights"]) for s in self.souls}
+        self.assertIn("Stage V spells join the chain at level 30", highlights["blm_dps"])
+        self.assertIn("Starfall unlocks at 60", highlights["blm_dps"])
+        self.assertIn("Ni @ Lv30", highlights["nin_dps"])
+        self.assertIn("Runic Sever (Lv50", highlights["run_dps"])
+        tips = (CORE / "soulhud/soulhud_tips.lua").read_text(encoding="utf8")
+        self.assertIn("Ni (Lv30, 3 clones)", tips)
+        self.assertIn("Ni at Lv30", tips)
+        guides = (CORE / "data/soul_guides.lua").read_text(encoding="utf8")
+        self.assertEqual(guides.count("Lv. 10, 20, 40, 50, and 75"), 3)
+
     def test_every_character_reference_is_current_and_scoped(self):
         self.assertEqual(len({s["id"] for s in self.souls}), 66)
         self.assertEqual(len({e["id"] for e in self.entries}), len(self.entries))
@@ -35,6 +77,7 @@ class TestingKits(unittest.TestCase):
                 for e in owned:
                     self.assertEqual(e["jobKey"], soul["jobKey"], e["id"])
                     self.assertGreaterEqual(e["unlockLevel"], soul["reqLevel"], e["id"])
+                    self.assertIn(e["unlockLevel"], (10, 20, 30, 40, 50, 60, 70, 75), e["id"])
                     self.assertTrue(e["name"].strip() and e["description"].strip())
                 for kind in ("ability", "spell", "trait"):
                     self.assertEqual(soul[kind + "Ids"], [e["id"] for e in owned if e["kind"] == kind])
@@ -51,6 +94,8 @@ class TestingKits(unittest.TestCase):
         for alias, kind, number, level, rule in rows("visibility.tsv"):
             key = (self.aliases[alias], kind, int(number))
             self.assertNotIn(key, levels)
+            if rule == "unlock" and 10 <= int(level) < 75:
+                self.assertEqual(int(level) % 10, 0, key)
             levels[key] = int(level) if rule == "unlock" else None
         seen = set()
         for alias, kind, number, name, help_text, *_ in rows("soul_actions.tsv"):
@@ -85,7 +130,7 @@ class TestingKits(unittest.TestCase):
         goe = {e["name"]: e["unlockLevel"] for e in self.entries
                if e["soulId"] == "blm_dps" and e["kind"] == "spell"}
         self.assertEqual(len(goe), 56)
-        self.assertEqual([goe[x] for x in ("Supernova", "Solar Flare", "Starfall", "World Ender")], [10, 35, 65, 75])
+        self.assertEqual([goe[x] for x in ("Supernova", "Solar Flare", "Starfall", "World Ender")], [10, 30, 60, 75])
         for sid, obsolete in (("war_support", "Battle Cadence"), ("blm_dps", "Ancient Invocation"),
                               ("blm_support", "Conduit Link"), ("war_tank", "Impaling Thrust")):
             self.assertNotIn(obsolete, str(next(s for s in self.souls if s["id"] == sid)))

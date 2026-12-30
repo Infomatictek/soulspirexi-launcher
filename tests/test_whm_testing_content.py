@@ -91,14 +91,14 @@ class WhiteMageContent(unittest.TestCase):
         actions = dict(table("soul_actions.tsv"))
         spells = {name: int(visible[key][0]) for key, (name, _) in actions.items()
                   if key[:2] == ("whm_dps", "spell")}
-        self.assertEqual(spells, {"Dawnfire": 10, "Sunmark": 15, "Daybreak": 20, "Sunbrand": 30,
+        self.assertEqual(spells, {"Dawnfire": 10, "Sunmark": 10, "Daybreak": 20, "Sunbrand": 30,
                                   "Flareglass": 40, "Pillar of Day": 50, "Last Light": 50,
                                   "Second Sun": 60, "Day's End": 75})
         controls = {name for (soul, kind, _), (name, _) in actions.items()
                     if (soul, kind) == ("whm_dps", "ability")}
         self.assertEqual(controls, {"Consecration", "Heavy Artillery", "Rapid Fire",
                                     "M. Penetration", "Recover", "Empower"})
-        for soul, levels in (("whm_dps", [10] * 6), ("whm_support", [10] * 6 + [15, 35])):
+        for soul, levels in (("whm_dps", [10] * 6), ("whm_support", [10] * 6 + [10, 30])):
             self.assertEqual(sorted(int(level) for (job, kind, _), (level, _) in visible.items()
                                     if (job, kind) == (soul, "trait")), levels)
 

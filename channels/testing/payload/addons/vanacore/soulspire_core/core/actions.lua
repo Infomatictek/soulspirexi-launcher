@@ -103,7 +103,7 @@ function M.new(install_dir, identity_mod, addon_dir)
     -- The catalog lists the root actions only. In-game submenus are
     -- controlled exclusively by the server's current ability packet.
     local intercessor_root = {
-        [543]=10, [545]=10, [549]=10, [552]=30, [548]=10, [551]=35, [546]=10, [550]=10, [560]=10, [555]=70, [556]=75,
+        [543]=10, [545]=10, [549]=10, [552]=30, [548]=10, [551]=30, [546]=10, [550]=10, [560]=10, [555]=70, [556]=75,
     }
 
     local function is_intercessor(active)
