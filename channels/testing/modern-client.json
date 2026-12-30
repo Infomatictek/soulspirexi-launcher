@@ -16,7 +16,7 @@
     "packageSize": 96577816,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Adds 336 weapon skills for 40 Souls. Two skills unlock per supported weapon at level 10, then one each at levels 20, 30, 40, 50, 60 and 75. Base jobs can use the first skill for each supported weapon from level 1. Close the game and run Sync / Repair on Testing."
+    "notes": "All 66 main Souls unlock actions at levels 10, 20, 30, 40, 50, 60, 70 and 75. Dervish keeps its tank dances and hides Sambas. Close the game and run Sync / Repair on Testing."
   },
   "compat": {
     "profile": "compat",
@@ -29,7 +29,7 @@
     "packageSize": 96577816,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Adds 336 weapon skills for 40 Souls. Two skills unlock per supported weapon at level 10, then one each at levels 20, 30, 40, 50, 60 and 75. Base jobs can use the first skill for each supported weapon from level 1. Close the game and run Sync / Repair on Testing."
+    "notes": "All 66 main Souls unlock actions at levels 10, 20, 30, 40, 50, 60, 70 and 75. Dervish keeps its tank dances and hides Sambas. Close the game and run Sync / Repair on Testing."
   },
   "native": {
     "profile": "native",
@@ -42,8 +42,8 @@
     "packageSize": 96577816,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Adds 336 weapon skills for 40 Souls. Two skills unlock per supported weapon at level 10, then one each at levels 20, 30, 40, 50, 60 and 75. Base jobs can use the first skill for each supported weapon from level 1. Close the game and run Sync / Repair on Testing.",
+    "notes": "All 66 main Souls unlock actions at levels 10, 20, 30, 40, 50, 60, 70 and 75. Dervish keeps its tank dances and hides Sambas. Close the game and run Sync / Repair on Testing.",
     "independentFlintlockModels": true
   },
-  "manifestVersion": "2.2.3-testing.113"
+  "manifestVersion": "2.2.3-testing.114"
 }

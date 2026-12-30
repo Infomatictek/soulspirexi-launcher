@@ -35,6 +35,7 @@ class TestingKits(unittest.TestCase):
                 for e in owned:
                     self.assertEqual(e["jobKey"], soul["jobKey"], e["id"])
                     self.assertGreaterEqual(e["unlockLevel"], soul["reqLevel"], e["id"])
+                    self.assertIn(e["unlockLevel"], (10, 20, 30, 40, 50, 60, 70, 75), e["id"])
                     self.assertTrue(e["name"].strip() and e["description"].strip())
                 for kind in ("ability", "spell", "trait"):
                     self.assertEqual(soul[kind + "Ids"], [e["id"] for e in owned if e["kind"] == kind])
@@ -51,6 +52,8 @@ class TestingKits(unittest.TestCase):
         for alias, kind, number, level, rule in rows("visibility.tsv"):
             key = (self.aliases[alias], kind, int(number))
             self.assertNotIn(key, levels)
+            if rule == "unlock" and 10 <= int(level) < 75:
+                self.assertEqual(int(level) % 10, 0, key)
             levels[key] = int(level) if rule == "unlock" else None
         seen = set()
         for alias, kind, number, name, help_text, *_ in rows("soul_actions.tsv"):
@@ -85,7 +88,7 @@ class TestingKits(unittest.TestCase):
         goe = {e["name"]: e["unlockLevel"] for e in self.entries
                if e["soulId"] == "blm_dps" and e["kind"] == "spell"}
         self.assertEqual(len(goe), 56)
-        self.assertEqual([goe[x] for x in ("Supernova", "Solar Flare", "Starfall", "World Ender")], [10, 35, 65, 75])
+        self.assertEqual([goe[x] for x in ("Supernova", "Solar Flare", "Starfall", "World Ender")], [10, 30, 60, 75])
         for sid, obsolete in (("war_support", "Battle Cadence"), ("blm_dps", "Ancient Invocation"),
                               ("blm_support", "Conduit Link"), ("war_tank", "Impaling Thrust")):
             self.assertNotIn(obsolete, str(next(s for s in self.souls if s["id"] == sid)))

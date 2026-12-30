@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.113",
+  "manifestVersion": "2.2.3-testing.114",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
     "version": "main-26bb899fa6ee",
@@ -9,7 +9,7 @@
     "commit": "26bb899fa6eed2134c4489ab72f3ce88151845aa",
     "dockerImage": "soulspirexi/server:main",
     "crystalJobsHooks": 27,
-    "notes": "Adds 336 weapon skills for 40 Souls. Two skills unlock per supported weapon at level 10, then one each at levels 20, 30, 40, 50, 60 and 75. Base jobs can use the first skill for each supported weapon from level 1. Close the game and run Sync / Repair on Testing."
+    "notes": "All 66 main Souls unlock actions at levels 10, 20, 30, 40, 50, 60, 70 and 75. Dervish keeps its tank dances and hides Sambas. Close the game and run Sync / Repair on Testing."
   },
   "serverName": "SoulspireXI",
   "tagline": "Soul Crystals • Soul Actions • Faerie Companions",
@@ -9636,7 +9636,7 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/abilities.json",
       "targetPath": "vanacore/soulspire_core/cache/abilities.json",
-      "sha256": "2a2637151ea713e2670f3fc3cb6c0db670d9e5ff7681d0b4d1f29716f8f3ae89",
+      "sha256": "0ef8d8eaddfe1fc304df571e3a79f67463e5709262904eff9347882c244f4285",
       "size": 503224
     },
     {
@@ -9650,14 +9650,14 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/manifest.json",
       "targetPath": "vanacore/soulspire_core/cache/manifest.json",
-      "sha256": "0215e9829469c6ff7b5b9015a6d5945aab07ccf7c2284bd6184dfbcf148bca7c",
+      "sha256": "8925c1a32c01f59e9847a370aa9bb52f1426f2e98843a145a3e39fa30baf3d9a",
       "size": 1978
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/souls.json",
       "targetPath": "vanacore/soulspire_core/cache/souls.json",
-      "sha256": "899b13c3efb2b680fbc1cceba5752e35b7b03bd712d5b834c1b6d2f1442c9135",
+      "sha256": "6f8aaacc894f9014d5656a46c416955301542dd8680cb635bf2c8655d8030303",
       "size": 134798
     },
     {
@@ -9867,15 +9867,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-companions.json",
       "targetPath": "vanacore/soulspire_core/data/soul-companions.json",
-      "sha256": "cb16ebcf7e07c984bf15322d4b6e1d9b9c5c0b245bba065a6b92e2794113474b",
+      "sha256": "f1cb01fe80ba2be6adf11bf19cb95310497d671d05816b8776f0e018617b43ce",
       "size": 37094
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-dynamic-spellbooks.json",
       "targetPath": "vanacore/soulspire_core/data/soul-dynamic-spellbooks.json",
-      "sha256": "8023e4195b0f5bf164775a75ff2489f508bce007270fb9e209131edba27cbec7",
-      "size": 189425
+      "sha256": "f4e49595b58c2acab25febfc8360960d0c4bc33d5808bf1607eeabe438c0745d",
+      "size": 189418
     },
     {
       "category": "addon",
@@ -9895,14 +9895,14 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_actions.tsv",
       "targetPath": "vanacore/soulspire_core/data/soul_actions.tsv",
-      "sha256": "497df6499b25481b4a42c42105e2b06cf3643560f51d645eed3cc837ff464071",
+      "sha256": "327b1da78593d1283e18a69cbed3bd9e045a0a17b63eef28052c2755cd21f867",
       "size": 122929
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/visibility.tsv",
       "targetPath": "vanacore/soulspire_core/data/visibility.tsv",
-      "sha256": "1f48233661261bbd8508ccd2f57f2765f523f47db5d063d99c2a388bab98b573",
+      "sha256": "144f1260d047f3129e9a7a2487701fee98dc8eb615ed7caa27257d22fb0196e0",
       "size": 40694
     },
     {
@@ -11134,8 +11134,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_guides.lua",
       "targetPath": "vanacore/soulspire_core/data/soul_guides.lua",
-      "sha256": "0672d507b384d3c7177a89ce88c39ebb5817891daf9b0e901be439ed011ba6b5",
-      "size": 410096
+      "sha256": "890cb55d7e0245b9a86fab9290a40196f86e08031e2b2bb05d1bf124616cd85f",
+      "size": 411732
     },
     {
       "category": "addon",
@@ -13539,8 +13539,8 @@
     "packageCount": 6
   },
   "candidateId": "default-27hook",
-  "version": "2.2.3-testing.113",
-  "notes": "Adds 336 weapon skills for 40 Souls. Two skills unlock per supported weapon at level 10, then one each at levels 20, 30, 40, 50, 60 and 75. Base jobs can use the first skill for each supported weapon from level 1. Close the game and run Sync / Repair on Testing.",
+  "version": "2.2.3-testing.114",
+  "notes": "All 66 main Souls unlock actions at levels 10, 20, 30, 40, 50, 60, 70 and 75. Dervish keeps its tank dances and hides Sambas. Close the game and run Sync / Repair on Testing.",
   "modernClient": {
     "engine": "vanacore",
     "version": "0.9.57-soulspire",
@@ -13559,7 +13559,7 @@
       "packageSize": 96577816,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Adds 336 weapon skills for 40 Souls. Two skills unlock per supported weapon at level 10, then one each at levels 20, 30, 40, 50, 60 and 75. Base jobs can use the first skill for each supported weapon from level 1. Close the game and run Sync / Repair on Testing."
+      "notes": "All 66 main Souls unlock actions at levels 10, 20, 30, 40, 50, 60, 70 and 75. Dervish keeps its tank dances and hides Sambas. Close the game and run Sync / Repair on Testing."
     },
     "compat": {
       "profile": "compat",
@@ -13572,7 +13572,7 @@
       "packageSize": 96577816,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Adds 336 weapon skills for 40 Souls. Two skills unlock per supported weapon at level 10, then one each at levels 20, 30, 40, 50, 60 and 75. Base jobs can use the first skill for each supported weapon from level 1. Close the game and run Sync / Repair on Testing."
+      "notes": "All 66 main Souls unlock actions at levels 10, 20, 30, 40, 50, 60, 70 and 75. Dervish keeps its tank dances and hides Sambas. Close the game and run Sync / Repair on Testing."
     },
     "native": {
       "profile": "native",
@@ -13585,10 +13585,10 @@
       "packageSize": 96577816,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Adds 336 weapon skills for 40 Souls. Two skills unlock per supported weapon at level 10, then one each at levels 20, 30, 40, 50, 60 and 75. Base jobs can use the first skill for each supported weapon from level 1. Close the game and run Sync / Repair on Testing.",
+      "notes": "All 66 main Souls unlock actions at levels 10, 20, 30, 40, 50, 60, 70 and 75. Dervish keeps its tank dances and hides Sambas. Close the game and run Sync / Repair on Testing.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.113"
+    "manifestVersion": "2.2.3-testing.114"
   },
   "retailCompatibility": [
     {

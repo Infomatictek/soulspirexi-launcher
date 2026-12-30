@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "registryHash": "6b17bae45c34b02d",
+  "registryHash": "",
   "spellbooks": [
     {
       "soulId": "blm_tank",
@@ -122,7 +122,7 @@
           "spellId": 717,
           "slug": "deathbolt",
           "name": "Deathbolt",
-          "description": "Deals dark damage to one enemy. Landing damage restores HP to your Wight through Harbinger’s Drain.",
+          "description": "Deals dark damage to one enemy. Landing damage restores HP to your Wight through Harbinger\u2019s Drain.",
           "groupTag": "shared",
           "magicCategory": "black",
           "serverGroup": 2,
@@ -333,7 +333,7 @@
           "clientCastQuarterSec": 4,
           "clientRecastQuarterSec": 80,
           "recastGroup": "necro_recall_dead",
-          "unlockLevel": 25,
+          "unlockLevel": 20,
           "validTargets": "self",
           "serverValidTargets": 1,
           "clientValidTargets": 1,
@@ -350,7 +350,7 @@
                 "activeSoul": "necromancer"
               },
               {
-                "minLevel": 25
+                "minLevel": 20
               },
               {
                 "petOwned": true
@@ -378,7 +378,7 @@
                 "activeSoul": "necromancer"
               },
               {
-                "minLevel": 25
+                "minLevel": 20
               },
               {
                 "petOwned": true
@@ -2424,7 +2424,7 @@
           "clientCastQuarterSec": 8,
           "clientRecastQuarterSec": 100,
           "recastGroup": "necro_draw_marrow",
-          "unlockLevel": 35,
+          "unlockLevel": 30,
           "validTargets": "enemy",
           "serverValidTargets": 4,
           "clientValidTargets": 32,
@@ -2441,7 +2441,7 @@
                 "activeSoul": "necromancer"
               },
               {
-                "minLevel": 35
+                "minLevel": 30
               },
               {
                 "petOwned": true
@@ -2460,7 +2460,7 @@
                 "activeSoul": "necromancer"
               },
               {
-                "minLevel": 35
+                "minLevel": 30
               },
               {
                 "petOwned": true
@@ -3062,7 +3062,7 @@
           "clientCastQuarterSec": 4,
           "clientRecastQuarterSec": 180,
           "recastGroup": "necro_blood_scent",
-          "unlockLevel": 35,
+          "unlockLevel": 30,
           "validTargets": "self",
           "serverValidTargets": 1,
           "clientValidTargets": 1,
@@ -3079,7 +3079,7 @@
                 "activeSoul": "necromancer"
               },
               {
-                "minLevel": 35
+                "minLevel": 30
               },
               {
                 "petOwned": true
@@ -3098,7 +3098,7 @@
                 "activeSoul": "necromancer"
               },
               {
-                "minLevel": 35
+                "minLevel": 30
               },
               {
                 "petOwned": true
@@ -3133,7 +3133,7 @@
           "clientCastQuarterSec": 4,
           "clientRecastQuarterSec": 180,
           "recastGroup": "necro_carrion_bite",
-          "unlockLevel": 55,
+          "unlockLevel": 50,
           "validTargets": "enemy",
           "serverValidTargets": 4,
           "clientValidTargets": 32,
@@ -3150,7 +3150,7 @@
                 "activeSoul": "necromancer"
               },
               {
-                "minLevel": 55
+                "minLevel": 50
               },
               {
                 "petOwned": true
@@ -3169,7 +3169,7 @@
                 "activeSoul": "necromancer"
               },
               {
-                "minLevel": 55
+                "minLevel": 50
               },
               {
                 "petOwned": true
@@ -3346,7 +3346,7 @@
           "clientCastQuarterSec": 4,
           "clientRecastQuarterSec": 180,
           "recastGroup": "necro_spectral_veil",
-          "unlockLevel": 45,
+          "unlockLevel": 40,
           "validTargets": "self",
           "serverValidTargets": 1,
           "clientValidTargets": 1,
@@ -3363,7 +3363,7 @@
                 "activeSoul": "necromancer"
               },
               {
-                "minLevel": 45
+                "minLevel": 40
               },
               {
                 "petOwned": true
@@ -3382,7 +3382,7 @@
                 "activeSoul": "necromancer"
               },
               {
-                "minLevel": 45
+                "minLevel": 40
               },
               {
                 "petOwned": true
@@ -3898,7 +3898,7 @@
           "spellId": 568,
           "slug": "crimson_gaze",
           "name": "Crimson Gaze",
-          "description": "Challenge one enemy. Gain extra enmity below half of the Vampire’s HP.",
+          "description": "Challenge one enemy. Gain extra enmity below half of the Vampire\u2019s HP.",
           "groupTag": "vampire",
           "magicCategory": "black",
           "serverGroup": 2,
@@ -3914,7 +3914,7 @@
           "clientCastQuarterSec": 4,
           "clientRecastQuarterSec": 120,
           "recastGroup": "necro_crimson_gaze",
-          "unlockLevel": 55,
+          "unlockLevel": 50,
           "validTargets": "enemy",
           "serverValidTargets": 4,
           "clientValidTargets": 32,
@@ -3931,7 +3931,7 @@
                 "activeSoul": "necromancer"
               },
               {
-                "minLevel": 55
+                "minLevel": 50
               },
               {
                 "petOwned": true
@@ -3950,7 +3950,7 @@
                 "activeSoul": "necromancer"
               },
               {
-                "minLevel": 55
+                "minLevel": 50
               },
               {
                 "petOwned": true
@@ -4597,7 +4597,7 @@
           "spellId": 619,
           "slug": "legion_assault",
           "name": "Legion Assault",
-          "description": "Order ready followers to strike the lead’s current enemy together. Melee followers must be close. A Gravehound hits harder against wounded foes.",
+          "description": "Order ready followers to strike the lead\u2019s current enemy together. Melee followers must be close. A Gravehound hits harder against wounded foes.",
           "groupTag": "shared",
           "magicCategory": "black",
           "serverGroup": 2,
@@ -5075,7 +5075,7 @@
           "clientCastQuarterSec": 4,
           "clientRecastQuarterSec": 80,
           "recastGroup": "hollow_fang",
-          "unlockLevel": 12,
+          "unlockLevel": 10,
           "validTargets": "enemy",
           "serverValidTargets": 4,
           "clientValidTargets": 32,
@@ -5093,7 +5093,7 @@
                 "activeSoul": "crimsonduelist"
               },
               {
-                "minLevel": 12
+                "minLevel": 10
               }
             ]
           },
@@ -5103,7 +5103,7 @@
                 "activeSoul": "crimsonduelist"
               },
               {
-                "minLevel": 12
+                "minLevel": 10
               }
             ]
           },
@@ -5129,7 +5129,7 @@
           "clientCastQuarterSec": 4,
           "clientRecastQuarterSec": 80,
           "recastGroup": "witchbane",
-          "unlockLevel": 14,
+          "unlockLevel": 10,
           "validTargets": "enemy",
           "serverValidTargets": 4,
           "clientValidTargets": 32,
@@ -5147,7 +5147,7 @@
                 "activeSoul": "crimsonduelist"
               },
               {
-                "minLevel": 14
+                "minLevel": 10
               }
             ]
           },
@@ -5157,7 +5157,7 @@
                 "activeSoul": "crimsonduelist"
               },
               {
-                "minLevel": 14
+                "minLevel": 10
               }
             ]
           },
@@ -5183,7 +5183,7 @@
           "clientCastQuarterSec": 6,
           "clientRecastQuarterSec": 80,
           "recastGroup": "thornbind",
-          "unlockLevel": 15,
+          "unlockLevel": 10,
           "validTargets": "enemy",
           "serverValidTargets": 4,
           "clientValidTargets": 32,
@@ -5201,7 +5201,7 @@
                 "activeSoul": "crimsonduelist"
               },
               {
-                "minLevel": 15
+                "minLevel": 10
               }
             ]
           },
@@ -5211,7 +5211,7 @@
                 "activeSoul": "crimsonduelist"
               },
               {
-                "minLevel": 15
+                "minLevel": 10
               }
             ]
           },
@@ -5237,7 +5237,7 @@
           "clientCastQuarterSec": 4,
           "clientRecastQuarterSec": 120,
           "recastGroup": "grasping_roots",
-          "unlockLevel": 17,
+          "unlockLevel": 10,
           "validTargets": "enemy",
           "serverValidTargets": 4,
           "clientValidTargets": 32,
@@ -5255,7 +5255,7 @@
                 "activeSoul": "crimsonduelist"
               },
               {
-                "minLevel": 17
+                "minLevel": 10
               }
             ]
           },
@@ -5265,7 +5265,7 @@
                 "activeSoul": "crimsonduelist"
               },
               {
-                "minLevel": 17
+                "minLevel": 10
               }
             ]
           },
@@ -5291,7 +5291,7 @@
           "clientCastQuarterSec": 4,
           "clientRecastQuarterSec": 160,
           "recastGroup": "pall_of_silence",
-          "unlockLevel": 19,
+          "unlockLevel": 10,
           "validTargets": "enemy",
           "serverValidTargets": 4,
           "clientValidTargets": 32,
@@ -5309,7 +5309,7 @@
                 "activeSoul": "crimsonduelist"
               },
               {
-                "minLevel": 19
+                "minLevel": 10
               }
             ]
           },
@@ -5319,7 +5319,7 @@
                 "activeSoul": "crimsonduelist"
               },
               {
-                "minLevel": 19
+                "minLevel": 10
               }
             ]
           },
@@ -5399,7 +5399,7 @@
           "clientCastQuarterSec": 6,
           "clientRecastQuarterSec": 100,
           "recastGroup": "crippling_hex",
-          "unlockLevel": 22,
+          "unlockLevel": 20,
           "validTargets": "enemy",
           "serverValidTargets": 4,
           "clientValidTargets": 32,
@@ -5417,7 +5417,7 @@
                 "activeSoul": "crimsonduelist"
               },
               {
-                "minLevel": 22
+                "minLevel": 20
               }
             ]
           },
@@ -5427,7 +5427,7 @@
                 "activeSoul": "crimsonduelist"
               },
               {
-                "minLevel": 22
+                "minLevel": 20
               }
             ]
           },
@@ -5453,7 +5453,7 @@
           "clientCastQuarterSec": 6,
           "clientRecastQuarterSec": 180,
           "recastGroup": "leeching_briar",
-          "unlockLevel": 24,
+          "unlockLevel": 20,
           "validTargets": "enemy",
           "serverValidTargets": 4,
           "clientValidTargets": 32,
@@ -5471,7 +5471,7 @@
                 "activeSoul": "crimsonduelist"
               },
               {
-                "minLevel": 24
+                "minLevel": 20
               }
             ]
           },
@@ -5481,7 +5481,7 @@
                 "activeSoul": "crimsonduelist"
               },
               {
-                "minLevel": 24
+                "minLevel": 20
               }
             ]
           },
@@ -5507,7 +5507,7 @@
           "clientCastQuarterSec": 6,
           "clientRecastQuarterSec": 180,
           "recastGroup": "bloodthorn",
-          "unlockLevel": 25,
+          "unlockLevel": 20,
           "validTargets": "enemy",
           "serverValidTargets": 4,
           "clientValidTargets": 32,
@@ -5525,7 +5525,7 @@
                 "activeSoul": "crimsonduelist"
               },
               {
-                "minLevel": 25
+                "minLevel": 20
               }
             ]
           },
@@ -5535,7 +5535,7 @@
                 "activeSoul": "crimsonduelist"
               },
               {
-                "minLevel": 25
+                "minLevel": 20
               }
             ]
           },
@@ -5561,7 +5561,7 @@
           "clientCastQuarterSec": 6,
           "clientRecastQuarterSec": 120,
           "recastGroup": "dreadmark",
-          "unlockLevel": 27,
+          "unlockLevel": 20,
           "validTargets": "enemy",
           "serverValidTargets": 4,
           "clientValidTargets": 32,
@@ -5579,7 +5579,7 @@
                 "activeSoul": "crimsonduelist"
               },
               {
-                "minLevel": 27
+                "minLevel": 20
               }
             ]
           },
@@ -5589,7 +5589,7 @@
                 "activeSoul": "crimsonduelist"
               },
               {
-                "minLevel": 27
+                "minLevel": 20
               }
             ]
           },
@@ -5615,7 +5615,7 @@
           "clientCastQuarterSec": 6,
           "clientRecastQuarterSec": 120,
           "recastGroup": "fractured_focus",
-          "unlockLevel": 29,
+          "unlockLevel": 20,
           "validTargets": "enemy",
           "serverValidTargets": 4,
           "clientValidTargets": 32,
@@ -5633,7 +5633,7 @@
                 "activeSoul": "crimsonduelist"
               },
               {
-                "minLevel": 29
+                "minLevel": 20
               }
             ]
           },
@@ -5643,7 +5643,7 @@
                 "activeSoul": "crimsonduelist"
               },
               {
-                "minLevel": 29
+                "minLevel": 20
               }
             ]
           },
@@ -5723,7 +5723,7 @@
           "clientCastQuarterSec": 6,
           "clientRecastQuarterSec": 180,
           "recastGroup": "hexweave",
-          "unlockLevel": 32,
+          "unlockLevel": 30,
           "validTargets": "enemy",
           "serverValidTargets": 4,
           "clientValidTargets": 32,
@@ -5741,7 +5741,7 @@
                 "activeSoul": "crimsonduelist"
               },
               {
-                "minLevel": 32
+                "minLevel": 30
               }
             ]
           },
@@ -5751,7 +5751,7 @@
                 "activeSoul": "crimsonduelist"
               },
               {
-                "minLevel": 32
+                "minLevel": 30
               }
             ]
           },
@@ -5777,7 +5777,7 @@
           "clientCastQuarterSec": 6,
           "clientRecastQuarterSec": 180,
           "recastGroup": "nightshade",
-          "unlockLevel": 34,
+          "unlockLevel": 30,
           "validTargets": "enemy",
           "serverValidTargets": 4,
           "clientValidTargets": 32,
@@ -5795,7 +5795,7 @@
                 "activeSoul": "crimsonduelist"
               },
               {
-                "minLevel": 34
+                "minLevel": 30
               }
             ]
           },
@@ -5805,7 +5805,7 @@
                 "activeSoul": "crimsonduelist"
               },
               {
-                "minLevel": 34
+                "minLevel": 30
               }
             ]
           },
@@ -5831,7 +5831,7 @@
           "clientCastQuarterSec": 6,
           "clientRecastQuarterSec": 180,
           "recastGroup": "spellthorn",
-          "unlockLevel": 35,
+          "unlockLevel": 30,
           "validTargets": "enemy",
           "serverValidTargets": 4,
           "clientValidTargets": 32,
@@ -5849,7 +5849,7 @@
                 "activeSoul": "crimsonduelist"
               },
               {
-                "minLevel": 35
+                "minLevel": 30
               }
             ]
           },
@@ -5859,7 +5859,7 @@
                 "activeSoul": "crimsonduelist"
               },
               {
-                "minLevel": 35
+                "minLevel": 30
               }
             ]
           },
@@ -5885,7 +5885,7 @@
           "clientCastQuarterSec": 6,
           "clientRecastQuarterSec": 80,
           "recastGroup": "severance",
-          "unlockLevel": 37,
+          "unlockLevel": 30,
           "validTargets": "enemy",
           "serverValidTargets": 4,
           "clientValidTargets": 32,
@@ -5903,7 +5903,7 @@
                 "activeSoul": "crimsonduelist"
               },
               {
-                "minLevel": 37
+                "minLevel": 30
               }
             ]
           },
@@ -5913,7 +5913,7 @@
                 "activeSoul": "crimsonduelist"
               },
               {
-                "minLevel": 37
+                "minLevel": 30
               }
             ]
           },
@@ -5939,7 +5939,7 @@
           "clientCastQuarterSec": 6,
           "clientRecastQuarterSec": 140,
           "recastGroup": "thornlash",
-          "unlockLevel": 39,
+          "unlockLevel": 30,
           "validTargets": "enemy",
           "serverValidTargets": 4,
           "clientValidTargets": 32,
@@ -5957,7 +5957,7 @@
                 "activeSoul": "crimsonduelist"
               },
               {
-                "minLevel": 39
+                "minLevel": 30
               }
             ]
           },
@@ -5967,7 +5967,7 @@
                 "activeSoul": "crimsonduelist"
               },
               {
-                "minLevel": 39
+                "minLevel": 30
               }
             ]
           },
@@ -6047,7 +6047,7 @@
           "clientCastQuarterSec": 6,
           "clientRecastQuarterSec": 140,
           "recastGroup": "faltering_heart",
-          "unlockLevel": 42,
+          "unlockLevel": 40,
           "validTargets": "enemy",
           "serverValidTargets": 4,
           "clientValidTargets": 32,
@@ -6065,7 +6065,7 @@
                 "activeSoul": "crimsonduelist"
               },
               {
-                "minLevel": 42
+                "minLevel": 40
               }
             ]
           },
@@ -6075,7 +6075,7 @@
                 "activeSoul": "crimsonduelist"
               },
               {
-                "minLevel": 42
+                "minLevel": 40
               }
             ]
           },
@@ -6101,7 +6101,7 @@
           "clientCastQuarterSec": 6,
           "clientRecastQuarterSec": 160,
           "recastGroup": "choking_vines",
-          "unlockLevel": 44,
+          "unlockLevel": 40,
           "validTargets": "enemy",
           "serverValidTargets": 4,
           "clientValidTargets": 32,
@@ -6119,7 +6119,7 @@
                 "activeSoul": "crimsonduelist"
               },
               {
-                "minLevel": 44
+                "minLevel": 40
               }
             ]
           },
@@ -6129,7 +6129,7 @@
                 "activeSoul": "crimsonduelist"
               },
               {
-                "minLevel": 44
+                "minLevel": 40
               }
             ]
           },
@@ -6155,7 +6155,7 @@
           "clientCastQuarterSec": 6,
           "clientRecastQuarterSec": 120,
           "recastGroup": "withering_seal",
-          "unlockLevel": 45,
+          "unlockLevel": 40,
           "validTargets": "enemy",
           "serverValidTargets": 4,
           "clientValidTargets": 32,
@@ -6173,7 +6173,7 @@
                 "activeSoul": "crimsonduelist"
               },
               {
-                "minLevel": 45
+                "minLevel": 40
               }
             ]
           },
@@ -6183,7 +6183,7 @@
                 "activeSoul": "crimsonduelist"
               },
               {
-                "minLevel": 45
+                "minLevel": 40
               }
             ]
           },
@@ -6209,7 +6209,7 @@
           "clientCastQuarterSec": 6,
           "clientRecastQuarterSec": 140,
           "recastGroup": "mindrot",
-          "unlockLevel": 47,
+          "unlockLevel": 40,
           "validTargets": "enemy",
           "serverValidTargets": 4,
           "clientValidTargets": 32,
@@ -6227,7 +6227,7 @@
                 "activeSoul": "crimsonduelist"
               },
               {
-                "minLevel": 47
+                "minLevel": 40
               }
             ]
           },
@@ -6237,7 +6237,7 @@
                 "activeSoul": "crimsonduelist"
               },
               {
-                "minLevel": 47
+                "minLevel": 40
               }
             ]
           },
@@ -6263,7 +6263,7 @@
           "clientCastQuarterSec": 6,
           "clientRecastQuarterSec": 240,
           "recastGroup": "puppet_strings",
-          "unlockLevel": 49,
+          "unlockLevel": 40,
           "validTargets": "enemy",
           "serverValidTargets": 4,
           "clientValidTargets": 32,
@@ -6281,7 +6281,7 @@
                 "activeSoul": "crimsonduelist"
               },
               {
-                "minLevel": 49
+                "minLevel": 40
               }
             ]
           },
@@ -6291,7 +6291,7 @@
                 "activeSoul": "crimsonduelist"
               },
               {
-                "minLevel": 49
+                "minLevel": 40
               }
             ]
           },
@@ -6371,7 +6371,7 @@
           "clientCastQuarterSec": 6,
           "clientRecastQuarterSec": 180,
           "recastGroup": "spreading_blight",
-          "unlockLevel": 52,
+          "unlockLevel": 50,
           "validTargets": "enemy",
           "serverValidTargets": 4,
           "clientValidTargets": 32,
@@ -6389,7 +6389,7 @@
                 "activeSoul": "crimsonduelist"
               },
               {
-                "minLevel": 52
+                "minLevel": 50
               }
             ]
           },
@@ -6399,7 +6399,7 @@
                 "activeSoul": "crimsonduelist"
               },
               {
-                "minLevel": 52
+                "minLevel": 50
               }
             ]
           },
@@ -6425,7 +6425,7 @@
           "clientCastQuarterSec": 6,
           "clientRecastQuarterSec": 180,
           "recastGroup": "hexbreaker",
-          "unlockLevel": 54,
+          "unlockLevel": 50,
           "validTargets": "enemy",
           "serverValidTargets": 4,
           "clientValidTargets": 32,
@@ -6443,7 +6443,7 @@
                 "activeSoul": "crimsonduelist"
               },
               {
-                "minLevel": 54
+                "minLevel": 50
               }
             ]
           },
@@ -6453,7 +6453,7 @@
                 "activeSoul": "crimsonduelist"
               },
               {
-                "minLevel": 54
+                "minLevel": 50
               }
             ]
           },
@@ -6479,7 +6479,7 @@
           "clientCastQuarterSec": 6,
           "clientRecastQuarterSec": 240,
           "recastGroup": "veil_of_roses",
-          "unlockLevel": 55,
+          "unlockLevel": 50,
           "validTargets": "enemy",
           "serverValidTargets": 4,
           "clientValidTargets": 32,
@@ -6497,7 +6497,7 @@
                 "activeSoul": "crimsonduelist"
               },
               {
-                "minLevel": 55
+                "minLevel": 50
               }
             ]
           },
@@ -6507,7 +6507,7 @@
                 "activeSoul": "crimsonduelist"
               },
               {
-                "minLevel": 55
+                "minLevel": 50
               }
             ]
           },
@@ -6533,7 +6533,7 @@
           "clientCastQuarterSec": 6,
           "clientRecastQuarterSec": 240,
           "recastGroup": "crown_of_thorns",
-          "unlockLevel": 57,
+          "unlockLevel": 50,
           "validTargets": "enemy",
           "serverValidTargets": 4,
           "clientValidTargets": 32,
@@ -6551,7 +6551,7 @@
                 "activeSoul": "crimsonduelist"
               },
               {
-                "minLevel": 57
+                "minLevel": 50
               }
             ]
           },
@@ -6561,7 +6561,7 @@
                 "activeSoul": "crimsonduelist"
               },
               {
-                "minLevel": 57
+                "minLevel": 50
               }
             ]
           },
@@ -6641,7 +6641,7 @@
           "clientCastQuarterSec": 6,
           "clientRecastQuarterSec": 240,
           "recastGroup": "malignant_bloom",
-          "unlockLevel": 62,
+          "unlockLevel": 60,
           "validTargets": "enemy",
           "serverValidTargets": 4,
           "clientValidTargets": 32,
@@ -6659,7 +6659,7 @@
                 "activeSoul": "crimsonduelist"
               },
               {
-                "minLevel": 62
+                "minLevel": 60
               }
             ]
           },
@@ -6669,7 +6669,7 @@
                 "activeSoul": "crimsonduelist"
               },
               {
-                "minLevel": 62
+                "minLevel": 60
               }
             ]
           },
@@ -6695,7 +6695,7 @@
           "clientCastQuarterSec": 6,
           "clientRecastQuarterSec": 240,
           "recastGroup": "sanguine_aegis",
-          "unlockLevel": 65,
+          "unlockLevel": 60,
           "validTargets": "enemy",
           "serverValidTargets": 4,
           "clientValidTargets": 32,
@@ -6713,7 +6713,7 @@
                 "activeSoul": "crimsonduelist"
               },
               {
-                "minLevel": 65
+                "minLevel": 60
               }
             ]
           },
@@ -6723,7 +6723,7 @@
                 "activeSoul": "crimsonduelist"
               },
               {
-                "minLevel": 65
+                "minLevel": 60
               }
             ]
           },
@@ -6749,7 +6749,7 @@
           "clientCastQuarterSec": 6,
           "clientRecastQuarterSec": 255,
           "recastGroup": "eclipse",
-          "unlockLevel": 67,
+          "unlockLevel": 60,
           "validTargets": "enemy",
           "serverValidTargets": 4,
           "clientValidTargets": 32,
@@ -6767,7 +6767,7 @@
                 "activeSoul": "crimsonduelist"
               },
               {
-                "minLevel": 67
+                "minLevel": 60
               }
             ]
           },
@@ -6777,7 +6777,7 @@
                 "activeSoul": "crimsonduelist"
               },
               {
-                "minLevel": 67
+                "minLevel": 60
               }
             ]
           },
@@ -6857,7 +6857,7 @@
           "clientCastQuarterSec": 6,
           "clientRecastQuarterSec": 255,
           "recastGroup": "final_withering",
-          "unlockLevel": 72,
+          "unlockLevel": 70,
           "validTargets": "enemy",
           "serverValidTargets": 4,
           "clientValidTargets": 32,
@@ -6875,7 +6875,7 @@
                 "activeSoul": "crimsonduelist"
               },
               {
-                "minLevel": 72
+                "minLevel": 70
               }
             ]
           },
@@ -6885,7 +6885,7 @@
                 "activeSoul": "crimsonduelist"
               },
               {
-                "minLevel": 72
+                "minLevel": 70
               }
             ]
           },
@@ -6948,5 +6948,5 @@
       ]
     }
   ],
-  "spellbookHash": "6d0baca760aa26f6"
+  "spellbookHash": "243c751abe752ab2"
 }

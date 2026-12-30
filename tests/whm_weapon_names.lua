@@ -28,7 +28,7 @@ do
     assert(layout.build('huntsman',{pet_id=3,quarry=8,read=4}).pips.label=='AXE WS READY')
     local defense=layout.build('huntsman',{pet_id=0,quarry=8,ward=1,instinct=1}).pips
     assert(defense.label=='GUARD READY' and defense.right=='INSTINCT')
-    local levels={[568]=10,[569]=40,[764]=10,[765]=30,[777]=10,[784]=20,[785]=25,[790]=50,[799]=15}
+    local levels={[568]=10,[569]=40,[764]=10,[765]=30,[777]=10,[784]=20,[785]=20,[790]=50,[799]=10}
     for id,names in pairs({[3]={'Polar Roar','Brain Freeze','Glacial Tomb'},[4]={'Searing Serration','Tyrannical Blow','Pyroclastic Surge'}}) do
         local live=tips.element('huntsman','pips',{kv={pet_id=id}})[4].text
         for _,name in ipairs(names) do assert(live:find(name,1,true),name) end

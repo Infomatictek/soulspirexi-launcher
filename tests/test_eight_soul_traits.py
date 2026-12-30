@@ -56,7 +56,7 @@ KITS = {
         (233, "Elusive Presence", 10),
         (242, "Slip", 10),
         (243, "Grand Larceny", 10),
-        (16, "Triple Attack", 55),
+        (16, "Triple Attack", 50),
     ]),
     "templar": (7, 1, "pld_healer", [
         (238, "Eternal Light", 10),

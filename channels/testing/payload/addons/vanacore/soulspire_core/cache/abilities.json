@@ -1,6 +1,6 @@
 {
-  "contentHash": "ba5091b34bf4",
-  "contentVersion": "2026.11.22-66-souls-approved+6b17bae4.ba5091b34bf4",
+  "contentHash": "8fcd0838169c",
+  "contentVersion": "2026.11.22-66-souls-approved+6b17bae4.8fcd0838169c",
   "entitiesVersion": "2026.11.22-phase4-complete",
   "entries": [
     {
@@ -4655,7 +4655,7 @@
       "name": "Shadow Squadron: Ni",
       "recast": "30s",
       "soulId": "nin_dps",
-      "unlockLevel": 37
+      "unlockLevel": 30
     },
     {
       "actionId": 320,
@@ -5855,7 +5855,7 @@
       "name": "Confluence",
       "recast": "30s",
       "soulId": "blm_support",
-      "unlockLevel": 25
+      "unlockLevel": 20
     },
     {
       "actionId": 522,
@@ -5866,7 +5866,7 @@
       "name": "Selective Ally",
       "recast": "5s",
       "soulId": "blm_support",
-      "unlockLevel": 35
+      "unlockLevel": 30
     },
     {
       "actionId": 523,
@@ -5877,7 +5877,7 @@
       "name": "Selective Enemy",
       "recast": "5s",
       "soulId": "blm_support",
-      "unlockLevel": 35
+      "unlockLevel": 30
     },
     {
       "actionId": 524,
@@ -5899,7 +5899,7 @@
       "name": "Crosscurrent",
       "recast": "20s",
       "soulId": "blm_support",
-      "unlockLevel": 55
+      "unlockLevel": 50
     },
     {
       "actionId": 646,
@@ -5921,7 +5921,7 @@
       "name": "Arcane Severance",
       "recast": "30s",
       "soulId": "blm_support",
-      "unlockLevel": 45
+      "unlockLevel": 40
     },
     {
       "actionId": 802,
@@ -6251,7 +6251,7 @@
       "name": "Read the Wind",
       "recast": "",
       "soulId": "mnk_tank",
-      "unlockLevel": 25
+      "unlockLevel": 20
     },
     {
       "actionId": 549,
@@ -6273,7 +6273,7 @@
       "name": "Restoring Breath",
       "recast": "",
       "soulId": "mnk_tank",
-      "unlockLevel": 35
+      "unlockLevel": 30
     },
     {
       "actionId": 551,
@@ -6328,7 +6328,7 @@
       "name": "Passing Form",
       "recast": "",
       "soulId": "mnk_tank",
-      "unlockLevel": 26
+      "unlockLevel": 20
     },
     {
       "actionId": 836,
@@ -6372,7 +6372,7 @@
       "name": "Quiet Current",
       "recast": "",
       "soulId": "mnk_healer",
-      "unlockLevel": 24
+      "unlockLevel": 20
     },
     {
       "actionId": 941,
@@ -6471,7 +6471,7 @@
       "name": "Mass Absolution",
       "recast": "90s",
       "soulId": "whm_support",
-      "unlockLevel": 35
+      "unlockLevel": 30
     },
     {
       "actionId": 546,
@@ -6570,7 +6570,7 @@
       "name": "Expiation",
       "recast": "",
       "soulId": "whm_support",
-      "unlockLevel": 25
+      "unlockLevel": 20
     },
     {
       "actionId": 112,
@@ -6592,7 +6592,7 @@
       "name": "Weight of Sin",
       "recast": "",
       "soulId": "whm_support",
-      "unlockLevel": 45
+      "unlockLevel": 40
     },
     {
       "actionId": 21,
@@ -6636,7 +6636,7 @@
       "name": "Judgment Lance",
       "recast": "",
       "soulId": "whm_support",
-      "unlockLevel": 15
+      "unlockLevel": 10
     },
     {
       "actionId": 114,
@@ -7065,7 +7065,7 @@
       "name": "Sunmark",
       "recast": "15s",
       "soulId": "whm_dps",
-      "unlockLevel": 15
+      "unlockLevel": 10
     },
     {
       "actionId": 24,
@@ -7223,25 +7223,25 @@
     },
     {
       "actionId": 1729,
-      "description": "Reduces Sin penalties. Improves at levels 45 and 65.",
+      "description": "Reduces Sin penalties. Improves at levels 40 and 60.",
       "id": "whm_support_trait_1729",
       "jobKey": "WHM",
       "kind": "trait",
       "name": "Burden Bearer",
       "recast": "",
       "soulId": "whm_support",
-      "unlockLevel": 15
+      "unlockLevel": 10
     },
     {
       "actionId": 1730,
-      "description": "Improves conversion of sacrificed HP into MP for an ally. Improves again at level 55.",
+      "description": "Improves conversion of sacrificed HP into MP for an ally. Improves again at level 50.",
       "id": "whm_support_trait_1730",
       "jobKey": "WHM",
       "kind": "trait",
       "name": "Blood of Heaven",
       "recast": "",
       "soulId": "whm_support",
-      "unlockLevel": 35
+      "unlockLevel": 30
     },
     {
       "actionId": 784,
@@ -7780,7 +7780,7 @@
       "name": "Cure II",
       "recast": "5s",
       "soulId": "rdm_support",
-      "unlockLevel": 14
+      "unlockLevel": 10
     },
     {
       "actionId": 116,
@@ -7791,7 +7791,7 @@
       "name": "Arcane Mirror",
       "recast": "25s",
       "soulId": "rdm_support",
-      "unlockLevel": 15
+      "unlockLevel": 10
     },
     {
       "actionId": 72,
@@ -7912,7 +7912,7 @@
       "name": "Gravity",
       "recast": "60s",
       "soulId": "rdm_support",
-      "unlockLevel": 21
+      "unlockLevel": 20
     },
     {
       "actionId": 787,
@@ -7923,7 +7923,7 @@
       "name": "Spontaneity",
       "recast": "90s",
       "soulId": "rdm_support",
-      "unlockLevel": 25
+      "unlockLevel": 20
     },
     {
       "actionId": 253,
@@ -7934,7 +7934,7 @@
       "name": "Sleep",
       "recast": "30s",
       "soulId": "rdm_support",
-      "unlockLevel": 25
+      "unlockLevel": 20
     },
     {
       "actionId": 119,
@@ -7945,7 +7945,7 @@
       "name": "Crimson Spikes",
       "recast": "30s",
       "soulId": "rdm_support",
-      "unlockLevel": 25
+      "unlockLevel": 20
     },
     {
       "actionId": 3,
@@ -7956,7 +7956,7 @@
       "name": "Cure III",
       "recast": "6s",
       "soulId": "rdm_support",
-      "unlockLevel": 26
+      "unlockLevel": 20
     },
     {
       "actionId": 260,
@@ -8000,7 +8000,7 @@
       "name": "Erase",
       "recast": "15s",
       "soulId": "rdm_support",
-      "unlockLevel": 32
+      "unlockLevel": 30
     },
     {
       "actionId": 111,
@@ -8011,7 +8011,7 @@
       "name": "Twin Weave",
       "recast": "35s",
       "soulId": "rdm_support",
-      "unlockLevel": 35
+      "unlockLevel": 30
     },
     {
       "actionId": 595,
@@ -8055,7 +8055,7 @@
       "name": "Temporal Anchor",
       "recast": "45s",
       "soulId": "rdm_support",
-      "unlockLevel": 45
+      "unlockLevel": 40
     },
     {
       "actionId": 259,
@@ -8066,7 +8066,7 @@
       "name": "Sleep II",
       "recast": "40s",
       "soulId": "rdm_support",
-      "unlockLevel": 46
+      "unlockLevel": 40
     },
     {
       "actionId": 4,
@@ -8077,7 +8077,7 @@
       "name": "Cure IV",
       "recast": "8s",
       "soulId": "rdm_support",
-      "unlockLevel": 48
+      "unlockLevel": 40
     },
     {
       "actionId": 46,
@@ -8110,7 +8110,7 @@
       "name": "Prismatic Mirror",
       "recast": "60s",
       "soulId": "rdm_support",
-      "unlockLevel": 55
+      "unlockLevel": 50
     },
     {
       "actionId": 84,
@@ -8869,7 +8869,7 @@
       "name": "Cutpurse Shot",
       "recast": "",
       "soulId": "thf_tank",
-      "unlockLevel": 25
+      "unlockLevel": 20
     },
     {
       "actionId": 554,
@@ -9012,7 +9012,7 @@
       "name": "Triple Attack",
       "recast": "",
       "soulId": "thf_tank",
-      "unlockLevel": 55
+      "unlockLevel": 50
     },
     {
       "actionId": 559,
@@ -9804,7 +9804,7 @@
       "name": "Dodge",
       "recast": "60s",
       "soulId": "mnk_dps",
-      "unlockLevel": 15
+      "unlockLevel": 10
     },
     {
       "actionId": 550,
@@ -9815,7 +9815,7 @@
       "name": "Recenter",
       "recast": "45s",
       "soulId": "mnk_dps",
-      "unlockLevel": 18
+      "unlockLevel": 10
     },
     {
       "actionId": 3,
@@ -9870,7 +9870,7 @@
       "name": "Chi Blast",
       "recast": "60s",
       "soulId": "mnk_dps",
-      "unlockLevel": 41
+      "unlockLevel": 40
     },
     {
       "actionId": 552,
@@ -9881,7 +9881,7 @@
       "name": "Counterstance",
       "recast": "60s",
       "soulId": "mnk_dps",
-      "unlockLevel": 45
+      "unlockLevel": 40
     },
     {
       "actionId": 7,
@@ -10574,7 +10574,7 @@
       "name": "Solar Flare",
       "recast": "3s",
       "soulId": "blm_dps",
-      "unlockLevel": 35
+      "unlockLevel": 30
     },
     {
       "actionId": 205,
@@ -10596,7 +10596,7 @@
       "name": "Rimefall",
       "recast": "3s",
       "soulId": "blm_dps",
-      "unlockLevel": 35
+      "unlockLevel": 30
     },
     {
       "actionId": 207,
@@ -10618,7 +10618,7 @@
       "name": "Skybreak",
       "recast": "3s",
       "soulId": "blm_dps",
-      "unlockLevel": 35
+      "unlockLevel": 30
     },
     {
       "actionId": 209,
@@ -10640,7 +10640,7 @@
       "name": "Earthrend",
       "recast": "3s",
       "soulId": "blm_dps",
-      "unlockLevel": 35
+      "unlockLevel": 30
     },
     {
       "actionId": 211,
@@ -10662,7 +10662,7 @@
       "name": "Thunderstar",
       "recast": "3s",
       "soulId": "blm_dps",
-      "unlockLevel": 35
+      "unlockLevel": 30
     },
     {
       "actionId": 213,
@@ -10684,7 +10684,7 @@
       "name": "Maelstrom",
       "recast": "3s",
       "soulId": "blm_dps",
-      "unlockLevel": 35
+      "unlockLevel": 30
     },
     {
       "actionId": 215,
@@ -10717,7 +10717,7 @@
       "name": "Starfall",
       "recast": "3s",
       "soulId": "blm_dps",
-      "unlockLevel": 65
+      "unlockLevel": 60
     },
     {
       "actionId": 587,
@@ -11256,7 +11256,7 @@
       "name": "Cover Trail",
       "recast": "60s",
       "soulId": "rng_tank",
-      "unlockLevel": 25
+      "unlockLevel": 20
     },
     {
       "actionId": 790,
@@ -11278,7 +11278,7 @@
       "name": "Hamstring",
       "recast": "30s",
       "soulId": "rng_tank",
-      "unlockLevel": 15
+      "unlockLevel": 10
     },
     {
       "actionId": 951,
@@ -11575,7 +11575,7 @@
       "name": "Hollow Levy",
       "recast": "60s",
       "soulId": "drk_tank",
-      "unlockLevel": 25
+      "unlockLevel": 20
     },
     {
       "actionId": 249,
@@ -11586,7 +11586,7 @@
       "name": "Ashen Veil",
       "recast": "10s",
       "soulId": "drk_tank",
-      "unlockLevel": 15
+      "unlockLevel": 10
     },
     {
       "actionId": 252,
@@ -11597,7 +11597,7 @@
       "name": "Heartstop",
       "recast": "45s",
       "soulId": "drk_tank",
-      "unlockLevel": 35
+      "unlockLevel": 30
     },
     {
       "actionId": 254,
@@ -15424,91 +15424,91 @@
     },
     {
       "actionId": 242,
-      "description": "Lv. 14. Requires a Main chakram. Deal Light damage and heal nearby allies.",
+      "description": "Lv. 10. Requires a Main chakram. Deal Light damage and heal nearby allies.",
       "id": "dnc_dps_weaponskill_242",
       "jobKey": "DNC",
       "kind": "weaponskill",
       "name": "Whirling Waltz",
       "recast": "",
       "soulId": "dnc_dps",
-      "unlockLevel": 14
+      "unlockLevel": 10
     },
     {
       "actionId": 243,
-      "description": "Lv. 25. Requires a Main chakram. Throw a three-hit attack.",
+      "description": "Lv. 20. Requires a Main chakram. Throw a three-hit attack.",
       "id": "dnc_dps_weaponskill_243",
       "jobKey": "DNC",
       "kind": "weaponskill",
       "name": "Ricochet Tango",
       "recast": "",
       "soulId": "dnc_dps",
-      "unlockLevel": 25
+      "unlockLevel": 20
     },
     {
       "actionId": 244,
-      "description": "Lv. 35. Requires a Main chakram. Deal Dark damage and drain HP.",
+      "description": "Lv. 30. Requires a Main chakram. Deal Dark damage and drain HP.",
       "id": "dnc_dps_weaponskill_244",
       "jobKey": "DNC",
       "kind": "weaponskill",
       "name": "Crimson Samba",
       "recast": "",
       "soulId": "dnc_dps",
-      "unlockLevel": 35
+      "unlockLevel": 30
     },
     {
       "actionId": 245,
-      "description": "Lv. 44. Requires a Main chakram. Lower the target's magic evasion.",
+      "description": "Lv. 40. Requires a Main chakram. Lower the target's magic evasion.",
       "id": "dnc_dps_weaponskill_245",
       "jobKey": "DNC",
       "kind": "weaponskill",
       "name": "Stutter Disc",
       "recast": "",
       "soulId": "dnc_dps",
-      "unlockLevel": 44
+      "unlockLevel": 40
     },
     {
       "actionId": 246,
-      "description": "Lv. 52. Requires a Main chakram. Inflict Bewildered Daze. More TP improves critical chance.",
+      "description": "Lv. 50. Requires a Main chakram. Inflict Bewildered Daze. More TP improves critical chance.",
       "id": "dnc_dps_weaponskill_246",
       "jobKey": "DNC",
       "kind": "weaponskill",
       "name": "Feathered Ring",
       "recast": "",
       "soulId": "dnc_dps",
-      "unlockLevel": 52
+      "unlockLevel": 50
     },
     {
       "actionId": 247,
-      "description": "Lv. 57. Requires a Main chakram. Deal Wind damage and lower evasion.",
+      "description": "Lv. 50. Requires a Main chakram. Deal Wind damage and lower evasion.",
       "id": "dnc_dps_weaponskill_247",
       "jobKey": "DNC",
       "kind": "weaponskill",
       "name": "Bolero Cyclone",
       "recast": "",
       "soulId": "dnc_dps",
-      "unlockLevel": 57
+      "unlockLevel": 50
     },
     {
       "actionId": 248,
-      "description": "Lv. 64. Requires a Main chakram. Spend all Finishing Moves for extra damage.",
+      "description": "Lv. 60. Requires a Main chakram. Spend all Finishing Moves for extra damage.",
       "id": "dnc_dps_weaponskill_248",
       "jobKey": "DNC",
       "kind": "weaponskill",
       "name": "Flamenco Finale",
       "recast": "",
       "soulId": "dnc_dps",
-      "unlockLevel": 64
+      "unlockLevel": 60
     },
     {
       "actionId": 249,
-      "description": "Lv. 74. Requires a Main chakram. Five hits. A critical hit grants Haste Samba.",
+      "description": "Lv. 70. Requires a Main chakram. Five hits. A critical hit grants Haste Samba.",
       "id": "dnc_dps_weaponskill_249",
       "jobKey": "DNC",
       "kind": "weaponskill",
       "name": "Tarantella Storm",
       "recast": "",
       "soulId": "dnc_dps",
-      "unlockLevel": 74
+      "unlockLevel": 70
     },
     {
       "actionId": 250,
@@ -15607,7 +15607,7 @@
       "name": "Recall Dead",
       "recast": "20s",
       "soulId": "blm_tank",
-      "unlockLevel": 25
+      "unlockLevel": 20
     },
     {
       "actionId": 721,
@@ -15926,7 +15926,7 @@
       "name": "Draw Marrow",
       "recast": "25s",
       "soulId": "blm_tank",
-      "unlockLevel": 35
+      "unlockLevel": 30
     },
     {
       "actionId": 766,
@@ -16036,7 +16036,7 @@
       "name": "Blood Scent",
       "recast": "45s",
       "soulId": "blm_tank",
-      "unlockLevel": 35
+      "unlockLevel": 30
     },
     {
       "actionId": 526,
@@ -16047,7 +16047,7 @@
       "name": "Carrion Bite",
       "recast": "45s",
       "soulId": "blm_tank",
-      "unlockLevel": 55
+      "unlockLevel": 50
     },
     {
       "actionId": 528,
@@ -16080,7 +16080,7 @@
       "name": "Spectral Veil",
       "recast": "45s",
       "soulId": "blm_tank",
-      "unlockLevel": 45
+      "unlockLevel": 40
     },
     {
       "actionId": 552,
@@ -16168,7 +16168,7 @@
       "name": "Crimson Gaze",
       "recast": "30s",
       "soulId": "blm_tank",
-      "unlockLevel": 55
+      "unlockLevel": 50
     },
     {
       "actionId": 571,
@@ -16344,7 +16344,7 @@
       "name": "Hollow Fang",
       "recast": "20s",
       "soulId": "rdm_tank",
-      "unlockLevel": 12
+      "unlockLevel": 10
     },
     {
       "actionId": 706,
@@ -16355,7 +16355,7 @@
       "name": "Witchbane",
       "recast": "20s",
       "soulId": "rdm_tank",
-      "unlockLevel": 14
+      "unlockLevel": 10
     },
     {
       "actionId": 627,
@@ -16366,7 +16366,7 @@
       "name": "Thornbind",
       "recast": "20s",
       "soulId": "rdm_tank",
-      "unlockLevel": 15
+      "unlockLevel": 10
     },
     {
       "actionId": 707,
@@ -16377,7 +16377,7 @@
       "name": "Grasping Roots",
       "recast": "30s",
       "soulId": "rdm_tank",
-      "unlockLevel": 17
+      "unlockLevel": 10
     },
     {
       "actionId": 708,
@@ -16388,7 +16388,7 @@
       "name": "Pall of Silence",
       "recast": "40s",
       "soulId": "rdm_tank",
-      "unlockLevel": 19
+      "unlockLevel": 10
     },
     {
       "actionId": 630,
@@ -16410,7 +16410,7 @@
       "name": "Crippling Hex",
       "recast": "25s",
       "soulId": "rdm_tank",
-      "unlockLevel": 22
+      "unlockLevel": 20
     },
     {
       "actionId": 710,
@@ -16421,7 +16421,7 @@
       "name": "Leeching Briar",
       "recast": "45s",
       "soulId": "rdm_tank",
-      "unlockLevel": 24
+      "unlockLevel": 20
     },
     {
       "actionId": 635,
@@ -16432,7 +16432,7 @@
       "name": "Bloodthorn",
       "recast": "45s",
       "soulId": "rdm_tank",
-      "unlockLevel": 25
+      "unlockLevel": 20
     },
     {
       "actionId": 711,
@@ -16443,7 +16443,7 @@
       "name": "Dreadmark",
       "recast": "30s",
       "soulId": "rdm_tank",
-      "unlockLevel": 27
+      "unlockLevel": 20
     },
     {
       "actionId": 712,
@@ -16454,7 +16454,7 @@
       "name": "Fractured Focus",
       "recast": "30s",
       "soulId": "rdm_tank",
-      "unlockLevel": 29
+      "unlockLevel": 20
     },
     {
       "actionId": 639,
@@ -16476,7 +16476,7 @@
       "name": "Hexweave",
       "recast": "45s",
       "soulId": "rdm_tank",
-      "unlockLevel": 32
+      "unlockLevel": 30
     },
     {
       "actionId": 714,
@@ -16487,7 +16487,7 @@
       "name": "Nightshade",
       "recast": "45s",
       "soulId": "rdm_tank",
-      "unlockLevel": 34
+      "unlockLevel": 30
     },
     {
       "actionId": 649,
@@ -16498,7 +16498,7 @@
       "name": "Spellthorn",
       "recast": "45s",
       "soulId": "rdm_tank",
-      "unlockLevel": 35
+      "unlockLevel": 30
     },
     {
       "actionId": 857,
@@ -16509,7 +16509,7 @@
       "name": "Severance",
       "recast": "20s",
       "soulId": "rdm_tank",
-      "unlockLevel": 37
+      "unlockLevel": 30
     },
     {
       "actionId": 858,
@@ -16520,7 +16520,7 @@
       "name": "Thornlash",
       "recast": "35s",
       "soulId": "rdm_tank",
-      "unlockLevel": 39
+      "unlockLevel": 30
     },
     {
       "actionId": 676,
@@ -16542,7 +16542,7 @@
       "name": "Faltering Heart",
       "recast": "35s",
       "soulId": "rdm_tank",
-      "unlockLevel": 42
+      "unlockLevel": 40
     },
     {
       "actionId": 860,
@@ -16553,7 +16553,7 @@
       "name": "Choking Vines",
       "recast": "40s",
       "soulId": "rdm_tank",
-      "unlockLevel": 44
+      "unlockLevel": 40
     },
     {
       "actionId": 691,
@@ -16564,7 +16564,7 @@
       "name": "Withering Seal",
       "recast": "30s",
       "soulId": "rdm_tank",
-      "unlockLevel": 45
+      "unlockLevel": 40
     },
     {
       "actionId": 861,
@@ -16575,7 +16575,7 @@
       "name": "Mindrot",
       "recast": "35s",
       "soulId": "rdm_tank",
-      "unlockLevel": 47
+      "unlockLevel": 40
     },
     {
       "actionId": 862,
@@ -16586,7 +16586,7 @@
       "name": "Puppet Strings",
       "recast": "60s",
       "soulId": "rdm_tank",
-      "unlockLevel": 49
+      "unlockLevel": 40
     },
     {
       "actionId": 750,
@@ -16608,7 +16608,7 @@
       "name": "Spreading Blight",
       "recast": "45s",
       "soulId": "rdm_tank",
-      "unlockLevel": 52
+      "unlockLevel": 50
     },
     {
       "actionId": 866,
@@ -16619,7 +16619,7 @@
       "name": "Hexbreaker",
       "recast": "45s",
       "soulId": "rdm_tank",
-      "unlockLevel": 54
+      "unlockLevel": 50
     },
     {
       "actionId": 751,
@@ -16630,7 +16630,7 @@
       "name": "Veil of Roses",
       "recast": "60s",
       "soulId": "rdm_tank",
-      "unlockLevel": 55
+      "unlockLevel": 50
     },
     {
       "actionId": 867,
@@ -16641,7 +16641,7 @@
       "name": "Crown of Thorns",
       "recast": "60s",
       "soulId": "rdm_tank",
-      "unlockLevel": 57
+      "unlockLevel": 50
     },
     {
       "actionId": 752,
@@ -16663,7 +16663,7 @@
       "name": "Malignant Bloom",
       "recast": "60s",
       "soulId": "rdm_tank",
-      "unlockLevel": 62
+      "unlockLevel": 60
     },
     {
       "actionId": 753,
@@ -16674,7 +16674,7 @@
       "name": "Sanguine Aegis",
       "recast": "60s",
       "soulId": "rdm_tank",
-      "unlockLevel": 65
+      "unlockLevel": 60
     },
     {
       "actionId": 869,
@@ -16685,7 +16685,7 @@
       "name": "Eclipse",
       "recast": "75s",
       "soulId": "rdm_tank",
-      "unlockLevel": 67
+      "unlockLevel": 60
     },
     {
       "actionId": 754,
@@ -16707,7 +16707,7 @@
       "name": "Final Withering",
       "recast": "90s",
       "soulId": "rdm_tank",
-      "unlockLevel": 72
+      "unlockLevel": 70
     },
     {
       "actionId": 755,

@@ -428,8 +428,8 @@ valkyrie	ability	1725	Sacred Communion	Stores excess party HP, MP and TP in pers
 valkyrie	ability	1726	Sin Eater	Absorb repeated Sins, up to three at level 10, five at 40 and seven at 70. Divine Sight previews Absolve.
 valkyrie	ability	1727	Angelic Armament	Increases polearm skill and reduces physical damage taken.
 valkyrie	ability	1728	Divine Sacrifice	Maintain one Covenant for nearby allies. Use the same command again to release it.
-valkyrie	ability	1729	Burden Bearer	Reduces Sin penalties. Improves at levels 45 and 65.
-valkyrie	ability	1730	Blood of Heaven	Improves conversion of sacrificed HP into MP for an ally. Improves again at level 55.
+valkyrie	ability	1729	Burden Bearer	Reduces Sin penalties. Improves at levels 40 and 60.
+valkyrie	ability	1730	Blood of Heaven	Improves conversion of sacrificed HP into MP for an ally. Improves again at level 50.
 sensei	ability	1679	Sensei's Flow	Guard with a staff and draw enemies away from your allies.
 necromancer	ability	1683	Harbinger's Drain	Restore HP to your living undead with scythe weapon skills.
 necromancer	ability	1684	Dark Pact	Gain Double Attack, Store TP and Accuracy while your undead is active.
@@ -1188,14 +1188,14 @@ dreadnought	spell	270	Witchbane	Lower Magic Attack for 20s and gain 1 Blood Tith
 dreadnought	spell	275	War Tax	Steal up to 300 enemy TP to delay a special attack. Gain 1 Blood Tithe if any TP is taken.
 dreadnought	spell	277	Dread Spikes	Trade HP for a physical barrier. Spend all Blood Tithe to strengthen it. Absorbing damage builds hate.
 bladewheel	weaponskill	241	Pirouette Toss	Lv. 10. Requires a Main chakram. Gain one Finishing Move, or two at 3000 TP.
-bladewheel	weaponskill	242	Whirling Waltz	Lv. 14. Requires a Main chakram. Deal Light damage and heal nearby allies.
-bladewheel	weaponskill	243	Ricochet Tango	Lv. 25. Requires a Main chakram. Throw a three-hit attack.
-bladewheel	weaponskill	244	Crimson Samba	Lv. 35. Requires a Main chakram. Deal Dark damage and drain HP.
-bladewheel	weaponskill	245	Stutter Disc	Lv. 44. Requires a Main chakram. Lower the target's magic evasion.
-bladewheel	weaponskill	246	Feathered Ring	Lv. 52. Requires a Main chakram. Inflict Bewildered Daze. More TP improves critical chance.
-bladewheel	weaponskill	247	Bolero Cyclone	Lv. 57. Requires a Main chakram. Deal Wind damage and lower evasion.
-bladewheel	weaponskill	248	Flamenco Finale	Lv. 64. Requires a Main chakram. Spend all Finishing Moves for extra damage.
-bladewheel	weaponskill	249	Tarantella Storm	Lv. 74. Requires a Main chakram. Five hits. A critical hit grants Haste Samba.
+bladewheel	weaponskill	242	Whirling Waltz	Lv. 10. Requires a Main chakram. Deal Light damage and heal nearby allies.
+bladewheel	weaponskill	243	Ricochet Tango	Lv. 20. Requires a Main chakram. Throw a three-hit attack.
+bladewheel	weaponskill	244	Crimson Samba	Lv. 30. Requires a Main chakram. Deal Dark damage and drain HP.
+bladewheel	weaponskill	245	Stutter Disc	Lv. 40. Requires a Main chakram. Lower the target's magic evasion.
+bladewheel	weaponskill	246	Feathered Ring	Lv. 50. Requires a Main chakram. Inflict Bewildered Daze. More TP improves critical chance.
+bladewheel	weaponskill	247	Bolero Cyclone	Lv. 50. Requires a Main chakram. Deal Wind damage and lower evasion.
+bladewheel	weaponskill	248	Flamenco Finale	Lv. 60. Requires a Main chakram. Spend all Finishing Moves for extra damage.
+bladewheel	weaponskill	249	Tarantella Storm	Lv. 70. Requires a Main chakram. Five hits. A critical hit grants Haste Samba.
 bladewheel	weaponskill	250	Grand Jete	Lv. 75. Requires a Main chakram. Lower the target's defense.
 bladewheel	weaponskill	251	Aurora Fandango	Lv. 75. Requires a Main chakram. Four hits. Lower evasion and gain Haste Samba.
 bladewheel	weaponskill	252	Terpsichore Halo	Lv. 75. Requires a Main chakram. Terpsichore's Halo. Light damage and Aftermath. TP extends its duration.
