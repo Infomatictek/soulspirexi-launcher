@@ -4,9 +4,9 @@
   "manifestVersion": "2.2.3-testing.112",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
-    "version": "main-d3386df7051f",
+    "version": "main-7f1dec5deeaf",
     "branch": "main",
-    "commit": "d3386df7051fa605c5c4894a774eb66ed839b556",
+    "commit": "7f1dec5deeaf75dc9d6f2e8650795682c3701ecb",
     "dockerImage": "soulspirexi/server:main",
     "crystalJobsHooks": 27,
     "notes": "Weapon Mastery and Soul Talents have been retired. Find your Soul’s custom techniques and standard weapon skills in the Weapon Skills menu. Saved ranks are preserved. Close the game and run Sync / Repair on Testing."
