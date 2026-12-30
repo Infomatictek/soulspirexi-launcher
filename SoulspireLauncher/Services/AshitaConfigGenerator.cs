@@ -349,8 +349,9 @@ public sealed class AshitaConfigGenerator
                     trimmed.Equals("/unload crystaljobs", StringComparison.OrdinalIgnoreCase) ||
                     trimmed.Equals("/load soulspire_native", StringComparison.OrdinalIgnoreCase) ||
                     trimmed.Equals("/unload soulspire_native", StringComparison.OrdinalIgnoreCase) ||
-                    trimmed.Equals("/addon load soulspire_talents", StringComparison.OrdinalIgnoreCase) ||
-                    trimmed.Equals("/addon unload soulspire_talents", StringComparison.OrdinalIgnoreCase) ||
+                    (settings.UpdateChannel != UpdateChannel.Stable &&
+                     (trimmed.Equals("/addon load soulspire_talents", StringComparison.OrdinalIgnoreCase) ||
+                      trimmed.Equals("/addon unload soulspire_talents", StringComparison.OrdinalIgnoreCase))) ||
                     trimmed.Equals("/addon load overlords_talents", StringComparison.OrdinalIgnoreCase) ||
                     trimmed.Equals("/addon unload overlords_talents", StringComparison.OrdinalIgnoreCase) ||
                     trimmed.Equals("/addon load crystalsocket", StringComparison.OrdinalIgnoreCase) ||

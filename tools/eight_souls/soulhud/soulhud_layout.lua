@@ -950,16 +950,20 @@ BESPOKE.aegistemplar = function(kv)
     local cRem  = num(kv, 'consec_rem')
     local rRem  = num(kv, 'retrib_rem')
     local zRem  = num(kv, 'zeal_rem')
+    local debt = num(kv, 'debt_rem')
+    local vow = num(kv, 'vow_rem')
+    local right = vow > 0 and ('Shelter %ds'):format(vow) or debt > 0 and ('Debt Repaid %ds'):format(debt) or nil
     local bar
     if cRem > 0 then
-        bar = timerBar('consec', 'Consecration', cRem, 'Idle', 15)
+        bar = timerBar('consec', 'Consecration', cRem, 'Idle', 10)
     elseif rRem > 0 then
-        bar = timerBar('retrib', 'Holy Retribution', rRem, 'Idle', 8)
+        local duration = num(kv, 'retrib_dur')
+        bar = timerBar('retrib', 'Holy Retribution', rRem, 'Idle', duration > 0 and duration or nil)
     else
         bar = timerBar('zeal', 'Aegis Zeal', zRem, 'Idle', 30)
     end
     return {
-        pips = pips('Zeal', zeal, 5, 'gold', zeal >= 5),
+        pips = pips('Zeal', zeal, 5, 'gold', zeal >= 5, right),
         bar  = bar,
     }
 end
@@ -1030,10 +1034,15 @@ BESPOKE.dreadnought = function(kv)
     local bRem   = num(kv, 'bastion_rem')
     local cRem   = num(kv, 'carapace_rem')
     local spikes = num(kv, 'spikes_hp')
-    local right  = reap > 0 and ('REAP ' .. math.ceil(reap) .. 's') or ('TITHE %d/3'):format(tithe)
+    local spite  = num(kv, 'spite_rem')
+    local right  = spite > 0 and ('SPITE %ds'):format(spite)
+        or reap > 0 and ('REAP ' .. math.ceil(reap) .. 's') or ('TITHE %d/3'):format(tithe)
     local bar
-    if spikes > 0 then
-        bar = { key = 'spikes', label = 'Dread Spikes', cur = spikes, fmt = 'num', idle = 'Idle' }
+    local veil = num(kv, 'veil_hp')
+    if veil > 0 then
+        bar = { key = 'veil', label = ('Ashen Veil %ds'):format(num(kv, 'veil_rem')), cur = veil, max = math.max(veil, num(kv, 'veil_max')), fmt = 'num', idle = 'Idle' }
+    elseif spikes > 0 then
+        bar = { key = 'spikes', label = 'Dread Spikes', cur = spikes, max = math.max(spikes, num(kv, 'spikes_max')), fmt = 'num', idle = 'Idle' }
     elseif bRem > 0 or cRem > 0 then
         bar = timerBar('ward', bRem >= cRem and 'Dread Bastion' or 'Blood Carapace', math.max(bRem, cRem), 'Idle', 15)
     else
@@ -1041,7 +1050,7 @@ BESPOKE.dreadnought = function(kv)
             math.max(reap, num(kv, 'tithe_rem')), 'Idle', 30)
     end
     return {
-        pips = pips('Tithe', tithe, 3, 'crimson', tithe >= 3 or reap > 0, right),
+        pips = pips('Tithe', tithe, 3, 'crimson', tithe >= 3 or reap > 0 or spite > 0, right),
         bar  = bar,
     }
 end
@@ -1120,13 +1129,7 @@ end
 -- =============================================================================
 -- 10. RNG: huntsman
 -- =============================================================================
-local HUNTSMAN_PETS = {
-    [0] = { 'NO COMPANION', 'CALL BEAST' },
-    [1] = { 'WILD RAAZ', 'TANK' },
-    [2] = { 'RAPTOR', 'PACK DPS' },
-    [3] = { 'CEHUETZI', 'APEX TANK' },
-    [4] = { 'GABBRATH', 'APEX DPS' },
-}
+local HUNTSMAN_PETS = { 'WILD RAAZ', 'RAPTOR', 'CEHUETZI', 'GABBRATH' }
 
 BESPOKE.sniper = function(kv)
     local aim = num(kv, 'aim_rem')
@@ -1184,17 +1187,29 @@ end
 BESPOKE.huntsman = function(kv)
     local pid  = math.floor(num(kv, 'pet_id'))
     local hpp  = num(kv, 'pet_hpp')
-    local info = HUNTSMAN_PETS[pid] or HUNTSMAN_PETS[0]
+    local name = HUNTSMAN_PETS[pid]
+    local mode = name ~= nil and (num(kv, 'sweep') == 1 and 'SWEEP' or 'FOCUS') or 'CALL BEAST'
+    local label = name or 'NO COMPANION'
+    local read = num(kv, 'read')
+    local ward = num(kv, 'ward') == 1
+    if num(kv, 'quarry') > 0 and pid ~= 2 and pid ~= 4 then
+        label = ward and 'GUARD READY' or read >= 4 and 'AXE WS READY' or ('QUARRY %d/4'):format(read)
+    end
+    if not name then
+        if num(kv, 'instinct') == 1 then mode = 'INSTINCT'
+        elseif num(kv, 'stand') == 1 then mode = 'LAST STAND'
+        elseif num(kv, 'dodges') > 0 then mode = ('REFLEX x%d'):format(num(kv, 'dodges')) end
+    end
     return {
-        pips = badge(info[1], info[2], pid > 0),
+        pips = badge(label, mode, name ~= nil or ward or read >= 4 or mode ~= 'CALL BEAST'),
         bar  = {
             key   = 'pet_hp',
-            label = pid > 0 and (info[1] .. ' HP') or 'Companion',
-            cur   = pid > 0 and hpp or 0,
+            label = name ~= nil and (name .. ' HP') or 'Companion',
+            cur   = name ~= nil and hpp or 0,
             max   = 100,
             fmt   = 'pct',
             idle  = 'Offline',
-            warn  = pid > 0 and hpp < 25,
+            warn  = name ~= nil and hpp < 25,
         },
     }
 end

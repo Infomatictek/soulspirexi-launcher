@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "registryVersion": "2026.11.22-66-souls-approved",
-  "companionHash": "58fe9979bda7a5f3",
+  "companionHash": "c23685a4b82c9e87",
   "trustSpellBaseId": 896,
   "trustSpellLastSoulId": 961,
   "trustSpellMaxId": 1023,
@@ -346,7 +346,7 @@
       "iconAsset": "assets/crystals/aegistemplar.png",
       "iconId": 22,
       "iconIdV2": 1000,
-      "description": "Martyr (PLD Tank) - Order of the Silver Aegis tank (Lv10+): requires a Club + Shield to unlock Divine Intercept..."
+      "description": "Martyr (PLD Tank) - Protect allies with a club and shield. Divine Intercept builds Zeal for Holy Nova or Sanctuary Bell."
     },
     {
       "spellId": 916,
@@ -397,7 +397,7 @@
       "iconAsset": "assets/crystals/dreadnought.png",
       "iconId": 22,
       "iconIdV2": 1000,
-      "description": "Dreadnought (DRK Tank) - Abyssal blood-knight tank (Lv10+): requires a Scythe to unlock Max-HP scaled Drain II..."
+      "description": "Dreadnought (DRK Tank) - Wield a scythe and build Blood Tithe to guard the party. Turn damage absorbed by Dread..."
     },
     {
       "spellId": 919,
@@ -550,7 +550,7 @@
       "iconAsset": "assets/crystals/huntsman.png",
       "iconId": 22,
       "iconIdV2": 1000,
-      "description": "Fangbound (RNG Tank) - Modal Pet-Tank & Pack Ranger who bonds with Glacial Tuskers (Wild Raaz / Cehuetzi) to anchor..."
+      "description": "Fangbound (RNG Tank) - Track a quarry with axe and dagger beside your Tusker. Take over when it falls or call a..."
     },
     {
       "spellId": 928,

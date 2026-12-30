@@ -1239,7 +1239,7 @@ DataService.SOUL_ELIGIBLE_SKILLS = {
     -- RNG
     sniper         = { 26 },
     arcanearcher   = { 25 },
-    huntsman       = { 25, 26 },
+    huntsman       = { 5, 25, 26 },
     -- SAM
     ronin          = { 10 },
     warlord        = { 10 },
