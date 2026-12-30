@@ -78,31 +78,14 @@ def main():
     hud = list((HERE / 'soulhud').glob('*.lua'))
     if len(hud) != 3:
         raise SystemExit('Incomplete HUD overlay')
-    # Enable the new English macro / local log names only in this paired overlay.
+    # Preserve the Testing macro gate alongside the action and visibility tables.
     names = CORE / 'core/weapon_names.lua'
-    source = (PAYLOAD / names).read_text(encoding='utf8')
-    before = 'if who.job == 7 then return who.branch == 1 or who.branch == 3 end'
-    after = 'if who.job == 7 then return who.branch == 1 or who.branch == 2 or who.branch == 3 end'
-    if before not in source and after not in source:
-        raise SystemExit('Review the Paladin macro gate in the paired client')
-    gate = 'if who.job == 8 then return who.branch == 2 end'
-    source = source.replace(before, after)
-    if gate not in source:
-        if 'who.job == 8' in source:
-            raise SystemExit('Review the Dark Knight macro gate in the paired client')
-        source = source.replace(after, after + '\n    ' + gate)
-    pet_gates = ('if who.job == 9 or who.job == 11 then return who.branch == 2 end\n'
-                 '    if who.job == 18 then return who.branch == 1 end')
-    if pet_gates not in source:
-        if 'who.job == 9' in source or 'who.job == 11' in source or 'who.job == 18' in source:
-            raise SystemExit('Review the pet tank macro gates in the paired client')
-        source = source.replace(gate, gate + '\n    ' + pet_gates)
-    translated = source.encode('utf8')
+    translated = (PAYLOAD / names).read_bytes()
     if not args.check:
         (out / names).parent.mkdir(parents=True, exist_ok=True)
         (out / names).write_bytes(translated)
     if (out / names).read_bytes() != translated:
-        raise SystemExit('Stale tank weapon name mapping')
+        raise SystemExit('Stale Soul weapon name mapping')
     # Axe techniques are available alongside the two Saurian weapon families.
     service = CORE / 'core/data_service.lua'
     source = (PAYLOAD / service).read_text(encoding='utf8')

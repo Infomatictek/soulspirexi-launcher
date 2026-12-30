@@ -10,13 +10,9 @@ local function active()
     if not who or not who.known then return false end
     -- Only named techniques on retail carriers need translation. Each
     -- lookup below is scoped to the current job and branch by VanaCore.
-    if who.job == 2 then return who.branch == 1 or who.branch == 2 end
-    if who.job == 7 then return who.branch == 1 or who.branch == 2 or who.branch == 3 end
-    if who.job == 8 then return who.branch == 2 end
-    if who.job == 9 or who.job == 11 then return who.branch == 2 end
-    if who.job == 18 then return who.branch == 1 end
-    return (who.job == 1 or who.job == 3 or who.job == 4 or who.job == 5 or who.job == 6)
-        and (who.branch == 1 or who.branch == 2 or who.branch == 3)
+    if who.job == 2 and who.branch == 3 then return false end
+    if who.job == 19 and who.branch == 2 then return false end
+    return (who.job or 0) >= 1 and who.job <= 22 and (who.branch or 0) >= 1 and who.branch <= 3
 end
 
 -- The native lookup selects the current Soul. Only cache the immutable
