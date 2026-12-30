@@ -272,6 +272,7 @@ function operation(action: string, login?: string) {
   task(
     "Checking signed release…",
     async () => {
+      let relocation = "";
       if (action === "play") {
         if (!account && login) {
           await request("retail", {operation:"account", username:login});
@@ -282,7 +283,9 @@ function operation(action: string, login?: string) {
         let versions = await checkVersions(field("language"), field("ffxiPath"), "");
         if (retailManaged && needsPatch(versions)) {
           text("message", "Updating FFXI and PlayOnline…");
-          versions = await updateRetail(field("language"), field("ffxiPath"), "", versions);
+          const original = field("ffxiPath");
+          versions = await updateRetail(field("language"), original, "", versions);
+          if (original !== field("ffxiPath")) relocation = " Using a writable copy in " + field("ffxiPath");
         }
         const warning = needsPatch(versions) ? "Retail versions differ. See FFXI setup." :
           versions?.game.status === "current" && versions.viewer.status === "current" ? "Retail versions current" : "Retail version check unavailable";
@@ -296,7 +299,7 @@ function operation(action: string, login?: string) {
       );
       restarting = !!r.exit;
       if (action === "play") password = "";
-      text("message", r.message);
+      text("message", r.message + relocation);
       if (action === "sync") text("sync", "Sync / Repair");
     },
     transfer,
@@ -347,7 +350,6 @@ async function updateRetail(lang: string, game: string, pol: string, previous?: 
     pol = result.relocated.polPath;
     (config.elements.namedItem("ffxiPath") as HTMLInputElement).value = game;
     if (retailBusy) showInstall(result.relocated);
-    text("message", "Using a writable copy in " + game);
   }
   if (result.game.remote && result.viewer.remote)
     lastCheck = {key:JSON.stringify([lang,game,pol]), game,lang,time:Date.now(),result};
@@ -447,8 +449,10 @@ async function retailAction(operation: string, detect = false) {
       next = "play";
       $("retail-choice").hidden = true;
       phase("ready");
-      message(scanned?.localCopy ? "SoulspireXI is using a writable copy. Your original installation is still in place." :
-        needsPatch(v) ? "SoulspireXI installed. Retail versions differ. Use PlayOnline for retail patches." :
+      message(needsPatch(v) ? (scanned?.localCopy
+        ? "Retail versions differ. Enable automatic updates in FFXI setup to update this copy."
+        : "SoulspireXI installed. Retail versions differ. Use PlayOnline for retail patches.") :
+        scanned?.localCopy ? "SoulspireXI is using a writable copy. Your original installation is still in place." :
         "SoulspireXI installed. Sign in with your server account.");
     } else if (operation === "patch") message("Finish any updates in PlayOnline, then choose Check again.");
     else if (operation === "download") message("Archives verified. Open the earlier extractor under troubleshooting.");

@@ -45,6 +45,16 @@ internal static class RetailRecovery
         return current;
     }
 
+    // Normal version checks can return an offline or held pair. Neither is
+    // sufficient evidence to finish an administrator retry or adopt a copy.
+    internal static void RequireCurrent(RetailVersions.Pair pair)
+    {
+        static bool Current(RetailVersions.Result version) =>
+            version.Status == "current" && !string.IsNullOrEmpty(version.Remote) && version.Local == version.Remote;
+        if (!Current(pair.Game) || !Current(pair.Viewer))
+            throw new IOException("Could not confirm that FFXI and PlayOnline are both current. Retry in FFXI setup.");
+    }
+
     // The elevated process accepts no paths, profile, password, or download
     // instructions. It independently checks HKLM and the signed release.
     internal static async Task<int> Elevated(string region, string expected)
@@ -52,7 +62,7 @@ internal static class RetailRecovery
         try
         {
             var current = RegisteredPair(region, expected);
-            await RetailPatcher.Apply(region, current, () => Worker.ApprovedManifest(new LauncherSelfUpdateService()));
+            RequireCurrent(await RetailPatcher.Apply(region, current, () => Worker.ApprovedManifest(new LauncherSelfUpdateService())));
             return 0;
         }
         catch (Exception ex) when (AccessDenied(ex)) { return Denied; }
@@ -103,6 +113,7 @@ internal static class RetailRecovery
                     var copy = Scan(region, game, viewer);
                     if (!copy.LocalCopy) throw new IOException("Could not verify the copied installation.");
                     var result = await RetailPatcher.Apply(region, copy, Manifest);
+                    RequireCurrent(result);
                     RetailCompatibility.Select(await Manifest(), region, RetailVersions.Installed(region, game, false)).Verify(game);
                     RequireIdle();
                     Worker.Checkpoint();

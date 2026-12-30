@@ -34,7 +34,8 @@ for(const mode of ["new","wizard","blocked","copy-setup","optout","outdated","co
         assert.equal(p.password,"");
         if(mode==="unavailable") throw Error("Feed unavailable");
         return {exit:mode==="restarting"};
-      case "startup":case "refresh":case "use":case "sync":case "play": return {};
+      case "startup":case "refresh":case "use":case "sync": return {};
+      case "play":return {message:"VanaCore launched."};
       case "versions":
         if(mode==="offline") throw Error("offline");
         return {game:mode==="current"||mode==="unavailable"?current:{status:"different",local:"30261102_0",remote:current.remote},viewer:current};
@@ -108,6 +109,7 @@ for(const mode of ["new","wizard","blocked","copy-setup","optout","outdated","co
   assert(!calls.includes("patch"));
   if(mode==="copy-play" || mode==="copy-setup"){
     assert.equal(node("ffxiPath").value,copy.gamePath);
+    if(mode==="copy-play") assert.match(node("message").textContent,/VanaCore launched.*writable copy/);
     node("retail-open").click();await tick();
     assert.equal(node("retail-pol").value,copy.polPath);
     assert.equal(node("retail-patch").disabled,true);

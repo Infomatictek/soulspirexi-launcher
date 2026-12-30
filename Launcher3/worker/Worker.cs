@@ -95,8 +95,15 @@ internal static class Worker
             if (!state.CanManage || string.IsNullOrWhiteSpace(game))
                 throw new IOException("Check the game folders before repairing.");
             RetailInstall.RequireIdle();
-            using var tx = new RetailTransaction(state.GamePath);
-            tx.Rollback();
+            try
+            {
+                using var tx = new RetailTransaction(state.GamePath);
+                tx.Rollback();
+            }
+            catch (Exception ex) when (RetailRecovery.AccessDenied(ex))
+            {
+                throw new IOException("Windows blocked the restore. Ask an administrator for write access to the FFXI folder, then retry Restore.");
+            }
             RetailPatcher.Enabled(r.Home, region, state, false);
             return new { message = "Files restored for recovery. Automatic updates paused. Update FFXI in setup before playing." };
         }
@@ -218,6 +225,11 @@ internal static class Worker
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
             }
         }
+        if (r.Action == "save" || useRetail || saveAccount) SaveProfile(r.Action == "save" ? r.Password : null);
+        var profile = ModernClientConfigGenerator.ResolveProfileDirectory(s.ModernClientPath, ModernNative);
+        var fallback = new LauncherManifest();
+        var diag = new FfxiInstallDetector().Inspect(s, fallback);
+        if (string.IsNullOrWhiteSpace(s.FfxiPath)) s.FfxiPath = diag.DetectedFfxiPath ?? "";
         if (retail == "autopatch")
         {
             var region = r.Options.GetProperty("region").GetString()!;
@@ -243,11 +255,6 @@ internal static class Worker
             });
             return new { versions.Game, versions.Viewer, relocated };
         }
-        if (r.Action == "save" || useRetail || saveAccount) SaveProfile(r.Action == "save" ? r.Password : null);
-        var profile = ModernClientConfigGenerator.ResolveProfileDirectory(s.ModernClientPath, ModernNative);
-        var fallback = new LauncherManifest();
-        var diag = new FfxiInstallDetector().Inspect(s, fallback);
-        if (string.IsNullOrWhiteSpace(s.FfxiPath)) s.FfxiPath = diag.DetectedFfxiPath ?? "";
         if (useRetail || saveAccount || r.Action is "load" or "save")
             return new
             {
@@ -311,7 +318,11 @@ internal static class Worker
                 {
                     RetailInstall.RequireIdle();
                     Send(new { progress = "Repairing installation" });
-                    using var recovery = new RetailTransaction(path);
+                    try { using var recovery = new RetailTransaction(path); }
+                    catch (Exception ex) when (RetailRecovery.AccessDenied(ex))
+                    {
+                        throw new IOException("Windows blocked recovery. Open FFXI setup, enable automatic updates, and approve the administrator prompt.");
+                    }
                 }
             compatibility = RetailCompatibility.Select(m,s.Language,RetailVersions.Installed(s.Language,s.FfxiPath,false),forPlay:true);
             Send(new { progress = "Verifying game files" });

@@ -22,6 +22,14 @@ internal static class RetailRecoveryChecks
         Check(!RetailRecovery.AccessDenied(new AggregateException(new UnauthorizedAccessException(), new InvalidDataException())), "Mixed error elevated");
         var current = new RetailVersions.Result("1", "1", "current");
         var pair = new RetailVersions.Pair(current, current);
+        RetailRecovery.RequireCurrent(pair);
+        foreach (var incomplete in new RetailVersions.Result[] { new("1", null, "unknown"), new("1", "2", "different") })
+        foreach (var retry in new[] { pair with { Game = incomplete }, pair with { Viewer = incomplete } })
+        {
+            try { RetailRecovery.RequireCurrent(retry); throw new Exception("Incomplete retry accepted"); }
+            catch (IOException ex) when (ex.Message.Contains("both current")) { }
+        }
+        Check(RetailRecovery.AccessDenied(new IOException("access", unchecked((int)0x80070005))), "Windows denial missed");
         Task<RetailVersions.Pair> Deny() => throw new UnauthorizedAccessException();
         Task<bool> Unexpected() => throw new Exception("Unexpected elevation");
         Task<RetailVersions.Pair> NoRetry(bool _) => throw new Exception("Unexpected recovery");
@@ -57,6 +65,13 @@ internal static class RetailRecoveryChecks
         try { await RetailRecovery.Copy(state, destination, (_, _) => throw new Exception("Copied pending game")); }
         catch (IOException e) when (e.Message.Contains("interrupted")) { }
         File.Delete(pending);
+        var external = Directory.CreateDirectory(Path.Combine(viewer, ".xi-updater")).FullName;
+        File.WriteAllText(Path.Combine(external, "transaction.json"), "unfinished");
+        try { await RetailRecovery.Copy(state, destination, (_, _) => throw new Exception("Copied pending viewer")); }
+        catch (IOException e) when (e.Message.Contains("interrupted")) { }
+        Directory.Delete(external, true);
+        try { await RetailRecovery.Copy(state, Path.Combine(game, "inside"), (_, _) => throw new Exception("Nested copy")); }
+        catch (IOException e) when (e.Message.Contains("inside")) { }
         try { await RetailRecovery.Copy(state, destination, (_, _) => throw new IOException("patch failed")); }
         catch (IOException e) when (e.Message == "patch failed") { }
         Check(!Directory.EnumerateFileSystemEntries(destination).Any(), "Partial copy was kept");
