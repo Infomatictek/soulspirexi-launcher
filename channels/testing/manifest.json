@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.112",
+  "manifestVersion": "2.2.3-testing.113",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
     "version": "main-7f1dec5deeaf",
@@ -9,7 +9,7 @@
     "commit": "7f1dec5deeaf75dc9d6f2e8650795682c3701ecb",
     "dockerImage": "soulspirexi/server:main",
     "crystalJobsHooks": 27,
-    "notes": "Weapon Mastery and Soul Talents have been retired. Find your Soul’s custom techniques and standard weapon skills in the Weapon Skills menu. Saved ranks are preserved. Close the game and run Sync / Repair on Testing."
+    "notes": "Adds 336 weapon skills for 40 Souls. Two skills unlock per supported weapon at level 10, then one each at levels 20, 30, 40, 50, 60 and 75. Base jobs can use the first skill for each supported weapon from level 1. Close the game and run Sync / Repair on Testing."
   },
   "serverName": "SoulspireXI",
   "tagline": "Soul Crystals • Soul Actions • Faerie Companions",
@@ -9636,8 +9636,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/abilities.json",
       "targetPath": "vanacore/soulspire_core/cache/abilities.json",
-      "sha256": "d21defe6bd5bc8e93ca39b215a6dc925f55c3f7ce5fbf72ae28b5b6352ac8f73",
-      "size": 397518
+      "sha256": "2a2637151ea713e2670f3fc3cb6c0db670d9e5ff7681d0b4d1f29716f8f3ae89",
+      "size": 503224
     },
     {
       "category": "addon",
@@ -9650,14 +9650,14 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/manifest.json",
       "targetPath": "vanacore/soulspire_core/cache/manifest.json",
-      "sha256": "d04e7093f33a4084dd7fd6ad6f723d8835c1d5c3604fd17d79da2485827e047c",
+      "sha256": "0215e9829469c6ff7b5b9015a6d5945aab07ccf7c2284bd6184dfbcf148bca7c",
       "size": 1978
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/souls.json",
       "targetPath": "vanacore/soulspire_core/cache/souls.json",
-      "sha256": "c03f37b625a652d475f7ba0a1b21e0d80cbf913842f513fe766d427114fe2fdb",
+      "sha256": "899b13c3efb2b680fbc1cceba5752e35b7b03bd712d5b834c1b6d2f1442c9135",
       "size": 134798
     },
     {
@@ -9895,15 +9895,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_actions.tsv",
       "targetPath": "vanacore/soulspire_core/data/soul_actions.tsv",
-      "sha256": "5eb6efe449ddb73d8e171e04fd9bad5003402fe5d548ec8f3019d4be660c4e5a",
-      "size": 90367
+      "sha256": "497df6499b25481b4a42c42105e2b06cf3643560f51d645eed3cc837ff464071",
+      "size": 122929
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/visibility.tsv",
       "targetPath": "vanacore/soulspire_core/data/visibility.tsv",
-      "sha256": "10c2fc97c366494ae44027b1327044a3558a30e1c9141fe57cc3e38674fcb25e",
-      "size": 28926
+      "sha256": "1f48233661261bbd8508ccd2f57f2765f523f47db5d063d99c2a388bab98b573",
+      "size": 40694
     },
     {
       "category": "addon",
@@ -11120,8 +11120,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/weapon_names.lua",
       "targetPath": "vanacore/soulspire_core/core/weapon_names.lua",
-      "sha256": "987fecb5fb54bad12b12f4588c80978e6de84307ee129d6148b0e7b2600905a4",
-      "size": 4024
+      "sha256": "64a298d2f85cbdf4344cef50787f4fc675fbd3fdcf50c3edc924e46f3788eb8c",
+      "size": 3752
     },
     {
       "category": "addon",
@@ -13539,8 +13539,8 @@
     "packageCount": 6
   },
   "candidateId": "default-27hook",
-  "version": "2.2.3-testing.112",
-  "notes": "Weapon Mastery and Soul Talents have been retired. Find your Soul’s custom techniques and standard weapon skills in the Weapon Skills menu. Saved ranks are preserved. Close the game and run Sync / Repair on Testing.",
+  "version": "2.2.3-testing.113",
+  "notes": "Adds 336 weapon skills for 40 Souls. Two skills unlock per supported weapon at level 10, then one each at levels 20, 30, 40, 50, 60 and 75. Base jobs can use the first skill for each supported weapon from level 1. Close the game and run Sync / Repair on Testing.",
   "modernClient": {
     "engine": "vanacore",
     "version": "0.9.57-soulspire",
@@ -13559,7 +13559,7 @@
       "packageSize": 96577816,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Weapon Mastery and Soul Talents have been retired. Find your Soul’s custom techniques and standard weapon skills in the Weapon Skills menu. Saved ranks are preserved. Close the game and run Sync / Repair on Testing."
+      "notes": "Adds 336 weapon skills for 40 Souls. Two skills unlock per supported weapon at level 10, then one each at levels 20, 30, 40, 50, 60 and 75. Base jobs can use the first skill for each supported weapon from level 1. Close the game and run Sync / Repair on Testing."
     },
     "compat": {
       "profile": "compat",
@@ -13572,7 +13572,7 @@
       "packageSize": 96577816,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Weapon Mastery and Soul Talents have been retired. Find your Soul’s custom techniques and standard weapon skills in the Weapon Skills menu. Saved ranks are preserved. Close the game and run Sync / Repair on Testing."
+      "notes": "Adds 336 weapon skills for 40 Souls. Two skills unlock per supported weapon at level 10, then one each at levels 20, 30, 40, 50, 60 and 75. Base jobs can use the first skill for each supported weapon from level 1. Close the game and run Sync / Repair on Testing."
     },
     "native": {
       "profile": "native",
@@ -13585,10 +13585,10 @@
       "packageSize": 96577816,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Weapon Mastery and Soul Talents have been retired. Find your Soul’s custom techniques and standard weapon skills in the Weapon Skills menu. Saved ranks are preserved. Close the game and run Sync / Repair on Testing.",
+      "notes": "Adds 336 weapon skills for 40 Souls. Two skills unlock per supported weapon at level 10, then one each at levels 20, 30, 40, 50, 60 and 75. Base jobs can use the first skill for each supported weapon from level 1. Close the game and run Sync / Repair on Testing.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.112"
+    "manifestVersion": "2.2.3-testing.113"
   },
   "retailCompatibility": [
     {

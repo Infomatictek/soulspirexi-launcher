@@ -764,6 +764,342 @@ astromancer	spell	218	World Ender	Follow Starfall. Requires 30% max MP. Spend al
 astromancer	spell	219	Starfall	Follow an elemental finisher on the same enemy. 10% max MP.
 astromancer	ability	587	Aether Draw	Restores 10% maximum MP. Self only. Recast 90s.
 astromancer	ability	818	Abandon Chain	Drop a pending continuation so you can start a new elemental chain.
+reaper	weaponskill	96	Toll Collector	Recover HP based on damage dealt. Compression.
+reaper	weaponskill	97	Sever Fate	Deal physical damage. More TP increases damage. Scission.
+reaper	weaponskill	98	Pale Hook	Strike with increased accuracy. Induration.
+reaper	weaponskill	99	Burial Shroud	Shed some of your enmity. Reverberation.
+reaper	weaponskill	100	Black Sap	Recover some of your MP. Liquefaction.
+reaper	weaponskill	101	Grave Escape	Clear Bind or Weight from yourself. Detonation.
+reaper	weaponskill	102	Last Rites	Strike harder while below half HP. Gravitation.
+reaper	weaponskill	103	End of Days	Strike harder against a foe below half HP. Distortion.
+scourge	weaponskill	96	Witching Hour	Restore MP to the nearby party member lowest on MP. Compression.
+scourge	weaponskill	97	Cut the Hex	Clear Silence from one nearby party member. Scission.
+scourge	weaponskill	98	Blight Eater	Clear Poison from one nearby party member. Liquefaction.
+scourge	weaponskill	99	Quiet Grave	Shed some of your enmity. Induration.
+scourge	weaponskill	100	Grave Wind	Clear Bind, Weight or Slow from a nearby party member. More TP clears more. Detonation.
+scourge	weaponskill	101	Raven Veil	Raise magic evasion for 30s on the nearby party member under attack or yourself. Reverberation.
+scourge	weaponskill	102	Lift the Curse	Clear one elemental damage-over-time effect from up to three nearby party members based on TP. Gravitation.
+scourge	weaponskill	103	Death Reprieve	Shield the nearby party member under attack or yourself for up to 45s. Distortion.
+untamed	weaponskill	64	Double Trail	Deal physical damage. More TP increases damage. Scission.
+untamed	weaponskill	65	Hare Tonic	Restore HP to your pet. Detonation.
+untamed	weaponskill	66	Keen Nose	Strike with increased accuracy. Impaction.
+untamed	weaponskill	67	Burrow	Shed some of your enmity. Compression.
+untamed	weaponskill	68	Spring Loaded	Give your pet TP. Reverberation.
+untamed	weaponskill	69	Wild Hide	Shield your pet for up to 30s. Transfixion.
+untamed	weaponskill	70	Cornered Pack	Strike harder while your pet is below half HP. Gravitation.
+untamed	weaponskill	71	Hunting Season	Strike harder against a foe below half HP. Fragmentation.
+beastspeaker	weaponskill	64	Track Scent	Strike with increased accuracy. Detonation.
+beastspeaker	weaponskill	65	Bitter Root	Clear Slow, Paralysis or Blindness from your pet. More TP clears more. Scission.
+beastspeaker	weaponskill	66	Trail Balm	Restore HP to the most wounded nearby party member. Transfixion.
+beastspeaker	weaponskill	67	Pack Cry	Give your pet TP. Impaction.
+beastspeaker	weaponskill	68	Clear Tracks	Clear Bind, Weight or Slow from a nearby party member. More TP clears more. Reverberation.
+beastspeaker	weaponskill	69	Winter Coat	Shield your pet for up to 30s. Induration.
+beastspeaker	weaponskill	70	Alarm Call	Wake up to three nearby sleeping party members based on TP. Fragmentation.
+beastspeaker	weaponskill	71	Wild Remedy	Restore HP to your pet. Double the recovery below half pet HP. Gravitation.
+adventurer	weaponskill	16	Opening Verse	Strike with increased accuracy. Detonation.
+adventurer	weaponskill	17	Quick Refrain	Deal physical damage. More TP increases damage. Scission.
+adventurer	weaponskill	18	Free Tempo	Clear Bind or Weight from yourself. Reverberation.
+adventurer	weaponskill	19	Rest Note	Shed some of your enmity. Compression.
+adventurer	weaponskill	20	Red Chord	Recover HP based on damage dealt. Liquefaction.
+adventurer	weaponskill	21	Sword Ballad	Give Regen for 15s to the most wounded nearby party member without Regen. Transfixion.
+adventurer	weaponskill	22	Broken Lyre	Strike harder while below half HP. Fusion.
+adventurer	weaponskill	23	Final Stanza	Strike harder against a foe below half HP. Fragmentation.
+musician	weaponskill	176	Pitch Pipe	Clear Silence from one nearby party member. Transfixion.
+musician	weaponskill	177	Lute String	Restore MP to the nearby party member lowest on MP. Reverberation.
+musician	weaponskill	178	Clear Chorus	Clear Slow from one nearby party member. Detonation.
+musician	weaponskill	179	Quiet Stave	Shed some of your enmity. Compression.
+musician	weaponskill	180	Cradle Song	Give Regen for 15s to the most wounded nearby party member without Regen. Induration.
+musician	weaponskill	181	Dawn Chorus	Wake up to three nearby sleeping party members based on TP. Impaction.
+musician	weaponskill	182	Bell Peal	Clear Paralysis from up to three nearby party members based on TP. Fusion.
+musician	weaponskill	183	Great Crescendo	Raise defense for 30s on the nearby party member under attack or yourself. Fragmentation.
+minstrel	weaponskill	16	Heckle	Draw extra enmity. Impaction.
+minstrel	weaponskill	17	Steel Corset	Gain an HP shield for up to 45s. Scission.
+minstrel	weaponskill	18	Sharp Wit	Strike with increased accuracy. Detonation.
+minstrel	weaponskill	19	Stage Fright	Raise your magic evasion for 30s. Compression.
+minstrel	weaponskill	20	Stolen Breath	Recover HP based on damage dealt. Liquefaction.
+minstrel	weaponskill	21	Curtain Call	Draw extra enmity. Double the bonus while below half HP. Transfixion.
+minstrel	weaponskill	22	Last Laugh	Strike harder while below half HP. Fusion.
+minstrel	weaponskill	23	Standing Ovation	Reduce damage per hit for 30s on the nearby party member under attack or yourself. Fragmentation.
+sniper	weaponskill	208	Pinpoint	Strike with increased accuracy. Transfixion.
+sniper	weaponskill	209	Dead Center	Deal physical damage. More TP increases damage. Impaction.
+sniper	weaponskill	210	Low Profile	Shed some of your enmity. Compression.
+sniper	weaponskill	212	Cut the Snare	Clear Bind or Weight from yourself. Scission.
+sniper	weaponskill	213	Cold Barrel	Clear elemental damage-over-time effects from yourself. More TP clears more. Induration.
+sniper	weaponskill	214	Blood Scent	Recover HP based on damage dealt. Reverberation.
+sniper	weaponskill	215	Last Cartridge	Strike harder while below half HP. Distortion.
+sniper	weaponskill	216	Kill Zone	Strike harder against a foe below half HP. Fragmentation.
+arcanearcher	weaponskill	192	Rune Fletching	Restore MP to the nearby party member lowest on MP. Transfixion.
+arcanearcher	weaponskill	193	Guiding Nock	Strike with increased accuracy. Detonation.
+arcanearcher	weaponskill	194	Mercy Arrow	Restore HP to the most wounded nearby party member. Reverberation.
+arcanearcher	weaponskill	196	Unseal	Clear Silence from one nearby party member. Compression.
+arcanearcher	weaponskill	197	Wind Script	Clear Bind, Weight or Slow from a nearby party member. More TP clears more. Scission.
+arcanearcher	weaponskill	198	Glyph of Glass	Raise magic evasion for 30s on the nearby party member under attack or yourself. Induration.
+arcanearcher	weaponskill	199	Page Turner	Clear one elemental damage-over-time effect from up to three nearby party members based on TP. Fusion.
+arcanearcher	weaponskill	200	Aegis Script	Shield the nearby party member under attack or yourself for up to 45s. Fragmentation.
+ronin	weaponskill	144	Iron Resolve	Draw extra enmity. Impaction.
+ronin	weaponskill	145	Bamboo Guard	Gain an HP shield for up to 45s. Detonation.
+ronin	weaponskill	146	Clear Mind	Clear Bind or Weight from yourself. Transfixion.
+ronin	weaponskill	147	Cold Steel	Strike with increased accuracy. Induration.
+ronin	weaponskill	148	Crimson Reed	Recover HP based on damage dealt. Scission.
+ronin	weaponskill	149	Lone Banner	Draw extra enmity. Double the bonus while below half HP. Reverberation.
+ronin	weaponskill	150	Broken Oath	Strike harder while below half HP. Distortion.
+ronin	weaponskill	151	Still Mountain	Reduce damage per hit for 30s on the nearby party member under attack or yourself. Gravitation.
+imperialarcher	weaponskill	144	Draw the Moon	Deal physical damage. More TP increases damage. Induration.
+imperialarcher	weaponskill	145	Bowstring Cut	Strike with increased accuracy. Scission.
+imperialarcher	weaponskill	146	Shifting Wind	Clear Bind or Weight from yourself. Detonation.
+imperialarcher	weaponskill	147	Faded Moon	Shed some of your enmity. Compression.
+imperialarcher	weaponskill	148	Red Crescent	Recover HP based on damage dealt. Liquefaction.
+imperialarcher	weaponskill	149	Star Mantle	Raise your magic evasion for 30s. Reverberation.
+imperialarcher	weaponskill	150	Dying Sun	Strike harder while below half HP. Fusion.
+imperialarcher	weaponskill	151	Heaven Divide	Strike harder against a foe below half HP. Fragmentation.
+imperialarcher	weaponskill	192	Starfall Arrow	Strike with increased accuracy. Transfixion.
+imperialarcher	weaponskill	193	Pierce the Sun	Deal physical damage. More TP increases damage. Liquefaction.
+imperialarcher	weaponskill	194	Moon Shadow	Shed some of your enmity. Compression.
+imperialarcher	weaponskill	196	Snow Feather	Clear elemental damage-over-time effects from yourself. More TP clears more. Induration.
+imperialarcher	weaponskill	197	Silver Flight	Gain an HP shield for up to 45s. Detonation.
+imperialarcher	weaponskill	198	Vermilion Rain	Recover HP based on damage dealt. Impaction.
+imperialarcher	weaponskill	199	Last Quiver	Strike harder while below half HP. Gravitation.
+imperialarcher	weaponskill	200	Falling Heaven	Strike harder against a foe below half HP. Distortion.
+warlord	weaponskill	144	War Drum	Heal the nearby party member under attack by your foe. Impaction.
+warlord	weaponskill	145	Oathkeeper	Strike with increased accuracy. Transfixion.
+warlord	weaponskill	146	Open Road	Clear Bind from up to three nearby party members based on TP. Detonation.
+warlord	weaponskill	147	Flowing Banner	Give Regen for 15s to the most wounded nearby party member without Regen. Reverberation.
+warlord	weaponskill	148	Dawn Charge	Wake up to three nearby sleeping party members based on TP. Liquefaction.
+warlord	weaponskill	149	Hold the Pass	Raise defense for 30s on the nearby party member under attack or yourself. Scission.
+warlord	weaponskill	150	Sword Chorus	Restore MP to the nearby party member lowest on MP. Fusion.
+warlord	weaponskill	151	United Front	Reduce damage per hit for 30s on the nearby party member under attack or yourself. Fragmentation.
+kurogane	weaponskill	128	Mirror Fang	Deal physical damage. More TP increases damage. Scission.
+kurogane	weaponskill	129	Twin Needle	Strike with increased accuracy. Transfixion.
+kurogane	weaponskill	130	Smoke Double	Shed some of your enmity. Compression.
+kurogane	weaponskill	131	Slip Knot	Clear Bind or Weight from yourself. Detonation.
+kurogane	weaponskill	132	Blood Mirror	Recover HP based on damage dealt. Liquefaction.
+kurogane	weaponskill	133	Paper Armor	Gain an HP shield for up to 45s. Induration.
+kurogane	weaponskill	134	Fading Clone	Strike harder while below half HP. Gravitation.
+kurogane	weaponskill	135	Endless Night	Strike harder against a foe below half HP. Distortion.
+kagemusha	weaponskill	128	Shadow Dare	Draw extra enmity. Compression.
+kagemusha	weaponskill	129	Ash Husk	Gain an HP shield for up to 45s. Liquefaction.
+kagemusha	weaponskill	130	Empty Flame	Clear elemental damage-over-time effects from yourself. More TP clears more. Detonation.
+kagemusha	weaponskill	131	Cinder Eye	Strike with increased accuracy. Transfixion.
+kagemusha	weaponskill	132	Living Ember	Recover HP based on damage dealt. Reverberation.
+kagemusha	weaponskill	133	Smoke Screen	Raise your magic evasion for 30s. Induration.
+kagemusha	weaponskill	134	Ashen Vow	Draw extra enmity. Double the bonus while below half HP. Fusion.
+kagemusha	weaponskill	135	Last Shadow	Strike harder while below half HP. Gravitation.
+nightblade	weaponskill	128	Seal Breaker	Clear Silence from one nearby party member. Scission.
+nightblade	weaponskill	129	Mark of Mist	Raise magic evasion for 30s on the nearby party member under attack or yourself. Reverberation.
+nightblade	weaponskill	130	Night Sight	Clear Blindness from one nearby party member. Compression.
+nightblade	weaponskill	131	Ink Refill	Restore MP to the nearby party member lowest on MP. Induration.
+nightblade	weaponskill	132	Frayed Seal	Clear Bind, Weight or Slow from a nearby party member. More TP clears more. Detonation.
+nightblade	weaponskill	133	Quiet Sign	Shed some of your enmity. Transfixion.
+nightblade	weaponskill	134	Exorcism	Clear one elemental damage-over-time effect from up to three nearby party members based on TP. Distortion.
+nightblade	weaponskill	135	Warding Seal	Shield the nearby party member under attack or yourself for up to 45s. Fragmentation.
+lancer	weaponskill	112	Updraft	Deal physical damage. More TP increases damage. Detonation.
+lancer	weaponskill	113	Raptor Eye	Strike with increased accuracy. Transfixion.
+lancer	weaponskill	114	Sky Ration	Restore HP to your pet. Reverberation.
+lancer	weaponskill	115	Cloud Cover	Shed some of your enmity. Compression.
+lancer	weaponskill	116	Wing Beat	Give your pet TP. Impaction.
+lancer	weaponskill	117	High Dive	Recover HP based on damage dealt. Scission.
+lancer	weaponskill	118	Feral Flight	Strike harder while your pet is below half HP. Fragmentation.
+lancer	weaponskill	119	Horizon Fall	Strike harder against a foe below half HP. Fusion.
+skyborn	weaponskill	112	Sky Challenge	Draw extra enmity. Detonation.
+skyborn	weaponskill	113	Scale Mantle	Gain an HP shield for up to 45s. Induration.
+skyborn	weaponskill	114	Wing Guard	Shield your pet for up to 30s. Scission.
+skyborn	weaponskill	115	Cloud Lance	Strike with increased accuracy. Transfixion.
+skyborn	weaponskill	116	Red Thermals	Recover HP based on damage dealt. Liquefaction.
+skyborn	weaponskill	117	Drake Shelter	Restore HP to your pet. Reverberation.
+skyborn	weaponskill	118	Sky Defiance	Draw extra enmity. Double the bonus while below half HP. Fragmentation.
+skyborn	weaponskill	119	Cloud Fortress	Raise defense for 30s on the nearby party member under attack or yourself. Distortion.
+wyvernheart	weaponskill	112	Warm Breath	Restore HP to the most wounded nearby party member. Liquefaction.
+wyvernheart	weaponskill	113	Nestling	Restore HP to your pet. Transfixion.
+wyvernheart	weaponskill	114	Clean Wing	Clear Slow, Paralysis or Blindness from your pet. More TP clears more. Detonation.
+wyvernheart	weaponskill	115	Sky Spring	Restore MP to the nearby party member lowest on MP. Reverberation.
+wyvernheart	weaponskill	116	Soaring Hymn	Give Regen for 15s to the most wounded nearby party member without Regen. Impaction.
+wyvernheart	weaponskill	117	White Plume	Clear Silence from one nearby party member. Induration.
+wyvernheart	weaponskill	118	Drake Pulse	Restore HP to your pet. Double the recovery below half pet HP. Fusion.
+wyvernheart	weaponskill	119	Cradle of Air	Shield the nearby party member under attack or yourself for up to 45s. Fragmentation.
+primalist	weaponskill	176	Primal Force	Deal physical damage. More TP increases damage. Impaction.
+primalist	weaponskill	177	Ether Link	Recover some of your MP. Transfixion.
+primalist	weaponskill	178	Pact Pulse	Give your pet TP. Liquefaction.
+primalist	weaponskill	179	Shroud of Mist	Shed some of your enmity. Reverberation.
+primalist	weaponskill	180	Avatar Balm	Restore HP to your pet. Detonation.
+primalist	weaponskill	181	Astral Skin	Shield your pet for up to 30s. Induration.
+primalist	weaponskill	182	Fractured Pact	Strike harder while your pet is below half HP. Distortion.
+primalist	weaponskill	183	Primal Eclipse	Strike harder against a foe below half HP. Gravitation.
+celestial	weaponskill	176	Moonlit Touch	Restore HP to the most wounded nearby party member. Reverberation.
+celestial	weaponskill	177	Starlit Well	Restore MP to the nearby party member lowest on MP. Transfixion.
+celestial	weaponskill	178	Clear Skies	Clear Silence from one nearby party member. Detonation.
+celestial	weaponskill	179	Lunar Halo	Shield your pet for up to 30s. Induration.
+celestial	weaponskill	180	Stellar Tide	Give Regen for 15s to the most wounded nearby party member without Regen. Compression.
+celestial	weaponskill	181	Aurora	Clear one elemental damage-over-time effect from up to three nearby party members based on TP. Liquefaction.
+celestial	weaponskill	182	Star Sanctuary	Raise magic evasion for 30s on the nearby party member under attack or yourself. Fusion.
+celestial	weaponskill	183	Heavenly Grace	Shield the nearby party member under attack or yourself for up to 45s. Fragmentation.
+herald	weaponskill	176	Accord Bell	Clear Paralysis from up to three nearby party members based on TP. Impaction.
+herald	weaponskill	177	Pact Offering	Give your pet TP. Compression.
+herald	weaponskill	178	Echo of Dawn	Wake up to three nearby sleeping party members based on TP. Transfixion.
+herald	weaponskill	179	Open Channel	Restore MP to the nearby party member lowest on MP. Reverberation.
+herald	weaponskill	180	Free Passage	Clear Bind from up to three nearby party members based on TP. Detonation.
+herald	weaponskill	181	Pact Shelter	Shield your pet for up to 30s. Scission.
+herald	weaponskill	182	Spirit Call	Restore HP to your pet. Double the recovery below half pet HP. Gravitation.
+herald	weaponskill	183	High Accord	Reduce damage per hit for 30s on the nearby party member under attack or yourself. Fusion.
+warmage	weaponskill	32	Sample Cut	Strike with increased accuracy. Scission.
+warmage	weaponskill	33	Blue Hunger	Recover some of your MP. Compression.
+warmage	weaponskill	34	Rending Claw	Deal physical damage. More TP increases damage. Impaction.
+warmage	weaponskill	35	Venom Siphon	Recover HP based on damage dealt. Reverberation.
+warmage	weaponskill	36	Mute Antidote	Clear your Silence. Detonation.
+warmage	weaponskill	37	Scaled Hide	Gain an HP shield for up to 45s. Induration.
+warmage	weaponskill	38	Feral Instinct	Strike harder while below half HP. Gravitation.
+warmage	weaponskill	39	Apex Predator	Strike harder against a foe below half HP. Fusion.
+magus	weaponskill	32	Azure Salve	Restore HP to the most wounded nearby party member. Reverberation.
+magus	weaponskill	33	Catalyst Draw	Restore MP to the nearby party member lowest on MP. Compression.
+magus	weaponskill	34	Purify Blood	Clear Poison from one nearby party member. Liquefaction.
+magus	weaponskill	35	Thaw Nerves	Clear Paralysis from one nearby party member. Impaction.
+magus	weaponskill	36	Vital Solution	Give Regen for 15s to the most wounded nearby party member without Regen. Transfixion.
+magus	weaponskill	37	Clear Solution	Clear Silence from one nearby party member. Detonation.
+magus	weaponskill	38	Aether Shell	Raise magic evasion for 30s on the nearby party member under attack or yourself. Distortion.
+magus	weaponskill	39	Perfect Serum	Shield the nearby party member under attack or yourself for up to 45s. Fusion.
+azurebastion	weaponskill	32	Threat Display	Draw extra enmity. Impaction.
+azurebastion	weaponskill	33	Blue Carapace	Gain an HP shield for up to 45s. Reverberation.
+azurebastion	weaponskill	34	Shell Spines	Strike with increased accuracy. Scission.
+azurebastion	weaponskill	35	Gorge	Recover HP based on damage dealt. Compression.
+azurebastion	weaponskill	36	Molt	Clear elemental damage-over-time effects from yourself. More TP clears more. Detonation.
+azurebastion	weaponskill	37	Mana Feed	Recover some of your MP. Transfixion.
+azurebastion	weaponskill	38	Brood Defense	Draw extra enmity. Double the bonus while below half HP. Gravitation.
+azurebastion	weaponskill	39	Diamond Husk	Reduce damage per hit for 30s on the nearby party member under attack or yourself. Distortion.
+flintlock	weaponskill	208	Flash Pan	Deal physical damage. More TP increases damage. Liquefaction.
+flintlock	weaponskill	209	True Bore	Strike with increased accuracy. Transfixion.
+flintlock	weaponskill	210	Powder Haze	Shed some of your enmity. Compression.
+flintlock	weaponskill	212	Chain Shot	Clear Bind or Weight from yourself. Scission.
+flintlock	weaponskill	213	Red Powder	Recover HP based on damage dealt. Impaction.
+flintlock	weaponskill	214	Damp Fuse	Clear elemental damage-over-time effects from yourself. More TP clears more. Reverberation.
+flintlock	weaponskill	215	Loose Cannon	Strike harder while below half HP. Fusion.
+flintlock	weaponskill	216	Final Salvo	Strike harder against a foe below half HP. Fragmentation.
+gambler	weaponskill	16	Cut the Deck	Restore HP to the most wounded nearby party member. Scission.
+gambler	weaponskill	17	Hidden Ace	Shed some of your enmity. Compression.
+gambler	weaponskill	18	Deal Again	Clear Poison from one nearby party member. Reverberation.
+gambler	weaponskill	19	Wild Card Cut	Clear Bind from one nearby party member. Detonation.
+gambler	weaponskill	20	Silver Ante	Restore MP to the nearby party member lowest on MP. Transfixion.
+gambler	weaponskill	21	Winning Streak	Give Regen for 15s to the most wounded nearby party member without Regen. Liquefaction.
+gambler	weaponskill	22	House Rules	Raise magic evasion for 30s on the nearby party member under attack or yourself. Gravitation.
+gambler	weaponskill	23	All In	Reduce damage per hit for 30s on the nearby party member under attack or yourself. Distortion.
+gambler	weaponskill	208	Lucky Shot	Strike with increased accuracy. Transfixion.
+gambler	weaponskill	209	Jackpot	Restore MP to the nearby party member lowest on MP. Impaction.
+gambler	weaponskill	210	Free Spin	Clear Slow from one nearby party member. Detonation.
+gambler	weaponskill	212	Loaded Dice	Shed some of your enmity. Compression.
+gambler	weaponskill	213	Side Pot	Heal the nearby party member under attack by your foe. Reverberation.
+gambler	weaponskill	214	High Card	Raise defense for 30s on the nearby party member under attack or yourself. Scission.
+gambler	weaponskill	215	Lucky Seven	Clear Paralysis from up to three nearby party members based on TP. Fragmentation.
+gambler	weaponskill	216	Royal Flush	Shield the nearby party member under attack or yourself for up to 45s. Fusion.
+buccaneer	weaponskill	32	Boarding Call	Draw extra enmity. Impaction.
+buccaneer	weaponskill	33	Hull Plating	Gain an HP shield for up to 45s. Scission.
+buccaneer	weaponskill	34	Sea Legs	Clear Bind or Weight from yourself. Reverberation.
+buccaneer	weaponskill	35	Keel Strike	Strike with increased accuracy. Transfixion.
+buccaneer	weaponskill	36	Red Tide	Recover HP based on damage dealt. Liquefaction.
+buccaneer	weaponskill	37	Black Flag	Draw extra enmity. Double the bonus while below half HP. Compression.
+buccaneer	weaponskill	38	Going Under	Strike harder while below half HP. Distortion.
+buccaneer	weaponskill	39	Unsinkable	Raise defense for 30s on the nearby party member under attack or yourself. Fragmentation.
+animist	weaponskill	1	First Stitch	Restore HP to the most wounded nearby party member. Transfixion.
+animist	weaponskill	2	Spare Parts	Restore HP to your pet. Impaction.
+animist	weaponskill	3	Oil Change	Clear Slow, Paralysis or Blindness from your pet. More TP clears more. Reverberation.
+animist	weaponskill	4	Defibrillator	Clear Paralysis from up to three nearby party members based on TP. Liquefaction.
+animist	weaponskill	5	Stabilizer	Give Regen for 15s to the most wounded nearby party member without Regen. Detonation.
+animist	weaponskill	6	Spare Battery	Give your pet TP. Compression.
+animist	weaponskill	7	Emergency Patch	Restore HP to your pet. Double the recovery below half pet HP. Fusion.
+animist	weaponskill	8	Life Support	Reduce damage per hit for 30s on the nearby party member under attack or yourself. Fragmentation.
+pugilist	weaponskill	1	One Two	Deal physical damage. More TP increases damage. Impaction.
+pugilist	weaponskill	2	Tune Up	Give your pet TP. Liquefaction.
+pugilist	weaponskill	3	Range Finder	Strike with increased accuracy. Transfixion.
+pugilist	weaponskill	4	Quick Fix	Restore HP to your pet. Scission.
+pugilist	weaponskill	5	Safety Cage	Shield your pet for up to 30s. Induration.
+pugilist	weaponskill	6	Slip Counter	Shed some of your enmity. Detonation.
+pugilist	weaponskill	7	Red Gauge	Strike harder while your pet is below half HP. Gravitation.
+pugilist	weaponskill	8	Double Impact	Strike harder against a foe below half HP. Fragmentation.
+vampire	weaponskill	16	Samba Siphon	Recover HP based on damage dealt. Compression.
+vampire	weaponskill	17	Rose Waltz	Restore HP to the most wounded nearby party member. Liquefaction.
+vampire	weaponskill	18	Quickstep Cut	Clear Slow from one nearby party member. Detonation.
+vampire	weaponskill	19	Soft Landing	Shed some of your enmity. Reverberation.
+vampire	weaponskill	20	Rhythm Remedy	Clear Paralysis from up to three nearby party members based on TP. Impaction.
+vampire	weaponskill	21	Second Wind	Give Regen for 15s to the most wounded nearby party member without Regen. Transfixion.
+vampire	weaponskill	22	Veil Dance	Raise magic evasion for 30s on the nearby party member under attack or yourself. Distortion.
+vampire	weaponskill	23	Grand Pas	Shield the nearby party member under attack or yourself for up to 45s. Fusion.
+miragesentinel	weaponskill	16	Fan Challenge	Draw extra enmity. Detonation.
+miragesentinel	weaponskill	17	Mirror Step	Gain an HP shield for up to 45s. Transfixion.
+miragesentinel	weaponskill	18	Scissor Step	Strike with increased accuracy. Scission.
+miragesentinel	weaponskill	19	Silk Screen	Raise your magic evasion for 30s. Reverberation.
+miragesentinel	weaponskill	20	Scarlet Spin	Recover HP based on damage dealt. Liquefaction.
+miragesentinel	weaponskill	21	Encore	Draw extra enmity. Double the bonus while below half HP. Impaction.
+miragesentinel	weaponskill	22	Last Partner	Strike harder while below half HP. Fragmentation.
+miragesentinel	weaponskill	23	Mirror Hall	Reduce damage per hit for 30s on the nearby party member under attack or yourself. Distortion.
+medic	weaponskill	176	Field Suture	Restore HP to the most wounded nearby party member. Transfixion.
+medic	weaponskill	177	Saline	Clear Poison from one nearby party member. Reverberation.
+medic	weaponskill	178	Airway	Clear Silence from one nearby party member. Detonation.
+medic	weaponskill	179	Tonic	Restore MP to the nearby party member lowest on MP. Impaction.
+medic	weaponskill	180	Aftercare	Give Regen for 15s to the most wounded nearby party member without Regen. Liquefaction.
+medic	weaponskill	181	Nerve Block	Clear Paralysis from up to three nearby party members based on TP. Induration.
+medic	weaponskill	182	Discharge	Clear Bind, Weight or Slow from a nearby party member. More TP clears more. Distortion.
+medic	weaponskill	183	Intensive Care	Reduce damage per hit for 30s on the nearby party member under attack or yourself. Fusion.
+sage	weaponskill	176	Sun Dial	Strike with increased accuracy. Liquefaction.
+sage	weaponskill	177	Solar Reserve	Recover some of your MP. Transfixion.
+sage	weaponskill	178	Daybreak	Deal physical damage. More TP increases damage. Impaction.
+sage	weaponskill	179	Heat Mirage	Shed some of your enmity. Detonation.
+sage	weaponskill	180	Cool the Core	Clear elemental damage-over-time effects from yourself. More TP clears more. Induration.
+sage	weaponskill	181	Solar Flare	Gain Aquaveil for up to 45s. Reverberation.
+sage	weaponskill	182	Sunset	Strike harder while below half HP. Fusion.
+sage	weaponskill	183	Solar Zenith	Strike harder against a foe below half HP. Fragmentation.
+archivist	weaponskill	176	Open Book	Restore MP to the nearby party member lowest on MP. Transfixion.
+archivist	weaponskill	177	Errata	Clear Silence from one nearby party member. Compression.
+archivist	weaponskill	178	Margin Note	Clear Blindness from one nearby party member. Scission.
+archivist	weaponskill	179	Quiet Study	Shed some of your enmity. Induration.
+archivist	weaponskill	180	Restoration	Restore HP to the most wounded nearby party member. Reverberation.
+archivist	weaponskill	181	Loose Pages	Clear Bind, Weight or Slow from a nearby party member. More TP clears more. Detonation.
+archivist	weaponskill	182	Clean Slate	Clear one elemental damage-over-time effect from up to three nearby party members based on TP. Gravitation.
+archivist	weaponskill	183	Sealed Record	Raise magic evasion for 30s on the nearby party member under attack or yourself. Distortion.
+diviner	weaponskill	160	True North	Clear Blindness from one nearby party member. Transfixion.
+diviner	weaponskill	161	Ley Spring	Restore MP to the nearby party member lowest on MP. Reverberation.
+diviner	weaponskill	162	Compass Rose	Clear Bind from up to three nearby party members based on TP. Detonation.
+diviner	weaponskill	165	Earth Compass	Raise defense for 30s on the nearby party member under attack or yourself. Scission.
+diviner	weaponskill	166	Bell of Dawn	Wake up to three nearby sleeping party members based on TP. Impaction.
+diviner	weaponskill	167	Quiet Ground	Shed some of your enmity. Compression.
+diviner	weaponskill	168	Pole Shift	Clear one elemental damage-over-time effect from up to three nearby party members based on TP. Fragmentation.
+diviner	weaponskill	169	World Axis	Reduce damage per hit for 30s on the nearby party member under attack or yourself. Gravitation.
+verdant	weaponskill	160	Green Shoot	Restore HP to the most wounded nearby party member. Detonation.
+verdant	weaponskill	161	Root Tea	Clear Poison from one nearby party member. Scission.
+verdant	weaponskill	162	Fresh Dew	Restore MP to the nearby party member lowest on MP. Reverberation.
+verdant	weaponskill	165	Pollen Drift	Give Regen for 15s to the most wounded nearby party member without Regen. Transfixion.
+verdant	weaponskill	166	Sap Flow	Clear Slow from one nearby party member. Liquefaction.
+verdant	weaponskill	167	Bark Coat	Raise defense for 30s on the nearby party member under attack or yourself. Impaction.
+verdant	weaponskill	168	New Growth	Clear Bind, Weight or Slow from a nearby party member. More TP clears more. Fusion.
+verdant	weaponskill	169	Sacred Grove	Shield the nearby party member under attack or yourself for up to 45s. Fragmentation.
+terramancer	weaponskill	176	Fault Line	Deal physical damage. More TP increases damage. Scission.
+terramancer	weaponskill	177	Geode	Recover some of your MP. Impaction.
+terramancer	weaponskill	178	Stone Needle	Strike with increased accuracy. Transfixion.
+terramancer	weaponskill	179	Dust Devil	Shed some of your enmity. Detonation.
+terramancer	weaponskill	180	Bedrock	Gain an HP shield for up to 45s. Induration.
+terramancer	weaponskill	181	Lava Flow	Recover HP based on damage dealt. Liquefaction.
+terramancer	weaponskill	182	Aftershock	Strike harder while below half HP. Gravitation.
+terramancer	weaponskill	183	Continental Rift	Strike harder against a foe below half HP. Fragmentation.
+spellblade	weaponskill	48	Arc Edge	Deal physical damage. More TP increases damage. Liquefaction.
+spellblade	weaponskill	49	Runic Draw	Recover some of your MP. Transfixion.
+spellblade	weaponskill	50	Spark Trace	Strike with increased accuracy. Impaction.
+spellblade	weaponskill	51	Flux Shift	Shed some of your enmity. Detonation.
+spellblade	weaponskill	52	Grounding Cut	Clear elemental damage-over-time effects from yourself. More TP clears more. Scission.
+spellblade	weaponskill	53	Circuit Drain	Recover HP based on damage dealt. Compression.
+spellblade	weaponskill	54	Overload	Strike harder while below half HP. Fusion.
+spellblade	weaponskill	55	Arc Collapse	Strike harder against a foe below half HP. Fragmentation.
+lifebinder	weaponskill	48	Life Thread	Restore HP to the most wounded nearby party member. Transfixion.
+lifebinder	weaponskill	49	Thread the Eye	Strike with increased accuracy. Scission.
+lifebinder	weaponskill	50	Rune Spring	Restore MP to the nearby party member lowest on MP. Reverberation.
+lifebinder	weaponskill	51	Cut the Knot	Clear Bind, Weight or Slow from a nearby party member. More TP clears more. Detonation.
+lifebinder	weaponskill	52	Living Bond	Give Regen for 15s to the most wounded nearby party member without Regen. Liquefaction.
+lifebinder	weaponskill	53	Silent Rune	Clear Silence from one nearby party member. Compression.
+lifebinder	weaponskill	54	Rune Curtain	Raise magic evasion for 30s on the nearby party member under attack or yourself. Distortion.
+lifebinder	weaponskill	55	Unbroken Bond	Shield the nearby party member under attack or yourself for up to 45s. Fusion.
+inquisitor	weaponskill	48	Rune Challenge	Draw extra enmity. Impaction.
+inquisitor	weaponskill	49	Spell Catcher	Raise your magic evasion for 30s. Induration.
+inquisitor	weaponskill	50	Weft Cut	Strike with increased accuracy. Scission.
+inquisitor	weaponskill	51	Rune Lattice	Gain an HP shield for up to 45s. Transfixion.
+inquisitor	weaponskill	52	Unravel	Clear elemental damage-over-time effects from yourself. More TP clears more. Detonation.
+inquisitor	weaponskill	53	Siphon Ward	Recover HP based on damage dealt. Compression.
+inquisitor	weaponskill	54	Last Sigil	Draw extra enmity. Double the bonus while below half HP. Gravitation.
+inquisitor	weaponskill	55	Unbroken Weave	Reduce damage per hit for 30s on the nearby party member under attack or yourself. Distortion.
 huntsman	ability	1717	Warden's Ration	Land axe techniques with a Tusker or ranged techniques with a Saurian to heal your beast and grant it TP.
 huntsman	ability	1718	Primeval Pack	Gain HP. A beast grants Store TP. Axe and offhand dagger grant A+ skill outside Saurian stance.
 huntsman	ability	1719	Apex Bond	Last Trail inherits a fallen beast's hate. Survival Instinct grants evasion and damage reduction for 15s.

@@ -65,6 +65,7 @@ for line in io.lines(core..'data/visibility.tsv') do
 end
 local rules
 local job=3
+local ownerJob,ownerBranch
 local registry=dofile((arg[3] or core)..'core/soul_registry_generated.lua')
 vana={
     events={on=function(key,fn) callbacks[key]=fn end},
@@ -72,7 +73,7 @@ vana={
     soulspire={
         enabled=function() return true end,
         identity=function() return {known=true,job=job,branch=active} end,
-        lookup_action=function(k,id) assert(k==3) return labels[id] end,
+        lookup_action=function(k,id) assert(k==3) return ownerJob==job and ownerBranch==active and labels[id] or nil end,
         decide_visibility=function(k,id)
             assert(k==3)
             if not rules[id] then return 'unmanaged' end
@@ -92,6 +93,7 @@ for line in io.lines(core..'data/soul_actions.tsv') do
     if soul and soul~='blackbelt' and tonumber(id)<=216 then
         local profile=assert(registry.resolve(soul), soul)
         job,active=profile.jobId,profile.branchId
+        ownerJob,ownerBranch=job,active
         id=tonumber(id)
         rules=unlocks[soul] or {}
         level=rules[id] or 75
@@ -107,10 +109,8 @@ for line in io.lines(core..'data/soul_actions.tsv') do
         check('text_out',command)
         check('text_in','You ready '..native..'.')
         level=75
-        if soul=='vanguard' or soul=='alphawarden' or soul=='huntsman' then
-            active=active==1 and 2 or 1
-            check('text_out',command)
-        end
+        active=active==1 and 2 or 1
+        check('text_out',command)
         if soul=='dreadnought' then
             job,active=8,1
             check('text_out',command)
@@ -121,10 +121,13 @@ for line in io.lines(core..'data/soul_actions.tsv') do
         check('text_out',command)
         job,active=2,3
         check('text_out',command)
+        job,active=19,2
+        ownerJob,ownerBranch=job,active
+        check('text_out',command)
         n=n+1
     end
 end
-assert(n==278, n)
+assert(n==614, n)
 do
     local spells=require('windower.res.spells')
     local function checkSpells(key, expected)
