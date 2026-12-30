@@ -11,7 +11,7 @@ internal static class RetailPatcher
     record Selection(string Region,string Game,string Viewer);
     internal static bool Enabled(string home,string region,RetailInstall.State s,bool? enabled=null)
     {
-        if(!s.Registered) return false;
+        if(!s.CanManage) return false;
         var file=NativeSync.Safe(home,"retail-updates.json");
         var selection=new Selection(region,s.GamePath,s.PolPath);
         if(enabled.HasValue)
@@ -32,7 +32,7 @@ internal static class RetailPatcher
 
     internal static async Task<RetailVersions.Pair> Apply(string region,RetailInstall.State state, Func<Task<SoulspireLauncher.Models.LauncherManifest>> approved)
     {
-        if(!state.Registered) throw new IOException("Use the registered FFXI and PlayOnline folders to update.");
+        if(!state.CanManage) throw new IOException("Check the FFXI and PlayOnline folders before updating.");
         RetailInstall.RequireIdle();
         foreach(string path in new[]{state.PolPath,state.GamePath})
             if(RetailTransaction.Pending(path))

@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { setImmediate as tick } from "node:timers/promises";
 const app=readFileSync(new URL("../dist/app.js",import.meta.url),"utf8");
 const html=readFileSync(new URL("../web/index.html",import.meta.url),"utf8");
-for(const mode of ["new","wizard","blocked","optout","outdated","failed","current","offline","unmanaged","restarting","unavailable","login"]){
+for(const mode of ["new","wizard","blocked","copy-setup","optout","outdated","copy-play","failed","current","offline","unmanaged","restarting","unavailable","login"]){
   const controls=new Map(), calls=[];
   const node=id=>{
     if(!controls.has(id)) controls.set(id,{
@@ -18,21 +18,24 @@ for(const mode of ["new","wizard","blocked","optout","outdated","failed","curren
   };
   const document={getElementById(id){assert.ok(html.includes('id="'+id+'"'),id);return node(id)},
     querySelector:node,querySelectorAll(){return []},createElement:node};
-  const fresh=["new","wizard","blocked","optout"].includes(mode);
+  const fresh=["new","wizard","blocked","copy-setup","optout"].includes(mode);
   let installed=!fresh, managed=!fresh&&mode!=="unmanaged",tried=false;
+  const copy={gamePath:"C:\\Local\\Game",polPath:"C:\\Local\\Viewer",localCopy:true,registered:false,gameFound:true,viewerFound:true};
+  let relocated=false;
   const current={local:"30261204_0",remote:"30261204_0",status:"current"};
   const __TAURI__={event:{listen(){}},core:{async invoke(cmd,p){
     if(cmd==="profiles") return ["Default"];
     const op=p.action==="retail"?p.options.operation:p.action;
     calls.push(op);
     switch(op){
-      case "load": return {saved:mode!=="login" && mode!=="restarting",username:"test",language:"US",ffxiPath:installed?"C:\\Game":"",
+      case "load": return {saved:mode!=="login" && mode!=="restarting",username:"test",language:"US",ffxiPath:relocated?copy.gamePath:installed?"C:\\Game":"",
         installed,gameInstalled:installed,retailManaged:managed,updateChannel:1};
       case "play-update":
         assert.equal(p.password,"");
         if(mode==="unavailable") throw Error("Feed unavailable");
         return {exit:mode==="restarting"};
-      case "startup":case "refresh":case "use":case "sync":case "play": return {};
+      case "startup":case "refresh":case "use":case "sync": return {};
+      case "play":return {message:"VanaCore launched."};
       case "versions":
         if(mode==="offline") throw Error("offline");
         return {game:mode==="current"||mode==="unavailable"?current:{status:"different",local:"30261102_0",remote:current.remote},viewer:current};
@@ -40,6 +43,11 @@ for(const mode of ["new","wizard","blocked","optout","outdated","failed","curren
         assert.equal(p.password,"");
         if(mode==="failed")throw Error("Checksum failed");
         if(fresh) managed=p.options.enable;
+        if(mode==="copy-setup" || mode==="copy-play"){
+          assert.equal(relocated,false);
+          relocated=true;
+          return {game:current,viewer:current,relocated:copy};
+        }
         return managed?{game:current,viewer:current}:{skipped:true};
       case "install":
         assert.equal(p.options.agreed,true);
@@ -47,7 +55,12 @@ for(const mode of ["new","wizard","blocked","optout","outdated","failed","curren
         if(mode==="blocked"&&!tried){tried=true;throw Error("Approval declined")}
         installed=true;
         break;
-      case "scan":break;
+      case "scan":
+        if(relocated){
+          assert.equal(p.options.gamePath,copy.gamePath);
+          return copy;
+        }
+        break;
       default:throw Error("Unexpected action "+op);
     }
     return {gamePath:installed?"C:\\Game":"",polPath:installed?"C:\\Viewer":"",registered:installed,viewerFound:installed,gameFound:installed};
@@ -67,6 +80,11 @@ for(const mode of ["new","wizard","blocked","optout","outdated","failed","curren
     }
     assert.equal(node("retail-start").textContent,"Play",node("retail-message").textContent);
     assert.equal(managed,mode!=="optout");
+    if(mode==="copy-setup"){
+      assert.equal(node("retail-game").value,copy.gamePath);
+      assert.equal(node("retail-pol").value,copy.polPath);
+      assert.match(node("retail-message").textContent,/writable copy/);
+    }
     assert(calls.indexOf("autopatch")<calls.indexOf("sync"));
     node("retail-start").click();await tick();
   }
@@ -87,7 +105,16 @@ for(const mode of ["new","wizard","blocked","optout","outdated","failed","curren
   }
   if(!fresh) assert(calls.indexOf("play-update")<calls.lastIndexOf("versions"));
   assert.equal(calls.includes("play"),mode!=="failed",mode+" "+calls);
-  assert.equal(calls.filter(x=>x==="autopatch").length,fresh||mode==="outdated"||mode==="failed"?1:0);
+  assert.equal(calls.filter(x=>x==="autopatch").length,fresh||mode==="outdated"||mode==="copy-play"||mode==="failed"?1:0);
   assert(!calls.includes("patch"));
+  if(mode==="copy-play" || mode==="copy-setup"){
+    assert.equal(node("ffxiPath").value,copy.gamePath);
+    if(mode==="copy-play") assert.match(node("message").textContent,/VanaCore launched.*writable copy/);
+    node("retail-open").click();await tick();
+    assert.equal(node("retail-pol").value,copy.polPath);
+    assert.equal(node("retail-patch").disabled,true);
+    assert.equal(node("retail-register").disabled,true);
+    assert.equal(node("retail-start").textContent,"Set up SoulspireXI");
+  }
   console.log("Retail UI passed",mode);
 }
