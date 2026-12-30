@@ -58,7 +58,10 @@ internal static class RetailInstall
 
     internal record State(string GamePath, string PolPath, string Build, string PolVersion,
         bool GameFound, bool ViewerFound, bool Registered, string PreviousGame, string PreviousPol,
-        string Cache, bool Downloaded, bool Extracted);
+        string Cache, bool Downloaded, bool Extracted, bool LocalCopy = false)
+    {
+        internal bool CanManage => Registered || LocalCopy;
+    }
 
     internal static State Scan(string region, string selected, string viewer)
     {
@@ -67,7 +70,8 @@ internal static class RetailInstall
         var registeredGame = key?.GetValue("0001") as string ?? "";
         var registeredPol = key?.GetValue("1000") as string ?? "";
         string game = string.IsNullOrWhiteSpace(selected) ? registeredGame : selected;
-        string pol = string.IsNullOrWhiteSpace(viewer) ? registeredPol : viewer;
+        var localViewer = RetailRecovery.ViewerForCopy(region, game);
+        string pol = string.IsNullOrWhiteSpace(viewer) ? localViewer ?? registeredPol : viewer;
         bool found = Game(game);
         if (found && !Viewer(pol) && string.IsNullOrWhiteSpace(viewer))
             pol = Path.Combine(Path.GetDirectoryName(Local(game))!, "PlayOnlineViewer");
@@ -77,7 +81,8 @@ internal static class RetailInstall
             hasPol ? FileVersionInfo.GetVersionInfo(Path.Combine(pol, "pol.exe")).FileVersion ?? "Unknown" : "Unknown",
             found, hasPol, found && hasPol && PathsEqual(game, registeredGame) && PathsEqual(pol, registeredPol),
             registeredGame, registeredPol, dir, Has(dir, $"FFXIFullSetup_{region}.part1.exe"),
-            Has(dir, $"FFXIFullSetup_{region}/FFXISetup.exe"));
+            Has(dir, $"FFXIFullSetup_{region}/FFXISetup.exe"),
+            found && hasPol && localViewer != null && PathsEqual(pol, localViewer));
     }
 
     internal static void RequirePublisher(string path) =>

@@ -34,6 +34,8 @@ internal static class Worker
     {
         if (args is ["--ensure-webview"])
             return WebViewSetup.Ensure() ? 0 : 1;
+        if (args is ["--patch-retail", var market, var installation])
+            return RetailRecovery.Elevated(market, installation).GetAwaiter().GetResult();
         if (args is ["--register-retail", var region, var game, var pol])
             return RetailInstall.Register(region, game, pol);
         if (args is not ["--worker"])
@@ -88,31 +90,17 @@ internal static class Worker
         if (retail=="restore")
         {
             var region = r.Options.GetProperty("region").GetString()!;
-            var state = RetailInstall.Scan(region,"","");
-            if (!state.Registered || !SettingsService.PathsEqual(state.GamePath,r.Options.GetProperty("gamePath").GetString()!))
-                throw new IOException("Check the registered folders before repairing.");
+            var game = r.Options.GetProperty("gamePath").GetString()!;
+            var state = RetailInstall.Scan(region, game, "");
+            if (!state.CanManage || string.IsNullOrWhiteSpace(game))
+                throw new IOException("Check the game folders before repairing.");
             RetailInstall.RequireIdle();
             using var tx = new RetailTransaction(state.GamePath);
             tx.Rollback();
             RetailPatcher.Enabled(r.Home, region, state, false);
             return new { message = "Files restored for recovery. Automatic updates paused. Update FFXI in setup before playing." };
         }
-        if (retail=="autopatch")
-        {
-            var region=r.Options.GetProperty("region").GetString()!;
-            var registered=RetailInstall.Scan(region,"","");
-            string? path=r.Options.GetProperty("gamePath").GetString();
-            if(!registered.Registered || !SettingsService.PathsEqual(registered.GamePath,path!))
-                throw new IOException("Check the registered folders before updating.");
-            bool? enable=r.Options.TryGetProperty("enable",out var pref)?pref.GetBoolean():null;
-            if(!RetailPatcher.Enabled(r.Home,region,registered,enable)) return new { skipped=true };
-            try { return await RetailPatcher.Apply(region,registered, () => ApprovedManifest(new LauncherSelfUpdateService())); }
-            catch(UnauthorizedAccessException)
-            {
-                throw new IOException("Windows blocked a write to the game folder. Use PlayOnline under FFXI setup or select a writable installation.");
-            }
-        }
-        if (r.Action == "retail" && !useRetail && !saveAccount) return await RetailInstall.Run(r.Options);
+        if (r.Action == "retail" && !useRetail && !saveAccount && retail != "autopatch") return await RetailInstall.Run(r.Options);
         var store = new SettingsService(Root, r.Home);
         var fresh = !File.Exists(store.SettingsPath);
         if (!fresh) _ = JsonSerializer.Deserialize<LauncherSettings>(File.ReadAllText(store.SettingsPath), Json)
@@ -153,9 +141,10 @@ internal static class Worker
         if (useRetail)
         {
             string region = r.Options.GetProperty("region").GetString()!;
-            var found = RetailInstall.Scan(region, "", "");
-            if (!found.Registered || !SettingsService.PathsEqual(found.GamePath, r.Options.GetProperty("gamePath").GetString()))
-                throw new IOException("The registered client changed. Check folders before continuing.");
+            var game = r.Options.GetProperty("gamePath").GetString()!;
+            var found = RetailInstall.Scan(region, game, "");
+            if (!found.CanManage || string.IsNullOrWhiteSpace(game))
+                throw new IOException("The client changed. Check folders before continuing.");
             s.FfxiPath = found.GamePath;
             s.Language = region;
         }
@@ -222,7 +211,37 @@ internal static class Worker
                 File.Copy(staged.SettingsPath, local);
                 File.Move(local, store.SettingsPath, true);
             }
-            finally { temp.Delete(true); }
+            finally
+            {
+                // Cleanup must not undo a successful switch after settings.json was replaced.
+                try { temp.Delete(true); }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+            }
+        }
+        if (retail == "autopatch")
+        {
+            var region = r.Options.GetProperty("region").GetString()!;
+            var game = r.Options.GetProperty("gamePath").GetString()!;
+            if (s.Language != region || !SettingsService.PathsEqual(s.FfxiPath, game))
+                throw new IOException("The selected game changed. Check folders before updating.");
+            var state = RetailInstall.Scan(region, game, "");
+            if (!state.CanManage) throw new IOException("Check the game folders before updating.");
+            bool? enable = r.Options.TryGetProperty("enable", out var pref) ? pref.GetBoolean() : null;
+            if (!RetailPatcher.Enabled(r.Home, region, state, enable)) return new { skipped = true };
+            RetailInstall.State? relocated = null;
+            var versions = await RetailRecovery.Update(region, state, copy =>
+            {
+                RetailPatcher.Enabled(r.Home, region, copy, true);
+                s.FfxiPath = copy.GamePath;
+                try { SaveProfile(null); }
+                catch
+                {
+                    RetailPatcher.Enabled(r.Home, region, state, true);
+                    throw;
+                }
+                relocated = copy;
+            });
+            return new { versions.Game, versions.Viewer, relocated };
         }
         if (r.Action == "save" || useRetail || saveAccount) SaveProfile(r.Action == "save" ? r.Password : null);
         var profile = ModernClientConfigGenerator.ResolveProfileDirectory(s.ModernClientPath, ModernNative);
@@ -281,10 +300,12 @@ internal static class Worker
         if (System.Diagnostics.Process.GetProcessesByName("VanaCore").Length > 0 && r.Action != "verify")
             throw new IOException("Close VanaCore before updating this installation.");
         RetailCompatibility? compatibility = null;
+        var viewer = diag.DetectedPolPath;
         if (r.Action == "play")
         {
             Send(new { progress = "Checking game compatibility" });
             var state = RetailInstall.Scan(s.Language,s.FfxiPath,"");
+            if (state.CanManage) viewer = state.PolPath;
             foreach (var path in new[]{s.FfxiPath,state.PolPath})
                 if (RetailTransaction.Pending(path))
                 {
@@ -305,7 +326,7 @@ internal static class Worker
         compatibility!.Verify(s.FfxiPath);
         compatibility.VerifyIdentity(profile);
         Send(new { progress = "Ready to play" });
-        var ini = NativeConfig.Write(profile, s, plan.BootServerHost, diag.DetectedPolPath);
+        var ini = NativeConfig.Write(profile, s, plan.BootServerHost, viewer);
         if (s.PendingController != null)
         {
             s.PendingController = null;

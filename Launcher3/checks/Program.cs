@@ -12,6 +12,7 @@ var temp = Directory.CreateTempSubdirectory("Soulspire-Checks-");
 try
 {
     var root = temp.FullName;
+    if (args is ["--retail-recovery-checks"]) { await RetailRecoveryChecks.Run(root); return; }
     await OnboardingChecks.Run(root, args is ["--onboarding-live"]);
     if (args is ["--onboarding-live"] or ["--onboarding-checks"]) return;
     ControllerChecks.Run(root);
@@ -58,6 +59,7 @@ try
     if (args is ["--startup-checks"]) return;
     await SetupChecks.Run(root);
     await RetailChecks.Run(root);
+    await RetailRecoveryChecks.Run(root);
     if (args is ["--retail-checks"]) return;
     var service = new SettingsService(root, root);
     var s = LauncherSettings.CreateDefault(root);

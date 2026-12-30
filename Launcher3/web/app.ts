@@ -178,7 +178,7 @@ async function refresh() {
     const data = await request<Data>("refresh");
     text("status", data.summaryText);
     $("refresh").classList.toggle("online", data.isOnline);
-    text("version", "Preview 9 · " + data.manifestVersion);
+    text("version", "Preview 13 · " + data.manifestVersion);
     patch = [
       {
         date: "VANACORE  /  " + data.tag,
@@ -212,7 +212,7 @@ async function load(save?: Record<string, unknown>, initial = false) {
   $("prod").hidden = !model.serverTarget;
   $<HTMLInputElement>("prod").querySelector("input")!.checked = false;
   $("rollback").hidden = !model.rollback;
-  text("version", model.updateChannel ? "Testing · Preview 9" : "Stable · Preview 9");
+  text("version", model.updateChannel ? "Testing · Preview 13" : "Stable · Preview 13");
   needsGame = !model.gameInstalled;
   retailManaged = !!model.retailManaged;
   text("play", needsGame ? "SET UP" : "PLAY");
@@ -304,7 +304,7 @@ function operation(action: string, login?: string) {
 }
 type RetailState = {
   gamePath: string; polPath: string; build: string; polVersion: string;
-  gameFound: boolean; viewerFound: boolean; registered: boolean;
+  gameFound: boolean; viewerFound: boolean; registered: boolean; localCopy: boolean;
   previousGame: string; previousPol: string; cache: string; downloaded: boolean; extracted: boolean;
 };
 let retailManaged = false;
@@ -338,10 +338,17 @@ async function checkVersions(lang: string, game: string, pol: string, force = fa
 }
 async function updateRetail(lang: string, game: string, pol: string, previous?: Versions, enable?: boolean) {
   lastCheck = undefined;
-  const result = await request<Versions | {skipped: true}>("retail", {
+  const result = await request<(Versions & {relocated?: RetailState}) | {skipped: true}>("retail", {
     operation: "autopatch", region:lang, gamePath:game, enable
   });
   if ("skipped" in result) return previous || await checkVersions(lang,game,pol,true);
+  if (result.relocated) {
+    game = result.relocated.gamePath;
+    pol = result.relocated.polPath;
+    (config.elements.namedItem("ffxiPath") as HTMLInputElement).value = game;
+    if (retailBusy) showInstall(result.relocated);
+    text("message", "Using a writable copy in " + game);
+  }
   if (result.game.remote && result.viewer.remote)
     lastCheck = {key:JSON.stringify([lang,game,pol]), game,lang,time:Date.now(),result};
   return result;
@@ -368,7 +375,7 @@ function phase(stage: string) {
 }
 function retailControls() {
   const valid = scanned && gamePath.value === scanned.gamePath && polPath.value === scanned.polPath;
-  clientButton("register").disabled = !valid || !scanned?.gameFound || !scanned.viewerFound || scanned.registered;
+  clientButton("register").disabled = !valid || !scanned?.gameFound || !scanned.viewerFound || scanned.registered || scanned.localCopy;
   clientButton("patch").disabled = !valid || !scanned?.registered;
   clientButton("profile").disabled = !valid || !scanned?.gameFound;
   clientButton("extract").disabled = !scanned?.downloaded;
@@ -383,14 +390,15 @@ function showInstall(s: RetailState) {
   scanned = s;
   gamePath.value = s.gamePath;
   polPath.value = s.polPath;
-  text("retail-build", s.registered ? "Game and viewer detected" : s.gameFound ? "Game found" : "New installation");
+  const usable = s.registered || s.localCopy;
+  text("retail-build", s.localCopy ? "Using your writable copy" : s.registered ? "Game and viewer detected" : s.gameFound ? "Game found" : "New installation");
   text("retail-registered", "Game · " + (s.previousGame || "Missing") +
     "\nViewer · " + (s.previousPol || "Missing"));
   text("retail-location", "Uses about 7.8 GB before extraction. By choosing Agree & download, you accept the regional Square Enix agreement. The older extractor may need Windows approval.\n" + s.cache);
-  next = s.registered ? "use" : s.extracted ? "setup" : "install";
+  next = usable ? "use" : s.extracted ? "setup" : "install";
   $("retail-get").hidden = next !== "install";
   $("retail-choice").hidden = false;
-  phase(s.registered ? "sync" : s.extracted ? "setup" : "download");
+  phase(usable ? "sync" : s.extracted ? "setup" : "download");
 }
 async function retailAction(operation: string, detect = false) {
   if (busy || retailBusy) return;
@@ -425,7 +433,7 @@ async function retailAction(operation: string, detect = false) {
       showInstall(result);
     }
     const s = scanned!;
-    if (s.registered && ["install","setup","use"].includes(operation)) {
+    if ((s.registered || s.localCopy) && ["install","setup","use"].includes(operation)) {
       phase("sync");
       message("Saving the detected game and checking both versions…");
       await request("retail", {operation:"use", region:lang, gamePath:s.gamePath});
@@ -439,12 +447,13 @@ async function retailAction(operation: string, detect = false) {
       next = "play";
       $("retail-choice").hidden = true;
       phase("ready");
-      message(needsPatch(v) ? "SoulspireXI installed. Retail versions differ. Use PlayOnline for retail patches." :
+      message(scanned?.localCopy ? "SoulspireXI is using a writable copy. Your original installation is still in place." :
+        needsPatch(v) ? "SoulspireXI installed. Retail versions differ. Use PlayOnline for retail patches." :
         "SoulspireXI installed. Sign in with your server account.");
     } else if (operation === "patch") message("Finish any updates in PlayOnline, then choose Check again.");
     else if (operation === "download") message("Archives verified. Open the earlier extractor under troubleshooting.");
     else if (operation === "extract") message(s.extracted ? "Ready to continue setup." : "Open FFXISetup.exe in the folder you selected.");
-    else if (s.registered) {
+    else if (s.registered || s.localCopy) {
       message("Checking retail versions…");
       const v = await checkVersions(lang, s.gamePath, s.polPath, true);
       text("retail-versions", versionText(v));
