@@ -1,6 +1,6 @@
 {
-  "contentHash": "8fcd0838169c",
-  "contentVersion": "2026.11.22-66-souls-approved+6b17bae4.8fcd0838169c",
+  "contentHash": "80345b34b7b9",
+  "contentVersion": "2026.11.22-66-souls-approved+6b17bae4.80345b34b7b9",
   "entitiesVersion": "2026.11.22-phase4-complete",
   "idLockStatus": "locked",
   "minCoreSchemaVersion": 1,
@@ -455,8 +455,8 @@
       "displayName": "Goetist",
       "highlights": [
         "Start with Cinder and follow the Fire chain through Inferno to Supernova. Area spells work independently.",
-        "Use Aether Draw to restore MP. Stage V spells join the chain at level 35.",
-        "Starfall unlocks at 65. At 75, World Ender spends all remaining MP and triggers Astral Rebirth."
+        "Use Aether Draw to restore MP. Stage V spells join the chain at level 30.",
+        "Starfall unlocks at 60. At 75, World Ender spends all remaining MP and triggers Astral Rebirth."
       ],
       "icon": "astromancer",
       "iconPath": null,
@@ -1860,7 +1860,7 @@
       "highlights": [
         "Tier 1 Damage: PHYS_DMG_DEALT, MAG_DMG_DEALT, and RANGED_DMG_DEALT remain at 0 (full DPS scaling).",
         "Passives (Lv10/30/50/70+): +10/16/22/28 STR & DEX, +15/25/35/50 Katana skill, +8/12/16/20% Attack, +5/8/12/16% WS damage, +5/8/11/14 Double Attack, +5/10/15/20 Store TP, and -20/-25/-30/-40 Enmity.",
-        "Shadow Squadron (Utsusemi Ichi @ Lv10 / Ni @ Lv37): Summons 2 or 3 offensive shadow clones (max 5 active, 25-30s lifetime, up to 170 HP at Lv75, zero defensive shadows) that copy your appearance and independently attack your engaged target.",
+        "Shadow Squadron (Utsusemi Ichi @ Lv10 / Ni @ Lv30): Summons 2 or 3 offensive shadow clones (max 5 active, 25-30s lifetime, up to 170 HP at Lv75, zero defensive shadows) that copy your appearance and independently attack your engaged target.",
         "Feint -> Switch -> Cascade Tactical Cycle: 2 distinct living clones landing verified hits within 6s establish Feint Ready (20s). Issue varied squad commands (False Assault, Mirror Step, Crosscut, Shadow Pin, Thunder Relay, Final Mirage, Shadow Legion, Phantom Assault) to advance Feint -> Switch -> Cascade and unleash a capped coordinated strike.",
         "Squad Commands (Zero-Tool Ninjutsu): False Assault (Lv10, 12s CD: feint + 12s Opening for +25% next different command), Mirror Step (Lv10, 16s CD: 10s alternating fast/heavy cadence scaling with squad size), Crosscut (Lv10, 14s CD: rapid single-target clone strikes), Shadow Pin (Lv30, 18s CD: 12s target lock +ACC/+melee & phase extension), Thunder Relay (Lv50, 22s CD: escalating sequential relay for 2+ clones), Final Mirage (Lv70, 45s CD: high-commitment phase-consuming finisher).",
         "Custom JAs (Lv10+): Shadow Legion (90s CD: staggered full-squad burst) and Phantom Assault (30s CD, 8s: -25% attack interval for living clones) integrate directly into the tactical cycle."
@@ -2694,7 +2694,7 @@
       "highlights": [
         "Stand still and face the enemy to throw. Moving restarts the delay.",
         "Equip a second chakram in Sub to alternate hands. Leave Ranged empty.",
-        "Equip a chakram in Main. More skills unlock as Throwing rises, with all 12 available at level 75."
+        "Equip a chakram in Main. Throwing skills unlock at levels 10, 20, 30, 40, 50, 60, 70 and 75, when all 12 are available."
       ],
       "icon": "bladewheel",
       "iconPath": "crystalsocket/assets/bladewheel.png",
@@ -3000,7 +3000,7 @@
         "Effusion Slash (Lv10, 20s CD, Enemy 4y): Non-consuming Great Sword arcane strike (1.5x-2.8x +20%/Rune) aligned to newest Rune; can Magic Burst (+35% DMG) and grants +100/150/200/250 TP.",
         "Overcharge Runes (Lv10, 30s CD, Self): 12s overdrive granting +15/22/30/40 MAB, +10/14/18/24% Attack%, +15/20/25/30 MB Bonus, 2x Runic Brand damage, and refreshes active Rune durations.",
         "Magic Spell: Runic Bolt (Lv10, 2.0s cast, 8s CD, 8-24 MP, 10y): High-potency arcane bolt scaling with Elemental Skill, Weapon DMG, INT, STR, Runes (+5%/Rune), & Conduction (+10% DMG, -0.5s cast, -15% MP/stack).",
-        "Magic Spell: Runic Sever (Lv55, 3.0s cast, 30s CD, 40 MP, 10y): Heavy arcane finisher scaling with Elemental Skill, Weapon DMG, INT, STR, Runes (+8%/Rune), & Conduction (+12% DMG, -0.5s cast, -15% MP/stack); Magic Bursts.",
+        "Magic Spell: Runic Sever (Lv50, 3.0s cast, 30s CD, 40 MP, 10y): Heavy arcane finisher scaling with Elemental Skill, Weapon DMG, INT, STR, Runes (+8%/Rune), & Conduction (+12% DMG, -0.5s cast, -15% MP/stack); Magic Bursts.",
         "Edgeflare & Kit: Positive damage from Bolt, Sever, or Effusion Slash grants +25% Rune Edge for 12s (Lv30+); Swordplay (+10 ACC/MACC), Vallation, Gambit (1.10x target element DMG), Runic Ascendance (2hr)."
       ],
       "icon": "spellblade",

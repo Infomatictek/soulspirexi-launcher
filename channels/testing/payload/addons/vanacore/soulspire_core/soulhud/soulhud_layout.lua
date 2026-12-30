@@ -564,6 +564,7 @@ BESPOKE.astromancer = function(kv)
     local cont       = num(kv, 'continuation')
     local level      = num(kv, 'level')
     if level <= 0 then level = 75 end
+    local maxStage   = level >= 30 and 5 or 4
     local chainRem   = num(kv, 'chain_rem')
     local recovery   = num(kv, 'recovery_cd')
     local saturation = num(kv, 'sat_rem')
@@ -585,7 +586,7 @@ BESPOKE.astromancer = function(kv)
     elseif element then
         local names = nextSpellNames[elemIdx]
         local nextIdx = stage + 1
-        if nextIdx == 5 and level < 35 then nextIdx = 6 end
+        if nextIdx == 5 and maxStage == 4 then nextIdx = 6 end
         local nextName = names and names[nextIdx] or ''
         status = nextName ~= '' and string.format('%s · NEXT %s', element, nextName) or element
         if chainRem > 0 then
@@ -601,7 +602,6 @@ BESPOKE.astromancer = function(kv)
         status = string.format('%s · SAT %ds', status, saturation)
     end
 
-    local maxStage = level >= 35 and 5 or 4
     local label    = cont > 0 and 'Continuation' or 'Elemental Stage'
     local cur      = cont > 0 and cont or math.min(stage, maxStage)
     local maxP     = cont > 0 and 2 or maxStage
