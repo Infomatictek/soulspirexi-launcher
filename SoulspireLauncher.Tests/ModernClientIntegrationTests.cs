@@ -343,7 +343,6 @@ public sealed class ModernClientIntegrationTests
                 AutoLoadCrystalSocketAddon = true,
                 AutoLoadKazenoeyeAddon = true,
                 AutoLoadSoulHudAddon = true,
-                AutoLoadTalentsAddon = true,
                 AutoLoadGearAddon = true
             };
             var boot = ModernClientConfigGenerator.BuildBootScriptContent(bootSettings, ClientEngineMode.ModernCompat);

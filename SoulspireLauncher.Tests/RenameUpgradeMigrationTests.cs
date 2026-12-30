@@ -35,7 +35,8 @@ public sealed class RenameUpgradeMigrationTests
                               .Select(l => l.Trim())
                               .ToList();
 
-            foreach (var addon in new[] { "soulspire_talents", "soulspire_gear", "soulspire_soulhud", "soulspire_soul_actions" })
+            Assert.DoesNotContain("/addon load soulspire_talents", lines);
+            foreach (var addon in new[] { "soulspire_core", "soulspire_gear", "soulspire_soulhud", "soulspire_soul_actions" })
             {
                 Assert.Equal(1, lines.Count(l => l.Equals($"/addon load {addon}", StringComparison.OrdinalIgnoreCase)));
             }
@@ -69,7 +70,6 @@ public sealed class RenameUpgradeMigrationTests
                 Username = "legacyhero",
                 WindowWidth = 2560,
                 WindowHeight = 1440,
-                AutoLoadTalentsAddon = true,
                 AutoLoadGearAddon = true,
                 AutoLoadSoulHudAddon = true
             };
@@ -147,8 +147,8 @@ public sealed class RenameUpgradeMigrationTests
                 // Player's custom line preserved
                 Assert.Equal(1, lines.Count(l => l.Equals("/addon load my_custom_addon", StringComparison.OrdinalIgnoreCase)));
 
-                // Every SoulspireXI addon loaded exactly once; zero legacy overlords_* loads remain
-                foreach (var addon in new[] { "soulspire_talents", "soulspire_gear", "soulspire_soulhud", "soulspire_soul_actions" })
+                Assert.DoesNotContain("/addon load soulspire_talents", lines);
+                foreach (var addon in new[] { "soulspire_core", "soulspire_gear", "soulspire_soulhud", "soulspire_soul_actions" })
                 {
                     Assert.Equal(1, lines.Count(l => l.Equals($"/addon load {addon}", StringComparison.OrdinalIgnoreCase)));
                 }

@@ -1,6 +1,6 @@
 {
-  "contentHash": "26b5f9db326f",
-  "contentVersion": "2026.11.22-66-souls-approved+6b17bae4.26b5f9db326f",
+  "contentHash": "99cdf8ad88e3",
+  "contentVersion": "2026.11.22-66-souls-approved+6b17bae4.99cdf8ad88e3",
   "entitiesVersion": "2026.11.22-phase4-complete",
   "idLockStatus": "locked",
   "minCoreSchemaVersion": 1,
@@ -2694,7 +2694,7 @@
       "highlights": [
         "Stand still and face the enemy to throw. Moving restarts the delay.",
         "Equip a second chakram in Sub to alternate hands. Leave Ranged empty.",
-        "Invest in a tier 1 talent to unlock a Throwing weapon skill. Equip a chakram in Main to use it."
+        "Equip a chakram in Main. More skills unlock as Throwing rises, with all 12 available at level 75."
       ],
       "icon": "bladewheel",
       "iconPath": "crystalsocket/assets/bladewheel.png",

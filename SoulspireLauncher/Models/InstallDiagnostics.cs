@@ -11,7 +11,6 @@ public sealed class InstallDiagnostics
     public bool XiloaderInstalled { get; set; }
     public string XiloaderPath { get; set; } = string.Empty;
     public bool PivotPluginInstalled { get; set; }
-    public bool TalentsAddonSynced { get; set; }
     public bool CrystalSocketAddonSynced { get; set; }
     public bool MetricsAddonSynced { get; set; }
     public bool CheckerAddonInstalled { get; set; }

@@ -1,5 +1,5 @@
 {
-  "contentVersion": "2026.11.22-66-souls-approved+c6ae63bf.192c8fd5d21c",
+  "contentVersion": "2026.11.22-66-souls-approved+6b17bae4.f9c9c75cd657",
   "entitiesVersion": "2026.11.22-phase4-complete",
   "idLockStatus": "locked",
   "minCoreSchemaVersion": 1,
@@ -2180,12 +2180,9 @@
       "canonicalKey": "bladewheel",
       "displayName": "Bladewheel",
       "highlights": [
-        "Auto-attacks with equipped chakram when outside melee range.",
-        "Throwing Stance (JA): overrides melee auto-attacks with chakram throws at all ranges.",
-        "Unlocks 12 custom Dancer Throwing weaponskills (Lv 5-75).",
-        "Steps and offensive Flourishes work up to 20 yalms.",
-        "Drain, Aspir, and Haste Samba trigger on ranged chakram hits.",
-        "Passive +R.Acc, +R.Atk, +Snapshot, +AGI, and +CHR."
+        "Stand still and face the enemy to throw. Moving restarts the delay.",
+        "Equip a second chakram in Sub to alternate hands. Leave Ranged empty.",
+        "Equip a chakram in Main. More skills unlock as Throwing rises, with all 12 available at level 75."
       ],
       "icon": "bladewheel",
       "iconPath": "crystalsocket/assets/bladewheel.png",
@@ -2199,7 +2196,7 @@
       "roleCategory": "dps",
       "roleLabel": "Ranged Chakram Dancer",
       "spellIds": [],
-      "summary": "Ranged chakram spec: auto-attacks with your chakram when out of melee range (or at all ranges with Throwing Stance), unlocks 12 Throwing weaponskills, and lets Steps, Flourishes, and Sambas work at range.",
+      "summary": "Throw a Main chakram automatically at any distance up to 20 yalms. Add a second chakram in Sub to alternate hands. Steps, Flourishes and Sambas work at range.",
       "traitIds": [],
       "weaponMode": "vanilla",
       "weaponModeLabel": "Standard Job Weapons"

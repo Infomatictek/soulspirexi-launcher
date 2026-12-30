@@ -46,8 +46,6 @@ public sealed class FfxiInstallDetector
         diag.PivotPluginInstalled = !string.IsNullOrWhiteSpace(ashitaDir) &&
                                     File.Exists(Path.Combine(ashitaDir, "polplugins", "pivot.dll"));
 
-        diag.TalentsAddonSynced = !string.IsNullOrWhiteSpace(ashitaDir) &&
-                                  File.Exists(Path.Combine(ashitaDir, "addons", "soulspire_talents", "soulspire_talents.lua"));
 
         diag.CrystalSocketAddonSynced = !string.IsNullOrWhiteSpace(ashitaDir) &&
                                         File.Exists(Path.Combine(ashitaDir, "addons", "crystalsocket", "crystalsocket.lua")) &&

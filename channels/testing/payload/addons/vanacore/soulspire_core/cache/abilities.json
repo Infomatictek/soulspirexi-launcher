@@ -1,6 +1,6 @@
 {
-  "contentHash": "26b5f9db326f",
-  "contentVersion": "2026.11.22-66-souls-approved+6b17bae4.26b5f9db326f",
+  "contentHash": "99cdf8ad88e3",
+  "contentVersion": "2026.11.22-66-souls-approved+6b17bae4.99cdf8ad88e3",
   "entitiesVersion": "2026.11.22-phase4-complete",
   "entries": [
     {
@@ -11717,7 +11717,7 @@
     },
     {
       "actionId": 241,
-      "description": "Invest in a tier 1 talent to unlock. Gain one Finishing Move, or two at 3000 TP.",
+      "description": "Lv. 10. Requires a Main chakram. Gain one Finishing Move, or two at 3000 TP.",
       "id": "dnc_dps_weaponskill_241",
       "jobKey": "DNC",
       "kind": "weaponskill",
@@ -11728,124 +11728,124 @@
     },
     {
       "actionId": 242,
-      "description": "Invest in a tier 1 talent to unlock. Deal Light damage and heal nearby allies.",
+      "description": "Lv. 14. Requires a Main chakram. Deal Light damage and heal nearby allies.",
       "id": "dnc_dps_weaponskill_242",
       "jobKey": "DNC",
       "kind": "weaponskill",
       "name": "Whirling Waltz",
       "recast": "",
       "soulId": "dnc_dps",
-      "unlockLevel": 10
+      "unlockLevel": 14
     },
     {
       "actionId": 243,
-      "description": "Invest in a tier 1 talent to unlock. Throw a three-hit attack.",
+      "description": "Lv. 25. Requires a Main chakram. Throw a three-hit attack.",
       "id": "dnc_dps_weaponskill_243",
       "jobKey": "DNC",
       "kind": "weaponskill",
       "name": "Ricochet Tango",
       "recast": "",
       "soulId": "dnc_dps",
-      "unlockLevel": 10
+      "unlockLevel": 25
     },
     {
       "actionId": 244,
-      "description": "Invest in a tier 1 talent to unlock. Deal Dark damage and drain HP.",
+      "description": "Lv. 35. Requires a Main chakram. Deal Dark damage and drain HP.",
       "id": "dnc_dps_weaponskill_244",
       "jobKey": "DNC",
       "kind": "weaponskill",
       "name": "Crimson Samba",
       "recast": "",
       "soulId": "dnc_dps",
-      "unlockLevel": 10
+      "unlockLevel": 35
     },
     {
       "actionId": 245,
-      "description": "Invest in a tier 1 talent to unlock. Lower the target's magic evasion.",
+      "description": "Lv. 44. Requires a Main chakram. Lower the target's magic evasion.",
       "id": "dnc_dps_weaponskill_245",
       "jobKey": "DNC",
       "kind": "weaponskill",
       "name": "Stutter Disc",
       "recast": "",
       "soulId": "dnc_dps",
-      "unlockLevel": 10
+      "unlockLevel": 44
     },
     {
       "actionId": 246,
-      "description": "Invest in a tier 1 talent to unlock. Inflict Bewildered Daze. More TP improves critical chance.",
+      "description": "Lv. 52. Requires a Main chakram. Inflict Bewildered Daze. More TP improves critical chance.",
       "id": "dnc_dps_weaponskill_246",
       "jobKey": "DNC",
       "kind": "weaponskill",
       "name": "Feathered Ring",
       "recast": "",
       "soulId": "dnc_dps",
-      "unlockLevel": 10
+      "unlockLevel": 52
     },
     {
       "actionId": 247,
-      "description": "Invest in a tier 1 talent to unlock. Deal Wind damage and lower evasion.",
+      "description": "Lv. 57. Requires a Main chakram. Deal Wind damage and lower evasion.",
       "id": "dnc_dps_weaponskill_247",
       "jobKey": "DNC",
       "kind": "weaponskill",
       "name": "Bolero Cyclone",
       "recast": "",
       "soulId": "dnc_dps",
-      "unlockLevel": 10
+      "unlockLevel": 57
     },
     {
       "actionId": 248,
-      "description": "Invest in a tier 1 talent to unlock. Spend all Finishing Moves for extra damage.",
+      "description": "Lv. 64. Requires a Main chakram. Spend all Finishing Moves for extra damage.",
       "id": "dnc_dps_weaponskill_248",
       "jobKey": "DNC",
       "kind": "weaponskill",
       "name": "Flamenco Finale",
       "recast": "",
       "soulId": "dnc_dps",
-      "unlockLevel": 10
+      "unlockLevel": 64
     },
     {
       "actionId": 249,
-      "description": "Invest in a tier 1 talent to unlock. Five hits. A critical hit grants Haste Samba.",
+      "description": "Lv. 74. Requires a Main chakram. Five hits. A critical hit grants Haste Samba.",
       "id": "dnc_dps_weaponskill_249",
       "jobKey": "DNC",
       "kind": "weaponskill",
       "name": "Tarantella Storm",
       "recast": "",
       "soulId": "dnc_dps",
-      "unlockLevel": 10
+      "unlockLevel": 74
     },
     {
       "actionId": 250,
-      "description": "Invest in a tier 1 talent to unlock. Lower the target's defense.",
+      "description": "Lv. 75. Requires a Main chakram. Lower the target's defense.",
       "id": "dnc_dps_weaponskill_250",
       "jobKey": "DNC",
       "kind": "weaponskill",
       "name": "Grand Jete",
       "recast": "",
       "soulId": "dnc_dps",
-      "unlockLevel": 10
+      "unlockLevel": 75
     },
     {
       "actionId": 251,
-      "description": "Invest in a tier 1 talent to unlock. Four hits. Lower evasion and gain Haste Samba.",
+      "description": "Lv. 75. Requires a Main chakram. Four hits. Lower evasion and gain Haste Samba.",
       "id": "dnc_dps_weaponskill_251",
       "jobKey": "DNC",
       "kind": "weaponskill",
       "name": "Aurora Fandango",
       "recast": "",
       "soulId": "dnc_dps",
-      "unlockLevel": 10
+      "unlockLevel": 75
     },
     {
       "actionId": 252,
-      "description": "Invest in a tier 1 talent to unlock. Terpsichore's Halo. Light damage and Aftermath. TP extends its duration.",
+      "description": "Lv. 75. Requires a Main chakram. Terpsichore's Halo. Light damage and Aftermath. TP extends its duration.",
       "id": "dnc_dps_weaponskill_252",
       "jobKey": "DNC",
       "kind": "weaponskill",
       "name": "Terpsichore Halo",
       "recast": "",
       "soulId": "dnc_dps",
-      "unlockLevel": 10
+      "unlockLevel": 75
     },
     {
       "actionId": 715,

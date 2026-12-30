@@ -380,9 +380,7 @@ public sealed class ModernClientInstallService
         }
 
         // 2. Copy SoulspireXI Ashita addons (preserving any user settings inside compat\addons\...\settings\).
-        //    Includes soulspire_talents (sibling Lua modules/assets required by soulspire_core's Soulforge/Weapon Mastery
-        //    and Soul Talents tabs without loading soulspire_talents as a separate standalone addon), soulspire_soulhud
-        //    (live floating Soul Crystal Gauge HUD), and kazenoeye (target debuff/status tracker).
+        //    Character uses the panel artwork in soulspire_talents.
         foreach (var addonName in new[]
                  {
                      "soulspire_core",

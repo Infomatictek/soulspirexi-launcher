@@ -193,7 +193,7 @@ public sealed class AshitaConfigGeneratorTests
 
         var settings = new LauncherSettings
         {
-            AutoLoadTalentsAddon = true,
+            UpdateChannel = UpdateChannel.Testing,
             FpsCap = fpsCap
         };
 
@@ -202,16 +202,14 @@ public sealed class AshitaConfigGeneratorTests
         Assert.Contains("/addon load custom_addon", merged);
         Assert.Contains("/addon load fps", merged);
         Assert.Contains(expectedFpsLine, merged);
-        Assert.Single(
-            merged.Split(['\r', '\n'], StringSplitOptions.RemoveEmptyEntries),
-            line => line.Trim().Equals("/addon load soulspire_talents", StringComparison.OrdinalIgnoreCase));
+        Assert.DoesNotContain("/addon load soulspire_talents", merged);
         Assert.Single(
             merged.Split(['\r', '\n'], StringSplitOptions.RemoveEmptyEntries),
             line => line.Trim().StartsWith("/fps ", StringComparison.OrdinalIgnoreCase));
     }
 
     [Fact]
-    public void MergeBootScriptContent_RemovesTalentsAddon_WhenDisabled()
+    public void MergeBootScriptContent_RemovesTalentsAddon_OnTesting()
     {
         var existing = string.Join(Environment.NewLine,
             "/load addons",
@@ -220,7 +218,7 @@ public sealed class AshitaConfigGeneratorTests
 
         var settings = new LauncherSettings
         {
-            AutoLoadTalentsAddon = false,
+            UpdateChannel = UpdateChannel.Testing,
             FpsCap = 60
         };
 
@@ -229,6 +227,15 @@ public sealed class AshitaConfigGeneratorTests
         Assert.DoesNotContain("soulspire_talents", merged);
         Assert.Contains("/addon load crystalsocket", merged);
         Assert.Contains("/fps 1", merged);
+    }
+
+    [Fact]
+    public void MergeBootScriptContent_PreservesExistingStableTalentsLine()
+    {
+        const string line = "/addon load soulspire_talents";
+        var settings = new LauncherSettings { UpdateChannel = UpdateChannel.Stable };
+        Assert.Contains(line, _generator.MergeBootScriptContent(line, settings));
+        Assert.DoesNotContain(line, _generator.MergeBootScriptContent(null, settings));
     }
 
     [Fact]
@@ -241,7 +248,6 @@ public sealed class AshitaConfigGeneratorTests
 
         var settings = new LauncherSettings
         {
-            AutoLoadTalentsAddon = true,
             AutoLoadCrystalSocketAddon = false,
             FpsCap = 60
         };
@@ -251,7 +257,7 @@ public sealed class AshitaConfigGeneratorTests
         Assert.DoesNotContain("crystalsocket", merged);
         Assert.DoesNotContain("crystaljobs", merged);
         Assert.DoesNotContain("soulspire_native", merged);
-        Assert.Contains("/addon load soulspire_talents", merged);
+        Assert.DoesNotContain("/addon load soulspire_talents", merged);
         Assert.Contains("/addon load soulspire_gear", merged);
         Assert.Contains("/fps 1", merged);
     }
@@ -289,7 +295,6 @@ public sealed class AshitaConfigGeneratorTests
 
         var settings = new LauncherSettings
         {
-            AutoLoadTalentsAddon = true,
             AutoLoadGearAddon = false,
             FpsCap = 60
         };
@@ -297,7 +302,7 @@ public sealed class AshitaConfigGeneratorTests
         var merged = _generator.MergeBootScriptContent(existing, settings);
 
         Assert.DoesNotContain("soulspire_gear", merged);
-        Assert.Contains("/addon load soulspire_talents", merged);
+        Assert.DoesNotContain("/addon load soulspire_talents", merged);
         Assert.Contains("/addon load soulspire_soulhud", merged);
         Assert.Contains("/fps 1", merged);
     }
@@ -326,7 +331,6 @@ public sealed class AshitaConfigGeneratorTests
 
         var settings = new LauncherSettings
         {
-            AutoLoadTalentsAddon = true,
             AutoLoadSoulHudAddon = false,
             FpsCap = 60
         };
@@ -334,7 +338,7 @@ public sealed class AshitaConfigGeneratorTests
         var merged = _generator.MergeBootScriptContent(existing, settings);
 
         Assert.DoesNotContain("soulspire_soulhud", merged);
-        Assert.Contains("/addon load soulspire_talents", merged);
+        Assert.DoesNotContain("/addon load soulspire_talents", merged);
         Assert.Contains("/fps 1", merged);
     }
 
@@ -374,7 +378,7 @@ public sealed class AshitaConfigGeneratorTests
             .Count(line => line.Trim().Equals("/addon load soulspire_core", StringComparison.OrdinalIgnoreCase));
         Assert.Equal(1, coreCount);
         Assert.Contains("/addon load crystalsocket", merged);
-        Assert.Contains("/addon load soulspire_talents", merged);
+        Assert.DoesNotContain("/addon load soulspire_talents", merged);
         Assert.Contains("/addon load soulspire_soulhud", merged);
         Assert.Contains("/addon load soulspire_soul_actions", merged);
     }

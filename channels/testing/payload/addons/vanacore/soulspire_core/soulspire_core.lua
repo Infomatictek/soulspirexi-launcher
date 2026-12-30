@@ -2,15 +2,13 @@
 --
 -- Single unified VanaCore-native addon (`addons/vanacore/soulspire_core/`) with ZERO Ashita
 -- dependencies (`AshitaCore`, `ashita.*`, `d3d8`, `soulspire_native.dll`, `crystaljobs.dll`).
--- Preserves 100% of the polished Soulspire Core UI shell, Soul Sanctum, Soulforge Constellation
--- talent trees (with live-verified WS allocation/refund), Soul Talents, 66-Soul Universal HUD,
--- Soul Actions, CrystalSocket, Flintlock state, Mob Status, and authoritative VanaCore-managed
+-- Includes Soul Sanctum, Soul HUD, Soul Actions, CrystalSocket, Flintlock state, Mob Status, and authoritative VanaCore-managed
 -- input & cursor ownership (`vana.soulspire.acquire_ui_input` / `release_ui_input`).
 
 addon.name    = 'soulspire_core'
 addon.author  = 'SoulspireXI'
 addon.version = '4.0.0-vanacore'
-addon.desc    = 'Unified VanaCore-native Soulspire Core (Shell, Soul Sanctum, Soulforge, 66-Soul HUD, Actions, Diagnostics)'
+addon.desc    = 'Unified VanaCore-native Soulspire Core (Shell, Soul Sanctum, 66-Soul HUD, Actions, Diagnostics)'
 
 local addon_dir = (type(addon) == 'table' and type(addon.path) == 'string' and addon.path ~= '')
     and addon.path:gsub('[/\\]+$', '')
@@ -23,7 +21,6 @@ local install_dir = (type(vana) == 'table' and vana.paths and type(vana.paths.in
 package.path = table.concat({
     addon_dir .. '/?.lua',
     addon_dir .. '/?/init.lua',
-    addon_dir .. '/soulforge/?.lua',
     addon_dir .. '/soulhud/?.lua',
     addon_dir .. '/crystalsocket/?.lua',
     package.path,
@@ -81,17 +78,11 @@ local BowReady       = load_mod('spellfletcher',  'core.spellfletcher')
 local SoulHudBridge  = load_mod('soulhud_bridge', 'core.soulhud_bridge')
 
 local CharacterMod   = load_mod('character',      'modules.character')
-local WeaponMod      = load_mod('weapon_mastery', 'modules.weapon_mastery')
-local SoulTalentsMod = load_mod('soul_talents',   'modules.soul_talents')
 local AbilitiesMod   = load_mod('abilities',      'modules.abilities')
 local StatusDiagMod  = load_mod('status_diag',    'modules.status_and_diag')
 
 local CsProto        = load_mod('cs_protocol',    'crystalsocket.protocol')
 local CsStateMod     = load_mod('cs_state',       'crystalsocket.state')
-local SfArt          = load_mod('sf_art',         'soulforge.art')
-local SfStateMod     = load_mod('sf_state',       'soulforge.soulforge_state')
-local WsReg          = load_mod('ws_registry',    'soulforge.ws_registry_generated')
-local SfUi           = load_mod('sf_ui',          'soulforge.soulforge_ui')
 
 -- Runtime instances
 local settings_store = nil
@@ -107,12 +98,8 @@ local flintlock      = nil
 local mob_status     = nil
 local soulhud        = nil
 local character_mod  = nil
-local weapon_mod     = nil
-local soul_talents   = nil
 local abilities_mod  = nil
 local status_diag    = nil
-local sf_state       = nil
-local sf_actions     = nil
 
 local ui_input_held         = false
 local last_lease_refresh    = 0
@@ -225,30 +212,13 @@ local function save_core_settings()
     end
 end
 
-local function sync_soulforge_identity()
-    if not (sf_actions and type(sf_actions.setActiveIdentity) == 'function' and identity and type(identity.active) == 'function') then
-        return
-    end
-    local id = identity:active()
-    if actions then actions:sync_row_limit(id) end
-    if type(id) ~= 'table' then return end
-    local job_key = (id.job and id.job > 0 and data_service and type(data_service.souls_by_jb) == 'table')
-        and (function()
-            local jb = data_service.souls_by_jb[id.job]
-            local s = jb and jb[id.branch or 1] or nil
-            return s and s.jobKey or nil
-        end)() or nil
-    if (not job_key) and type(id.soul_key) == 'string' and id.soul_key ~= '' and data_service and data_service.get_soul_by_key then
-        local s = data_service:get_soul_by_key(id.soul_key)
-        job_key = s and s.jobKey or nil
-    end
-    local spec_key = (type(id.soul_key) == 'string' and id.soul_key ~= '') and id.soul_key or 'base'
-    sf_actions.setActiveIdentity(job_key, spec_key, id.full_name)
+local function sync_action_width()
+    if actions and identity then actions:sync_row_limit(identity:active()) end
 end
 
 local function open_hub(module_id, from_native_menu)
     if not focus then return end
-    sync_soulforge_identity()
+    sync_action_width()
     if type(module_id) == 'string' and module_id ~= '' and registry then
         local idx = registry:find_index(module_id)
         local m = idx and registry:get(idx) or nil
@@ -267,9 +237,6 @@ local function open_hub(module_id, from_native_menu)
         -- A pad callback can record ownership after closing, then miss the release while closed.
         input:reset()
         input:arm_open_guard(0.22)
-    end
-    if sf_actions and sf_state and (not sf_state.synced or #(sf_state.catalog or {}) == 0) then
-        sf_actions.sync()
     end
 end
 
@@ -417,11 +384,6 @@ local function init_all()
         return (input and type(input.get_diagnostics) == 'function') and input:get_diagnostics() or nil
     end
 
-    if SfArt and SfArt.setRoot then
-        SfArt.setRoot(addon_dir, install_dir)
-        package.loaded['art'] = SfArt
-    end
-
     data_service = DataServiceMod and DataServiceMod.new({
         addon_path = addon_dir,
         auto_load  = true,
@@ -477,45 +439,19 @@ local function init_all()
         end
     end
 
-    -- 2. Weapon Mastery (Soulforge Constellation) & 3. Soul Talents
-    if SfStateMod and SfUi and WeaponMod and registry then
-        sf_state, sf_actions = SfStateMod.new({
-            soulRegistry = RegistryMod and RegistryMod.souls or nil,
-            wsRegistry   = WsReg,
-            dataService  = data_service,
-            savePrefs    = save_core_settings,
-            clock        = (type(vana) == 'table' and vana.time and vana.time.clock) or os.clock,
-        })
-        weapon_mod = WeaponMod.new(sf_state, sf_actions, SfUi)
-        registry:attach_controller('weapon_mastery', weapon_mod, true)
-
-        if SoulTalentsMod then
-            soul_talents = SoulTalentsMod.new(sf_state, sf_actions, SfUi, {
-                soul_registry = RegistryMod and RegistryMod.souls or nil,
-                data_service  = data_service,
-                assets        = assets,
-                on_jump_to_ws = function(ws_id, node_key)
-                    if focus then focus:select_module('weapon_mastery') end
-                    if weapon_mod then weapon_mod:focus_ws_and_node(ws_id, node_key) end
-                end,
-            })
-            registry:attach_controller('soul_talents', soul_talents, true)
-        end
-    end
-
-    -- 4. Soul Actions
+    -- 2. Soul Actions
     if AbilitiesMod and registry then
         abilities_mod = AbilitiesMod.new(actions, identity)
         registry:attach_controller('abilities', abilities_mod, true)
     end
 
-    -- 5. Diagnostics, Mob Status & Flintlock
+    -- 3. Diagnostics, Mob Status & Flintlock
     if StatusDiagMod and registry then
         status_diag = StatusDiagMod.new(flintlock, mob_status, startup_report, identity, actions, runtime_diag)
         registry:attach_controller('journal', status_diag, true)
     end
 
-    -- 6. Full-Screen Dark-Fantasy RPG Shell
+    -- 4. Full-Screen Dark-Fantasy RPG Shell
     local imgui = type(vana) == 'table' and vana.imgui or nil
     if UiMod and imgui and registry and focus then
         ui = UiMod.new(imgui, registry, focus, assets, {
@@ -594,7 +530,7 @@ local function init_all()
 
     if type(vana.log) == 'function' then
         vana.log(string.format(
-            'Initialized VanaCore-Native Core v%s (startup_ok=%s, souls=%d, actions=%d, visibility=%d, reg_src=%s). Commands: /soulspire, /soulforge, /crystals, /soulhud.',
+            'Initialized VanaCore-Native Core v%s (startup_ok=%s, souls=%d, actions=%d, visibility=%d, reg_src=%s). Commands: /soulspire, /crystals, /soulhud.',
             addon.version, tostring(startup_report.ok), soul_cnt, a_cnt, v_cnt,
             tostring(identity and identity.registry_source or 'none')))
     end
@@ -644,10 +580,6 @@ if type(vana) == 'table' and vana.events then
             end
         end
 
-        -- Tick Soulforge & CrystalSocket pending-op timeout / sync recovery
-        if sf_actions and type(sf_actions.tick) == 'function' then
-            sf_actions.tick(now)
-        end
         if not between_zones and character_mod and type(character_mod.tick) == 'function' then
             character_mod:tick(now)
         end
@@ -715,17 +647,10 @@ if type(vana) == 'table' and vana.events then
             end
             return true
         end
-        if sf_actions then
-            if type(sf_actions.handlePacketIn) == 'function' then
-                sf_actions.handlePacketIn(id, data, size)
-            elseif type(sf_actions.handlePacket) == 'function' then
-                sf_actions.handlePacket(id, data, size)
-            end
-        end
         if id == 0x1FF and character_mod and type(character_mod.handle_packet_in) == 'function' then
             if character_mod:handle_packet_in(id, data, now, size) then
                 runtime_diag.crys_rx = runtime_diag.crys_rx + 1
-                sync_soulforge_identity()
+                sync_action_width()
             end
         end
         -- Decode binary 0x1FC OXHD authoritatively in Lua so Soul identity is always accurate
@@ -737,16 +662,8 @@ if type(vana) == 'table' and vana.events then
                 local unlocked = (data:byte(10) or 0) == 1
                 local job_id   = data:byte(11) or 0
                 local key_len  = data:byte(12) or 0
-                local kv_len   = (data:byte(13) or 0) + (data:byte(14) or 0) * 256
                 if key_len > 0 and 16 + key_len <= len then
                     local soul_key = data:sub(17, 16 + key_len)
-                    if soul_talents and type(soul_talents.observe_hud_line) == 'function' then
-                        local kv_raw = (kv_len > 0 and 16 + key_len + kv_len <= len)
-                            and data:sub(17 + key_len, 16 + key_len + kv_len) or ''
-                        local pipe_kv = kv_raw:gsub(';', '|')
-                        local line = (pipe_kv ~= '') and (soul_key .. '|' .. pipe_kv) or soul_key
-                        pcall(soul_talents.observe_hud_line, soul_talents, line, now)
-                    end
                     if identity and type(identity.resolve_key) == 'function' then
                         local rec = identity:resolve_key(soul_key)
                         if rec and rec.job_id == job_id and unlocked then
@@ -756,7 +673,7 @@ if type(vana) == 'table' and vana.events then
                             if type(vana) == 'table' and vana.soulspire and type(vana.soulspire.set_identity) == 'function' then
                                 pcall(vana.soulspire.set_identity, rec.job_id, rec.branch_id, 0, 0)
                             end
-                            sync_soulforge_identity()
+                            sync_action_width()
                         end
                     end
                 end
@@ -765,7 +682,7 @@ if type(vana) == 'table' and vana.events then
         if soulhud and type(soulhud.handle_packet_in) == 'function' then
             soulhud:handle_packet_in(id, data, now, size)
         end
-        -- Job / Level change (0x061 Char Stats): refresh Soul collection & invalidate stale Soulforge state
+        -- Job / Level change (0x061 Char Stats): refresh Soul collection
         if id == 0x061 and type(data) == 'string' and #data >= 14 then
             local new_job = data:byte(13) or 0
             if new_job >= 1 and new_job <= 22 and new_job ~= last_known_job then
@@ -777,9 +694,6 @@ if type(vana) == 'table' and vana.events then
                     actions:sync_row_limit(active and active.job == new_job and active or nil)
                 end
                 if prev_job > 0 and not between_zones then
-                    if sf_actions and type(sf_actions.invalidate) == 'function' then
-                        sf_actions.invalidate('job_change')
-                    end
                     if character_mod and type(character_mod.sync) == 'function' then
                         character_mod:sync(false)
                     end
@@ -812,13 +726,6 @@ if type(vana) == 'table' and vana.events then
             end
             caps_sent_this_zone = false
             close_hub(id == 0x00A and 'zone_in' or 'zone_out')
-            if sf_actions then
-                if type(sf_actions.invalidate) == 'function' then
-                    sf_actions.invalidate(id == 0x00A and 'zone_in' or 'zone_out')
-                elseif type(sf_actions.onZone) == 'function' then
-                    sf_actions.onZone()
-                end
-            end
             if id == 0x00A and character_mod and type(character_mod.sync) == 'function' then
                 character_mod:sync(false)
             end
@@ -941,16 +848,8 @@ if type(vana) == 'table' and vana.events then
             toggle_hub(nil)
             return true
         end
-        if low == '/talents' or low == '/soulforge' or low == '/soulspire talents' or low == '/soulspire soulforge' then
-            toggle_hub('weapon_mastery')
-            return true
-        end
         if low == '/crystals' or low == '/soulspire character' or low == '/soulspire souls' then
             toggle_hub('character')
-            return true
-        end
-        if low == '/soulspire soultalents' then
-            toggle_hub('soul_talents')
             return true
         end
         if low == '/soulspire devmode on' or low == '/ss devmode on' then
@@ -1083,12 +982,9 @@ return {
             focus         = focus,
             input         = input,
             character_mod = character_mod,
-            weapon_mod    = weapon_mod,
-            soul_talents  = soul_talents,
             abilities_mod = abilities_mod,
             status_diag   = status_diag,
             assets        = assets,
-            sf_state      = sf_state,
             runtime_diag  = runtime_diag,
         }
     end,

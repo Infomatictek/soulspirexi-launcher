@@ -851,15 +851,15 @@ dreadnought	spell	266	Sunder Might	Weaken physical attacks for 20s and gain 1 Bl
 dreadnought	spell	270	Witchbane	Lower Magic Attack for 20s and gain 1 Blood Tithe. Raise Ashen Veil against the next spell.
 dreadnought	spell	275	War Tax	Steal up to 300 enemy TP to delay a special attack. Gain 1 Blood Tithe if any TP is taken.
 dreadnought	spell	277	Dread Spikes	Trade HP for a physical barrier. Spend all Blood Tithe to strengthen it. Absorbing damage builds hate.
-bladewheel	weaponskill	241	Pirouette Toss	Invest in a tier 1 talent to unlock. Gain one Finishing Move, or two at 3000 TP.
-bladewheel	weaponskill	242	Whirling Waltz	Invest in a tier 1 talent to unlock. Deal Light damage and heal nearby allies.
-bladewheel	weaponskill	243	Ricochet Tango	Invest in a tier 1 talent to unlock. Throw a three-hit attack.
-bladewheel	weaponskill	244	Crimson Samba	Invest in a tier 1 talent to unlock. Deal Dark damage and drain HP.
-bladewheel	weaponskill	245	Stutter Disc	Invest in a tier 1 talent to unlock. Lower the target's magic evasion.
-bladewheel	weaponskill	246	Feathered Ring	Invest in a tier 1 talent to unlock. Inflict Bewildered Daze. More TP improves critical chance.
-bladewheel	weaponskill	247	Bolero Cyclone	Invest in a tier 1 talent to unlock. Deal Wind damage and lower evasion.
-bladewheel	weaponskill	248	Flamenco Finale	Invest in a tier 1 talent to unlock. Spend all Finishing Moves for extra damage.
-bladewheel	weaponskill	249	Tarantella Storm	Invest in a tier 1 talent to unlock. Five hits. A critical hit grants Haste Samba.
-bladewheel	weaponskill	250	Grand Jete	Invest in a tier 1 talent to unlock. Lower the target's defense.
-bladewheel	weaponskill	251	Aurora Fandango	Invest in a tier 1 talent to unlock. Four hits. Lower evasion and gain Haste Samba.
-bladewheel	weaponskill	252	Terpsichore Halo	Invest in a tier 1 talent to unlock. Terpsichore's Halo. Light damage and Aftermath. TP extends its duration.
+bladewheel	weaponskill	241	Pirouette Toss	Lv. 10. Requires a Main chakram. Gain one Finishing Move, or two at 3000 TP.
+bladewheel	weaponskill	242	Whirling Waltz	Lv. 14. Requires a Main chakram. Deal Light damage and heal nearby allies.
+bladewheel	weaponskill	243	Ricochet Tango	Lv. 25. Requires a Main chakram. Throw a three-hit attack.
+bladewheel	weaponskill	244	Crimson Samba	Lv. 35. Requires a Main chakram. Deal Dark damage and drain HP.
+bladewheel	weaponskill	245	Stutter Disc	Lv. 44. Requires a Main chakram. Lower the target's magic evasion.
+bladewheel	weaponskill	246	Feathered Ring	Lv. 52. Requires a Main chakram. Inflict Bewildered Daze. More TP improves critical chance.
+bladewheel	weaponskill	247	Bolero Cyclone	Lv. 57. Requires a Main chakram. Deal Wind damage and lower evasion.
+bladewheel	weaponskill	248	Flamenco Finale	Lv. 64. Requires a Main chakram. Spend all Finishing Moves for extra damage.
+bladewheel	weaponskill	249	Tarantella Storm	Lv. 74. Requires a Main chakram. Five hits. A critical hit grants Haste Samba.
+bladewheel	weaponskill	250	Grand Jete	Lv. 75. Requires a Main chakram. Lower the target's defense.
+bladewheel	weaponskill	251	Aurora Fandango	Lv. 75. Requires a Main chakram. Four hits. Lower evasion and gain Haste Samba.
+bladewheel	weaponskill	252	Terpsichore Halo	Lv. 75. Requires a Main chakram. Terpsichore's Halo. Light damage and Aftermath. TP extends its duration.

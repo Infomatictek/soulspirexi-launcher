@@ -290,6 +290,7 @@ def build_testing_manifest(
     testing_manifest["channel"] = "testing"
     testing_manifest["candidateId"] = candidate
     testing_manifest["manifestVersion"] = manifest_version
+    testing_manifest["tagline"] = "Soul Crystals • Soul Actions • Faerie Companions"
     testing_manifest["version"] = manifest_version
     testing_manifest["notes"] = testing_notes
     testing_manifest["minLauncherVersion"] = "2.1.0"

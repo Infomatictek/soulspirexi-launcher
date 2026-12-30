@@ -335,10 +335,7 @@ public sealed class ModernClientConfigGenerator
         {
             sb.AppendLine("/addon load soulspire_soulhud ashita");
         }
-        if (settings.AutoLoadSoulHudAddon || settings.AutoLoadTalentsAddon)
-        {
-            sb.AppendLine("/addon load soulspire_core ashita");
-        }
+        sb.AppendLine("/addon load soulspire_core ashita");
         if (settings.AutoLoadFlintlockAddon)
         {
             sb.AppendLine("/addon load soulspire_flintlock ashita");

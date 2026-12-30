@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.111",
+  "manifestVersion": "2.2.3-testing.112",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
-    "version": "main-d3386df7051f",
+    "version": "main-7f1dec5deeaf",
     "branch": "main",
-    "commit": "d3386df7051fa605c5c4894a774eb66ed839b556",
+    "commit": "7f1dec5deeaf75dc9d6f2e8650795682c3701ecb",
     "dockerImage": "soulspirexi/server:main",
     "crystalJobsHooks": 27,
-    "notes": "Alpha Warden, Fangbound and Ironlink gain level-based weapon skills. Fangbound tanks with an axe and offhand dagger. Use Hunter's Mark to track one foe and Hunter's Whistle to direct your companion. Close the game and run Sync / Repair on Testing."
+    "notes": "Weapon Mastery and Soul Talents have been retired. Find your Soul’s custom techniques and standard weapon skills in the Weapon Skills menu. Saved ranks are preserved. Close the game and run Sync / Repair on Testing."
   },
   "serverName": "SoulspireXI",
-  "tagline": "Faerie Companions (Eos & Titania) • Job Specs • 4-Tier Weaponskill Talent Trees",
+  "tagline": "Soul Crystals • Soul Actions • Faerie Companions",
   "defaultHost": "play.soulspirexi.com",
   "useHairpin": false,
   "ports": {
@@ -6031,15 +6031,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_core/cache/manifest.json",
       "targetPath": "soulspire_core/cache/manifest.json",
-      "sha256": "f3fac7ba192dd40aaf14e754f7d651f0728e08910cd541138f0e402a734e7472",
+      "sha256": "5d58fe4a767eb646879748cb4ce223a475b827f060b89db7227ba2ffd0a0a1d7",
       "size": 1976
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_core/cache/souls.json",
       "targetPath": "soulspire_core/cache/souls.json",
-      "sha256": "53ba63da42c263d2f31bc656355ec90e7f01a2041ca1b018df0c5630eba50577",
-      "size": 129376
+      "sha256": "764c876bd956f2cc6a3c4afbcddff3fb03984e62d80969a9b883946d1289263f",
+      "size": 129163
     },
     {
       "category": "addon",
@@ -6148,10 +6148,10 @@
     },
     {
       "category": "addon",
-      "sourcePath": "addons/ashita4/soulspire_core/core/registry.lua",
+      "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_core/core/registry.lua",
       "targetPath": "soulspire_core/core/registry.lua",
-      "sha256": "eb8d3cfa2d2355f166bf07023fff9d28bff0276e4dd664d7267218e1020f51c2",
-      "size": 9905
+      "sha256": "a63f7e1fa8cb5660f2e73c3a6067172c2820b39c7853f41f1d9322d40ed6b22c",
+      "size": 8510
     },
     {
       "category": "addon",
@@ -6176,10 +6176,10 @@
     },
     {
       "category": "addon",
-      "sourcePath": "addons/ashita4/soulspire_core/core/ui.lua",
+      "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_core/core/ui.lua",
       "targetPath": "soulspire_core/core/ui.lua",
-      "sha256": "922777bc5b403abf62c7efaf41c538675f3bf627244bbfd3dae72b369f5c62b8",
-      "size": 29784
+      "sha256": "051e117aa39e73412a0082db3f8cb58172ca6ace494f61188560294aee688995",
+      "size": 29526
     },
     {
       "category": "addon",
@@ -6225,10 +6225,10 @@
     },
     {
       "category": "addon",
-      "sourcePath": "addons/ashita4/soulspire_core/soulspire_core.lua",
+      "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_core/soulspire_core.lua",
       "targetPath": "soulspire_core/soulspire_core.lua",
-      "sha256": "02f5b7987b1cf41954657ac5d9df5fda5d030f8257a8c3bf79a65709d6f4dca3",
-      "size": 65159
+      "sha256": "da9064646f197d0ff082f2ec0e82f7ad4b2dea4839d9e2207720136f4364ce12",
+      "size": 59092
     },
     {
       "category": "addon",
@@ -8248,10 +8248,10 @@
     },
     {
       "category": "addon",
-      "sourcePath": "addons/ashita4/soulspire_talents/soulspire_talents.lua",
+      "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_talents/soulspire_talents.lua",
       "targetPath": "soulspire_talents/soulspire_talents.lua",
-      "sha256": "d4a885e175ab6925fc13e1e58c8075c90119e7ea9887bf5aea3b43c97c5039dd",
-      "size": 12097
+      "sha256": "80a3c9e2c656a8970fe86cb7f72a750b1b962a801a85822334e41ce47cbb6a4d",
+      "size": 275
     },
     {
       "category": "addon",
@@ -9636,8 +9636,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/abilities.json",
       "targetPath": "vanacore/soulspire_core/cache/abilities.json",
-      "sha256": "6d62f719840427d21269236c27fc0904bdd07dc9800e22f2f0a3a5750091e2af",
-      "size": 397566
+      "sha256": "d21defe6bd5bc8e93ca39b215a6dc925f55c3f7ce5fbf72ae28b5b6352ac8f73",
+      "size": 397518
     },
     {
       "category": "addon",
@@ -9650,15 +9650,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/manifest.json",
       "targetPath": "vanacore/soulspire_core/cache/manifest.json",
-      "sha256": "68a8f6db093c6d259627802fa303509ed391de87da3f1b5839fbc02e18413746",
+      "sha256": "d04e7093f33a4084dd7fd6ad6f723d8835c1d5c3604fd17d79da2485827e047c",
       "size": 1978
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/souls.json",
       "targetPath": "vanacore/soulspire_core/cache/souls.json",
-      "sha256": "59fda4e3d65eccfbbb7a063f6dff87778035e9ebff738ad5da4eacdb4691c07c",
-      "size": 134796
+      "sha256": "c03f37b625a652d475f7ba0a1b21e0d80cbf913842f513fe766d427114fe2fdb",
+      "size": 134798
     },
     {
       "category": "addon",
@@ -9774,10 +9774,10 @@
     },
     {
       "category": "addon",
-      "sourcePath": "addons/vanacore/soulspire_core/core/registry.lua",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/registry.lua",
       "targetPath": "vanacore/soulspire_core/core/registry.lua",
-      "sha256": "4409821b570ddd8d6fe28e46896b29348bbad207659b1a08f0fe287191536832",
-      "size": 10280
+      "sha256": "c3f669d7aa094701343d331896e4b87997a0c320c3a4a5374614e2324e658bb0",
+      "size": 8885
     },
     {
       "category": "addon",
@@ -9816,10 +9816,10 @@
     },
     {
       "category": "addon",
-      "sourcePath": "addons/vanacore/soulspire_core/core/ui.lua",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/ui.lua",
       "targetPath": "vanacore/soulspire_core/core/ui.lua",
-      "sha256": "176a79df90a777516864bceee7415c63a0c7d7b6ffcf2fa9d9eb831d4b00e0c8",
-      "size": 38805
+      "sha256": "d88fbf381e27874eb0266d000394a42b96d8370d7373f33d502c6365b3e3ed8a",
+      "size": 38537
     },
     {
       "category": "addon",
@@ -9895,8 +9895,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_actions.tsv",
       "targetPath": "vanacore/soulspire_core/data/soul_actions.tsv",
-      "sha256": "f27c1af77d9502137653b5a5334e4ca28ccea85f358fb7b7dafada15fbe257ed",
-      "size": 90415
+      "sha256": "5eb6efe449ddb73d8e171e04fd9bad5003402fe5d548ec8f3019d4be660c4e5a",
+      "size": 90367
     },
     {
       "category": "addon",
@@ -10091,8 +10091,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulspire_core.lua",
       "targetPath": "vanacore/soulspire_core/soulspire_core.lua",
-      "sha256": "a3db0bbfb94549e82be61a21f8da1891a521dfd525a221649191a8926dde68b2",
-      "size": 49201
+      "sha256": "fa74a1e628a35279ffdaa975c9b5cfb1801e423acd5a43ab3609c0108259a61c",
+      "size": 43906
     },
     {
       "category": "addon",
@@ -11134,8 +11134,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_guides.lua",
       "targetPath": "vanacore/soulspire_core/data/soul_guides.lua",
-      "sha256": "bead32d51b2893721e3847817f2b2ae1baf3c9611f3cba8920772845e5261535",
-      "size": 410636
+      "sha256": "0672d507b384d3c7177a89ce88c39ebb5817891daf9b0e901be439ed011ba6b5",
+      "size": 410096
     },
     {
       "category": "addon",
@@ -13531,16 +13531,16 @@
   "clientDataCache": {
     "schemaVersion": 1,
     "protocolVersion": 2,
-    "contentVersion": "2026.11.22-66-souls-approved+c6ae63bf.192c8fd5d21c",
-    "contentHash": "192c8fd5d21c",
+    "contentVersion": "2026.11.22-66-souls-approved+6b17bae4.f9c9c75cd657",
+    "contentHash": "f9c9c75cd657",
     "registryHash": "6b17bae45c34b02d",
     "manifestTargetPath": "soulspire_core/cache/manifest.json",
-    "manifestSha256": "f3fac7ba192dd40aaf14e754f7d651f0728e08910cd541138f0e402a734e7472",
+    "manifestSha256": "5d58fe4a767eb646879748cb4ce223a475b827f060b89db7227ba2ffd0a0a1d7",
     "packageCount": 6
   },
   "candidateId": "default-27hook",
-  "version": "2.2.3-testing.111",
-  "notes": "Alpha Warden, Fangbound and Ironlink gain level-based weapon skills. Fangbound tanks with an axe and offhand dagger. Use Hunter's Mark to track one foe and Hunter's Whistle to direct your companion. Close the game and run Sync / Repair on Testing.",
+  "version": "2.2.3-testing.112",
+  "notes": "Weapon Mastery and Soul Talents have been retired. Find your Soul’s custom techniques and standard weapon skills in the Weapon Skills menu. Saved ranks are preserved. Close the game and run Sync / Repair on Testing.",
   "modernClient": {
     "engine": "vanacore",
     "version": "0.9.57-soulspire",
@@ -13559,7 +13559,7 @@
       "packageSize": 96577816,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Alpha Warden, Fangbound and Ironlink gain level-based weapon skills. Fangbound tanks with an axe and offhand dagger. Use Hunter's Mark to track one foe and Hunter's Whistle to direct your companion. Close the game and run Sync / Repair on Testing."
+      "notes": "Weapon Mastery and Soul Talents have been retired. Find your Soul’s custom techniques and standard weapon skills in the Weapon Skills menu. Saved ranks are preserved. Close the game and run Sync / Repair on Testing."
     },
     "compat": {
       "profile": "compat",
@@ -13572,7 +13572,7 @@
       "packageSize": 96577816,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Alpha Warden, Fangbound and Ironlink gain level-based weapon skills. Fangbound tanks with an axe and offhand dagger. Use Hunter's Mark to track one foe and Hunter's Whistle to direct your companion. Close the game and run Sync / Repair on Testing."
+      "notes": "Weapon Mastery and Soul Talents have been retired. Find your Soul’s custom techniques and standard weapon skills in the Weapon Skills menu. Saved ranks are preserved. Close the game and run Sync / Repair on Testing."
     },
     "native": {
       "profile": "native",
@@ -13585,10 +13585,10 @@
       "packageSize": 96577816,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Alpha Warden, Fangbound and Ironlink gain level-based weapon skills. Fangbound tanks with an axe and offhand dagger. Use Hunter's Mark to track one foe and Hunter's Whistle to direct your companion. Close the game and run Sync / Repair on Testing.",
+      "notes": "Weapon Mastery and Soul Talents have been retired. Find your Soul’s custom techniques and standard weapon skills in the Weapon Skills menu. Saved ranks are preserved. Close the game and run Sync / Repair on Testing.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.111"
+    "manifestVersion": "2.2.3-testing.112"
   },
   "retailCompatibility": [
     {

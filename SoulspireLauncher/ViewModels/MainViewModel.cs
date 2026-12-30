@@ -858,12 +858,6 @@ public sealed class MainViewModel : INotifyPropertyChanged, IDisposable
         set { if (_settings.EnableFlintlockDualPistolsOverlay != value) { _settings.EnableFlintlockDualPistolsOverlay = value; OnPropertyChanged(); } }
     }
 
-    public bool AutoLoadTalentsAddon
-    {
-        get => _settings.AutoLoadTalentsAddon;
-        set { if (_settings.AutoLoadTalentsAddon != value) { _settings.AutoLoadTalentsAddon = value; OnPropertyChanged(); } }
-    }
-
     public bool AutoLoadCrystalSocketAddon
     {
         get => _settings.AutoLoadCrystalSocketAddon;
