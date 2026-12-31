@@ -33,7 +33,17 @@ end
 core.open_hub('utilities')
 focus:handle_action('down')
 focus:handle_action('confirm')
-assert(not focus:is_hub_open() and menu.hud.config_open and #sent == before+4)
+assert(focus:is_hub_open() and menu.sub==5 and #sent == before+4)
+local mode=menu.hud.cfg.mode
+focus:handle_action('confirm')
+assert(menu.hud.cfg.mode~=mode and not menu.hud.config_open)
+focus:handle_action('cancel')
+assert(focus:is_hub_open() and not menu.sub)
+focus:handle_action('down')
+focus:handle_action('confirm')
+assert(menu.sub==6 and menu:rows()[1][1]=='Stop preview')
+focus:handle_action('cancel')
+focus:handle_action('cancel')
 core.open_hub('utilities')
 focus:handle_action('down')
 fail = true
@@ -42,6 +52,14 @@ assert(focus:is_hub_open() and menu.error and #sent == before+4)
 fail = false
 local F = { u32 = {}, drawPanelFrame = function() end,
     drawBeveledCtaButton = function(_, _, id) return id == '##utility_3' end }
+local click=F.drawBeveledCtaButton
+local lines={}
+F.drawBeveledCtaButton=function(_,_,id) return false,id=='##utility_2' end
+F.fitText=function(_,text) return text end
+F.drawShadowText=function(_,_,_,_,text) lines[#lines+1]=text end
+menu:draw({}, {}, F, {uiScale=1}, 0, 0, 780, 340)
+assert(lines[1]=='Tools for your current Soul')
+F.drawBeveledCtaButton=click
 menu:draw({}, {}, F, {uiScale=1}, 0, 0, 780, 340)
 assert(not focus:is_hub_open() and sent[#sent] == '!soulhud menu 3')
 core.open_hub('utilities')

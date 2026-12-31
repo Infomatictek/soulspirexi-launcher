@@ -4,12 +4,12 @@
   "manifestVersion": "2.2.3-testing.121",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
-    "version": "main-f24a926e44b9",
-    "branch": "main",
-    "commit": "f24a926e44b902602462d405a5fddf0617e497b0",
+    "version": "player-menu-access-327cc4d5f4f6",
+    "branch": "feat/player-menu-access",
+    "commit": "327cc4d5f4f64f84a5d8592cdf37ae41e2f6897a",
     "dockerImage": "soulspirexi/server:main",
     "crystalJobsHooks": 27,
-    "notes": "Utilities requires the paired server menu update. Close VanaCore and run Sync / Repair on Testing."
+    "notes": "Open Commands > Soulspire > Utilities for Soul options, character tools, HUD settings and motion previews. Requires the paired server update. Close VanaCore and run Sync / Repair on Testing."
   },
   "serverName": "SoulspireXI",
   "tagline": "Soul Crystals • Soul Actions • Faerie Companions",
@@ -10105,8 +10105,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulspire_core.lua",
       "targetPath": "vanacore/soulspire_core/soulspire_core.lua",
-      "sha256": "3234fc6a2aa146b591067960004c1eab4fce0ae6fb53d7273e9c3aa390c41195",
-      "size": 45469
+      "sha256": "b043de8acbc3bb09cb4ef3d101248f744634b3e70a828c26856bc420bf4f60a1",
+      "size": 45708
     },
     {
       "category": "addon",
@@ -11141,15 +11141,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/whm_test.lua",
       "targetPath": "vanacore/soulspire_core/core/whm_test.lua",
-      "sha256": "e5f516293056bd6c77dc89a7da439826a7ffc3ac43ae68df29f0063d6fa4036d",
-      "size": 17590
+      "sha256": "10f48bd35c3d4ce6d3a18ec32001242803e0b02a60b90652e6ddca627cb48c28",
+      "size": 18125
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_guides.lua",
       "targetPath": "vanacore/soulspire_core/data/soul_guides.lua",
-      "sha256": "60eae92e55bd7413eaca8934b4c998c4d4da5092e89f695407ae3af709bb6652",
-      "size": 408773
+      "sha256": "9caa5754febb9e9e8997fafc60275d3c47a206222ce5f862b3bc9f2593665c3b",
+      "size": 405347
     },
     {
       "category": "addon",
@@ -11162,8 +11162,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/modules/utilities.lua",
       "targetPath": "vanacore/soulspire_core/modules/utilities.lua",
-      "sha256": "9550383938c844a54b564ca64d4be67313434b140de80f28f05e6dea934588f3",
-      "size": 3685
+      "sha256": "bcf2071226edcc6e7544736ef1a8855d4a0b8d7ac95933b67115d7150b2d2ac6",
+      "size": 7671
     },
     {
       "category": "addon",
@@ -13561,7 +13561,7 @@
   },
   "candidateId": "default-27hook",
   "version": "2.2.3-testing.121",
-  "notes": "Updated Soul HUD tooltips, Crystal summaries, guides and the action Reference. Close VanaCore and run Sync / Repair on Testing.",
+  "notes": "Open Commands > Soulspire > Utilities for Soul options, character tools, HUD settings and motion previews. Requires the paired server update. Close VanaCore and run Sync / Repair on Testing.",
   "modernClient": {
     "engine": "vanacore",
     "version": "0.9.57-soulspire",
@@ -13580,7 +13580,7 @@
       "packageSize": 96637934,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Updated Soul HUD tooltips, Crystal summaries, guides and the action Reference. Close VanaCore and run Sync / Repair on Testing."
+      "notes": "Open Commands > Soulspire > Utilities for Soul options, character tools, HUD settings and motion previews. Requires the paired server update. Close VanaCore and run Sync / Repair on Testing."
     },
     "compat": {
       "profile": "compat",
@@ -13593,7 +13593,7 @@
       "packageSize": 96637934,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Updated Soul HUD tooltips, Crystal summaries, guides and the action Reference. Close VanaCore and run Sync / Repair on Testing."
+      "notes": "Open Commands > Soulspire > Utilities for Soul options, character tools, HUD settings and motion previews. Requires the paired server update. Close VanaCore and run Sync / Repair on Testing."
     },
     "native": {
       "profile": "native",
@@ -13606,7 +13606,7 @@
       "packageSize": 96637934,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Updated Soul HUD tooltips, Crystal summaries, guides and the action Reference. Close VanaCore and run Sync / Repair on Testing.",
+      "notes": "Open Commands > Soulspire > Utilities for Soul options, character tools, HUD settings and motion previews. Requires the paired server update. Close VanaCore and run Sync / Repair on Testing.",
       "independentFlintlockModels": true
     },
     "manifestVersion": "2.2.3-testing.121"

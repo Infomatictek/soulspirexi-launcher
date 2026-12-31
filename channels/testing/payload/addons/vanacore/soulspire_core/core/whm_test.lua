@@ -73,24 +73,38 @@ local function select_clip(n,mode)
         mirror=misery and me.id~=target.id,owned=true,requested=vana.time.clock()}
     if not controller.pick({c.name,slots[rig],0,0}) then M.reset() say('Motion bank unavailable.') end
 end
+-- Keep the preview picker and legacy aliases on the same guarded local path.
+function M.menuChoices()
+    local choices = {{ name = 'Stop preview', play = M.reset }}
+    local function add(n, mode, suffix)
+        choices[#choices+1] = { name = clips[n].name .. suffix, play = function() select_clip(n, mode) end }
+    end
+    for n in ipairs(clips) do add(n, '', '') end
+    for _, n in ipairs({1, 10}) do
+        add(n, 'misery', ' (Misery)')
+        add(n, 'solace', ' (Solace)')
+    end
+    return choices
+end
+
 function M.command(args)
     args=args:lower():match('^%s*(.-)%s*$')
     if args=='stop' then return M.reset() end
     if args=='' or args=='list' then
-        say('Use /whmtest 1 or /whmtest high mass while idle. /whmtest stop ends motion.')
+        say('Open Soulspire > Utilities > Motion previews while idle. Choose Stop preview to end a motion.')
         for start=1,16,4 do
             local names={}
             for j=start,start+3 do names[#names+1]=j..' '..clips[j].name end
             say(table.concat(names,'   |   '))
         end
-        return say('Chime uses your party target or yourself. Try /whmtest chime misery for both wards.')
+        return say('Chime uses your party target or yourself. Choose Chime (Misery) for both wards.')
     end
     local mode=args:match('%s+(misery)$') or args:match('%s+(solace)$') or ''
     if mode~='' then args=args:sub(1,-#mode-2) end
     for n,c in ipairs(clips) do
         if args==tostring(n) or args==c.name:lower() then return select_clip(n,mode) end
     end
-    say('Use /whmtest for the 16 available motions.')
+    say('Choose a motion in Utilities > Motion previews.')
 end
 
 local sin,cos,abs,min,max = math.sin,math.cos,math.abs,math.min,math.max

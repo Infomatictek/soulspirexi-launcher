@@ -14,6 +14,11 @@ CACHE = CORE / "cache"
 
 
 class SoulHelpTests(unittest.TestCase):
+    def test_all_soul_guides_are_menu_only(self):
+        text = (CORE / "data/soul_guides.lua").read_text(encoding="utf-8")
+        self.assertEqual(text.count("    { key = "), 66)
+        self.assertNotRegex(text, r"(?i)![a-z]|/(?:ja|ma|ws|soulspire|crystals)\b")
+
     @unittest.skipUnless(shutil.which("luajit") or shutil.which("lua"), "Lua runtime required")
     def test_live_tooltips(self):
         runtime = shutil.which("luajit") or shutil.which("lua")

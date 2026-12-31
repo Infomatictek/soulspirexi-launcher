@@ -58,12 +58,16 @@ local function advance(n)
     for j=1,n do time=time+1/60 whm.present() frames=frames+1 end
 end
 whm.command('list')
+local choices = whm.menuChoices()
+assert(#choices == 21 and choices[1].name == 'Stop preview')
+assert(choices[18].name == 'Chime (Misery)' and choices[21].name == 'High Mass (Solace)')
 for race,file in ipairs({32105,32106,32107,32108,32111,32111,32112,32113}) do
     me.race=race expected=file
     for i,c in ipairs(clips) do
         index=i
         local last=draws
-        whm.command(i==1 and 'chime misery' or tostring(i))
+        assert(choices[i+1].name == c.name)
+        choices[i==1 and 18 or i+1].play()
         advance(2)
         assert(playing==c.stem)
         advance(math.ceil(c.tail*60)+3)
@@ -74,7 +78,7 @@ assert(off==128 and audio==128)
 mode=1 whm.command('high mass') assert(not queued)
 mode=0 index=10 whm.command('high mass') advance(4)
 me.x=1 advance(3) assert(not playing)
-whm.command('10') whm.command('stop') advance(2) assert(not queued)
+whm.command('10') choices[1].play() advance(2) assert(not queued)
 available=false whm.command('10') advance(130) assert(not queued and audio==129)
 assert(off==131)
 print('All 128 race / skill selections and movement, busy, cancel and timeout passed',frames,draws)
