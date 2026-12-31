@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.120",
+  "manifestVersion": "2.2.3-testing.121",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
     "version": "main-f24a926e44b9",
@@ -9,7 +9,7 @@
     "commit": "f24a926e44b902602462d405a5fddf0617e497b0",
     "dockerImage": "soulspirexi/server:main",
     "crystalJobsHooks": 27,
-    "notes": "Updated Soul HUD tooltips, Crystal summaries, guides and the action Reference. Close VanaCore and run Sync / Repair on Testing."
+    "notes": "Open /camps for 152 locations and groups of one to six on the expanded camp service. Browse more choices, zoom and switch between color and gray. Toggle the optional minimap with /camps map. Close VanaCore and run Sync / Repair on Testing."
   },
   "serverName": "SoulspireXI",
   "tagline": "Soul Crystals • Soul Actions • Faerie Companions",
@@ -8269,6 +8269,62 @@
     },
     {
       "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/assets/camp_color_1.png",
+      "targetPath": "vanacore/soulspire_core/assets/camp_color_1.png",
+      "sha256": "f8092f191a99b81b2153a04ce8703be4538143e2adc4d82940c8ea3aed202287",
+      "size": 2101886
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/assets/camp_color_2.png",
+      "targetPath": "vanacore/soulspire_core/assets/camp_color_2.png",
+      "sha256": "4e9916680ccfb652549d3e71dbf394bdc64bbdd040bf335511acb7b279826df8",
+      "size": 1796287
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/assets/camp_color_3.png",
+      "targetPath": "vanacore/soulspire_core/assets/camp_color_3.png",
+      "sha256": "d60f7b3f820822c239b9f0409be3b6b06a6d56e4c10a91afeead0c3a17621285",
+      "size": 1769400
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/assets/camp_color_4.png",
+      "targetPath": "vanacore/soulspire_core/assets/camp_color_4.png",
+      "sha256": "1c5660b2c24c3bab261fdd45defd575bbc0e776596396bc0857f3ffc92af92db",
+      "size": 636088
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/assets/camp_gray_1.png",
+      "targetPath": "vanacore/soulspire_core/assets/camp_gray_1.png",
+      "sha256": "a2b2865da1ba35a3cb9fd8fd9aecbad9496e4c43000da3cf4e568a7c986e96e9",
+      "size": 785526
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/assets/camp_gray_2.png",
+      "targetPath": "vanacore/soulspire_core/assets/camp_gray_2.png",
+      "sha256": "291f7bcf0e0fd1a6ec7c5ac92a3823474ee5900a0a3a0ab8ec2f432f66e444fd",
+      "size": 676340
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/assets/camp_gray_3.png",
+      "targetPath": "vanacore/soulspire_core/assets/camp_gray_3.png",
+      "sha256": "c2c6ca44cc991b1be3e344d255e25205f611b1564c3bb0d8467ab91c223409ec",
+      "size": 669843
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/assets/camp_gray_4.png",
+      "targetPath": "vanacore/soulspire_core/assets/camp_gray_4.png",
+      "sha256": "5e856f78a4dbf5aef868da8c57e0f43d5c243689b2338404509622b0cf5ee35c",
+      "size": 240464
+    },
+    {
+      "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/character_chamber_bg.png",
       "targetPath": "vanacore/soulspire_core/assets/character_chamber_bg.png",
       "sha256": "d7d5517f6d90972af28c75ff8fdc74abdf7c375ae07a5018450ce04fa2fd93ce",
@@ -9860,8 +9916,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/camp_maps.lua",
       "targetPath": "vanacore/soulspire_core/data/camp_maps.lua",
-      "sha256": "8985822d150f010ea56330bd6eef88d0d08dd9f55026a6778f32000694e66993",
-      "size": 1431535
+      "sha256": "995faf01d99f9145b2ae175070c2d7420be4932c2335e87a05a26920442cd422",
+      "size": 3193616
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/camp_terrain.lua",
+      "targetPath": "vanacore/soulspire_core/data/camp_terrain.lua",
+      "sha256": "325baced34f8b90b25197d607b1c9e6f96acc836edb47eaf0f39eac71b689b75",
+      "size": 43405
     },
     {
       "category": "addon",
@@ -9921,10 +9984,17 @@
     },
     {
       "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/modules/camp_map.lua",
+      "targetPath": "vanacore/soulspire_core/modules/camp_map.lua",
+      "sha256": "f31b22f1ea3fd5cc25a07f85d2d17e62695f0781c3b6ce7fc2bb30be56a4689f",
+      "size": 11109
+    },
+    {
+      "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/modules/camps.lua",
       "targetPath": "vanacore/soulspire_core/modules/camps.lua",
-      "sha256": "2ba9bebf78342844f8d567da1cd9531a65eae1f7f7a63f21a146ee61af9b3d56",
-      "size": 15168
+      "sha256": "5c11b95153a66b75e27d9783f7119a1a1ac098721ce6a70ab7f6f1bc01156fb0",
+      "size": 19625
     },
     {
       "category": "addon",
@@ -10105,8 +10175,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulspire_core.lua",
       "targetPath": "vanacore/soulspire_core/soulspire_core.lua",
-      "sha256": "8ad99f6995023214179a2049dfad25edb03a610e7c6267340150b736ff64eb4c",
-      "size": 45126
+      "sha256": "871978d12567e8f38ec41ca9ce5b5ca8384775c8f3b0cc1bad4a0ffd46691112",
+      "size": 46041
     },
     {
       "category": "addon",
@@ -13553,8 +13623,8 @@
     "packageCount": 6
   },
   "candidateId": "default-27hook",
-  "version": "2.2.3-testing.120",
-  "notes": "Updated Soul HUD tooltips, Crystal summaries, guides and the action Reference. Close VanaCore and run Sync / Repair on Testing.",
+  "version": "2.2.3-testing.121",
+  "notes": "Open /camps for 152 locations and groups of one to six on the expanded camp service. Browse more choices, zoom and switch between color and gray. Toggle the optional minimap with /camps map. Close VanaCore and run Sync / Repair on Testing.",
   "modernClient": {
     "engine": "vanacore",
     "version": "0.9.57-soulspire",
@@ -13573,7 +13643,7 @@
       "packageSize": 96637934,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Updated Soul HUD tooltips, Crystal summaries, guides and the action Reference. Close VanaCore and run Sync / Repair on Testing."
+      "notes": "Open /camps for 152 locations and groups of one to six on the expanded camp service. Browse more choices, zoom and switch between color and gray. Toggle the optional minimap with /camps map. Close VanaCore and run Sync / Repair on Testing."
     },
     "compat": {
       "profile": "compat",
@@ -13586,7 +13656,7 @@
       "packageSize": 96637934,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Updated Soul HUD tooltips, Crystal summaries, guides and the action Reference. Close VanaCore and run Sync / Repair on Testing."
+      "notes": "Open /camps for 152 locations and groups of one to six on the expanded camp service. Browse more choices, zoom and switch between color and gray. Toggle the optional minimap with /camps map. Close VanaCore and run Sync / Repair on Testing."
     },
     "native": {
       "profile": "native",
@@ -13599,10 +13669,10 @@
       "packageSize": 96637934,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Updated Soul HUD tooltips, Crystal summaries, guides and the action Reference. Close VanaCore and run Sync / Repair on Testing.",
+      "notes": "Open /camps for 152 locations and groups of one to six on the expanded camp service. Browse more choices, zoom and switch between color and gray. Toggle the optional minimap with /camps map. Close VanaCore and run Sync / Repair on Testing.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.120"
+    "manifestVersion": "2.2.3-testing.121"
   },
   "retailCompatibility": [
     {
