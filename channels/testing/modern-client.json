@@ -16,7 +16,7 @@
     "packageSize": 96635090,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Open Soulspire > Camps or type /camps to compare enemies, levels and hunting maps before warping. Tester or GM access required. Close VanaCore and run Sync / Repair on Testing."
+    "notes": "Stages Dervish’s eight Sword techniques for the Main playtest. Equip two curved swords with !dervish and check the server guide for the current dance names."
   },
   "compat": {
     "profile": "compat",
@@ -29,7 +29,7 @@
     "packageSize": 96635090,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Open Soulspire > Camps or type /camps to compare enemies, levels and hunting maps before warping. Tester or GM access required. Close VanaCore and run Sync / Repair on Testing."
+    "notes": "Stages Dervish’s eight Sword techniques for the Main playtest. Equip two curved swords with !dervish and check the server guide for the current dance names."
   },
   "native": {
     "profile": "native",
@@ -42,8 +42,8 @@
     "packageSize": 96635090,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Open Soulspire > Camps or type /camps to compare enemies, levels and hunting maps before warping. Tester or GM access required. Close VanaCore and run Sync / Repair on Testing.",
+    "notes": "Stages Dervish’s eight Sword techniques for the Main playtest. Equip two curved swords with !dervish and check the server guide for the current dance names.",
     "independentFlintlockModels": true
   },
-  "manifestVersion": "2.2.3-testing.117"
+  "manifestVersion": "2.2.3-testing.119"
 }
