@@ -8,42 +8,42 @@
   "baseline": {
     "profile": "baseline",
     "version": "0.9.57",
-    "tag": "v0.9.57-soulspire-native.61",
-    "commitSha": "a4bb71013d1ee3da085110a1e31df57ccc2bca5d",
+    "tag": "v0.9.57-soulspire-native.62",
+    "commitSha": "a1406f3b56a6e57339d019aafd19c35c567676b7",
     "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.61/soulspirexi-client-experimental-0.9.57-a4bb71013d-win32.zip",
-    "packageSha256": "c57e14a3a132a0995876675af6af1572066341f7b0757d222913b41c251f6f81",
-    "packageSize": 96591530,
+    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.62/soulspirexi-client-experimental-0.9.57-a1406f3b56-win32.zip",
+    "packageSha256": "6e8f5ef8019249cdfe675c4719d056143645f3079badaba897d3589a11997c94",
+    "packageSize": 96635090,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Equipped Souls at levels 10–74 now show 50× the XP per reward and 50× the XP needed for the next level. Your progress and leveling speed stay the same. Close the game and run Sync / Repair on Testing."
+    "notes": "Highlight customized gear in Items or Equipment. Press Menu to cycle through its normal details, each Soul preview and back to the base item. You can preview other Souls without switching. Close the game and run Sync / Repair on Testing."
   },
   "compat": {
     "profile": "compat",
     "version": "0.9.57",
-    "tag": "v0.9.57-soulspire-native.61",
-    "commitSha": "a4bb71013d1ee3da085110a1e31df57ccc2bca5d",
+    "tag": "v0.9.57-soulspire-native.62",
+    "commitSha": "a1406f3b56a6e57339d019aafd19c35c567676b7",
     "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.61/soulspirexi-client-experimental-0.9.57-a4bb71013d-win32.zip",
-    "packageSha256": "c57e14a3a132a0995876675af6af1572066341f7b0757d222913b41c251f6f81",
-    "packageSize": 96591530,
+    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.62/soulspirexi-client-experimental-0.9.57-a1406f3b56-win32.zip",
+    "packageSha256": "6e8f5ef8019249cdfe675c4719d056143645f3079badaba897d3589a11997c94",
+    "packageSize": 96635090,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Equipped Souls at levels 10–74 now show 50× the XP per reward and 50× the XP needed for the next level. Your progress and leveling speed stay the same. Close the game and run Sync / Repair on Testing."
+    "notes": "Highlight customized gear in Items or Equipment. Press Menu to cycle through its normal details, each Soul preview and back to the base item. You can preview other Souls without switching. Close the game and run Sync / Repair on Testing."
   },
   "native": {
     "profile": "native",
     "version": "0.9.57",
-    "tag": "v0.9.57-soulspire-native.61",
-    "commitSha": "a4bb71013d1ee3da085110a1e31df57ccc2bca5d",
+    "tag": "v0.9.57-soulspire-native.62",
+    "commitSha": "a1406f3b56a6e57339d019aafd19c35c567676b7",
     "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.61/soulspirexi-client-experimental-0.9.57-a4bb71013d-win32.zip",
-    "packageSha256": "c57e14a3a132a0995876675af6af1572066341f7b0757d222913b41c251f6f81",
-    "packageSize": 96591530,
+    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.62/soulspirexi-client-experimental-0.9.57-a1406f3b56-win32.zip",
+    "packageSha256": "6e8f5ef8019249cdfe675c4719d056143645f3079badaba897d3589a11997c94",
+    "packageSize": 96635090,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Equipped Souls at levels 10–74 now show 50× the XP per reward and 50× the XP needed for the next level. Your progress and leveling speed stay the same. Close the game and run Sync / Repair on Testing.",
+    "notes": "Highlight customized gear in Items or Equipment. Press Menu to cycle through its normal details, each Soul preview and back to the base item. You can preview other Souls without switching. Close the game and run Sync / Repair on Testing.",
     "independentFlintlockModels": true
   },
-  "manifestVersion": "2.2.3-testing.115"
+  "manifestVersion": "2.2.3-testing.116"
 }
