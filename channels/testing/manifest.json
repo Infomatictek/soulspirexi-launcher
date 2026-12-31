@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.116",
+  "manifestVersion": "2.2.3-testing.117",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
-    "version": "main-0de6033040c5",
+    "version": "main-f24a926e44b9",
     "branch": "main",
-    "commit": "0de6033040c5cd7528481f4ccf25f68817c8dcf9",
+    "commit": "f24a926e44b902602462d405a5fddf0617e497b0",
     "dockerImage": "soulspirexi/server:main",
     "crystalJobsHooks": 27,
-    "notes": "Highlight customized gear in Items or Equipment. Press Menu to cycle through its normal details, each Soul preview and back to the base item. You can preview other Souls without switching. Close the game and run Sync / Repair on Testing."
+    "notes": "Open Soulspire > Camps or type /camps to compare enemies, levels and hunting maps before warping. Tester or GM access required. Close VanaCore and run Sync / Repair on Testing."
   },
   "serverName": "SoulspireXI",
   "tagline": "Soul Crystals • Soul Actions • Faerie Companions",
@@ -9858,6 +9858,13 @@
     },
     {
       "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/camp_maps.lua",
+      "targetPath": "vanacore/soulspire_core/data/camp_maps.lua",
+      "sha256": "8985822d150f010ea56330bd6eef88d0d08dd9f55026a6778f32000694e66993",
+      "size": 1431535
+    },
+    {
+      "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/data/presentation.cfg",
       "targetPath": "vanacore/soulspire_core/data/presentation.cfg",
       "sha256": "b5db200ff0b2c49dafbb0acd89fb0eb9464a68b82c9dbe5d64cf99e7cd3fcbef",
@@ -9911,6 +9918,13 @@
       "targetPath": "vanacore/soulspire_core/modules/abilities.lua",
       "sha256": "5576a7df441cc7682ad6d4d3a83abece6cc1fc69cfa06934643834952d53cc59",
       "size": 7093
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/modules/camps.lua",
+      "targetPath": "vanacore/soulspire_core/modules/camps.lua",
+      "sha256": "2ba9bebf78342844f8d567da1cd9531a65eae1f7f7a63f21a146ee61af9b3d56",
+      "size": 15168
     },
     {
       "category": "addon",
@@ -10091,8 +10105,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulspire_core.lua",
       "targetPath": "vanacore/soulspire_core/soulspire_core.lua",
-      "sha256": "fa74a1e628a35279ffdaa975c9b5cfb1801e423acd5a43ab3609c0108259a61c",
-      "size": 43906
+      "sha256": "8ad99f6995023214179a2049dfad25edb03a610e7c6267340150b736ff64eb4c",
+      "size": 45126
     },
     {
       "category": "addon",
@@ -13539,8 +13553,8 @@
     "packageCount": 6
   },
   "candidateId": "default-27hook",
-  "version": "2.2.3-testing.116",
-  "notes": "Highlight customized gear in Items or Equipment. Press Menu to cycle through its normal details, each Soul preview and back to the base item. You can preview other Souls without switching. Close the game and run Sync / Repair on Testing.",
+  "version": "2.2.3-testing.117",
+  "notes": "Open Soulspire > Camps or type /camps to compare enemies, levels and hunting maps before warping. Tester or GM access required. Close VanaCore and run Sync / Repair on Testing.",
   "modernClient": {
     "engine": "vanacore",
     "version": "0.9.57-soulspire",
@@ -13559,7 +13573,7 @@
       "packageSize": 96635090,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Highlight customized gear in Items or Equipment. Press Menu to cycle through its normal details, each Soul preview and back to the base item. You can preview other Souls without switching. Close the game and run Sync / Repair on Testing."
+      "notes": "Open Soulspire > Camps or type /camps to compare enemies, levels and hunting maps before warping. Tester or GM access required. Close VanaCore and run Sync / Repair on Testing."
     },
     "compat": {
       "profile": "compat",
@@ -13572,7 +13586,7 @@
       "packageSize": 96635090,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Highlight customized gear in Items or Equipment. Press Menu to cycle through its normal details, each Soul preview and back to the base item. You can preview other Souls without switching. Close the game and run Sync / Repair on Testing."
+      "notes": "Open Soulspire > Camps or type /camps to compare enemies, levels and hunting maps before warping. Tester or GM access required. Close VanaCore and run Sync / Repair on Testing."
     },
     "native": {
       "profile": "native",
@@ -13585,10 +13599,10 @@
       "packageSize": 96635090,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Highlight customized gear in Items or Equipment. Press Menu to cycle through its normal details, each Soul preview and back to the base item. You can preview other Souls without switching. Close the game and run Sync / Repair on Testing.",
+      "notes": "Open Soulspire > Camps or type /camps to compare enemies, levels and hunting maps before warping. Tester or GM access required. Close VanaCore and run Sync / Repair on Testing.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.116"
+    "manifestVersion": "2.2.3-testing.117"
   },
   "retailCompatibility": [
     {

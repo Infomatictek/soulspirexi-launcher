@@ -1555,6 +1555,18 @@
       "category": "ws_talent_retirement",
       "promoteToBaseOnStableRelease": true,
       "reason": "Remove weaponskill talent menus and requests on Testing while preserving Stable."
+    },
+    "addons/vanacore/soulspire_core/data/camp_maps.lua": {
+      "kind": "testing_only",
+      "category": "camp_picker",
+      "promoteToBaseOnStableRelease": false,
+      "reason": "Authorized testers can inspect landing points and target roaming areas in the Camps tab."
+    },
+    "addons/vanacore/soulspire_core/modules/camps.lua": {
+      "kind": "testing_only",
+      "category": "camp_picker",
+      "promoteToBaseOnStableRelease": false,
+      "reason": "Authorized testers can inspect landing points and target roaming areas in the Camps tab."
     }
   }
 }
