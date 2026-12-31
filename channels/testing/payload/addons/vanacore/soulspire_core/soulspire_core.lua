@@ -77,6 +77,7 @@ local Spartan        = load_mod('spartan',        'core.spartan')
 local BowReady       = load_mod('spellfletcher',  'core.spellfletcher')
 local SoulHudBridge  = load_mod('soulhud_bridge', 'core.soulhud_bridge')
 
+local CampsMod       = load_mod('camps',          'modules.camps')
 local CharacterMod   = load_mod('character',      'modules.character')
 local AbilitiesMod   = load_mod('abilities',      'modules.abilities')
 local StatusDiagMod  = load_mod('status_diag',    'modules.status_and_diag')
@@ -97,6 +98,7 @@ local actions        = nil
 local flintlock      = nil
 local mob_status     = nil
 local soulhud        = nil
+local camps          = nil
 local character_mod  = nil
 local abilities_mod  = nil
 local status_diag    = nil
@@ -445,6 +447,11 @@ local function init_all()
         registry:attach_controller('abilities', abilities_mod, true)
     end
 
+    if CampsMod and registry then
+        camps = CampsMod.new(native_clock)
+        registry:register({ id = 'camps', label = 'Camps', order = 45, controller = camps, available = true })
+    end
+
     -- 3. Diagnostics, Mob Status & Flintlock
     if StatusDiagMod and registry then
         status_diag = StatusDiagMod.new(flintlock, mob_status, startup_report, identity, actions, runtime_diag)
@@ -580,6 +587,7 @@ if type(vana) == 'table' and vana.events then
             end
         end
 
+        if camps and not between_zones then camps:tick() end
         if not between_zones and character_mod and type(character_mod.tick) == 'function' then
             character_mod:tick(now)
         end
@@ -633,6 +641,7 @@ if type(vana) == 'table' and vana.events then
     vana.events.on('packet_in', function(e)
         if type(e) ~= 'table' then return end
         local id, data, size = e.id, e.data, e.size
+        if id == 0x017 and camps and camps:receive(e) then return true end
         if id==0x028 and Spartan and not between_zones then pcall(Spartan.receive,e) end
         if id==0x028 and BowReady and not between_zones then pcall(BowReady.receive,e) end
         -- Keep private sight updates out of the game even with all optional
@@ -708,6 +717,7 @@ if type(vana) == 'table' and vana.events then
             -- Login can deliver load and zone-in together. A real zone-out
             -- always wins, including rapid re-entry into the same zone.
             if id == 0x00B then
+                if camps and camps.active then close_hub('camp_zone_out') end
                 if between_zones then return end
                 between_zones, last_zone_in = true, nil
                 caps_sync_due_at = 0
@@ -830,11 +840,26 @@ if type(vana) == 'table' and vana.events then
         return false
     end)
 
+    -- Intercept only the bare shortcut. Explicit !camp arguments still use
+    -- the server's text menus, including !camp menu as a fallback.
+    local function open_camps(e, line)
+        if not camps or e.blocked or e.injected or type(line) ~= 'string' then return false end
+        local cmd = line:lower():match('^%s*(.-)%s*$')
+        if cmd ~= '!camp' and cmd ~= '/camps' and cmd ~= '/ss camps' and cmd ~= '/soulspire camps' then return false end
+        if not between_zones then open_hub('camps') end
+        return true
+    end
+
+    vana.events.on('text_out', function(e)
+        if type(e) == 'table' then return open_camps(e, e.message) end
+    end)
+
     vana.events.on('command', function(e)
         if type(e) ~= 'table' or type(e.command) ~= 'string' then return false end
         local cmd = e.command:match('^%s*(.-)%s*$')
         local low = string.lower(cmd)
 
+        if open_camps(e, low) then return true end
         if low == '/whmtest' or low:match('^/whmtest%s') then
             if e.blocked or e.injected or between_zones then return true end
             if not WhmTest then print('[WHM Test] Unavailable. Sync Testing with the game closed.')
