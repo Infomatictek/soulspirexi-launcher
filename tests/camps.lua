@@ -37,12 +37,12 @@ assert(handlers.text_out({ message = '!camp' }))
 local camps = focus:active_module().controller
 assert(focus:active_module().id == 'camps')
 camps:tick()
-assert(packets[1] == '!camp ui 1001 auto.0.0.1', packets[1])
+assert(packets[1] == '!camp ui 1001 auto.0.0.1.2', packets[1])
 local function response(msg, injected)
     local data = string.rep('\0',4)..string.char(29,0,100,0)..'_SS_CAMP'..string.rep('\0',7)..'C1|'..msg..'\0'
     assert(handlers.packet_in({id=0x017, data=data, size=#data, injected=injected}))
 end
-local ok = '|ok|solo|10|10|0|1|1|1|0|17219919|17256642'
+local ok = '|ok|solo|10|10|0|1|1|1|0|17219919|17256501|1|2|3|3|2'
 response('1000'..ok)
 response('1001'..ok,true)
 assert(not camps.offer)
@@ -136,17 +136,17 @@ draw('next1')
 draw('next1')
 now = now+0.3
 camps:tick()
-assert(packets[2] == '!camp ui 1002 auto.12.0.1')
+assert(packets[2] == '!camp ui 1002 auto.12.0.1.2')
 draw('field3')
 now = now+0.3
 camps:tick()
-assert(packets[3] == '!camp ui 1003 auto.12.1.1')
+assert(packets[3] == '!camp ui 1003 auto.12.1.1.2')
 response('1002'..ok)
 assert(not camps.offer)
-response('1003|ok|duo|12|10|1|3|0|2|1|17195428|0')
+response('1003|ok|duo|12|10|1|3|0|2|1|17195428|0|1|1|2|0|2')
 draw()
 assert(labels['In rain, Water Elementals can aggro magic'])
-assert(labels['Hunt area  29 yalms east of landing'])
+assert(labels['Hunt area  38 yalms north of landing'])
 focus:handle_action('down')
 focus:handle_action('confirm')
 assert(camps.confirming and not camps.accept)
@@ -215,7 +215,7 @@ for id, spot in pairs(camps.offer.maps) do
 end
 local count = 0
 for _ in pairs(zones) do count = count+1 end
-assert(n == 152 and count == 56 and inside == 103)
+assert(n == 152 and count == 56 and inside == 87)
 ids[1] = 17219919
 draw('review')
 draw('warp')
@@ -320,7 +320,7 @@ camps:tick()
 response('1010|empty')
 draw('auto')
 camps:tick()
-assert(packets[#packets] == '!camp ui 1011 auto.0.0.1')
+assert(packets[#packets] == '!camp ui 1011 auto.0.0.1.2')
 handlers.packet_in({id=0x00B, data=string.rep(string.char(0),32), size=32})
 assert(not camps.active and not focus:is_hub_open())
 response('1011'..ok)
@@ -354,7 +354,7 @@ assert(not camps.trip)
 -- Paged choices and every manual group size use the same private protocol.
 handlers.command({command='/camps'})
 camps:tick()
-local paged = '|ok|full|70|70|1|6|0|6|0|17481771|17481750|1|3|3|4'
+local paged = '|ok|full|70|70|1|6|0|6|0|17481771|17481750|1|3|3|4|2'
 camps.party = true
 response(camps.serial..paged)
 draw()
@@ -365,38 +365,54 @@ draw('nextPage')
 assert(labels['Checking camps...'])
 assert(not camps.offer and not camps.confirming)
 camps:tick()
-assert(packets[#packets] == '!camp ui '..camps.serial..' auto.0.1.2')
+assert(packets[#packets] == '!camp ui '..camps.serial..' auto.0.1.2.2')
 response(old..paged)
 assert(not camps.offer)
-response(camps.serial..'|ok|full|70|70|1|6|0|6|0|17481742|0|2|3|2|0')
+response(camps.serial..'|ok|full|70|70|1|6|0|6|0|17481742|0|2|3|2|0|2')
 assert(camps.offer.page == 2 and camps.selected == 1 and #camps.offer.ids == 1)
 focus:handle_action('left')
 camps:tick()
-assert(packets[#packets] == '!camp ui '..camps.serial..' auto.0.1.1')
+assert(packets[#packets] == '!camp ui '..camps.serial..' auto.0.1.1.2')
 response(camps.serial..paged)
 for _, mode in ipairs({'solo','duo','trio','four','five','full','auto'}) do
     draw('next2')
     now=now+0.3
     camps:tick()
-    assert(packets[#packets] == '!camp ui '..camps.serial..' '..mode..'.0.1.1')
+    assert(packets[#packets] == '!camp ui '..camps.serial..' '..mode..'.0.1.1.2')
     response(camps.serial..paged)
 end
 focus:handle_action('cancel')
+-- Reject unversioned paged replies, with both moved and replaced spawn IDs.
+for _, fields in ipairs({'17195428|0|1|1|2|0', '17256642|0|1|1|3|0', '17195428|0|1|1|2|0|3'}) do
+    handlers.command({command='/camps'})
+    camps:tick()
+    response(camps.serial..'|ok|solo|13|10|0|1|0|1|0|'..fields)
+    assert(camps.error:find('location changed') and not camps.offer and not camps.confirming)
+    focus:handle_action('cancel')
+end
 -- Previous server builds only understand the old format. Retry once with
 -- the same self-only choice and never auto-confirm travel.
+local original = '|ok|solo|10|10|0|1|1|1|0|17219919|0'
 handlers.command({command='/camps'})
 camps:tick()
 response(camps.serial..'|invalid')
 camps:tick()
 assert(packets[#packets] == '!camp ui '..camps.serial..' auto.0.0')
-response(camps.serial..ok)
+response(camps.serial..original)
 assert(camps.legacy and camps.offer.pages == 1 and not camps.confirming)
 for _, mode in ipairs({'solo','duo','trio','auto'}) do
     draw('next2')
     now = now+0.3
     camps:tick()
     assert(packets[#packets] == '!camp ui '..camps.serial..' '..mode..'.0.0')
-    response(camps.serial..ok)
+    response(camps.serial..original)
+end
+-- An older service knows this spawn, but its original landing has moved.
+for _, id in ipairs({17195428, 17256642}) do
+    camps:refresh()
+    camps:tick()
+    response(camps.serial..'|ok|solo|13|10|0|1|0|1|0|17219919|'..id)
+    assert(camps.error:find('location changed') and not camps.offer and not camps.confirming)
 end
 focus:handle_action('cancel')
 -- An unsupported manual size falls back to Auto. Never retry twice or retry a pick.
@@ -404,7 +420,7 @@ handlers.command({command='/camps'})
 camps:adjust(2,-1)
 now = now+0.3
 camps:tick()
-assert(packets[#packets] == '!camp ui '..camps.serial..' full.0.0.1')
+assert(packets[#packets] == '!camp ui '..camps.serial..' full.0.0.1.2')
 response(camps.serial..'|invalid')
 camps:tick()
 assert(camps.mode == 1 and packets[#packets] == '!camp ui '..camps.serial..' auto.0.0')

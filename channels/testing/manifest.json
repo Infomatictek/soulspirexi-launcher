@@ -8271,57 +8271,57 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/assets/camp_color_1.png",
       "targetPath": "vanacore/soulspire_core/assets/camp_color_1.png",
-      "sha256": "f8092f191a99b81b2153a04ce8703be4538143e2adc4d82940c8ea3aed202287",
-      "size": 2101886
+      "sha256": "19419d7c29cab5c831415c0e742a1683cdb8ef8463bb96b8daba9698101ffb10",
+      "size": 2123216
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/assets/camp_color_2.png",
       "targetPath": "vanacore/soulspire_core/assets/camp_color_2.png",
-      "sha256": "4e9916680ccfb652549d3e71dbf394bdc64bbdd040bf335511acb7b279826df8",
-      "size": 1796287
+      "sha256": "c6120915250f592f6f64d13d291787b9a8126606e7c1c7fe6d9a869828355a1c",
+      "size": 1711097
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/assets/camp_color_3.png",
       "targetPath": "vanacore/soulspire_core/assets/camp_color_3.png",
-      "sha256": "d60f7b3f820822c239b9f0409be3b6b06a6d56e4c10a91afeead0c3a17621285",
-      "size": 1769400
+      "sha256": "bd913e5477d5da6007ac8101b3aff67a9c950e1d36691831a10739b166c8c7f7",
+      "size": 1824843
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/assets/camp_color_4.png",
       "targetPath": "vanacore/soulspire_core/assets/camp_color_4.png",
-      "sha256": "1c5660b2c24c3bab261fdd45defd575bbc0e776596396bc0857f3ffc92af92db",
-      "size": 636088
+      "sha256": "6a145c5d25bb843113917cd2333cf7b1ed4592562302e02b9016ee6b0b9414d7",
+      "size": 636841
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/assets/camp_gray_1.png",
       "targetPath": "vanacore/soulspire_core/assets/camp_gray_1.png",
-      "sha256": "a2b2865da1ba35a3cb9fd8fd9aecbad9496e4c43000da3cf4e568a7c986e96e9",
-      "size": 785526
+      "sha256": "4d49bf9e5385dca870d222d9c30366c9f1b09fdb8d02821b2f845b6f1b56e14c",
+      "size": 793384
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/assets/camp_gray_2.png",
       "targetPath": "vanacore/soulspire_core/assets/camp_gray_2.png",
-      "sha256": "291f7bcf0e0fd1a6ec7c5ac92a3823474ee5900a0a3a0ab8ec2f432f66e444fd",
-      "size": 676340
+      "sha256": "c9e7f3d6f38c95add5e64d83052130aca79c4e5e97029479bc872f06f5640f4d",
+      "size": 645317
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/assets/camp_gray_3.png",
       "targetPath": "vanacore/soulspire_core/assets/camp_gray_3.png",
-      "sha256": "c2c6ca44cc991b1be3e344d255e25205f611b1564c3bb0d8467ab91c223409ec",
-      "size": 669843
+      "sha256": "651eba69695cf2a02b504d4799a02ced512d7d74e855c58c191b6f6c8936d887",
+      "size": 689134
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/assets/camp_gray_4.png",
       "targetPath": "vanacore/soulspire_core/assets/camp_gray_4.png",
-      "sha256": "5e856f78a4dbf5aef868da8c57e0f43d5c243689b2338404509622b0cf5ee35c",
-      "size": 240464
+      "sha256": "2af2fd3082f31b0372f2c257b1e7814f875d2db818e134e6784047226e7c99fd",
+      "size": 240834
     },
     {
       "category": "addon",
@@ -9916,15 +9916,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/camp_maps.lua",
       "targetPath": "vanacore/soulspire_core/data/camp_maps.lua",
-      "sha256": "995faf01d99f9145b2ae175070c2d7420be4932c2335e87a05a26920442cd422",
-      "size": 3193616
+      "sha256": "7e1f876ad4f85270a383b31b6d23ac213fbbf0f48f9bc77f72411cd121a64e83",
+      "size": 3303522
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/camp_terrain.lua",
       "targetPath": "vanacore/soulspire_core/data/camp_terrain.lua",
-      "sha256": "325baced34f8b90b25197d607b1c9e6f96acc836edb47eaf0f39eac71b689b75",
-      "size": 43405
+      "sha256": "39168eb1fb9488d37ef431b41999f899a69f64e9fb971aef5b5342f8dcff2b42",
+      "size": 43391
     },
     {
       "category": "addon",
@@ -9993,8 +9993,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/modules/camps.lua",
       "targetPath": "vanacore/soulspire_core/modules/camps.lua",
-      "sha256": "5c11b95153a66b75e27d9783f7119a1a1ac098721ce6a70ab7f6f1bc01156fb0",
-      "size": 19625
+      "sha256": "971d27e55a5e80cd85b6063ab82120480882d2c2ececa4110468da64fe941b64",
+      "size": 20234
     },
     {
       "category": "addon",

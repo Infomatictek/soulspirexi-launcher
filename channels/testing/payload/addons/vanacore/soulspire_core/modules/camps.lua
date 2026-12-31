@@ -1,6 +1,8 @@
 -- Soulspire Core / Camps. The server supplies the choices and rechecks the
 -- group at travel time. Only the local map and presentation live here.
 local Map = require('modules.camp_map')
+-- Must match the server's landing catalog, even when the spawn IDs remain unchanged.
+local catalogRevision = '2'
 local Camps = {}
 Camps.__index = Camps
 local modes = { 'auto', 'solo', 'duo', 'trio', 'four', 'five', 'full' }
@@ -116,7 +118,7 @@ function Camps:tick()
         self.serial = self.serial % 999999999 + 1
         self.due, self.wait = nil, now + 6
         local args = string.format('!camp ui %d %s.%d.%d', self.serial, modes[self.mode], self.level, self.party and 1 or 0)
-        if not self.legacy then args = args .. '.' .. self.page end
+        if not self.legacy then args = args .. '.' .. self.page .. '.' .. catalogRevision end
         if not send(args) then self:fail('Cannot contact the camp service.') end
     elseif self.wait and now >= self.wait then
         self:fail('No reply. Refresh or use !camp menu.')
@@ -140,7 +142,7 @@ function Camps:receive(e)
             spot = self.offer.maps[spawn], deadline = self.clock() + 90, nextSample = 0 } or nil
         self.focus:close_hub()
     elseif status == 'invalid' and not self.legacy and not self.sending then
-        -- A server running the previous command only accepts three filters.
+        -- Older servers do not understand the landing revision.
         -- Retry its original view once, never a pick or an alternate warp.
         self.legacy = true
         if self.mode > 4 then self.mode = 1 end
@@ -153,18 +155,28 @@ function Camps:receive(e)
         if not names[mode] or (party == '1') ~= self.party then return true end
         local page, total, sizes = 1, second == '0' and 1 or 2, {}
         if extra ~= '' then
-            local a,b,c,d = extra:match('^|(%d+)|(%d+)|(%d+)|(%d+)$')
-            if not a then return true end
+            local a,b,c,d,revision = extra:match('^|(%d+)|(%d+)|(%d+)|(%d+)|(%d+)$')
+            if revision ~= catalogRevision then
+                self:fail('Camp location changed. The server needs an update.')
+                return true
+            end
             page, total, sizes = tonumber(a), tonumber(b), {tonumber(c), tonumber(d)}
             if page < 1 or page > math.ceil(total / 2) or (second == '0') ~= (2*page > total) then return true end
         end
         local ok, maps = pcall(require, 'data.camp_maps')
         local hasTerrain, terrain = pcall(require, 'data.camp_terrain')
         local ids = { tonumber(first), second ~= '0' and tonumber(second) or nil }
-        if not ok or not hasTerrain or not maps[ids[1]] or not terrain[ids[1]]
-            or (ids[2] and (not maps[ids[2]] or not terrain[ids[2]])) then
-            self:fail('Map missing. Run Sync / Repair on Testing.')
-            return true
+        for _, id in ipairs(ids) do
+            -- A previous service may offer an old pack or the original
+            -- landing of a relocated pack. Never preview a different pin.
+            if ok and extra == '' and (not maps[id] or maps[id].expanded) then
+                self:fail('Camp location changed. The server needs an update.')
+                return true
+            end
+            if not ok or not hasTerrain or not maps[id] or not terrain[id] then
+                self:fail('Map missing. Run Sync / Repair on Testing.')
+                return true
+            end
         end
         self.wait = nil
         self.offer = { page = page, pages = math.ceil(total / 2), sizes = sizes,
