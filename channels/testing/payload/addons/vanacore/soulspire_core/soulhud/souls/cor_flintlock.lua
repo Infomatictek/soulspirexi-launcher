@@ -26,13 +26,11 @@ return function(registry)
             {
                 id          = 'quick_draw',
                 label       = 'Quick Draw',
-                shortLabel  = 'QD',
-                type        = 'charges',
-                style       = 'segmented',
-                min         = 0,
-                max         = 2,
-                maxCharges  = 2,
-                chargeTime  = 10,
+                -- The level 40 charge pool cannot be inferred from the early shot delay.
+                shortLabel  = 'QD timer',
+                type        = 'timer',
+                style       = 'pill',
+                duration    = 10,
                 recastId    = 195,
                 color       = 0xFFD9C38C,
                 compact     = true,

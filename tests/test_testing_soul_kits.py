@@ -170,12 +170,26 @@ class TestingKits(unittest.TestCase):
             end
             assert(roster[guide.open('aegistemplar').index].name == 'Martyr')
             local defs = {}
-            for _, file in ipairs({'cor_flintlock','dnc_mirage_sentinel','ox_effect_souls'}) do
+            for _, file in ipairs({'cor_flintlock','cor_gambler','dnc_mirage_sentinel','ox_effect_souls'}) do
                 dofile('soulhud/souls/' .. file .. '.lua')({registerSoul=function(d) defs[d.key]=d end})
             end
             assert(defs.miragesentinel.branchId==3 and defs.miragesentinel.jobId==19)
             assert(defs.spartan.resources[1].timerKey=='brace_rem')
-            assert(defs.flintlock.resources[2].chargeTime==10)
+            local shot = defs.flintlock.resources[2]
+            assert(shot.type=='timer' and shot.recastId==195 and shot.duration==10)
+            local byId = {}
+            for i, res in ipairs(defs.gambler.resources) do
+                byId[res.id] = res
+                if i <= 3 then
+                    assert(res.visibleWhen and not res.visibleWhen(res, {remaining=0}))
+                    assert(res.visibleWhen(res, {remaining=7}))
+                end
+            end
+            assert(byId.advantage_active.timerKey=='adv_rem' and byId.advantage_active.duration==30)
+            assert(byId.house_debt.timerKey=='debt_rem' and byId.deck_manip.duration==10)
+            assert(byId.deck_manip.format({current=1, remaining=8}):find('3-6',1,true))
+            assert(byId.quick_draw.chargeTime==12 and byId.quick_draw.maxCharges==2)
+            assert(byId.snake_eye.duration==20 and byId.random_deal.duration==35)
             assert(defs.flintlock.resources[3].timerKey=='chamber_rem')
             local bridge = require('core.soulhud_bridge').new('', '')
             local function decode(key, fields)

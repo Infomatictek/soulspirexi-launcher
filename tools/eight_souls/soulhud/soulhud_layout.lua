@@ -494,11 +494,11 @@ BESPOKE.bishop = function(kv)
     local right   = solace == 1 and 'SOLACE ON' or (solace == 2 and 'MISERY ON' or string.format('GRACE %d/3', grace))
     local bar
     if vRem > 0 then
-        bar = timerBar('veil', 'Divine Veil', vRem, 'Idle', 15)
+        bar = timerBar('veil', 'Divine Veil', vRem, 'Idle', math.max(vRem, num(kv, 'veil_dur'), 10))
     elseif wRem > 0 then
         bar = timerBar('ward', 'Ward', wRem, 'Idle', 20)
     else
-        bar = timerBar('grace', 'Sacred Grace', gRem, 'Ready', 30)
+        bar = timerBar('grace', 'Sacred Grace', gRem, '0/3', 30)
     end
     return {
         pips = pips('Grace', grace, 3, 'emerald', grace >= 3, right),
@@ -1088,8 +1088,8 @@ BESPOKE.adventurer = function(kv)
     local songs = num(kv, 'songs')
     local right = ('%d/5 • %dSNG'):format(cad, songs)
     local bar   = eRem > 0
-        and timerBar('encore', 'Encore (+15% Haste)', eRem, 'Idle', 12)
-        or timerBar('cadence', 'Cadence', cRem, 'Idle', 20)
+        and timerBar('encore', 'Encore', eRem, 'Idle', math.max(eRem, num(kv, 'encore_dur'), 12))
+        or timerBar('cadence', 'Cadence', cRem, 'Idle', math.max(cRem, num(kv, 'cadence_dur'), 20))
     return {
         pips = pips('Cadence', cad, 5, 'crimson', eRem > 0 or cad >= 5, right),
         bar  = bar,
@@ -1390,7 +1390,7 @@ BESPOKE.wyvernheart = function(kv)
     local wHpp  = num(kv, 'wyvern_hpp')
     local right = wHpp > 0 and ('WYV ' .. math.floor(wHpp) .. '%') or ('SCALE %d/3'):format(scale)
     local bar   = sRem > 0
-        and timerBar('sanct', 'Dragon Sanctuary', sRem, 'Idle', 12)
+        and timerBar('sanct', 'Dragonscale Sanctuary', sRem, 'Idle', 15)
         or timerBar('wyrm', 'Wyrmscale', rem, 'Idle', 30)
     return {
         pips = pips('Wyrmscale', scale, 3, 'emerald', scale >= 3, right),
@@ -1485,6 +1485,8 @@ BESPOKE.gambler = function(kv)
     local bar
     if debt > 0 then
         bar = { key = 'debt', label = 'HOUSE DEBT', cur = debt, max = 12, countdown = true, fmt = 'sec', warn = true }
+    elseif num(kv, 'du_rem') <= 0 and num(kv, 'adv_rem') > 0 then
+        bar = timerBar('advantage', 'House Advantage', num(kv, 'adv_rem'), 'Idle', 30)
     else
         local tot = num(kv, 'roll_tot')
         bar = {
@@ -1570,7 +1572,7 @@ BESPOKE.animist = function(kv)
     local head   = PUP_HEAD_NAMES[math.floor(num(kv, 'head'))] or 'SOULSOOTH'
     local right  = alive and ('%s %d%%'):format(head, math.floor(mpp)) or ('SPARK %d/3'):format(spark)
     local bar    = aegis > 0
-        and timerBar('aegis', 'Clockwork Aegis', aegis, 'Idle', 12)
+        and timerBar('aegis', 'Clockwork Aegis', aegis, 'Idle', 15)
         or {
             key   = 'auto_mp',
             label = alive and ('Auto HP ' .. math.floor(hpp) .. '% • MP') or 'Automaton',

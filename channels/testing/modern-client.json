@@ -16,7 +16,7 @@
     "packageSize": 96637934,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "This update adjusts how paired Great Axes sit on the backs of male and female Elvaan Berserkers. Close VanaCore and run Sync / Repair on Testing."
+    "notes": "Updated Soul HUD tooltips, Crystal summaries, guides and the action Reference. Close VanaCore and run Sync / Repair on Testing."
   },
   "compat": {
     "profile": "compat",
@@ -29,7 +29,7 @@
     "packageSize": 96637934,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "This update adjusts how paired Great Axes sit on the backs of male and female Elvaan Berserkers. Close VanaCore and run Sync / Repair on Testing."
+    "notes": "Updated Soul HUD tooltips, Crystal summaries, guides and the action Reference. Close VanaCore and run Sync / Repair on Testing."
   },
   "native": {
     "profile": "native",
@@ -42,8 +42,8 @@
     "packageSize": 96637934,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "This update adjusts how paired Great Axes sit on the backs of male and female Elvaan Berserkers. Close VanaCore and run Sync / Repair on Testing.",
+    "notes": "Updated Soul HUD tooltips, Crystal summaries, guides and the action Reference. Close VanaCore and run Sync / Repair on Testing.",
     "independentFlintlockModels": true
   },
-  "manifestVersion": "2.2.3-testing.118"
+  "manifestVersion": "2.2.3-testing.120"
 }

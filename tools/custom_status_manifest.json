@@ -32,7 +32,7 @@
       },
       "isDebuff": false,
       "isShared": false,
-      "soulKey": "faerie"
+      "soulKey": "medic"
     },
     {
       "effectId": 815,
@@ -245,7 +245,7 @@
       "aliases": [],
       "name": "inquisitor_converge",
       "displayName": "Runic Convergence",
-      "tooltip": "Runic energies converge, amplifying elemental potency.",
+      "tooltip": "Combines physical and magical defenses for 10s. Restores HP for each active rune.",
       "flags": [
         "DEATH",
         "ON_ZONE",
@@ -297,7 +297,7 @@
       "aliases": [],
       "name": "lifebinder_font",
       "displayName": "Font of Life",
-      "tooltip": "Vitality is overflowing, enhancing healing potency.",
+      "tooltip": "Reduces damage taken and increases the healing you receive for 12s.",
       "flags": [
         "DEATH",
         "ON_ZONE",
@@ -349,7 +349,7 @@
       "aliases": [],
       "name": "spellblade_conduction",
       "displayName": "Runic Conduction",
-      "tooltip": "Elemental conduction amplifies magic bursts and enfeebles.",
+      "tooltip": "Spend up to 3 stacks on Runic Bolt or Runic Sever for a faster, cheaper, stronger cast.",
       "flags": [
         "DEATH",
         "ON_ZONE",
@@ -475,7 +475,7 @@
       "aliases": [],
       "name": "adventurer_cadence",
       "displayName": "Adventurer Cadence",
-      "tooltip": "Rhythmic cadence boosts movement and combat flow.",
+      "tooltip": "Each stack increases critical hit rate. Use a dagger or sword skill to spend Cadence and trigger Encore.",
       "flags": [
         "DEATH",
         "ON_ZONE",
@@ -501,7 +501,7 @@
       "aliases": [],
       "name": "adventurer_encore",
       "displayName": "Adventurer Encore",
-      "tooltip": "Encore resonance extends and empowers party melodies.",
+      "tooltip": "Boosts Haste, critical rate and weapon skill damage for 12s after a Cadence spend or 15s from the ability.",
       "flags": [
         "DISPELABLE",
         "DEATH",
@@ -527,7 +527,7 @@
       "aliases": [],
       "name": "musician_resonance",
       "displayName": "Musician Resonance",
-      "tooltip": "Harmonic resonance amplifies song potency and magic.",
+      "tooltip": "Offensive songs grant magic attack per stack. Spend up to 3 stacks with Grand Finale.",
       "flags": [
         "DEATH",
         "ON_ZONE",
@@ -605,7 +605,7 @@
       "aliases": [],
       "name": "ronin_stagger",
       "displayName": "Ronin Stagger",
-      "tooltip": "Balanced stance absorbs incoming blows and steadies TP.",
+      "tooltip": "Part of the damage is delayed. The remaining balance comes due over three ticks.",
       "flags": [
         "DEATH",
         "ON_ZONE",
@@ -649,7 +649,7 @@
       },
       "isDebuff": false,
       "isShared": false,
-      "soulKey": "imperial"
+      "soulKey": "imperialarcher"
     },
     {
       "effectId": 839,
@@ -676,7 +676,7 @@
       },
       "isDebuff": false,
       "isShared": false,
-      "soulKey": "imperial"
+      "soulKey": "imperialarcher"
     },
     {
       "effectId": 840,
@@ -712,7 +712,7 @@
       "aliases": [],
       "name": "warlord_ashura",
       "displayName": "Warlord Ashura",
-      "tooltip": "Ashura spirit unleashes relentless multi-hit fury.",
+      "tooltip": "Up to 3 stacks boost weapon skill damage, accuracy, Regain and Subtle Blow.",
       "flags": [
         "DISPELABLE",
         "DEATH",
@@ -757,7 +757,7 @@
       },
       "isDebuff": false,
       "isShared": false,
-      "soulKey": "aegistemplar"
+      "soulKey": "defender"
     },
     {
       "effectId": 843,
@@ -784,7 +784,7 @@
       },
       "isDebuff": false,
       "isShared": false,
-      "soulKey": "aegistemplar"
+      "soulKey": "defender"
     },
     {
       "effectId": 844,
@@ -811,7 +811,7 @@
       },
       "isDebuff": false,
       "isShared": false,
-      "soulKey": "aegistemplar"
+      "soulKey": "defender"
     },
     {
       "effectId": 845,
@@ -1222,8 +1222,8 @@
       "key": "SOLACE_WARD",
       "aliases": [],
       "name": "solace_ward",
-      "displayName": "Solace Ward",
-      "tooltip": "Gentle ward reduces damage taken and aids recovery.",
+      "displayName": "Bishop Ward",
+      "tooltip": "Absorbs incoming damage and reduces damage taken by 8%.",
       "flags": [
         "DISPELABLE",
         "DEATH",
@@ -1241,7 +1241,7 @@
       },
       "isDebuff": false,
       "isShared": false,
-      "soulKey": "medic"
+      "soulKey": "bishop"
     },
     {
       "effectId": 861,
@@ -1250,7 +1250,7 @@
       "aliases": [],
       "name": "sacred_grace",
       "displayName": "Sacred Grace",
-      "tooltip": "Sacred grace enhances Cure potency and MP efficiency.",
+      "tooltip": "Build 3 Grace with Banish I-III, Holy, Sanctuary Pulse or a damaging Bishop club skill with a shield. Each gain refreshes 30s. Curaga I-IV, Esuna or Auspice spends 3 for 10s of Regen within 16 yalms.",
       "flags": [
         "DISPELABLE",
         "DEATH",
@@ -1268,7 +1268,7 @@
       },
       "isDebuff": false,
       "isShared": false,
-      "soulKey": "medic"
+      "soulKey": "bishop"
     },
     {
       "effectId": 862,
@@ -1277,7 +1277,7 @@
       "aliases": [],
       "name": "divine_veil",
       "displayName": "Divine Veil",
-      "tooltip": "Protective veil shields the party from magic and harm.",
+      "tooltip": "Your next single-target Cure shares healing within 16 yalms. Erase or Esuna instead cleanses nearby allies.",
       "flags": [
         "DISPELABLE",
         "DEATH",
@@ -1295,7 +1295,7 @@
       },
       "isDebuff": false,
       "isShared": false,
-      "soulKey": "medic"
+      "soulKey": "bishop"
     },
     {
       "effectId": 863,
@@ -1322,7 +1322,7 @@
       },
       "isDebuff": false,
       "isShared": false,
-      "soulKey": "lightbringer"
+      "soulKey": "templar"
     },
     {
       "effectId": 864,
@@ -1349,7 +1349,7 @@
       },
       "isDebuff": false,
       "isShared": false,
-      "soulKey": "lightbringer"
+      "soulKey": "templar"
     },
     {
       "effectId": 865,
@@ -1358,7 +1358,7 @@
       "aliases": [],
       "name": "azure_catalyst",
       "displayName": "Azure Catalyst",
-      "tooltip": "Azure catalyst amplifies restorative blue magic.",
+      "tooltip": "The fifth qualifying hit or an eligible sword or club skill triggers a party heal, restores your MP and resets Catalyst.",
       "flags": [
         "DISPELABLE",
         "DEATH",
@@ -1385,7 +1385,7 @@
       "aliases": [],
       "name": "osmotic_conduit",
       "displayName": "Osmotic Conduit",
-      "tooltip": "Osmotic conduit shares healing and MP across allies.",
+      "tooltip": "While linked, attacks restore HP and MP to nearby allies. Also reduces magic damage taken.",
       "flags": [
         "DISPELABLE",
         "DEATH",
@@ -1412,7 +1412,7 @@
       "aliases": [],
       "name": "crimson_veil",
       "displayName": "Crimson Veil",
-      "tooltip": "Dancer veil reduces incoming damage with graceful poise.",
+      "tooltip": "Contradance grants 10s of protection after Curing Waltz I-V or Divine Waltz I-II.",
       "flags": [
         "DISPELABLE",
         "DEATH",
@@ -1430,7 +1430,7 @@
       },
       "isDebuff": false,
       "isShared": false,
-      "soulKey": "crimsonduelist"
+      "soulKey": "vampire"
     },
     {
       "effectId": 868,
@@ -1439,7 +1439,7 @@
       "aliases": [],
       "name": "sanguine_waltz",
       "displayName": "Sanguine Waltz",
-      "tooltip": "Sanguine waltz restores HP steadily to nearby allies.",
+      "tooltip": "Sanguine Waltz grants 15s of Regen after the initial heal and cleanse.",
       "flags": [
         "DISPELABLE",
         "DEATH",
@@ -1457,7 +1457,7 @@
       },
       "isDebuff": false,
       "isShared": false,
-      "soulKey": "bloodmaiden"
+      "soulKey": "vampire"
     },
     {
       "effectId": 869,
@@ -1466,7 +1466,7 @@
       "aliases": [],
       "name": "celestial_sanctuary",
       "displayName": "Celestial Sanctuary",
-      "tooltip": "Avatar blessing shields allies and eases recovery.",
+      "tooltip": "A living avatar lets the summoner sustain Regen, Refresh and damage reduction within 20 yalms.",
       "flags": [
         "DISPELABLE",
         "DEATH",
@@ -1493,7 +1493,7 @@
       "aliases": [],
       "name": "celestial_convergence",
       "displayName": "Celestial Convergence",
-      "tooltip": "Astral convergence empowers party wards and summons.",
+      "tooltip": "For 12s, gain 15% damage reduction and +30 magic evasion. Starlight Mend also restores party MP.",
       "flags": [
         "DISPELABLE",
         "DEATH",
@@ -1520,7 +1520,7 @@
       "aliases": [],
       "name": "clockwork_aegis",
       "displayName": "Clockwork Aegis",
-      "tooltip": "Automaton plating projects a protective ward over allies.",
+      "tooltip": "Grants 18% Stoneskin, 12% damage reduction and +30 magic evasion for 15s.",
       "flags": [
         "DISPELABLE",
         "DEATH",
@@ -1538,7 +1538,7 @@
       },
       "isDebuff": false,
       "isShared": false,
-      "soulKey": "clockwork"
+      "soulKey": "animist"
     },
     {
       "effectId": 872,
@@ -1565,7 +1565,7 @@
       },
       "isDebuff": false,
       "isShared": false,
-      "soulKey": "geomancer"
+      "soulKey": "verdant"
     },
     {
       "effectId": 873,
@@ -1574,7 +1574,7 @@
       "aliases": [],
       "name": "canopy_of_the_ancients",
       "displayName": "Canopy of the Ancients",
-      "tooltip": "Ancient canopy shields the party from heavy blows.",
+      "tooltip": "Reduces damage taken by 15% and prevents knockback for 12s.",
       "flags": [
         "DISPELABLE",
         "DEATH",
@@ -1592,7 +1592,7 @@
       },
       "isDebuff": false,
       "isShared": false,
-      "soulKey": "geomancer"
+      "soulKey": "verdant"
     },
     {
       "effectId": 874,
@@ -1628,7 +1628,7 @@
       "aliases": [],
       "name": "dragonscale_sanctuary",
       "displayName": "Dragonscale Sanctuary",
-      "tooltip": "Wyvern sanctuary guards allies from damage and magic.",
+      "tooltip": "Grants 15% Stoneskin, 12% damage reduction and +30 magic evasion for 15s.",
       "flags": [
         "DISPELABLE",
         "DEATH",
@@ -1681,7 +1681,7 @@
       "key": "EFF_OX_SUP_CHAIN",
       "aliases": [],
       "name": "ox_sup_chain",
-      "displayName": "Overlords Chain",
+      "displayName": "Soulspire Chain",
       "tooltip": "Party chain surge: skillchain and multi-hit potency up.",
       "flags": [
         "DISPELABLE",
@@ -1708,7 +1708,7 @@
       "key": "EFF_OX_SUP_WARD",
       "aliases": [],
       "name": "ox_sup_ward",
-      "displayName": "Overlords Ward",
+      "displayName": "Soulspire Ward",
       "tooltip": "Party defensive ward: damage taken reduced, magic evasion up.",
       "flags": [
         "DISPELABLE",
@@ -1811,7 +1811,7 @@
       "aliases": [],
       "name": "house_debt",
       "displayName": "House Debt",
-      "tooltip": "Gambler debt weighs heavily until cleared by the next roll.",
+      "tooltip": "Busting blocks new rolls. Use Fold to clear House Debt and the roll lock.",
       "flags": [
         "DEATH",
         "ON_JOBCHANGE"
@@ -1836,7 +1836,7 @@
       "aliases": [],
       "name": "card_counting",
       "displayName": "Card Counting",
-      "tooltip": "Tracking the deck sharpens precision and Double-Up odds.",
+      "tooltip": "For 10s, Fire or Light restricts your next Double-Up to 3-6. Ice or Water restricts it to 1-3.",
       "flags": [
         "DEATH",
         "ON_ZONE",
@@ -1862,7 +1862,7 @@
       "aliases": [],
       "name": "house_advantage",
       "displayName": "House Advantage",
-      "tooltip": "Odds are stacked in your favor, boosting luck and potency.",
+      "tooltip": "Your next roll or Double-Up is forced to XI. Use it within 30s.",
       "flags": [
         "DEATH",
         "ON_ZONE",

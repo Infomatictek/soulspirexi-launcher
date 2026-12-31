@@ -38,16 +38,16 @@ return function(registry)
     registry.registerSoul({
         key = 'wyvernheart', name = 'Wyvernheart', jobAbr = 'DRG', accentColor = 0xFFE09A60,
         resources = {
-            timer('dragonscale', 'Dragonscale', 'Scale', 'scale_rem', 0xFFE09A60),
+            timer('dragonscale', 'Wyrmscale', 'Scale', 'wyrmscale_rem', 0xFFE09A60),
             timer('dragonscale_sanctuary', 'Dragonscale Sanctuary', 'Sanct', 'sanct_rem', 0xFFE0C080),
         },
     })
     registry.registerSoul({
         key = 'buccaneer', name = 'Blackwake', jobAbr = 'COR', accentColor = 0xFF40B0E0,
         resources = {
-            timer('house_advantage', 'House Advantage', 'Advantage', 'adv_rem', 0xFF40B0E0),
-            timer('card_counting', 'Card Counting', 'Cards', 'cc_rem', 0xFF9ADB5E),
-            timer('house_debt', 'House Debt', 'Debt', 'debt_rem', 0xFF4455EE),
+            stacks('grapeshot', 'Grapeshot', 'Shot', 'grapeshot', 3, 0xFF40B0E0),
+            timer('salt_spray', 'Salt Spray', 'Spray', 'saltspray_rem', 0xFF9ADB5E),
+            timer('galleon', 'Galleon', 'Roll', 'galleon_rem', 0xFF4455EE),
         },
     })
     registry.registerSoul({

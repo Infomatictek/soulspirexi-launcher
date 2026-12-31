@@ -32,6 +32,18 @@ end
 
 local kinds = { ability = 'Ability', trait = 'Trait', spell = 'Spell', weaponskill = 'Weapon skill' }
 
+local function timing(action)
+    local recast = action.recast or ''
+    if recast == '' then return '' end
+    -- Keep the native help verbatim. Avoid repeating an existing cooldown.
+    local detail = action.description or ''
+    if detail:match(' (%d+s) recast%.$') == recast or detail:match(' (%d+s) base recast%.$') == recast then
+        return ''
+    end
+    if recast:find(' ', 1, true) then return ' / Recast ' .. recast end
+    return ' / ' .. recast .. ' recast'
+end
+
 function Guide:paragraphs()
     local entry = roster[self.index]
     if not self.reference then return entry.lines end
@@ -44,9 +56,7 @@ function Guide:paragraphs()
                 if action.kind == 'spell' then hasSpells = true end
                 local level = tonumber(action.unlockLevel)
                 local title = (level and ('Lv. ' .. level .. ' ') or '') .. action.name
-                local recast = action.recast or ''
-                lines[#lines + 1] = '#' .. title .. ' / ' .. (kinds[action.kind] or 'Action')
-                    .. (recast ~= '' and (' / ' .. recast .. ' recast') or '')
+                lines[#lines + 1] = '#' .. title .. ' / ' .. (kinds[action.kind] or 'Action') .. timing(action)
                 lines[#lines + 1] = action.description
             end
         end

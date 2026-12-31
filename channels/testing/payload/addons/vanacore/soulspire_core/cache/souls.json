@@ -1,6 +1,6 @@
 {
-  "contentHash": "80345b34b7b9",
-  "contentVersion": "2026.11.22-66-souls-approved+6b17bae4.80345b34b7b9",
+  "contentHash": "8a6663135d9b",
+  "contentVersion": "2026.11.22-66-souls-approved+6b17bae4.8a6663135d9b",
   "entitiesVersion": "2026.11.22-phase4-complete",
   "idLockStatus": "locked",
   "minCoreSchemaVersion": 1,
@@ -301,7 +301,7 @@
         "Equip a club and shield. Both stances unlock at level 10 and share a ten-minute cooldown. Switch when you have no enmity.",
         "Vigil Ward protects one ally. Chapel Ward covers the party within 16 yalms. Ordinary Cures grant no ward.",
         "Afflatus Solace spreads protection and attacks from up to 20 yalms away.",
-        "Afflatus Misery mirrors Vigil Ward onto you. Melee hits reinforce your ward and restore MP."
+        "Afflatus Misery mirrors Vigil Ward onto you. Melee hits reinforce your ward and restore MP. Banish I–III, Holy, Sanctuary Pulse and damaging Bishop club skills with a shield build Sacred Grace. Gains refresh 30 seconds. At 3, Curaga I–IV, Esuna or Auspice spends the stacks for 10 seconds of party Regen within 16 yalms. Ordinary Cure leaves the stacks unchanged."
       ],
       "icon": "bishop",
       "iconPath": "crystalsocket/assets/bishop.png",
@@ -1359,13 +1359,7 @@
         "bst_dps_ability_590",
         "bst_dps_ability_597",
         "bst_dps_ability_763",
-        "bst_dps_ability_899",
-        "bst_dps_ability_bestial-loyalty",
-        "bst_dps_ability_call-beast",
-        "bst_dps_ability_fight",
-        "bst_dps_ability_heel",
-        "bst_dps_ability_ready",
-        "bst_dps_ability_reward"
+        "bst_dps_ability_899"
       ],
       "branchId": 1,
       "calling": "strikers",
@@ -1416,7 +1410,7 @@
       "canonicalKey": "alphawarden",
       "displayName": "Alpha Warden",
       "highlights": [
-        "Passives (Lv10/30/50/70+): +14/18/22/26% Max HP (Master & Pet), +8/14/20/26 VIT/CHR, +14/20/26/32% DEF, -12/15/18/22% Master DT (-30% Pet DT + 100% AoE/Conal immunity), +60/80/100/120 Enmity & +25-60% Retention, +15-50 Axe, +10-22% Guard/Parry, 15s Ready CD.",
+        "Passives (Lv10/30/50/70+): +20/25/30/35% Master HP, +14/18/22/26% Pet HP, +8/14/20/26 VIT/CHR, +14/20/26/32% DEF, -12/15/18/22% Master DT (-30% Pet DT + 100% AoE/Conal immunity), +60/80/100/120 Enmity & +25-60% Retention, +15-50 Axe, +10-22% Guard/Parry, 15s Ready CD.",
         "Tank Beast Roster (0 Jugs): Bestial Loyalty (5s CD) cycles Crab / Beetle / Tortoise / Tiger; Call Beast (15s CD, usable in combat) summons @ 100% Master level; Zero-Biscuit Reward (25s CD) heals both 20% + 2 cleanse + 12s Hybrid Regen.",
         "Always-On 50% Soul-Link & Cure Mirroring: splits 50% Master damage to Pet (pauses <15% HP), funnels 100% Pet melee & Ready enmity to Master, mirrors 60% Cure/Waltz/Regen + 100% overheal to Pet; 1H Axe WSs heal Pet 15-25% + Cripple.",
         "Tank-Reworked Ready Skills: grant Master +100 TP, heavy enmity, and spec utility (Crab DEF/MDT/Stoneskin/Cripple/Breach; Beetle Guard/Stun/Slow+Expose/Spoil; Tortoise DT+KB-Immune/Stun+Breach/AccDown; Tiger Para+Cripple/PackTP/Heal).",
@@ -1452,11 +1446,7 @@
         "bst_support_ability_582",
         "bst_support_ability_583",
         "bst_support_ability_585",
-        "bst_support_ability_597",
-        "bst_support_ability_call-beast",
-        "bst_support_ability_fight",
-        "bst_support_ability_heel",
-        "bst_support_ability_stay"
+        "bst_support_ability_597"
       ],
       "branchId": 3,
       "calling": "tacticians",
@@ -1858,7 +1848,7 @@
       "canonicalKey": "kurogane",
       "displayName": "Shinobi",
       "highlights": [
-        "Tier 1 Damage: PHYS_DMG_DEALT, MAG_DMG_DEALT, and RANGED_DMG_DEALT remain at 0 (full DPS scaling).",
+        "Your physical, magical and ranged attacks deal full damage.",
         "Passives (Lv10/30/50/70+): +10/16/22/28 STR & DEX, +15/25/35/50 Katana skill, +8/12/16/20% Attack, +5/8/12/16% WS damage, +5/8/11/14 Double Attack, +5/10/15/20 Store TP, and -20/-25/-30/-40 Enmity.",
         "Shadow Squadron (Utsusemi Ichi @ Lv10 / Ni @ Lv30): Summons 2 or 3 offensive shadow clones (max 5 active, 25-30s lifetime, up to 170 HP at Lv75, zero defensive shadows) that copy your appearance and independently attack your engaged target.",
         "Feint -> Switch -> Cascade Tactical Cycle: 2 distinct living clones landing verified hits within 6s establish Feint Ready (20s). Issue varied squad commands (False Assault, Mirror Step, Crosscut, Shadow Pin, Thunder Relay, Final Mirage, Shadow Legion, Phantom Assault) to advance Feint -> Switch -> Cascade and unleash a capped coordinated strike.",
@@ -1907,7 +1897,7 @@
       "canonicalKey": "kagemusha",
       "displayName": "Kagemusha",
       "highlights": [
-        "Passives (Lv10/30/50/70+): +12/16/20/25% Max HP, +8/14/20/26 VIT & AGI, +10/16/22/28% DEF, -6/9/12/16% DT, +12/20/28/38 MEVA, +8/12/16/20% Parry (Inquartata), +60/80/100/120 Enmity & +25/35/45/60% Retention.",
+        "Passives (Lv10/30/50/70+): +18/22/26/30% Max HP, +8/14/20/26 VIT & AGI, +10/16/22/28% DEF, -6/9/12/16% DT, +12/20/28/38 MEVA, +8/12/16/20% Parry (Inquartata), +60/80/100/120 Enmity & +25/35/45/60% Retention.",
         "Dual Katana & Ninjutsu Mastery: +15/25/35/50 Katana & Ninjutsu skill, +15/22/30/38 Subtle Blow, -20/30/40/50% Ninjutsu Cast Time, 100% SIRD, and 0 Ninja Tool consumption.",
         "Shadow Economy & Kawarimi Ash: Ichi (3 shadows, 1.5s/18s) & Ni (4 shadows, 1.2s/28s) overwrite cleanly; broken shadows grant +35 TP, VE, Shadow Smoke (-4% ATTP/MATT, -6 ACC/stack, max 4), and +1 Kawarimi Ash; AoEs consume max 2 shadows w/ 50% bleedthrough.",
         "Katana WS Sustain & Custom JAs: Katana WSs refresh Shadow Smoke & spend 3 Ash for +1 shadow + 8/10/12/14% HP; Kage Bunshin (45s CD: +3 shadows, 1 cleanse, -15% MDT 6s); Smoke Lotus (30s CD: 4x Shadow Smoke, 20% Slow, +2 Ash).",
@@ -1973,9 +1963,7 @@
       "abbreviation": "HLC",
       "abilityIds": [
         "drg_dps_ability_578",
-        "drg_dps_ability_579",
-        "drg_dps_ability_high-jump",
-        "drg_dps_ability_jump"
+        "drg_dps_ability_579"
       ],
       "branchId": 1,
       "calling": "strikers",
@@ -2009,8 +1997,7 @@
       "abbreviation": "DRW",
       "abilityIds": [
         "drg_tank_ability_577",
-        "drg_tank_ability_578",
-        "drg_tank_ability_jump"
+        "drg_tank_ability_578"
       ],
       "branchId": 2,
       "calling": "vanguard",
@@ -2061,10 +2048,10 @@
       "displayName": "Wyvernheart",
       "highlights": [
         "Passives (Lv10/30/50/70+): +14/18/22/28% Max HP, +10/16/22/28 VIT/MND/STR, +20/28/36/45% Cure/Breath Potency, +15/20/25/30% Subtle Blow, +15/25/35/50 Polearm, +10/14/18/22% Parry (Inquartata), -25/35/45/60 Enmity; Wyvern +40/50/60/75% HP, -40% DT, -60 Enmity & 100% AoE Breath/Magic resist.",
-        "Lv.10+ Kit & Polearm Triage: Unlocks Call Wyvern (15s CD, in-combat, 100% HP), Jump, High Jump, Spirit Link, and Restoring Breath @ Lv.10+ (Super Jump @ Lv.50+); Polearm WSs command Wyvern Crimson Triage (18/21/24/28% DRG Max HP on lowest-HP ally + overheal -> 12% Stoneskin) + 1 Wyrmscale (max 3).",
-        "Distinct Jump Directives & Spirit Link: Jump (20s CD, +150 TP, +1 Wyrmscale, 2 lowest-HP allies Hybrid Regen 15 + 2.2% Max HP/t + 1 Erase); High Jump (35s CD, +1 Wyrmscale, 15y 2-debuff party cleanse + 10% Stoneskin); Spirit Link (15s CD, 0 HP cost, 22/25/28/32% single-target heal + 2 Erase + 40% Wyvern HP + 1 Wyrmscale).",
-        "Restoring Breath & Super Jump: Restoring Breath (20s CD) spends 0..3 Wyrmscale for 14/20/26/32% DRG Max HP party heal (3 stacks -> 15% Dragonscale Stoneskin); Super Jump (75s CD) wipes enmity, hides Wyvern 8s, and grants 3 Wyrmscale (Spirit Surge halves Jump CDs & +2 Wyrmscale).",
-        "Wyrmblood Pulse (45s CD, 24% DRG Max HP party heal + 2-debuff cleanse + resets Jump/High Jump) & Dragonscale Sanctuary (75s CD, 15s: 15% Max HP Stoneskin, Knockback Immune & shared Ward -12% DMG / +30 MEVA)."
+        "Call Wyvern (1200s) summons your partner. Spirit Link (90s) heals an ally and your wyvern, removes two ailments and builds one Wyrmscale.",
+        "Distinct Jump Directives & Spirit Link: Jump (60s CD, +150 TP, +1 Wyrmscale, 2 lowest-HP allies Hybrid Regen 15 + 2.2% Max HP/t + 1 Erase); High Jump (120s CD, +1 Wyrmscale, 15y 2-debuff party cleanse + 10% Stoneskin); Spirit Link (90s CD, 0 HP cost, 22/25/28/32% single-target heal + 2 Erase + 40% Wyvern HP + 1 Wyrmscale).",
+        "Restoring Breath & Super Jump: Restoring Breath (60s CD) spends 0..3 Wyrmscale for 14/20/26/32% DRG Max HP party heal (3 stacks -> 15% Dragonscale Stoneskin); Super Jump (180s CD) wipes enmity, hides Wyvern 8s, and grants 3 Wyrmscale (Spirit Surge grants 2 Wyrmscale).",
+        "Wyrmblood Pulse (45s CD, 24% DRG Max HP party heal + 2-debuff cleanse + resets Jump/High Jump) & Dragonscale Sanctuary (75s CD, 15s: 15% Max HP Stoneskin, shared Ward -12% DMG / +30 MEVA)."
       ],
       "icon": "wyvernheart",
       "iconPath": "crystalsocket/assets/wyvernheart.png",
@@ -2078,7 +2065,7 @@
       "roleCategory": "healer",
       "roleLabel": "Healer",
       "spellIds": [],
-      "summary": "Pure martial Dragon-Blood Lancer & Wyvern Triage Healer (Lv10+, Polearm): unlocks Call Wyvern, Jumps, Spirit Link, and Restoring Breath @ Lv10+, weaves Wyrmscale stacks into scaled AoE Healing Breaths, and commands Wyvern Crimson Triage on Polearm WSs.",
+      "summary": "Pure martial Dragon-Blood Polearm and Wyvern triage healer (Lv. 10+, Polearm): unlocks Call Wyvern, Jumps, Spirit Link, and Restoring Breath from Lv. 10+, builds Wyrmscale stacks into Max-HP-scaled party Healing Breaths, and commands Wyvern Crimson Triage on Polearm weapon skills.",
       "traitIds": [
         "drg_healer_trait_wyrmblood-breath"
       ],
@@ -2150,10 +2137,10 @@
       "displayName": "Celestial",
       "highlights": [
         "Passives (Lv10/30/50/70+): +14/18/22/28% HP & MP, +12/18/24/32 MND & CHR, +18/26/34/42% Cure & Ward Potency, +15/25/35/45% Fast Cast, -25/35/45/60 Enmity, +5/8/11/15 MP/tick Refresh, -100% Avatar Perpetuation.",
-        "Astral Avatar Resonance: Summoned Avatar projects Celestial Sanctuary (15y): 12/16/20/24 + 1.5% Max HP/t Regen, +4/6/8/10 MP/t Refresh, -10% DT.",
+        "Keep your avatar alive. Celestial Sanctuary grants Regen, Refresh and damage reduction to party members within 20 yalms of you.",
         "Ward-Loop & Starlight Mend: Blood Pact: Ward has a flat 12s recast (6s Apogee); Wards and Staff/Club WSs heal Avatar 50% HP and pulse 15% Max HP party heal.",
-        "JA Enhancements: Elemental Siphon (20s CD, 45% MP without dismissing Avatar + 20% AoE heal) & Astral Flow (5s Ward CD, 25% Stoneskin).",
-        "Astral Benediction (22s CD, 32% HP AoE heal + 3-debuff cleanse + Reraise III) & Celestial Convergence (25s CD, 12s -18% DT + +30 MEVA + 10% MP per Ward/WS)."
+        "JA Enhancements: Elemental Siphon (300s base recast, 45% MP without dismissing Avatar + 20% AoE heal) & Astral Flow (5s Ward CD, 25% Stoneskin).",
+        "Astral Benediction (22s CD, 20y, 32% HP AoE heal + 3-debuff cleanse + Reraise III) & Celestial Convergence (25s CD, 20y, 12s -15% DT + +30 MEVA + 10% MP per Ward/WS)."
       ],
       "icon": "celestial",
       "iconPath": "crystalsocket/assets/celestial.png",
@@ -2169,7 +2156,7 @@
       "roleCategory": "healer",
       "roleLabel": "Healer",
       "spellIds": [],
-      "summary": "Astral Avatar Conduit, Sanctuary & Ward-Reset Healer (Lv10+): projects a 15y Celestial Sanctuary aura from your Avatar, resets Blood Pact: Ward to 12s (6s in Apogee / 5s in Astral Flow), and pulses Starlight Mend on Wards and WSs.",
+      "summary": "Keep your avatar alive to project Celestial Sanctuary around yourself. Use Blood Pact: Ward for party support and time Celestial Convergence before heavy damage.",
       "traitIds": [
         "smn_healer_trait_astral-sanctuary"
       ],
@@ -2289,9 +2276,9 @@
       "highlights": [
         "Passives (Lv10/30/50/70+): Dual Wield @ Lv10+ (+15/20/25/30% DW), +12/16/20/25% HP & MP, +10/16/22/28 MND & INT, +18/26/34/42% Cure Potency, +15/25/35/45% Fast Cast, -25/35/45/60 Enmity, +4/6/8/12 MP/tick Refresh, 100% SIRD in Diffusion/Unbridled.",
         "Azure Mending & AoE Diffusion: Healing Blue Magic splashes to all party members within 15y at 85% potency.",
-        "Sanguine Catalyst: Dual-wield hits stack Azure Catalyst (max 5); at 5 stacks or on Sword/Club WS, unleashes Azure Mending Wave (12/16/20/24% Max HP AoE heal + 6% Max MP).",
-        "JA Enhancements: Diffusion (20s CD) & Azure Lore (doubles Azure Mending Wave heals).",
-        "White Wind Surge (20s CD, 28% HP AoE heal + 2-debuff cleanse + 15% Stoneskin) & Osmotic Conduit (25s CD, 12s -10% MDT + 3% HP / 2% MP party siphon per swing)."
+        "Dual-wield to build Azure Catalyst. The fifth qualifying hit or an eligible sword or club skill immediately triggers a Mending Wave and resets the counter. Party members regain HP and you regain MP.",
+        "JA Enhancements: Diffusion (600s CD) & Azure Lore (doubles Azure Mending Wave heals).",
+        "White Wind Surge (40s) heals, cleanses and shields nearby allies. Osmotic Conduit (60s) restores each recipient’s HP and MP when you attack during its 12 seconds."
       ],
       "icon": "magus",
       "iconPath": "crystalsocket/assets/magus.png",
@@ -2305,7 +2292,7 @@
       "roleCategory": "healer",
       "roleLabel": "Healer",
       "spellIds": [],
-      "summary": "Azure Alchemist, Dual-Wielding Siphon-Healer & Blue Magic Mender (Lv10+): splashes Blue Magic heals across the party, builds Azure Catalyst on dual-wield hits/WSs, and links blades to allies via Osmotic Conduit.",
+      "summary": "Dual-wielding Blue Mage combat healer (Lv. 10+): splashes healing Blue Magic across the party, builds Azure Catalyst on melee hits and weapon skills, and siphons HP and MP for allies through Osmotic Conduit.",
       "traitIds": [
         "blu_healer_trait_azure-diffusion",
         "blu_healer_trait_dual-wield"
@@ -2325,7 +2312,7 @@
       "canonicalKey": "azurebastion",
       "displayName": "Chrysalis",
       "highlights": [
-        "Passives (Lv10/30/50/70+): +14/18/22/26% Max HP, +8/14/20/26 VIT/STR/MND, +14/20/26/32% DEF, -8/11/14/18% DT, +25/35/45/60 Enmity & +25/35/45/60% Enmity Retention.",
+        "Passives (Lv10/30/50/70+): +20/25/30/35% Max HP, +8/14/20/26 VIT/STR/MND, +14/20/26/32% DEF, -8/11/14/18% DT, +25/35/45/60 Enmity & +25/35/45/60% Enmity Retention.",
         "Early Dual Wield & Mastery: Unlocks Dual Wield at Lv.10+ (-15/20/25/30% delay), +15/25/35/50 Sword/Club/Blue skill, +14/20/26/32% Parry, +20/30/40/50% Fast Cast, and 100% SIRD.",
         "Monster-Core Carapace: Physical Blue Magic (Head Butt, Sudden Lunge, Bludgeon, Smite of Rage, Heavy Strike, Goblin Rush) deals 3x VE, costs -30% MP, and grants Chitin Carapace (max 5: +4% DEF & -3% DT each for 15s); Defensive spells gain +35% potency & +6% Max MP at 3+ stacks.",
         "Azure Assimilation: Sword/Club WS grants Azure Surge (6s) making your next Blue Magic spell instant-cast, 0 MP, with an AoE 8y volatile enmity pulse.",
@@ -2374,7 +2361,7 @@
       "highlights": [
         "Passives (Lv10/30/50/70+, Gun): +15/22/30/40% R.Atk & M.Atk, +20/30/40/50% Snapshot & Rapid Shot, +10/14/18/22% Ranged Crit, +15/25/35/50 Marksmanship, -15/20/25/35 Enmity.",
         "Deadeye Chamber (Phantom Roll, 15s CD, self-only): +15/20/25/30% Ranged/Magic WS DMG & +15% Ranged Crit DMG for 30s.",
-        "Powder Mark (Quick Draw, 10s charge, 2 charges): marks target for 10s; Marksmanship WS detonates +20% elemental dmg & refunds +150 TP.",
+        "Powder Mark (Quick Draw, 10s below Lv.40, shared charges from Lv.40): marks target for 10s; Marksmanship WS detonates +20% elemental dmg & refunds +150 TP.",
         "Crystal JAs: Hair Trigger (30s CD, +30% Snapshot & +25% WS DMG / -15% DEF), Broadside Salvo (22s CD, 20y single-target 2.0-3.2x shot, +250 TP, +1 QD charge)."
       ],
       "icon": "flintlock",
@@ -2389,7 +2376,7 @@
       "roleCategory": "dps",
       "roleLabel": "Damage",
       "spellIds": [],
-      "summary": "Tier 1 Pure Damage Corsair spec (Lv10+): Deadeye Chamber, Powder Mark Quick Draw detonations, zero self-healing, and full Card recycle. Only ranged weapon skills spend bullets.",
+      "summary": "Pure single-target Gun damage Corsair (Lv. 10+): replaces party rolls with Deadeye Chamber, primes Powder Mark via Quick Draw for Marksmanship weapon-skill detonations. Red Powder provides incidental HP recovery. Ranged weapon skills spend bullets.",
       "traitIds": [
         "cor_ranged_dps_trait_flintlock-deadeye"
       ],
@@ -2464,7 +2451,7 @@
       "canonicalKey": "buccaneer",
       "displayName": "Blackwake",
       "highlights": [
-        "Passives (Lv10/30/50/70+): +14/18/22/26% Max HP, +8/14/20/26 VIT/AGI, +12/18/24/30% DEF, -8/11/14/18% DT, +12/16/20/24% Parry, +60/80/100/120 Enmity & +25..60% Retention.",
+        "Passives (Lv10/30/50/70+): +20/25/30/35% Max HP, +8/14/20/26 VIT/AGI, +12/18/24/30% DEF, -8/11/14/18% DT, +12/16/20/24% Parry, +60/80/100/120 Enmity & +25..60% Retention.",
         "Galleon's Roll (20s CD, self-only): -12% DT, +20% DEF, +25 Enmity for 60s.",
         "Point-Blank Pistol (1H Sword WS): strictly single-target enmity blast, heals 8/10/12/14% Max HP, +1 Grapeshot (max 3); Quick Draw consumes Grapeshot for 6%/stack Stoneskin + utility.",
         "Crystal JAs: Grapeshot Broadside (25s CD, single-target 12y enmity + Blind + Slow + 2 Grapeshot), Iron Hull (45s CD, -18% DT, Knockback Immunity, 20% heal + cleanse)."
@@ -2515,10 +2502,10 @@
       "canonicalKey": "vanguard",
       "displayName": "Ironlink",
       "highlights": [
-        "Passives (Lv10/30/50/70+, H2H): +14/18/22/28% Master & Pet HP, +8/14/20/26 VIT/DEX, +14/20/26/32% DEF, -10/13/16/20% Master DT, -35% Pet DT + 100% AoE/Conal Immunity, +60/80/100/120 Enmity, +12/16/20/24% Guard, +15/25/35/50 H2H & Auto Melee.",
-        "Single-Target Valoredge AI: Strobe (12s CD Provoke + -20 ACC Blind), Shield Bash (18s CD 2s NM-safe Stun), Cannibal Blade (20% Auto Max HP heal + VE), Ventriloquy (20s CD swap + 25% VE + -18% DT 8s).",
-        "H2H WS & Repair: H2H WSs heal Valoredge 18% HP, grant Master 10% Alloy Plating Stoneskin (12s) & inflict EFF_OX_DEB_CRIPPLE; Repair (25s CD, 0 oil) heals Valoredge 50% + Master 18% + 1-debuff cleanse.",
-        "Custom JAs: Clockwork Bulwark (35s CD, 12s 50% hit split reduced by 25%, -15% DT & Knockback Immunity) & Hydraulic Slam (22s CD, ST 6y strike + 2s Stun + EFF_OX_DEB_BREACH)."
+        "Passives (Lv10/30/50/70+, H2H): +18/23/28/33% Master HP, +14/18/22/28% Pet HP, +8/14/20/26 VIT/DEX, +14/20/26/32% DEF, -10/13/16/20% Master DT, -35% Pet DT + 100% AoE/Conal Immunity, +60/80/100/120 Enmity, +12/16/20/24% Guard, +15/25/35/50 H2H & Auto Melee.",
+        "Single-Target Valoredge AI: Strobe (12s CD Provoke + -20 ACC Blind), Shield Bash (18s CD 2s NM-safe Stun), Cannibal Blade (20% Auto Max HP heal + VE), Ventriloquy (60s CD swap + 25% VE + -18% DT 8s).",
+        "H2H WS & Repair: H2H WSs heal Valoredge 18% HP, grant Master 10% Alloy Plating Stoneskin (12s) & inflict Cripple; Repair (25s CD, 0 oil) heals Valoredge 50% + Master 18% + 1-debuff cleanse.",
+        "Custom JAs: Clockwork Bulwark (35s CD, 12s 50% hit split reduced by 25%, -15% DT & Knockback Immunity) & Hydraulic Slam (22s CD, ST 6y strike + 2s Stun + Breach)."
       ],
       "icon": "vanguard",
       "iconPath": "crystalsocket/assets/vanguard.png",
@@ -2569,10 +2556,10 @@
       "displayName": "Patchwork",
       "highlights": [
         "Passives (Lv10/30/50/70+): +14/18/22/28% Max HP, +10/16/22/28 MND/VIT/DEX, +18/26/34/42% Cure & Repair Potency, +15/20/25/30% Subtle Blow, +10/14/18/22% Guard, +15/25/35/50 H2H & Auto Melee/Magic, -25/35/45/60 Enmity, 100% Overload Immunity.",
-        "Automaton Medic (Harlequin/Stormwaker/Soulsoother): +40/50/60/75% HP/MP, -35% DT, +40/50/60/70% Fast Cast, +6/9/12/16 MP/t Refresh, -60 Enmity, 100% AoE/Breath resist, and built-in Cure I-V, Erase & -na White Magic @ Lv10+.",
-        "Maneuver Directives (10s shared CD): Light (16/19/22/25% single-target mend + 15/30/45% Cure splash), Water (+12% Auto MP, 1 Erase + 12y Hybrid Regen mist), Earth (12% Stoneskin + Cure overheal -> 18% Stoneskin).",
-        "H2H Synchronized Overclock: H2H WSs restore +10% Auto MP, shave -4s Auto recasts, grant +1 Aether Cell (max 3), and fire Light/Water/Earth pulses; Repair (30s CD, 0 oil, 50% Auto HP/MP + 12s Hybrid Regen); Ventriloquy/Cooldown (30s CD, -40% Enmity + 1 Cell).",
-        "Aether Overhaul (45s CD, spends 0..3 Cells for 16/21/26/31% party+pet heal, 2-3 cleanse & Auto reset) & Clockwork Aegis (75s CD, 15s: 18% Stoneskin + shared Ward -12% DMG / +30 MEVA)."
+        "Your automaton has built-in White Magic for healing, enhancements and status removal. Light, Water and Dark Maneuvers guide its priorities.",
+        "Light can immediately heal an ally at or below 65% HP. Water spreads Regen within 20 yalms. Dark restores automaton MP over time.",
+        "H2H Synchronized Overclock: H2H WSs restore +10% Auto MP, shave -4s Auto recasts, grant +1 Aether Cell (max 3), and fire Light/Water/Dark pulses; Repair (30s CD, 0 oil, 50% Auto HP/MP + 12s Hybrid Regen); Ventriloquy (60s) sheds enmity. Cooldown (300s) reduces burden. Both grant a cell.",
+        "Aether Overhaul (45s) spends up to three cells to heal allies and pets below 85% HP within 15 yalms. It cleanses and resets automaton recasts even at full HP. Clockwork Aegis (75s) grants 15s of Stoneskin, 12% damage reduction and +30 magic evasion."
       ],
       "icon": "animist",
       "iconPath": "crystalsocket/assets/animist.png",
@@ -2586,7 +2573,7 @@
       "roleCategory": "healer",
       "roleLabel": "Healer",
       "spellIds": [],
-      "summary": "Pure martial Automaton Medic & Tactical Maneuver Healer (Lv10+, Hand-to-Hand): unlocks Activate, Repair, Ventriloquy, Cooldown, and Light/Water/Earth Maneuvers @ Lv10+ with built-in Automaton White Magic, 0% Overload, and H2H Synchronized Overclock.",
+      "summary": "Martial Automaton Medic and tactical maneuver healer (Lv. 10+, Hand-to-Hand): pairs built-in Automaton White Magic and full Overload Immunity with Light/Water/Dark Maneuver directives and Hand-to-Hand Synchronized Overclock.",
       "traitIds": [
         "pup_healer_trait_clockwork-medic"
       ],
@@ -2661,8 +2648,8 @@
         "Passives (Lv10/30/50/70+): +14/18/22/28% HP, +10/16/22/28 DEX/AGI/CHR, +20/30/40/50% Waltz Potency, +15/22/30/38% Subtle Blow, +10/15/20/25 Store TP, +12/18/24/30 TP/tick Regain, -25/35/45/60 Enmity.",
         "Crimson Drain Samba: Party (15y) heals for 18/24/30/36% of physical damage dealt; overhealing converts into Crimson Veil Stoneskin (up to 20% Max HP).",
         "Sanguine Flourish: Steps grant +2 FM & 10% party heal; Dagger/Throwing WSs consume up to 5 FM for 6%/FM AoE heal + party cleanse.",
-        "JA Enhancements: Trance (0 TP Waltzes, infinite FMs, 2x Drain Samba) & Contradance (15s CD, +100% Waltz & -15% DT 10s).",
-        "Sanguine Waltz (18s CD, 200 TP: 30% HP AoE heal + 2-debuff cleanse + 25 + 3.5% Max HP/t Regen) & Nocturne Feast (25s CD: drains 15% foe HP into party HP + 250 TP + 5 FMs)."
+        "JA Enhancements: Trance (0 TP Waltzes, infinite FMs, 2x Drain Samba). Contradance empowers Curing Waltz I–V or Divine Waltz I–II and grants Crimson Veil. Sanguine Waltz does not trigger it.",
+        "Sanguine Waltz (18s CD, 200 TP: 30% HP AoE heal + 2-debuff cleanse + 25 + 3.5% Max HP/t Regen) & Nocturne Feast (25s CD: drains a portion of current enemy HP capped by your Max HP into party HP + 250 TP + 5 FMs)."
       ],
       "icon": "vampire",
       "iconPath": "crystalsocket/assets/vampire.png",
@@ -2724,7 +2711,10 @@
         "dnc_tank_ability_fan-dance",
         "dnc_tank_ability_pirouette-deflect",
         "dnc_tank_ability_quickstep",
-        "dnc_tank_ability_violent-flourish"
+        "dnc_tank_ability_violent-flourish",
+        "dnc_tank_ability_curing-waltz-ii",
+        "dnc_tank_ability_curing-waltz-iii",
+        "dnc_tank_ability_building-flourish"
       ],
       "branchId": 3,
       "calling": "vanguard",
@@ -2732,10 +2722,10 @@
       "canonicalKey": "miragesentinel",
       "displayName": "Dervish",
       "highlights": [
-        "Passives (Lv10/30/50/70+): +12/16/20/25% Max HP, +8/14/20/26 VIT/DEX, +12/18/24/30% DEF, -8/11/14/18% DT, +60/80/100/120 Enmity & +25..60% Retention.",
+        "Passives (Lv10/30/50/70+): +18/22/26/30% Max HP, +8/14/20/26 VIT/DEX, +12/18/24/30% DEF, -8/11/14/18% DT, +60/80/100/120 Enmity & +25..60% Retention.",
         "Dual Dagger Mastery: Dual Wield (-15/20/25/30% delay), +12/16/20/24% Parry Rate, +15/20/25/30 Subtle Blow, +15/25/35/50 Dagger & Parrying.",
         "Fan Dance Rhythm (15s CD, does not lock Waltzes): -30% Phys/Mag DT (decays 5%/hit, floor -10%); Dagger WSs restore +10% & +1 FM.",
-        "Steps (5s CD, 0 TP): +2 FMs, snap enmity, EFF_OX_DEB_CRIPPLE (-5% ATTP/MATT & -7 ACC/stack, max 3); Flourishes grant 3% Max HP/FM Stoneskin + cleanse.",
+        "Steps (5s CD, 0 TP): +2 FMs, snap enmity, Cripple (-5% ATTP/MATT & -7 ACC/stack, max 3); Flourishes grant 3% Max HP/FM Stoneskin + cleanse.",
         "Pirouette Deflect (40s CD, Self 8s) & Dazzling Cadence (25s CD, Single-Target 6y): reset Fan Dance, +20% Parry + Knockback Immunity; 2s Stun + Blind + Slow + 3 FMs."
       ],
       "icon": "miragesentinel",
@@ -2918,10 +2908,10 @@
       "displayName": "Verdant",
       "highlights": [
         "Passives (Lv10/30/50/70+): +14/18/22/28% HP & MP, +12/18/24/32 MND & VIT, +18/26/34/42% Cure & Geomancy Potency, +15/25/35/45% Fast Cast, -25/35/45/60 Enmity, +4/6/8/12 MP/tick Refresh, -50% Luopan Drain.",
-        "Living Luopan Sanctuary: Luopan pulses Verdant Bloom every 3s (15y): 6/8/10/12% Max HP heal, +15 MP, and overheal Barkskin Stoneskin (cap 25% Max HP).",
+        "Living Luopan Sanctuary: Luopan pulses Verdant Bloom every 3s (20y): 6/8/10/12% Max HP heal, +15 MP, and overheal Barkskin Stoneskin (cap 25% Max HP).",
         "Sylvan Resonance: Indi/Geo/Cure or Club/Staff WS heals Luopan to 100% HP and triggers Nature's Surge (16% Max HP party heal + 1-debuff cleanse).",
-        "JA Enhancements: Life Cycle (15s CD, 0 self-HP loss + 25% party heal) & Bolster (doubles Verdant Bloom).",
-        "Verdant Renewal (20s CD, 30% HP AoE heal + 3-debuff cleanse + 25 + 3.5% Max HP/t Regen + 8/t Refresh 15s) & Canopy of the Ancients (25s CD, 12s -18% DT + Knockback Immune + 10% AoE heal per spell/WS)."
+        "JA Enhancements: Life Cycle (600s base recast, 0 self-HP loss + 25% party heal) & Bolster (doubles Verdant Bloom).",
+        "Verdant Renewal (20s CD, 20y, 30% HP AoE heal + 3-debuff cleanse + 25 + 3.5% Max HP/t Regen + 8/t Refresh 15s) & Canopy of the Ancients (25s CD, 20y, 12s -15% DT + Knockback Immune + 10% AoE heal per spell/WS)."
       ],
       "icon": "verdant",
       "iconPath": "crystalsocket/assets/verdant.png",
@@ -3014,7 +3004,10 @@
       "reqLevel": 10,
       "roleCategory": "dps",
       "roleLabel": "Greatsword & Conduction Spellweaver DPS",
-      "spellIds": [],
+      "spellIds": [
+        "run_dps_spell_runic-bolt",
+        "run_dps_spell_runic-sever"
+      ],
       "summary": "Elemental Greatsword spellweaver (Lv10+): Enchanted attacks (Rune Edge), Effusion Slash & Overcharge Runes -> Conduction (up to 3) & MP -> Prepared offensive magic (Runic Bolt / Runic Sever) -> Edgeflare (+25% Rune Edge).",
       "traitIds": [
         "run_dps_trait_runic-brand"
@@ -3039,8 +3032,8 @@
       "highlights": [
         "Passives (Lv10/30/50/70+): +10/18/28/35% Max MP, +2/4/7/10 Refresh, +8/16/25/32 MND & VIT, +12/20/30/35% Cure Potency, +15/25/40/50 Enhancing/Divine/Healing Skill, +10/18/25/30% Fast Cast, -15/25/35/40 Enmity.",
         "Sacred Pulse (Vivacious Pulse at Lv10, 15s CD, Party 12y AoE): Party heal + per-Rune boons (Lux: +25% heal & Regen; Unda: Party debuff cleanse; Tenebrae: Caster MP & Party Refresh; Elemental: 25% Stoneskin).",
-        "Font of Life (Lv10, 20s CD, Ally 15y): Restores 22/30/38/48% Max HP, cleanses 2 status ailments, and grants -10/14/18/22% DT & +10/15/20/25% Cure Rcvd for 12s.",
-        "Sanctified Ward (Lv10, 35s CD, 15s, Party 12y): Instant 10/14/18/22% Party HP heal + 15s Sanctuary (25 + 3.5% Max HP/tick Regen, -8/12/16/20% DT, +15/25/35/50 MEVA).",
+        "Font of Life (Lv10, 20s CD, Ally 20y): Restores 22/30/38/48% Max HP, cleanses 2 status ailments, and grants -10/14/18/22% DT & +10/15/20/25% Cure Rcvd for 12s.",
+        "Sanctified Ward (Lv10, 35s CD, 15s, Party 12y): Instant 10/14/18/22% Party HP heal + 15s Sanctuary (25 + 3.5% Max HP/tick Regen, -8/12/15/15% DT, +15/25/35/35 MEVA).",
         "Runic Lifetap: Melee hits & WSs while holding Runes mend the most injured party member (2.5-5% HP + 0.5*MND) and restore 1-3% Max MP.",
         "AoE Regen & Wards: Regen I-IV project as 10y Party AoE with +50% potency & +60s duration; One for All (60s CD) also heals the party for 18% of your Max HP; Valiance (60s CD) grants +15% Cure Rcvd & Fast Cast."
       ],
@@ -3080,7 +3073,7 @@
       "canonicalKey": "inquisitor",
       "displayName": "Runeweft",
       "highlights": [
-        "Passives (Lv10/30/50/70+): +8/14/20/24% Max HP, +6/12/20/25 VIT & AGI, -5/8/12/15% DT, +15/25/40/50 Enmity, -20/35/50/60% Enmity Loss.",
+        "Passives (Lv10/30/50/70+): +20/25/30/35% Max HP, +6/12/20/25 VIT & AGI, -5/8/12/15% DT, +15/25/40/50 Enmity, -20/35/50/60% Enmity Loss.",
         "Parry & Runic Persistence: +12/24/40/50 Parry & Great Sword Skill, +6/10/15/18% Parry Rate (+10% w/ GS); 3 Runes at Lv10+; Swipe/Lunge/Gambit/Rayke preserve Runes & add Enmity.",
         "Runic Riposte: Parrying heals 1.5% Max HP, restores 1% Max MP, grants +50 TP & +Enmity, and deals an elemental counter-slash.",
         "Stance: Iron Battuta (Lv10, 15s CD): +15/22/30/40% Parry Rate, -8/12/16/20% PDT, +15/25/35/50% DEF; swap triggers Steel Flash (+Enmity & 4/6/8/10% HP Stoneskin).",
