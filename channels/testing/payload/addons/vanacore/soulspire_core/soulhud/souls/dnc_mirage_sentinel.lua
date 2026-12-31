@@ -32,7 +32,7 @@ return function(registry)
                 type       = 'gauge',
                 style      = 'bar',
                 min        = 0,
-                max        = 45,
+                max        = 30,
                 serverKey  = 'fan_dt',
                 activeKey  = 'fan_act',
                 format     = function(st)
@@ -66,7 +66,7 @@ return function(registry)
                 shortLabel = 'Pirouette',
                 type       = 'cooldown',
                 style      = 'radial',
-                duration   = 20,
+                duration   = 40,
                 recastId   = 152,
                 subKey     = 'issek_rem',
                 format     = function(st)

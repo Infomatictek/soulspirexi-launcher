@@ -149,7 +149,7 @@ class WhiteMageContent(unittest.TestCase):
                 continue
             self.assertNotIn("15y party", row["description"])
             if row["name"] in ("Martyr", "Devotion"):
-                self.assertEqual(row["recast"], "15s")
+                self.assertEqual(row["recast"], "600s")
         guide = next(s for s in data["souls"] if s["id"] == "whm_support")
         self.assertIn("whm_support_ability_548", guide["abilityIds"])
         echoes = json.loads((CORE / "data/soul-companions.json").read_bytes())["companions"]

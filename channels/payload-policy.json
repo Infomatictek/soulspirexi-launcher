@@ -482,6 +482,12 @@
       "promoteToBaseOnStableRelease": true,
       "reason": "Testing HUD for Warrior, Goetist and Necromancer with Legion follower health."
     },
+    "addons/vanacore/soulspire_core/soulhud/souls/cor_gambler.lua": {
+      "kind": "stable_freeze_shadow",
+      "category": "soul_hud_decks",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Show active Gambler effects first and use Soul-specific charge and cooldown times."
+    },
     "addons/vanacore/soulspire_core/soulhud/souls/cor_flintlock.lua": {
       "kind": "stable_freeze_shadow",
       "category": "soul_hud_decks",

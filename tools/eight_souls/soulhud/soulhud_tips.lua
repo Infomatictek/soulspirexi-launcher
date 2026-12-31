@@ -1,5 +1,5 @@
 --[[
-* SoulspireXI Soul HUD - player-facing tooltip text (~40 implemented Souls).
+* SoulspireXI Soul HUD - player-facing tooltip text (66 implemented Souls).
 *
 * Plain-English mechanic explanations (no raw formulas). Every tooltip is structured as
 *   Core Loop (Build -> Spend)  /  How It Scales  /  Right Now (live, resolved here from the 0x1FC kv map)
@@ -9,7 +9,7 @@
 *
 * Public API
 *   tips.soul(entry, ctx)               -> { weapon = '...', lines = { ... } }   Soul header / medallion / pill
-*   tips.element(soulKey, which, ctx)   -> lines | nil     which = 'pips' | 'bar'  (all ~40 wired Souls)
+*   tips.element(soulKey, which, ctx)   -> lines | nil     which = 'pips' | 'bar'  (all 66 wired Souls)
 *   tips.buff(b, now, fmtTime)          -> title, lines                              ox_buffs status icons
 * A `line` is { head = 'Title', text = '...', color = {r,g,b}|nil } or { sep = true }.
 * ctx = { kv = {}, lvl = number, boost = { stacks, remSec, at } | nil }
@@ -72,14 +72,14 @@ local ROLE_PLAY = {
     tank    = 'Stands in front, holds enemy attention and soaks hits so the party does not have to.',
     healer  = 'Keeps the party alive while still fighting, instead of standing back and only casting.',
     support = 'Strengthens the party and weakens enemies, so everyone else hits harder and lasts longer.',
-    damage  = 'Turns every action into offense. No self-healing, all of the power goes into killing things.',
+    damage  = 'Deal damage while watching your target and resources.',
 }
 
 local ROLE_SCALE = {
     tank    = 'Barriers and mends scale off your Max HP and VIT, and you hold threat through Enmity rather than raw weapon damage.',
     healer  = 'Healing scales off your healing potency and Max HP, and melee or weaponskill tempo is converted into party healing.',
     support = 'Power scales with your level and support stats (potency and duration). You boost the party rather than deal damage.',
-    damage  = 'All of it channels into offense with zero self-healing, so power scales with your damage stats and weaponskills.',
+    damage  = 'Use your equipped weapon and available skills together.',
 }
 
 -- ---------------------------------------------------------------------------------------------
@@ -126,52 +126,101 @@ local SOULS = {
         p = 'Trade armor bonuses for offense. Condemn one foe and answer its attacks with a great sword strike.',
         scale = 'Steel and Light share one accuracy check. When the enemy injures your party, Indictment adds Light to your next damaging sword action.',
     },
-    commander      = { w = 'Any weapon', p = 'Choose a weapon mastery and a battlefield command. Land attacks to extend your command and open skillchains for allies.' },
-    berserker      = { w = 'Dual Great Axes', p = 'Additional melee swings deal damage without granting TP. Time Savage Cleave around incoming damage and healing.' },
-    spartan        = { w = 'Polearm and shield', p = 'Build Grit through combat. Time Brace against incoming attacks and use Provoke to recover threat.' },
+    commander      = { w = 'Any weapon', p = 'Choose a weapon mastery and a battlefield command. Land attacks to extend your command and open skillchains for allies.',
+        scale = "Hits refresh your commands. Call to Arms lets you maintain two at once." },
+    berserker      = { w = 'Dual Great Axes', p = 'Additional melee swings deal damage without granting TP. Time Savage Cleave around incoming damage and healing.',
+        scale = "Extra Double Attack swings add damage without TP. Bloodlust Surge asks you to manage Savage Cleave recoil." },
+    spartan        = { w = 'Polearm and shield', p = 'Build Grit through combat. Time Brace against incoming attacks and use Provoke to recover threat.',
+        scale = "Spend Grit before a special attack. Entrench improves shield absorption and reduces Grit costs." },
     gladiator      = { w = 'Polearm and shield', p = 'Build Grit through combat. Time Brace against incoming attacks and use Provoke to recover threat.' },
-    sensei         = { w = 'Staff', p = "Guard with a staff and draw enemies away from your allies." },
-    chiweaver      = { w = 'Bare fists only', p = "Fight barehanded at range and heal allies around you." },
+    sensei         = { w = 'Staff', p = "Guard with a staff and draw enemies away from your allies.",
+        scale = "A guard gives you five seconds to respond to that enemy. Willow Snap keeps the opening." },
+    chiweaver      = { w = 'Bare fists only', p = "Fight barehanded at range and heal allies around you.",
+        scale = "Healing Ripple cleanses one, two or three ailments at 25, 50 or 80 Chi." },
     bishop         = { w = 'Club and shield', p = 'Use Afflatus Solace for ranged attacks or Afflatus Misery for melee. Switch outside enmity on a shared ten-minute timer.', scale = 'Healing Magic skill, MND and Cure Potency strengthen your wards and automatic Light attacks.' },
     valkyrie       = { w = 'Polearm', p = 'Choose a Covenant and keep fighting. Press Absolve to draw ailments and bless nearby allies.', scale = 'Use Blood Offering or Soul Transfer to restore party MP. Purification releases the oldest Sin.' },
-    necromancer    = { w = 'Scythe', p = 'Raise a single tank or lead a group of undead against one enemy. Give orders through the Magic menu.' },
-    crimsonduelist = { w = '1H Sword, empty off-hand', p = 'Pull with Briar Mantle. Use Malice to punish attacks on allies. Gain 1 MP every 3s engaged and 4% max MP per parry (minimum 2).' },
+    necromancer    = { w = 'Scythe', p = 'Raise a single tank or lead a group of undead against one enemy. Give orders through the Magic menu.',
+        scale = "Your lead determines the available orders. Losing the lead releases its followers." },
+    crimsonduelist = { w = '1H Sword, empty off-hand', p = 'Pull with Briar Mantle. Use Malice to punish attacks on allies. Gain 1 MP every 3s engaged and 4% max MP per parry (minimum 2).',
+        scale = "Each Thorn Charge boosts retaliation. Spend charges on Crimson Bloom before the next buildup." },
     aegistemplar   = { w = 'Club + Shield', p = 'Silver Aegis guardian. Intercepts damage for nearby allies and builds Zeal from blocks to power holy auras.' },
-    defender       = { w = 'Club + Shield', p = 'Silver Aegis guardian. Intercepts damage for nearby allies and builds Zeal from blocks to power holy auras.' },
-    dreadnought    = { w = 'Scythe', p = 'Sanguine Draw raises Blood-Pool. Absorb physical hits with Dread Spikes and magic with Ashen Veil.' },
-    adventurer     = { w = 'Dual Dagger / Sword', p = 'Wandering troubadour. Dual-wield melee that builds Cadence, follows weaponskills with Sonic strikes and hastes the party with Encore.' },
-    musician       = { w = 'Instrument + songs', p = 'Lyrical mage. Turns Threnodies, Requiems and Elegies into fast elemental nukes that can Magic Burst.' },
-    minstrel       = { w = 'Instrument + songs', p = 'Song tank. Lullaby, Elegy and Requiem draw heavy threat while Minne, Paeon and Scherzo keep you alive.' },
-    alphawarden    = { w = '1H Axe + Guardian Beast', p = 'Tank bonded to a guardian beast. Splits damage with your pet, mirrors heals to it, and uses reworked Ready skills for threat.' },
-    huntsman       = { w = 'Axe + dagger / ranged', p = 'Fight in melee beside a Tusker. Only a Saurian enables ranged attacks and party support.' },
-    flintlock      = { w = 'Gun', p = 'Pure damage Corsair. Chambers a shot, detonates Powder Marks with Quick Draw, never runs out of bullets and never heals.' },
-    gambler        = { w = 'Gun', p = 'Pure support Corsair. Rolls are made safer, Lucky and XI rolls overdrive, and Quick Draw tightens party ability cooldowns.' },
-    buccaneer      = { w = '1H Sword + Gun', p = 'Pure tank Corsair. Single-target pistol shots hold threat and charge Grapeshot, which Quick Draw turns into a Stoneskin barrier.' },
-    vampire        = { w = 'Dagger / Throwing', p = 'Blood-dancer healer. Turns the damage you deal into party lifesteal and barriers, and detonates Finishing Moves on weaponskills. Zero MP.' },
-    bladewheel     = { w = 'Chakram (throwing)', p = 'Ranged dancer. Throws your chakram automatically up to 20 yalms and lets Steps, Flourishes and Sambas work at range.' },
-    miragesentinel = { w = 'Dual Daggers', p = 'Acrobatic frontline dancer. Steps and Dagger weaponskills build Finishing Moves that Flourishes turn into barriers, with Fan Dance cutting damage.' },
-    wyvernheart    = { w = 'Polearm + Wyvern', p = 'Dragoon healer. Polearm weaponskills, Jumps and Spirit Link build Wyrmscale that fuels party heals, while your wyvern patches up whoever is lowest.' },
-    verdant        = { w = 'Club / Staff + Luopan', p = 'Nature healer. Your Luopan pulses heals, MP and Barkskin every few seconds, and weaponskills trigger an extra surge.' },
-    magus          = { w = 'Dual-wield (Sword / Club)', p = 'Blue-magic healer. Healing spells splash to the party, dual-wield hits build Azure Catalyst, and linked blades siphon HP and MP to allies.' },
-    azurebastion   = { w = 'Dual-wield (Sword / Club)', p = 'Monster-forged frontliner. Physical Blue Magic builds Chitin Carapace for mitigation while holding threat and weaving barriers.' },
-    kurogane       = { w = 'Dual Katanas', p = 'Shadow-clone commander. Summon up to 5 offensive shadows with Shadow Squadron: Ichi/Ni, let 2 distinct clones land hits to build Feint, then sequence varied squad commands through Feint -> Switch -> Cascade for coordinated physical bursts.' },
-    kagemusha      = { w = 'Dual Katanas', p = 'Shadow tank. Broken Utsusemi shadows turn into Kawarimi Ash, which Katana weaponskills spend to restore shadows and HP.' },
-    ronin          = { w = 'Great Katana', p = 'Masterless tank. Mind\'s Eye counters incoming swings, and Mushin defers part of each hit into a Stagger pool you purify with Tachi skills.' },
-    imperialarcher = { w = 'Bow + Great Katana', p = 'Skirmisher. Shoots from range when out of melee and chains Tachi and Archery weaponskills together.' },
-    warlord        = { w = 'Great Katana', p = 'Battlefield supporter. Channels Ashura stacks and Onimaru skillchains into party-wide TP, HP and MP surges while sundering enemy armor.' },
-    celestial      = { w = 'Staff / Club + Avatar', p = 'Summoner healer. Your avatar projects a healing sanctuary, resets your wards faster and pulses Starlight Mend.' },
-    animist        = { w = 'Hand-to-Hand + Automaton', p = 'Martial automaton healer. Light, Water and Earth Maneuvers power a built-in white-magic automaton.' },
-    vanguard       = { w = 'Hand-to-Hand + Valoredge', p = 'Automaton tank. Your Valoredge puppet draws threat on single targets and shares damage with you through Clockwork Bulwark.' },
-    pugilist       = { w = 'Hand-to-Hand + Automaton', p = 'Tandem striker. Hand-to-hand weaponskills open a window where you and your automaton hit together.' },
-    inquisitor     = { w = 'Rune sword / Great Sword', p = 'Ward tank. Carries three runes that are never lost to your abilities, ripostes when you parry and switches between physical and elemental stances.' },
-    spellblade     = { w = 'Great Sword', p = 'Elemental spellweaver. Rune Edge strikes build Conduction and MP, which prime Runic Bolt and Runic Sever for faster, cheaper, harder spells. Damage only.' },
-    lifebinder     = { w = 'Rune sword', p = 'Rune healer. Vivacious Pulse becomes a short-cooldown party heal, with runes driving Regen, Refresh, Stoneskin and cleanses.' },
-    medic          = { w = 'Staff / Light Arts + Eos', p = 'Light Arts scholar. Calls the Eos faerie, sublimates safely, and auto-applies Accession to Cure and Regen spells.' },
-    sage           = { w = 'Staff / Dark Arts + Titania', p = 'Dark Arts scholar. Calls the Titania faerie, keeps Ebullience up and hits harder with Helix and elemental magic.' },
+    defender       = { w = 'Club + Shield', p = 'Silver Aegis guardian. Intercepts damage for nearby allies and builds Zeal from blocks to power holy auras.',
+        scale = "Build five Zeal through blocks and interceptions. Spend them on an empowered club skill, Flash or Shield Bash." },
+    dreadnought    = { w = 'Scythe', p = 'Sanguine Draw raises Blood-Pool. Absorb physical hits with Dread Spikes and magic with Ashen Veil.',
+        scale = "Each Blood Tithe increases the Dread Spikes barrier. Three stacks protect 40% of your Max HP." },
+    adventurer     = { w = 'Dual Dagger / Sword', p = 'Wandering troubadour. Dual-wield melee that builds Cadence, follows weaponskills with Sonic strikes and hastes the party with Encore.',
+        scale = "Up to five Cadence stacks increase critical rate. Spend them with a dagger or sword skill for an extra hit and Encore." },
+    musician       = { w = 'Instrument + songs', p = 'Lyrical mage. Turns Threnodies, Requiems and Elegies into fast elemental nukes that can Magic Burst.',
+        scale = "Offensive songs build up to three Resonance stacks. Each adds magic attack until you spend them." },
+    minstrel       = { w = 'Instrument + songs', p = 'Song tank. Lullaby, Elegy and Requiem draw heavy threat while Minne, Paeon and Scherzo keep you alive.',
+        scale = "Minne improves physical protection, Paeon adds Regen and Scherzo recovers part of the damage above its threshold." },
+    alphawarden    = { w = '1H Axe + Guardian Beast', p = 'Tank bonded to a guardian beast. Splits damage with your pet, mirrors heals to it, and uses reworked Ready skills for threat.',
+        scale = "Keep the Guardian healthy. Check its HP and the Soul Link indicator before taking a heavy hit." },
+    huntsman       = { w = 'Axe + dagger / ranged', p = 'Fight in melee beside a Tusker. Only a Saurian enables ranged attacks and party support.',
+        scale = "Land four melee hits on your marked target to prepare an axe skill. Switch to a Saurian for ranged support." },
+    flintlock      = { w = 'Gun', p = 'Apply Powder Mark with Quick Draw. Detonate it within 10s with a Marksmanship weapon skill.',
+        scale = "Red Powder can recover HP. Ranged weapon skills spend bullets. Check the shared shot timer before marking again." },
+    gambler        = { w = 'Gun', p = 'Pure support Corsair. Rolls are made safer, Lucky and XI rolls overdrive, and Quick Draw tightens party ability cooldowns.',
+        scale = "Watch the roll total and Double-Up window. Lucky and XI rolls trigger Overdrive." },
+    buccaneer      = { w = '1H Sword + Gun', p = 'Pure tank Corsair. Single-target pistol shots hold threat and charge Grapeshot, which Quick Draw turns into a Stoneskin barrier.',
+        scale = "Pistol shots build Grapeshot. Use Quick Draw and track the remaining Salt Spray barrier." },
+    vampire        = { w = 'Dagger / Throwing', p = 'Blood-dancer healer. Turns the damage you deal into party lifesteal and barriers, and detonates Finishing Moves on weaponskills. Zero MP.',
+        scale = "Steps build Finishing Moves. Spend them on a weapon skill for party healing or use a Waltz for immediate help." },
+    bladewheel     = { w = 'Chakram (throwing)', p = 'Ranged dancer. Throws your chakram automatically up to 20 yalms and lets Steps, Flourishes and Sambas work at range.',
+        scale = "Build Finishing Moves with Steps while attacking automatically. Crimson Samba returns HP against living targets." },
+    miragesentinel = { w = 'Dual Daggers', p = 'Acrobatic frontline dancer. Steps and Dagger weaponskills build Finishing Moves that Flourishes turn into barriers, with Fan Dance cutting damage.',
+        scale = "Steps build Finishing Moves. Time your Flourishes against incoming attacks and check Aegis Waltz before the next hit." },
+    wyvernheart    = { w = 'Polearm + Wyvern', p = 'Dragoon healer. Polearm weaponskills, Jumps and Spirit Link build Wyrmscale that fuels party heals, while your wyvern patches up whoever is lowest.',
+        scale = "Only Restoring Breath spends Wyrmscale. Three stacks add Stoneskin. Wyrmblood Pulse preserves the stacks." },
+    verdant        = { w = 'Club / Staff + Luopan', p = 'Nature healer. Your Luopan pulses heals, MP and Barkskin every few seconds, and weaponskills trigger an extra surge.',
+        scale = "Your Luopan sustains nearby allies. Renewal heals and cleanses within 20 yalms. Canopy protects against incoming hits." },
+    magus          = { w = 'Dual-wield (Sword / Club)', p = 'Blue-magic healer. Healing spells splash to the party, dual-wield hits build Azure Catalyst, and linked blades siphon HP and MP to allies.',
+        scale = "The fifth hit automatically releases a Mending Wave. The party recovers HP and you regain MP." },
+    azurebastion   = { w = 'Dual-wield (Sword / Club)', p = 'Monster-forged frontliner. Physical Blue Magic builds Chitin Carapace for mitigation while holding threat and weaving barriers.',
+        scale = "Physical Blue Magic builds Carapace. Watch your stacks and the remaining protection on Diamond Shell." },
+    kurogane       = { w = 'Dual Katanas', p = 'Shadow-clone commander. Summon up to 5 offensive shadows with Shadow Squadron: Ichi/Ni, let 2 distinct clones land hits to build Feint, then sequence varied squad commands through Feint -> Switch -> Cascade for coordinated physical bursts.',
+        scale = "Use Ichi or Ni to summon clones, then alternate commands while the opening lasts." },
+    kagemusha      = { w = 'Dual Katanas', p = 'Shadow tank. Broken Utsusemi shadows turn into Kawarimi Ash, which Katana weaponskills spend to restore shadows and HP.',
+        scale = "Losing shadows builds Ash. Spend it on a katana skill to recover HP and restore shadows." },
+    ronin          = { w = 'Great Katana', p = 'Masterless tank. Mind\'s Eye counters incoming swings, and Mushin defers part of each hit into a Stagger pool you purify with Tachi skills.',
+        scale = "Stagger delays a share of incoming damage. Track the remaining payments when timing your next defense." },
+    imperialarcher = { w = 'Bow + Great Katana', p = 'Skirmisher. Shoots from range when out of melee and chains Tachi and Archery weaponskills together.',
+        scale = "Alternate bow and great katana skills. Drawn Oisoya primes a bow attack and Cosmic Brand primes a blade attack." },
+    warlord        = { w = 'Great Katana', p = 'Battlefield supporter. Channels Ashura stacks and Onimaru skillchains into party-wide TP, HP and MP surges while sundering enemy armor.',
+        scale = "Build up to three Ashura stacks for accuracy, Regain, Subtle Blow and weapon skill damage." },
+    celestial      = { w = 'Staff / Club + Avatar', p = 'Summoner healer. Keep your avatar alive to sustain Sanctuary. Use Blood Pact: Ward to trigger Starlight Mend.',
+        scale = "With a living avatar, Sanctuary reaches 20 yalms from you. Use Ward or an eligible staff or club skill to trigger Starlight Mend." },
+    animist        = { w = 'Hand-to-Hand + Automaton', p = 'Martial automaton healer. Use Light for healing, Water for party enhancements and Dark to restore automaton MP.',
+        scale = "Spend up to three Aether Cells on Overhaul. It heals allies below 85% HP and cleanses even those above it." },
+    vanguard       = { w = 'Hand-to-Hand + Valoredge', p = 'Automaton tank. Your Valoredge puppet draws threat on single targets and shares damage with you through Clockwork Bulwark.',
+        scale = "Maintain maneuvers on Valoredge. Hand-to-hand skills heal the automaton and give you Alloy Plating." },
+    pugilist       = { w = 'Hand-to-Hand + Automaton', p = 'Tandem striker. Hand-to-hand weaponskills open a window where you and your automaton hit together.',
+        scale = "Time the automaton response during the Tandem opening from your hand-to-hand skill." },
+    inquisitor     = { w = 'Rune sword / Great Sword', p = 'Ward tank. Carries three runes that are never lost to your abilities, ripostes when you parry and switches between physical and elemental stances.',
+        scale = "Use Iron Battuta for physical attacks and Runic Aegis for magic. Convergence combines both and heals per active rune." },
+    spellblade     = { w = 'Great Sword', p = 'Elemental spellweaver. Rune Edge strikes build Conduction and MP, which prime Runic Bolt and Runic Sever for faster, cheaper, harder spells. Damage only.',
+        scale = "Runic Bolt and Runic Sever spend Conduction for faster, cheaper, stronger casts." },
+    lifebinder     = { w = 'Rune sword', p = 'Rune healer. Vivacious Pulse becomes a short-cooldown party heal, with runes driving Regen, Refresh, Stoneskin and cleanses.',
+        scale = "Runes shape your party healing. The shared ward caps at 15% damage reduction and +35 magic evasion." },
+    medic          = { w = 'Staff / Light Arts + Eos', p = 'Light Arts scholar. Calls the Eos faerie, sublimates safely, and auto-applies Accession to Cure and Regen spells.',
+        scale = "Light Arts supports Eos and party recovery. Check her HP and Sublimation before spending stored MP." },
+    sage           = { w = 'Staff / Dark Arts + Titania', p = 'Dark Arts scholar. Calls the Titania faerie, keeps Ebullience up and hits harder with Helix and elemental magic.',
+        scale = "Dark Arts powers your black magic. Ebullience applies to black magic and Titania follows your offensive target." },
 }
 
-local function resolveSoul(entry)
+SOULS.gladiator = SOULS.spartan
+SOULS.aegistemplar = SOULS.defender
+
+-- A sword Dervish sends the prepared Flourish even when no pair is open.
+-- Dagger clients have neither this key nor the sword menu.
+local swordDervish = {
+    w = 'Two curved swords',
+    p = 'Use Fan Dance and land two different Steps. Your second Step prepares a defensive Flourish.',
+    scale = 'Heel Stamp or Veil Turn prepares Deflecting Flourish. Silken Sway or Mirage Slide prepares Whirling Flourish.',
+}
+local function resolveSoul(entry, ctx)
     local d = SOULS[entry.key]
+    if entry.key == 'miragesentinel' and ctx and ctx.kv and ctx.kv.prepared ~= nil then d = swordDervish end
     local role = entry.role
     local p = d and d.p or ROLE_PLAY[role]
     local scale = d and d.scale or ROLE_SCALE[role]
@@ -179,7 +228,7 @@ local function resolveSoul(entry)
 end
 
 function M.soul(entry, ctx)
-    local weapon, play, scale = resolveSoul(entry)
+    local weapon, play, scale = resolveSoul(entry, ctx)
     local lines = {
         L('How It Plays', play),
         L('How It Scales', scale),
@@ -192,7 +241,7 @@ function M.soul(entry, ctx)
 end
 
 -- ---------------------------------------------------------------------------------------------
--- Gauge / pip tooltips for all ~40 wired Souls
+-- Gauge / pip tooltips for all 66 wired Souls
 -- ---------------------------------------------------------------------------------------------
 local E = {}
 
@@ -413,41 +462,34 @@ E.valkyrie = {
     },
 }
 
-E.bishop = {
-    pips = {
-        core  = 'Casting Banish or Holy or landing a Club weaponskill grants 1 Sacred Grace and restores 6% Max MP. At 3 stacks your next Curaga, Esuna or Auspice spends them to grant Regen to party members within 16 yalms.',
-        scale = 'Vigil Ward spreads protection in Solace and mirrors it in Misery. Chapel Ward protects allies within 16 yalms. Ordinary Cures grant no ward.',
-        live  = function(c)
-            local g = math.floor(num(c.kv, 'grace'))
-            local sol = math.floor(num(c.kv, 'solace'))
-            local stance = sol == 1 and 'Afflatus Solace active (20 yalms).' or (sol == 2 and 'Afflatus Misery active (melee range).' or 'No Afflatus stance active.')
-            return ('%d/3 Sacred Grace. %s'):format(g, stance)
-        end,
-        nxt   = function(c)
-            local g = math.floor(num(c.kv, 'grace'))
-            if g >= 3 then return 'Sacred Grace is full! Cast Curaga, Esuna or Auspice to trigger the party Regen pulse.' end
-            return ('Cast Banish/Holy or use a Club weaponskill (%d more) to reach 3 Sacred Grace.'):format(3 - g)
-        end,
-    },
-    bar = {
-        core  = 'Divine Veil wraps the party in Stoneskin + -12% damage taken and makes your next single-target Cure or Erase splash across the whole party.',
-        scale = 'Vigil and Chapel Wards scale with level, Healing Magic skill, MND and Cure Potency. Each ward absorbs up to 35% of target Max HP for up to 20 seconds.',
-        live  = function(c)
-            local v = num(c.kv, 'veil_rem')
-            if v > 0 then return ('Divine Veil is active for %s: your next Cure or Erase splashes to the whole party!'):format(secs(v)) end
-            local w = num(c.kv, 'ward_rem')
-            if w > 0 then return ('Your ward (-8%% damage taken) is active for %s.'):format(secs(w)) end
-            local g = num(c.kv, 'grace_rem')
-            if g > 0 then return ('Sacred Grace stacks last %s.'):format(secs(g)) end
-            return 'Divine Veil and your ward are currently idle.'
-        end,
-        nxt   = function(c)
-            if num(c.kv, 'veil_rem') > 0 then return 'Cast a high-tier single-target Cure or Erase now to splash it party-wide.' end
-            if num(c.kv, 'ward_rem') > 0 then return 'Use Vigil Ward for one ally or Chapel Ward for the party when protection runs out.' end
-            return 'Use Divine Veil before heavy AoE damage.'
-        end,
-    },
+local grace = {
+    core = 'Build Sacred Grace with Banish I-III, Holy, Sanctuary Pulse or a damaging Bishop club skill with a shield. Each gain refreshes 30s. Ordinary Cure leaves Grace unchanged.',
+    scale = 'At 3, Curaga I-IV, Esuna or Auspice spends all stacks for 10s of party Regen within 16 yalms. Banish and Holy restore 6% Max MP (minimum 20 MP). Bishop club skills that deal damage restore 6%.',
+    live = function(c)
+        local n = num(c.kv, 'grace')
+        local remaining = num(c.kv, 'grace_rem')
+        local stance = ({ [1] = 'Solace', [2] = 'Misery' })[num(c.kv, 'solace')] or 'No stance'
+        return ('%d/3 Sacred Grace%s. %s.'):format(n, remaining > 0 and ' for ' .. secs(remaining) or '', stance)
+    end,
+    nxt = function(c)
+        local n = num(c.kv, 'grace')
+        if n >= 3 then return 'Cast Curaga I-IV, Esuna or Auspice now to trigger party Regen.' end
+        return ('Gain %d more. Cast Banish or Holy between heals, use Sanctuary Pulse or land a Bishop club skill.'):format(3 - n)
+    end,
 }
+local veil = {
+    core = 'Divine Veil spreads a single-target Cure to nearby allies. Erase or Esuna consumes it to cleanse nearby allies instead.',
+    scale = 'The ability gives 10s of Stoneskin, 12% damage reduction and +30 magic evasion. Benediction gives 15s of Veil.',
+    live = function(c) return 'Veil remaining: ' .. secs(num(c.kv, 'veil_rem')) end,
+    nxt = function() return 'Cast Cure for HP or Erase or Esuna to cleanse within 16 yalms.' end,
+}
+local bishopWard = {
+    core = 'Vigil Ward protects one ally. Chapel Ward protects the party within 16 yalms. Ordinary Cure does not create a ward.',
+    scale = 'Healing Magic skill, MND and Cure Potency strengthen wards. Each absorbs up to 35% of target Max HP for up to 20 seconds.',
+    live = function(c) return 'Ward remaining: ' .. secs(num(c.kv, 'ward_rem')) end,
+    nxt = function() return 'Refresh protection before the next heavy hit. Check the Grace counter for your next cast.' end,
+}
+E.bishop = { pips = grace, bar = grace }
 
 E.necromancer = {
     pips = {
@@ -653,11 +695,11 @@ E.adventurer = {
         end,
     },
     bar = {
-        core  = 'Troubadour\'s Encore triggers for 12s after spending Cadence on a weaponskill (or via the Encore ability), giving +15% Ability Haste, +10% Crit and +12% WSD.',
+        core  = "A Cadence spend grants 12s of Encore (+15% Haste). Troubadour's Encore grants 15s (+20% Haste) and five Cadence for 25s.",
         scale = 'Keeps your melee tempo fast so you rebuild 5 Cadence before the next weaponskill.',
         live  = function(c)
             local e = num(c.kv, 'encore_rem')
-            if e > 0 then return ('Troubadour\'s Encore is active for %s (+15%% Haste, +10%% Crit, +12%% WSD).'):format(secs(e)) end
+            if e > 0 then return ('Encore is active for %s.'):format(secs(e)) end
             local r = num(c.kv, 'cadence_rem')
             if r > 0 then return ('Cadence stacks last %s.'):format(secs(r)) end
             return 'No active Encore or Cadence timer.'
@@ -702,7 +744,7 @@ E.musician = {
 
 E.minstrel = {
     pips = {
-        core  = 'Build: maintain Minne (-6% extra Physical Damage Taken), Paeon (+3/5/8/12 extra Regen) and Scherzo (dampens hits >35% Max HP by 45%) without needing to spam-recast buff songs. Spend: cast Lullaby, Elegy, Requiem and Finale for heavy pre-nerf tank threat.',
+        core  = 'Build: maintain Minne (-6% extra Physical Damage Taken), Paeon (+3/5/8/12 extra Regen) and Scherzo (returns 45% of only the damage above 35% Max HP) without needing to spam-recast buff songs. Spend: cast Lullaby, Elegy, Requiem and Finale for heavy pre-nerf tank threat.',
         scale = 'Defensive song auras stay active as long as the buff song is on you, leaving your cast bar free for high-enmity offensive songs and Dissonant Chord.',
         live  = function(c)
             local m = num(c.kv, 'minne') > 0
@@ -985,33 +1027,33 @@ E.kagemusha = {
 
 E.wyvernheart = {
     pips = {
-        core  = 'Build: Polearm weaponskills, Jumps and Spirit Link add Wyrmscale (up to 3). Spend: Restoring Breath or Wyrmblood Pulse spends your stacks to heal the whole party and wrap them in Dragonscale Stoneskin.',
+        core  = 'Polearm skills, Jumps and Spirit Link build up to three Wyrmscale. Restoring Breath spends them. Wyrmblood Pulse cleanses and resets Jump and High Jump without spending stacks.',
         scale = 'Healing is a share of your Max HP, boosted by VIT/MND, not weapon damage. Your wyvern separately tops up the lowest-HP ally on every Polearm weaponskill.',
         live  = function(c)
             local n = math.floor(num(c.kv, 'wyrmscale'))
             local wHpp = math.floor(num(c.kv, 'wyvern_hpp'))
-            local wTxt = wHpp > 0 and (' Wyvern is at %d%% HP.'):format(wHpp) or ' Call Wyvern is ready (15s CD).'
+            local wTxt = wHpp > 0 and (' Wyvern is at %d%% HP.'):format(wHpp) or ' No wyvern active. Check Call Wyvern.'
             return ('%d/3 Wyrmscale: Restoring Breath heals the party for about %d%% of your Max HP%s.%s'):format(
-                n, tier(c.lvl, 14, 20, 26, 32), n >= 3 and ' + Stoneskin' or '', wTxt)
+                n, 14 + 6 * n, n >= 3 and ' + Stoneskin' or '', wTxt)
         end,
         nxt   = function(c)
             local n = math.floor(num(c.kv, 'wyrmscale'))
-            if n >= 3 then return 'Wyrmscale is full. Spend it with Restoring Breath or Wyrmblood Pulse for the Stoneskin bonus.' end
+            if n >= 3 then return 'Wyrmscale is full. Spend it with Restoring Breath for the Stoneskin bonus.' end
             return ('Reach 3 Wyrmscale (%d more via Jump, Spirit Link or Polearm WS) for the Stoneskin bonus.'):format(3 - n)
         end,
     },
     bar = {
-        core  = 'Dragonscale Sanctuary grants the party -15% damage taken and Knockback Immunity for 12s.',
+        core  = 'Dragonscale Sanctuary grants 15% Stoneskin, 12% damage reduction and +30 magic evasion for 15s.',
         scale = 'While Wyrmscale is banked, the bar tracks its 30s expiry timer.',
         live  = function(c)
             local s = num(c.kv, 'sanct_rem')
-            if s > 0 then return ('Dragonscale Sanctuary active for %s (-15%% party DT, Knockback Immune).'):format(secs(s)) end
+            if s > 0 then return ('Dragonscale Sanctuary active for %s (-12%% damage taken, +30 magic evasion).'):format(secs(s)) end
             local r = num(c.kv, 'wyrmscale_rem')
             if r > 0 then return ('Wyrmscale stacks fade in %s.'):format(secs(r)) end
             return 'No active Sanctuary or Wyrmscale timer.'
         end,
         nxt   = function(c)
-            if num(c.kv, 'wyrmscale') >= 3 then return 'Trigger Restoring Breath or Wyrmblood Pulse before Wyrmscale expires.' end
+            if num(c.kv, 'wyrmscale') >= 3 then return 'Trigger Restoring Breath before Wyrmscale expires.' end
             return 'Weave Jump (mends 2 allies), High Jump (party cleanse + Stoneskin) and Polearm WSs.'
         end,
     },
@@ -1019,11 +1061,11 @@ E.wyvernheart = {
 
 E.celestial = {
     pips = {
-        core  = 'Build: keep any Avatar summoned (0 perpetuation cost) to project a 15y Celestial Sanctuary aura (Regen, +4-10/t Refresh, -10% DT). Spend: Blood Pact: Ward (flat 12s CD; 6s in Apogee; 5s in Astral Flow) and Staff/Club weaponskills trigger Starlight Mend (15% Max HP party heal + 50% Avatar heal).',
-        scale = 'Elemental Siphon (20s CD) restores 45% Max MP without dismissing your Avatar and pulses a 20% party heal.',
+        core  = 'Build: keep any Avatar summoned (0 perpetuation cost) to project a 20y Celestial Sanctuary aura around you (Regen, +4-10/t Refresh, -10% DT). Spend: Blood Pact: Ward (flat 12s CD; 6s in Apogee; 5s in Astral Flow) and Staff/Club weaponskills trigger Starlight Mend (15% Max HP party heal + 50% Avatar heal).',
+        scale = 'Elemental Siphon (300s base recast) restores 45% Max MP without dismissing your Avatar and pulses a 20% party heal.',
         live  = function(c)
-            if num(c.kv, 'avatar') <= 0 then return 'No Avatar summoned. Summon an Avatar to activate the 15y Celestial Sanctuary aura.' end
-            return ('Avatar active (%d%% HP): projecting Celestial Sanctuary (Regen + Refresh + -10%% DT) to all allies within 15y.'):format(
+            if num(c.kv, 'avatar') <= 0 then return 'No Avatar summoned. Summon an Avatar to activate the 20y Celestial Sanctuary aura around you.' end
+            return ('Avatar active (%d%% HP): projecting Celestial Sanctuary (Regen + Refresh + -10%% DT) to all allies within 20y.'):format(
                 math.floor(num(c.kv, 'avatar_hpp')))
         end,
         nxt   = function(c)
@@ -1032,11 +1074,11 @@ E.celestial = {
         end,
     },
     bar = {
-        core  = 'Celestial Convergence (25s CD) grants the party -18% damage taken, +30 Magic Evasion and +10% Max MP restored on every Ward or weaponskill for 12s.',
+        core  = 'Celestial Convergence (25s CD) grants the party -15% damage taken, +30 Magic Evasion and +10% Max MP restored on every Ward or weaponskill for 12s.',
         scale = 'When Convergence is idle, the bar monitors your Avatar conduit\'s HP%.',
         live  = function(c)
             local cv = num(c.kv, 'conv_rem')
-            if cv > 0 then return ('Celestial Convergence active for %s (-18%% party DT, +30 MEVA, +10%% MP per Ward/WS).'):format(secs(cv)) end
+            if cv > 0 then return ('Celestial Convergence active for %s (-15%% party DT, +30 MEVA, +10%% MP per Ward/WS).'):format(secs(cv)) end
             if num(c.kv, 'avatar') > 0 then return ('Avatar Conduit HP: %d%%.'):format(math.floor(num(c.kv, 'avatar_hpp'))) end
             return 'No Avatar active.'
         end,
@@ -1049,24 +1091,24 @@ E.celestial = {
 
 E.magus = {
     pips = {
-        core  = 'Build: dual-wield hits add Azure Catalyst. Spend: at 5 stacks, or on a Sword/Club weaponskill, an Azure Mending Wave heals the whole party.',
+        core  = 'The fifth qualifying hit or an eligible sword or club skill releases Azure Mending Wave immediately and clears Catalyst.',
         scale = 'You heal through melee tempo: the wave scales with your Max HP and healing potency, and you draw little threat.',
         live  = function(c)
             local n = math.floor(first(c.kv, 'catalyst', 'catalyst_stacks'))
             local pct = tier(c.lvl, 12, 16, 20, 24)
-            local s = ('%d/5 Catalyst: the next Mending Wave heals the party for about %d%% of your Max HP and restores some MP.'):format(n, pct)
-            if n >= 5 then s = s .. ' It fires on your next hit.' end
+            local s = ('%d/5 Catalyst: the next Mending Wave heals the party for about %d%% of your Max HP and restores 6%% of your own Max MP.'):format(n, pct)
+            if n >= 5 then return 'Mending Wave releases immediately and clears Catalyst.' end
             return s
         end,
         nxt   = function(c)
             local n = math.floor(first(c.kv, 'catalyst', 'catalyst_stacks'))
-            if n >= 5 then return 'Catalyst is full. Keep swinging to release the wave.' end
+            if n >= 5 then return 'The fifth hit releases the wave and resets Catalyst.' end
             return ('%d more dual-wield %s will release a Mending Wave.'):format(5 - n, plural(5 - n, 'hit', 'hits'))
         end,
     },
     bar = {
         core  = 'Osmotic Conduit links your blades to the party so your swings feed them HP and MP.',
-        scale = 'The siphon is a share of your Max HP and MP per swing, so more swings means more healing.',
+        scale = 'Each swing restores 3% of each nearby recipient\'s Max HP and 2% of their Max MP.',
         live  = function(c)
             local r = num(c.kv, 'conduit_rem')
             if r > 0 then return ('Conduit is up for %s: each swing siphons HP and MP to the party and you take less magic damage.'):format(secs(r)) end
@@ -1115,7 +1157,7 @@ E.azurebastion = {
 E.flintlock = {
     pips = {
         core  = 'Build: Phantom Roll chambers Deadeye (+15/20/25/30% WSD & +15% Ranged Crit DMG for 30s), Quick Draw plants a Powder Mark (10s) on your target, and Hair Trigger adds +30% Snapshot & +25% WSD. Spend: any Marksmanship weaponskill detonates Powder Mark for bonus elemental damage and refunds +150 TP.',
-        scale = 'Pure damage Gun Corsair with full Card recycle and zero self-healing. Only ranged weapon skills spend bullets. Broadside Salvo (22s CD) deals 2.0-3.2x ranged damage, grants +250 TP and refunds +1 Quick Draw charge.',
+        scale = 'Pure damage Gun Corsair with Card recycle and HP recovery from Red Powder. Only ranged weapon skills spend bullets. Broadside Salvo (22s CD) deals 2.0-3.2x ranged damage, grants +250 TP and refunds +1 Quick Draw charge.',
         live  = function(c)
             local ch = num(c.kv, 'chamber_rem')
             local wsd = math.floor(num(c.kv, 'chamber_wsd'))
@@ -1178,6 +1220,8 @@ E.gambler = {
             local du = num(c.kv, 'du_rem')
             local tot = math.floor(num(c.kv, 'roll_tot'))
             if du > 0 then return ('Double-Up window open for %s (roll total %d).'):format(secs(du), tot) end
+            local adv = num(c.kv, 'adv_rem')
+            if adv > 0 then return ('House Advantage for %s. Your next roll or Double-Up is XI.'):format(secs(adv)) end
             return 'No Double-Up window open.'
         end,
         nxt   = function(c)
@@ -1283,8 +1327,8 @@ E.pugilist = {
 
 E.animist = {
     pips = {
-        core  = 'Build: Hand-to-Hand weaponskills add Soulspark (Aether Cells, up to 3), restore 10% Automaton MP and shave 4s off Automaton spell recasts. Spend: Aether Overhaul consumes all cells for a massive party heal + cleanse, while Light, Water and Earth Maneuvers trigger direct heals, Regen mist and Stoneskin.',
-        scale = 'Your Stormwaker / Soulsoother Automaton is imbued with full White Magic (Cure I-V, -na spells, Erase, Haste, Protect/Shell IV) and stays safely at 12y backline range.',
+        core  = 'Build up to three Aether Cells with hand-to-hand skills. Overhaul spends them to heal allies and pets below 85% HP, cleanse the group and reset automaton recasts.',
+        scale = 'Base healing rises from 8% to 17% of your Max HP. Light triggers healing at 65% HP or less, Water spreads mist within 20 yalms and Dark restores automaton MP.',
         live  = function(c)
             local s = math.floor(first(c.kv, 'soulspark', 'cells'))
             local alive = num(c.kv, 'pet_alive') > 0
@@ -1294,16 +1338,16 @@ E.animist = {
         end,
         nxt   = function(c)
             local s = math.floor(first(c.kv, 'soulspark', 'cells'))
-            if s >= 3 then return 'Soulspark is full (3/3)! Use Aether Overhaul or an H2H weaponskill for a supercharged party heal.' end
+            if s >= 3 then return 'Use Aether Overhaul for injured allies or a three-debuff cleanse.' end
             return ('Land %d more H2H weaponskill(s) to reach 3 Soulspark cells.'):format(3 - s)
         end,
     },
     bar = {
-        core  = 'Monitors Clockwork Aegis (12s party -15% damage taken + Magic Evasion) or your Medical Automaton\'s MP pool.',
-        scale = 'Water Maneuver pulses a 12y Regen mist around your Automaton every 3s and restores 12% of its MP on use.',
+        core  = 'Clockwork Aegis gives 18% Stoneskin, 12% damage reduction and +30 magic evasion for 15s. Otherwise the bar shows automaton MP.',
+        scale = 'Water Maneuver spreads Regen within 20 yalms every 3s. Dark Maneuver restores automaton MP.',
         live  = function(c)
             local a = num(c.kv, 'aegis_rem')
-            if a > 0 then return ('Clockwork Aegis protecting the party for %s (-15%% DT).'):format(secs(a)) end
+            if a > 0 then return ('Clockwork Aegis protecting the party for %s (-12%% DT).'):format(secs(a)) end
             if num(c.kv, 'pet_alive') > 0 then
                 return ('Medical Automaton: %d%% HP, %d%% MP.'):format(math.floor(num(c.kv, 'pet_hpp')), math.floor(num(c.kv, 'pet_mpp')))
             end
@@ -1311,7 +1355,7 @@ E.animist = {
         end,
         nxt   = function(c)
             if num(c.kv, 'pet_alive') <= 0 then return 'Activate your Automaton to start backline White Magic and Maneuver pulses.' end
-            return 'Rotate Light Maneuver (spot heal), Water Maneuver (MP + Regen mist + cleanse) and Earth Maneuver (Stoneskin).'
+            return 'Use Light for an ally at or below 65% HP, Water for Regen and cleansing, or Dark for automaton MP.'
         end,
     },
 }
@@ -1346,7 +1390,7 @@ E.bladewheel = {
 
 E.vampire = {
     pips = {
-        core  = 'Build: Steps grant +2 Finishing Moves and an instant 10% Max HP party heal; Nocturne Feast drains 15% enemy HP into party HP, +250 party TP and 5 FMs. Spend: any Dagger or Throwing weaponskill consumes up to 5 FMs for a 6%-per-FM party heal (up to 30% Max HP) + party debuff cleanse.',
+        core  = 'Steps build Finishing Moves for weapon skill heals. Nocturne Feast drains 15% of current enemy HP, capped at 25% of your Max HP with a minimum of 50.',
         scale = 'Crimson Drain Samba passively heals the party within 15y for 18/24/30/36% of all physical damage you deal (doubled during Trance), turning overheal into a 20% Max HP Stoneskin.',
         live  = function(c)
             local fm = math.floor(num(c.kv, 'fm'))
@@ -1361,7 +1405,7 @@ E.vampire = {
         end,
     },
     bar = {
-        core  = 'Sanguine Waltz (18s CD, 200 TP) heals the party for 30% Max HP, cleanses 2 debuffs and applies Sanguine Waltz Regen. Contradance (15s CD) doubles your next Waltz and grants the party Crimson Veil (-15% damage taken for 10s).',
+        core  = 'Contradance empowers Curing Waltz I-V or Divine Waltz I-II and triggers Crimson Veil. Sanguine Waltz heals and cleanses independently for 200 TP.',
         scale = 'Zero MP healer: all healing runs on melee damage, TP and Finishing Moves.',
         live  = function(c)
             local s = num(c.kv, 'sanguine_rem')
@@ -1373,9 +1417,31 @@ E.vampire = {
             return 'Crimson Drain Samba is active on every melee and ranged hit.'
         end,
         nxt   = function(c)
-            if num(c.kv, 'contra_rem') > 0 then return 'Cast any Waltz now to trigger Crimson Veil (-15% party DT for 10s).' end
-            return 'Weave Contradance (15s CD), Sanguine Waltz (18s CD) and Nocturne Feast (25s CD).'
+            if num(c.kv, 'contra_rem') > 0 then return 'Use Curing Waltz I-V or Divine Waltz I-II for Crimson Veil. Sanguine Waltz does not trigger it.' end
+            return 'Save Contradance (300s base recast) for heavy damage. Sanguine Waltz and Nocturne Feast work independently.'
         end,
+    },
+}
+
+local swordTips = {
+    pips = {
+        core = swordDervish.p, scale = swordDervish.scale,
+        live = function(c)
+            local pair = num(c.kv, 'prepared')
+            if pair == 454 then return 'Deflecting Flourish prepared. Spend 2 moves to guard a special or spell.' end
+            if pair == 208 then return 'Whirling Flourish prepared. Spend 3 moves to protect against physical attacks.' end
+            return 'No Flourish prepared. Chain two different Steps.'
+        end,
+        nxt = function(c)
+            if num(c.kv, 'fan_act') == 0 then return 'Activate Fan Dance.' end
+            return ('%d/5 Finishing Moves. Save enough for the next attack.'):format(num(c.kv, 'fm'))
+        end,
+    },
+    bar = {
+        core = 'Aegis Waltz spends 400 TP to raise a barrier.',
+        scale = 'The bar shows the damage your remaining barrier can absorb.',
+        live = function(c) return ('%d HP remaining.'):format(num(c.kv, 'aegis_hp')) end,
+        nxt = function() return 'Keep TP available to renew the barrier before heavy damage.' end,
     },
 }
 
@@ -1489,17 +1555,17 @@ E.verdant = {
         end,
     },
     bar = {
-        core  = 'Canopy of the Ancients (25s CD) grants the party -18% damage taken, Knockback Immunity and an extra 10% Max HP party heal on every spell or weaponskill for 12s.',
-        scale = 'When Canopy is idle, the bar monitors your Living Luopan\'s HP%. Life Cycle (15s CD) costs 0 self-HP, refills the Luopan to 100% and heals the party for 25% Max HP.',
+        core  = 'Canopy of the Ancients (25s CD) grants the party -15% damage taken, Knockback Immunity and an extra 10% Max HP party heal on every spell or weaponskill for 12s.',
+        scale = 'When Canopy is idle, the bar monitors your Living Luopan\'s HP%. Life Cycle (600s base recast) costs 0 self-HP, refills the Luopan to 100% and heals the party for 25% Max HP.',
         live  = function(c)
             local cn = num(c.kv, 'canopy_rem')
-            if cn > 0 then return ('Canopy of the Ancients active for %s (-18%% party DT, Knockback Immune, +10%% AoE heal per spell/WS).'):format(secs(cn)) end
+            if cn > 0 then return ('Canopy of the Ancients active for %s (-15%% party DT, Knockback Immune, +10%% AoE heal per spell/WS).'):format(secs(cn)) end
             if num(c.kv, 'luopan') > 0 then return ('Living Luopan is at %d%% HP.'):format(math.floor(num(c.kv, 'luopan_hpp'))) end
             return 'No Luopan placed.'
         end,
         nxt   = function(c)
             if num(c.kv, 'canopy_rem') > 0 then return 'Cast spells or Club/Staff WSs during Canopy for bonus 10% party heals.' end
-            return 'Use Verdant Renewal (20s CD: 30% AoE heal + 3-cleanse + Regen/Refresh) or Life Cycle (15s CD).'
+            return 'Use Verdant Renewal (20s CD: 30% AoE heal + 3-cleanse + Regen/Refresh) or Life Cycle (600s base recast).'
         end,
     },
 }
@@ -1593,7 +1659,7 @@ E.lifebinder = {
         end,
     },
     bar = {
-        core  = 'Sanctified Ward (35s CD) heals the party for 10-22% Max HP and projects a 15s Sanctuary (Regen, -8 to -20% DT, +15 to +50 MEVA). Font of Life (20s CD) heals an ally for 22-48% HP, cleanses 2 debuffs and grants -10 to -22% DT + Cure Received.',
+        core  = 'Sanctified Ward grants 15s of Regen and up to 15% damage reduction and +35 magic evasion. Font of Life heals and cleanses one ally within 20 yalms.',
         scale = 'One for All (60s CD) also heals the party for 18% of your Max HP, and Valiance (60s CD) adds +15% Cure Received and Fast Cast.',
         live  = function(c)
             local s = num(c.kv, 'sanct_rem')
@@ -1611,28 +1677,135 @@ E.lifebinder = {
     },
 }
 
--- The gauge title already shows the live value. Explain how to act on it.
-local gaugeHelp =
-{
-    zealot = "Fire divine staff shots up to 13 yalms away and spend MP on single-target Light spells.",
-    astromancer = "Build a chain in one element, then finish it. Magic Bursts advance the chain faster.",
-    channeler = "Sustain a party buff with Arcane Torrent. React to events affecting your allies and enemies.",
-    reaper = "A Scythe executioner who times powerful single-target strikes as enemies recover from their own attacks.",
-    scourge = "Choose one curse to dampen a dangerous enemy action, with a short ward against explicit dark immunity.",
-    untamed = "Fight alongside an offensive hare and trade TP as you land attacks against the same enemy.",
-    beastspeaker = "Identify your quarry's physical weakness and ask your tracker to open it up for your party's regular attacks.",
-    sniper = "A deliberate marksman who commits to one high-precision shot with a gun or crossbow.",
-    arcanearcher = "Each landed arrow carries your scroll's magic. Add a focus to help the party with Attunement Arrow and release a second effect when an ally answers.",
-    nightblade = "React to enemy telegraphs with a seal that disrupts one hostile spell or weakens one physical move.",
-    lancer = "A polearm specialist whose long, clear launch lanes give stronger vault strikes and a jump follow-through.",
-    skyborn = "A polearm tank who opens with an enmity challenge and times a short guard without leaving melee.",
-    primalist = "Commit an avatar's element to a single target and exploit the enemy's weakest elemental resistance.",
-    herald = "Invite a party to follow your avatar's element. Each member has a separate opportunity to strengthen one matching hit.",
-    warmage = "Read one enemy and select the monster technique that best answers its defenses.",
-    archivist = "Observe one enemy, record an exact hostile action, and prepare a specific countermeasure for an ally.",
-    diviner = "Use your position and a fixed anchor to create a lane of physical and magical accuracy for your party.",
-    terramancer = "Predict a claimed quarry's position and erupt a single-target fault beneath it.",
-}
+-- Use independent counter and timer prompts for each kit. Conditions use the
+-- same provider fields as the corresponding layout, including on an idle HUD.
+local function prompt(field, idle, active)
+    return function(c)
+        if field == 'page' then return (c.kv.page or '') ~= '' and active or idle end
+        if field == 'torrent' then
+            local mode = c.kv.torrent
+            return (mode == 'torrent' or mode == 'cascade') and active or idle
+        end
+        return num(c.kv, field) > 0 and active or idle
+    end
+end
+
+local function kit(key, weapon, play, scale, counter, timing, timer)
+    SOULS[key] = { w = weapon, p = play, scale = scale }
+    E[key] = {
+        pips = { core = play, scale = scale, nxt = counter },
+        bar  = { core = timing, scale = scale, nxt = timer },
+    }
+end
+
+kit('zealot', "Staff",
+    "Fire divine staff shots up to 13 yalms away and spend MP on single-target Light spells.",
+    "Damaging Recover shots restore MP. Empower spends MP for stronger shots. Stay within 13 yalms.",
+    prompt('empower', "Use Recover to rebuild MP.", "Watch MP and switch back to Recover before running dry."),
+    "Consecration boosts the next damaging Penitent spell within 20s.",
+    prompt('seal_rem', "Use Consecration before Dawnfire.", "Use Dawnfire while Consecration lasts."))
+kit('astromancer', "Staff",
+    "Build a chain in one element, then finish it. Magic Bursts advance the chain faster.",
+    "A Magic Burst advances the single-target chain by two steps. Area spells leave it alone.",
+    prompt('element', "Choose an element and land its opening spell.", "Follow the displayed NEXT spell on the same target."),
+    "The chain timer is your remaining opportunity to continue this element.",
+    prompt('chain_rem', "Open a new chain when ready.", "Continue before the chain expires."))
+kit('channeler', "Staff",
+    "Sustain a party buff with Arcane Torrent. React to events affecting your allies and enemies.",
+    "Keep Arcane Torrent running. Your chosen current determines how to answer an event.",
+    prompt('torrent', "Start Arcane Torrent and choose a current.", "Watch for ally and enemy events while sustaining the current."),
+    "A reaction window is separate from the time until you can respond again.",
+    prompt('ally_rem', "Watch the next event and check your reaction cooldown.", "Answer the ally event while its window is open."))
+kit('reaper', "Scythe",
+    "A Scythe executioner who times powerful single-target strikes as enemies recover from their own attacks.",
+    "Time your strike just after the enemy attacks. Finality requires a scythe within four yalms.",
+    prompt('enemy_rounds', "Stay close and watch the next enemy round.", "Check recovery and the Finality recast before committing."),
+    "Recovery is the opening after an attack. Finality has its own cooldown.",
+    prompt('recovery', "Wait for the next enemy attack.", "Use Finality during recovery if ready."))
+kit('scourge', "Scythe",
+    "Choose one curse to dampen a dangerous enemy action, with a short ward against explicit dark immunity.",
+    "Match a curse to the action you want to weaken. A new curse replaces the active one.",
+    prompt('curse_rem', "Choose a curse for the enemy's most dangerous move.", "Keep this curse or replace it to counter another threat."),
+    "Track the curse duration separately from your curse and rite recasts.",
+    prompt('curse_rem', "Apply a curse before the next dangerous move.", "Plan the refresh around the enemy's timing."))
+kit('untamed', "Axe or great axe",
+    "Fight alongside an offensive hare and trade TP as you land attacks against the same enemy.",
+    "You and your hare must fight the same quarry to pass TP to each other.",
+    prompt('pet', "Call your hare.", "Direct your hare to your current target."),
+    "Each direction of TP sharing has its own timer.",
+    prompt('shared', "Match targets to start sharing TP.", "Attack together and watch both TP totals."))
+kit('beastspeaker', "Axe",
+    "Identify your quarry's physical weakness and ask your tracker to open it up for your party's regular attacks.",
+    "Read Quarry identifies a physical weakness. Match the exposure to your party's attacks.",
+    prompt('pet', "Use Call Tracker.", "Read the target and choose the matching damage type."),
+    "Exposure rewards regular attacks of the selected physical type.",
+    prompt('exposed', "Expose a weakness after reading the quarry.", "Use matching physical attacks before exposure ends."))
+kit('sniper', "Gun or crossbow",
+    "A deliberate marksman who commits to one high-precision shot with a gun or crossbow.",
+    "Use matching ammunition. Standing still lets Sightline Shot finish its aim.",
+    prompt('deep', "Set up a clear shot and hold still.", "Allow extra aim time for Deep Sight."),
+    "Sightline Aim counts down to firing. Sightline Shot counts down to reuse.",
+    prompt('aim_rem', "When the shot is ready, aim from a safe position.", "Hold still until the shot fires."))
+kit('arcanearcher', "Bow, scroll and optional focus",
+    "Each landed arrow carries your scroll's magic. Add a focus to help the party with Attunement Arrow and release a second effect when an ally answers.",
+    "The scroll selects your arrow element. Your focus changes what allies can trigger.",
+    prompt('page', "Equip a scroll and face your target.", "Stand still to fire, then use Attunement Arrow."),
+    "A live mark keeps its original element even after you swap scrolls.",
+    prompt('mark_rem', "Prepare a focus and mark the target.", "Have an ally answer the live mark to trigger its echo."))
+kit('nightblade', "Katana",
+    "React to enemy telegraphs with a seal that disrupts one hostile spell or weakens one physical move.",
+    "Pick a seal for the hostile spell or physical move being telegraphed.",
+    prompt('sealed', "Match the seal to the incoming action.", "Watch for the marked action to resolve."),
+    "Seals share a recast. The enemy tell is a separate window.",
+    prompt('seal_cd', "Save your seal for a dangerous tell.", "Wait for the shared recast before sealing again."))
+kit('lancer', "Polearm",
+    "A polearm specialist whose long, clear launch lanes give stronger vault strikes and a jump follow-through.",
+    "A longer clear launch lane strengthens Spineshatter Vault.",
+    prompt('lane', "Line up a safe approach to your foe.", "Check the lane length before vaulting."),
+    "A successful vault opens a short opportunity for Piercing Jump.",
+    prompt('followup', "Set up the next vault when ready.", "Use Piercing Jump before the follow-up window closes."))
+kit('skyborn', "Polearm",
+    "A polearm tank who opens with an enmity challenge and times a short guard without leaving melee.",
+    "Use Grounding Cry to draw attacks. Time Skyward Guard just before impact.",
+    prompt('guard_ms', "Watch for an incoming hit before guarding.", "Hold the enemy's attention through impact."),
+    "Track the brief guard separately from its recast. At level 30 an interception can grant a ward.",
+    prompt('ward_ms', "Prepare to intercept the next dangerous hit.", "Watch the remaining ward before using your next defense."))
+kit('primalist', "Staff or club",
+    "Commit an avatar's element to a single target and exploit the enemy's weakest elemental resistance.",
+    "Match the avatar aspect to the target's weakest element and budget MP for pacts.",
+    prompt('match', "Check the target's elemental resistance.", "Use your matching avatar against this target."),
+    "Your challenge offers a limited opportunity on one foe.",
+    prompt('window', "Challenge the selected enemy.", "Use a matching pact before the window closes."))
+kit('herald', "Staff or club",
+    "Invite a party to follow your avatar's element. Each member has a separate opportunity to strengthen one matching hit.",
+    "Each ally can claim one matching hit during an Accord.",
+    prompt('ready', "Invite allies to follow the avatar element.", "Check which allies still have a claim."),
+    "The timer is shared but each claim is spent individually.",
+    prompt('window', "Start an Accord when allies are ready.", "Have unclaimed allies land the matching hit now."))
+kit('warmage', "Sword or club",
+    "Read one enemy and select the monster technique that best answers its defenses.",
+    "Match a monster technique to the weakness of the assessed enemy.",
+    prompt('match', "Assess your target.", "Use a technique in the displayed category."),
+    "The assessment window applies to a single foe.",
+    prompt('window', "Wait for Assess to be ready.", "Exploit the weakness before switching targets."))
+kit('archivist', "Staff or club",
+    "Observe one enemy, record an exact hostile action, and prepare a specific countermeasure for an ally.",
+    "Record an enemy action and file a countermeasure for the ally who needs it.",
+    prompt('entries', "Observe an enemy to record its action.", "Choose the matching record and an ally."),
+    "Only the recorded event can consume a prepared countermeasure.",
+    prompt('page_rem', "File a record before the enemy repeats its move.", "Keep the protected ally in position for the repeat."))
+kit('diviner', "Club or staff",
+    "Use your position and a fixed anchor to create a lane of physical and magical accuracy for your party.",
+    "Stand at least three yalms from your anchor on the same floor. Allies in the lane gain accuracy.",
+    prompt('live', "Place an anchor and check the distance and floor.", "Adjust your position to cover more allies."),
+    "The meridian lasts while its timer runs. Movement changes coverage.",
+    prompt('duration', "Place a new anchor when ready.", "Watch coverage as allies move."))
+kit('terramancer', "Club or staff",
+    "Predict a claimed quarry's position and erupt a single-target fault beneath it.",
+    "Place a fault where your claimed enemy will be at detonation.",
+    prompt('inside', "Predict where the quarry will stop.", "Keep the quarry inside the fault."),
+    "The fuse counts down to the eruption. It is separate from your next placement.",
+    prompt('fuse', "Choose a target and place the next fault.", "Hold the enemy in the area until eruption."))
 
 local KEY_GEM = { pips = true, bar = true }
 
@@ -1644,7 +1817,8 @@ local function build(def, which, ctx)
         L('How It Scales', d.scale),
         SEP,
     }
-    local okL, live = pcall(d.live, ctx)
+    local okL, live
+    if d.live then okL, live = pcall(d.live, ctx) end
     local okN, nxt = pcall(d.nxt, ctx)
     if okL and live then lines[#lines + 1] = L('Right Now', live, GOLD) end
     if okN and nxt and nxt ~= '' then lines[#lines + 1] = L('Next Threshold', nxt, GREEN) end
@@ -1654,18 +1828,20 @@ end
 function M.element(soulKey, which, ctx)
     local def = E[soulKey]
     if not KEY_GEM[which] then return nil end
-    if not def then
-        local help = gaugeHelp[soulKey]
-        return help and { L('How It Plays', help) } or nil
-    end
+    if not def then return nil end
     if not def[which] then which = def.pips and 'pips' or 'bar' end
     ctx = ctx or {}
     ctx.kv = ctx.kv or {}
+    if soulKey == 'miragesentinel' and ctx.kv.prepared ~= nil then def = swordTips end
+    if soulKey == 'bishop' and which == 'bar' then
+        if num(ctx.kv, 'veil_rem') > 0 then def = { bar = veil }
+        elseif num(ctx.kv, 'ward_rem') > 0 then def = { bar = bishopWard } end
+    end
     return build(def, which, ctx)
 end
 
 function M.isWired(soulKey)
-    return E[soulKey] ~= nil or gaugeHelp[soulKey] ~= nil
+    return E[soulKey] ~= nil
 end
 
 -- ---------------------------------------------------------------------------------------------

@@ -1599,17 +1599,17 @@
       "unlockLevel": 10
     },
     {
-      "description": "Spreads eligible Blue Magic buffs to the party with a shortened 20s recast and uninterruptible casting while active.",
+      "description": "Share a beneficial Blue Magic spell with the party.",
       "id": "blu_healer_ability_diffusion",
       "jobKey": "BLU",
       "kind": "ability",
       "name": "Diffusion",
-      "recast": "600s*",
+      "recast": "600s",
       "soulId": "blu_healer",
       "unlockLevel": 10
     },
     {
-      "description": "Channels a 12s party conduit within 15y (25s recast) that reduces magic damage taken and siphons HP and MP to nearby allies on your melee swings.",
+      "description": "For 12 seconds, reduce magic damage and restore HP and MP to nearby allies with each swing.",
       "id": "blu_healer_ability_osmotic-conduit",
       "jobKey": "BLU",
       "kind": "ability",
@@ -1619,7 +1619,7 @@
       "unlockLevel": 10
     },
     {
-      "description": "Emergency 15y party AoE heal (20s recast) that also cleanses up to 2 debuffs and grants a protective Stoneskin barrier.",
+      "description": "Heal the party within 15 yalms, cleanse up to two ailments and grant 12 seconds of Stoneskin.",
       "id": "blu_healer_ability_white-wind-surge",
       "jobKey": "BLU",
       "kind": "ability",
@@ -1808,66 +1808,6 @@
       "unlockLevel": 30
     },
     {
-      "description": "Unlocks at Lv. 30. Provides a separate summon cooldown to call your companion back into the fight without consuming a jug.",
-      "id": "bst_dps_ability_bestial-loyalty",
-      "jobKey": "BST",
-      "kind": "ability",
-      "name": "Bestial Loyalty",
-      "recast": "1200s*",
-      "soulId": "bst_dps",
-      "unlockLevel": 30
-    },
-    {
-      "description": "Summons your loyal hare companion without requiring a jug. (Unlocked at Lv. 10 by Packmate.)",
-      "id": "bst_dps_ability_call-beast",
-      "jobKey": "BST",
-      "kind": "ability",
-      "name": "Call Beast",
-      "recast": "300s",
-      "soulId": "bst_dps",
-      "unlockLevel": 10
-    },
-    {
-      "description": "Commands your beast companion to engage and attack the targeted quarry. (Unlocked at Lv. 10 by Packmate.)",
-      "id": "bst_dps_ability_fight",
-      "jobKey": "BST",
-      "kind": "ability",
-      "name": "Fight",
-      "recast": "5s",
-      "soulId": "bst_dps",
-      "unlockLevel": 10
-    },
-    {
-      "description": "Commands your beast companion to disengage and return to your side. (Unlocked at Lv. 10 by Packmate.)",
-      "id": "bst_dps_ability_heel",
-      "jobKey": "BST",
-      "kind": "ability",
-      "name": "Heel",
-      "recast": "5s",
-      "soulId": "bst_dps",
-      "unlockLevel": 10
-    },
-    {
-      "description": "Spends a Ready charge to command your companion to perform its special skill, such as Raking Kick. (Unlocked at Lv. 10 by Packmate.)",
-      "id": "bst_dps_ability_ready",
-      "jobKey": "BST",
-      "kind": "ability",
-      "name": "Ready",
-      "recast": "Charge",
-      "soulId": "bst_dps",
-      "unlockLevel": 10
-    },
-    {
-      "description": "Uses equipped pet food to restore your companion's HP and remove status ailments. (Unlocked at Lv. 10 by Packmate.)",
-      "id": "bst_dps_ability_reward",
-      "jobKey": "BST",
-      "kind": "ability",
-      "name": "Reward",
-      "recast": "90s",
-      "soulId": "bst_dps",
-      "unlockLevel": 10
-    },
-    {
       "actionId": 565,
       "description": "Identify the enemy family and its weakest physical damage type within 15 yalms. 10s recast.",
       "id": "bst_support_ability_565",
@@ -1945,52 +1885,12 @@
       "unlockLevel": 10
     },
     {
-      "description": "Summons your loyal mandragora tracker without requiring a jug. (Unlocked at Lv. 10 by Wildsavant.)",
-      "id": "bst_support_ability_call-beast",
-      "jobKey": "BST",
-      "kind": "ability",
-      "name": "Call Beast",
-      "recast": "300s",
-      "soulId": "bst_support",
-      "unlockLevel": 10
-    },
-    {
-      "description": "Directs your mandragora tracker to engage and attack the read quarry. (Unlocked at Lv. 10 by Wildsavant.)",
-      "id": "bst_support_ability_fight",
-      "jobKey": "BST",
-      "kind": "ability",
-      "name": "Fight",
-      "recast": "5s",
-      "soulId": "bst_support",
-      "unlockLevel": 10
-    },
-    {
-      "description": "Recalls your mandragora tracker to disengage and follow you. (Unlocked at Lv. 10 by Wildsavant.)",
-      "id": "bst_support_ability_heel",
-      "jobKey": "BST",
-      "kind": "ability",
-      "name": "Heel",
-      "recast": "5s",
-      "soulId": "bst_support",
-      "unlockLevel": 10
-    },
-    {
-      "description": "Commands your mandragora tracker to hold position and regenerate. (Unlocked at Lv. 50 by Wildsavant.)",
-      "id": "bst_support_ability_stay",
-      "jobKey": "BST",
-      "kind": "ability",
-      "name": "Stay",
-      "recast": "5s",
-      "soulId": "bst_support",
-      "unlockLevel": 50
-    },
-    {
       "description": "Out-of-combat selector (5s recast) that cycles your zero-jug Guardian Beast between Crab, Beetle, Tortoise, and Tiger.",
       "id": "bst_tank_ability_bestial-loyalty",
       "jobKey": "BST",
       "kind": "ability",
       "name": "Bestial Loyalty",
-      "recast": "1200s*",
+      "recast": "5s",
       "soulId": "bst_tank",
       "unlockLevel": 10
     },
@@ -2000,7 +1900,7 @@
       "jobKey": "BST",
       "kind": "ability",
       "name": "Call Beast",
-      "recast": "300s",
+      "recast": "15s",
       "soulId": "bst_tank",
       "unlockLevel": 10
     },
@@ -2050,7 +1950,7 @@
       "jobKey": "BST",
       "kind": "ability",
       "name": "Reward",
-      "recast": "90s",
+      "recast": "25s",
       "soulId": "bst_tank",
       "unlockLevel": 10
     },
@@ -2070,7 +1970,7 @@
       "jobKey": "BST",
       "kind": "ability",
       "name": "Snarl",
-      "recast": "30s",
+      "recast": "15s",
       "soulId": "bst_tank",
       "unlockLevel": 10
     },
@@ -2105,32 +2005,32 @@
       "unlockLevel": 10
     },
     {
-      "description": "Quick Draw Dark shot with a Dispel effect that applies Powder Mark for 10s (2 charges, Lv. 10).",
+      "description": "Quick Draw Dark shot with a Dispel effect that applies Powder Mark for 10s (shared shot timer).",
       "id": "cor_ranged_dps_ability_dark-shot",
       "jobKey": "COR",
       "kind": "ability",
       "name": "Dark Shot",
-      "recast": "1s*",
+      "recast": "10s below Lv.40, shared charges from Lv.40",
       "soulId": "cor_ranged_dps",
       "unlockLevel": 10
     },
     {
-      "description": "Quick Draw Earth shot that enhances Earth debuffs and applies Powder Mark for 10s (2 charges, Lv. 10).",
+      "description": "Quick Draw Earth shot that enhances Earth debuffs and applies Powder Mark for 10s (shared shot timer).",
       "id": "cor_ranged_dps_ability_earth-shot",
       "jobKey": "COR",
       "kind": "ability",
       "name": "Earth Shot",
-      "recast": "1s*",
+      "recast": "10s below Lv.40, shared charges from Lv.40",
       "soulId": "cor_ranged_dps",
       "unlockLevel": 10
     },
     {
-      "description": "Quick Draw Fire shot that enhances Fire debuffs and applies Powder Mark for 10s (2 charges, Lv. 10).",
+      "description": "Quick Draw Fire shot that enhances Fire debuffs and applies Powder Mark for 10s (shared shot timer).",
       "id": "cor_ranged_dps_ability_fire-shot",
       "jobKey": "COR",
       "kind": "ability",
       "name": "Fire Shot",
-      "recast": "1s*",
+      "recast": "10s below Lv.40, shared charges from Lv.40",
       "soulId": "cor_ranged_dps",
       "unlockLevel": 10
     },
@@ -2145,22 +2045,22 @@
       "unlockLevel": 10
     },
     {
-      "description": "Quick Draw Ice shot that enhances Ice debuffs and applies Powder Mark for 10s (2 charges, Lv. 10).",
+      "description": "Quick Draw Ice shot that enhances Ice debuffs and applies Powder Mark for 10s (shared shot timer).",
       "id": "cor_ranged_dps_ability_ice-shot",
       "jobKey": "COR",
       "kind": "ability",
       "name": "Ice Shot",
-      "recast": "1s*",
+      "recast": "10s below Lv.40, shared charges from Lv.40",
       "soulId": "cor_ranged_dps",
       "unlockLevel": 10
     },
     {
-      "description": "Quick Draw Light shot with Sleep/Light enhancement that applies Powder Mark for 10s (2 charges, Lv. 10).",
+      "description": "Quick Draw Light shot with Sleep/Light enhancement that applies Powder Mark for 10s (shared shot timer).",
       "id": "cor_ranged_dps_ability_light-shot",
       "jobKey": "COR",
       "kind": "ability",
       "name": "Light Shot",
-      "recast": "1s*",
+      "recast": "10s below Lv.40, shared charges from Lv.40",
       "soulId": "cor_ranged_dps",
       "unlockLevel": 10
     },
@@ -2170,37 +2070,37 @@
       "jobKey": "COR",
       "kind": "ability",
       "name": "Phantom Roll",
-      "recast": "60s",
+      "recast": "15s",
       "soulId": "cor_ranged_dps",
       "unlockLevel": 10
     },
     {
-      "description": "Quick Draw Thunder shot that enhances Thunder debuffs and applies Powder Mark for 10s (2 charges, Lv. 10).",
+      "description": "Quick Draw Thunder shot that enhances Thunder debuffs and applies Powder Mark for 10s (shared shot timer).",
       "id": "cor_ranged_dps_ability_thunder-shot",
       "jobKey": "COR",
       "kind": "ability",
       "name": "Thunder Shot",
-      "recast": "1s*",
+      "recast": "10s below Lv.40, shared charges from Lv.40",
       "soulId": "cor_ranged_dps",
       "unlockLevel": 10
     },
     {
-      "description": "Quick Draw Water shot that enhances Water debuffs and applies Powder Mark for 10s (2 charges, Lv. 10).",
+      "description": "Quick Draw Water shot that enhances Water debuffs and applies Powder Mark for 10s (shared shot timer).",
       "id": "cor_ranged_dps_ability_water-shot",
       "jobKey": "COR",
       "kind": "ability",
       "name": "Water Shot",
-      "recast": "1s*",
+      "recast": "10s below Lv.40, shared charges from Lv.40",
       "soulId": "cor_ranged_dps",
       "unlockLevel": 10
     },
     {
-      "description": "Quick Draw Wind shot that enhances Wind debuffs and applies Powder Mark for 10s (2 charges, Lv. 10).",
+      "description": "Quick Draw Wind shot that enhances Wind debuffs and applies Powder Mark for 10s (shared shot timer).",
       "id": "cor_ranged_dps_ability_wind-shot",
       "jobKey": "COR",
       "kind": "ability",
       "name": "Wind Shot",
-      "recast": "1s*",
+      "recast": "10s below Lv.40, shared charges from Lv.40",
       "soulId": "cor_ranged_dps",
       "unlockLevel": 10
     },
@@ -2210,7 +2110,7 @@
       "jobKey": "COR",
       "kind": "ability",
       "name": "Dark Shot",
-      "recast": "1s*",
+      "recast": "12s per charge (2 shared)",
       "soulId": "cor_support",
       "unlockLevel": 10
     },
@@ -2230,7 +2130,7 @@
       "jobKey": "COR",
       "kind": "ability",
       "name": "Earth Shot",
-      "recast": "1s*",
+      "recast": "12s per charge (2 shared)",
       "soulId": "cor_support",
       "unlockLevel": 10
     },
@@ -2240,7 +2140,7 @@
       "jobKey": "COR",
       "kind": "ability",
       "name": "Fire Shot",
-      "recast": "1s*",
+      "recast": "12s per charge (2 shared)",
       "soulId": "cor_support",
       "unlockLevel": 10
     },
@@ -2250,7 +2150,7 @@
       "jobKey": "COR",
       "kind": "ability",
       "name": "Fold",
-      "recast": "300s*",
+      "recast": "20s",
       "soulId": "cor_support",
       "unlockLevel": 10
     },
@@ -2270,7 +2170,7 @@
       "jobKey": "COR",
       "kind": "ability",
       "name": "Ice Shot",
-      "recast": "1s*",
+      "recast": "12s per charge (2 shared)",
       "soulId": "cor_support",
       "unlockLevel": 10
     },
@@ -2280,7 +2180,7 @@
       "jobKey": "COR",
       "kind": "ability",
       "name": "Light Shot",
-      "recast": "1s*",
+      "recast": "12s per charge (2 shared)",
       "soulId": "cor_support",
       "unlockLevel": 10
     },
@@ -2290,7 +2190,7 @@
       "jobKey": "COR",
       "kind": "ability",
       "name": "Random Deal",
-      "recast": "1200s*",
+      "recast": "35s",
       "soulId": "cor_support",
       "unlockLevel": 10
     },
@@ -2300,7 +2200,7 @@
       "jobKey": "COR",
       "kind": "ability",
       "name": "Snake Eye",
-      "recast": "300s*",
+      "recast": "20s",
       "soulId": "cor_support",
       "unlockLevel": 10
     },
@@ -2310,7 +2210,7 @@
       "jobKey": "COR",
       "kind": "ability",
       "name": "Thunder Shot",
-      "recast": "1s*",
+      "recast": "12s per charge (2 shared)",
       "soulId": "cor_support",
       "unlockLevel": 10
     },
@@ -2320,7 +2220,7 @@
       "jobKey": "COR",
       "kind": "ability",
       "name": "Water Shot",
-      "recast": "1s*",
+      "recast": "12s per charge (2 shared)",
       "soulId": "cor_support",
       "unlockLevel": 10
     },
@@ -2330,37 +2230,37 @@
       "jobKey": "COR",
       "kind": "ability",
       "name": "Wind Shot",
-      "recast": "1s*",
+      "recast": "12s per charge (2 shared)",
       "soulId": "cor_support",
       "unlockLevel": 10
     },
     {
-      "description": "Quick Draw Dark shot that consumes stored Grapeshot for Salt-Spray Stoneskin and Dispels an enemy buff (2 charges, Lv. 10).",
+      "description": "Quick Draw Dark shot that consumes stored Grapeshot for Salt-Spray Stoneskin and Dispels an enemy buff (shared shot timer).",
       "id": "cor_tank_ability_dark-shot",
       "jobKey": "COR",
       "kind": "ability",
       "name": "Dark Shot",
-      "recast": "1s*",
+      "recast": "12s below Lv.40, shared charges from Lv.40",
       "soulId": "cor_tank",
       "unlockLevel": 10
     },
     {
-      "description": "Quick Draw Earth shot that consumes stored Grapeshot for Salt-Spray Stoneskin and inflicts Cripple (2 charges, Lv. 10).",
+      "description": "Quick Draw Earth shot that consumes stored Grapeshot for Salt-Spray Stoneskin and inflicts Cripple (shared shot timer).",
       "id": "cor_tank_ability_earth-shot",
       "jobKey": "COR",
       "kind": "ability",
       "name": "Earth Shot",
-      "recast": "1s*",
+      "recast": "12s below Lv.40, shared charges from Lv.40",
       "soulId": "cor_tank",
       "unlockLevel": 10
     },
     {
-      "description": "Quick Draw Fire shot that enhances Fire debuffs and consumes stored Grapeshot for a Salt-Spray Stoneskin barrier (2 charges, Lv. 10).",
+      "description": "Quick Draw Fire shot that enhances Fire debuffs and consumes stored Grapeshot for a Salt-Spray Stoneskin barrier (shared shot timer).",
       "id": "cor_tank_ability_fire-shot",
       "jobKey": "COR",
       "kind": "ability",
       "name": "Fire Shot",
-      "recast": "1s*",
+      "recast": "12s below Lv.40, shared charges from Lv.40",
       "soulId": "cor_tank",
       "unlockLevel": 10
     },
@@ -2375,12 +2275,12 @@
       "unlockLevel": 10
     },
     {
-      "description": "Quick Draw Ice shot that consumes stored Grapeshot for Salt-Spray Stoneskin and applies a brief Stun (2 charges, Lv. 10).",
+      "description": "Quick Draw Ice shot that consumes stored Grapeshot for Salt-Spray Stoneskin and applies a brief Stun (shared shot timer).",
       "id": "cor_tank_ability_ice-shot",
       "jobKey": "COR",
       "kind": "ability",
       "name": "Ice Shot",
-      "recast": "1s*",
+      "recast": "12s below Lv.40, shared charges from Lv.40",
       "soulId": "cor_tank",
       "unlockLevel": 10
     },
@@ -2395,12 +2295,12 @@
       "unlockLevel": 10
     },
     {
-      "description": "Quick Draw Light shot that consumes stored Grapeshot for Salt-Spray Stoneskin and can Dispel an enemy buff (2 charges, Lv. 10).",
+      "description": "Quick Draw Light shot that consumes stored Grapeshot for Salt-Spray Stoneskin and can Dispel an enemy buff (shared shot timer).",
       "id": "cor_tank_ability_light-shot",
       "jobKey": "COR",
       "kind": "ability",
       "name": "Light Shot",
-      "recast": "1s*",
+      "recast": "12s below Lv.40, shared charges from Lv.40",
       "soulId": "cor_tank",
       "unlockLevel": 10
     },
@@ -2410,37 +2310,37 @@
       "jobKey": "COR",
       "kind": "ability",
       "name": "Phantom Roll",
-      "recast": "60s",
+      "recast": "20s",
       "soulId": "cor_tank",
       "unlockLevel": 10
     },
     {
-      "description": "Quick Draw Thunder shot that enhances Thunder debuffs and consumes stored Grapeshot for Salt-Spray Stoneskin (2 charges, Lv. 10).",
+      "description": "Quick Draw Thunder shot that enhances Thunder debuffs and consumes stored Grapeshot for Salt-Spray Stoneskin (shared shot timer).",
       "id": "cor_tank_ability_thunder-shot",
       "jobKey": "COR",
       "kind": "ability",
       "name": "Thunder Shot",
-      "recast": "1s*",
+      "recast": "12s below Lv.40, shared charges from Lv.40",
       "soulId": "cor_tank",
       "unlockLevel": 10
     },
     {
-      "description": "Quick Draw Water shot that consumes stored Grapeshot for Salt-Spray Stoneskin and inflicts Cripple (2 charges, Lv. 10).",
+      "description": "Quick Draw Water shot that consumes stored Grapeshot for Salt-Spray Stoneskin and inflicts Cripple (shared shot timer).",
       "id": "cor_tank_ability_water-shot",
       "jobKey": "COR",
       "kind": "ability",
       "name": "Water Shot",
-      "recast": "1s*",
+      "recast": "12s below Lv.40, shared charges from Lv.40",
       "soulId": "cor_tank",
       "unlockLevel": 10
     },
     {
-      "description": "Quick Draw Wind shot that enhances Wind debuffs and consumes stored Grapeshot for Salt-Spray Stoneskin (2 charges, Lv. 10).",
+      "description": "Quick Draw Wind shot that enhances Wind debuffs and consumes stored Grapeshot for Salt-Spray Stoneskin (shared shot timer).",
       "id": "cor_tank_ability_wind-shot",
       "jobKey": "COR",
       "kind": "ability",
       "name": "Wind Shot",
-      "recast": "1s*",
+      "recast": "12s below Lv.40, shared charges from Lv.40",
       "soulId": "cor_tank",
       "unlockLevel": 10
     },
@@ -2475,7 +2375,7 @@
       "unlockLevel": 10
     },
     {
-      "description": "25s recast, 8y single-target drain that channels enemy HP into party-wide healing, grants nearby allies bonus TP, and sets your Finishing Moves to 5.",
+      "description": "Drain a portion of the enemy’s current HP, limited by your own Max HP. Restore HP and TP to nearby allies and gain five Finishing Moves.",
       "id": "dnc_healer_ability_nocturne-feast",
       "jobKey": "DNC",
       "kind": "ability",
@@ -2495,12 +2395,12 @@
       "unlockLevel": 10
     },
     {
-      "description": "Spends Finishing Moves for a high-enmity provoke on a 30s recast, granting an Aegis Waltz barrier and self-cleanse (unlocked at Lv. 10 by Dervish).",
+      "description": "Spends Finishing Moves for a high-enmity provoke on a 12s recast, granting an Aegis Waltz barrier and self-cleanse (unlocked at Lv. 10 by Dervish).",
       "id": "dnc_tank_ability_animated-flourish",
       "jobKey": "DNC",
       "kind": "ability",
       "name": "Animated Flourish",
-      "recast": "30s",
+      "recast": "12s",
       "soulId": "dnc_tank",
       "unlockLevel": 10
     },
@@ -2515,12 +2415,12 @@
       "unlockLevel": 10
     },
     {
-      "description": "Spends TP to instantly heal a party member (6s recast, usable even while Fan Dance is active; unlocked at Lv. 10 by Dervish).",
+      "description": "Spends TP to instantly heal a party member (10s recast, usable even while Fan Dance is active; unlocked at Lv. 10 by Dervish).",
       "id": "dnc_tank_ability_curing-waltz",
       "jobKey": "DNC",
       "kind": "ability",
       "name": "Curing Waltz",
-      "recast": "6s",
+      "recast": "10s",
       "soulId": "dnc_tank",
       "unlockLevel": 10
     },
@@ -2550,7 +2450,7 @@
       "jobKey": "DNC",
       "kind": "ability",
       "name": "Fan Dance",
-      "recast": "180s",
+      "recast": "15s",
       "soulId": "dnc_tank",
       "unlockLevel": 10
     },
@@ -2575,12 +2475,12 @@
       "unlockLevel": 10
     },
     {
-      "description": "Spends Finishing Moves on a 20s recast to Stun the target, granting an Aegis Waltz barrier and self-cleanse (unlocked at Lv. 10 by Dervish).",
+      "description": "Spends Finishing Moves on an 18s recast to Stun the target, granting an Aegis Waltz barrier and self-cleanse (unlocked at Lv. 10 by Dervish).",
       "id": "dnc_tank_ability_violent-flourish",
       "jobKey": "DNC",
       "kind": "ability",
       "name": "Violent Flourish",
-      "recast": "20s",
+      "recast": "18s",
       "soulId": "dnc_tank",
       "unlockLevel": 10
     },
@@ -2607,27 +2507,7 @@
       "unlockLevel": 10
     },
     {
-      "description": "120s recast: leaping Polearm strike that deals damage while shedding enmity.",
-      "id": "drg_dps_ability_high-jump",
-      "jobKey": "DRG",
-      "kind": "ability",
-      "name": "High Jump",
-      "recast": "120s",
-      "soulId": "drg_dps",
-      "unlockLevel": 10
-    },
-    {
-      "description": "60s recast: leaping Polearm strike that gains empowered follow-up damage at Lv. 50+ when used within 5s of landing a long-lane Spineshatter Vault on the same enemy.",
-      "id": "drg_dps_ability_jump",
-      "jobKey": "DRG",
-      "kind": "ability",
-      "name": "Jump",
-      "recast": "60s",
-      "soulId": "drg_dps",
-      "unlockLevel": 10
-    },
-    {
-      "description": "Modified to a 15s recast and usable in combat at full HP: summons a resilient Wyvern with strong resistance to enemy area magic and breath attacks.",
+      "description": "Summon your wyvern. You can call it in combat.",
       "id": "drg_healer_ability_call-wyvern",
       "jobKey": "DRG",
       "kind": "ability",
@@ -2637,7 +2517,7 @@
       "unlockLevel": 10
     },
     {
-      "description": "75s recast (15y party AoE, 15s duration): grants Stoneskin, knockback immunity, and a shared defensive ward boosting damage mitigation and Magic Evasion.",
+      "description": "For 15 seconds, grant party members within 15 yalms Stoneskin, damage reduction and magic evasion.",
       "id": "drg_healer_ability_dragonscale-sanctuary",
       "jobKey": "DRG",
       "kind": "ability",
@@ -2647,7 +2527,7 @@
       "unlockLevel": 10
     },
     {
-      "description": "35s recast: leaping Polearm strike that grants 1 Wyrmscale, cleanses 2 debuffs from party members within 15y, and applies Stoneskin.",
+      "description": "Gain a Wyrmscale, cleanse two ailments and shield nearby party members.",
       "id": "drg_healer_ability_high-jump",
       "jobKey": "DRG",
       "kind": "ability",
@@ -2657,7 +2537,7 @@
       "unlockLevel": 10
     },
     {
-      "description": "20s recast: leaping Polearm strike that restores TP, grants 1 Wyrmscale, applies scaling Regen to the 2 lowest-HP allies, and cleanses 1 debuff.",
+      "description": "Gain TP and one Wyrmscale. Grant Regen to the two most injured allies and cleanse an ailment.",
       "id": "drg_healer_ability_jump",
       "jobKey": "DRG",
       "kind": "ability",
@@ -2667,7 +2547,7 @@
       "unlockLevel": 10
     },
     {
-      "description": "20s recast: consumes 0-3 Wyrmscale stacks for a party heal scaled to your Max HP; spending all 3 stacks adds a 12s Dragonscale Stoneskin.",
+      "description": "Spend up to three Wyrmscale on a party heal. Spending three also grants 12 seconds of Stoneskin.",
       "id": "drg_healer_ability_restoring-breath",
       "jobKey": "DRG",
       "kind": "ability",
@@ -2677,7 +2557,7 @@
       "unlockLevel": 10
     },
     {
-      "description": "15s recast with no self-HP drain: delivers a strong single-target heal with a 2-debuff cleanse, restores Wyvern HP, and grants 1 Wyrmscale.",
+      "description": "Heal an ally and your wyvern, remove two ailments and gain a Wyrmscale.",
       "id": "drg_healer_ability_spirit-link",
       "jobKey": "DRG",
       "kind": "ability",
@@ -2687,7 +2567,7 @@
       "unlockLevel": 10
     },
     {
-      "description": "Lv. 50+ (75s recast): sheds enmity, safely hides your Wyvern for 8s, and immediately grants all 3 Wyrmscale stacks.",
+      "description": "Shed enmity, shelter your wyvern for eight seconds and fill Wyrmscale.",
       "id": "drg_healer_ability_super-jump",
       "jobKey": "DRG",
       "kind": "ability",
@@ -2697,7 +2577,7 @@
       "unlockLevel": 50
     },
     {
-      "description": "45s recast (15y party AoE): delivers a strong Max-HP-scaled party heal, cleanses 2 debuffs, and immediately resets Jump and High Jump recasts.",
+      "description": "Heal and cleanse nearby party members. Reset Jump and High Jump without consuming Wyrmscale.",
       "id": "drg_healer_ability_wyrmblood-pulse",
       "jobKey": "DRG",
       "kind": "ability",
@@ -2725,16 +2605,6 @@
       "kind": "ability",
       "name": "Grounding Cry",
       "recast": "",
-      "soulId": "drg_tank",
-      "unlockLevel": 10
-    },
-    {
-      "description": "60s recast: leaps into the air to deliver a Polearm strike while maintaining frontline pressure.",
-      "id": "drg_tank_ability_jump",
-      "jobKey": "DRG",
-      "kind": "ability",
-      "name": "Jump",
-      "recast": "60s",
       "soulId": "drg_tank",
       "unlockLevel": 10
     },
@@ -2783,7 +2653,7 @@
       "unlockLevel": 10
     },
     {
-      "description": "25s recast (Party, 15y AoE, 12s): grants party damage reduction and Knockback Immunity while causing your qualifying spells and weapon skills to pulse additional party healing.",
+      "description": "25s recast (Party, 20y AoE, 12s): grants party damage reduction and Knockback Immunity while causing your qualifying spells and weapon skills to pulse additional party healing.",
       "id": "geo_healer_ability_canopy-of-the-ancients",
       "jobKey": "GEO",
       "kind": "ability",
@@ -2793,7 +2663,7 @@
       "unlockLevel": 10
     },
     {
-      "description": "20s recast (Party, 15y AoE): delivers a major instant party heal, cleanses up to 3 debuffs, and applies 15s of Regen and Refresh.",
+      "description": "20s recast (Party, 20y AoE): delivers a major instant party heal, cleanses up to 3 debuffs, and applies 15s of Regen and Refresh.",
       "id": "geo_healer_ability_verdant-renewal",
       "jobKey": "GEO",
       "kind": "ability",
@@ -2863,7 +2733,7 @@
       "jobKey": "NIN",
       "kind": "ability",
       "name": "Futae",
-      "recast": "180s*",
+      "recast": "45s",
       "soulId": "nin_tank",
       "unlockLevel": 10
     },
@@ -2893,7 +2763,7 @@
       "jobKey": "NIN",
       "kind": "ability",
       "name": "Yonin",
-      "recast": "180s*",
+      "recast": "15s",
       "soulId": "nin_tank",
       "unlockLevel": 10
     },
@@ -2913,7 +2783,7 @@
       "jobKey": "PUP",
       "kind": "ability",
       "name": "Cooldown",
-      "recast": "300s*",
+      "recast": "300s",
       "soulId": "pup_dps",
       "unlockLevel": 10
     },
@@ -3003,7 +2873,7 @@
       "jobKey": "PUP",
       "kind": "ability",
       "name": "Repair",
-      "recast": "90s*",
+      "recast": "30s",
       "soulId": "pup_dps",
       "unlockLevel": 10
     },
@@ -3043,7 +2913,7 @@
       "jobKey": "PUP",
       "kind": "ability",
       "name": "Ventriloquy",
-      "recast": "60s*",
+      "recast": "60s",
       "soulId": "pup_dps",
       "unlockLevel": 10
     },
@@ -3078,7 +2948,7 @@
       "unlockLevel": 10
     },
     {
-      "description": "45s recast, 15y party AoE: consumes 0–3 Aether Cells for scaled party-and-pet healing, 2–3 debuff cleanses, and an immediate reset of your automaton's recasts.",
+      "description": "Spend up to three cells to heal allies and pets below 85% HP within 15 yalms. Cleanse the group and reset automaton recasts even if no healing is needed.",
       "id": "pup_healer_ability_aether-overhaul",
       "jobKey": "PUP",
       "kind": "ability",
@@ -3098,17 +2968,17 @@
       "unlockLevel": 10
     },
     {
-      "description": "Shortened 30s recast that reduces elemental burden, sheds enmity, and generates 1 Aether Cell (Lv. 10).",
+      "description": "Reduce elemental burden and generate a cell.",
       "id": "pup_healer_ability_cooldown",
       "jobKey": "PUP",
       "kind": "ability",
       "name": "Cooldown",
-      "recast": "300s*",
+      "recast": "300s",
       "soulId": "pup_healer",
       "unlockLevel": 10
     },
     {
-      "description": "Enhances Automaton Refresh and MP conservation (Lv. 10).",
+      "description": "Restore automaton MP over time.",
       "id": "pup_healer_ability_dark-maneuver",
       "jobKey": "PUP",
       "kind": "ability",
@@ -3168,7 +3038,7 @@
       "unlockLevel": 10
     },
     {
-      "description": "Issues a Light directive firing an immediate single-target mend and encouraging splash healing on automaton cures (10s shared recast, Lv. 10).",
+      "description": "Encourage Cure casting and mend a target at or below 65% HP.",
       "id": "pup_healer_ability_light-maneuver",
       "jobKey": "PUP",
       "kind": "ability",
@@ -3183,7 +3053,7 @@
       "jobKey": "PUP",
       "kind": "ability",
       "name": "Repair",
-      "recast": "90s*",
+      "recast": "30s",
       "soulId": "pup_healer",
       "unlockLevel": 10
     },
@@ -3208,17 +3078,17 @@
       "unlockLevel": 10
     },
     {
-      "description": "Shortened 30s recast that sheds enmity and generates 1 Aether Cell (Lv. 10).",
+      "description": "Shed enmity and generate one Aether Cell.",
       "id": "pup_healer_ability_ventriloquy",
       "jobKey": "PUP",
       "kind": "ability",
       "name": "Ventriloquy",
-      "recast": "60s*",
+      "recast": "60s",
       "soulId": "pup_healer",
       "unlockLevel": 10
     },
     {
-      "description": "Issues a Water directive restoring automaton MP, cleansing 1 debuff, and pulsing a 12y Regen Mist every 3s while active (10s shared recast, Lv. 10).",
+      "description": "Support party enhancements and spread a Regen mist within 20 yalms.",
       "id": "pup_healer_ability_water-maneuver",
       "jobKey": "PUP",
       "kind": "ability",
@@ -3263,7 +3133,7 @@
       "jobKey": "PUP",
       "kind": "ability",
       "name": "Cooldown",
-      "recast": "300s*",
+      "recast": "300s",
       "soulId": "pup_tank",
       "unlockLevel": 10
     },
@@ -3353,7 +3223,7 @@
       "jobKey": "PUP",
       "kind": "ability",
       "name": "Repair",
-      "recast": "90s*",
+      "recast": "25s",
       "soulId": "pup_tank",
       "unlockLevel": 10
     },
@@ -3378,12 +3248,12 @@
       "unlockLevel": 10
     },
     {
-      "description": "Shortened 20s enmity swap with Valoredge that generates bonus volatile enmity and grants 8s of damage reduction (Lv. 10).",
+      "description": "Swap enmity with Valoredge and gain brief protection.",
       "id": "pup_tank_ability_ventriloquy",
       "jobKey": "PUP",
       "kind": "ability",
       "name": "Ventriloquy",
-      "recast": "60s*",
+      "recast": "60s",
       "soulId": "pup_tank",
       "unlockLevel": 10
     },
@@ -3633,12 +3503,12 @@
       "unlockLevel": 40
     },
     {
-      "description": "300s recast (Self): boosts Accuracy and Magic Accuracy over time for steadier spellweaving.",
+      "description": "180s recast (Self): boosts Accuracy and Magic Accuracy over time for steadier spellweaving.",
       "id": "run_dps_ability_swordplay",
       "jobKey": "RUN",
       "kind": "ability",
       "name": "Swordplay",
-      "recast": "300s",
+      "recast": "180s",
       "soulId": "run_dps",
       "unlockLevel": 20
     },
@@ -3653,7 +3523,7 @@
       "unlockLevel": 50
     },
     {
-      "description": "20s recast (Ally, 15y): delivers a major single-target heal, cleanses up to 2 debuffs, and grants 12s of damage reduction and bonus Cure Potency Received.",
+      "description": "20s recast (Ally, 20y): delivers a major single-target heal, cleanses up to 2 debuffs, and grants 12s of damage reduction and bonus Cure Potency Received.",
       "id": "run_healer_ability_font-of-life",
       "jobKey": "RUN",
       "kind": "ability",
@@ -3668,7 +3538,7 @@
       "jobKey": "RUN",
       "kind": "ability",
       "name": "One for All",
-      "recast": "300s",
+      "recast": "60s",
       "soulId": "run_healer",
       "unlockLevel": 10
     },
@@ -3698,37 +3568,37 @@
       "jobKey": "RUN",
       "kind": "ability",
       "name": "Valiance",
-      "recast": "300s",
+      "recast": "60s",
       "soulId": "run_healer",
       "unlockLevel": 10
     },
     {
-      "description": "300s recast (Self): raises Parry Rate and deals elemental counter spikes when you parry.",
+      "description": "90s recast (Self): raises Parry Rate and deals elemental counter spikes when you parry.",
       "id": "run_tank_ability_battuta",
       "jobKey": "RUN",
       "kind": "ability",
       "name": "Battuta",
-      "recast": "300s",
+      "recast": "90s",
       "soulId": "run_tank",
       "unlockLevel": 10
     },
     {
-      "description": "180s recast (Party): converts elemental damage matching your active Runes into HP for the party.",
+      "description": "60s recast (Party): converts elemental damage matching your active Runes into HP for the party.",
       "id": "run_tank_ability_liement",
       "jobKey": "RUN",
       "kind": "ability",
       "name": "Liement",
-      "recast": "180s",
+      "recast": "60s",
       "soulId": "run_tank",
       "unlockLevel": 10
     },
     {
-      "description": "180s recast (Party): boosts party status and elemental resistance matching active Runes while adding physical damage reduction.",
+      "description": "90s recast (Party): boosts party status and elemental resistance matching active Runes while adding physical damage reduction.",
       "id": "run_tank_ability_pflug",
       "jobKey": "RUN",
       "kind": "ability",
       "name": "Pflug",
-      "recast": "180s",
+      "recast": "90s",
       "soulId": "run_tank",
       "unlockLevel": 10
     },
@@ -3763,12 +3633,12 @@
       "unlockLevel": 10
     },
     {
-      "description": "300s recast (Self): starts immediately at maximum stacks and generates bonus Enmity.",
+      "description": "120s recast (Self): starts immediately at maximum stacks and generates bonus Enmity.",
       "id": "run_tank_ability_swordplay",
       "jobKey": "RUN",
       "kind": "ability",
       "name": "Swordplay",
-      "recast": "300s",
+      "recast": "120s",
       "soulId": "run_tank",
       "unlockLevel": 10
     },
@@ -3788,17 +3658,17 @@
       "jobKey": "SAM",
       "kind": "ability",
       "name": "Konzen-ittai",
-      "recast": "180s",
+      "recast": "90s",
       "soulId": "sam_ranged_dps",
       "unlockLevel": 50
     },
     {
-      "description": "Unlocked at Lv. 10: generates TP over time and helps re-establish Drawn Oisoya when your weapon-skill weave is interrupted.",
+      "description": "Unlocked at Lv. 10: generates TP over time and helps re-establish Drawn Oisoya when your weapon-skill weave is interrupted. This recast assumes a bow or great katana.",
       "id": "sam_ranged_dps_ability_meditate",
       "jobKey": "SAM",
       "kind": "ability",
       "name": "Meditate",
-      "recast": "180s",
+      "recast": "90s",
       "soulId": "sam_ranged_dps",
       "unlockLevel": 10
     },
@@ -3813,12 +3683,12 @@
       "unlockLevel": 10
     },
     {
-      "description": "Unlocks at Lv. 30: empowers your next Skillchain opening or closing to amplify Bow-and-Blade chains.",
+      "description": "Unlocks at Lv. 30: empowers your next Skillchain opening or closing to amplify Bow-and-Blade chains. This recast assumes a bow or great katana.",
       "id": "sam_ranged_dps_ability_sengikori",
       "jobKey": "SAM",
       "kind": "ability",
       "name": "Sengikori",
-      "recast": "180s",
+      "recast": "90s",
       "soulId": "sam_ranged_dps",
       "unlockLevel": 30
     },
@@ -3833,22 +3703,22 @@
       "unlockLevel": 50
     },
     {
-      "description": "Two-handed Great Katana strike that stuns the target and lowers its Defense and Attack.",
+      "description": "Two-handed Great Katana strike that stuns the target and lowers its Defense and Attack. This recast assumes a great katana.",
       "id": "sam_support_ability_blade-bash",
       "jobKey": "SAM",
       "kind": "ability",
       "name": "Blade Bash",
-      "recast": "180s*",
+      "recast": "45s",
       "soulId": "sam_support",
       "unlockLevel": 30
     },
     {
-      "description": "Enhances your offensive stance and shares a portion of your STR, Accuracy, and Haste with party members within 15y.",
+      "description": "Enhances your offensive stance and shares a portion of your STR, Accuracy, and Haste with party members within 15y. This recast assumes a great katana.",
       "id": "sam_support_ability_hasso",
       "jobKey": "SAM",
       "kind": "ability",
       "name": "Hasso",
-      "recast": "60s*",
+      "recast": "30s",
       "soulId": "sam_support",
       "unlockLevel": 10
     },
@@ -3868,17 +3738,17 @@
       "jobKey": "SAM",
       "kind": "ability",
       "name": "Konzen-ittai",
-      "recast": "180s",
+      "recast": "90s",
       "soulId": "sam_support",
       "unlockLevel": 50
     },
     {
-      "description": "Builds personal TP while also granting a TP surge to nearby party members.",
+      "description": "Builds personal TP while also granting a TP surge to nearby party members. This recast assumes a great katana.",
       "id": "sam_support_ability_meditate",
       "jobKey": "SAM",
       "kind": "ability",
       "name": "Meditate",
-      "recast": "180s",
+      "recast": "90s",
       "soulId": "sam_support",
       "unlockLevel": 10
     },
@@ -3893,12 +3763,12 @@
       "unlockLevel": 10
     },
     {
-      "description": "Enhances your next Skillchain damage bonus.",
+      "description": "Enhances your next Skillchain damage bonus. This recast assumes a great katana.",
       "id": "sam_support_ability_sengikori",
       "jobKey": "SAM",
       "kind": "ability",
       "name": "Sengikori",
-      "recast": "180s",
+      "recast": "60s",
       "soulId": "sam_support",
       "unlockLevel": 30
     },
@@ -3913,12 +3783,12 @@
       "unlockLevel": 50
     },
     {
-      "description": "Lowers target Accuracy, Attack, Magic Attack, and Store TP.",
+      "description": "Lowers target Accuracy, Attack, Magic Attack, and Store TP. This recast assumes a great katana.",
       "id": "sam_tank_ability_hamanoha",
       "jobKey": "SAM",
       "kind": "ability",
       "name": "Hamanoha",
-      "recast": "300s",
+      "recast": "90s",
       "soulId": "sam_tank",
       "unlockLevel": 50
     },
@@ -3928,17 +3798,17 @@
       "jobKey": "SAM",
       "kind": "ability",
       "name": "Konzen-ittai",
-      "recast": "180s",
+      "recast": "90s",
       "soulId": "sam_tank",
       "unlockLevel": 50
     },
     {
-      "description": "Unlocked at Lv. 10: builds TP, completely purifies pending Mushin Stagger, restores personal HP, and reinforces area threat.",
+      "description": "Unlocked at Lv. 10: builds TP, completely purifies pending Mushin Stagger, restores personal HP, and reinforces area threat. This recast assumes a great katana.",
       "id": "sam_tank_ability_meditate",
       "jobKey": "SAM",
       "kind": "ability",
       "name": "Meditate",
-      "recast": "180s",
+      "recast": "60s",
       "soulId": "sam_tank",
       "unlockLevel": 10
     },
@@ -4158,7 +4028,7 @@
       "unlockLevel": 30
     },
     {
-      "description": "22s recast (15y party AoE): delivers a major party heal, cleanses up to 3 debuffs, and applies Reraise III to party members.",
+      "description": "22s recast (20y party AoE): delivers a major party heal, cleanses up to 3 debuffs, and applies Reraise III to party members.",
       "id": "smn_healer_ability_astral-benediction",
       "jobKey": "SMN",
       "kind": "ability",
@@ -4168,7 +4038,7 @@
       "unlockLevel": 10
     },
     {
-      "description": "25s recast (15y party AoE, 12s duration): bolsters party damage mitigation and Magic Evasion while causing each Blood Pact: Ward or Staff/Club weapon skill to restore party MP.",
+      "description": "25s recast (20y party AoE, 12s duration): bolsters party damage mitigation and Magic Evasion while causing each Blood Pact: Ward or Staff/Club weapon skill to restore party MP.",
       "id": "smn_healer_ability_celestial-convergence",
       "jobKey": "SMN",
       "kind": "ability",
@@ -4310,17 +4180,17 @@
       "unlockLevel": 10
     },
     {
-      "description": "Shortened to a 15s recast with zero self-HP loss. Restores a targeted ally's MP.",
+      "description": "Restore an ally’s MP without sacrificing your HP.",
       "id": "whm_healer_ability_devotion",
       "jobKey": "WHM",
       "kind": "ability",
       "name": "Devotion",
-      "recast": "15s",
+      "recast": "600s",
       "soulId": "whm_healer",
       "unlockLevel": 10
     },
     {
-      "description": "25s recast, 16y party AoE. Wraps nearby allies in an HP barrier with Damage Taken reduction and Magic Evasion, and causes your next eligible Cure, Erase, or Esuna to splash across the party.",
+      "description": "Grants 10 seconds of protection. Your next single-target Cure shares healing within 16 yalms. Erase or Esuna cleanses nearby allies instead. Benediction grants 15 seconds of Veil.",
       "id": "whm_healer_ability_divine-veil",
       "jobKey": "WHM",
       "kind": "ability",
@@ -4330,17 +4200,17 @@
       "unlockLevel": 10
     },
     {
-      "description": "Shortened to a 15s recast with zero self-HP loss. Restores a targeted ally's HP.",
+      "description": "Restore an ally’s HP without sacrificing your HP.",
       "id": "whm_healer_ability_martyr",
       "jobKey": "WHM",
       "kind": "ability",
       "name": "Martyr",
-      "recast": "15s",
+      "recast": "600s",
       "soulId": "whm_healer",
       "unlockLevel": 10
     },
     {
-      "description": "20s recast, 16y party AoE. Delivers an instant AoE heal, cleanses up to 3 debuffs, and grants 1 Sacred Grace stack.",
+      "description": "Heal party members within 16 yalms, remove up to three ailments and gain one Sacred Grace. This does not grant the MP return of Banish or Holy.",
       "id": "whm_healer_ability_sanctuary-pulse",
       "jobKey": "WHM",
       "kind": "ability",
@@ -4900,7 +4770,7 @@
       "unlockLevel": 10
     },
     {
-      "description": "Healing Blue Magic splashes across nearby party members within 15y, while dual-wield hits build Azure Catalyst (max 5) to unleash Azure Mending Wave party HP and MP recovery at 5 stacks or on Sword/Club weapon skills.",
+      "description": "The fifth eligible hit or an eligible sword or club skill triggers a Mending Wave and clears Catalyst. The party regains HP and you regain MP.",
       "id": "blu_healer_trait_azure-diffusion",
       "jobKey": "BLU",
       "kind": "trait",
@@ -4994,7 +4864,7 @@
       "unlockLevel": 10
     },
     {
-      "description": "Replaces party Phantom Roll with the self-only Deadeye Chamber buff (15s recast, 30s duration) and empowers Quick Draw (2 charges, 10s recharge) to apply a 10s Powder Mark that Marksmanship weapon skills detonate for bonus fire damage and TP.",
+      "description": "Use Phantom Roll for Deadeye Chamber. Apply Powder Mark with Quick Draw and detonate it within 10 seconds with a Marksmanship weapon skill. Ranged weapon skills spend bullets.",
       "id": "cor_ranged_dps_trait_flintlock-deadeye",
       "jobKey": "COR",
       "kind": "trait",
@@ -5078,7 +4948,7 @@
       "unlockLevel": 10
     },
     {
-      "description": "Living Luopan Sanctuary pulses Verdant Bloom every 3s (15y) to heal allies, restore MP, and convert overhealing into Barkskin barriers; Sylvan Resonance restores Luopan HP and triggers Nature's Surge (party heal and 1-debuff cleanse) on qualifying spells and Club/Staff weapon skills.",
+      "description": "Living Luopan Sanctuary pulses Verdant Bloom every 3s (20y) to heal allies, restore MP, and convert overhealing into Barkskin barriers; Sylvan Resonance restores Luopan HP and triggers Nature's Surge (party heal and 1-debuff cleanse) on qualifying spells and Club/Staff weapon skills.",
       "id": "geo_healer_trait_sylvan-bloom",
       "jobKey": "GEO",
       "kind": "trait",
@@ -5141,7 +5011,7 @@
       "unlockLevel": 10
     },
     {
-      "description": "Equips your automaton with built-in White Magic (Cure I–V, Erase, and status removal), full Overload Immunity, and Light/Water/Earth Maneuver directives backed by Hand-to-Hand Aether Cell generation.",
+      "description": "Light can heal an ally at or below 65% HP. Water spreads Regen within 20 yalms. Dark replenishes automaton MP. Hand-to-Hand skills build Aether Cells.",
       "id": "pup_healer_trait_clockwork-medic",
       "jobKey": "PUP",
       "kind": "trait",
@@ -5288,7 +5158,7 @@
       "unlockLevel": 10
     },
     {
-      "description": "Projects the 15y Celestial Sanctuary Regen, Refresh, and mitigation aura from your active Avatar, eliminates Avatar perpetuation cost, shortens Blood Pact: Ward recasts, and triggers Starlight Mend party and Avatar heals on Wards and Staff/Club weapon skills.",
+      "description": "With a living avatar, project Sanctuary within 20 yalms of yourself. Nearby allies gain Regen, Refresh and damage reduction. Blood Pact: Ward triggers Starlight Mend.",
       "id": "smn_healer_trait_astral-sanctuary",
       "jobKey": "SMN",
       "kind": "trait",
@@ -15387,7 +15257,7 @@
       "jobKey": "BLM",
       "kind": "ability",
       "name": "Leave",
-      "recast": "",
+      "recast": "5s",
       "soulId": "blm_tank",
       "unlockLevel": 10
     },
@@ -16719,6 +16589,56 @@
       "recast": "180s",
       "soulId": "rdm_tank",
       "unlockLevel": 75
+    },
+    {
+      "description": "Cast within 10 yalms with a Great Sword and an active Rune. Spend your stored Conduction to cast faster, spend less MP and deal more damage.",
+      "id": "run_dps_spell_runic-bolt",
+      "jobKey": "RUN",
+      "kind": "spell",
+      "name": "Runic Bolt",
+      "recast": "8s",
+      "soulId": "run_dps",
+      "unlockLevel": 10
+    },
+    {
+      "description": "Heavy finisher for Magic Bursts within 10 yalms. Requires a Great Sword and an active Rune. Spends stored Conduction for a faster, stronger cast at lower MP cost.",
+      "id": "run_dps_spell_runic-sever",
+      "jobKey": "RUN",
+      "kind": "spell",
+      "name": "Runic Sever",
+      "recast": "30s",
+      "soulId": "run_dps",
+      "unlockLevel": 50
+    },
+    {
+      "description": "Spend 200 TP to heal yourself or an ally during Fan Dance. Has its own recast.",
+      "id": "dnc_tank_ability_curing-waltz-ii",
+      "jobKey": "DNC",
+      "kind": "ability",
+      "name": "Curing Waltz II",
+      "recast": "10s",
+      "soulId": "dnc_tank",
+      "unlockLevel": 10
+    },
+    {
+      "description": "Spend 200 TP to heal yourself or an ally during Fan Dance. Has its own recast.",
+      "id": "dnc_tank_ability_curing-waltz-iii",
+      "jobKey": "DNC",
+      "kind": "ability",
+      "name": "Curing Waltz III",
+      "recast": "10s",
+      "soulId": "dnc_tank",
+      "unlockLevel": 10
+    },
+    {
+      "description": "Spend up to three Finishing Moves to strengthen your next weapon skill, gain a barrier and cleanse a debuff.",
+      "id": "dnc_tank_ability_building-flourish",
+      "jobKey": "DNC",
+      "kind": "ability",
+      "name": "Building Flourish",
+      "recast": "20s",
+      "soulId": "dnc_tank",
+      "unlockLevel": 10
     }
   ],
   "idLockStatus": "locked",

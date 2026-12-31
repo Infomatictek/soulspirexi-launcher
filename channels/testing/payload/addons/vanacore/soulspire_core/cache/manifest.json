@@ -3,7 +3,7 @@
   "contentHash": "80345b34b7b9",
   "contentVersion": "2026.11.22-66-souls-approved+6b17bae4.80345b34b7b9",
   "counts": {
-    "abilities": 1541,
+    "abilities": 1533,
     "equipmentItems": 13,
     "souls": 66,
     "talentTrees": 219,
@@ -15,10 +15,10 @@
   "packages": {
     "abilities": {
       "file": "abilities.json",
-      "recordCount": 1541,
+      "recordCount": 1533,
       "schemaVersion": 1,
-      "sha256": "f8d2037ff4f2116b34aa53cd3275135689a59e6753f68bcca31eee85b686c915",
-      "size": 503224
+      "sha256": "a9c969c469ebb3b9ddd76144c1dd3a9d10bdbbe0913d5db8711309117eac3b05",
+      "size": 500381
     },
     "equipment": {
       "file": "equipment.json",
@@ -31,8 +31,8 @@
       "file": "souls.json",
       "recordCount": 66,
       "schemaVersion": 1,
-      "sha256": "2ce144632e577593578abb050c4c47d2696ec09ce7633bc94dea651e2b27a957",
-      "size": 134820
+      "sha256": "7ec0a091a378ccf855467eb7080619dbecdea085d110313ad5a68ca870fe614c",
+      "size": 134734
     },
     "talents": {
       "file": "talents.json",

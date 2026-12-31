@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.118",
+  "manifestVersion": "2.2.3-testing.120",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
     "version": "main-f24a926e44b9",
@@ -9,7 +9,7 @@
     "commit": "f24a926e44b902602462d405a5fddf0617e497b0",
     "dockerImage": "soulspirexi/server:main",
     "crystalJobsHooks": 27,
-    "notes": "This update adjusts how paired Great Axes sit on the backs of male and female Elvaan Berserkers. Close VanaCore and run Sync / Repair on Testing."
+    "notes": "Updated Soul HUD tooltips, Crystal summaries, guides and the action Reference. Close VanaCore and run Sync / Repair on Testing."
   },
   "serverName": "SoulspireXI",
   "tagline": "Soul Crystals • Soul Actions • Faerie Companions",
@@ -5835,8 +5835,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/ashita4/kazenoeye/status_catalog.lua",
       "targetPath": "kazenoeye/status_catalog.lua",
-      "sha256": "304ed330441d36da1f8bbd5e25e58aea6de004e5fe6109ca1464126c85b8781e",
-      "size": 22140
+      "sha256": "59b7e5cab8ac62afc994094a5bbc8dde5fde1217d76aa5454e1f856c03380bd2",
+      "size": 22923
     },
     {
       "category": "addon",
@@ -7921,8 +7921,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_soulhud/status_catalog.lua",
       "targetPath": "soulspire_soulhud/status_catalog.lua",
-      "sha256": "304ed330441d36da1f8bbd5e25e58aea6de004e5fe6109ca1464126c85b8781e",
-      "size": 22140
+      "sha256": "59b7e5cab8ac62afc994094a5bbc8dde5fde1217d76aa5454e1f856c03380bd2",
+      "size": 22923
     },
     {
       "category": "addon",
@@ -9636,8 +9636,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/abilities.json",
       "targetPath": "vanacore/soulspire_core/cache/abilities.json",
-      "sha256": "f8d2037ff4f2116b34aa53cd3275135689a59e6753f68bcca31eee85b686c915",
-      "size": 503224
+      "sha256": "a9c969c469ebb3b9ddd76144c1dd3a9d10bdbbe0913d5db8711309117eac3b05",
+      "size": 500381
     },
     {
       "category": "addon",
@@ -9650,15 +9650,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/manifest.json",
       "targetPath": "vanacore/soulspire_core/cache/manifest.json",
-      "sha256": "b768a9a738beb2c66d44bc01115526bf222b781941baef7e7db2fcc3761cfb24",
+      "sha256": "adcc0b72de0e42ec04e4c4f028dedcc5a11a8c8c50cfd104bd08f3efa485cca5",
       "size": 1978
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/souls.json",
       "targetPath": "vanacore/soulspire_core/cache/souls.json",
-      "sha256": "2ce144632e577593578abb050c4c47d2696ec09ce7633bc94dea651e2b27a957",
-      "size": 134820
+      "sha256": "7ec0a091a378ccf855467eb7080619dbecdea085d110313ad5a68ca870fe614c",
+      "size": 134734
     },
     {
       "category": "addon",
@@ -10014,8 +10014,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/soulhud_layout.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_layout.lua",
-      "sha256": "ff299cf64315b086ee1bcd6c51f9f3376d8e3fde119c420fedd01c8473bba2ac",
-      "size": 84128
+      "sha256": "c24f77ae0580d222391a3c03418b26d79115c0ecc393f75cb068128750d73c9d",
+      "size": 84387
     },
     {
       "category": "addon",
@@ -10056,28 +10056,28 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/soulhud_tips.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_tips.lua",
-      "sha256": "828fafff100efe314abfd6e9aff4e6a334790d6ae1c5eaeda6c4c56efdbb77fa",
-      "size": 111988
+      "sha256": "24f2a5e89bc51562ec1a4de710ed51ebb03f7ff828c5e472435e2c63c29f7952",
+      "size": 125503
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/souls/cor_flintlock.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/souls/cor_flintlock.lua",
-      "sha256": "ad352b19670c6319a067e519ef71885e1ceb4777f6a1c3f4d59e8f456dcfc4e2",
-      "size": 2582
+      "sha256": "252cafcecde687e46c266a9c6c5fe16a0faaec5ff4c9f7b7f1e50fa1354058dd",
+      "size": 2572
     },
     {
       "category": "addon",
-      "sourcePath": "addons/vanacore/soulspire_core/soulhud/souls/cor_gambler.lua",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/souls/cor_gambler.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/souls/cor_gambler.lua",
-      "sha256": "08e24f7c1804eb55032f6a711a7d10e069a3e16578505ba502a3c9f560baf19c",
-      "size": 8501
+      "sha256": "e6b84491c3846fbd2d3984a80807a14bedb0d771aa7f3a6f50789d0583f8d188",
+      "size": 8861
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/souls/dnc_mirage_sentinel.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/souls/dnc_mirage_sentinel.lua",
-      "sha256": "dec2e3399e6d9568da9107470b6ed6e7d6b58d431b1374474240b5bd034d616b",
+      "sha256": "1aa4e90a6834dd3ab92fa58be3ea7c47619759ca37cbb9d97718c8f1c86cd547",
       "size": 4695
     },
     {
@@ -10091,15 +10091,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/souls/ox_effect_souls.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/souls/ox_effect_souls.lua",
-      "sha256": "d40cd448938d6181e417dfe28176fb5dfb452733691ec3fdb20b5b1bd9cc0f63",
-      "size": 3222
+      "sha256": "1936c61655baed01ad80026fd1d8b501dfbe01ca0c171608ae7a39389c0c3c30",
+      "size": 3211
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/status_catalog.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/status_catalog.lua",
-      "sha256": "8fb9414937d55d8de9377c11e2e98a5ebb2e73d94a1242bcf3f632dcde684222",
-      "size": 22145
+      "sha256": "59b7e5cab8ac62afc994094a5bbc8dde5fde1217d76aa5454e1f856c03380bd2",
+      "size": 22923
     },
     {
       "category": "addon",
@@ -11148,8 +11148,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_guides.lua",
       "targetPath": "vanacore/soulspire_core/data/soul_guides.lua",
-      "sha256": "5a2a86ae38a677f08f8aab07d01523d40a25186f8fc172ca6b22fd88cabc74c4",
-      "size": 411732
+      "sha256": "60eae92e55bd7413eaca8934b4c998c4d4da5092e89f695407ae3af709bb6652",
+      "size": 408773
     },
     {
       "category": "addon",
@@ -13553,8 +13553,8 @@
     "packageCount": 6
   },
   "candidateId": "default-27hook",
-  "version": "2.2.3-testing.118",
-  "notes": "This update adjusts how paired Great Axes sit on the backs of male and female Elvaan Berserkers. Close VanaCore and run Sync / Repair on Testing.",
+  "version": "2.2.3-testing.120",
+  "notes": "Updated Soul HUD tooltips, Crystal summaries, guides and the action Reference. Close VanaCore and run Sync / Repair on Testing.",
   "modernClient": {
     "engine": "vanacore",
     "version": "0.9.57-soulspire",
@@ -13573,7 +13573,7 @@
       "packageSize": 96637934,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "This update adjusts how paired Great Axes sit on the backs of male and female Elvaan Berserkers. Close VanaCore and run Sync / Repair on Testing."
+      "notes": "Updated Soul HUD tooltips, Crystal summaries, guides and the action Reference. Close VanaCore and run Sync / Repair on Testing."
     },
     "compat": {
       "profile": "compat",
@@ -13586,7 +13586,7 @@
       "packageSize": 96637934,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "This update adjusts how paired Great Axes sit on the backs of male and female Elvaan Berserkers. Close VanaCore and run Sync / Repair on Testing."
+      "notes": "Updated Soul HUD tooltips, Crystal summaries, guides and the action Reference. Close VanaCore and run Sync / Repair on Testing."
     },
     "native": {
       "profile": "native",
@@ -13599,10 +13599,10 @@
       "packageSize": 96637934,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "This update adjusts how paired Great Axes sit on the backs of male and female Elvaan Berserkers. Close VanaCore and run Sync / Repair on Testing.",
+      "notes": "Updated Soul HUD tooltips, Crystal summaries, guides and the action Reference. Close VanaCore and run Sync / Repair on Testing.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.118"
+    "manifestVersion": "2.2.3-testing.120"
   },
   "retailCompatibility": [
     {
