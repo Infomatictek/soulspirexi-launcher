@@ -1020,14 +1020,14 @@ vampire	weaponskill	20	Rhythm Remedy	Clear Paralysis from up to three nearby par
 vampire	weaponskill	21	Second Wind	Give Regen for 15s to the most wounded nearby party member without Regen. Transfixion.
 vampire	weaponskill	22	Veil Dance	Raise magic evasion for 30s on the nearby party member under attack or yourself. Distortion.
 vampire	weaponskill	23	Grand Pas	Shield the nearby party member under attack or yourself for up to 45s. Fusion.
-miragesentinel	weaponskill	16	Fan Challenge	Draw extra enmity. Detonation.
-miragesentinel	weaponskill	17	Mirror Step	Gain an HP shield for up to 45s. Transfixion.
-miragesentinel	weaponskill	18	Scissor Step	Strike with increased accuracy. Scission.
-miragesentinel	weaponskill	19	Silk Screen	Raise your magic evasion for 30s. Reverberation.
-miragesentinel	weaponskill	20	Scarlet Spin	Recover HP based on damage dealt. Liquefaction.
-miragesentinel	weaponskill	21	Encore	Draw extra enmity. Double the bonus while below half HP. Impaction.
-miragesentinel	weaponskill	22	Last Partner	Strike harder while below half HP. Fragmentation.
-miragesentinel	weaponskill	23	Mirror Hall	Reduce damage per hit for 30s on the nearby party member under attack or yourself. Distortion.
+miragesentinel	weaponskill	32	Crescent Ch.	Draw attention and gain another move with Open Fan. Detonation.
+miragesentinel	weaponskill	33	Mirror Edge	Shield yourself. Iron Fan strengthens the barrier. Transfixion.
+miragesentinel	weaponskill	34	Crossing Moons	Lower accuracy. Scission.
+miragesentinel	weaponskill	35	Silken Crescent	Resist magic. Reverberation.
+miragesentinel	weaponskill	36	Crimson Spiral	Drain HP. Liquefaction.
+miragesentinel	weaponskill	37	Razor Waltz	Lower attack. Impaction.
+miragesentinel	weaponskill	38	Whirling Blades	Strike five times. Fragmentation.
+miragesentinel	weaponskill	39	Dance of Moons	Open the fan and gain three moves. Distortion.
 medic	weaponskill	176	Field Suture	Restore HP to the most wounded nearby party member. Transfixion.
 medic	weaponskill	177	Saline	Clear Poison from one nearby party member. Reverberation.
 medic	weaponskill	178	Airway	Clear Silence from one nearby party member. Detonation.

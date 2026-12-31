@@ -1,6 +1,6 @@
 {
-  "contentHash": "80345b34b7b9",
-  "contentVersion": "2026.11.22-66-souls-approved+6b17bae4.80345b34b7b9",
+  "contentHash": "add93b915146",
+  "contentVersion": "2026.11.22-66-souls-approved+6b17bae4.add93b915146",
   "entitiesVersion": "2026.11.22-phase4-complete",
   "entries": [
     {
@@ -2395,92 +2395,22 @@
       "unlockLevel": 10
     },
     {
-      "description": "Spends Finishing Moves for a high-enmity provoke on a 12s recast, granting an Aegis Waltz barrier and self-cleanse (unlocked at Lv. 10 by Dervish).",
-      "id": "dnc_tank_ability_animated-flourish",
-      "jobKey": "DNC",
-      "kind": "ability",
-      "name": "Animated Flourish",
-      "recast": "12s",
-      "soulId": "dnc_tank",
-      "unlockLevel": 10
-    },
-    {
-      "description": "Lowers target Defense, costs 0 TP on a 5s recast, generates snap threat and 2 Finishing Moves, and stacks Cripple up to 3 stacks (unlocked at Lv. 10 by Dervish).",
-      "id": "dnc_tank_ability_box-step",
-      "jobKey": "DNC",
-      "kind": "ability",
-      "name": "Box Step",
-      "recast": "5s",
-      "soulId": "dnc_tank",
-      "unlockLevel": 10
-    },
-    {
-      "description": "Spends TP to instantly heal a party member (10s recast, usable even while Fan Dance is active; unlocked at Lv. 10 by Dervish).",
+      "description": "Spend 200 TP on immediate healing.",
       "id": "dnc_tank_ability_curing-waltz",
       "jobKey": "DNC",
       "kind": "ability",
       "name": "Curing Waltz",
-      "recast": "10s",
+      "recast": "8s",
       "soulId": "dnc_tank",
       "unlockLevel": 10
     },
     {
-      "description": "25s recast (Single-Target, 6y): high-enmity opener that inflicts a 2s Stun, Blind, and Slow while granting 3 Finishing Moves.",
-      "id": "dnc_tank_ability_dazzling-cadence",
-      "jobKey": "DNC",
-      "kind": "ability",
-      "name": "Dazzling Cadence",
-      "recast": "25s",
-      "soulId": "dnc_tank",
-      "unlockLevel": 10
-    },
-    {
-      "description": "Spends Finishing Moves on a 20s recast to inflict Gravity (unlocked at Lv. 10 by Dervish).",
-      "id": "dnc_tank_ability_desperate-flourish",
-      "jobKey": "DNC",
-      "kind": "ability",
-      "name": "Desperate Flourish",
-      "recast": "20s",
-      "soulId": "dnc_tank",
-      "unlockLevel": 10
-    },
-    {
-      "description": "15s recast (Self, up to 300s): enters Fan Dance Rhythm for strong physical and magical damage mitigation without locking out Waltzes. Mitigation decays as hits land down to a baseline floor and is restored by Dagger weapon skills.",
+      "description": "Activate with two curved swords. Land two different Steps to open the fan.",
       "id": "dnc_tank_ability_fan-dance",
       "jobKey": "DNC",
       "kind": "ability",
       "name": "Fan Dance",
       "recast": "15s",
-      "soulId": "dnc_tank",
-      "unlockLevel": 10
-    },
-    {
-      "description": "40s recast (Self, 8s): resets Fan Dance mitigation to full, boosts Parry Rate, grants Knockback Immunity, and triggers counter-strikes with extra Finishing Moves and threat on Parry or Evasion.",
-      "id": "dnc_tank_ability_pirouette-deflect",
-      "jobKey": "DNC",
-      "kind": "ability",
-      "name": "Pirouette Deflect",
-      "recast": "40s",
-      "soulId": "dnc_tank",
-      "unlockLevel": 10
-    },
-    {
-      "description": "Lowers target Evasion, costs 0 TP on a 5s recast, generates snap threat and 2 Finishing Moves, and stacks Cripple up to 3 stacks (unlocked at Lv. 10 by Dervish).",
-      "id": "dnc_tank_ability_quickstep",
-      "jobKey": "DNC",
-      "kind": "ability",
-      "name": "Quickstep",
-      "recast": "5s",
-      "soulId": "dnc_tank",
-      "unlockLevel": 10
-    },
-    {
-      "description": "Spends Finishing Moves on an 18s recast to Stun the target, granting an Aegis Waltz barrier and self-cleanse (unlocked at Lv. 10 by Dervish).",
-      "id": "dnc_tank_ability_violent-flourish",
-      "jobKey": "DNC",
-      "kind": "ability",
-      "name": "Violent Flourish",
-      "recast": "18s",
       "soulId": "dnc_tank",
       "unlockLevel": 10
     },
@@ -4917,7 +4847,7 @@
     },
     {
       "actionId": 1704,
-      "description": "Dual Dagger Mastery enhances Dual Wield speed, Parry Rate, Subtle Blow, and Dagger/Parrying skills while enabling Fan Dance Rhythm—a Waltz-friendly defensive stance whose decaying mitigation is recharged by Dagger weapon skills.",
+      "description": "Chain different Steps with two curved swords to open Fan Dance and prepare a defensive Flourish.",
       "id": "dnc_tank_trait_mirage-rhythm",
       "jobKey": "DNC",
       "kind": "trait",
@@ -7112,6 +7042,246 @@
       "recast": "",
       "soulId": "whm_support",
       "unlockLevel": 30
+    },
+    {
+      "description": "Cast within 10 yalms with a Great Sword and an active Rune. Spend your stored Conduction to cast faster, spend less MP and deal more damage.",
+      "id": "run_dps_spell_runic-bolt",
+      "jobKey": "RUN",
+      "kind": "spell",
+      "name": "Runic Bolt",
+      "recast": "8s",
+      "soulId": "run_dps",
+      "unlockLevel": 10
+    },
+    {
+      "description": "Heavy finisher for Magic Bursts within 10 yalms. Requires a Great Sword and an active Rune. Spends stored Conduction for a faster, stronger cast at lower MP cost.",
+      "id": "run_dps_spell_runic-sever",
+      "jobKey": "RUN",
+      "kind": "spell",
+      "name": "Runic Sever",
+      "recast": "30s",
+      "soulId": "run_dps",
+      "unlockLevel": 50
+    },
+    {
+      "description": "Use during the final act of Trance.",
+      "id": "dnc_tank_ability_curtain-call",
+      "jobKey": "DNC",
+      "kind": "ability",
+      "name": "Curtain Call",
+      "recast": "1s",
+      "soulId": "dnc_tank",
+      "unlockLevel": 10
+    },
+    {
+      "description": "Weaken the next physical special, raise parry and finish a pair for Deflecting Flourish.",
+      "id": "dnc_tank_ability_heel-stamp",
+      "jobKey": "DNC",
+      "kind": "ability",
+      "name": "Heel Stamp",
+      "recast": "5s",
+      "soulId": "dnc_tank",
+      "unlockLevel": 10
+    },
+    {
+      "description": "Blind the enemy, raise counter rate and finish a pair for Whirling Flourish.",
+      "id": "dnc_tank_ability_mirage-slide",
+      "jobKey": "DNC",
+      "kind": "ability",
+      "name": "Mirage Slide",
+      "recast": "5s",
+      "soulId": "dnc_tank",
+      "unlockLevel": 10
+    },
+    {
+      "description": "Slow attacks, raise evasion and finish a pair for Whirling Flourish.",
+      "id": "dnc_tank_ability_silken-sway",
+      "jobKey": "DNC",
+      "kind": "ability",
+      "name": "Silken Sway",
+      "recast": "5s",
+      "soulId": "dnc_tank",
+      "unlockLevel": 10
+    },
+    {
+      "description": "Weaken the next spell and finish a pair for Deflecting Flourish.",
+      "id": "dnc_tank_ability_veil-turn",
+      "jobKey": "DNC",
+      "kind": "ability",
+      "name": "Veil Turn",
+      "recast": "5s",
+      "soulId": "dnc_tank",
+      "unlockLevel": 10
+    },
+    {
+      "description": "Spend up to two Finishing Moves to reclaim the enemy’s attention. Clears your prepared pair.",
+      "id": "dnc_tank_ability_captivating-flourish",
+      "jobKey": "DNC",
+      "kind": "ability",
+      "name": "Captivating Flourish",
+      "recast": "12s",
+      "soulId": "dnc_tank",
+      "unlockLevel": 10
+    },
+    {
+      "description": "2 Finishing Moves. Guard the next special or spell within five seconds. Ordinary swings pass through.",
+      "id": "dnc_tank_ability_deflecting-flourish",
+      "jobKey": "DNC",
+      "kind": "ability",
+      "name": "Deflecting Flourish",
+      "recast": "15s",
+      "soulId": "dnc_tank",
+      "unlockLevel": 10
+    },
+    {
+      "description": "3 Finishing Moves. Protect against physical attacks for six seconds. Shares a short lockout with Deflecting Flourish.",
+      "id": "dnc_tank_ability_whirling-flourish",
+      "jobKey": "DNC",
+      "kind": "ability",
+      "name": "Whirling Flourish",
+      "recast": "15s",
+      "soulId": "dnc_tank",
+      "unlockLevel": 10
+    },
+    {
+      "description": "Draw the enemy’s attention from up to 15 yalms and gain a Finishing Move.",
+      "id": "dnc_tank_ability_provoking-jig",
+      "jobKey": "DNC",
+      "kind": "ability",
+      "name": "Provoking Jig",
+      "recast": "20s",
+      "soulId": "dnc_tank",
+      "unlockLevel": 10
+    },
+    {
+      "description": "Spend 300 TP on healing over 15 seconds.",
+      "id": "dnc_tank_ability_renewing-waltz",
+      "jobKey": "DNC",
+      "kind": "ability",
+      "name": "Renewing Waltz",
+      "recast": "20s",
+      "soulId": "dnc_tank",
+      "unlockLevel": 10
+    },
+    {
+      "description": "2 Finishing Moves. Return damage on the next physical hit within five seconds.",
+      "id": "dnc_tank_ability_reversal-flourish",
+      "jobKey": "DNC",
+      "kind": "ability",
+      "name": "Reversal Flourish",
+      "recast": "20s",
+      "soulId": "dnc_tank",
+      "unlockLevel": 10
+    },
+    {
+      "description": "Spend 400 TP on a barrier.",
+      "id": "dnc_tank_ability_aegis-waltz",
+      "jobKey": "DNC",
+      "kind": "ability",
+      "name": "Aegis Waltz",
+      "recast": "25s",
+      "soulId": "dnc_tank",
+      "unlockLevel": 10
+    },
+    {
+      "description": "Open the fan and fill Finishing Moves. The three acts change your available defenses over 30 seconds.",
+      "id": "dnc_tank_ability_trance",
+      "jobKey": "DNC",
+      "kind": "ability",
+      "name": "Trance",
+      "recast": "3600s",
+      "soulId": "dnc_tank",
+      "unlockLevel": 10
+    },
+    {
+      "description": "Link a party member within 20 yalms. Target yourself to end the link.",
+      "id": "dnc_tank_ability_guardian-duet",
+      "jobKey": "DNC",
+      "kind": "ability",
+      "name": "Guardian Duet",
+      "recast": "30s",
+      "soulId": "dnc_tank",
+      "unlockLevel": 20
+    },
+    {
+      "description": "3 Finishing Moves. Prepare protection against incoming magic.",
+      "id": "dnc_tank_ability_veiled-flourish",
+      "jobKey": "DNC",
+      "kind": "ability",
+      "name": "Veiled Flourish",
+      "recast": "30s",
+      "soulId": "dnc_tank",
+      "unlockLevel": 20
+    },
+    {
+      "description": "2 Finishing Moves. Disrupt an enemy action and draw attention.",
+      "id": "dnc_tank_ability_disorienting-flourish",
+      "jobKey": "DNC",
+      "kind": "ability",
+      "name": "Disorienting Flourish",
+      "recast": "20s",
+      "soulId": "dnc_tank",
+      "unlockLevel": 40
+    },
+    {
+      "description": "3 Finishing Moves. Recover some of the damage from a recent wound.",
+      "id": "dnc_tank_ability_restorative-flourish",
+      "jobKey": "DNC",
+      "kind": "ability",
+      "name": "Restorative Flourish",
+      "recast": "30s",
+      "soulId": "dnc_tank",
+      "unlockLevel": 50
+    },
+    {
+      "description": "At Open Fan, prepare a free empowered Waltz within 15 seconds.",
+      "id": "dnc_tank_ability_contradance",
+      "jobKey": "DNC",
+      "kind": "ability",
+      "name": "Contradance",
+      "recast": "75s",
+      "soulId": "dnc_tank",
+      "unlockLevel": 50
+    },
+    {
+      "description": "4 Finishing Moves. Spend Finishing Moves to strike your enemy and build threat.",
+      "id": "dnc_tank_ability_tempest-flourish",
+      "jobKey": "DNC",
+      "kind": "ability",
+      "name": "Tempest Flourish",
+      "recast": "30s",
+      "soulId": "dnc_tank",
+      "unlockLevel": 60
+    },
+    {
+      "description": "Restore the stored Step and prepare its matching Flourish.",
+      "id": "dnc_tank_ability_release-rhythm",
+      "jobKey": "DNC",
+      "kind": "ability",
+      "name": "Release Rhythm",
+      "recast": "1s",
+      "soulId": "dnc_tank",
+      "unlockLevel": 75
+    },
+    {
+      "description": "Save a prepared pair for up to 90 seconds.",
+      "id": "dnc_tank_ability_no-foot-rise",
+      "jobKey": "DNC",
+      "kind": "ability",
+      "name": "No Foot Rise",
+      "recast": "45s",
+      "soulId": "dnc_tank",
+      "unlockLevel": 75
+    },
+    {
+      "description": "Open the fan and prepare your last defense.",
+      "id": "dnc_tank_ability_last-dance",
+      "jobKey": "DNC",
+      "kind": "ability",
+      "name": "Last Dance",
+      "recast": "180s",
+      "soulId": "dnc_tank",
+      "unlockLevel": 75
     },
     {
       "actionId": 784,
@@ -14352,89 +14522,89 @@
       "unlockLevel": 75
     },
     {
-      "actionId": 16,
-      "description": "Draw extra enmity. Detonation.",
-      "id": "dnc_tank_weaponskill_16",
+      "actionId": 32,
+      "description": "Draw attention and gain another move with Open Fan. Detonation.",
+      "id": "dnc_tank_weaponskill_32",
       "jobKey": "DNC",
       "kind": "weaponskill",
-      "name": "Fan Challenge",
+      "name": "Crescent Ch.",
       "recast": "",
       "soulId": "dnc_tank",
       "unlockLevel": 10
     },
     {
-      "actionId": 17,
-      "description": "Gain an HP shield for up to 45s. Transfixion.",
-      "id": "dnc_tank_weaponskill_17",
+      "actionId": 33,
+      "description": "Shield yourself. Iron Fan strengthens the barrier. Transfixion.",
+      "id": "dnc_tank_weaponskill_33",
       "jobKey": "DNC",
       "kind": "weaponskill",
-      "name": "Mirror Step",
+      "name": "Mirror Edge",
       "recast": "",
       "soulId": "dnc_tank",
       "unlockLevel": 10
     },
     {
-      "actionId": 18,
-      "description": "Strike with increased accuracy. Scission.",
-      "id": "dnc_tank_weaponskill_18",
+      "actionId": 34,
+      "description": "Lower accuracy. Scission.",
+      "id": "dnc_tank_weaponskill_34",
       "jobKey": "DNC",
       "kind": "weaponskill",
-      "name": "Scissor Step",
+      "name": "Crossing Moons",
       "recast": "",
       "soulId": "dnc_tank",
       "unlockLevel": 20
     },
     {
-      "actionId": 19,
-      "description": "Raise your magic evasion for 30s. Reverberation.",
-      "id": "dnc_tank_weaponskill_19",
+      "actionId": 35,
+      "description": "Resist magic. Reverberation.",
+      "id": "dnc_tank_weaponskill_35",
       "jobKey": "DNC",
       "kind": "weaponskill",
-      "name": "Silk Screen",
+      "name": "Silken Crescent",
       "recast": "",
       "soulId": "dnc_tank",
       "unlockLevel": 30
     },
     {
-      "actionId": 20,
-      "description": "Recover HP based on damage dealt. Liquefaction.",
-      "id": "dnc_tank_weaponskill_20",
+      "actionId": 36,
+      "description": "Drain HP. Liquefaction.",
+      "id": "dnc_tank_weaponskill_36",
       "jobKey": "DNC",
       "kind": "weaponskill",
-      "name": "Scarlet Spin",
+      "name": "Crimson Spiral",
       "recast": "",
       "soulId": "dnc_tank",
       "unlockLevel": 40
     },
     {
-      "actionId": 21,
-      "description": "Draw extra enmity. Double the bonus while below half HP. Impaction.",
-      "id": "dnc_tank_weaponskill_21",
+      "actionId": 37,
+      "description": "Lower attack. Impaction.",
+      "id": "dnc_tank_weaponskill_37",
       "jobKey": "DNC",
       "kind": "weaponskill",
-      "name": "Encore",
+      "name": "Razor Waltz",
       "recast": "",
       "soulId": "dnc_tank",
       "unlockLevel": 50
     },
     {
-      "actionId": 22,
-      "description": "Strike harder while below half HP. Fragmentation.",
-      "id": "dnc_tank_weaponskill_22",
+      "actionId": 38,
+      "description": "Strike five times. Fragmentation.",
+      "id": "dnc_tank_weaponskill_38",
       "jobKey": "DNC",
       "kind": "weaponskill",
-      "name": "Last Partner",
+      "name": "Whirling Blades",
       "recast": "",
       "soulId": "dnc_tank",
       "unlockLevel": 60
     },
     {
-      "actionId": 23,
-      "description": "Reduce damage per hit for 30s on the nearby party member under attack or yourself. Distortion.",
-      "id": "dnc_tank_weaponskill_23",
+      "actionId": 39,
+      "description": "Open the fan and gain three moves. Distortion.",
+      "id": "dnc_tank_weaponskill_39",
       "jobKey": "DNC",
       "kind": "weaponskill",
-      "name": "Mirror Hall",
+      "name": "Dance of Moons",
       "recast": "",
       "soulId": "dnc_tank",
       "unlockLevel": 75
@@ -16589,56 +16759,6 @@
       "recast": "180s",
       "soulId": "rdm_tank",
       "unlockLevel": 75
-    },
-    {
-      "description": "Cast within 10 yalms with a Great Sword and an active Rune. Spend your stored Conduction to cast faster, spend less MP and deal more damage.",
-      "id": "run_dps_spell_runic-bolt",
-      "jobKey": "RUN",
-      "kind": "spell",
-      "name": "Runic Bolt",
-      "recast": "8s",
-      "soulId": "run_dps",
-      "unlockLevel": 10
-    },
-    {
-      "description": "Heavy finisher for Magic Bursts within 10 yalms. Requires a Great Sword and an active Rune. Spends stored Conduction for a faster, stronger cast at lower MP cost.",
-      "id": "run_dps_spell_runic-sever",
-      "jobKey": "RUN",
-      "kind": "spell",
-      "name": "Runic Sever",
-      "recast": "30s",
-      "soulId": "run_dps",
-      "unlockLevel": 50
-    },
-    {
-      "description": "Spend 200 TP to heal yourself or an ally during Fan Dance. Has its own recast.",
-      "id": "dnc_tank_ability_curing-waltz-ii",
-      "jobKey": "DNC",
-      "kind": "ability",
-      "name": "Curing Waltz II",
-      "recast": "10s",
-      "soulId": "dnc_tank",
-      "unlockLevel": 10
-    },
-    {
-      "description": "Spend 200 TP to heal yourself or an ally during Fan Dance. Has its own recast.",
-      "id": "dnc_tank_ability_curing-waltz-iii",
-      "jobKey": "DNC",
-      "kind": "ability",
-      "name": "Curing Waltz III",
-      "recast": "10s",
-      "soulId": "dnc_tank",
-      "unlockLevel": 10
-    },
-    {
-      "description": "Spend up to three Finishing Moves to strengthen your next weapon skill, gain a barrier and cleanse a debuff.",
-      "id": "dnc_tank_ability_building-flourish",
-      "jobKey": "DNC",
-      "kind": "ability",
-      "name": "Building Flourish",
-      "recast": "20s",
-      "soulId": "dnc_tank",
-      "unlockLevel": 10
     }
   ],
   "idLockStatus": "locked",

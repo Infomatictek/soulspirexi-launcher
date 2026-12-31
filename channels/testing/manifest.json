@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.120",
+  "manifestVersion": "2.2.3-testing.121",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
-    "version": "main-f24a926e44b9",
+    "version": "main-09aded773bd8",
     "branch": "main",
-    "commit": "f24a926e44b902602462d405a5fddf0617e497b0",
+    "commit": "09aded773bd8827d95b69c9e71912953622a574d",
     "dockerImage": "soulspirexi/server:main",
     "crystalJobsHooks": 27,
-    "notes": "Updated Soul HUD tooltips, Crystal summaries, guides and the action Reference. Close VanaCore and run Sync / Repair on Testing."
+    "notes": "Private menu validation for the two-sword Dervish server build. Includes the updated Soul guides, HUD and action Reference."
   },
   "serverName": "SoulspireXI",
   "tagline": "Soul Crystals • Soul Actions • Faerie Companions",
@@ -9636,8 +9636,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/abilities.json",
       "targetPath": "vanacore/soulspire_core/cache/abilities.json",
-      "sha256": "a9c969c469ebb3b9ddd76144c1dd3a9d10bdbbe0913d5db8711309117eac3b05",
-      "size": 500381
+      "sha256": "86edcd48f6d766fd232452dcd5e26962200ad66ba9a339554f4153bb99250990",
+      "size": 502974
     },
     {
       "category": "addon",
@@ -9650,15 +9650,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/manifest.json",
       "targetPath": "vanacore/soulspire_core/cache/manifest.json",
-      "sha256": "adcc0b72de0e42ec04e4c4f028dedcc5a11a8c8c50cfd104bd08f3efa485cca5",
+      "sha256": "f8dc77f3cf8dcea138328dca234f65e9eb8d95c589b3ff1093c06ea673e5b139",
       "size": 1978
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/souls.json",
       "targetPath": "vanacore/soulspire_core/cache/souls.json",
-      "sha256": "7ec0a091a378ccf855467eb7080619dbecdea085d110313ad5a68ca870fe614c",
-      "size": 134734
+      "sha256": "0d9ee591de09b23b43bec882b5afa4213ec0921b883d4beca7630a1e808343c1",
+      "size": 134630
     },
     {
       "category": "addon",
@@ -9874,7 +9874,7 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-companions.json",
       "targetPath": "vanacore/soulspire_core/data/soul-companions.json",
-      "sha256": "f1cb01fe80ba2be6adf11bf19cb95310497d671d05816b8776f0e018617b43ce",
+      "sha256": "4ae5d4315978c46787c1d00b53a1c07032845d67df75bfffb94f5d5aa225200c",
       "size": 37094
     },
     {
@@ -9902,14 +9902,14 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_actions.tsv",
       "targetPath": "vanacore/soulspire_core/data/soul_actions.tsv",
-      "sha256": "327b1da78593d1283e18a69cbed3bd9e045a0a17b63eef28052c2755cd21f867",
-      "size": 122929
+      "sha256": "aa51b86964bc03a9bb937b707ff7af301dd56f8a732ff273a73ecbda92376691",
+      "size": 122831
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/visibility.tsv",
       "targetPath": "vanacore/soulspire_core/data/visibility.tsv",
-      "sha256": "144f1260d047f3129e9a7a2487701fee98dc8eb615ed7caa27257d22fb0196e0",
+      "sha256": "f042d5df655af01e14b4baa6fa9e68ccd5997785c53fdb8fb1754d3f3b5edfe3",
       "size": 40694
     },
     {
@@ -10077,8 +10077,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/souls/dnc_mirage_sentinel.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/souls/dnc_mirage_sentinel.lua",
-      "sha256": "1aa4e90a6834dd3ab92fa58be3ea7c47619759ca37cbb9d97718c8f1c86cd547",
-      "size": 4695
+      "sha256": "0312c770c80c9e269e801a8c0b638502b9d614fe502d2a6f590de6f5b2660fa9",
+      "size": 3052
     },
     {
       "category": "addon",
@@ -11148,8 +11148,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_guides.lua",
       "targetPath": "vanacore/soulspire_core/data/soul_guides.lua",
-      "sha256": "60eae92e55bd7413eaca8934b4c998c4d4da5092e89f695407ae3af709bb6652",
-      "size": 408773
+      "sha256": "51b49b4c4b0a8e7b9f1c5a9529e68e95b6e9c43c4de05fce129db370a2933b55",
+      "size": 406858
     },
     {
       "category": "addon",
@@ -13553,8 +13553,8 @@
     "packageCount": 6
   },
   "candidateId": "default-27hook",
-  "version": "2.2.3-testing.120",
-  "notes": "Updated Soul HUD tooltips, Crystal summaries, guides and the action Reference. Close VanaCore and run Sync / Repair on Testing.",
+  "version": "2.2.3-testing.121",
+  "notes": "Private menu validation for the two-sword Dervish server build. Includes the updated Soul guides, HUD and action Reference.",
   "modernClient": {
     "engine": "vanacore",
     "version": "0.9.57-soulspire",
@@ -13573,7 +13573,7 @@
       "packageSize": 96637934,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Updated Soul HUD tooltips, Crystal summaries, guides and the action Reference. Close VanaCore and run Sync / Repair on Testing."
+      "notes": "Private menu validation for the two-sword Dervish server build. Includes the updated Soul guides, HUD and action Reference."
     },
     "compat": {
       "profile": "compat",
@@ -13586,7 +13586,7 @@
       "packageSize": 96637934,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Updated Soul HUD tooltips, Crystal summaries, guides and the action Reference. Close VanaCore and run Sync / Repair on Testing."
+      "notes": "Private menu validation for the two-sword Dervish server build. Includes the updated Soul guides, HUD and action Reference."
     },
     "native": {
       "profile": "native",
@@ -13599,10 +13599,10 @@
       "packageSize": 96637934,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Updated Soul HUD tooltips, Crystal summaries, guides and the action Reference. Close VanaCore and run Sync / Repair on Testing.",
+      "notes": "Private menu validation for the two-sword Dervish server build. Includes the updated Soul guides, HUD and action Reference.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.120"
+    "manifestVersion": "2.2.3-testing.121"
   },
   "retailCompatibility": [
     {
