@@ -434,6 +434,12 @@
       "promoteToBaseOnStableRelease": true,
       "reason": "Show Arcane Torrent on the caster and nearby observers through Soulspire Core."
     },
+    "addons/vanacore/soulspire_core/core/drachenward.lua": {
+      "kind": "testing_only",
+      "category": "drachenward",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Drachenward form labels, HP and camera controls for Testing."
+    },
     "addons/vanacore/soulspire_core/core/actions.lua": {
       "kind": "stable_freeze_shadow",
       "category": "warrior_hud_lua",

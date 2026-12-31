@@ -123,7 +123,7 @@ function M.new(install_dir, identity_mod, addon_dir)
         end
     end
 
-    function self:sync_to_native()
+    function self:sync_to_native(form)
         self.errors = {}
         self.parsed_actions = 0
         self.parsed_visibility = 0
@@ -217,6 +217,10 @@ function M.new(install_dir, identity_mod, addon_dir)
         else
             self.visibility_source = 'missing'
             self.errors[#self.errors + 1] = 'visibility.tsv not found (searched: ' .. table.concat(vis_tried, ', ') .. ')'
+        end
+        if form ~= nil then
+            require('core.drachenward').overlay(actions, vis, form)
+            self.parsed_actions = #actions
         end
         self.parsed_visibility = #vis
 

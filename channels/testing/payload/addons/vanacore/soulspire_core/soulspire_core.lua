@@ -68,6 +68,7 @@ local UiMod          = load_mod('ui',             'core.ui')
 local IdentityMod    = load_mod('identity',       'core.identity')
 local ActionsMod     = load_mod('actions',        'core.actions')
 local FlintlockMod   = load_mod('flintlock',      'core.flintlock')
+local Drachenward    = load_mod('drachenward', 'core.drachenward')
 local MobStatusMod   = load_mod('mob_status',     'core.mob_status')
 local SpellNames     = load_mod('spell_names',    'core.spell_names')
 local WeaponNames    = load_mod('weapon_names',   'core.weapon_names')
@@ -477,7 +478,7 @@ local function init_all()
 
     local a_cnt, v_cnt = 0, 0
     if actions then
-        a_cnt, v_cnt = actions:sync_to_native()
+        a_cnt, v_cnt = actions:sync_to_native(Drachenward and Drachenward.form)
     end
 
     -- Fail-loud startup validation (never report startup_ok=true when required data is missing)
@@ -554,6 +555,7 @@ end
 -- Event registration (strictly verified VanaCore native events)
 if type(vana) == 'table' and vana.events then
     vana.events.on('load', function()
+        if Drachenward then Drachenward.update(nil, Drachenward.cached_form()) end
         init_all()
     end)
 
@@ -600,6 +602,7 @@ if type(vana) == 'table' and vana.events then
             sync_native_capabilities_to_server(now)
         end
 
+        if Drachenward then Drachenward.present() end
         -- Tick directional hold-to-repeat & throttle lease refresh when hub is open
         local hub_open = focus ~= nil and focus:is_hub_open()
         if hub_open then
@@ -695,13 +698,21 @@ if type(vana) == 'table' and vana.events then
             end
         end
         if soulhud and type(soulhud.handle_packet_in) == 'function' then
+            -- Boost packets are handled too, but only a new HUD payload
+            -- advances packet_count and authorizes a form change.
+            local before = soulhud.packet_count
             soulhud:handle_packet_in(id, data, now, size)
+            if Drachenward and soulhud.packet_count ~= before then
+                local st = soulhud.state
+                Drachenward.update(actions, st and st.job == 14 and st.unlocked and st.soul_key == 'skyborn' and tonumber(st.kv.wyrm) or nil)
+            end
         end
         -- Job / Level change (0x061 Char Stats): refresh Soul collection
         if id == 0x061 and type(data) == 'string' and #data >= 14 then
             local new_job = data:byte(13) or 0
             if new_job >= 1 and new_job <= 22 and new_job ~= last_known_job then
                 local prev_job = last_known_job
+                if new_job ~= 14 and Drachenward then Drachenward.update(actions, nil) end
                 last_known_job = new_job
                 if actions then
                     -- The HUD can identify the new Soul before character stats arrive.
@@ -716,6 +727,7 @@ if type(vana) == 'table' and vana.events then
             end
         end
         if id == 0x00A or id == 0x00B then
+            if Drachenward then Drachenward.update(actions, nil) end
             if Spartan then pcall(Spartan.reset) end
             if BowReady then pcall(BowReady.reset) end
             if WhmTest then pcall(WhmTest.reset) end
@@ -871,6 +883,7 @@ if type(vana) == 'table' and vana.events then
         local cmd = e.command:match('^%s*(.-)%s*$')
         local low = string.lower(cmd)
 
+        if Drachenward and Drachenward.command(low) then return true end
         if open_camps(e, low) then return true end
         if low == '/whmtest' or low:match('^/whmtest%s') then
             if e.blocked or e.injected or between_zones then return true end
@@ -952,7 +965,7 @@ if type(vana) == 'table' and vana.events then
                 return true
             end
             if actions then
-                local a, v = actions:sync_to_native()
+                local a, v = actions:sync_to_native(Drachenward and Drachenward.form)
                 log_msg(string.format('[soulactions] Reloaded %d actions and %d visibility rules.', a, v))
             end
             return true
@@ -971,7 +984,7 @@ if type(vana) == 'table' and vana.events then
                 return true
             end
             if vana.soulspire and vana.soulspire.reload then vana.soulspire.reload() end
-            local a, v = actions and actions:sync_to_native() or 0, 0
+            local a, v = actions and actions:sync_to_native(Drachenward and Drachenward.form) or 0, 0
             log_msg(string.format('Reloaded native registries + %d actions + %d visibility rules.', a, v))
             return true
         end
@@ -984,6 +997,7 @@ if type(vana) == 'table' and vana.events then
         if BowReady then pcall(BowReady.reset) end
         if WhmTest then pcall(WhmTest.reset) end
         if Torrent then pcall(Torrent.reset) end
+        if Drachenward then Drachenward.update(actions, nil) end
         close_hub('zone_change')
     end)
 
@@ -995,6 +1009,7 @@ if type(vana) == 'table' and vana.events then
         if Torrent then pcall(Torrent.reset) end
         between_zones, last_zone_in = true, nil
         caps_sync_due_at, last_known_job = 0, 0
+        if Drachenward then Drachenward.update(actions, nil) end
         close_hub('logout')
     end)
 
@@ -1004,6 +1019,7 @@ if type(vana) == 'table' and vana.events then
         if BowReady then pcall(BowReady.reset) end
         if WhmTest then pcall(WhmTest.reset) end
         if Torrent then pcall(Torrent.reset) end
+        if Drachenward then Drachenward.update(actions, nil) end
         close_hub('addon_unload')
         save_core_settings()
         if soulhud then soulhud:save() end
