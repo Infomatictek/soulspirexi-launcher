@@ -1,6 +1,6 @@
 {
-  "contentHash": "41d90bdabfaf",
-  "contentVersion": "2026.11.22-66-souls-approved+6b17bae4.41d90bdabfaf",
+  "contentHash": "8cb517a714d2",
+  "contentVersion": "2026.11.22-66-souls-approved+6b17bae4.8cb517a714d2",
   "entitiesVersion": "2026.11.22-phase4-complete",
   "idLockStatus": "locked",
   "minCoreSchemaVersion": 1,
@@ -91,7 +91,8 @@
       "spellIds": [],
       "summary": "Gain additional melee attacks and choose when to trade HP for Savage Cleave damage.",
       "traitIds": [
-        "war_dps_trait_141"
+        "war_dps_trait_141",
+        "war_dps_trait_1786"
       ],
       "weaponMode": "vanilla",
       "weaponModeLabel": "Two great axes"
@@ -277,7 +278,8 @@
         "mnk_dps_trait_1781",
         "mnk_dps_trait_1782",
         "mnk_dps_trait_1783",
-        "mnk_dps_trait_1784"
+        "mnk_dps_trait_1784",
+        "mnk_dps_trait_1786"
       ],
       "weaponMode": "vanilla",
       "weaponModeLabel": "Hand-to-hand or bare hands"
@@ -528,7 +530,9 @@
         "blm_dps_spell_219"
       ],
       "summary": "Build a chain in one element, then finish it. Magic Bursts advance the chain faster.",
-      "traitIds": [],
+      "traitIds": [
+        "blm_dps_trait_1786"
+      ],
       "weaponMode": "vanilla",
       "weaponModeLabel": "Staff"
     },
@@ -920,7 +924,8 @@
         "rdm_dps_trait_1779",
         "rdm_dps_trait_1780",
         "rdm_dps_trait_1781",
-        "rdm_dps_trait_1782"
+        "rdm_dps_trait_1782",
+        "rdm_dps_trait_1786"
       ],
       "weaponMode": "vanilla",
       "weaponModeLabel": "Sword"
@@ -1020,7 +1025,8 @@
         "thf_dps_trait_1776",
         "thf_dps_trait_1777",
         "thf_dps_trait_1778",
-        "thf_dps_trait_1554"
+        "thf_dps_trait_1554",
+        "thf_dps_trait_1786"
       ],
       "weaponMode": "vanilla",
       "weaponModeLabel": "Two daggers"

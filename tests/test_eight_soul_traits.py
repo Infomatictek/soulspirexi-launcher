@@ -20,6 +20,7 @@ KITS = {
         (244, "Sword Cadence", 40),
         (245, "Elemental Aim", 50),
         (246, "Exact Cut", 60),
+        (250, "Soul Mastery", 10),
     ]),
     "royaltactician": (5, 2, "rdm_support", [
         (238, "Forethought", 10),
@@ -48,6 +49,7 @@ KITS = {
         (241, "Fatal Flaw", 10),
         (242, "Dagger Training", 10),
         (18, "Dual Wield", 10),
+        (250, "Soul Mastery", 10),
     ]),
     "phantom": (6, 3, "thf_tank", [
         (238, "Paired Assault", 10),
@@ -87,6 +89,7 @@ KITS = {
         (246, "Unbroken Rhythm", 10),
         (247, "Third Step", 10),
         (248, "Perfect Sequence", 10),
+        (250, "Soul Mastery", 10),
     ]),
 }
 
