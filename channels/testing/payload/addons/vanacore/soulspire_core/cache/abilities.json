@@ -1,6 +1,6 @@
 {
-  "contentHash": "add93b915146",
-  "contentVersion": "2026.11.22-66-souls-approved+6b17bae4.add93b915146",
+  "contentHash": "1e193859d54e",
+  "contentVersion": "2026.11.22-66-souls-approved+6b17bae4.1e193859d54e",
   "entitiesVersion": "2026.11.22-phase4-complete",
   "entries": [
     {
@@ -1594,7 +1594,7 @@
       "jobKey": "BLU",
       "kind": "ability",
       "name": "Assess Prey",
-      "recast": "",
+      "recast": "12s",
       "soulId": "blu_dps",
       "unlockLevel": 10
     },
@@ -1726,7 +1726,7 @@
       "jobKey": "BST",
       "kind": "ability",
       "name": "Pack Rend",
-      "recast": "",
+      "recast": "8s",
       "soulId": "bst_dps",
       "unlockLevel": 10
     },
@@ -1737,7 +1737,7 @@
       "jobKey": "BST",
       "kind": "ability",
       "name": "Set Quarry",
-      "recast": "",
+      "recast": "5s",
       "soulId": "bst_dps",
       "unlockLevel": 10
     },
@@ -1748,7 +1748,7 @@
       "jobKey": "BST",
       "kind": "ability",
       "name": "Fall Back",
-      "recast": "",
+      "recast": "5s",
       "soulId": "bst_dps",
       "unlockLevel": 10
     },
@@ -1759,7 +1759,7 @@
       "jobKey": "BST",
       "kind": "ability",
       "name": "Dismiss Beast",
-      "recast": "",
+      "recast": "5s",
       "soulId": "bst_dps",
       "unlockLevel": 10
     },
@@ -1770,7 +1770,7 @@
       "jobKey": "BST",
       "kind": "ability",
       "name": "Feed Beast",
-      "recast": "",
+      "recast": "90s",
       "soulId": "bst_dps",
       "unlockLevel": 10
     },
@@ -1781,7 +1781,7 @@
       "jobKey": "BST",
       "kind": "ability",
       "name": "Call Packmate",
-      "recast": "",
+      "recast": "300s",
       "soulId": "bst_dps",
       "unlockLevel": 10
     },
@@ -1803,7 +1803,7 @@
       "jobKey": "BST",
       "kind": "ability",
       "name": "Rally Packmate",
-      "recast": "",
+      "recast": "1200s",
       "soulId": "bst_dps",
       "unlockLevel": 30
     },
@@ -1814,7 +1814,7 @@
       "jobKey": "BST",
       "kind": "ability",
       "name": "Read Quarry",
-      "recast": "",
+      "recast": "10s",
       "soulId": "bst_support",
       "unlockLevel": 10
     },
@@ -1825,7 +1825,7 @@
       "jobKey": "BST",
       "kind": "ability",
       "name": "Expose Quarry",
-      "recast": "",
+      "recast": "25s",
       "soulId": "bst_support",
       "unlockLevel": 10
     },
@@ -1836,7 +1836,7 @@
       "jobKey": "BST",
       "kind": "ability",
       "name": "Track Quarry",
-      "recast": "",
+      "recast": "5s",
       "soulId": "bst_support",
       "unlockLevel": 10
     },
@@ -1847,7 +1847,7 @@
       "jobKey": "BST",
       "kind": "ability",
       "name": "Recall Tracker",
-      "recast": "",
+      "recast": "5s",
       "soulId": "bst_support",
       "unlockLevel": 10
     },
@@ -1858,7 +1858,7 @@
       "jobKey": "BST",
       "kind": "ability",
       "name": "Release Tracker",
-      "recast": "",
+      "recast": "5s",
       "soulId": "bst_support",
       "unlockLevel": 10
     },
@@ -1869,7 +1869,7 @@
       "jobKey": "BST",
       "kind": "ability",
       "name": "Choose Weakness",
-      "recast": "",
+      "recast": "1s",
       "soulId": "bst_support",
       "unlockLevel": 50
     },
@@ -1880,7 +1880,7 @@
       "jobKey": "BST",
       "kind": "ability",
       "name": "Call Tracker",
-      "recast": "",
+      "recast": "300s",
       "soulId": "bst_support",
       "unlockLevel": 10
     },
@@ -2421,7 +2421,7 @@
       "jobKey": "DRG",
       "kind": "ability",
       "name": "Piercing Jump",
-      "recast": "",
+      "recast": "60s",
       "soulId": "drg_dps",
       "unlockLevel": 10
     },
@@ -2432,7 +2432,7 @@
       "jobKey": "DRG",
       "kind": "ability",
       "name": "Spineshatter Vault",
-      "recast": "",
+      "recast": "18s",
       "soulId": "drg_dps",
       "unlockLevel": 10
     },
@@ -2523,7 +2523,7 @@
       "jobKey": "DRG",
       "kind": "ability",
       "name": "Skyward Guard",
-      "recast": "",
+      "recast": "20s",
       "soulId": "drg_tank",
       "unlockLevel": 10
     },
@@ -2534,7 +2534,7 @@
       "jobKey": "DRG",
       "kind": "ability",
       "name": "Grounding Cry",
-      "recast": "",
+      "recast": "16s",
       "soulId": "drg_tank",
       "unlockLevel": 10
     },
@@ -2556,7 +2556,7 @@
       "jobKey": "DRK",
       "kind": "ability",
       "name": "Finality",
-      "recast": "",
+      "recast": "16s",
       "soulId": "drk_dps",
       "unlockLevel": 10
     },
@@ -2567,7 +2567,7 @@
       "jobKey": "DRK",
       "kind": "ability",
       "name": "Rite of Malice",
-      "recast": "",
+      "recast": "24s",
       "soulId": "drk_support",
       "unlockLevel": 10
     },
@@ -2578,7 +2578,7 @@
       "jobKey": "GEO",
       "kind": "ability",
       "name": "Cancel Fault",
-      "recast": "",
+      "recast": "10s",
       "soulId": "geo_dps",
       "unlockLevel": 10
     },
@@ -2620,7 +2620,7 @@
       "jobKey": "GEO",
       "kind": "ability",
       "name": "Meridian Shift",
-      "recast": "",
+      "recast": "20s",
       "soulId": "geo_support",
       "unlockLevel": 30
     },
@@ -2653,7 +2653,7 @@
       "jobKey": "NIN",
       "kind": "ability",
       "name": "Quick Read",
-      "recast": "",
+      "recast": "45s",
       "soulId": "nin_support",
       "unlockLevel": 30
     },
@@ -3234,7 +3234,7 @@
       "jobKey": "RNG",
       "kind": "ability",
       "name": "Sightline Shot",
-      "recast": "",
+      "recast": "12s",
       "soulId": "rng_dps",
       "unlockLevel": 10
     },
@@ -3245,7 +3245,7 @@
       "jobKey": "RNG",
       "kind": "ability",
       "name": "Deep Sight",
-      "recast": "",
+      "recast": "5s",
       "soulId": "rng_dps",
       "unlockLevel": 50
     },
@@ -3799,7 +3799,7 @@
       "jobKey": "SCH",
       "kind": "ability",
       "name": "Record",
-      "recast": "",
+      "recast": "6s",
       "soulId": "sch_support",
       "unlockLevel": 10
     },
@@ -3810,7 +3810,7 @@
       "jobKey": "SCH",
       "kind": "ability",
       "name": "Index Pages",
-      "recast": "",
+      "recast": "1s",
       "soulId": "sch_support",
       "unlockLevel": 50
     },
@@ -3821,7 +3821,7 @@
       "jobKey": "SMN",
       "kind": "ability",
       "name": "Astral Comet",
-      "recast": "",
+      "recast": "18s",
       "soulId": "smn_dps",
       "unlockLevel": 10
     },
@@ -3832,7 +3832,7 @@
       "jobKey": "SMN",
       "kind": "ability",
       "name": "Inferno Brand",
-      "recast": "",
+      "recast": "18s",
       "soulId": "smn_dps",
       "unlockLevel": 10
     },
@@ -3843,7 +3843,7 @@
       "jobKey": "SMN",
       "kind": "ability",
       "name": "Fault Strike",
-      "recast": "",
+      "recast": "18s",
       "soulId": "smn_dps",
       "unlockLevel": 30
     },
@@ -3854,7 +3854,7 @@
       "jobKey": "SMN",
       "kind": "ability",
       "name": "Undertow",
-      "recast": "",
+      "recast": "18s",
       "soulId": "smn_dps",
       "unlockLevel": 30
     },
@@ -3865,7 +3865,7 @@
       "jobKey": "SMN",
       "kind": "ability",
       "name": "Gale Rend",
-      "recast": "",
+      "recast": "18s",
       "soulId": "smn_dps",
       "unlockLevel": 30
     },
@@ -3876,7 +3876,7 @@
       "jobKey": "SMN",
       "kind": "ability",
       "name": "Glacial Edge",
-      "recast": "",
+      "recast": "18s",
       "soulId": "smn_dps",
       "unlockLevel": 30
     },
@@ -3887,7 +3887,7 @@
       "jobKey": "SMN",
       "kind": "ability",
       "name": "Storm Lance",
-      "recast": "",
+      "recast": "18s",
       "soulId": "smn_dps",
       "unlockLevel": 30
     },
@@ -3898,7 +3898,7 @@
       "jobKey": "SMN",
       "kind": "ability",
       "name": "Challenge Aspect",
-      "recast": "",
+      "recast": "20s",
       "soulId": "smn_dps",
       "unlockLevel": 10
     },
@@ -3909,7 +3909,7 @@
       "jobKey": "SMN",
       "kind": "ability",
       "name": "Recall Avatar",
-      "recast": "",
+      "recast": "5s",
       "soulId": "smn_dps",
       "unlockLevel": 10
     },
@@ -3920,7 +3920,7 @@
       "jobKey": "SMN",
       "kind": "ability",
       "name": "End Manifestation",
-      "recast": "",
+      "recast": "5s",
       "soulId": "smn_dps",
       "unlockLevel": 10
     },
@@ -3942,7 +3942,7 @@
       "jobKey": "SMN",
       "kind": "ability",
       "name": "Attune First Prime",
-      "recast": "",
+      "recast": "1s",
       "soulId": "smn_dps",
       "unlockLevel": 30
     },
@@ -3953,7 +3953,7 @@
       "jobKey": "SMN",
       "kind": "ability",
       "name": "Attune Second Prime",
-      "recast": "",
+      "recast": "1s",
       "soulId": "smn_dps",
       "unlockLevel": 30
     },
@@ -3984,7 +3984,7 @@
       "jobKey": "SMN",
       "kind": "ability",
       "name": "Light Response",
-      "recast": "",
+      "recast": "20s",
       "soulId": "smn_support",
       "unlockLevel": 10
     },
@@ -3995,7 +3995,7 @@
       "jobKey": "SMN",
       "kind": "ability",
       "name": "Flame Response",
-      "recast": "",
+      "recast": "20s",
       "soulId": "smn_support",
       "unlockLevel": 10
     },
@@ -4006,7 +4006,7 @@
       "jobKey": "SMN",
       "kind": "ability",
       "name": "Stone Response",
-      "recast": "",
+      "recast": "20s",
       "soulId": "smn_support",
       "unlockLevel": 50
     },
@@ -4017,7 +4017,7 @@
       "jobKey": "SMN",
       "kind": "ability",
       "name": "Tidal Response",
-      "recast": "",
+      "recast": "20s",
       "soulId": "smn_support",
       "unlockLevel": 50
     },
@@ -4028,7 +4028,7 @@
       "jobKey": "SMN",
       "kind": "ability",
       "name": "Wind Response",
-      "recast": "",
+      "recast": "20s",
       "soulId": "smn_support",
       "unlockLevel": 30
     },
@@ -4039,7 +4039,7 @@
       "jobKey": "SMN",
       "kind": "ability",
       "name": "Frost Response",
-      "recast": "",
+      "recast": "20s",
       "soulId": "smn_support",
       "unlockLevel": 30
     },
@@ -4050,7 +4050,7 @@
       "jobKey": "SMN",
       "kind": "ability",
       "name": "Storm Response",
-      "recast": "",
+      "recast": "20s",
       "soulId": "smn_support",
       "unlockLevel": 50
     },
@@ -4061,7 +4061,7 @@
       "jobKey": "SMN",
       "kind": "ability",
       "name": "Send Envoy",
-      "recast": "",
+      "recast": "5s",
       "soulId": "smn_support",
       "unlockLevel": 10
     },
@@ -4072,7 +4072,7 @@
       "jobKey": "SMN",
       "kind": "ability",
       "name": "Recall Envoy",
-      "recast": "",
+      "recast": "5s",
       "soulId": "smn_support",
       "unlockLevel": 10
     },
@@ -4083,7 +4083,7 @@
       "jobKey": "SMN",
       "kind": "ability",
       "name": "Dismiss Envoy",
-      "recast": "",
+      "recast": "5s",
       "soulId": "smn_support",
       "unlockLevel": 10
     },
@@ -4105,7 +4105,7 @@
       "jobKey": "SMN",
       "kind": "ability",
       "name": "Astral Accord",
-      "recast": "",
+      "recast": "30s",
       "soulId": "smn_support",
       "unlockLevel": 10
     },
@@ -6049,7 +6049,7 @@
       "jobKey": "MNK",
       "kind": "ability",
       "name": "Read the Wind",
-      "recast": "",
+      "recast": "120s",
       "soulId": "mnk_tank",
       "unlockLevel": 20
     },
@@ -6060,7 +6060,7 @@
       "jobKey": "MNK",
       "kind": "ability",
       "name": "Drifting Leaf",
-      "recast": "",
+      "recast": "120s",
       "soulId": "mnk_tank",
       "unlockLevel": 10
     },
@@ -6071,7 +6071,7 @@
       "jobKey": "MNK",
       "kind": "ability",
       "name": "Restoring Breath",
-      "recast": "",
+      "recast": "180s",
       "soulId": "mnk_tank",
       "unlockLevel": 30
     },
@@ -6082,7 +6082,7 @@
       "jobKey": "MNK",
       "kind": "ability",
       "name": "Gathering Storm",
-      "recast": "",
+      "recast": "60s",
       "soulId": "mnk_tank",
       "unlockLevel": 10
     },
@@ -6093,7 +6093,7 @@
       "jobKey": "MNK",
       "kind": "ability",
       "name": "Iron Willow",
-      "recast": "",
+      "recast": "120s",
       "soulId": "mnk_tank",
       "unlockLevel": 10
     },
@@ -6104,7 +6104,7 @@
       "jobKey": "MNK",
       "kind": "ability",
       "name": "Roaring Challenge",
-      "recast": "",
+      "recast": "15s",
       "soulId": "mnk_tank",
       "unlockLevel": 10
     },
@@ -6115,7 +6115,7 @@
       "jobKey": "MNK",
       "kind": "ability",
       "name": "Perfect Reversal",
-      "recast": "",
+      "recast": "45s",
       "soulId": "mnk_tank",
       "unlockLevel": 40
     },
@@ -6126,7 +6126,7 @@
       "jobKey": "MNK",
       "kind": "ability",
       "name": "Passing Form",
-      "recast": "",
+      "recast": "45s",
       "soulId": "mnk_tank",
       "unlockLevel": 20
     },
@@ -6137,7 +6137,7 @@
       "jobKey": "MNK",
       "kind": "ability",
       "name": "Grandmaster's Resolve",
-      "recast": "",
+      "recast": "3600s",
       "soulId": "mnk_tank",
       "unlockLevel": 75
     },
@@ -6148,7 +6148,7 @@
       "jobKey": "MNK",
       "kind": "ability",
       "name": "Shifting Tides",
-      "recast": "",
+      "recast": "60s",
       "soulId": "mnk_healer",
       "unlockLevel": 10
     },
@@ -6159,7 +6159,7 @@
       "jobKey": "MNK",
       "kind": "ability",
       "name": "Healing Ripple",
-      "recast": "",
+      "recast": "5s",
       "soulId": "mnk_healer",
       "unlockLevel": 10
     },
@@ -6170,7 +6170,7 @@
       "jobKey": "MNK",
       "kind": "ability",
       "name": "Quiet Current",
-      "recast": "",
+      "recast": "45s",
       "soulId": "mnk_healer",
       "unlockLevel": 20
     },
@@ -6181,7 +6181,7 @@
       "jobKey": "MNK",
       "kind": "ability",
       "name": "Resonant Chi",
-      "recast": "",
+      "recast": "20s",
       "soulId": "mnk_healer",
       "unlockLevel": 10
     },
@@ -6192,7 +6192,7 @@
       "jobKey": "MNK",
       "kind": "ability",
       "name": "Tranquil Lotus",
-      "recast": "",
+      "recast": "30s",
       "soulId": "mnk_healer",
       "unlockLevel": 10
     },
@@ -6203,7 +6203,7 @@
       "jobKey": "MNK",
       "kind": "ability",
       "name": "Inner Harmony",
-      "recast": "",
+      "recast": "45s",
       "soulId": "mnk_healer",
       "unlockLevel": 10
     },
@@ -6533,7 +6533,7 @@
       "jobKey": "WHM",
       "kind": "ability",
       "name": "Afflatus Solace",
-      "recast": "",
+      "recast": "600s",
       "soulId": "whm_healer",
       "unlockLevel": 10
     },
@@ -6544,7 +6544,7 @@
       "jobKey": "WHM",
       "kind": "ability",
       "name": "Afflatus Misery",
-      "recast": "",
+      "recast": "600s",
       "soulId": "whm_healer",
       "unlockLevel": 10
     },
@@ -7741,7 +7741,7 @@
       "jobKey": "RDM",
       "kind": "spell",
       "name": "Borrowed Time",
-      "recast": "90s",
+      "recast": "90s at Lv.10, down to 60s at Lv.70",
       "soulId": "rdm_support",
       "unlockLevel": 10
     },
@@ -7752,7 +7752,7 @@
       "jobKey": "RDM",
       "kind": "spell",
       "name": "Temporal Stasis",
-      "recast": "90s",
+      "recast": "90s on activation",
       "soulId": "rdm_support",
       "unlockLevel": 10
     },
@@ -14534,7 +14534,7 @@
     },
     {
       "actionId": 33,
-      "description": "Shield yourself. Iron Fan strengthens the barrier. Transfixion.",
+      "description": "Shield yourself. Heel Stamp strengthens the barrier. Transfixion.",
       "id": "dnc_tank_weaponskill_33",
       "jobKey": "DNC",
       "kind": "weaponskill",

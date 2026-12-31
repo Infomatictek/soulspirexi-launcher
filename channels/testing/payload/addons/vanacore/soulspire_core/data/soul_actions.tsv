@@ -444,7 +444,7 @@ vanguard	ability	1700	Ironlink's Core	Use a Valoredge automaton to hold one enem
 defender	ability	1701	Aegis Devotion	Strengthen your club and shield skills, block more often and gain TP on blocks.
 alphawarden	ability	1702	Alpha's Soul-Link	Call guardian beasts without jugs and share damage through Soul-Link.
 dreadnought	ability	1703	Dreadnought's Carapace	Improve parrying, scythe skill and dark magic as you level.
-miragesentinel	ability	1704	Mirage Rhythm	Equip two daggers to improve attack speed, parrying and Subtle Blow.
+miragesentinel	ability	1704	Mirage Rhythm	Chain different Steps with two curved swords to open Fan Dance and prepare a defensive Flourish.
 buccaneer	ability	1715	Blackwake Bulwark	Replace party rolls with Galleon's Roll to protect yourself.
 skyborn	ability	1770	Guarded Landing	Raise maximum HP and polearm skill. Intercept a hit with Skyward Guard from level 30 to gain a ward.
 scarletweaver	ability	784	Arcane Focus	Cycle through active fusions on this enemy. Newest first.
@@ -1021,7 +1021,7 @@ vampire	weaponskill	21	Second Wind	Give Regen for 15s to the most wounded nearby
 vampire	weaponskill	22	Veil Dance	Raise magic evasion for 30s on the nearby party member under attack or yourself. Distortion.
 vampire	weaponskill	23	Grand Pas	Shield the nearby party member under attack or yourself for up to 45s. Fusion.
 miragesentinel	weaponskill	32	Crescent Ch.	Draw attention and gain another move with Open Fan. Detonation.
-miragesentinel	weaponskill	33	Mirror Edge	Shield yourself. Iron Fan strengthens the barrier. Transfixion.
+miragesentinel	weaponskill	33	Mirror Edge	Shield yourself. Heel Stamp strengthens the barrier. Transfixion.
 miragesentinel	weaponskill	34	Crossing Moons	Lower accuracy. Scission.
 miragesentinel	weaponskill	35	Silken Crescent	Resist magic. Reverberation.
 miragesentinel	weaponskill	36	Crimson Spiral	Drain HP. Liquefaction.

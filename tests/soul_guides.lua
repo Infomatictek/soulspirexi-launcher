@@ -39,11 +39,20 @@ local service = { get_abilities_for_soul = function(_, id)
     for n = 1, 9 do
         actions[n] = { name = 'Test ' .. n, kind = 'ability', unlockLevel = 10, recast = '25s', description = 'Detail ' .. n }
     end
+    actions[1].recast = '90s on activation'
+    actions[2].description = 'Use a staff. 25s recast.'
+    actions[3].description = 'Send your avatar. 25s base recast.'
+    actions[4].description = 'Shortens another 15s recast.'
     return actions
 end }
 local ref = Guide.open('crimsonduelist', 'RDM', service)
 ref:action('confirm')
-local details = table.concat(ref:paragraphs())
+local lines = ref:paragraphs()
+assert(lines[1]:find(' / Recast 90s on activation$', 1))
+assert(not lines[3]:find('25s') and lines[4] == 'Use a staff. 25s recast.')
+assert(not lines[5]:find('25s') and lines[6] == 'Send your avatar. 25s base recast.')
+assert(lines[8] == 'Shortens another 15s recast.')
+local details = table.concat(lines)
 assert(details:find('Lv. 10 Test 9 / Ability / 25s recast', 1, true))
 assert(details:find('Detail 9', 1, true) and details:find('Garden of Thorns', 1, true))
 ref:action('confirm')

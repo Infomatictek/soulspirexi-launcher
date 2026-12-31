@@ -68,11 +68,46 @@ assert(help('channeler','pips',{torrent='cascade'}):find('sustaining'))
 assert(help('miragesentinel','pips',{prepared=454}):find('Deflecting Flourish'))
 assert(help('miragesentinel','pips',{prepared=208}):find('Whirling Flourish'))
 assert(help('miragesentinel','pips',{}):find('Dagger'))
+local resources = {}
+dofile(core .. '/soulhud/souls/dnc_mirage_sentinel.lua')({
+    registerSoul = function(def)
+        for _, r in ipairs(def.resources) do resources[r.id] = r end
+    end,
+})
+local fan = resources.fan_dance_dt
+assert(fan.max == 25 and fan.serverKey == 'fan_dt' and fan.activeKey == 'fan_act')
+assert(fan.format({current=25, active=true}) == '-25% DT')
+local prep = resources.prepared_flourish
+assert(prep.serverKey == 'prepared' and prep.format({current=454}) == 'Deflecting')
+assert(prep.format({current=208}) == 'Whirling' and prep.format({current=0}) == 'Pair Steps')
+local ward = resources.flourish_shield
+assert(ward.serverKey == 'aegis_hp' and ward.timerKey == 'aegis_rem')
+assert(ward.format({current=156, remaining=6}) == '156 HP (6s)')
+assert(ward.format({current=156, remaining=0}) == 'No shield')
 local grace = assert(cat.byEffectId[861])
 local name, lines = tips.buff({entry=grace, expiresAt=40}, 10, tostring)
 assert(name == 'Sacred Grace' and grace.soulKey == 'bishop')
 assert(lines[2].text:find('Curaga') and not lines[2].text:find('potency'))
 """)
+
+    def test_dervish_build_matches_the_equipped_weapons(self):
+        rows = [line.split("\t") for line in (CORE / "data/soul_actions.tsv").read_text().splitlines()
+                if line.startswith("miragesentinel\t")]
+        menu = {(x[1], int(x[2])): x[4] for x in rows}
+        traits = json.loads((CACHE / "abilities.json").read_bytes())["entries"]
+        trait = next(t for t in traits if t["name"] == "Mirage Rhythm")
+        echoes = json.loads((CORE / "data/soul-companions.json").read_bytes())["companions"]
+        echo = next(x["description"] for x in echoes if x["soulId"] == "dnc_tank")
+        sword = ("weaponskill", 32) in menu
+        self.assertNotEqual(sword, ("weaponskill", 16) in menu)
+        if sword:
+            self.assertIn("Heel Stamp", menu["weaponskill", 33])
+            self.assertEqual(menu["ability", 1704], trait["description"])
+            self.assertIn("curved swords", echo)
+            self.assertNotRegex(str(rows), "(?i)dagger|iron fan")
+        else:
+            for text in (echo, menu["ability", 1704], trait["description"]):
+                self.assertIn("dagger", text.lower())
 
     def test_canonical_owners_and_status_help(self):
         souls = {r["canonicalKey"]: r["id"] for r in json.loads((CACHE / "souls.json").read_bytes())["souls"]}
@@ -96,7 +131,10 @@ assert(lines[2].text:find('Curaga') and not lines[2].text:find('potency'))
         self.assertEqual(len(souls), 66)
         self.assertEqual(len(rows), packages["abilities"]["recordCount"])
         index = {(x["soulId"], x["name"]): x for x in rows}
-        for sid, name, delay in (("run_dps", "Runic Bolt", "8s"), ("run_dps", "Runic Sever", "30s"),
+        for sid, name, delay in (("mnk_tank", "Read the Wind", "120s"), ("mnk_healer", "Shifting Tides", "60s"),
+                                 ("rdm_support", "Borrowed Time", "90s at Lv.10, down to 60s at Lv.70"),
+                                 ("rdm_support", "Temporal Stasis", "90s on activation"),
+                                 ("run_dps", "Runic Bolt", "8s"), ("run_dps", "Runic Sever", "30s"),
                                  ("blu_healer", "White Wind Surge", "40s"), ("blu_healer", "Osmotic Conduit", "60s"),
                                  ("drg_healer", "Call Wyvern", "1200s"), ("pup_healer", "Cooldown", "300s")):
             row = index[sid, name]

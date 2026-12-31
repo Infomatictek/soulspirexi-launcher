@@ -9,7 +9,7 @@
     "commit": "09aded773bd8827d95b69c9e71912953622a574d",
     "dockerImage": "soulspirexi/server:main",
     "crystalJobsHooks": 27,
-    "notes": "Private menu validation for the two-sword Dervish server build. Includes the updated Soul guides, HUD and action Reference."
+    "notes": "Menu validation for the two-sword Dervish server build. Includes the updated Soul guides, HUD and action Reference."
   },
   "serverName": "SoulspireXI",
   "tagline": "Soul Crystals • Soul Actions • Faerie Companions",
@@ -81,7 +81,7 @@
       "category": "dat",
       "sourcePath": "channels/testing/payload/dat-overlay/ROM/181/74.DAT",
       "targetPath": "ROM/181/74.DAT",
-      "sha256": "2be96143579768a6043b3981b84127763aa2b0cdffa7ad9d58f557d7ae7368f9",
+      "sha256": "ebed95bd230571954722217453f04e37916686dd57e0ee70b452c21ead8e013b",
       "size": 1507392
     },
     {
@@ -9636,8 +9636,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/abilities.json",
       "targetPath": "vanacore/soulspire_core/cache/abilities.json",
-      "sha256": "86edcd48f6d766fd232452dcd5e26962200ad66ba9a339554f4153bb99250990",
-      "size": 502974
+      "sha256": "07ffd868c81cd8a61ca874857856012488ef0f2b344cfe31f44a09fb6b28fbf7",
+      "size": 503218
     },
     {
       "category": "addon",
@@ -9650,14 +9650,14 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/manifest.json",
       "targetPath": "vanacore/soulspire_core/cache/manifest.json",
-      "sha256": "f8dc77f3cf8dcea138328dca234f65e9eb8d95c589b3ff1093c06ea673e5b139",
+      "sha256": "685102ee63afcf5a7152030438a0cb051ac97e91932f1c761f95a044963eec8e",
       "size": 1978
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/souls.json",
       "targetPath": "vanacore/soulspire_core/cache/souls.json",
-      "sha256": "0d9ee591de09b23b43bec882b5afa4213ec0921b883d4beca7630a1e808343c1",
+      "sha256": "35edf8acaf12d03c49bc379c90f6c73e632125154996614bc9d59624ee8287aa",
       "size": 134630
     },
     {
@@ -9874,8 +9874,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-companions.json",
       "targetPath": "vanacore/soulspire_core/data/soul-companions.json",
-      "sha256": "4ae5d4315978c46787c1d00b53a1c07032845d67df75bfffb94f5d5aa225200c",
-      "size": 37094
+      "sha256": "b7846b94a5e6ef866ae6a2904f43b693ff55d2f06f28440dcc4cefef1477f04d",
+      "size": 37099
     },
     {
       "category": "addon",
@@ -9902,8 +9902,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_actions.tsv",
       "targetPath": "vanacore/soulspire_core/data/soul_actions.tsv",
-      "sha256": "aa51b86964bc03a9bb937b707ff7af301dd56f8a732ff273a73ecbda92376691",
-      "size": 122831
+      "sha256": "99ba1ebae4d69a8aa7ec7fa4334bd3f0a510e84797d6a643fbacec4dfc26f9be",
+      "size": 122861
     },
     {
       "category": "addon",
@@ -11155,8 +11155,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/modules/soul_guide.lua",
       "targetPath": "vanacore/soulspire_core/modules/soul_guide.lua",
-      "sha256": "4ef91b740c6a6360988e915384d874baaef7fa6977de8ec504a3d247b2fcbb71",
-      "size": 6845
+      "sha256": "f16341a4ca9ab7982cf265b146588bbfddc27805ad829c6f4c5e3dec1e5180e2",
+      "size": 7212
     },
     {
       "category": "addon",
@@ -13554,7 +13554,7 @@
   },
   "candidateId": "default-27hook",
   "version": "2.2.3-testing.121",
-  "notes": "Private menu validation for the two-sword Dervish server build. Includes the updated Soul guides, HUD and action Reference.",
+  "notes": "Menu validation for the two-sword Dervish server build. Includes the updated Soul guides, HUD and action Reference.",
   "modernClient": {
     "engine": "vanacore",
     "version": "0.9.57-soulspire",
@@ -13573,7 +13573,7 @@
       "packageSize": 96637934,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Private menu validation for the two-sword Dervish server build. Includes the updated Soul guides, HUD and action Reference."
+      "notes": "Menu validation for the two-sword Dervish server build. Includes the updated Soul guides, HUD and action Reference."
     },
     "compat": {
       "profile": "compat",
@@ -13586,7 +13586,7 @@
       "packageSize": 96637934,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Private menu validation for the two-sword Dervish server build. Includes the updated Soul guides, HUD and action Reference."
+      "notes": "Menu validation for the two-sword Dervish server build. Includes the updated Soul guides, HUD and action Reference."
     },
     "native": {
       "profile": "native",
@@ -13599,7 +13599,7 @@
       "packageSize": 96637934,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Private menu validation for the two-sword Dervish server build. Includes the updated Soul guides, HUD and action Reference.",
+      "notes": "Menu validation for the two-sword Dervish server build. Includes the updated Soul guides, HUD and action Reference.",
       "independentFlintlockModels": true
     },
     "manifestVersion": "2.2.3-testing.121"

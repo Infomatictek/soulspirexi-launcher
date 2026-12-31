@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "registryVersion": "2026.11.22-66-souls-approved",
-  "companionHash": "aa34be5850500538",
+  "companionHash": "d0aaa07c839f62c4",
   "trustSpellBaseId": 896,
   "trustSpellLastSoulId": 961,
   "trustSpellMaxId": 1023,
@@ -975,7 +975,7 @@
       "iconAsset": "assets/crystals/miragesentinel.png",
       "iconId": 22,
       "iconIdV2": 1000,
-      "description": "Dervish (DNC Tank) - Acrobatic frontline dancer tank (Lv10+): requires Dual Daggers to unlock Fan Dance Rhythm..."
+      "description": "Dervish (DNC Tank) - Equip two curved swords and chain different Steps to open Fan Dance. Time a defensive Flourish..."
     },
     {
       "spellId": 953,
