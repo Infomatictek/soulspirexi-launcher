@@ -206,6 +206,10 @@ end
 local function save_core_settings()
     if settings_store and type(settings_store.save) == 'function' then
         if ui then settings_store.data.ui_scale = ui.ui_scale end
+        if camps then
+            settings_store.data.camp_color = camps.color
+            settings_store.data.camp_minimap = camps.minimap
+        end
         if input and type(input.get_persisted_config) == 'function' then
             settings_store.data.controller_config = input:get_persisted_config()
             settings_store.data.bindings = nil
@@ -365,7 +369,8 @@ local function init_all()
         local ok, store = pcall(vana.settings.register, {
             name     = 'soulspire_core',
             scope    = 'global',
-            defaults = { ui_scale = 1.0, controller_config = { use_ffxi_bindings = true, overrides = {} } },
+            defaults = { ui_scale = 1.0, camp_minimap = false, camp_color = true,
+                controller_config = { use_ffxi_bindings = true, overrides = {} } },
         })
         if ok and store then settings_store = store end
     end
@@ -448,7 +453,7 @@ local function init_all()
     end
 
     if CampsMod and registry then
-        camps = CampsMod.new(native_clock)
+        camps = CampsMod.new(native_clock, settings_store and settings_store.data, save_core_settings, assets)
         registry:register({ id = 'camps', label = 'Camps', order = 45, controller = camps, available = true })
     end
 
@@ -629,6 +634,7 @@ if type(vana) == 'table' and vana.events then
             if soulhud then
                 soulhud:render(imgui, hub_open)
             end
+            if camps and not between_zones and not hub_open then camps:draw_minimap(imgui, now) end
             if hub_open and ui then
                 ui:draw_hub()
                 if not focus:is_hub_open() then
@@ -719,6 +725,7 @@ if type(vana) == 'table' and vana.events then
             if id == 0x00B then
                 if camps and camps.active then close_hub('camp_zone_out') end
                 if between_zones then return end
+                if camps then camps:zone_out() end
                 between_zones, last_zone_in = true, nil
                 caps_sync_due_at = 0
                 last_known_job = 0
@@ -845,6 +852,11 @@ if type(vana) == 'table' and vana.events then
     local function open_camps(e, line)
         if not camps or e.blocked or e.injected or type(line) ~= 'string' then return false end
         local cmd = line:lower():match('^%s*(.-)%s*$')
+        if cmd == '/camps map' or cmd == '/camps map on' or cmd == '/camps map off' then
+            camps:set_minimap(cmd == '/camps map on' or (cmd == '/camps map' and not camps.minimap))
+            log_msg(camps.minimap and 'Camp minimap on. Appears near your last Camps warp.' or 'Camp minimap off.')
+            return true
+        end
         if cmd ~= '!camp' and cmd ~= '/camps' and cmd ~= '/ss camps' and cmd ~= '/soulspire camps' then return false end
         if not between_zones then open_hub('camps') end
         return true
@@ -966,7 +978,8 @@ if type(vana) == 'table' and vana.events then
         return false
     end)
 
-    vana.events.on('zone_change', function()
+    vana.events.on('zone_change', function(e)
+        if camps then camps:zone_change(e and e.zone) end
         if Spartan then pcall(Spartan.reset) end
         if BowReady then pcall(BowReady.reset) end
         if WhmTest then pcall(WhmTest.reset) end
@@ -975,6 +988,7 @@ if type(vana) == 'table' and vana.events then
     end)
 
     vana.events.on('logout', function()
+        if camps then camps.trip = nil end
         if Spartan then pcall(Spartan.reset) end
         if BowReady then pcall(BowReady.reset) end
         if WhmTest then pcall(WhmTest.reset) end
@@ -985,6 +999,7 @@ if type(vana) == 'table' and vana.events then
     end)
 
     vana.events.on('unload', function()
+        if camps then camps.trip = nil end
         if Spartan then pcall(Spartan.reset) end
         if BowReady then pcall(BowReady.reset) end
         if WhmTest then pcall(WhmTest.reset) end
