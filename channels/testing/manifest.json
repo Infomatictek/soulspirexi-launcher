@@ -4,9 +4,9 @@
   "manifestVersion": "2.2.3-testing.121",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
-    "version": "main-f24a926e44b9",
+    "version": "main-3e8d40a0db58",
     "branch": "main",
-    "commit": "f24a926e44b902602462d405a5fddf0617e497b0",
+    "commit": "3e8d40a0db58430afc37acc658a7bd41082e08e3",
     "dockerImage": "soulspirexi/server:main",
     "crystalJobsHooks": 27,
     "notes": "Open /camps for 152 locations and groups of one to six on the expanded camp service. Browse more choices, zoom and switch between color and gray. Toggle the optional minimap with /camps map. Close VanaCore and run Sync / Repair on Testing."
