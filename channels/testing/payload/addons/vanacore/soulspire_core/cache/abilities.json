@@ -1,6 +1,6 @@
 {
-  "contentHash": "8cb517a714d2",
-  "contentVersion": "2026.11.22-66-souls-approved+6b17bae4.8cb517a714d2",
+  "contentHash": "e203e3aaed1a",
+  "contentVersion": "2026.11.22-66-souls-approved+8ccf7fd5.e203e3aaed1a",
   "entitiesVersion": "2026.11.22-phase4-complete",
   "entries": [
     {
@@ -2587,8 +2587,19 @@
       "unlockLevel": 10
     },
     {
+      "actionId": 573,
+      "description": "Trade places with the Wyrm. Use again for Skycall. Each keeps its own HP.",
+      "id": "drg_tank_ability_573",
+      "jobKey": "DRG",
+      "kind": "ability",
+      "name": "High Jump",
+      "recast": "0s",
+      "soulId": "drg_tank",
+      "unlockLevel": 10
+    },
+    {
       "actionId": 577,
-      "description": "Brace for 1.5 seconds to soften one direct hit. Stay targetable and hold enmity. From Lv.30, intercepting a hit creates a short ward. 20s recast.",
+      "description": "Guard the next magic hit, or a physical hit as the Wyrm. A catch grants a ward from Lv.30. 20s recast.",
       "id": "drg_tank_ability_577",
       "jobKey": "DRG",
       "kind": "ability",
@@ -2599,7 +2610,7 @@
     },
     {
       "actionId": 578,
-      "description": "Challenge one enemy from up to 15 yalms and build immediate enmity. 16s recast.",
+      "description": "Challenge one enemy up to 15 yalms away. Horrid Roar as the Wyrm. 16s recast.",
       "id": "drg_tank_ability_578",
       "jobKey": "DRG",
       "kind": "ability",
@@ -2607,6 +2618,28 @@
       "recast": "16s",
       "soulId": "drg_tank",
       "unlockLevel": 10
+    },
+    {
+      "actionId": 579,
+      "description": "Strike with lance or fang. Stronger when the resting partner has at least 80% HP. 45s recast.",
+      "id": "drg_tank_ability_579",
+      "jobKey": "DRG",
+      "kind": "ability",
+      "name": "Skybreaker",
+      "recast": "45s",
+      "soulId": "drg_tank",
+      "unlockLevel": 50
+    },
+    {
+      "actionId": 785,
+      "description": "Mark a party member for wards. Target self to clear or toggle Blood Scent as the Wyrm. 10s recast.",
+      "id": "drg_tank_ability_785",
+      "jobKey": "DRG",
+      "kind": "ability",
+      "name": "Crest Oath",
+      "recast": "10s",
+      "soulId": "drg_tank",
+      "unlockLevel": 30
     },
     {
       "actionId": 1770,
@@ -16699,7 +16732,7 @@
   "idLockStatus": "locked",
   "minCoreSchemaVersion": 1,
   "packageId": "abilities",
-  "registryHash": "6b17bae45c34b02d",
+  "registryHash": "8ccf7fd5deddfbce",
   "registryVersion": "2026.11.22-66-souls-approved",
   "schemaVersion": 1
 }

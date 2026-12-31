@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.120",
+  "manifestVersion": "2.2.3-testing.122",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
-    "version": "main-f24a926e44b9",
+    "version": "main-d168b5665483",
     "branch": "main",
-    "commit": "f24a926e44b902602462d405a5fddf0617e497b0",
+    "commit": "d168b56654839b4df5de58dd8df74abc866c4d9c",
     "dockerImage": "soulspirexi/server:main",
     "crystalJobsHooks": 27,
-    "notes": "Updated Soul HUD tooltips, Crystal summaries, guides and the action Reference. Close VanaCore and run Sync / Repair on Testing."
+    "notes": "Drachenward can now switch between Dragoon and Wyrm with High Jump and Skycall. Track both HP bars on the Soul HUD and adjust the Wyrm camera with /drachenward. Close VanaCore and run Sync / Repair on Testing."
   },
   "serverName": "SoulspireXI",
   "tagline": "Soul Crystals • Soul Actions • Faerie Companions",
@@ -459,14 +459,14 @@
       "category": "plugin",
       "sourcePath": "channels/testing/payload/plugins/ashita4/data/soul-identities.json",
       "targetPath": "data/soul-identities.json",
-      "sha256": "93cabad81f1021fefee2fded0bc61718b92e9e4e2036bb6c60e8dafbcf77d50b",
+      "sha256": "d8b321e28a36707165619460ec14c5468e9326afc93c140926862350462d14fd",
       "size": 6606
     },
     {
       "category": "plugin",
       "sourcePath": "channels/testing/payload/plugins/ashita4/data/soul-weapon-config.json",
       "targetPath": "data/soul-weapon-config.json",
-      "sha256": "8d7b408203d31b79c253056ee04871859f281084381f6aeba83358dc1e1c7664",
+      "sha256": "0361c5a387dfbe6114460aa16ae091ee198596b23100daa553b6bba5e33421c7",
       "size": 12718
     },
     {
@@ -6031,14 +6031,14 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_core/cache/manifest.json",
       "targetPath": "soulspire_core/cache/manifest.json",
-      "sha256": "5d58fe4a767eb646879748cb4ce223a475b827f060b89db7227ba2ffd0a0a1d7",
+      "sha256": "cad092d423dec31d4deb261fd2830217f88f122149e96c6f36d829b6ada54508",
       "size": 1976
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_core/cache/souls.json",
       "targetPath": "soulspire_core/cache/souls.json",
-      "sha256": "764c876bd956f2cc6a3c4afbcddff3fb03984e62d80969a9b883946d1289263f",
+      "sha256": "99a90c603cd8e528346d5812ad37aeaddcec668c745f7b4afc1743ed66a97101",
       "size": 129163
     },
     {
@@ -8269,6 +8269,62 @@
     },
     {
       "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/assets/camp_color_1.png",
+      "targetPath": "vanacore/soulspire_core/assets/camp_color_1.png",
+      "sha256": "19419d7c29cab5c831415c0e742a1683cdb8ef8463bb96b8daba9698101ffb10",
+      "size": 2123216
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/assets/camp_color_2.png",
+      "targetPath": "vanacore/soulspire_core/assets/camp_color_2.png",
+      "sha256": "c6120915250f592f6f64d13d291787b9a8126606e7c1c7fe6d9a869828355a1c",
+      "size": 1711097
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/assets/camp_color_3.png",
+      "targetPath": "vanacore/soulspire_core/assets/camp_color_3.png",
+      "sha256": "bd913e5477d5da6007ac8101b3aff67a9c950e1d36691831a10739b166c8c7f7",
+      "size": 1824843
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/assets/camp_color_4.png",
+      "targetPath": "vanacore/soulspire_core/assets/camp_color_4.png",
+      "sha256": "6a145c5d25bb843113917cd2333cf7b1ed4592562302e02b9016ee6b0b9414d7",
+      "size": 636841
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/assets/camp_gray_1.png",
+      "targetPath": "vanacore/soulspire_core/assets/camp_gray_1.png",
+      "sha256": "4d49bf9e5385dca870d222d9c30366c9f1b09fdb8d02821b2f845b6f1b56e14c",
+      "size": 793384
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/assets/camp_gray_2.png",
+      "targetPath": "vanacore/soulspire_core/assets/camp_gray_2.png",
+      "sha256": "c9e7f3d6f38c95add5e64d83052130aca79c4e5e97029479bc872f06f5640f4d",
+      "size": 645317
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/assets/camp_gray_3.png",
+      "targetPath": "vanacore/soulspire_core/assets/camp_gray_3.png",
+      "sha256": "651eba69695cf2a02b504d4799a02ced512d7d74e855c58c191b6f6c8936d887",
+      "size": 689134
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/assets/camp_gray_4.png",
+      "targetPath": "vanacore/soulspire_core/assets/camp_gray_4.png",
+      "sha256": "2af2fd3082f31b0372f2c257b1e7814f875d2db818e134e6784047226e7c99fd",
+      "size": 240834
+    },
+    {
+      "category": "addon",
       "sourcePath": "addons/vanacore/soulspire_core/assets/character_chamber_bg.png",
       "targetPath": "vanacore/soulspire_core/assets/character_chamber_bg.png",
       "sha256": "d7d5517f6d90972af28c75ff8fdc74abdf7c375ae07a5018450ce04fa2fd93ce",
@@ -9636,8 +9692,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/abilities.json",
       "targetPath": "vanacore/soulspire_core/cache/abilities.json",
-      "sha256": "302eb876d7f8f52ff74db8d983b82d9622e0aff31e202417b5b0035d3a7326b1",
-      "size": 502340
+      "sha256": "321f0346ddad58a3fc0a8f2ebb370eab912d16f0d47e336cd530de376d57c32b",
+      "size": 503301
     },
     {
       "category": "addon",
@@ -9650,15 +9706,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/manifest.json",
       "targetPath": "vanacore/soulspire_core/cache/manifest.json",
-      "sha256": "6eb0dedf61384407b1116c6bf687e252c9ad9a6297e1ae9f82a1dac62b71f2f4",
+      "sha256": "3a37c311217900c152edec586c1ead66dc8745167b0f92196e583a3ba60880da",
       "size": 1978
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/souls.json",
       "targetPath": "vanacore/soulspire_core/cache/souls.json",
-      "sha256": "4d648b0d16ea280d18244d336f63e57e19308e5cb09e072d4d647eee776e89bb",
-      "size": 134890
+      "sha256": "cf3f8df362c9e76216e165aa522b7da36d8efd958d85571cf8bc40308676f856",
+      "size": 134986
     },
     {
       "category": "addon",
@@ -9685,8 +9741,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/actions.lua",
       "targetPath": "vanacore/soulspire_core/core/actions.lua",
-      "sha256": "8176d739089452f15614772053377e8e1233b4ab3f790ab38ce37cd3afbcad3d",
-      "size": 11634
+      "sha256": "ae53be545dec43371e11e03742b4dd04a9ca3c19abd85d1b1851212c40e7c15a",
+      "size": 11789
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/drachenward.lua",
+      "targetPath": "vanacore/soulspire_core/core/drachenward.lua",
+      "sha256": "fbd55e2722bbecb24dae0813caaa5fbbbb9ff87f14240a95c3af6f2e8f97c688",
+      "size": 7076
     },
     {
       "category": "addon",
@@ -9860,8 +9923,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/camp_maps.lua",
       "targetPath": "vanacore/soulspire_core/data/camp_maps.lua",
-      "sha256": "8985822d150f010ea56330bd6eef88d0d08dd9f55026a6778f32000694e66993",
-      "size": 1431535
+      "sha256": "7e1f876ad4f85270a383b31b6d23ac213fbbf0f48f9bc77f72411cd121a64e83",
+      "size": 3303522
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/camp_terrain.lua",
+      "targetPath": "vanacore/soulspire_core/data/camp_terrain.lua",
+      "sha256": "39168eb1fb9488d37ef431b41999f899a69f64e9fb971aef5b5342f8dcff2b42",
+      "size": 43391
     },
     {
       "category": "addon",
@@ -9874,7 +9944,7 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-companions.json",
       "targetPath": "vanacore/soulspire_core/data/soul-companions.json",
-      "sha256": "f1cb01fe80ba2be6adf11bf19cb95310497d671d05816b8776f0e018617b43ce",
+      "sha256": "e89cd7b86aa549b67688dcb1141fc25fa214946d3e6645d1324b3e25a09e9b0d",
       "size": 37094
     },
     {
@@ -9888,14 +9958,14 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-identities.json",
       "targetPath": "vanacore/soulspire_core/data/soul-identities.json",
-      "sha256": "93cabad81f1021fefee2fded0bc61718b92e9e4e2036bb6c60e8dafbcf77d50b",
+      "sha256": "d8b321e28a36707165619460ec14c5468e9326afc93c140926862350462d14fd",
       "size": 6606
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-weapon-config.json",
       "targetPath": "vanacore/soulspire_core/data/soul-weapon-config.json",
-      "sha256": "8d7b408203d31b79c253056ee04871859f281084381f6aeba83358dc1e1c7664",
+      "sha256": "0361c5a387dfbe6114460aa16ae091ee198596b23100daa553b6bba5e33421c7",
       "size": 12718
     },
     {
@@ -9921,10 +9991,17 @@
     },
     {
       "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/modules/camp_map.lua",
+      "targetPath": "vanacore/soulspire_core/modules/camp_map.lua",
+      "sha256": "f31b22f1ea3fd5cc25a07f85d2d17e62695f0781c3b6ce7fc2bb30be56a4689f",
+      "size": 11109
+    },
+    {
+      "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/modules/camps.lua",
       "targetPath": "vanacore/soulspire_core/modules/camps.lua",
-      "sha256": "2ba9bebf78342844f8d567da1cd9531a65eae1f7f7a63f21a146ee61af9b3d56",
-      "size": 15168
+      "sha256": "971d27e55a5e80cd85b6063ab82120480882d2c2ececa4110468da64fe941b64",
+      "size": 20234
     },
     {
       "category": "addon",
@@ -10007,15 +10084,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/soulhud_gauge.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_gauge.lua",
-      "sha256": "6db1ab862af6c838ef4ea6d9cb987a9103dfaa2ba422b464ce5104b45218a6db",
-      "size": 38102
+      "sha256": "d2a5dfd2f735ee6cbeceba0bcd2a9ecbc8fb0b1bcda8c16fa2cb8367250dd628",
+      "size": 38442
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/soulhud_layout.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_layout.lua",
-      "sha256": "c24f77ae0580d222391a3c03418b26d79115c0ecc393f75cb068128750d73c9d",
-      "size": 84387
+      "sha256": "bd91091c822203d8afb4189487c07967f2fb744594f4b498582007e28fb198f5",
+      "size": 85298
     },
     {
       "category": "addon",
@@ -10105,8 +10182,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulspire_core.lua",
       "targetPath": "vanacore/soulspire_core/soulspire_core.lua",
-      "sha256": "2c8513d630e4ee00e614cb1262771a9b5e4c5ab4ecd8a96c8fda2374431264d4",
-      "size": 45246
+      "sha256": "45d16d3a603b747cfbf1d01960645f306d8338c5820c59101c0dc5eeb01c254d",
+      "size": 47343
     },
     {
       "category": "addon",
@@ -13534,7 +13611,7 @@
   ],
   "registry": {
     "version": "2026.11.22-66-souls-approved",
-    "hash": "6b17bae45c34b02d",
+    "hash": "8ccf7fd5deddfbce",
     "idLockStatus": "locked",
     "nativeDllCompiledHash": "cf86aa59ff8d16c6",
     "nativeDllSha256": "e85092d753aabb50554ad7633435d3987b4179024e93c8dc7225e8f75c866e08",
@@ -13545,16 +13622,16 @@
   "clientDataCache": {
     "schemaVersion": 1,
     "protocolVersion": 2,
-    "contentVersion": "2026.11.22-66-souls-approved+6b17bae4.f9c9c75cd657",
-    "contentHash": "f9c9c75cd657",
-    "registryHash": "6b17bae45c34b02d",
+    "contentVersion": "2026.11.22-66-souls-approved+8ccf7fd5.3391046f0f9f",
+    "contentHash": "3391046f0f9f",
+    "registryHash": "8ccf7fd5deddfbce",
     "manifestTargetPath": "soulspire_core/cache/manifest.json",
-    "manifestSha256": "5d58fe4a767eb646879748cb4ce223a475b827f060b89db7227ba2ffd0a0a1d7",
+    "manifestSha256": "cad092d423dec31d4deb261fd2830217f88f122149e96c6f36d829b6ada54508",
     "packageCount": 6
   },
   "candidateId": "default-27hook",
-  "version": "2.2.3-testing.120",
-  "notes": "Updated Soul HUD tooltips, Crystal summaries, guides and the action Reference. Close VanaCore and run Sync / Repair on Testing.",
+  "version": "2.2.3-testing.122",
+  "notes": "Drachenward can now switch between Dragoon and Wyrm with High Jump and Skycall. Track both HP bars on the Soul HUD and adjust the Wyrm camera with /drachenward. Close VanaCore and run Sync / Repair on Testing.",
   "modernClient": {
     "engine": "vanacore",
     "version": "0.9.57-soulspire",
@@ -13573,7 +13650,7 @@
       "packageSize": 96637934,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Updated Soul HUD tooltips, Crystal summaries, guides and the action Reference. Close VanaCore and run Sync / Repair on Testing."
+      "notes": "Drachenward can now switch between Dragoon and Wyrm with High Jump and Skycall. Track both HP bars on the Soul HUD and adjust the Wyrm camera with /drachenward. Close VanaCore and run Sync / Repair on Testing."
     },
     "compat": {
       "profile": "compat",
@@ -13586,7 +13663,7 @@
       "packageSize": 96637934,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Updated Soul HUD tooltips, Crystal summaries, guides and the action Reference. Close VanaCore and run Sync / Repair on Testing."
+      "notes": "Drachenward can now switch between Dragoon and Wyrm with High Jump and Skycall. Track both HP bars on the Soul HUD and adjust the Wyrm camera with /drachenward. Close VanaCore and run Sync / Repair on Testing."
     },
     "native": {
       "profile": "native",
@@ -13599,10 +13676,10 @@
       "packageSize": 96637934,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Updated Soul HUD tooltips, Crystal summaries, guides and the action Reference. Close VanaCore and run Sync / Repair on Testing.",
+      "notes": "Drachenward can now switch between Dragoon and Wyrm with High Jump and Skycall. Track both HP bars on the Soul HUD and adjust the Wyrm camera with /drachenward. Close VanaCore and run Sync / Repair on Testing.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.120"
+    "manifestVersion": "2.2.3-testing.122"
   },
   "retailCompatibility": [
     {
@@ -13611,8 +13688,8 @@
       "version": "30261204_0",
       "adapter": "dec26",
       "packageSha256": "63842d9aa629170270155059613480086a76dcecfe72abec3e539b062366e7cd",
-      "registryHash": "6b17bae45c34b02d",
-      "identityHash": "6b17bae45c34b02d",
+      "registryHash": "8ccf7fd5deddfbce",
+      "identityHash": "8ccf7fd5deddfbce",
       "sha256": "B450DD1FE70208AF15B3FFB4E39B1F30F5FCCEB44229647CC4A3EE45A9A9758C",
       "size": 2918224,
       "timestamp": 1796291403,
@@ -13672,8 +13749,8 @@
       "version": "30261204_0",
       "adapter": "dec26",
       "packageSha256": "63842d9aa629170270155059613480086a76dcecfe72abec3e539b062366e7cd",
-      "registryHash": "6b17bae45c34b02d",
-      "identityHash": "6b17bae45c34b02d",
+      "registryHash": "8ccf7fd5deddfbce",
+      "identityHash": "8ccf7fd5deddfbce",
       "sha256": "B450DD1FE70208AF15B3FFB4E39B1F30F5FCCEB44229647CC4A3EE45A9A9758C",
       "size": 2918224,
       "timestamp": 1796291403,
@@ -13733,8 +13810,8 @@
       "version": "30261204_0",
       "adapter": "dec26",
       "packageSha256": "63842d9aa629170270155059613480086a76dcecfe72abec3e539b062366e7cd",
-      "registryHash": "6b17bae45c34b02d",
-      "identityHash": "6b17bae45c34b02d",
+      "registryHash": "8ccf7fd5deddfbce",
+      "identityHash": "8ccf7fd5deddfbce",
       "sha256": "B450DD1FE70208AF15B3FFB4E39B1F30F5FCCEB44229647CC4A3EE45A9A9758C",
       "size": 2918224,
       "timestamp": 1796291403,

@@ -434,6 +434,12 @@
       "promoteToBaseOnStableRelease": true,
       "reason": "Show Arcane Torrent on the caster and nearby observers through Soulspire Core."
     },
+    "addons/vanacore/soulspire_core/core/drachenward.lua": {
+      "kind": "testing_only",
+      "category": "drachenward",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Drachenward form labels, HP and camera controls for Testing."
+    },
     "addons/vanacore/soulspire_core/core/actions.lua": {
       "kind": "stable_freeze_shadow",
       "category": "warrior_hud_lua",
@@ -1573,6 +1579,66 @@
       "category": "camp_picker",
       "promoteToBaseOnStableRelease": false,
       "reason": "Authorized testers can inspect landing points and target roaming areas in the Camps tab."
+    },
+    "addons/vanacore/soulspire_core/data/camp_terrain.lua": {
+      "kind": "testing_only",
+      "category": "camp_picker",
+      "promoteToBaseOnStableRelease": false,
+      "reason": "Zoomable terrain and optional minimap for the Testing Camps tab."
+    },
+    "addons/vanacore/soulspire_core/modules/camp_map.lua": {
+      "kind": "testing_only",
+      "category": "camp_picker",
+      "promoteToBaseOnStableRelease": false,
+      "reason": "Zoomable terrain and optional minimap for the Testing Camps tab."
+    },
+    "addons/vanacore/soulspire_core/assets/camp_color_1.png": {
+      "kind": "testing_only",
+      "category": "camp_picker",
+      "promoteToBaseOnStableRelease": false,
+      "reason": "Zoomable terrain and optional minimap for the Testing Camps tab."
+    },
+    "addons/vanacore/soulspire_core/assets/camp_color_2.png": {
+      "kind": "testing_only",
+      "category": "camp_picker",
+      "promoteToBaseOnStableRelease": false,
+      "reason": "Zoomable terrain and optional minimap for the Testing Camps tab."
+    },
+    "addons/vanacore/soulspire_core/assets/camp_color_3.png": {
+      "kind": "testing_only",
+      "category": "camp_picker",
+      "promoteToBaseOnStableRelease": false,
+      "reason": "Zoomable terrain and optional minimap for the Testing Camps tab."
+    },
+    "addons/vanacore/soulspire_core/assets/camp_color_4.png": {
+      "kind": "testing_only",
+      "category": "camp_picker",
+      "promoteToBaseOnStableRelease": false,
+      "reason": "Zoomable terrain and optional minimap for the Testing Camps tab."
+    },
+    "addons/vanacore/soulspire_core/assets/camp_gray_1.png": {
+      "kind": "testing_only",
+      "category": "camp_picker",
+      "promoteToBaseOnStableRelease": false,
+      "reason": "Zoomable terrain and optional minimap for the Testing Camps tab."
+    },
+    "addons/vanacore/soulspire_core/assets/camp_gray_2.png": {
+      "kind": "testing_only",
+      "category": "camp_picker",
+      "promoteToBaseOnStableRelease": false,
+      "reason": "Zoomable terrain and optional minimap for the Testing Camps tab."
+    },
+    "addons/vanacore/soulspire_core/assets/camp_gray_3.png": {
+      "kind": "testing_only",
+      "category": "camp_picker",
+      "promoteToBaseOnStableRelease": false,
+      "reason": "Zoomable terrain and optional minimap for the Testing Camps tab."
+    },
+    "addons/vanacore/soulspire_core/assets/camp_gray_4.png": {
+      "kind": "testing_only",
+      "category": "camp_picker",
+      "promoteToBaseOnStableRelease": false,
+      "reason": "Zoomable terrain and optional minimap for the Testing Camps tab."
     }
   }
 }
