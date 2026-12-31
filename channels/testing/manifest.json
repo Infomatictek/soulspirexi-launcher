@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.121",
+  "manifestVersion": "2.2.3-testing.122",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
-    "version": "main-3e8d40a0db58",
+    "version": "main-d168b5665483",
     "branch": "main",
-    "commit": "3e8d40a0db58430afc37acc658a7bd41082e08e3",
+    "commit": "d168b56654839b4df5de58dd8df74abc866c4d9c",
     "dockerImage": "soulspirexi/server:main",
     "crystalJobsHooks": 27,
-    "notes": "Open /camps for 152 locations and groups of one to six on the expanded camp service. Browse more choices, zoom and switch between color and gray. Toggle the optional minimap with /camps map. Close VanaCore and run Sync / Repair on Testing."
+    "notes": "Drachenward can now switch between Dragoon and Wyrm with High Jump and Skycall. Track both HP bars on the Soul HUD and adjust the Wyrm camera with /drachenward. Close VanaCore and run Sync / Repair on Testing."
   },
   "serverName": "SoulspireXI",
   "tagline": "Soul Crystals • Soul Actions • Faerie Companions",
@@ -13630,8 +13630,8 @@
     "packageCount": 6
   },
   "candidateId": "default-27hook",
-  "version": "2.2.3-testing.121",
-  "notes": "Open /camps for 152 locations and groups of one to six on the expanded camp service. Browse more choices, zoom and switch between color and gray. Toggle the optional minimap with /camps map. Close VanaCore and run Sync / Repair on Testing.",
+  "version": "2.2.3-testing.122",
+  "notes": "Drachenward can now switch between Dragoon and Wyrm with High Jump and Skycall. Track both HP bars on the Soul HUD and adjust the Wyrm camera with /drachenward. Close VanaCore and run Sync / Repair on Testing.",
   "modernClient": {
     "engine": "vanacore",
     "version": "0.9.57-soulspire",
@@ -13650,7 +13650,7 @@
       "packageSize": 96637934,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Open /camps for 152 locations and groups of one to six on the expanded camp service. Browse more choices, zoom and switch between color and gray. Toggle the optional minimap with /camps map. Close VanaCore and run Sync / Repair on Testing."
+      "notes": "Drachenward can now switch between Dragoon and Wyrm with High Jump and Skycall. Track both HP bars on the Soul HUD and adjust the Wyrm camera with /drachenward. Close VanaCore and run Sync / Repair on Testing."
     },
     "compat": {
       "profile": "compat",
@@ -13663,7 +13663,7 @@
       "packageSize": 96637934,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Open /camps for 152 locations and groups of one to six on the expanded camp service. Browse more choices, zoom and switch between color and gray. Toggle the optional minimap with /camps map. Close VanaCore and run Sync / Repair on Testing."
+      "notes": "Drachenward can now switch between Dragoon and Wyrm with High Jump and Skycall. Track both HP bars on the Soul HUD and adjust the Wyrm camera with /drachenward. Close VanaCore and run Sync / Repair on Testing."
     },
     "native": {
       "profile": "native",
@@ -13676,10 +13676,10 @@
       "packageSize": 96637934,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Open /camps for 152 locations and groups of one to six on the expanded camp service. Browse more choices, zoom and switch between color and gray. Toggle the optional minimap with /camps map. Close VanaCore and run Sync / Repair on Testing.",
+      "notes": "Drachenward can now switch between Dragoon and Wyrm with High Jump and Skycall. Track both HP bars on the Soul HUD and adjust the Wyrm camera with /drachenward. Close VanaCore and run Sync / Repair on Testing.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.121"
+    "manifestVersion": "2.2.3-testing.122"
   },
   "retailCompatibility": [
     {
