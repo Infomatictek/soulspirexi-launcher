@@ -8,42 +8,42 @@
   "baseline": {
     "profile": "baseline",
     "version": "0.9.57",
-    "tag": "v0.9.57-soulspire-native.63",
-    "commitSha": "cbbe50fb655c59c49c735608ad80fa70c391a0a8",
+    "tag": "v0.9.57-soulspire-native.64",
+    "commitSha": "62f8d694598b56b698f747db1535430033deeb44",
     "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.63/soulspirexi-client-experimental-0.9.57-cbbe50fb65-win32.zip",
-    "packageSha256": "63842d9aa629170270155059613480086a76dcecfe72abec3e539b062366e7cd",
-    "packageSize": 96637934,
+    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.64/soulspirexi-client-experimental-0.9.57-62f8d69459-win32.zip",
+    "packageSha256": "f7f6c3273a623caeaee5515ff08a5008b191e79633c3e5bc75bc4e579a73ca39",
+    "packageSize": 96652937,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Drachenward can now switch between Dragoon and Wyrm with High Jump and Skycall. Track both HP bars on the Soul HUD and adjust the Wyrm camera with /drachenward. Close VanaCore and run Sync / Repair on Testing."
+    "notes": "Soul Mastery shows base damage on weapon comparison pages and power in spell help. Check party danger and estimated Soul XP before pulling. Tougher kills give more XP. Close VanaCore and run Sync / Repair on Testing."
   },
   "compat": {
     "profile": "compat",
     "version": "0.9.57",
-    "tag": "v0.9.57-soulspire-native.63",
-    "commitSha": "cbbe50fb655c59c49c735608ad80fa70c391a0a8",
+    "tag": "v0.9.57-soulspire-native.64",
+    "commitSha": "62f8d694598b56b698f747db1535430033deeb44",
     "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.63/soulspirexi-client-experimental-0.9.57-cbbe50fb65-win32.zip",
-    "packageSha256": "63842d9aa629170270155059613480086a76dcecfe72abec3e539b062366e7cd",
-    "packageSize": 96637934,
+    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.64/soulspirexi-client-experimental-0.9.57-62f8d69459-win32.zip",
+    "packageSha256": "f7f6c3273a623caeaee5515ff08a5008b191e79633c3e5bc75bc4e579a73ca39",
+    "packageSize": 96652937,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Drachenward can now switch between Dragoon and Wyrm with High Jump and Skycall. Track both HP bars on the Soul HUD and adjust the Wyrm camera with /drachenward. Close VanaCore and run Sync / Repair on Testing."
+    "notes": "Soul Mastery shows base damage on weapon comparison pages and power in spell help. Check party danger and estimated Soul XP before pulling. Tougher kills give more XP. Close VanaCore and run Sync / Repair on Testing."
   },
   "native": {
     "profile": "native",
     "version": "0.9.57",
-    "tag": "v0.9.57-soulspire-native.63",
-    "commitSha": "cbbe50fb655c59c49c735608ad80fa70c391a0a8",
+    "tag": "v0.9.57-soulspire-native.64",
+    "commitSha": "62f8d694598b56b698f747db1535430033deeb44",
     "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.63/soulspirexi-client-experimental-0.9.57-cbbe50fb65-win32.zip",
-    "packageSha256": "63842d9aa629170270155059613480086a76dcecfe72abec3e539b062366e7cd",
-    "packageSize": 96637934,
+    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.64/soulspirexi-client-experimental-0.9.57-62f8d69459-win32.zip",
+    "packageSha256": "f7f6c3273a623caeaee5515ff08a5008b191e79633c3e5bc75bc4e579a73ca39",
+    "packageSize": 96652937,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Drachenward can now switch between Dragoon and Wyrm with High Jump and Skycall. Track both HP bars on the Soul HUD and adjust the Wyrm camera with /drachenward. Close VanaCore and run Sync / Repair on Testing.",
+    "notes": "Soul Mastery shows base damage on weapon comparison pages and power in spell help. Check party danger and estimated Soul XP before pulling. Tougher kills give more XP. Close VanaCore and run Sync / Repair on Testing.",
     "independentFlintlockModels": true
   },
-  "manifestVersion": "2.2.3-testing.122"
+  "manifestVersion": "2.2.3-testing.123"
 }

@@ -3,10 +3,10 @@
 local M = {}
 
 -- Each add-on has its own copy. No dependency on the Levels switch.
-local seen,owner,zone,level,expires,continuation
+local seen,owner,zone,level,expires,continuation,sequence
 local readAfter,hideMonsters=0,true
 function M.reset()
-    seen,owner,zone,level,expires,continuation=nil,nil,nil,nil,nil,nil
+    seen,owner,zone,level,expires,continuation,sequence=nil,nil,nil,nil,nil,nil,nil
     readAfter=0
 end
 
@@ -33,17 +33,31 @@ function M.receive(e)
     if e.injected then return true end
     local id,area,lv=viewer()
     if not id then M.reset() return true end
-    if #d<16 or e.size~=#d or d:byte(9)~=1 or d:byte(10)~=lv or uint(d,13)~=id then return true end
+    if #d<16 or e.size~=#d or d:byte(10)~=lv or uint(d,13)~=id then return true end
     local n=d:byte(11)
-    if n>30 or #d~=16+8*n then return true end
     local page,now=d:byte(12),vana.time.clock()
+    -- A v2 supplement can enrich only this exact v1 sight snapshot.
+    -- It cannot create entries, extend visibility or unhide an NM.
+    if d:byte(9)==2 then
+        if n>20 or #d~=16+12*n or sequence~=page or owner~=id or zone~=area
+            or level~=lv or now>=expires then return true end
+        for i=17,#d,12 do
+            local entry=seen[word(d,i+4)]
+            local rank,reason,xp=d:byte(i+6),d:byte(i+7),uint(d,i+8)
+            if entry and entry.lv>0 and entry.id==uint(d,i) and rank<=9 and reason<=7 and xp<=65535*50 then
+                entry.rank,entry.reason,entry.xp=rank,reason,xp
+            end
+        end
+        return true
+    end
+    if d:byte(9)~=1 or n>30 or #d~=16+8*n then return true end
     local extra=page>=128
     if extra then
         -- Ignore a late or orphaned continuation. Extra rows never renew
         -- the lease or resurrect entries removed by the next first page.
         if page~=continuation or owner~=id or zone~=area or level~=lv or now>=expires then return true end
     else
-        seen,owner,zone,level,expires={},id,area,lv,now+5
+        seen,owner,zone,level,expires,sequence={},id,area,lv,now+5,page
     end
     continuation=n==30 and (128+page%128) or nil
     for i=17,#d,8 do
@@ -53,6 +67,21 @@ function M.receive(e)
         end
     end
     return true
+end
+
+local names={[0]='TW','IEP','EP','DC','EM','T','VT','IT','IT+','IT++'}
+local warnings={[5]='Watch your HP', [6]='Prepare first', [7]='High wipe risk',
+    [8]='Extreme risk', [9]='Avoid'}
+local reasons={'Solo','No healer','No tank','Limited offense or player support',
+    'Enemy still scaled up','Level gap','Uneven levels'}
+
+function M.advice(entry,details)
+    if not entry.reason then return end
+    local text=names[entry.rank]
+    if warnings[entry.rank] then text=text..'  '..warnings[entry.rank] end
+    if details and entry.reason>0 then text=text..'  '..reasons[entry.reason] end
+    if entry.xp>0 and entry.rank<9 then text=text..'  ~'..entry.xp..' XP' end
+    return text
 end
 
 -- Query switches once per frame, not per monster. Attached widgets can keep

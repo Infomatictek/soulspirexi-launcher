@@ -1,6 +1,6 @@
 {
-  "contentHash": "b6075cae3c00",
-  "contentVersion": "2026.11.22-66-souls-approved+8ccf7fd5.b6075cae3c00",
+  "contentHash": "e203e3aaed1a",
+  "contentVersion": "2026.11.22-66-souls-approved+8ccf7fd5.e203e3aaed1a",
   "entitiesVersion": "2026.11.22-phase4-complete",
   "entries": [
     {
@@ -5464,6 +5464,17 @@
       "unlockLevel": 10
     },
     {
+      "actionId": 1786,
+      "description": "Great Axes gain base damage in wild PvE. See the weapon's Soul page for values.",
+      "id": "war_dps_trait_1786",
+      "jobKey": "WAR",
+      "kind": "trait",
+      "name": "Soul Mastery",
+      "recast": "",
+      "soulId": "war_dps",
+      "unlockLevel": 10
+    },
+    {
       "actionId": 1014,
       "description": "Spend Grit to brace against incoming attacks.",
       "id": "war_tank_ability_1014",
@@ -7400,6 +7411,17 @@
       "unlockLevel": 60
     },
     {
+      "actionId": 1786,
+      "description": "A main sword powers both swords and stitch spells against wild monsters. See the sword's Soul page and spell help.",
+      "id": "rdm_dps_trait_1786",
+      "jobKey": "RDM",
+      "kind": "trait",
+      "name": "Soul Mastery",
+      "recast": "",
+      "soulId": "rdm_dps",
+      "unlockLevel": 10
+    },
+    {
       "actionId": 759,
       "description": "Double your own core buff durations and gain accuracy.",
       "id": "rdm_support_ability_759",
@@ -8567,7 +8589,7 @@
     },
     {
       "actionId": 20,
-      "description": "Gain 3% per rank, or 4% from level 70. All injuries stay in place.",
+      "description": "Deal more damage per injury rank. No Mercy leaves every injury in place.",
       "id": "thf_dps_weaponskill_20",
       "jobKey": "THF",
       "kind": "weaponskill",
@@ -8682,6 +8704,17 @@
       "jobKey": "THF",
       "kind": "trait",
       "name": "Dual Wield",
+      "recast": "",
+      "soulId": "thf_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 1786,
+      "description": "Equip two daggers to gain base damage against wild monsters. See each dagger's Soul page for values.",
+      "id": "thf_dps_trait_1786",
+      "jobKey": "THF",
+      "kind": "trait",
+      "name": "Soul Mastery",
       "recast": "",
       "soulId": "thf_dps",
       "unlockLevel": 10
@@ -9996,6 +10029,17 @@
       "unlockLevel": 10
     },
     {
+      "actionId": 1786,
+      "description": "With Sub empty, fists gain base damage against wild monsters. See the weapon's Soul page for values.",
+      "id": "mnk_dps_trait_1786",
+      "jobKey": "MNK",
+      "kind": "trait",
+      "name": "Soul Mastery",
+      "recast": "",
+      "soulId": "mnk_dps",
+      "unlockLevel": 10
+    },
+    {
       "actionId": 1554,
       "description": "Equip a one-handed axe in Main and a dagger in Sub.",
       "id": "rng_tank_trait_dual_wield",
@@ -10640,6 +10684,17 @@
       "jobKey": "BLM",
       "kind": "ability",
       "name": "Abandon Chain",
+      "recast": "",
+      "soulId": "blm_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 1786,
+      "description": "Goetist spell power follows the elemental sequence. See spell help for base power, including finishers.",
+      "id": "blm_dps_trait_1786",
+      "jobKey": "BLM",
+      "kind": "trait",
+      "name": "Soul Mastery",
       "recast": "",
       "soulId": "blm_dps",
       "unlockLevel": 10

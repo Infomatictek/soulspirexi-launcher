@@ -1,6 +1,6 @@
 addon.name = 'soulspire_check'
 addon.author = 'SoulspireXI'
-addon.version = '1.1.0'
+addon.version = '1.2.0'
 addon.desc = 'Add exact level, evasion and defense to your own monster checks.'
 
 local visibility=dofile(addon.path..'/../soulspire_core/core/monster_visibility.lua')
@@ -25,8 +25,12 @@ vana.events.on('packet_in', function(e)
     local message = word(data,25) % 32768
     if message < 170 or message > 178 or uint(data,5) ~= vana.game.self() then return end
     local mob, level = vana.game.entity(word(data,23)), uint(data,13)
-    if not visibility.visible(mob,visibility.current()) or mob.id ~= uint(data,9) or level < 1 or level > 255 then return end
+    local entries = visibility.current()
+    if not visibility.visible(mob,entries) or mob.id ~= uint(data,9) or level < 1 or level > 255 then return end
+    local entry = entries[mob.index]
+    local advice = entry.lv == level and visibility.advice(entry,true)
+    local suffix = advice and ('   Party  '..advice) or ''
     local rating = { 'high', 'even', 'low' }
     local n = message-170
-    vana.chat.write(('%s   Lv %d   EVA %s   DEF %s'):format(mob.name, level, rating[1+math.floor(n/3)], rating[1+n%3]),106)
+    vana.chat.write(('%s   Lv %d   EVA %s   DEF %s'):format(mob.name, level, rating[1+math.floor(n/3)], rating[1+n%3])..suffix,106)
 end)

@@ -665,6 +665,9 @@ if type(vana) == 'table' and vana.events then
             end
             return true
         end
+        if id == 0x1FC and type(data) == 'string' and data:sub(5, 8) == 'SSMA' then
+            return true
+        end
         if id == 0x1FF and character_mod and type(character_mod.handle_packet_in) == 'function' then
             if character_mod:handle_packet_in(id, data, now, size) then
                 runtime_diag.crys_rx = runtime_diag.crys_rx + 1

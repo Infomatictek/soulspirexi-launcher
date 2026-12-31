@@ -685,6 +685,77 @@ class Utilities(unittest.TestCase):
         header=struct.pack("<I4sBBBBI",0,b"SSML",1,level,len(rows),page,owner)
         return header+b"".join(struct.pack("<IHBB",*row) for row in rows)
 
+    @staticmethod
+    def threat_packet(rank=7, reason=2, xp=4250, mob=MOB, page=0, owner=100):
+        return struct.pack("<I4sBBBBIIHBBI",0,b"SSML",2,75,1,page,owner,mob,42,rank,reason,xp)
+
+    def test_party_threat_supplements_sight_only_and_expires_with_it(self):
+        self.setup_levels()
+        self.g.target=42
+        send=lambda data: self.g.packet(0x1FE,data)
+        send(self.threat_packet())
+        self.assertEqual(self.g.frame(),"")
+        self.sight()
+        for bad in (self.threat_packet(page=1),self.threat_packet(owner=101),self.threat_packet(mob=222),
+                    self.threat_packet(rank=10),self.threat_packet(reason=8),self.threat_packet(xp=4000000),
+                    self.threat_packet()[:-1]):
+            send(bad)
+            self.assertEqual(self.g.frame(),"75")
+        send(self.threat_packet())
+        self.assertIn("IT  High wipe risk  ~4250 XP",self.g.frame())
+        self.g.target=0
+        self.assertEqual(self.g.frame(),"75")
+        send(self.threat_packet(rank=9,reason=6))
+        self.assertEqual(self.g.frame(),"75|IT++")
+        self.g.target=42
+        self.assertEqual(self.g.frame(),"75|IT++  Avoid")
+        self.g.now=4
+        send(self.threat_packet(rank=8,xp=0))
+        self.assertEqual(self.g.frame(),"75|IT+  Extreme risk")
+        self.g.now=6
+        send(self.threat_packet())
+        self.assertEqual(self.g.frame(),"")
+        send(self.levels_packet([(MOB,42,0,255)]))
+        send(self.threat_packet())
+        self.assertEqual(self.g.frame(),"")
+        self.sight()
+        self.assertEqual(self.g.frame(),"75")
+
+    def test_check_party_reason_without_levels_and_no_stale_renewal(self):
+        self.load("check")
+        self.sight()
+        self.g.packet(0x1FE,self.threat_packet(),False,True)
+        check=struct.pack("<IIIIIIHH",0,100,MOB,75,68,42<<16,174,0)
+        self.g.packet(0x029,check)
+        self.assertIn("Party  IT  High wipe risk  No healer  ~4250 XP",self.g.lines[1])
+        self.sight()
+        self.g.packet(0x029,check)
+        self.assertNotIn("Party",self.g.lines[2])
+
+    def test_party_check_omits_stale_levels_and_wall_rewards(self):
+        self.load("check")
+        self.sight()
+        self.g.packet(0x1FE,self.threat_packet(rank=9,reason=6))
+        for level in (74,75):
+            self.g.packet(0x029,struct.pack("<IIIIIIHH",0,100,MOB,level,68,42<<16,174,0))
+        self.assertNotIn("Party",self.g.lines[1])
+        self.assertIn("Party  IT++  Avoid",self.g.lines[2])
+        self.assertNotIn("XP",self.g.lines[2])
+
+    def test_party_advice_for_a_selected_continuation_target(self):
+        self.setup_levels()
+        crowd=[(MOB+i,100+i,77,5) for i in range(1,31)]
+        self.g.target=42
+        self.g.packet(0x1FE,self.levels_packet(crowd,page=127))
+        self.g.packet(0x1FE,self.levels_packet([(MOB,42,75,4)],page=255))
+        self.g.packet(0x1FE,self.threat_packet(page=255))
+        self.assertEqual(self.g.frame(),"75")
+        self.g.packet(0x1FE,self.threat_packet(page=127))
+        self.assertEqual(self.g.frame(),"75|IT  High wipe risk  ~4250 XP")
+        self.g.packet(0x1FE,self.levels_packet([],page=0))
+        self.g.packet(0x1FE,self.threat_packet(page=127))
+        self.assertEqual(self.g.frame(),"")
+
     def test_level_badge_all_server_grades_and_labels(self):
         self.setup_levels()
         self.g.chat("/moblevels labels")
@@ -700,7 +771,8 @@ class Utilities(unittest.TestCase):
             colors.add(circle.color)
         self.assertEqual(len(colors),8)
         self.assertTrue(self.g.chat("/moblevels legend"))
-        self.assertIn("Incredibly tough",self.g.lines[len(self.g.lines)])
+        self.assertIn("IT+  Incredibly tough",self.g.lines[len(self.g.lines)-1])
+        self.assertIn("IT++  Incredibly tough",self.g.lines[len(self.g.lines)])
         self.assertEqual(len(self.g.sent),0)
 
     def test_multiple_badges_camera_movement_visibility_and_expiry(self):
