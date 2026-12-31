@@ -1,6 +1,6 @@
 {
-  "contentHash": "8a6663135d9b",
-  "contentVersion": "2026.11.22-66-souls-approved+6b17bae4.8a6663135d9b",
+  "contentHash": "41d90bdabfaf",
+  "contentVersion": "2026.11.22-66-souls-approved+6b17bae4.41d90bdabfaf",
   "entitiesVersion": "2026.11.22-phase4-complete",
   "entries": [
     {
@@ -8534,7 +8534,7 @@
     },
     {
       "actionId": 20,
-      "description": "Gain 3% per rank, or 4% from level 70. All injuries stay in place.",
+      "description": "Deal more damage per injury rank. No Mercy leaves every injury in place.",
       "id": "thf_dps_weaponskill_20",
       "jobKey": "THF",
       "kind": "weaponskill",

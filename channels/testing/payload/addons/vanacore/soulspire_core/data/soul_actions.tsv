@@ -576,7 +576,7 @@ bandit	weaponskill	16	Rend	After the foe lands a hit, deepen Laceration for more
 bandit	weaponskill	17	Splinter	After a cast, block, guard or parry, deepen Fracture to bypass armor.
 bandit	weaponskill	18	Cheap Shot	After a miss or evade, deepen Debilitation and crit on first contact.
 bandit	weaponskill	19	Aggravate	After a TP move, deepen Trauma for stronger weapon skills.
-bandit	weaponskill	20	No Mercy	Gain 3% per rank, or 4% from level 70. All injuries stay in place.
+bandit	weaponskill	20	No Mercy	Deal more damage per injury rank. No Mercy leaves every injury in place.
 bandit	ability	556	Twist the Knife	Add an extra injury rank on your next useful exploit.
 bandit	ability	588	Play Dirty	Use another opening if your next injury skill lacks a match.
 bandit	ability	667	Ruthless Intent	Add 3% damage per real rank to your next landed skill.
