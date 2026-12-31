@@ -1573,6 +1573,12 @@
       "category": "camp_picker",
       "promoteToBaseOnStableRelease": false,
       "reason": "Authorized testers can inspect landing points and target roaming areas in the Camps tab."
+    },
+    "addons/vanacore/soulspire_core/modules/utilities.lua": {
+      "kind": "testing_only",
+      "category": "player_utilities",
+      "promoteToBaseOnStableRelease": false,
+      "reason": "Menu access to server-approved player tools and HUD settings."
     }
   }
 }

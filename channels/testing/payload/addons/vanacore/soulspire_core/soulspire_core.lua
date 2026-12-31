@@ -77,6 +77,7 @@ local Spartan        = load_mod('spartan',        'core.spartan')
 local BowReady       = load_mod('spellfletcher',  'core.spellfletcher')
 local SoulHudBridge  = load_mod('soulhud_bridge', 'core.soulhud_bridge')
 
+local UtilitiesMod   = load_mod('utilities',      'modules.utilities')
 local CampsMod       = load_mod('camps',          'modules.camps')
 local CharacterMod   = load_mod('character',      'modules.character')
 local AbilitiesMod   = load_mod('abilities',      'modules.abilities')
@@ -450,6 +451,11 @@ local function init_all()
     if CampsMod and registry then
         camps = CampsMod.new(native_clock)
         registry:register({ id = 'camps', label = 'Camps', order = 45, controller = camps, available = true })
+    end
+
+    if UtilitiesMod and registry then
+        local controller = UtilitiesMod.new(soulhud, close_hub, function() return between_zones end)
+        registry:register({ id = 'utilities', label = 'Utilities', order = 46, controller = controller, available = true })
     end
 
     -- 3. Diagnostics, Mob Status & Flintlock

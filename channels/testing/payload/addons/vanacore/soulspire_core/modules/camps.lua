@@ -57,7 +57,7 @@ function Camps:tick()
         local args = string.format('!camp ui %d %s.%d.%d', self.serial, modes[self.mode], self.level, self.party and 1 or 0)
         if not send(args) then self:fail('Cannot contact the camp service.') end
     elseif self.wait and now >= self.wait then
-        self:fail('No reply. Refresh or use !camp menu.')
+        self:fail('No reply. Refresh or reopen Camps.')
     elseif self.offer and not self.sending and now >= self.offer.expires then
         self:fail(messages.expired)
     end

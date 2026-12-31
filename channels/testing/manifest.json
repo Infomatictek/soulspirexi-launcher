@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.120",
+  "manifestVersion": "2.2.3-testing.121",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
     "version": "main-f24a926e44b9",
@@ -9,7 +9,7 @@
     "commit": "f24a926e44b902602462d405a5fddf0617e497b0",
     "dockerImage": "soulspirexi/server:main",
     "crystalJobsHooks": 27,
-    "notes": "Updated Soul HUD tooltips, Crystal summaries, guides and the action Reference. Close VanaCore and run Sync / Repair on Testing."
+    "notes": "Utilities requires the paired server menu update. Close VanaCore and run Sync / Repair on Testing."
   },
   "serverName": "SoulspireXI",
   "tagline": "Soul Crystals • Soul Actions • Faerie Companions",
@@ -9923,8 +9923,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/modules/camps.lua",
       "targetPath": "vanacore/soulspire_core/modules/camps.lua",
-      "sha256": "2ba9bebf78342844f8d567da1cd9531a65eae1f7f7a63f21a146ee61af9b3d56",
-      "size": 15168
+      "sha256": "6d633eb569024e930cb9c6287dcfc4685214eb5c4fee714553577b06552885b5",
+      "size": 15166
     },
     {
       "category": "addon",
@@ -10105,8 +10105,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulspire_core.lua",
       "targetPath": "vanacore/soulspire_core/soulspire_core.lua",
-      "sha256": "8ad99f6995023214179a2049dfad25edb03a610e7c6267340150b736ff64eb4c",
-      "size": 45126
+      "sha256": "3234fc6a2aa146b591067960004c1eab4fce0ae6fb53d7273e9c3aa390c41195",
+      "size": 45469
     },
     {
       "category": "addon",
@@ -11157,6 +11157,13 @@
       "targetPath": "vanacore/soulspire_core/modules/soul_guide.lua",
       "sha256": "f16341a4ca9ab7982cf265b146588bbfddc27805ad829c6f4c5e3dec1e5180e2",
       "size": 7212
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/modules/utilities.lua",
+      "targetPath": "vanacore/soulspire_core/modules/utilities.lua",
+      "sha256": "9550383938c844a54b564ca64d4be67313434b140de80f28f05e6dea934588f3",
+      "size": 3685
     },
     {
       "category": "addon",
@@ -13553,7 +13560,7 @@
     "packageCount": 6
   },
   "candidateId": "default-27hook",
-  "version": "2.2.3-testing.120",
+  "version": "2.2.3-testing.121",
   "notes": "Updated Soul HUD tooltips, Crystal summaries, guides and the action Reference. Close VanaCore and run Sync / Repair on Testing.",
   "modernClient": {
     "engine": "vanacore",
@@ -13602,7 +13609,7 @@
       "notes": "Updated Soul HUD tooltips, Crystal summaries, guides and the action Reference. Close VanaCore and run Sync / Repair on Testing.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.120"
+    "manifestVersion": "2.2.3-testing.121"
   },
   "retailCompatibility": [
     {

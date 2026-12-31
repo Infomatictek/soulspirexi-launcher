@@ -50,11 +50,11 @@ class ChannelPayloadReconciliationTests(unittest.TestCase):
         errors = pkg.verify_channel_policy(REPO_ROOT)
         self.assertEqual(errors, [])
         report = pkg.diff_report(REPO_ROOT)
-        self.assertEqual(report["totalOverrides"], 261)
+        self.assertEqual(report["totalOverrides"], 262)
         self.assertEqual(report["stableFreezeShadows"], 59)
         self.assertEqual(report["byCategory"]["ws_talent_retirement"]["stable_freeze_shadow"], 6)
         self.assertEqual(report["byCategory"]["soul_hud_decks"]["stable_freeze_shadow"], 4)
-        self.assertEqual(report["testingOnly"], 202)
+        self.assertEqual(report["testingOnly"], 203)
         self.assertEqual(report["byCategory"]["camp_picker"]["testing_only"], 2)
         self.assertEqual(report["byCategory"]["intercessor_sin_statuses"]["testing_only"], 21)
         self.assertEqual(report["byCategory"]["intercessor_covenant_statuses"]["testing_only"], 12)
@@ -128,8 +128,8 @@ class ChannelPayloadReconciliationTests(unittest.TestCase):
 
             t1 = pkg.assemble_channel(REPO_ROOT, "testing", tmp_path / "testing_1")
             t2 = pkg.assemble_channel(REPO_ROOT, "testing", tmp_path / "testing_2")
-            self.assertEqual(t1["fileCount"], 1643)
-            self.assertEqual(t1["overriddenCount"], 261)
+            self.assertEqual(t1["fileCount"], 1644)
+            self.assertEqual(t1["overriddenCount"], 262)
             self.assertEqual(t1["treeSha256"], t2["treeSha256"])
             self.assertNotEqual(s1["treeSha256"], t1["treeSha256"])
 
@@ -158,6 +158,7 @@ class ChannelPayloadReconciliationTests(unittest.TestCase):
             socket = testing_root / "addons" / "ashita4" / "crystalsocket"
             socket_test = socket / "tests" / "weapon_config_test.lua"
             scaling_test = REPO_ROOT / "tests" / "menu_scaling.lua"
+            utilities_test = REPO_ROOT / "tests/utilities.lua"
             camps_test = REPO_ROOT / "tests/camps.lua"
             keyboard_test = REPO_ROOT / "tests" / "menu_keyboard.lua"
             row_test = REPO_ROOT / "tests" / "menu_row_limit.lua"
@@ -173,6 +174,7 @@ class ChannelPayloadReconciliationTests(unittest.TestCase):
                     LuaRuntime().execute(f"dofile({str(scaling_test)!r})")
                     LuaRuntime().execute(f"dofile({str(keyboard_test)!r})")
                     LuaRuntime().execute(f"dofile({str(camps_test)!r})")
+                    LuaRuntime().execute(f"dofile({str(utilities_test)!r})")
                     LuaRuntime().execute(f"dofile({str(row_test)!r})")
                     LuaRuntime().execute(f"dofile({str(guide_test)!r})")
                     for cwd, test_path in core_cases:
@@ -184,7 +186,7 @@ class ChannelPayloadReconciliationTests(unittest.TestCase):
                 luajit_bin = shutil.which("luajit")
                 if not luajit_bin:
                     self.skipTest("luajit/lupa not installed in this environment")
-                cases = [(tmp_path / "stable_1", allocation_test), (socket, socket_test), (vana_core, scaling_test), (vana_core, keyboard_test), (vana_core, camps_test), (vana_core, row_test), (vana_core, guide_test)] + core_cases
+                cases = [(tmp_path / "stable_1", allocation_test), (socket, socket_test), (vana_core, scaling_test), (vana_core, keyboard_test), (vana_core, camps_test), (vana_core, utilities_test), (vana_core, row_test), (vana_core, guide_test)] + core_cases
                 for cwd, test_path in cases:
                     proc = subprocess.run(
                         [luajit_bin, str(test_path)],
