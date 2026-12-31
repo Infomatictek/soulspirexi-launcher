@@ -454,7 +454,7 @@ local function init_all()
     end
 
     if UtilitiesMod and registry then
-        local controller = UtilitiesMod.new(soulhud, close_hub, function() return between_zones end, WhmTest)
+        local controller = UtilitiesMod.new(soulhud, close_hub, function() return between_zones end, function() return WhmTest end)
         registry:register({ id = 'utilities', label = 'Utilities', order = 46, controller = controller, available = true,
             summary = 'Character tools, Soul options, Echoes, Discord linking and HUD settings.',
             details = 'Choose an entry to open it. Character tools includes Testing for authorized testers. Use Cancel to return.' })

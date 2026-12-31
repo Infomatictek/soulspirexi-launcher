@@ -4,9 +4,9 @@
   "manifestVersion": "2.2.3-testing.121",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
-    "version": "player-menu-access-327cc4d5f4f6",
+    "version": "player-menu-access-c79549f9793a",
     "branch": "feat/player-menu-access",
-    "commit": "327cc4d5f4f64f84a5d8592cdf37ae41e2f6897a",
+    "commit": "c79549f9793a6213ce58e1cf66bf7ce817f3ce94",
     "dockerImage": "soulspirexi/server:main",
     "crystalJobsHooks": 27,
     "notes": "Open Commands > Soulspire > Utilities for Soul options, character tools, HUD settings and motion previews. Requires the paired server update. Close VanaCore and run Sync / Repair on Testing."
@@ -10007,8 +10007,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/soulhud_gauge.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_gauge.lua",
-      "sha256": "6db1ab862af6c838ef4ea6d9cb987a9103dfaa2ba422b464ce5104b45218a6db",
-      "size": 38102
+      "sha256": "ed1e47965d6e553fc1ccb322d19b35ce29f6d823cc5c696411c65dc5a66116c7",
+      "size": 38112
     },
     {
       "category": "addon",
@@ -10105,8 +10105,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulspire_core.lua",
       "targetPath": "vanacore/soulspire_core/soulspire_core.lua",
-      "sha256": "b043de8acbc3bb09cb4ef3d101248f744634b3e70a828c26856bc420bf4f60a1",
-      "size": 45708
+      "sha256": "901df656084a07d682a52e5362083cfc859448d178e0e5397a3bec21130461e4",
+      "size": 45730
     },
     {
       "category": "addon",
@@ -11148,8 +11148,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_guides.lua",
       "targetPath": "vanacore/soulspire_core/data/soul_guides.lua",
-      "sha256": "9caa5754febb9e9e8997fafc60275d3c47a206222ce5f862b3bc9f2593665c3b",
-      "size": 405347
+      "sha256": "1b0ef08cca24fc4641a6dd313a8aadb3646cf834b7288eb1e1341ab337ffd15e",
+      "size": 405874
     },
     {
       "category": "addon",
@@ -11162,8 +11162,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/modules/utilities.lua",
       "targetPath": "vanacore/soulspire_core/modules/utilities.lua",
-      "sha256": "bcf2071226edcc6e7544736ef1a8855d4a0b8d7ac95933b67115d7150b2d2ac6",
-      "size": 7671
+      "sha256": "15ca01946bcbd85d7410246e817643ec0883ebe74d339690d9914be672e89752",
+      "size": 7887
     },
     {
       "category": "addon",

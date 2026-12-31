@@ -37,11 +37,37 @@ assert(focus:is_hub_open() and menu.sub==5 and #sent == before+4)
 local mode=menu.hud.cfg.mode
 focus:handle_action('confirm')
 assert(menu.hud.cfg.mode~=mode and not menu.hud.config_open)
+local cfg=menu.hud.cfg
+cfg.scale=2
+menu:choose(3)
+assert(cfg.scale==0.75)
+focus:handle_action('left')
+assert(cfg.scale==2)
+cfg.opacity=0.25
+menu:choose(4,-1)
+assert(cfg.opacity==1)
+focus:handle_action('right')
+assert(cfg.opacity==0.25)
+menu:choose(5)
+local locked=cfg.locked
+menu:choose(1)
+assert(cfg.locked~=locked)
+menu:choose(6)
+assert(menu.start==9)
+menu:choose(3)
+assert(cfg.scale==1 and cfg.x==560 and cfg.y==40)
+menu:choose(4)
+assert(menu.start==5)
 focus:handle_action('cancel')
 assert(focus:is_hub_open() and not menu.sub)
 focus:handle_action('down')
 focus:handle_action('confirm')
 assert(menu.sub==6 and menu:rows()[1][1]=='Stop preview')
+local getter=menu.preview
+menu.preview=function() return nil end
+menu:choose(2)
+assert(menu.error and focus:is_hub_open())
+menu.preview=getter
 focus:handle_action('cancel')
 focus:handle_action('cancel')
 core.open_hub('utilities')

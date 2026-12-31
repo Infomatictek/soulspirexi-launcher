@@ -44,14 +44,14 @@ local function hudChoices(hud)
     local function adjust(key, label, step, low, high, default)
         local value = cfg[key] or default
         add(label, string.format('%.2f', value), function(direction)
-            local v = value + direction * step
+            local v = (cfg[key] or default) + direction * step
             cfg[key] = v > high+0.001 and low or v < low-0.001 and high or v
             if key == 'x' or key == 'y' then hud.reset_pos = true end
             hud:save()
         end)
     end
-    adjust('scale','Scale',0.1,0.5,2.5,1)
-    adjust('opacity','Opacity',0.05,0.2,1,0.95)
+    adjust('scale','Scale',0.05,0.75,2.0,1)
+    adjust('opacity','Opacity',0.05,0.25,1,0.95)
     for _, item in ipairs({{'locked','Lock position'}, {'autoHideOnMenu','Auto-hide'}, {'showShared','Party buffs'}, {'pill','Identity pill'}}) do
         local key = item[1]
         local enabled = cfg[key] ~= false
@@ -94,12 +94,17 @@ function Utilities:choose(index, direction)
             if not self.hud then self.error = 'HUD unavailable.' return end
             self.choices = hudChoices(self.hud)
         else
-            if not self.preview then self.error = 'Preview unavailable.' return end
+            local preview = self.preview()
+            if not preview then self.error = 'Preview unavailable.' return end
             self.choices = {}
-            for _, choice in ipairs(self.preview.menuChoices()) do
+            for _, choice in ipairs(preview.menuChoices()) do
                 self.choices[#self.choices+1] = { choice.name, choice.name, 'Local preview only. Stand still and disengage.', function()
+                    if self.preview() ~= preview then
+                        self.error = 'Preview unavailable.'
+                        return
+                    end
                     if not pcall(choice.play) then
-                        self.preview.reset()
+                        preview.reset()
                         self.error = 'Preview unavailable.'
                         return
                     end
