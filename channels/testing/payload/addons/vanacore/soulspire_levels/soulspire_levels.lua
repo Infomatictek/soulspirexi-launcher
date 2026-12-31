@@ -1,6 +1,6 @@
 addon.name = 'soulspire_levels'
 addon.author = 'SoulspireXI'
-addon.version = '1.1.0'
+addon.version = '1.2.0'
 addon.desc = 'Show the server level and difficulty beside visible monster names. /moblevels'
 
 local visibility=dofile(addon.path..'/../soulspire_core/core/monster_visibility.lua')
@@ -16,6 +16,8 @@ local ranks = {
     [5] = {'T',   'Tough',                     'Orange', 0xFFFF9447, dark},
     [6] = {'VT',  'Very tough',                'Red',    0xFFC33230, white},
     [7] = {'IT',  'Incredibly tough',          'Violet', 0xFF792FC1, white},
+    [8] = {'IT+', 'Incredibly tough +, extreme risk', 'Magenta', 0xFFA01A72, white},
+    [9] = {'IT++','Incredibly tough ++, avoid', 'Crimson', 0xFF80001B, white},
 }
 local prefs=vana.settings.register({defaults={visible=true,labels=false}})
 local plates={}
@@ -38,8 +40,9 @@ vana.events.on('packet_in',function(e)
     if visibility.receive(e) then return true end
 end)
 
-local function draw(index,mob,entry)
-    local tag=prefs.data.labels
+local function draw(index,mob,entry,selected)
+    local grade=ranks[entry.rank]
+    local tag=selected and visibility.advice(entry) or (prefs.data.labels or entry.rank==9) and grade[1]
     local side=mob.name_x<100 and 'right' or 'left'
     local plate=plates[index]
     if plate and plate.id==entry.id and plate.rank==entry.rank and plate.lv==entry.lv
@@ -50,7 +53,6 @@ local function draw(index,mob,entry)
     visibility.destroy(plate)
     plate={id=entry.id,rank=entry.rank,lv=entry.lv,side=side,tag=tag}
     plates[index]=plate
-    local grade=ranks[entry.rank]
     local sign=side=='left' and -1 or 1
     local function box(kind,offset,options)
         return visibility.attach(plate,index,side,sign*offset,0,kind,options)
@@ -62,7 +64,7 @@ local function draw(index,mob,entry)
         background='#00000000',color=grade[5]})
     vana.world.update(number,{x=sign*(6+(diameter-number.width)/2)})
     if tag then
-        box('text',diameter+10,{text=grade[1],bold=true,size=13,padding=3,
+        box('text',diameter+10,{text=tag,bold=true,size=13,padding=3,
             background='#080D13EF',color=white})
     end
     visibility.show(plate,true)
@@ -91,7 +93,7 @@ vana.events.on('present',function()
                 visibility.destroy(plates[index])
                 plates[index]=nil
             elseif visibility.visible(mob,entries) and vana.world.attach and vana.world.update then
-                draw(index,mob,entry)
+                draw(index,mob,entry,target and target.active and target.index==index and target.id==entry.id)
             elseif plates[index] then
                 visibility.show(plates[index],false)
             end
@@ -103,7 +105,7 @@ vana.events.on('command',function(e)
     local verb,op=e.command:lower():match('^/(%S+)%s*(.-)$')
     if verb~='moblevels' then return false end
     if op=='legend' then
-        for i=0,7 do
+        for i=0,9 do
             local row=ranks[i]
             vana.chat.write(row[3]..'  '..row[1]..'  '..row[2],106)
         end
