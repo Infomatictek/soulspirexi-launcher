@@ -1,11 +1,11 @@
 {
-  "contentHash": "8a6663135d9b",
-  "contentVersion": "2026.11.22-66-souls-approved+6b17bae4.8a6663135d9b",
+  "contentHash": "b6075cae3c00",
+  "contentVersion": "2026.11.22-66-souls-approved+8ccf7fd5.b6075cae3c00",
   "entitiesVersion": "2026.11.22-phase4-complete",
   "idLockStatus": "locked",
   "minCoreSchemaVersion": 1,
   "packageId": "souls",
-  "registryHash": "6b17bae45c34b02d",
+  "registryHash": "8ccf7fd5deddfbce",
   "registryVersion": "2026.11.22-66-souls-approved",
   "schemaVersion": 1,
   "souls": [
@@ -1996,8 +1996,11 @@
     {
       "abbreviation": "DRW",
       "abilityIds": [
+        "drg_tank_ability_573",
         "drg_tank_ability_577",
-        "drg_tank_ability_578"
+        "drg_tank_ability_578",
+        "drg_tank_ability_579",
+        "drg_tank_ability_785"
       ],
       "branchId": 2,
       "calling": "vanguard",

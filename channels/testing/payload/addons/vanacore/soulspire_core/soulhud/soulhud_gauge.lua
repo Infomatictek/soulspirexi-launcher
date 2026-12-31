@@ -515,12 +515,17 @@ function M.render(imgui, ctx)
                 local x0, y0, x1, y1 = sx, rowY, sx + BAR_W * s, rowY + PILL_H * s
                 local rad = PILL_H * s * 0.5
                 dl:AddRectFilled({ x0, y0 }, { x1, y1 }, abgr(pal.deep, 0.94 * alpha), rad)
+                if p.fraction and p.fraction > 0 then
+                    local frac = clamp(p.fraction, 0, 1)
+                    dl:AddRectFilled({ x0, y0 }, { x0 + (x1 - x0) * frac, y1 },
+                        abgr(pal.body, 0.44 * alpha), rad)
+                end
                 dl:AddRect({ x0, y0 }, { x1, y1 }, p.glow and goldU32 or abgr(pal.body, 0.90 * alpha), rad, 0, p.glow and 1.4 or 1.1)
                 local innerBarW = (BAR_W - 18) * s
                 local rTxt = tostring(p.right or '')
                 if rTxt ~= '' then
                     rTxt = fitText(imgui, rTxt, innerBarW * 0.45, 0.72 * s)
-                    drawText(imgui, dl, x1 - 9 * s, y0 + 5 * s, p.glow and goldU32 or abgr(C.cyan, alpha), rTxt, 0.72 * s, 'r', alpha)
+                    drawText(imgui, dl, x1 - 9 * s, y0 + 5 * s, p.glow and goldU32 or (p.fraction and txtU32 or abgr(C.cyan, alpha)), rTxt, 0.72 * s, 'r', alpha)
                 end
                 local lTxt = fitText(imgui, p.label, innerBarW * 0.55, 0.78 * s)
                 drawText(imgui, dl, x0 + 9 * s, y0 + 4 * s, p.glow and goldU32 or txtU32, lTxt, 0.78 * s, 'l', alpha)
@@ -589,9 +594,9 @@ function M.render(imgui, ctx)
                 mxv = math.max(1, pk)
             end
 
-            local target = clamp(cur / mxv, 0, 1)
+            local target = (mxv and mxv > 0) and clamp(cur / mxv, 0, 1) or 0
             local disp = anim.disp[key]
-            if disp == nil then disp = target end
+            if disp == nil or disp ~= disp then disp = target end
             disp = disp + (target - disp) * math.min(1, dt * 9)
             if math.abs(target - disp) < 0.0015 then disp = target end
             anim.disp[key] = disp

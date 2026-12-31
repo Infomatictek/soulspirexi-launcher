@@ -50,11 +50,11 @@ class ChannelPayloadReconciliationTests(unittest.TestCase):
         errors = pkg.verify_channel_policy(REPO_ROOT)
         self.assertEqual(errors, [])
         report = pkg.diff_report(REPO_ROOT)
-        self.assertEqual(report["totalOverrides"], 271)
+        self.assertEqual(report["totalOverrides"], 272)
         self.assertEqual(report["stableFreezeShadows"], 59)
         self.assertEqual(report["byCategory"]["ws_talent_retirement"]["stable_freeze_shadow"], 6)
         self.assertEqual(report["byCategory"]["soul_hud_decks"]["stable_freeze_shadow"], 4)
-        self.assertEqual(report["testingOnly"], 212)
+        self.assertEqual(report["testingOnly"], 213)
         self.assertEqual(report["byCategory"]["camp_picker"]["testing_only"], 12)
         self.assertEqual(report["byCategory"]["intercessor_sin_statuses"]["testing_only"], 21)
         self.assertEqual(report["byCategory"]["intercessor_covenant_statuses"]["testing_only"], 12)
@@ -128,8 +128,8 @@ class ChannelPayloadReconciliationTests(unittest.TestCase):
 
             t1 = pkg.assemble_channel(REPO_ROOT, "testing", tmp_path / "testing_1")
             t2 = pkg.assemble_channel(REPO_ROOT, "testing", tmp_path / "testing_2")
-            self.assertEqual(t1["fileCount"], 1653)
-            self.assertEqual(t1["overriddenCount"], 271)
+            self.assertEqual(t1["fileCount"], 1654)
+            self.assertEqual(t1["overriddenCount"], 272)
             self.assertEqual(t1["treeSha256"], t2["treeSha256"])
             self.assertNotEqual(s1["treeSha256"], t1["treeSha256"])
 
@@ -154,6 +154,7 @@ class ChannelPayloadReconciliationTests(unittest.TestCase):
 
             vana_core = tmp_path / "testing_1" / "addons" / "vanacore" / "soulspire_core"
             testing_root = tmp_path / "testing_1"
+            core_cases.append((testing_root, REPO_ROOT / "tests/drachenward.lua"))
             allocation_test = stable_core.parents[1] / "vanacore/soulspire_core/tests/test_soulforge_allocation.lua"
             socket = testing_root / "addons" / "ashita4" / "crystalsocket"
             socket_test = socket / "tests" / "weapon_config_test.lua"
