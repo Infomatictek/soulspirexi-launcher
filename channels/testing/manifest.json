@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.114",
+  "manifestVersion": "2.2.3-testing.115",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
-    "version": "main-c79677653cca",
+    "version": "main-0de6033040c5",
     "branch": "main",
-    "commit": "c79677653cca2101025d9a2ba243e9633d19c7f1",
+    "commit": "0de6033040c5cd7528481f4ccf25f68817c8dcf9",
     "dockerImage": "soulspirexi/server:main",
     "crystalJobsHooks": 27,
-    "notes": "All 66 main Souls unlock actions at levels 10, 20, 30, 40, 50, 60, 70 and 75. Dervish keeps its tank dances and hides Sambas. Close the game and run Sync / Repair on Testing."
+    "notes": "Equipped Souls at levels 10–74 now show 50× the XP per reward and 50× the XP needed for the next level. Your progress and leveling speed stay the same. Close the game and run Sync / Repair on Testing."
   },
   "serverName": "SoulspireXI",
   "tagline": "Soul Crystals • Soul Actions • Faerie Companions",
@@ -13539,8 +13539,8 @@
     "packageCount": 6
   },
   "candidateId": "default-27hook",
-  "version": "2.2.3-testing.114",
-  "notes": "All 66 main Souls unlock actions at levels 10, 20, 30, 40, 50, 60, 70 and 75. Dervish keeps its tank dances and hides Sambas. Close the game and run Sync / Repair on Testing.",
+  "version": "2.2.3-testing.115",
+  "notes": "Equipped Souls at levels 10–74 now show 50× the XP per reward and 50× the XP needed for the next level. Your progress and leveling speed stay the same. Close the game and run Sync / Repair on Testing.",
   "modernClient": {
     "engine": "vanacore",
     "version": "0.9.57-soulspire",
@@ -13551,44 +13551,44 @@
     "baseline": {
       "profile": "baseline",
       "version": "0.9.57",
-      "tag": "v0.9.57-soulspire-native.60",
-      "commitSha": "769d62e1b1b13f7faf651363fea03ef4fcb2446e",
+      "tag": "v0.9.57-soulspire-native.61",
+      "commitSha": "a4bb71013d1ee3da085110a1e31df57ccc2bca5d",
       "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.60/soulspirexi-client-experimental-0.9.57-769d62e1b1-win32.zip",
-      "packageSha256": "36b3abf5103494c50a92f573036313afd742ad82fbe4c8d5c6144503ebf81a89",
-      "packageSize": 96590745,
+      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.61/soulspirexi-client-experimental-0.9.57-a4bb71013d-win32.zip",
+      "packageSha256": "c57e14a3a132a0995876675af6af1572066341f7b0757d222913b41c251f6f81",
+      "packageSize": 96591530,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "All 66 main Souls unlock actions at levels 10, 20, 30, 40, 50, 60, 70 and 75. Dervish keeps its tank dances and hides Sambas. Close the game and run Sync / Repair on Testing."
+      "notes": "Equipped Souls at levels 10–74 now show 50× the XP per reward and 50× the XP needed for the next level. Your progress and leveling speed stay the same. Close the game and run Sync / Repair on Testing."
     },
     "compat": {
       "profile": "compat",
       "version": "0.9.57",
-      "tag": "v0.9.57-soulspire-native.60",
-      "commitSha": "769d62e1b1b13f7faf651363fea03ef4fcb2446e",
+      "tag": "v0.9.57-soulspire-native.61",
+      "commitSha": "a4bb71013d1ee3da085110a1e31df57ccc2bca5d",
       "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.60/soulspirexi-client-experimental-0.9.57-769d62e1b1-win32.zip",
-      "packageSha256": "36b3abf5103494c50a92f573036313afd742ad82fbe4c8d5c6144503ebf81a89",
-      "packageSize": 96590745,
+      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.61/soulspirexi-client-experimental-0.9.57-a4bb71013d-win32.zip",
+      "packageSha256": "c57e14a3a132a0995876675af6af1572066341f7b0757d222913b41c251f6f81",
+      "packageSize": 96591530,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "All 66 main Souls unlock actions at levels 10, 20, 30, 40, 50, 60, 70 and 75. Dervish keeps its tank dances and hides Sambas. Close the game and run Sync / Repair on Testing."
+      "notes": "Equipped Souls at levels 10–74 now show 50× the XP per reward and 50× the XP needed for the next level. Your progress and leveling speed stay the same. Close the game and run Sync / Repair on Testing."
     },
     "native": {
       "profile": "native",
       "version": "0.9.57",
-      "tag": "v0.9.57-soulspire-native.60",
-      "commitSha": "769d62e1b1b13f7faf651363fea03ef4fcb2446e",
+      "tag": "v0.9.57-soulspire-native.61",
+      "commitSha": "a4bb71013d1ee3da085110a1e31df57ccc2bca5d",
       "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.60/soulspirexi-client-experimental-0.9.57-769d62e1b1-win32.zip",
-      "packageSha256": "36b3abf5103494c50a92f573036313afd742ad82fbe4c8d5c6144503ebf81a89",
-      "packageSize": 96590745,
+      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.61/soulspirexi-client-experimental-0.9.57-a4bb71013d-win32.zip",
+      "packageSha256": "c57e14a3a132a0995876675af6af1572066341f7b0757d222913b41c251f6f81",
+      "packageSize": 96591530,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "All 66 main Souls unlock actions at levels 10, 20, 30, 40, 50, 60, 70 and 75. Dervish keeps its tank dances and hides Sambas. Close the game and run Sync / Repair on Testing.",
+      "notes": "Equipped Souls at levels 10–74 now show 50× the XP per reward and 50× the XP needed for the next level. Your progress and leveling speed stay the same. Close the game and run Sync / Repair on Testing.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.114"
+    "manifestVersion": "2.2.3-testing.115"
   },
   "retailCompatibility": [
     {
@@ -13596,7 +13596,7 @@
       "region": "US",
       "version": "30261204_0",
       "adapter": "dec26",
-      "packageSha256": "36b3abf5103494c50a92f573036313afd742ad82fbe4c8d5c6144503ebf81a89",
+      "packageSha256": "c57e14a3a132a0995876675af6af1572066341f7b0757d222913b41c251f6f81",
       "registryHash": "6b17bae45c34b02d",
       "identityHash": "6b17bae45c34b02d",
       "sha256": "B450DD1FE70208AF15B3FFB4E39B1F30F5FCCEB44229647CC4A3EE45A9A9758C",
@@ -13657,7 +13657,7 @@
       "region": "EU",
       "version": "30261204_0",
       "adapter": "dec26",
-      "packageSha256": "36b3abf5103494c50a92f573036313afd742ad82fbe4c8d5c6144503ebf81a89",
+      "packageSha256": "c57e14a3a132a0995876675af6af1572066341f7b0757d222913b41c251f6f81",
       "registryHash": "6b17bae45c34b02d",
       "identityHash": "6b17bae45c34b02d",
       "sha256": "B450DD1FE70208AF15B3FFB4E39B1F30F5FCCEB44229647CC4A3EE45A9A9758C",
@@ -13718,7 +13718,7 @@
       "region": "JP",
       "version": "30261204_0",
       "adapter": "dec26",
-      "packageSha256": "36b3abf5103494c50a92f573036313afd742ad82fbe4c8d5c6144503ebf81a89",
+      "packageSha256": "c57e14a3a132a0995876675af6af1572066341f7b0757d222913b41c251f6f81",
       "registryHash": "6b17bae45c34b02d",
       "identityHash": "6b17bae45c34b02d",
       "sha256": "B450DD1FE70208AF15B3FFB4E39B1F30F5FCCEB44229647CC4A3EE45A9A9758C",
