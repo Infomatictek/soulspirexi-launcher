@@ -459,14 +459,14 @@
       "category": "plugin",
       "sourcePath": "channels/testing/payload/plugins/ashita4/data/soul-identities.json",
       "targetPath": "data/soul-identities.json",
-      "sha256": "93cabad81f1021fefee2fded0bc61718b92e9e4e2036bb6c60e8dafbcf77d50b",
+      "sha256": "d8b321e28a36707165619460ec14c5468e9326afc93c140926862350462d14fd",
       "size": 6606
     },
     {
       "category": "plugin",
       "sourcePath": "channels/testing/payload/plugins/ashita4/data/soul-weapon-config.json",
       "targetPath": "data/soul-weapon-config.json",
-      "sha256": "8d7b408203d31b79c253056ee04871859f281084381f6aeba83358dc1e1c7664",
+      "sha256": "0361c5a387dfbe6114460aa16ae091ee198596b23100daa553b6bba5e33421c7",
       "size": 12718
     },
     {
@@ -6031,14 +6031,14 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_core/cache/manifest.json",
       "targetPath": "soulspire_core/cache/manifest.json",
-      "sha256": "5d58fe4a767eb646879748cb4ce223a475b827f060b89db7227ba2ffd0a0a1d7",
+      "sha256": "cad092d423dec31d4deb261fd2830217f88f122149e96c6f36d829b6ada54508",
       "size": 1976
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_core/cache/souls.json",
       "targetPath": "soulspire_core/cache/souls.json",
-      "sha256": "764c876bd956f2cc6a3c4afbcddff3fb03984e62d80969a9b883946d1289263f",
+      "sha256": "99a90c603cd8e528346d5812ad37aeaddcec668c745f7b4afc1743ed66a97101",
       "size": 129163
     },
     {
@@ -9636,7 +9636,7 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/abilities.json",
       "targetPath": "vanacore/soulspire_core/cache/abilities.json",
-      "sha256": "95f67d9686eef450c6b76f29cea6b67efdaace776d1db3e1481f333ae07a00c9",
+      "sha256": "bc72d98f90df497b6eec5478dbfbb4c4bbd541cca82e0ba3363e52bec9b3a2c7",
       "size": 503126
     },
     {
@@ -9650,14 +9650,14 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/manifest.json",
       "targetPath": "vanacore/soulspire_core/cache/manifest.json",
-      "sha256": "994555e4fd2f88b7de3740b1e7157216e0d994795d09f0fdbe954a384bed7990",
+      "sha256": "f1e73bc93de4496c811c00b6c6506afe8e2328d5aa32a84ac7cb825f7074b25e",
       "size": 1978
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/souls.json",
       "targetPath": "vanacore/soulspire_core/cache/souls.json",
-      "sha256": "69fb7ba85eda4f50798ab772d7469bcdc7f0239d747165bd3dc83ecc075c428f",
+      "sha256": "061b6b99810096d230fe3f561077a7a4aa7cffed3196fc28f3374707aa2c87d6",
       "size": 134820
     },
     {
@@ -9888,14 +9888,14 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-identities.json",
       "targetPath": "vanacore/soulspire_core/data/soul-identities.json",
-      "sha256": "93cabad81f1021fefee2fded0bc61718b92e9e4e2036bb6c60e8dafbcf77d50b",
+      "sha256": "d8b321e28a36707165619460ec14c5468e9326afc93c140926862350462d14fd",
       "size": 6606
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-weapon-config.json",
       "targetPath": "vanacore/soulspire_core/data/soul-weapon-config.json",
-      "sha256": "8d7b408203d31b79c253056ee04871859f281084381f6aeba83358dc1e1c7664",
+      "sha256": "0361c5a387dfbe6114460aa16ae091ee198596b23100daa553b6bba5e33421c7",
       "size": 12718
     },
     {
@@ -13534,7 +13534,7 @@
   ],
   "registry": {
     "version": "2026.11.22-66-souls-approved",
-    "hash": "6b17bae45c34b02d",
+    "hash": "8ccf7fd5deddfbce",
     "idLockStatus": "locked",
     "nativeDllCompiledHash": "cf86aa59ff8d16c6",
     "nativeDllSha256": "e85092d753aabb50554ad7633435d3987b4179024e93c8dc7225e8f75c866e08",
@@ -13545,11 +13545,11 @@
   "clientDataCache": {
     "schemaVersion": 1,
     "protocolVersion": 2,
-    "contentVersion": "2026.11.22-66-souls-approved+6b17bae4.f9c9c75cd657",
-    "contentHash": "f9c9c75cd657",
-    "registryHash": "6b17bae45c34b02d",
+    "contentVersion": "2026.11.22-66-souls-approved+8ccf7fd5.3391046f0f9f",
+    "contentHash": "3391046f0f9f",
+    "registryHash": "8ccf7fd5deddfbce",
     "manifestTargetPath": "soulspire_core/cache/manifest.json",
-    "manifestSha256": "5d58fe4a767eb646879748cb4ce223a475b827f060b89db7227ba2ffd0a0a1d7",
+    "manifestSha256": "cad092d423dec31d4deb261fd2830217f88f122149e96c6f36d829b6ada54508",
     "packageCount": 6
   },
   "candidateId": "default-27hook",
@@ -13611,8 +13611,8 @@
       "version": "30261204_0",
       "adapter": "dec26",
       "packageSha256": "6e8f5ef8019249cdfe675c4719d056143645f3079badaba897d3589a11997c94",
-      "registryHash": "6b17bae45c34b02d",
-      "identityHash": "6b17bae45c34b02d",
+      "registryHash": "8ccf7fd5deddfbce",
+      "identityHash": "8ccf7fd5deddfbce",
       "sha256": "B450DD1FE70208AF15B3FFB4E39B1F30F5FCCEB44229647CC4A3EE45A9A9758C",
       "size": 2918224,
       "timestamp": 1796291403,
@@ -13672,8 +13672,8 @@
       "version": "30261204_0",
       "adapter": "dec26",
       "packageSha256": "6e8f5ef8019249cdfe675c4719d056143645f3079badaba897d3589a11997c94",
-      "registryHash": "6b17bae45c34b02d",
-      "identityHash": "6b17bae45c34b02d",
+      "registryHash": "8ccf7fd5deddfbce",
+      "identityHash": "8ccf7fd5deddfbce",
       "sha256": "B450DD1FE70208AF15B3FFB4E39B1F30F5FCCEB44229647CC4A3EE45A9A9758C",
       "size": 2918224,
       "timestamp": 1796291403,
@@ -13733,8 +13733,8 @@
       "version": "30261204_0",
       "adapter": "dec26",
       "packageSha256": "6e8f5ef8019249cdfe675c4719d056143645f3079badaba897d3589a11997c94",
-      "registryHash": "6b17bae45c34b02d",
-      "identityHash": "6b17bae45c34b02d",
+      "registryHash": "8ccf7fd5deddfbce",
+      "identityHash": "8ccf7fd5deddfbce",
       "sha256": "B450DD1FE70208AF15B3FFB4E39B1F30F5FCCEB44229647CC4A3EE45A9A9758C",
       "size": 2918224,
       "timestamp": 1796291403,

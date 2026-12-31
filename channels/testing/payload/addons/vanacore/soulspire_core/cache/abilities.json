@@ -1,6 +1,6 @@
 {
-  "contentHash": "10a2dec00187",
-  "contentVersion": "2026.11.22-66-souls-approved+6b17bae4.10a2dec00187",
+  "contentHash": "9bb3f49b1ab5",
+  "contentVersion": "2026.11.22-66-souls-approved+8ccf7fd5.9bb3f49b1ab5",
   "entitiesVersion": "2026.11.22-phase4-complete",
   "entries": [
     {
@@ -16724,7 +16724,7 @@
   "idLockStatus": "locked",
   "minCoreSchemaVersion": 1,
   "packageId": "abilities",
-  "registryHash": "6b17bae45c34b02d",
+  "registryHash": "8ccf7fd5deddfbce",
   "registryVersion": "2026.11.22-66-souls-approved",
   "schemaVersion": 1
 }
