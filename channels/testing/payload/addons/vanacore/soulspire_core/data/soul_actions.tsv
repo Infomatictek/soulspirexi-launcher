@@ -282,6 +282,7 @@ berserker	ability	1003	Relentless Pursuit	Missed swings improve subsequent accur
 berserker	ability	1004	Ruthless Momentum	Additional Double Attack hits build momentum against one target.
 berserker	ability	1005	Executioner's Due	Retain damage bonuses earned at low HP. Additional Double Attack hits can ready Savage Cleave.
 berserker	ability	1677	Unrelenting Assault	Converts Triple and Quadruple Attack into Double Attack. Excess chance strengthens additional swings, which grant no TP.
+berserker	ability	1786	Soul Mastery	Great Axes gain base damage in wild PvE. See the weapon's Soul page for values.
 spartan	ability	1014	Brace	Spend Grit to brace against incoming attacks.
 spartan	ability	547	Provoke	Matches the enemy enmity leader with volatile enmity when behind, then adds rank-based volatile enmity. Recast: 30s.
 spartan	ability	1015	Javelin Throw	Hurl a javelin to establish threat.
@@ -470,6 +471,7 @@ scarletweaver	ability	1779	Fusion Mastery	Increase the power of new fusions by 8
 scarletweaver	ability	1780	Sword Cadence	Gain 10 Store TP on regular sword swings.
 scarletweaver	ability	1781	Elemental Aim	Gain 20 magic accuracy on elemental spells and their fusions.
 scarletweaver	ability	1782	Exact Cut	Gain 20 accuracy on the four sword techniques.
+scarletweaver	ability	1786	Soul Mastery	A main sword powers both swords and stitch spells against wild monsters. See the sword's Soul page and spell help.
 royaltactician	ability	759	Composure	Double your own core buff durations and gain accuracy.
 royaltactician	ability	532	Chainspell	Cast instantly for 30s. Preparation and debt timers still apply.
 royaltactician	spell	57	Haste	Speed up attacks by 10% to 25%, based on level. Does not stack with Steal Momentum.
@@ -576,7 +578,7 @@ bandit	weaponskill	16	Rend	After the foe lands a hit, deepen Laceration for more
 bandit	weaponskill	17	Splinter	After a cast, block, guard or parry, deepen Fracture to bypass armor.
 bandit	weaponskill	18	Cheap Shot	After a miss or evade, deepen Debilitation and crit on first contact.
 bandit	weaponskill	19	Aggravate	After a TP move, deepen Trauma for stronger weapon skills.
-bandit	weaponskill	20	No Mercy	Gain 3% per rank, or 4% from level 70. All injuries stay in place.
+bandit	weaponskill	20	No Mercy	Deal more damage per injury rank. No Mercy leaves every injury in place.
 bandit	ability	556	Twist the Knife	Add an extra injury rank on your next useful exploit.
 bandit	ability	588	Play Dirty	Use another opening if your next injury skill lacks a match.
 bandit	ability	667	Ruthless Intent	Add 3% damage per real rank to your next landed skill.
@@ -587,6 +589,7 @@ bandit	ability	1776	Dirty Fighting	A matching dagger technique consumes an openi
 bandit	ability	1777	Fatal Flaw	Raise all four injuries to rank III to add a precision hit to subsequent damaging techniques.
 bandit	ability	1778	Dagger Training	Gain dagger skill, accuracy and DEX as you level.
 bandit	ability	1554	Dual Wield	Use two daggers together. Their attack delay falls by up to 25%.
+bandit	ability	1786	Soul Mastery	Equip two daggers to gain base damage against wild monsters. See each dagger's Soul page for values.
 phantom	ability	553	Pilfer	Challenge at 15y. Strip a buff if possible and always pocket a trick.
 phantom	ability	555	Fence	Spend the pocketed trick. Use it before the 30s pocket expires.
 phantom	ability	557	Mug	Strike, drain HP and TP, then soften physical hits for 8s.
@@ -706,6 +709,7 @@ blackbelt	ability	1781	Heavy Impact	A landed Follow-Through grants 20% more dama
 blackbelt	ability	1782	Unbroken Rhythm	In Flowing River, link different techniques on one foe. The previous and current families set the bonus.
 blackbelt	ability	1783	Third Step	Land a punch then a kick in one River round. Enhance Combo's last hit or your next opening punch.
 blackbelt	ability	1784	Perfect Sequence	Land three different families in sequence for a stronger finishing hit and three full River rounds.
+blackbelt	ability	1786	Soul Mastery	With Sub empty, fists gain base damage against wild monsters. See the weapon's Soul page for values.
 astromancer	spell	144	Cinder	Fire chain, stage 1. Start on one enemy. 1% max MP.
 astromancer	spell	145	Ember	Fire chain, stage 2. Continue on the same enemy. 1.5% max MP.
 astromancer	spell	146	Wildfire	Fire chain, stage 3. Continue on the same enemy. 2.5% max MP.
@@ -764,6 +768,7 @@ astromancer	spell	218	World Ender	Follow Starfall. Requires 30% max MP. Spend al
 astromancer	spell	219	Starfall	Follow an elemental finisher on the same enemy. 10% max MP.
 astromancer	ability	587	Aether Draw	Restores 10% maximum MP. Self only. Recast 90s.
 astromancer	ability	818	Abandon Chain	Drop a pending continuation so you can start a new elemental chain.
+astromancer	ability	1786	Soul Mastery	Goetist spell power follows the elemental sequence. See spell help for base power, including finishers.
 reaper	weaponskill	96	Toll Collector	Recover HP based on damage dealt. Compression.
 reaper	weaponskill	97	Sever Fate	Deal physical damage. More TP increases damage. Scission.
 reaper	weaponskill	98	Pale Hook	Strike with increased accuracy. Induration.

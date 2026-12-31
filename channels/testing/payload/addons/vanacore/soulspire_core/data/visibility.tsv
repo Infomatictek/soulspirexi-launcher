@@ -315,6 +315,7 @@ berserker	ability	1003	30	unlock
 berserker	ability	1004	40	unlock
 berserker	ability	1005	50	unlock
 berserker	ability	1677	10	unlock
+berserker	ability	1786	10	unlock
 spartan	ability	1014	10	unlock
 spartan	ability	547	10	unlock
 spartan	ability	1015	10	unlock
@@ -492,6 +493,7 @@ scarletweaver	ability	1779	30	unlock
 scarletweaver	ability	1780	40	unlock
 scarletweaver	ability	1781	50	unlock
 scarletweaver	ability	1782	60	unlock
+scarletweaver	ability	1786	10	unlock
 royaltactician	ability	759	10	unlock
 royaltactician	ability	532	10	unlock
 royaltactician	spell	57	10	unlock
@@ -609,6 +611,7 @@ bandit	ability	1776	10	unlock
 bandit	ability	1777	10	unlock
 bandit	ability	1778	10	unlock
 bandit	ability	1554	10	unlock
+bandit	ability	1786	10	unlock
 phantom	ability	553	10	unlock
 phantom	ability	555	10	unlock
 phantom	ability	557	10	unlock
@@ -728,6 +731,7 @@ blackbelt	ability	1781	10	unlock
 blackbelt	ability	1782	10	unlock
 blackbelt	ability	1783	10	unlock
 blackbelt	ability	1784	10	unlock
+blackbelt	ability	1786	10	unlock
 astromancer	spell	144	10	unlock
 astromancer	spell	145	10	unlock
 astromancer	spell	146	10	unlock
@@ -786,6 +790,7 @@ astromancer	spell	218	75	unlock
 astromancer	spell	219	60	unlock
 astromancer	ability	587	10	unlock
 astromancer	ability	818	10	unlock
+astromancer	ability	1786	10	unlock
 reaper	weaponskill	96	10	unlock
 reaper	weaponskill	97	10	unlock
 reaper	weaponskill	98	20	unlock
