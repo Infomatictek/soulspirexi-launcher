@@ -8,42 +8,42 @@
   "baseline": {
     "profile": "baseline",
     "version": "0.9.57",
-    "tag": "v0.9.57-soulspire-native.62",
-    "commitSha": "a1406f3b56a6e57339d019aafd19c35c567676b7",
+    "tag": "v0.9.57-soulspire-native.63",
+    "commitSha": "cbbe50fb655c59c49c735608ad80fa70c391a0a8",
     "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.62/soulspirexi-client-experimental-0.9.57-a1406f3b56-win32.zip",
-    "packageSha256": "6e8f5ef8019249cdfe675c4719d056143645f3079badaba897d3589a11997c94",
-    "packageSize": 96635090,
+    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.63/soulspirexi-client-experimental-0.9.57-cbbe50fb65-win32.zip",
+    "packageSha256": "63842d9aa629170270155059613480086a76dcecfe72abec3e539b062366e7cd",
+    "packageSize": 96637934,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Open Soulspire > Camps or type /camps to compare enemies, levels and hunting maps before warping. Tester or GM access required. Close VanaCore and run Sync / Repair on Testing."
+    "notes": "This update adjusts how paired Great Axes sit on the backs of male and female Elvaan Berserkers. Close VanaCore and run Sync / Repair on Testing."
   },
   "compat": {
     "profile": "compat",
     "version": "0.9.57",
-    "tag": "v0.9.57-soulspire-native.62",
-    "commitSha": "a1406f3b56a6e57339d019aafd19c35c567676b7",
+    "tag": "v0.9.57-soulspire-native.63",
+    "commitSha": "cbbe50fb655c59c49c735608ad80fa70c391a0a8",
     "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.62/soulspirexi-client-experimental-0.9.57-a1406f3b56-win32.zip",
-    "packageSha256": "6e8f5ef8019249cdfe675c4719d056143645f3079badaba897d3589a11997c94",
-    "packageSize": 96635090,
+    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.63/soulspirexi-client-experimental-0.9.57-cbbe50fb65-win32.zip",
+    "packageSha256": "63842d9aa629170270155059613480086a76dcecfe72abec3e539b062366e7cd",
+    "packageSize": 96637934,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Open Soulspire > Camps or type /camps to compare enemies, levels and hunting maps before warping. Tester or GM access required. Close VanaCore and run Sync / Repair on Testing."
+    "notes": "This update adjusts how paired Great Axes sit on the backs of male and female Elvaan Berserkers. Close VanaCore and run Sync / Repair on Testing."
   },
   "native": {
     "profile": "native",
     "version": "0.9.57",
-    "tag": "v0.9.57-soulspire-native.62",
-    "commitSha": "a1406f3b56a6e57339d019aafd19c35c567676b7",
+    "tag": "v0.9.57-soulspire-native.63",
+    "commitSha": "cbbe50fb655c59c49c735608ad80fa70c391a0a8",
     "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.62/soulspirexi-client-experimental-0.9.57-a1406f3b56-win32.zip",
-    "packageSha256": "6e8f5ef8019249cdfe675c4719d056143645f3079badaba897d3589a11997c94",
-    "packageSize": 96635090,
+    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.63/soulspirexi-client-experimental-0.9.57-cbbe50fb65-win32.zip",
+    "packageSha256": "63842d9aa629170270155059613480086a76dcecfe72abec3e539b062366e7cd",
+    "packageSize": 96637934,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Open Soulspire > Camps or type /camps to compare enemies, levels and hunting maps before warping. Tester or GM access required. Close VanaCore and run Sync / Repair on Testing.",
+    "notes": "This update adjusts how paired Great Axes sit on the backs of male and female Elvaan Berserkers. Close VanaCore and run Sync / Repair on Testing.",
     "independentFlintlockModels": true
   },
-  "manifestVersion": "2.2.3-testing.117"
+  "manifestVersion": "2.2.3-testing.118"
 }
