@@ -445,7 +445,31 @@ vanguard	ability	1700	Ironlink's Core	Use a Valoredge automaton to hold one enem
 defender	ability	1701	Aegis Devotion	Strengthen your club and shield skills, block more often and gain TP on blocks.
 alphawarden	ability	1702	Alpha's Soul-Link	Call guardian beasts without jugs and share damage through Soul-Link.
 dreadnought	ability	1703	Dreadnought's Carapace	Improve parrying, scythe skill and dark magic as you level.
-miragesentinel	ability	1704	Mirage Rhythm	Equip two daggers to improve attack speed, parrying and Subtle Blow.
+miragesentinel	ability	1704	Mirage Rhythm	Chain different Steps with two curved swords to open Fan Dance and prepare a defensive Flourish.
+miragesentinel	ability	693	Trance	Open Fan and fill FM. After 10s, Waltzes and Flourishes are free. Use Curtain Call in the last 10s. Recast 3600s.
+miragesentinel	ability	750	Fan Dance	Toggle defense with two curved swords. Chain different Steps to open the fan. Waltzes stay available. Recast 15s.
+miragesentinel	ability	967	Provoking Jig	Draw a foe's attention from up to 15 yalms and gain 1 Finishing Move. Recast 20s.
+miragesentinel	ability	713	Silken Sway	Slow the foe and gain 2 FM. In Fan Dance, raise evasion. Finish a pair to prepare Whirling Flourish. Recast 5s.
+miragesentinel	ability	714	Heel Stamp	Weaken the next physical special and gain 2 FM. Raise parry in Fan Dance. Finish a pair for Deflecting. Recast 5s.
+miragesentinel	ability	715	Veil Turn	Weaken the next spell and gain 2 FM. Resist magic in Fan Dance. Finish a pair for Deflecting. Recast 5s.
+miragesentinel	ability	824	Mirage Slide	Blind the foe and gain 2 FM. Raise counter rate in Fan Dance. Finish a pair for Whirling. Recast 5s.
+miragesentinel	ability	966	Deflecting Flourish	Fan Dance, 2 FM. Guard against one special or spell within 5s. Ignores ordinary hits. Shared 5s lock. Recast 15s.
+miragesentinel	ability	720	Whirling Flourish	Fan Dance, 3 FM. Reduce physical damage for 6s. Shares a 5s lock with Deflecting Flourish. Recast 15s.
+miragesentinel	ability	716	Captivating Flourish	Regain the foe's attention. Spend up to 2 FM and clear your prepared pair. Usable with 0 FM. Recast 12s.
+miragesentinel	ability	717	Reversal Flourish	Fan Dance, 2 FM. Return damage on the next physical hit within 5s. A prepared pair strengthens it. Recast 20s.
+miragesentinel	ability	702	Curing Waltz	Spend 200 TP to heal yourself or a party member. Usable during Fan Dance. Recast 8s.
+miragesentinel	ability	703	Renewing Waltz	Spend 300 TP to restore HP to yourself or a party member over 15s. Recast 20s.
+miragesentinel	ability	704	Aegis Waltz	Spend 400 TP to shield yourself or a party member for up to 15s. Recast 25s.
+miragesentinel	ability	826	Curtain Call	End Trance in its last 10s. Open Fan, fill FM and shield yourself or, with Guardian Duet, the party. Recast 1s.
+miragesentinel	ability	705	Guardian Duet	Link an ally within 20 yalms. Share damage during Fan Dance and copy self-Waltzes. Target self to end. Recast 30s.
+miragesentinel	ability	718	Veiled Flourish	Fan Dance, 3 FM. Soften the next damaging spell within 5s and recover TP. Recast 30s.
+miragesentinel	ability	719	Disorienting Flourish	Fan Dance, 2 FM. Attempt to stun and blind the foe. Recast 20s.
+miragesentinel	ability	825	Restorative Flourish	Fan Dance, 3 FM. Restore part of the damage from a hit taken in the last 6s. Recast 30s.
+miragesentinel	ability	896	Contradance	At Open Fan, empower your next Waltz and waive its TP cost for 15s. Outside Trance, it closes the fan. Recast 75s.
+miragesentinel	ability	721	Tempest Flourish	Fan Dance, 4 FM. Slash the foe and draw extra attention. Recast 30s.
+miragesentinel	ability	751	No Foot Rise	In Fan Dance, store a prepared pair for 90s and gain 2 FM. Without a pair, gain 3 FM and a fan stage. Recast 45s.
+miragesentinel	ability	823	Last Dance	Fan Dance and Guardian Duet required. Open Fan, fill FM and take your partner's damage for 8s. Recast 180s.
+miragesentinel	ability	776	Release Rhythm	Use a pair saved by No Foot Rise. Open Fan, gain FM and reset the matching defensive Flourish. Recast 1s.
 buccaneer	ability	1715	Blackwake Bulwark	Replace party rolls with Galleon's Roll to protect yourself.
 skyborn	ability	1770	Guarded Landing	Raise maximum HP and polearm skill. Intercept a hit with Skyward Guard from level 30 to gain a ward.
 scarletweaver	ability	784	Arcane Focus	Cycle through active fusions on this enemy. Newest first.
@@ -1025,14 +1049,14 @@ vampire	weaponskill	20	Rhythm Remedy	Clear Paralysis from up to three nearby par
 vampire	weaponskill	21	Second Wind	Give Regen for 15s to the most wounded nearby party member without Regen. Transfixion.
 vampire	weaponskill	22	Veil Dance	Raise magic evasion for 30s on the nearby party member under attack or yourself. Distortion.
 vampire	weaponskill	23	Grand Pas	Shield the nearby party member under attack or yourself for up to 45s. Fusion.
-miragesentinel	weaponskill	16	Fan Challenge	Draw extra enmity. Detonation.
-miragesentinel	weaponskill	17	Mirror Step	Gain an HP shield for up to 45s. Transfixion.
-miragesentinel	weaponskill	18	Scissor Step	Strike with increased accuracy. Scission.
-miragesentinel	weaponskill	19	Silk Screen	Raise your magic evasion for 30s. Reverberation.
-miragesentinel	weaponskill	20	Scarlet Spin	Recover HP based on damage dealt. Liquefaction.
-miragesentinel	weaponskill	21	Encore	Draw extra enmity. Double the bonus while below half HP. Impaction.
-miragesentinel	weaponskill	22	Last Partner	Strike harder while below half HP. Fragmentation.
-miragesentinel	weaponskill	23	Mirror Hall	Reduce damage per hit for 30s on the nearby party member under attack or yourself. Distortion.
+miragesentinel	weaponskill	32	Crescent Ch.	Draw attention and gain another move with Open Fan. Detonation.
+miragesentinel	weaponskill	33	Mirror Edge	Shield yourself. Heel Stamp strengthens the barrier. Transfixion.
+miragesentinel	weaponskill	34	Crossing Moons	Lower accuracy. Scission.
+miragesentinel	weaponskill	35	Silken Crescent	Resist magic. Reverberation.
+miragesentinel	weaponskill	36	Crimson Spiral	Drain HP. Liquefaction.
+miragesentinel	weaponskill	37	Razor Waltz	Lower attack. Impaction.
+miragesentinel	weaponskill	38	Whirling Blades	Strike five times. Fragmentation.
+miragesentinel	weaponskill	39	Dance of Moons	Open the fan and gain three moves. Distortion.
 medic	weaponskill	176	Field Suture	Restore HP to the most wounded nearby party member. Transfixion.
 medic	weaponskill	177	Saline	Clear Poison from one nearby party member. Reverberation.
 medic	weaponskill	178	Airway	Clear Silence from one nearby party member. Detonation.
