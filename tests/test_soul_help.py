@@ -188,6 +188,37 @@ assert(width==16)
         offset = struct.unpack_from("<I", row, 4)[0]
         return row[offset + 28:].split(b"\0", 1)[0].decode("ascii")
 
+    def test_spartan_driving_thrust_native_menu(self):
+        entry, = [a for a in json.loads((CACHE / "abilities.json").read_bytes())["entries"]
+                  if a["id"] == "war_tank_ability_914"]
+        self.assertEqual((entry["actionId"], entry["unlockLevel"], entry["recast"]), (914, 10, "5s"))
+        self.assertEqual(self.dat_text(72, 914), "Driving Thrust")
+        self.assertEqual(self.dat_text(74, 914), entry["description"])
+        self.assertIn("spartan\tability\t914\t10\tunlock", (CORE / "data/visibility.tsv").read_text().splitlines())
+        self.assertIn("Job Abilities -> Driving Thrust", (CORE / "data/soul_guides.lua").read_text())
+
+        data = (ROOT / "channels/testing/payload/dat-overlay/ROM/118/114.DAT").read_bytes()
+        offset = 0
+        while data[offset:offset+4] != b"comm":
+            size = (struct.unpack_from("<I", data, offset+4)[0] >> 7) * 16
+            self.assertGreaterEqual(size, 16)
+            offset += size
+
+        def command(index):
+            start = offset + 16 + 48 * index
+            row = bytearray(data[start:start+48])
+            shift = (7, 1, 6, 2, 5)[abs(row[2].bit_count() - row[11].bit_count() + row[12].bit_count()) % 5]
+            for i, byte in enumerate(row):
+                if i not in (2, 11, 12):
+                    row[i] = ((byte >> shift) | (byte << (8 - shift))) & 255
+            return row
+
+        thrust, hostile = command(914), command(913)
+        self.assertEqual(thrust[2], 1)
+        self.assertEqual(struct.unpack_from("<H", thrust, 8)[0], 7)
+        self.assertEqual(thrust[10:12], hostile[10:12])
+        self.assertEqual(thrust[16:20], hostile[16:20])
+
     def test_commander_mastery_help(self):
         def descriptions(path):
             rows = (line.split("\t") for line in path.read_text().splitlines()

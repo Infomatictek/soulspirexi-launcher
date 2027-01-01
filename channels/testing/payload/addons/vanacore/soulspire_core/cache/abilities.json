@@ -1,6 +1,6 @@
 {
-  "contentHash": "6ba4ae3f76ac",
-  "contentVersion": "2026.11.22-66-souls-approved+8ccf7fd5.6ba4ae3f76ac",
+  "contentHash": "bf5c3def242c",
+  "contentVersion": "2026.11.22-66-souls-approved+131a04fc.bf5c3def242c",
   "entitiesVersion": "2026.11.22-phase4-complete",
   "entries": [
     {
@@ -5646,6 +5646,17 @@
       "name": "Soul Mastery",
       "recast": "",
       "soulId": "war_dps",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 914,
+      "description": "Your next polearm hit on your engaged foe generates extra enmity. Costs no TP or Grit.",
+      "id": "war_tank_ability_914",
+      "jobKey": "WAR",
+      "kind": "ability",
+      "name": "Driving Thrust",
+      "recast": "5s",
+      "soulId": "war_tank",
       "unlockLevel": 10
     },
     {
@@ -16876,7 +16887,7 @@
   "idLockStatus": "locked",
   "minCoreSchemaVersion": 1,
   "packageId": "abilities",
-  "registryHash": "8ccf7fd5deddfbce",
+  "registryHash": "131a04fcd1cd94c7",
   "registryVersion": "2026.11.22-66-souls-approved",
   "schemaVersion": 1
 }

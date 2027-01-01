@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.126",
+  "manifestVersion": "2.2.3-testing.127",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
-    "version": "main-df423d1ab045",
-    "branch": "main",
-    "commit": "df423d1ab0457707b676d0c8d2d2f2c90000b89f",
+    "version": "spartan-b5c377fc8a6d",
+    "branch": "feat/spartan-rhythm",
+    "commit": "b5c377fc8a6da90a8139bf05c8221c91d089715c",
     "dockerImage": "soulspirexi/server:main",
     "crystalJobsHooks": 27,
-    "notes": "Commander now explains what each equipped weapon gives you, how bonuses combine, and what Martial Focus strengthens. Close VanaCore and run Sync / Repair on Testing."
+    "notes": "Level 10 Spartans can use Driving Thrust from Job Abilities every five seconds. Your next polearm hit earns extra enmity. Close VanaCore and run Sync / Repair on Testing."
   },
   "serverName": "SoulspireXI",
   "tagline": "Soul Crystals • Soul Actions • Faerie Companions",
@@ -46,7 +46,7 @@
       "category": "dat",
       "sourcePath": "channels/testing/payload/dat-overlay/ROM/118/114.DAT",
       "targetPath": "ROM/118/114.DAT",
-      "sha256": "af5c84122f64866acf895cd6d4779b07bd0785106b780b85e47755e8ff9cb65f",
+      "sha256": "15225d912efdc4ba47108997a47d663595f755804db8def196a71a98eda448ca",
       "size": 403280
     },
     {
@@ -67,7 +67,7 @@
       "category": "dat",
       "sourcePath": "channels/testing/payload/dat-overlay/ROM/181/72.DAT",
       "targetPath": "ROM/181/72.DAT",
-      "sha256": "4b8c802be1edaf9f341259db3535713319ab369a6ba95fedd4804f5852fbc58d",
+      "sha256": "4785bce1537e01957c3cc3308cfbc7aa4089ce0be021bb65f531549792dc9b4e",
       "size": 471104
     },
     {
@@ -81,7 +81,7 @@
       "category": "dat",
       "sourcePath": "channels/testing/payload/dat-overlay/ROM/181/74.DAT",
       "targetPath": "ROM/181/74.DAT",
-      "sha256": "920af70a1cf1a0fcefb6e3678574097f92f915f5ff48acd8da1dedd9d788ba6b",
+      "sha256": "5a94fcd33b789dc5505de0ef5dba5c8b3fffb36c4e2fa9efe814c5f33352d387",
       "size": 1507392
     },
     {
@@ -459,14 +459,14 @@
       "category": "plugin",
       "sourcePath": "channels/testing/payload/plugins/ashita4/data/soul-identities.json",
       "targetPath": "data/soul-identities.json",
-      "sha256": "d8b321e28a36707165619460ec14c5468e9326afc93c140926862350462d14fd",
+      "sha256": "88ab8cc91eec519159fd91ed88aa155652f9c78a96afac9315d6f0b58a87a5a8",
       "size": 6606
     },
     {
       "category": "plugin",
       "sourcePath": "channels/testing/payload/plugins/ashita4/data/soul-weapon-config.json",
       "targetPath": "data/soul-weapon-config.json",
-      "sha256": "0361c5a387dfbe6114460aa16ae091ee198596b23100daa553b6bba5e33421c7",
+      "sha256": "cf3586cef41b09bb56e343d80141e9b465e4721d1a27b931c4eafc75ff9fac05",
       "size": 12718
     },
     {
@@ -6031,14 +6031,14 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_core/cache/manifest.json",
       "targetPath": "soulspire_core/cache/manifest.json",
-      "sha256": "cad092d423dec31d4deb261fd2830217f88f122149e96c6f36d829b6ada54508",
+      "sha256": "a7a8797244fbb698e27481c22d70d6ad20bf249c1c5f4c1dc520cae34fb5f7ed",
       "size": 1976
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_core/cache/souls.json",
       "targetPath": "soulspire_core/cache/souls.json",
-      "sha256": "99a90c603cd8e528346d5812ad37aeaddcec668c745f7b4afc1743ed66a97101",
+      "sha256": "a63962eba48ca9018dc892ac315344bb9eada4094fa8cdbe57e4d403767d9712",
       "size": 129163
     },
     {
@@ -6500,15 +6500,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_soul_actions/data/soul_actions.tsv",
       "targetPath": "soulspire_soul_actions/data/soul_actions.tsv",
-      "sha256": "facb1b295225a8573660e30dffddc89df36339b5df7c8af3a2a1783fa22af3dd",
-      "size": 24828
+      "sha256": "dca4d85e44ab85d8ddb61ade654eb9dd771dbac5bbe87de8d375a38c01d8f345",
+      "size": 24950
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_soul_actions/data/visibility.tsv",
       "targetPath": "soulspire_soul_actions/data/visibility.tsv",
-      "sha256": "bbdce5f84960b47a586dc9b18571641db22d409127052cee320c1126aace06e0",
-      "size": 7752
+      "sha256": "c73c6f831f26ac6efe1e653c46a4b610ef06083ab5b5f01ca552f9ce0a1cd952",
+      "size": 7782
     },
     {
       "category": "addon",
@@ -9692,8 +9692,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/abilities.json",
       "targetPath": "vanacore/soulspire_core/cache/abilities.json",
-      "sha256": "227189becb2739d26ade3d78abe39d9d65b3dba52a768ebb48a79a5b91a5a348",
-      "size": 507187
+      "sha256": "81934e966f38abeb0a60f77db464e1d02fe0425f0ab672ceb02e22716c149fb8",
+      "size": 507524
     },
     {
       "category": "addon",
@@ -9706,15 +9706,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/manifest.json",
       "targetPath": "vanacore/soulspire_core/cache/manifest.json",
-      "sha256": "335af412b76f2e8dc0529f3fc0c8026a1d861ae5781fa110926e191c0dbaf21d",
+      "sha256": "2dc92edcdf95e4d1076851687f6289cc64dec66c325bb599edce0e435a507f2e",
       "size": 1978
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/souls.json",
       "targetPath": "vanacore/soulspire_core/cache/souls.json",
-      "sha256": "0ad127e947227d5e0fd507563654cd5dacdbc8feb30ccd9f61b43131e8037a62",
-      "size": 134678
+      "sha256": "df10726e26b66bbddc4f8d7d43a72c6ef1cdcedbaacc07ea3ddd4a09a789b40b",
+      "size": 134745
     },
     {
       "category": "addon",
@@ -9958,29 +9958,29 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-identities.json",
       "targetPath": "vanacore/soulspire_core/data/soul-identities.json",
-      "sha256": "d8b321e28a36707165619460ec14c5468e9326afc93c140926862350462d14fd",
+      "sha256": "88ab8cc91eec519159fd91ed88aa155652f9c78a96afac9315d6f0b58a87a5a8",
       "size": 6606
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-weapon-config.json",
       "targetPath": "vanacore/soulspire_core/data/soul-weapon-config.json",
-      "sha256": "0361c5a387dfbe6114460aa16ae091ee198596b23100daa553b6bba5e33421c7",
+      "sha256": "cf3586cef41b09bb56e343d80141e9b465e4721d1a27b931c4eafc75ff9fac05",
       "size": 12718
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_actions.tsv",
       "targetPath": "vanacore/soulspire_core/data/soul_actions.tsv",
-      "sha256": "b876e98c8791f75a2794753f0c244be547195cb8e3a111629bd99623b9023708",
-      "size": 127175
+      "sha256": "b7ac25b54b61509b61fca8bf728f632498c01497b71e8286ee77d91ff6a4fca3",
+      "size": 127297
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/visibility.tsv",
       "targetPath": "vanacore/soulspire_core/data/visibility.tsv",
-      "sha256": "9e172fc9c38737474b1184ba99fe556077db2fafb12210e7f581ffd4d731b2a7",
-      "size": 41750
+      "sha256": "f2a66b489b3ade5ae55e65de2552faac9bbd3b76a79430e71a0518304c00a7f8",
+      "size": 41780
     },
     {
       "category": "addon",
@@ -11232,8 +11232,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_guides.lua",
       "targetPath": "vanacore/soulspire_core/data/soul_guides.lua",
-      "sha256": "acb7f4979cfa209b4073309760b94f7f076d012b461ba3191a7a49a280a84e20",
-      "size": 407399
+      "sha256": "7e8745f88582a16b46b16f98aeed4bd4fac3803423d53c8a1d348c3151805bbe",
+      "size": 408441
     },
     {
       "category": "addon",
@@ -13618,7 +13618,7 @@
   ],
   "registry": {
     "version": "2026.11.22-66-souls-approved",
-    "hash": "8ccf7fd5deddfbce",
+    "hash": "131a04fcd1cd94c7",
     "idLockStatus": "locked",
     "nativeDllCompiledHash": "cf86aa59ff8d16c6",
     "nativeDllSha256": "e85092d753aabb50554ad7633435d3987b4179024e93c8dc7225e8f75c866e08",
@@ -13629,16 +13629,16 @@
   "clientDataCache": {
     "schemaVersion": 1,
     "protocolVersion": 2,
-    "contentVersion": "2026.11.22-66-souls-approved+8ccf7fd5.3391046f0f9f",
-    "contentHash": "3391046f0f9f",
-    "registryHash": "8ccf7fd5deddfbce",
+    "contentVersion": "2026.11.22-66-souls-approved+131a04fc.bf5c3def242c",
+    "contentHash": "bf5c3def242c",
+    "registryHash": "131a04fcd1cd94c7",
     "manifestTargetPath": "soulspire_core/cache/manifest.json",
-    "manifestSha256": "cad092d423dec31d4deb261fd2830217f88f122149e96c6f36d829b6ada54508",
+    "manifestSha256": "a7a8797244fbb698e27481c22d70d6ad20bf249c1c5f4c1dc520cae34fb5f7ed",
     "packageCount": 6
   },
   "candidateId": "default-27hook",
-  "version": "2.2.3-testing.126",
-  "notes": "Commander now explains what each equipped weapon gives you, how bonuses combine, and what Martial Focus strengthens. Close VanaCore and run Sync / Repair on Testing.",
+  "version": "2.2.3-testing.127",
+  "notes": "Level 10 Spartans can use Driving Thrust from Job Abilities every five seconds. Your next polearm hit earns extra enmity. Close VanaCore and run Sync / Repair on Testing.",
   "modernClient": {
     "engine": "vanacore",
     "version": "0.9.57-soulspire",
@@ -13657,7 +13657,7 @@
       "packageSize": 96652937,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Commander now explains what each equipped weapon gives you, how bonuses combine, and what Martial Focus strengthens. Close VanaCore and run Sync / Repair on Testing."
+      "notes": "Level 10 Spartans can use Driving Thrust from Job Abilities every five seconds. Your next polearm hit earns extra enmity. Close VanaCore and run Sync / Repair on Testing."
     },
     "compat": {
       "profile": "compat",
@@ -13670,7 +13670,7 @@
       "packageSize": 96652937,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Commander now explains what each equipped weapon gives you, how bonuses combine, and what Martial Focus strengthens. Close VanaCore and run Sync / Repair on Testing."
+      "notes": "Level 10 Spartans can use Driving Thrust from Job Abilities every five seconds. Your next polearm hit earns extra enmity. Close VanaCore and run Sync / Repair on Testing."
     },
     "native": {
       "profile": "native",
@@ -13683,10 +13683,10 @@
       "packageSize": 96652937,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Commander now explains what each equipped weapon gives you, how bonuses combine, and what Martial Focus strengthens. Close VanaCore and run Sync / Repair on Testing.",
+      "notes": "Level 10 Spartans can use Driving Thrust from Job Abilities every five seconds. Your next polearm hit earns extra enmity. Close VanaCore and run Sync / Repair on Testing.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.126"
+    "manifestVersion": "2.2.3-testing.127"
   },
   "retailCompatibility": [
     {
@@ -13695,8 +13695,8 @@
       "version": "30261204_0",
       "adapter": "dec26",
       "packageSha256": "f7f6c3273a623caeaee5515ff08a5008b191e79633c3e5bc75bc4e579a73ca39",
-      "registryHash": "8ccf7fd5deddfbce",
-      "identityHash": "8ccf7fd5deddfbce",
+      "registryHash": "131a04fcd1cd94c7",
+      "identityHash": "131a04fcd1cd94c7",
       "sha256": "B450DD1FE70208AF15B3FFB4E39B1F30F5FCCEB44229647CC4A3EE45A9A9758C",
       "size": 2918224,
       "timestamp": 1796291403,
@@ -13756,8 +13756,8 @@
       "version": "30261204_0",
       "adapter": "dec26",
       "packageSha256": "f7f6c3273a623caeaee5515ff08a5008b191e79633c3e5bc75bc4e579a73ca39",
-      "registryHash": "8ccf7fd5deddfbce",
-      "identityHash": "8ccf7fd5deddfbce",
+      "registryHash": "131a04fcd1cd94c7",
+      "identityHash": "131a04fcd1cd94c7",
       "sha256": "B450DD1FE70208AF15B3FFB4E39B1F30F5FCCEB44229647CC4A3EE45A9A9758C",
       "size": 2918224,
       "timestamp": 1796291403,
@@ -13817,8 +13817,8 @@
       "version": "30261204_0",
       "adapter": "dec26",
       "packageSha256": "f7f6c3273a623caeaee5515ff08a5008b191e79633c3e5bc75bc4e579a73ca39",
-      "registryHash": "8ccf7fd5deddfbce",
-      "identityHash": "8ccf7fd5deddfbce",
+      "registryHash": "131a04fcd1cd94c7",
+      "identityHash": "131a04fcd1cd94c7",
       "sha256": "B450DD1FE70208AF15B3FFB4E39B1F30F5FCCEB44229647CC4A3EE45A9A9758C",
       "size": 2918224,
       "timestamp": 1796291403,

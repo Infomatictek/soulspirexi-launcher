@@ -182,6 +182,7 @@ berserker	ability	1003	Relentless Pursuit	Missed swings improve subsequent accur
 berserker	ability	1004	Ruthless Momentum	Additional Double Attack hits build momentum against one target.
 berserker	ability	1005	Executioner's Due	Retain damage bonuses earned at low HP. Additional Double Attack hits can ready Savage Cleave.
 berserker	ability	1677	Unrelenting Assault	Converts Triple and Quadruple Attack into Double Attack. Excess chance strengthens additional swings, which grant no TP.
+spartan	ability	914	Driving Thrust	Your next polearm hit on your engaged foe generates extra enmity. Costs no TP or Grit.
 spartan	ability	1014	Brace	Spend Grit to brace against incoming attacks.
 spartan	ability	547	Provoke	Matches the enemy enmity leader with volatile enmity when behind, then adds rank-based volatile enmity. Recast: 30s.
 spartan	ability	1015	Javelin Throw	Hurl a javelin to establish threat.
