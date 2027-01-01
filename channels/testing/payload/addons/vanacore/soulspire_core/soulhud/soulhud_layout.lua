@@ -219,10 +219,28 @@ BESPOKE.berserker = function(kv)
         bar=timerBar('surge','Bloodlust Surge',num(kv,'surge_rem'),'Ready',180) }
 end
 
+local instincts = { 'Calm', 'Uneasy', 'Threatening', 'Dangerous' }
+local pressureTones = { 'dim', 'active', 'threat', 'warn' }
 BESPOKE.spartan = function(kv)
-    local grit=num(kv,'grit')
-    return { pips=badge(('Grit %d/100'):format(grit),('Stored %d'):format(num(kv,'stored')),grit>=20),
-        bar=timerBar('brace','Brace',num(kv,'brace_rem'),'Ready',5) }
+    local grit, cost = num(kv,'grit'), tonumber(kv.bg) or 20
+    local rem, risk, saved = num(kv,'brace_rem'), num(kv,'bi'), num(kv,'bs')
+    local idle = num(kv,'bc') > 0 and 'Recast' or grit < cost and ('Need %d Grit'):format(cost) or 'Ready'
+    local label = rem > 0 and num(kv,'bp') == 0 and 'Brace armed' or 'Brace'
+    local rows = {}
+    if instincts[risk] then
+        rows[1] = { text = 'Battle Instinct', right = instincts[risk], tone = pressureTones[risk] }
+    end
+    local queued = num(kv,'bq')
+    if saved > 0 then
+        local refund = num(kv,'br')
+        local result = ('%d saved'):format(saved)
+        if refund > 0 then result = result .. (' +%d Grit'):format(refund) end
+        rows[#rows+1] = { text = 'Perfect Brace', right = result, tone = 'active' }
+    elseif queued > 0 then
+        rows[#rows+1] = { text = queued == 1 and 'Driving Thrust' or 'Sweeping Spear', right = 'Next hit', tone = 'buff' }
+    end
+    return { pips=badge(('Grit %d/100'):format(grit),('Stored %d'):format(num(kv,'stored')),grit>=cost),
+        bar=timerBar('brace',label,rem,idle,5), sight=rows, braceSaved=saved }
 end
 BESPOKE.gladiator = BESPOKE.spartan
 

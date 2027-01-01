@@ -102,7 +102,8 @@ class Combat(unittest.TestCase):
         policy = json.loads((REPO/"channels/payload-policy.json").read_bytes())["testingOverrides"]
         paths = {k for k, v in policy.items() if v["category"] == "spartan_combat"}
         self.assertIn(BANK, paths)
-        self.assertEqual(len(paths), 11)
+        self.assertEqual(len(paths), 12)
+        self.assertIn("addons/vanacore/soulspire_core/spartan/brace.wav", paths)
         self.assertTrue(all(not policy[k]["promoteToBaseOnStableRelease"] for k in paths))
         self.assertFalse(paths.intersection(r["sourcePath"] for r in json.loads((REPO/"manifest.json").read_bytes())["files"]))
 

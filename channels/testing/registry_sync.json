@@ -3,10 +3,10 @@
   "registryVersion": "2026.11.22-66-souls-approved",
   "entitiesVersion": "2026.11.22-phase4-complete",
   "idLockStatus": "locked",
-  "registryHash": "8ccf7fd5deddfbce",
+  "registryHash": "f95b646acdad785c",
   "counts": {
     "souls": 66,
-    "actions": 188,
+    "actions": 190,
     "weaponSkills": 219,
     "wsTalents": 1111,
     "statusEffects": 116,

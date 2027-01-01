@@ -130,9 +130,9 @@ local SOULS = {
         scale = "All 12 weapon types have an A+ skill cap. Martial Focus boosts your weapon bonuses for 3 minutes. Call to Arms lets you maintain two commands." },
     berserker      = { w = 'Dual Great Axes', p = 'Additional melee swings deal damage without granting TP. Time Savage Cleave around incoming damage and healing.',
         scale = "Extra Double Attack swings add damage without TP. Bloodlust Surge asks you to manage Savage Cleave recoil." },
-    spartan        = { w = 'Polearm and shield', p = 'Build Grit through combat. Time Brace against incoming attacks and use Provoke to recover threat.',
-        scale = "Spend Grit before a special attack. Entrench improves shield absorption and reduces Grit costs." },
-    gladiator      = { w = 'Polearm and shield', p = 'Build Grit through combat. Time Brace against incoming attacks and use Provoke to recover threat.' },
+    spartan        = { w = 'Polearm and shield', p = 'Spend Grit on Driving Thrust for one foe, Sweeping Spear for a group or Brace for protection.',
+        scale = "Battle Instinct estimates pressure from Calm to Dangerous. Enemies may hold a move or surprise you." },
+    gladiator      = { w = 'Polearm and shield', p = 'Spend Grit on Driving Thrust for one foe, Sweeping Spear for a group or Brace for protection.' },
     sensei         = { w = 'Staff', p = "Guard with a staff and draw enemies away from your allies.",
         scale = "A guard gives you five seconds to respond to that enemy. Willow Snap keeps the opening." },
     chiweaver      = { w = 'Bare fists only', p = "Fight barehanded at range and heal allies around you.",
@@ -430,8 +430,8 @@ E.berserker = {
     bar={core='Savage Cleave causes nonlethal recoil.',live=function(c) return ('Last recoil %d HP of %d. Cleave %s.'):format(num(c.kv,'recoil_actual'),num(c.kv,'recoil'),num(c.kv,'cleave_ready')>0 and 'ready' or 'recovering') end},
 }
 E.spartan = {
-    pips={core='Equip a polearm and shield to build combat Grit.',live=function(c) return ('Physical guard %d. Magical guard %d.'):format(num(c.kv,'physical_guard'),num(c.kv,'magical_guard')) end},
-    bar={core='Time Brace before a damaging spell or enemy special attack.',live=function(c) return ('Brace %s. Aspis strike %s. Aspis block %s. With Your Shield %ds. Terror %ds.'):format(num(c.kv,'brace_rem')>3 and 'perfect window' or 'normal',num(c.kv,'aspis_hit')>0 and 'armed' or 'idle',num(c.kv,'aspis_block')>0 and 'armed' or 'idle',num(c.kv,'shield_rem'),num(c.kv,'terror_rem')) end},
+    pips={core='Polearm hits build 5 Grit. Driving Thrust costs 10 and Sweeping Spear costs 20. They share a 5s recast.',live=function(c) return ('Physical guard %d. Magical guard %d.'):format(num(c.kv,'physical_guard'),num(c.kv,'magical_guard')) end},
+    bar={core='Brace protects for 5s every 25s. The first damaging spell or TP move gets Perfect Brace. Normal hits leave it armed.',live=function(c) return ('Brace %s. Aspis strike %s. Aspis block %s. With Your Shield %ds. Terror %ds.'):format(num(c.kv,'brace_rem')<=0 and 'inactive' or num(c.kv,'bp')==1 and 'standard' or 'armed',num(c.kv,'aspis_hit')>0 and 'armed' or 'idle',num(c.kv,'aspis_block')>0 and 'armed' or 'idle',num(c.kv,'shield_rem'),num(c.kv,'terror_rem')) end},
 }
 E.gladiator = E.spartan
 

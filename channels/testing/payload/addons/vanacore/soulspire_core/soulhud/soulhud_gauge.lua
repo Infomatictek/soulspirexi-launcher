@@ -138,6 +138,7 @@ local GEM_COLORS = {
 local anim = { disp = {}, peak = {}, lastClock = nil, movedAt = -10 }
 
 function M.reset()
+    anim.braced, anim.flash = false, nil
     anim.disp, anim.peak, anim.lastClock = {}, {}, nil
 end
 
@@ -336,6 +337,16 @@ function M.render(imgui, ctx)
     anim.lastClock = now
 
     local data = layoutMod.build(entry.key, ctx.kv, ctx.def, ctx.rt, entry.role) or {}
+    local braced = (data.braceSaved or 0) > 0
+    local result = braced and (tonumber(ctx.kv.bn) or true)
+    if braced and result ~= anim.braced then
+        anim.flash = now
+        if not ctx.demo and vana and vana.system and vana.system.play_sound and vana.paths and vana.paths.addon then
+            pcall(vana.system.play_sound, vana.paths.addon .. '\\spartan\\brace.wav')
+        end
+    end
+    anim.braced = result
+    local flash = braced and anim.flash and clamp(1 - (now - anim.flash) / 0.85, 0, 1) or 0
     local tctx = { kv = data.values or ctx.kv or {}, lvl = tonumber(ctx.level) or 0, boost = ctx.boost }
 
     -- Status buffs (hidden in Minimal mode for maximum combat clarity)
@@ -466,6 +477,13 @@ function M.render(imgui, ctx)
             })
         end
 
+        if flash > 0 then
+            local gold = abgr(C.gold, flash * alpha)
+            local w = ms * 0.28
+            local points = { {mCx, mCy-w}, {mCx+w, mCy-w*0.72}, {mCx+w*0.8, mCy+w*0.32},
+                {mCx, mCy+w}, {mCx-w*0.8, mCy+w*0.32}, {mCx-w, mCy-w*0.72} }
+            for i, point in ipairs(points) do dl:AddLine(point, points[i % #points + 1], gold, 3 * s) end
+        end
         -- 3-letter job badge pill at bottom of medallion
         local abrW = 28 * s
         local abrH = 12 * s
@@ -521,6 +539,9 @@ function M.render(imgui, ctx)
                         abgr(pal.body, 0.44 * alpha), rad)
                 end
                 dl:AddRect({ x0, y0 }, { x1, y1 }, p.glow and goldU32 or abgr(pal.body, 0.90 * alpha), rad, 0, p.glow and 1.4 or 1.1)
+                if flash > 0 then
+                    dl:AddRectFilled({ x0, y0 }, { x1, y1 }, abgr(C.gold, 0.32 * flash * alpha), rad)
+                end
                 local innerBarW = (BAR_W - 18) * s
                 local rTxt = tostring(p.right or '')
                 if rTxt ~= '' then
@@ -722,6 +743,7 @@ function M.render(imgui, ctx)
             local width, fs = innerW * s, 0.78 * s
             local color = row.tone == 'active' and goldU32
                 or row.tone == 'buff' and abgr(C.success, alpha)
+                or row.tone == 'threat' and abgr({1, 0.53, 0.15}, alpha)
                 or row.tone == 'warn' and abgr(C.warn, alpha)
                 or row.tone == 'dim' and dimU32 or txtU32
             if row.chips then

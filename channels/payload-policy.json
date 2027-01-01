@@ -1046,6 +1046,12 @@
       "promoteToBaseOnStableRelease": false,
       "reason": "Hume female Spartan equipped combat animation and weapon skill support on Testing."
     },
+    "addons/vanacore/soulspire_core/spartan/brace.wav": {
+      "kind": "testing_only",
+      "category": "spartan_combat",
+      "promoteToBaseOnStableRelease": false,
+      "reason": "Spartan Perfect Brace shield impact on Testing."
+    },
     "addons/vanacore/soulspire_core/spartan/zsa.wav": {
       "kind": "testing_only",
       "category": "spartan_combat",
@@ -1099,6 +1105,12 @@
       "category": "soul_guides",
       "promoteToBaseOnStableRelease": true,
       "reason": "Offer all 66 Soul guides inside Soul Sanctum."
+    },
+    "addons/vanacore/soulspire_core/modules/soul_ratings.lua": {
+      "kind": "testing_only",
+      "category": "soul_guides",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Show per-Soul capability estimates and hover help in the Sanctum inspector and guides."
     },
     "addons/vanacore/soulspire_core/modules/soul_guide.lua": {
       "kind": "testing_only",
