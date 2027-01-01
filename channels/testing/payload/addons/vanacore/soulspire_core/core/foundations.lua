@@ -1372,7 +1372,13 @@ function F.drawTooltipCard(imgui, title, lines, opts)
     pc(IG and IG.Col.Border or 5, accentRgba)
     pc(IG and IG.Col.Text or 0, F.rgba.text_primary)
 
-    if imgui.BeginTooltip() == false then
+    -- The hub uses zero window padding. ImGui captures padding at Begin.
+    local pad = IG and IG.StyleVar and IG.StyleVar.WindowPadding
+    local inset = pad and imgui.PushStyleVar and imgui.PopStyleVar
+    if inset then imgui.PushStyleVar(pad, { 12, 9 }) end
+    local visible = imgui.BeginTooltip()
+    if inset then imgui.PopStyleVar(1) end
+    if visible == false then
         if pushed > 0 and imgui.PopStyleColor then imgui.PopStyleColor(pushed) end
         return
     end

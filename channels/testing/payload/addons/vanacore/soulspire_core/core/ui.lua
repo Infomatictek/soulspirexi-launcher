@@ -727,6 +727,7 @@ function UI:draw_hub(native, bridge_mode)
             local okDraw, errDraw = xpcall(function()
                 active.controller:draw(imgui, dl, F, L, innerX, bodyY, L.innerW, bodyH, {
                     focus       = self.focus,
+                    overlay_open = self.focus.help_open or self.scale_panel_open,
                     mode        = bridge_mode,
                     identity    = ident,
                     assets      = self.assets,

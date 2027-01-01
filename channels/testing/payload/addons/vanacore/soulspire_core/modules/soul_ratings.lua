@@ -52,7 +52,15 @@ end
 -- Six lines per profile: a heading and five fixed-width tracks. Keep the
 -- scale independent of the selected Soul, its level and the equipped crystal.
 Ratings.rows = 1 + #labels
-function Ratings.drawRow(imgui, dl, F, profile, row, x, y, width, step, scale)
+function Ratings.rowCount(profile)
+    if not profile then return 1 end
+    return profile.alternate and 2 * Ratings.rows or Ratings.rows
+end
+
+function Ratings.drawRow(imgui, dl, F, profile, row, x, y, width, step, scale, overlayOpen)
+    if row > Ratings.rows then
+        profile, row = profile.alternate, row - Ratings.rows
+    end
     local font = 0.85 * scale
     if not profile then
         F.drawShadowText(imgui, dl, x, y, 'Ratings pending', F.u32.text_secondary, font, 'l')
@@ -69,7 +77,7 @@ function Ratings.drawRow(imgui, dl, F, profile, row, x, y, width, step, scale)
     end
     local index = row - 1
     local score = profile[index]
-    local hovered = imgui and imgui.IsMouseHoveringRect
+    local hovered = not overlayOpen and imgui and imgui.IsMouseHoveringRect
         and imgui.IsMouseHoveringRect({x, y}, {x + width, y + step})
         and (not imgui.IsWindowHovered or imgui.IsWindowHovered())
     if hovered then
@@ -87,6 +95,7 @@ function Ratings.drawRow(imgui, dl, F, profile, row, x, y, width, step, scale)
     F.drawShadowText(imgui, dl, x + width, y, score and tostring(score) or '-',
         score and F.u32.white or F.u32.text_secondary, font, 'r')
 
+    if not dl or not dl.AddRectFilled then return end
     local barH = math.floor(math.min(10 * scale, step * 0.55))
     local top = math.floor(y + (textH - barH) / 2)
     local stride = (right - left + gap) / 20
@@ -94,7 +103,7 @@ function Ratings.drawRow(imgui, dl, F, profile, row, x, y, width, step, scale)
         -- Very narrow layouts cannot fit twenty separate segments.
         if right > left then
             dl:AddRectFilled({left, top}, {right, top + barH}, F.u32.border_strong)
-            if score then dl:AddRectFilled({left, top}, {left + (right - left) * score / 100, top + barH}, F.u32.success) end
+            if score and score > 0 then dl:AddRectFilled({left, top}, {left + (right - left) * score / 100, top + barH}, F.u32.success) end
         end
         return
     end

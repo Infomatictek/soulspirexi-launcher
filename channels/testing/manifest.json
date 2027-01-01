@@ -9790,8 +9790,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/foundations.lua",
       "targetPath": "vanacore/soulspire_core/core/foundations.lua",
-      "sha256": "044d5b849128b71cdb7a297cb51ed104c066de8d9d14130cc62d68f43cf35cae",
-      "size": 61864
+      "sha256": "004acb7e4e61460626747badd9323d8a02949af9c0f780fbafc40ba6fbae9583",
+      "size": 62198
     },
     {
       "category": "addon",
@@ -9881,8 +9881,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/ui.lua",
       "targetPath": "vanacore/soulspire_core/core/ui.lua",
-      "sha256": "d88fbf381e27874eb0266d000394a42b96d8370d7373f33d502c6365b3e3ed8a",
-      "size": 38537
+      "sha256": "735e51333b293f77976fcf5f6ddaa99654b6a51a5a965cc86c0f54d14cfb0425",
+      "size": 38619
     },
     {
       "category": "addon",
@@ -10007,8 +10007,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/modules/character.lua",
       "targetPath": "vanacore/soulspire_core/modules/character.lua",
-      "sha256": "5d72e539fc4ddf8947c4a2b7fa0fcf20db56094e72e4d57e07c13de18c851b1c",
-      "size": 54644
+      "sha256": "9e6fe8fb39e672076de56c961c2a58ceb8f555bbe94827d5fac07c0b65668bdb",
+      "size": 55538
     },
     {
       "category": "addon",
@@ -11239,15 +11239,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/modules/soul_guide.lua",
       "targetPath": "vanacore/soulspire_core/modules/soul_guide.lua",
-      "sha256": "7378851b6e161d6d7bdb49f7ffa40e9d9680db3025d535cef0c4a2d49a5b6e62",
-      "size": 8100
+      "sha256": "88480192b522e4aeed199fa5d75b84d8b90e43a5447c863cce58feb2e4967865",
+      "size": 7833
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/modules/soul_ratings.lua",
       "targetPath": "vanacore/soulspire_core/modules/soul_ratings.lua",
-      "sha256": "3f4c7fb5edce5bd49b8dbb655e2610f5a40b0c66688155ccad40e37060bf6498",
-      "size": 5904
+      "sha256": "52bd4e8bace8e515cf4ff3e9482392c74992f0c8e0afd339c39b3b1338515ebb",
+      "size": 6248
     },
     {
       "category": "addon",

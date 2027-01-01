@@ -95,9 +95,11 @@ for _, entry in ipairs(roster) do
     assert(profile == Ratings.get(entry.key), entry.name)
     if profile then
         rated = rated + 1
-        for i = 1, 5 do
-            local v = profile[i]
-            assert(v == false or (v >= 0 and v <= 100 and v == math.floor(v)))
+        for _, mode in ipairs({profile, profile.alternate}) do
+            for i = 1, 5 do
+                local v = mode[i]
+                assert(v == false or (v >= 0 and v <= 100 and v == math.floor(v)))
+            end
         end
     end
 end
@@ -144,9 +146,9 @@ blocked, mx, my = false, -1, -1
 local preview = Character.new({soul_registry = require('core.soul_registry_generated')})
 preview.player_info.main_job = 1
 preview.refresh_player_context, preview.tick = noop, noop
-local function inspect()
+local function inspect(height)
     drawn, tooltip = {}, {}
-    preview:draw(ui, dl, F, {uiScale=1, mode='balanced'}, 0, 0, 1300, 620)
+    preview:draw(ui, dl, F, {uiScale=1, mode='balanced'}, 0, 0, 1300, height or 620)
 end
 inspect()
 assert(not drawn.Damage and not drawn['Ratings pending'])
@@ -184,3 +186,114 @@ guide:select(Guide.open('skyborn').index)
 guidePage()
 assert(drawn['Ratings pending'] and not drawn.Damage)
 print('Soul ratings, selection, modal, guide pagination and hover help passed')
+
+-- The inspector shows whole profiles or points to Guides. Locked Souls
+-- from the verified cache and the legacy server catalog use the same scale.
+preview.region, preview.confirm_entry = 'browse', nil
+preview.player_info.main_job, preview.selected_idx = 11, 3
+inspect(911)
+assert(drawn['Tusker  /  100'] and drawn['19'] and drawn['Saurian  /  100'] and drawn['58'])
+mx, my = unpack(drawn.Damage)
+inspect(911)
+assert(tooltip[1] == 'Damage' and tooltip[2]:find('58 / 100', 1, true))
+mx, my = -1, -1
+inspect()
+assert(drawn['19'] and drawn['Saurian ratings in Guides'] and not drawn['58'])
+inspect(500)
+assert(drawn['Both modes in Guides'] and not drawn.Damage)
+preview.player_info.main_job = 14
+inspect()
+assert(drawn['Ratings pending'] and not drawn.Damage)
+preview.player_info.main_job, preview.selected_idx = 7, 2
+preview.data_service = {
+    is_cache_usable = function() return true end,
+    get_souls_for_job = function()
+        return {{ id='pld_tank', branchId=2, displayName='Martyr' }}
+    end,
+}
+inspect()
+assert(drawn['12'] and drawn['100'])
+preview.data_service = nil
+preview.crystal_state = { snapshot = function()
+    return {catalog={entries={{id=2, key='aegistemplar'}}}}
+end }
+inspect()
+assert(drawn['12'] and drawn['100'])
+preview.crystal_state = nil
+
+-- Check a page that contains both modes, then the transition to guide text.
+guide = Guide.open('huntsman')
+for page = 1, 2 do
+    guide.page, drawn = page, {}
+    guide:draw(ui, dl, F, 0, 0, 800, 290, 1)
+    assert(guide.perPage == 8)
+    if page == 1 then
+        assert(drawn['19'] and drawn['58'])
+    else
+        assert(drawn['62'] and drawn[guide.lines[1][1]] and not drawn.Damage)
+    end
+end
+
+-- Each full or empty segment needs a single rectangle. A partial segment
+-- has a background and a fractional fill. Zero must not draw a sliver.
+local function checkMeter(value, width, empty, filled)
+    local counts = {[F.u32.success]=0, [F.u32.border_strong]=0}
+    local meter = { AddRectFilled = function(_, a, b, color)
+        assert(a[1] < b[1] and b[1] <= width and a[2] < b[2])
+        counts[color] = counts[color] + 1
+    end }
+    Ratings.drawRow(ui, meter, F, {value}, 2, 0, 0, width, 21, 1)
+    assert(counts[F.u32.border_strong] == empty and counts[F.u32.success] == filled)
+end
+checkMeter(false, 400, 20, 0)
+checkMeter(0, 400, 20, 0)
+checkMeter(4, 400, 20, 1)
+checkMeter(48, 400, 11, 10)
+checkMeter(100, 400, 0, 20)
+checkMeter(0, 150, 1, 0)
+checkMeter(48, 150, 1, 1)
+Ratings.drawRow(ui, nil, F, {48}, 2, 0, 0, 400, 21, 1)
+
+-- Help and Settings share the hub draw list with the underlying module.
+local padding = require('core.imgui_constants').StyleVar.WindowPadding
+local vars, windowHovered, insets = {}, true, nil
+ui.PushStyleVar = function(key, value) vars[#vars + 1] = {key, value} end
+ui.PopStyleVar = function(n) for _ = 1, n do assert(table.remove(vars)) end end
+ui.BeginTooltip = function()
+    local var = vars[#vars]
+    if var and var[1] == padding then insets = var[2] end
+    return not blocked
+end
+ui.IsWindowHovered = function() return windowHovered end
+ui.GetWindowDrawList = function() return dl end
+ui.GetIO = function() return {DisplaySize={1920,1080}} end
+ui.Begin, ui.End = function() return true end, noop
+local module = { id='character', label='Soul Sanctum', available=true, controller=preview }
+local registry = { sections=function() return {module} end, index_of=function() return 1 end }
+local focus = { hub_open=true, active_index=1, active_module=function() return module end }
+local hub = require('core.ui').new(ui, registry, focus)
+local function hubFrame()
+    drawn, tooltip, insets = {}, {}, nil
+    hub:draw_hub()
+    assert(drawn.Damage and #vars == 0 and stack == 0 and wrapped == 0)
+end
+preview.player_info.main_job, preview.selected_idx = 1, 4
+for _, showGuide in ipairs({false, true}) do
+    preview.guide = showGuide and Guide.open('spartan') or nil
+    mx, my = -1, -1
+    hubFrame()
+    mx, my = unpack(drawn.Damage)
+    hubFrame()
+    assert(tooltip[1] == 'Damage' and insets[1] > 0 and insets[2] > 0)
+    blocked = true
+    hubFrame()
+    assert(insets and #tooltip == 0)
+    blocked = false
+    for _, cover in ipairs({'help', 'settings', 'other'}) do
+        focus.help_open, hub.scale_panel_open, windowHovered = cover == 'help', cover == 'settings', cover ~= 'other'
+        hubFrame()
+        assert(not insets and #tooltip == 0, cover)
+    end
+    windowHovered = true
+end
+print('Alternate modes, meter geometry, catalog fallback, hub overlays and tooltip padding passed')

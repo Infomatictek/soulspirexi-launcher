@@ -700,7 +700,7 @@ function Character:draw(imgui, dl, F, L, x, y, w, h, ctx)
 
     local s   = L.uiScale or 1.0
     if self.guide then
-        if self.guide:draw(imgui, dl, F, x, y, w, h, s) then self.guide = nil end
+        if self.guide:draw(imgui, dl, F, x, y, w, h, s, ctx and ctx.overlay_open) then self.guide = nil end
         return
     end
     local gap = L.gap or math.floor(10 * s)
@@ -1045,11 +1045,28 @@ function Character:draw(imgui, dl, F, L, x, y, w, h, ctx)
         if focused.branch > 0 and not modalActive then
             local ratings = require('modules.soul_ratings')
             local profile = ratings.get(focused.id) or ratings.get(focused.key)
-            local rows = profile and ratings.rows or 1
+            local rows = ratings.rowCount(profile)
             local step = math.ceil(21 * s)
-            if iy + rows * step <= bodyY + bodyH - 76 * s then
+            local available = math.floor((bodyY + bodyH - 76 * s - iy) / step)
+            -- Never split a mode or crowd the socket button. In smaller
+            -- inspectors point players to the complete profiles in Guides.
+            local hint
+            if profile and rows > available and available >= 1 then
+                if profile.alternate and available > ratings.rows then
+                    rows = ratings.rows
+                    hint = profile.alternate.mode .. ' ratings in Guides'
+                else
+                    rows = 0
+                    hint = profile.alternate and 'Both modes in Guides' or 'Ratings in Guides'
+                end
+            end
+            if rows <= available then
                 for row = 1, rows do
-                    ratings.drawRow(imgui, dl, F, profile, row, rx + pad, iy, innerW, step, s)
+                    ratings.drawRow(imgui, dl, F, profile, row, rx + pad, iy, innerW, step, s, ctx and ctx.overlay_open)
+                    iy = iy + step
+                end
+                if hint then
+                    F.drawShadowText(imgui, dl, rx + pad, iy, hint, F.u32.aether_cyan, 0.85 * s, 'l')
                     iy = iy + step
                 end
                 iy = iy + 8 * s
