@@ -1,8 +1,11 @@
 local M = { list = {} }
 local byKey = {}
 for _, row in ipairs(require('soulhud.soulhud_roster_generated')) do
-    byKey[row.key] = row
-    if row.primary then M.list[#M.list + 1] = row end
+    if row.primary then
+        byKey[row.key] = row
+        byKey[row.id] = row
+        M.list[#M.list + 1] = row
+    end
 end
 M.ROLE_LABEL = { tank = 'Tank', healer = 'Healer', support = 'Support', damage = 'Damage' }
 
