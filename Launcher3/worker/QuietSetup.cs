@@ -30,11 +30,17 @@ internal static class QuietSetup
 
     internal static ProcessStartInfo Command(Package package,string destination)
     {
+        // msiexec expects INSTALLDIR="path with spaces". ArgumentList would
+        // quote the whole assignment, which Windows Installer rejects with 1639.
+        static bool InvalidPath(string path) => string.IsNullOrWhiteSpace(path) ||
+            path.Contains('"') || path.EndsWith('\\') || path.Any(char.IsControl);
+        if(InvalidPath(package.File) || InvalidPath(destination))
+            throw new InvalidDataException("Invalid Windows Installer path.");
         var parent=Path.GetDirectoryName(package.File)!;
         return new ProcessStartInfo(Path.Combine(Environment.SystemDirectory,"msiexec.exe"))
         {
             UseShellExecute=true, Verb="runas", WorkingDirectory=parent,
-            ArgumentList={ "/i",package.File,"/quiet","/norestart","INSTALLDIR="+destination }
+            Arguments=$"/i \"{package.File}\" /quiet /norestart INSTALLDIR=\"{destination}\""
         };
     }
 

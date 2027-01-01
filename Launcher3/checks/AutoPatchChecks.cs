@@ -50,9 +50,20 @@ internal static class AutoPatchChecks
         Assert(QuietSetup.Plan(setup,true,false).Single()==plan[1]);
         Assert(QuietSetup.Plan(setup,false,true).Single()==plan[0]);
         Assert(QuietSetup.Plan(setup,true,true).Length==0);
-        var command=QuietSetup.Command(plan[0],dir);
-        Assert(command.ArgumentList.SequenceEqual(new[]{"/i",plan[0].File,"/quiet","/norestart","INSTALLDIR="+dir}));
-        Assert(command.Verb=="runas" && Path.GetDirectoryName(command.FileName)==Environment.SystemDirectory);
+        foreach(var package in plan)
+        {
+            var dest=PathOf(package.Viewer?"PlayOnlineViewer":"FINAL FANTASY XI");
+            var command=QuietSetup.Command(package,dest);
+            Assert(command.FileName==Path.Combine(Environment.SystemDirectory,"msiexec.exe"));
+            Assert(command.UseShellExecute && command.Verb=="runas" && command.WorkingDirectory==Path.GetDirectoryName(package.File));
+            Assert(command.ArgumentList.Count==0);
+            Assert(command.Arguments==$"/i \"{package.File}\" /quiet /norestart INSTALLDIR=\"{dest}\"");
+            foreach(var bad in new[]{"", " ", dest+"\" /passive", dest+"\\", dest+"\r\n", dest+"\0"})
+            {
+                Reject(()=>QuietSetup.Command(package,bad));
+                Reject(()=>QuietSetup.Command(package with { File=bad },dest));
+            }
+        }
         File.WriteAllText(PathOf("PlayOnline/unknown.msi"),"mock");
         Assert(QuietSetup.Plan(setup,false,false).Length==0);
         Assert(RetailDownload.Extractor(setup,dir,PathOf("missing")).ArgumentList.Contains("-s1"));
