@@ -1,6 +1,7 @@
--- Native menu selection uses the ID. English macros and the local battle log
+-- Native menu selection uses the ID. English macros and the battle log
 -- still pass through the retail name parser, including its formatting bytes.
 local M = {}
+local peers
 local ok, resources = pcall(require, 'windower.res.weapon_skills')
 local JA, WS = 2, 3
 
@@ -84,18 +85,24 @@ function M.incoming(e)
     local mode = (e.mode or 0) % 256
     if e.blocked or e.injected or type(line) ~= 'string' or mode < 16 or mode >= 200 then return end
     local plain = line:gsub('[\030\031\127].', '')
-    local actor, verb, body = plain:match('^(%a+%d*) (%a+) (.+)$')
-    if not ({uses=true,use=true,readies=true,ready=true})[verb] or not active() then return end
+    local actor, verb, body = plain:match('^(%a[%w_%-]*) (%a+) (.+)$')
+    if not ({uses=true,use=true,readies=true,ready=true})[verb] or not vana.soulspire.enabled() then return end
     local id = vana.game.self()
     local me = id and id ~= 0 and vana.game.entity_by_id(id)
-    if not me or (actor ~= me.name and actor ~= 'You') then return end
-    local field = body:match('^[^.,!\r\n]*')
+    if not me or not me.name or me.name == '' then return end
+    local field = body:match('^[^.,!\r\n\007]*')
     local name = field:match('^(.-) on ') or field
-    local label = resolve(name, false, WS, retailIds)
-    if not label and danceIds[name] and isDervish() then
-        label = resolve(name, false, JA, danceIds)
+    local label
+    if actor == me.name or actor == 'You' then
+        if not active() then return end
+        label = resolve(name, false, WS, retailIds)
+        if not label and danceIds[name] and isDervish() then
+            label = resolve(name, false, JA, danceIds)
+        end
+    elseif peers then
+        label = peers.label(actor, name)
     end
-    if not label then return end
+    if not label or label == name then return end
     local pos, left = 1, #actor + #verb + 2
     while pos <= #line do
         local b = line:byte(pos)
@@ -108,7 +115,8 @@ function M.incoming(e)
     end
 end
 
-function M.register()
+function M.register(peer_actions)
+    peers = peer_actions
     local api = vana.soulspire
     if not ok or not api or not api.enabled or not api.identity or not api.lookup_action or
         not api.decide_visibility or not vana.game or not vana.game.self or not vana.game.entity_by_id then return end

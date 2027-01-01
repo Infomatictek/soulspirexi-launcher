@@ -51,7 +51,7 @@ local function read_first(paths)
     return nil, nil, tried
 end
 
-function M.new(install_dir, identity_mod, addon_dir)
+function M.new(install_dir, identity_mod, addon_dir, peer_actions)
     local self = {
         install_dir        = tostring(install_dir or ''):gsub('[/\\]+$', ''),
         addon_dir          = tostring(addon_dir or ''):gsub('[/\\]+$', ''),
@@ -224,6 +224,7 @@ function M.new(install_dir, identity_mod, addon_dir)
             self.visibility_source = 'missing'
             self.errors[#self.errors + 1] = 'visibility.tsv not found (searched: ' .. table.concat(vis_tried, ', ') .. ')'
         end
+        if peer_actions then peer_actions.index(actions, vis, intercessor_root) end
         if form ~= nil then
             require('core.drachenward').overlay(actions, vis, form)
             self.parsed_actions = #actions

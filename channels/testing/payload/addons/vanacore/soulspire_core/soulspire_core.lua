@@ -71,6 +71,7 @@ local FlintlockMod   = load_mod('flintlock',      'core.flintlock')
 local Drachenward    = load_mod('drachenward', 'core.drachenward')
 local MobStatusMod   = load_mod('mob_status',     'core.mob_status')
 local SpellNames     = load_mod('spell_names',    'core.spell_names')
+local PeerActions    = load_mod('peer_actions',   'core.peer_actions')
 local WeaponNames    = load_mod('weapon_names',   'core.weapon_names')
 local Torrent        = load_mod('arcane_torrent', 'core.arcane_torrent')
 local WhmTest        = load_mod('whm_test',       'core.whm_test')
@@ -398,7 +399,7 @@ local function init_all()
     }) or nil
 
     identity   = IdentityMod and IdentityMod.new(install_dir, addon_dir) or nil
-    actions    = ActionsMod and ActionsMod.new(install_dir, identity, addon_dir) or nil
+    actions    = ActionsMod and ActionsMod.new(install_dir, identity, addon_dir, PeerActions) or nil
     flintlock  = FlintlockMod and FlintlockMod.new(identity) or nil
     mob_status = MobStatusMod and MobStatusMod.new() or nil
     soulhud    = SoulHudBridge and SoulHudBridge.new(addon_dir, install_dir, identity) or nil
@@ -560,7 +561,7 @@ if type(vana) == 'table' and vana.events then
     end)
 
     if SpellNames then SpellNames.register() end
-    if WeaponNames then WeaponNames.register() end
+    if WeaponNames then WeaponNames.register(PeerActions) end
 
     vana.events.on('present', function()
         local now = native_clock()
@@ -659,6 +660,9 @@ if type(vana) == 'table' and vana.events then
             return true
         end
         local now = native_clock()
+        if PeerActions and not between_zones and (id == 0x1FC or id == 0x017) then
+            PeerActions.receive(e, now)
+        end
         if id == 0x1FC and type(data) == 'string' and data:sub(5, 8) == 'SSAT' then
             if Torrent and not between_zones and not e.injected and not e.blocked then
                 pcall(Torrent.receive, data, size, now)
@@ -730,6 +734,7 @@ if type(vana) == 'table' and vana.events then
             end
         end
         if id == 0x00A or id == 0x00B then
+            if e.injected or e.blocked then return end
             if Drachenward then Drachenward.update(actions, nil) end
             if Spartan then pcall(Spartan.reset) end
             if BowReady then pcall(BowReady.reset) end
@@ -756,6 +761,7 @@ if type(vana) == 'table' and vana.events then
                 between_zones, last_zone_in = false, now
                 caps_sync_due_at = now + 1.5
             end
+            if PeerActions then PeerActions.reset() end
             caps_sent_this_zone = false
             close_hub(id == 0x00A and 'zone_in' or 'zone_out')
             if id == 0x00A and character_mod and type(character_mod.sync) == 'function' then
@@ -1005,6 +1011,7 @@ if type(vana) == 'table' and vana.events then
     end)
 
     vana.events.on('logout', function()
+        if PeerActions then PeerActions.reset() end
         if camps then camps.trip = nil end
         if Spartan then pcall(Spartan.reset) end
         if BowReady then pcall(BowReady.reset) end
@@ -1017,6 +1024,7 @@ if type(vana) == 'table' and vana.events then
     end)
 
     vana.events.on('unload', function()
+        if PeerActions then PeerActions.reset() end
         if camps then camps.trip = nil end
         if Spartan then pcall(Spartan.reset) end
         if BowReady then pcall(BowReady.reset) end
