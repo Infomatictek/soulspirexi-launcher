@@ -1046,6 +1046,12 @@
       "promoteToBaseOnStableRelease": false,
       "reason": "Hume female Spartan equipped combat animation and weapon skill support on Testing."
     },
+    "addons/vanacore/soulspire_core/spartan/brace.wav": {
+      "kind": "testing_only",
+      "category": "spartan_combat",
+      "promoteToBaseOnStableRelease": false,
+      "reason": "Spartan Perfect Brace shield impact on Testing."
+    },
     "addons/vanacore/soulspire_core/spartan/zsa.wav": {
       "kind": "testing_only",
       "category": "spartan_combat",

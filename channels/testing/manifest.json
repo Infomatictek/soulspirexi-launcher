@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.127",
+  "manifestVersion": "2.2.3-testing.128",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
-    "version": "main-3a74bd8e18f7",
+    "version": "main-3af94b5a1d7d",
     "branch": "main",
-    "commit": "3a74bd8e18f7da1b435a02e793eea24c7b3ac253",
+    "commit": "3af94b5a1d7d4d0ea902c3514d58e7d5b8cd9b73",
     "dockerImage": "soulspirexi/server:main",
     "crystalJobsHooks": 27,
-    "notes": "Every Soul can use learned spells and abilities from its equipped subjob within normal level limits. Subjob cures and regeneration use standard healing. Close VanaCore and run Sync / Repair on Testing."
+    "notes": "Level 10 Spartans can spend Grit on Driving Thrust or Sweeping Spear from Job Abilities. Battle Instinct helps plan a five-second Brace with a 25-second recast. Close VanaCore and run Sync / Repair on Testing."
   },
   "serverName": "SoulspireXI",
   "tagline": "Soul Crystals • Soul Actions • Faerie Companions",
@@ -46,7 +46,7 @@
       "category": "dat",
       "sourcePath": "channels/testing/payload/dat-overlay/ROM/118/114.DAT",
       "targetPath": "ROM/118/114.DAT",
-      "sha256": "af5c84122f64866acf895cd6d4779b07bd0785106b780b85e47755e8ff9cb65f",
+      "sha256": "f2eeda6d262970536cdc72bbd80e02b7e632aa53bb988b599b3c75dcd54a0258",
       "size": 403280
     },
     {
@@ -67,7 +67,7 @@
       "category": "dat",
       "sourcePath": "channels/testing/payload/dat-overlay/ROM/181/72.DAT",
       "targetPath": "ROM/181/72.DAT",
-      "sha256": "4b8c802be1edaf9f341259db3535713319ab369a6ba95fedd4804f5852fbc58d",
+      "sha256": "92a6bbb7f061cd3909b60ce23edd7659c0f64a06208343b1b89eab92e19a6ab5",
       "size": 471104
     },
     {
@@ -81,7 +81,7 @@
       "category": "dat",
       "sourcePath": "channels/testing/payload/dat-overlay/ROM/181/74.DAT",
       "targetPath": "ROM/181/74.DAT",
-      "sha256": "920af70a1cf1a0fcefb6e3678574097f92f915f5ff48acd8da1dedd9d788ba6b",
+      "sha256": "f3444d8cdfde44c82a04195298f15cbf44ef002ea199020568ce2dd47ccdcbfb",
       "size": 1507392
     },
     {
@@ -459,14 +459,14 @@
       "category": "plugin",
       "sourcePath": "channels/testing/payload/plugins/ashita4/data/soul-identities.json",
       "targetPath": "data/soul-identities.json",
-      "sha256": "d8b321e28a36707165619460ec14c5468e9326afc93c140926862350462d14fd",
+      "sha256": "8bd3733f3a8ef994e12f0d7943ae9a120ce8fc2c915b3caa8fdfd78300297179",
       "size": 6606
     },
     {
       "category": "plugin",
       "sourcePath": "channels/testing/payload/plugins/ashita4/data/soul-weapon-config.json",
       "targetPath": "data/soul-weapon-config.json",
-      "sha256": "0361c5a387dfbe6114460aa16ae091ee198596b23100daa553b6bba5e33421c7",
+      "sha256": "637f2fbe1a5d6d4ae4429c4607d5d512eb40718c74a647716d3324b15ce276bd",
       "size": 12718
     },
     {
@@ -6031,14 +6031,14 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_core/cache/manifest.json",
       "targetPath": "soulspire_core/cache/manifest.json",
-      "sha256": "cad092d423dec31d4deb261fd2830217f88f122149e96c6f36d829b6ada54508",
+      "sha256": "799bee03e47e7e36ea0d4be0e3b445b269de4757fcc728ea4d33d2f4f91f901c",
       "size": 1976
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_core/cache/souls.json",
       "targetPath": "soulspire_core/cache/souls.json",
-      "sha256": "99a90c603cd8e528346d5812ad37aeaddcec668c745f7b4afc1743ed66a97101",
+      "sha256": "b76a6364d6edab4133c195d38073ad39ec8a009f04a5e29862466aa2ea8b1a64",
       "size": 129163
     },
     {
@@ -6500,15 +6500,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_soul_actions/data/soul_actions.tsv",
       "targetPath": "soulspire_soul_actions/data/soul_actions.tsv",
-      "sha256": "facb1b295225a8573660e30dffddc89df36339b5df7c8af3a2a1783fa22af3dd",
-      "size": 24828
+      "sha256": "ee7e174a3863e231407079361e2172a304853d5e3cc3ee8a567b1aebafcc28a8",
+      "size": 25157
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_soul_actions/data/visibility.tsv",
       "targetPath": "soulspire_soul_actions/data/visibility.tsv",
-      "sha256": "bbdce5f84960b47a586dc9b18571641db22d409127052cee320c1126aace06e0",
-      "size": 7752
+      "sha256": "6136913880bd4a76e838da69e01662c4f36a1f01fcd8d1ac28e23021f309b536",
+      "size": 7812
     },
     {
       "category": "addon",
@@ -9692,8 +9692,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/abilities.json",
       "targetPath": "vanacore/soulspire_core/cache/abilities.json",
-      "sha256": "227189becb2739d26ade3d78abe39d9d65b3dba52a768ebb48a79a5b91a5a348",
-      "size": 507187
+      "sha256": "ae1c0c3b7791ebe868b9d43c65f9f2ebb603effbfd57ac762f04dcdf06ea8a57",
+      "size": 507946
     },
     {
       "category": "addon",
@@ -9706,15 +9706,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/manifest.json",
       "targetPath": "vanacore/soulspire_core/cache/manifest.json",
-      "sha256": "335af412b76f2e8dc0529f3fc0c8026a1d861ae5781fa110926e191c0dbaf21d",
+      "sha256": "823b16e07a41fba1ad8f4e59beed7f1704018a409a18ca2ecb93666a285d81e4",
       "size": 1978
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/souls.json",
       "targetPath": "vanacore/soulspire_core/cache/souls.json",
-      "sha256": "0ad127e947227d5e0fd507563654cd5dacdbc8feb30ccd9f61b43131e8037a62",
-      "size": 134678
+      "sha256": "b0579a42c80655f2996bac8679d18d67bc98cd1c2ff6195fe5429eb1bf27f30a",
+      "size": 134792
     },
     {
       "category": "addon",
@@ -9944,7 +9944,7 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-companions.json",
       "targetPath": "vanacore/soulspire_core/data/soul-companions.json",
-      "sha256": "fb66d4a8a52c2bb14d2b9b6b4cbcb1ae9274c87c2a56c44e4abf239a6bacbe5a",
+      "sha256": "5683037a3327ba975ccb16ac073b8874f063dd47055f656af8c665645ff45ab1",
       "size": 37097
     },
     {
@@ -9958,29 +9958,29 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-identities.json",
       "targetPath": "vanacore/soulspire_core/data/soul-identities.json",
-      "sha256": "d8b321e28a36707165619460ec14c5468e9326afc93c140926862350462d14fd",
+      "sha256": "8bd3733f3a8ef994e12f0d7943ae9a120ce8fc2c915b3caa8fdfd78300297179",
       "size": 6606
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-weapon-config.json",
       "targetPath": "vanacore/soulspire_core/data/soul-weapon-config.json",
-      "sha256": "0361c5a387dfbe6114460aa16ae091ee198596b23100daa553b6bba5e33421c7",
+      "sha256": "637f2fbe1a5d6d4ae4429c4607d5d512eb40718c74a647716d3324b15ce276bd",
       "size": 12718
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_actions.tsv",
       "targetPath": "vanacore/soulspire_core/data/soul_actions.tsv",
-      "sha256": "b876e98c8791f75a2794753f0c244be547195cb8e3a111629bd99623b9023708",
-      "size": 127175
+      "sha256": "9893d86277e39ffbd8c22bd301d0d81e260c2159c5ca09e3eb265de136a84a81",
+      "size": 127504
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/visibility.tsv",
       "targetPath": "vanacore/soulspire_core/data/visibility.tsv",
-      "sha256": "9e172fc9c38737474b1184ba99fe556077db2fafb12210e7f581ffd4d731b2a7",
-      "size": 41750
+      "sha256": "bc330f15a3d8ab84a7862117850a28927e7560caea0cbb173c666767403b5065",
+      "size": 41810
     },
     {
       "category": "addon",
@@ -10084,15 +10084,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/soulhud_gauge.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_gauge.lua",
-      "sha256": "d2a5dfd2f735ee6cbeceba0bcd2a9ecbc8fb0b1bcda8c16fa2cb8367250dd628",
-      "size": 38442
+      "sha256": "ae4cf3b7fc9f95f012af0351d564b36b811717ce5db8b8243d913aa63b13764b",
+      "size": 39623
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/soulhud_layout.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_layout.lua",
-      "sha256": "bd91091c822203d8afb4189487c07967f2fb744594f4b498582007e28fb198f5",
-      "size": 85298
+      "sha256": "bf32653dd91f953c1c1782fbc7dce39da41805f46e28d8fadd36b8341b77680b",
+      "size": 86345
     },
     {
       "category": "addon",
@@ -10133,8 +10133,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/soulhud_tips.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_tips.lua",
-      "sha256": "28a62df8b7bb4bbeda8ff4c5aa31e13049c2dc1e60b1434deffa301f8ab20bf7",
-      "size": 123970
+      "sha256": "02bfae440046fe3f65cef6acba6e964489c5e0fdd57ba6fb28c3619be95facac",
+      "size": 124108
     },
     {
       "category": "addon",
@@ -11232,8 +11232,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_guides.lua",
       "targetPath": "vanacore/soulspire_core/data/soul_guides.lua",
-      "sha256": "acb7f4979cfa209b4073309760b94f7f076d012b461ba3191a7a49a280a84e20",
-      "size": 407399
+      "sha256": "0f957ef9bf5bc6032e8b5458174040a08aaa853f13a09c34f54869872cea3683",
+      "size": 408563
     },
     {
       "category": "addon",
@@ -11248,6 +11248,13 @@
       "targetPath": "vanacore/soulspire_core/spartan/clips.lua",
       "sha256": "1dfe1e4da745dedc4bb8e46ba837ce388cea8910124a45a9c9f461ff8f398701",
       "size": 1155
+    },
+    {
+      "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/spartan/brace.wav",
+      "targetPath": "vanacore/soulspire_core/spartan/brace.wav",
+      "sha256": "7dbca7eb171d3c107fce4ef2e2e61085a7ac9f196912d2e5f34067635912b195",
+      "size": 40364
     },
     {
       "category": "addon",
@@ -13618,7 +13625,7 @@
   ],
   "registry": {
     "version": "2026.11.22-66-souls-approved",
-    "hash": "8ccf7fd5deddfbce",
+    "hash": "f95b646acdad785c",
     "idLockStatus": "locked",
     "nativeDllCompiledHash": "cf86aa59ff8d16c6",
     "nativeDllSha256": "e85092d753aabb50554ad7633435d3987b4179024e93c8dc7225e8f75c866e08",
@@ -13629,16 +13636,16 @@
   "clientDataCache": {
     "schemaVersion": 1,
     "protocolVersion": 2,
-    "contentVersion": "2026.11.22-66-souls-approved+8ccf7fd5.3391046f0f9f",
-    "contentHash": "3391046f0f9f",
-    "registryHash": "8ccf7fd5deddfbce",
+    "contentVersion": "2026.11.22-66-souls-approved+f95b646a.4ba33ef50975",
+    "contentHash": "4ba33ef50975",
+    "registryHash": "f95b646acdad785c",
     "manifestTargetPath": "soulspire_core/cache/manifest.json",
-    "manifestSha256": "cad092d423dec31d4deb261fd2830217f88f122149e96c6f36d829b6ada54508",
+    "manifestSha256": "799bee03e47e7e36ea0d4be0e3b445b269de4757fcc728ea4d33d2f4f91f901c",
     "packageCount": 6
   },
   "candidateId": "default-27hook",
-  "version": "2.2.3-testing.127",
-  "notes": "Every Soul can use learned spells and abilities from its equipped subjob within normal level limits. Subjob cures and regeneration use standard healing. Close VanaCore and run Sync / Repair on Testing.",
+  "version": "2.2.3-testing.128",
+  "notes": "Level 10 Spartans can spend Grit on Driving Thrust or Sweeping Spear from Job Abilities. Battle Instinct helps plan a five-second Brace with a 25-second recast. Close VanaCore and run Sync / Repair on Testing.",
   "modernClient": {
     "engine": "vanacore",
     "version": "0.9.57-soulspire",
@@ -13657,7 +13664,7 @@
       "packageSize": 96652866,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Every Soul can use learned spells and abilities from its equipped subjob within normal level limits. Subjob cures and regeneration use standard healing. Close VanaCore and run Sync / Repair on Testing."
+      "notes": "Level 10 Spartans can spend Grit on Driving Thrust or Sweeping Spear from Job Abilities. Battle Instinct helps plan a five-second Brace with a 25-second recast. Close VanaCore and run Sync / Repair on Testing."
     },
     "compat": {
       "profile": "compat",
@@ -13670,7 +13677,7 @@
       "packageSize": 96652866,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Every Soul can use learned spells and abilities from its equipped subjob within normal level limits. Subjob cures and regeneration use standard healing. Close VanaCore and run Sync / Repair on Testing."
+      "notes": "Level 10 Spartans can spend Grit on Driving Thrust or Sweeping Spear from Job Abilities. Battle Instinct helps plan a five-second Brace with a 25-second recast. Close VanaCore and run Sync / Repair on Testing."
     },
     "native": {
       "profile": "native",
@@ -13683,10 +13690,10 @@
       "packageSize": 96652866,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Every Soul can use learned spells and abilities from its equipped subjob within normal level limits. Subjob cures and regeneration use standard healing. Close VanaCore and run Sync / Repair on Testing.",
+      "notes": "Level 10 Spartans can spend Grit on Driving Thrust or Sweeping Spear from Job Abilities. Battle Instinct helps plan a five-second Brace with a 25-second recast. Close VanaCore and run Sync / Repair on Testing.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.127"
+    "manifestVersion": "2.2.3-testing.128"
   },
   "retailCompatibility": [
     {
@@ -13695,8 +13702,8 @@
       "version": "30261204_0",
       "adapter": "dec26",
       "packageSha256": "73b4ebaccd6292b4ba4a816bda5b901b7328f7c5fa2b7dd7b72d17babfbcdf40",
-      "registryHash": "8ccf7fd5deddfbce",
-      "identityHash": "8ccf7fd5deddfbce",
+      "registryHash": "f95b646acdad785c",
+      "identityHash": "f95b646acdad785c",
       "sha256": "B450DD1FE70208AF15B3FFB4E39B1F30F5FCCEB44229647CC4A3EE45A9A9758C",
       "size": 2918224,
       "timestamp": 1796291403,
@@ -13756,8 +13763,8 @@
       "version": "30261204_0",
       "adapter": "dec26",
       "packageSha256": "73b4ebaccd6292b4ba4a816bda5b901b7328f7c5fa2b7dd7b72d17babfbcdf40",
-      "registryHash": "8ccf7fd5deddfbce",
-      "identityHash": "8ccf7fd5deddfbce",
+      "registryHash": "f95b646acdad785c",
+      "identityHash": "f95b646acdad785c",
       "sha256": "B450DD1FE70208AF15B3FFB4E39B1F30F5FCCEB44229647CC4A3EE45A9A9758C",
       "size": 2918224,
       "timestamp": 1796291403,
@@ -13817,8 +13824,8 @@
       "version": "30261204_0",
       "adapter": "dec26",
       "packageSha256": "73b4ebaccd6292b4ba4a816bda5b901b7328f7c5fa2b7dd7b72d17babfbcdf40",
-      "registryHash": "8ccf7fd5deddfbce",
-      "identityHash": "8ccf7fd5deddfbce",
+      "registryHash": "f95b646acdad785c",
+      "identityHash": "f95b646acdad785c",
       "sha256": "B450DD1FE70208AF15B3FFB4E39B1F30F5FCCEB44229647CC4A3EE45A9A9758C",
       "size": 2918224,
       "timestamp": 1796291403,
