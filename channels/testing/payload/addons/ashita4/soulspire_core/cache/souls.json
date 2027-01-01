@@ -1,5 +1,5 @@
 {
-  "contentVersion": "2026.11.22-66-souls-approved+a6d88fe0.2e26d815dde6",
+  "contentVersion": "2026.11.22-66-souls-approved+a6d88fe0.412276b4d35b",
   "entitiesVersion": "2026.11.22-phase4-complete",
   "idLockStatus": "locked",
   "minCoreSchemaVersion": 1,
@@ -2586,5 +2586,5 @@
       "weaponModeLabel": "Standard Job Weapons"
     }
   ],
-  "contentHash": "2e26d815dde6"
+  "contentHash": "412276b4d35b"
 }

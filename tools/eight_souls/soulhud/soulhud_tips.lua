@@ -152,7 +152,7 @@ local SOULS = {
         scale = "Up to five Cadence stacks increase critical rate. Spend them with a dagger or sword skill for an extra hit and Encore." },
     musician       = { w = 'Instrument + songs', p = 'Lyrical mage. Turns Threnodies, Requiems and Elegies into fast elemental nukes that can Magic Burst.',
         scale = "Offensive songs build up to three Resonance stacks. Each adds magic attack until you spend them." },
-    minstrel       = { w = 'Instrument + songs', p = 'Song tank. Lullaby, Elegy and Requiem draw heavy threat while Minne, Paeon and Scherzo keep you alive.',
+    minstrel       = { w = 'Instrument + songs', p = 'Use Dissonant Chord every 15s. Sing defensively to block incoming hits with any support job.',
         scale = "Minne improves physical protection, Paeon adds Regen and Scherzo recovers part of the damage above its threshold." },
     alphawarden    = { w = '1H Axe + Guardian Beast', p = 'Tank bonded to a guardian beast. Splits damage with your pet, mirrors heals to it, and uses reworked Ready skills for threat.',
         scale = "Keep the Guardian healthy. Check its HP and the Soul Link indicator before taking a heavy hit." },
@@ -176,7 +176,7 @@ local SOULS = {
         scale = "Your Luopan sustains nearby allies. Renewal heals and cleanses within 20 yalms. Canopy protects against incoming hits." },
     magus          = { w = 'Dual-wield (Sword / Club)', p = 'Blue-magic healer. Healing spells splash to the party, dual-wield hits build Azure Catalyst, and linked blades siphon HP and MP to allies.',
         scale = "The fifth hit automatically releases a Mending Wave. The party recovers HP and you regain MP." },
-    azurebastion   = { w = 'Dual-wield (Sword / Club)', p = 'Monster-forged frontliner. Physical Blue Magic builds Chitin Carapace for mitigation while holding threat and weaving barriers.',
+    azurebastion   = { w = 'Hand-to-Hand or bare fists', p = 'Grow chitin with Blue Magic. Each stack makes punches draw more enmity. Use a fist technique for Azure Surge.',
         scale = "Physical Blue Magic builds Carapace. Watch your stacks and the remaining protection on Diamond Shell." },
     kurogane       = { w = 'Dual Katanas', p = 'Shadow-clone commander. Summon up to 5 offensive shadows with Shadow Squadron: Ichi/Ni, let 2 distinct clones land hits to build Feint, then sequence varied squad commands through Feint -> Switch -> Cascade for coordinated physical bursts.',
         scale = "Use Ichi or Ni to summon clones, then alternate commands while the opening lasts." },
@@ -743,6 +743,36 @@ E.musician = {
         nxt   = function(c)
             if num(c.kv, 'overdrive_rem') > 0 then return 'Chain elemental Threnodies and Grand Finale while Overdrive is active.' end
             return 'Activate Lyrical Overdrive when a Skillchain Magic Burst window opens.'
+        end,
+    },
+}
+
+local resonanceTips = {
+    pips = {
+        core  = 'Notes last up to 90s and each blocks one physical hit. Sing Minne for three Notes, Paeon for two or Mambo for four. Songs refill up to their limit.',
+        scale = 'All ranks share each song family’s refill timer. Keep Dissonant Chord on its 15s rhythm. Support jobs are optional.',
+        live  = function(c)
+            local v = c.kv
+            if num(v, 'shadows') > 0 then return 'Utsusemi is active. Notes cannot refill until the shadows are gone.' end
+            local mambo = num(v, 'mambo') > 0 and secs(num(v, 'mam_cd')) or 'Lv. 13'
+            return ('%d/4 Notes. Refill timers for Minne %s, Paeon %s, Mambo %s.'):format(
+                num(v, 'notes'), secs(num(v, 'min_cd')), secs(num(v, 'pae_cd')), mambo)
+        end,
+        nxt   = function(c)
+            if num(c.kv, 'shadows') > 0 then return 'Keep Dissonant Chord on schedule.' end
+            if num(c.kv, 'notes') <= 1 then return 'Prepare a refill. Paeon is the fastest cast.' end
+            return 'Start a refill as you approach the last Note. Save Iron Aria for bursts.'
+        end,
+    },
+    bar = {
+        core  = 'Captive Audience softens physical hits for six seconds after your last Note breaks. Refilling Notes ends it.',
+        scale = 'Iron Aria reduces physical and magical damage and reflects Light damage on hits that get through.',
+        live  = function(c)
+            return ('Captive Audience %s. Iron Aria %s.'):format(secs(num(c.kv, 'guard_rem')), secs(num(c.kv, 'iron_aria_rem')))
+        end,
+        nxt   = function(c)
+            if num(c.kv, 'guard_rem') > 0 then return 'Use this window to finish a defensive song.' end
+            return 'Use Iron Aria before a flurry or a heavy spell.'
         end,
     },
 }
@@ -1810,6 +1840,7 @@ function M.element(soulKey, which, ctx)
     if not def[which] then which = def.pips and 'pips' or 'bar' end
     ctx = ctx or {}
     ctx.kv = ctx.kv or {}
+    if soulKey == 'minstrel' and ctx.kv.notes ~= nil then def = resonanceTips end
     if soulKey == 'bishop' and which == 'bar' then
         if num(ctx.kv, 'veil_rem') > 0 then def = { bar = veil }
         elseif num(ctx.kv, 'ward_rem') > 0 then def = { bar = bishopWard } end

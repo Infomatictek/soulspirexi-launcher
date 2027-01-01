@@ -1,6 +1,6 @@
 {
-  "contentHash": "2e26d815dde6",
-  "contentVersion": "2026.11.22-66-souls-approved+a6d88fe0.2e26d815dde6",
+  "contentHash": "412276b4d35b",
+  "contentVersion": "2026.11.22-66-souls-approved+a6d88fe0.412276b4d35b",
   "entitiesVersion": "2026.11.22-phase4-complete",
   "entries": [
     {
@@ -4998,7 +4998,7 @@
     },
     {
       "actionId": 1698,
-      "description": "Grants early Dual Wield, uninterruptible casting, and Chitin Carapace stacking (max 5, 15s) from designated physical Blue Magic—empowering defensive Blue Magic with extra potency and MP return at 3+ stacks.",
+      "description": "Strengthen your defenses with Chitin Carapace and protect your spellcasting.",
       "id": "blu_tank_trait_azure-carapace",
       "jobKey": "BLU",
       "kind": "trait",
@@ -5008,12 +5008,12 @@
       "unlockLevel": 10
     },
     {
-      "actionId": 1554,
-      "description": "Unlocks wielding a weapon in each hand and reduces dual-wield attack delay.",
-      "id": "blu_tank_trait_dual-wield",
+      "actionId": 1559,
+      "description": "Shortens attack delay with bare fists and Hand-to-Hand weapons.",
+      "id": "blu_tank_trait_martial-arts",
       "jobKey": "BLU",
       "kind": "trait",
-      "name": "Dual Wield",
+      "name": "Martial Arts",
       "recast": "",
       "soulId": "blu_tank",
       "unlockLevel": 10
@@ -11840,6 +11840,149 @@
       "unlockLevel": 10
     },
     {
+      "actionId": 682,
+      "description": "Rattle your fangs to draw one enemy without dealing damage. Grow one Carapace stack. 6 MP.",
+      "id": "blu_tank_spell_682",
+      "jobKey": "BLU",
+      "kind": "spell",
+      "name": "Rattle Fang",
+      "recast": "15s",
+      "soulId": "blu_tank",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 623,
+      "description": "Strike and briefly stun a foe. A damaging hit grows one Carapace stack and draws extra enmity. 8 MP.",
+      "id": "blu_tank_spell_623",
+      "jobKey": "BLU",
+      "kind": "spell",
+      "name": "Head Butt",
+      "recast": "10s",
+      "soulId": "blu_tank",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 547,
+      "description": "Raise Defense for 90s. 10 MP.",
+      "id": "blu_tank_spell_547",
+      "jobKey": "BLU",
+      "kind": "spell",
+      "name": "Cocoon",
+      "recast": "45s",
+      "soulId": "blu_tank",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 517,
+      "description": "Shield yourself for 60s. Your max HP, Blue Magic skill and Carapace stacks strengthen the barrier. 10 MP.",
+      "id": "blu_tank_spell_517",
+      "jobKey": "BLU",
+      "kind": "spell",
+      "name": "Metallic Body",
+      "recast": "20s",
+      "soulId": "blu_tank",
+      "unlockLevel": 10
+    },
+    {
+      "actionId": 697,
+      "description": "Snap both pincers for two slashing hits. A hit draws extra enmity and grows two Carapace stacks. 14 MP.",
+      "id": "blu_tank_spell_697",
+      "jobKey": "BLU",
+      "kind": "spell",
+      "name": "Scissor Maw",
+      "recast": "12s",
+      "soulId": "blu_tank",
+      "unlockLevel": 20
+    },
+    {
+      "actionId": 661,
+      "description": "Spend one Carapace stack to heal yourself and shed paralysis, slow, bind, poison or blindness. 16 MP.",
+      "id": "blu_tank_spell_661",
+      "jobKey": "BLU",
+      "kind": "spell",
+      "name": "Shed Skin",
+      "recast": "25s",
+      "soulId": "blu_tank",
+      "unlockLevel": 30
+    },
+    {
+      "actionId": 658,
+      "description": "Spend one Carapace stack to shield yourself or a party member for 25s. Scales with your HP and Blue Magic skill. 28 MP.",
+      "id": "blu_tank_spell_658",
+      "jobKey": "BLU",
+      "kind": "spell",
+      "name": "Broodshell",
+      "recast": "20s",
+      "soulId": "blu_tank",
+      "unlockLevel": 40
+    },
+    {
+      "actionId": 593,
+      "description": "Deliver a stronger heal to yourself or a party member. 36 MP.",
+      "id": "blu_tank_spell_593",
+      "jobKey": "BLU",
+      "kind": "spell",
+      "name": "Magic Fruit",
+      "recast": "6s",
+      "soulId": "blu_tank",
+      "unlockLevel": 50
+    },
+    {
+      "actionId": 632,
+      "description": "Shield the party for 90s. Your max HP, Blue Magic skill and Carapace stacks strengthen the barrier. 48 MP.",
+      "id": "blu_tank_spell_632",
+      "jobKey": "BLU",
+      "kind": "spell",
+      "name": "Diamondhide",
+      "recast": "35s",
+      "soulId": "blu_tank",
+      "unlockLevel": 60
+    },
+    {
+      "actionId": 647,
+      "description": "Create four Blink shadows to evade attacks. 24 MP.",
+      "id": "blu_tank_spell_647",
+      "jobKey": "BLU",
+      "kind": "spell",
+      "name": "Zephyr Mantle",
+      "recast": "45s",
+      "soulId": "blu_tank",
+      "unlockLevel": 60
+    },
+    {
+      "actionId": 662,
+      "description": "For 15s, face your engaged foe. Its next three melee rounds each restore MP and grow one Carapace stack. 18 MP.",
+      "id": "blu_tank_spell_662",
+      "jobKey": "BLU",
+      "kind": "spell",
+      "name": "Siphon Gills",
+      "recast": "45s",
+      "soulId": "blu_tank",
+      "unlockLevel": 70
+    },
+    {
+      "actionId": 614,
+      "description": "Raise Magic Defense Bonus. Protection fades over time. 32 MP.",
+      "id": "blu_tank_spell_614",
+      "jobKey": "BLU",
+      "kind": "spell",
+      "name": "Saline Coat",
+      "recast": "45s",
+      "soulId": "blu_tank",
+      "unlockLevel": 70
+    },
+    {
+      "actionId": 690,
+      "description": "Spend three Carapace stacks to reduce each hit for 20s. Scales with Blue Magic skill. 36 MP.",
+      "id": "blu_tank_spell_690",
+      "jobKey": "BLU",
+      "kind": "spell",
+      "name": "Last Instar",
+      "recast": "90s",
+      "soulId": "blu_tank",
+      "unlockLevel": 75
+    },
+    {
       "actionId": 96,
       "description": "Recover HP based on damage dealt. Compression.",
       "id": "drk_dps_weaponskill_96",
@@ -13952,42 +14095,42 @@
       "unlockLevel": 75
     },
     {
-      "actionId": 32,
+      "actionId": 1,
       "description": "Draw extra enmity. Impaction.",
-      "id": "blu_tank_weaponskill_32",
+      "id": "blu_tank_weaponskill_1",
       "jobKey": "BLU",
       "kind": "weaponskill",
-      "name": "Threat Display",
+      "name": "Grafted Fist",
       "recast": "",
       "soulId": "blu_tank",
       "unlockLevel": 10
     },
     {
-      "actionId": 33,
+      "actionId": 2,
       "description": "Gain an HP shield for up to 45s. Reverberation.",
-      "id": "blu_tank_weaponskill_33",
+      "id": "blu_tank_weaponskill_2",
       "jobKey": "BLU",
       "kind": "weaponskill",
-      "name": "Blue Carapace",
+      "name": "Chitin Guard",
       "recast": "",
       "soulId": "blu_tank",
       "unlockLevel": 10
     },
     {
-      "actionId": 34,
+      "actionId": 3,
       "description": "Strike with increased accuracy. Scission.",
-      "id": "blu_tank_weaponskill_34",
+      "id": "blu_tank_weaponskill_3",
       "jobKey": "BLU",
       "kind": "weaponskill",
-      "name": "Shell Spines",
+      "name": "Raptor Claw",
       "recast": "",
       "soulId": "blu_tank",
       "unlockLevel": 20
     },
     {
-      "actionId": 35,
+      "actionId": 4,
       "description": "Recover HP based on damage dealt. Compression.",
-      "id": "blu_tank_weaponskill_35",
+      "id": "blu_tank_weaponskill_4",
       "jobKey": "BLU",
       "kind": "weaponskill",
       "name": "Gorge",
@@ -13996,9 +14139,9 @@
       "unlockLevel": 30
     },
     {
-      "actionId": 36,
+      "actionId": 5,
       "description": "Clear elemental damage-over-time effects from yourself. More TP clears more. Detonation.",
-      "id": "blu_tank_weaponskill_36",
+      "id": "blu_tank_weaponskill_5",
       "jobKey": "BLU",
       "kind": "weaponskill",
       "name": "Molt",
@@ -14007,9 +14150,9 @@
       "unlockLevel": 40
     },
     {
-      "actionId": 37,
+      "actionId": 6,
       "description": "Recover some of your MP. Transfixion.",
-      "id": "blu_tank_weaponskill_37",
+      "id": "blu_tank_weaponskill_6",
       "jobKey": "BLU",
       "kind": "weaponskill",
       "name": "Mana Feed",
@@ -14018,9 +14161,9 @@
       "unlockLevel": 50
     },
     {
-      "actionId": 38,
+      "actionId": 7,
       "description": "Draw extra enmity. Double the bonus while below half HP. Gravitation.",
-      "id": "blu_tank_weaponskill_38",
+      "id": "blu_tank_weaponskill_7",
       "jobKey": "BLU",
       "kind": "weaponskill",
       "name": "Brood Defense",
@@ -14029,12 +14172,12 @@
       "unlockLevel": 60
     },
     {
-      "actionId": 39,
+      "actionId": 8,
       "description": "Reduce damage per hit for 30s on the nearby party member under attack or yourself. Distortion.",
-      "id": "blu_tank_weaponskill_39",
+      "id": "blu_tank_weaponskill_8",
       "jobKey": "BLU",
       "kind": "weaponskill",
-      "name": "Diamond Husk",
+      "name": "Perfect Specimen",
       "recast": "",
       "soulId": "blu_tank",
       "unlockLevel": 75

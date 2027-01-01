@@ -1,6 +1,6 @@
 {
-  "contentHash": "2e26d815dde6",
-  "contentVersion": "2026.11.22-66-souls-approved+a6d88fe0.2e26d815dde6",
+  "contentHash": "412276b4d35b",
+  "contentVersion": "2026.11.22-66-souls-approved+a6d88fe0.412276b4d35b",
   "entitiesVersion": "2026.11.22-phase4-complete",
   "idLockStatus": "locked",
   "minCoreSchemaVersion": 1,
@@ -2323,11 +2323,9 @@
       "canonicalKey": "azurebastion",
       "displayName": "Chrysalis",
       "highlights": [
-        "Passives (Lv10/30/50/70+): +20/25/30/35% Max HP, +8/14/20/26 VIT/STR/MND, +14/20/26/32% DEF, -8/11/14/18% DT, +25/35/45/60 Enmity & +25/35/45/60% Enmity Retention.",
-        "Early Dual Wield & Mastery: Unlocks Dual Wield at Lv.10+ (-15/20/25/30% delay), +15/25/35/50 Sword/Club/Blue skill, +14/20/26/32% Parry, +20/30/40/50% Fast Cast, and 100% SIRD.",
-        "Monster-Core Carapace: Physical Blue Magic (Head Butt, Sudden Lunge, Bludgeon, Smite of Rage, Heavy Strike, Goblin Rush) deals 3x VE, costs -30% MP, and grants Chitin Carapace (max 5: +4% DEF & -3% DT each for 15s); Defensive spells gain +35% potency & +6% Max MP at 3+ stacks.",
-        "Azure Assimilation: Sword/Club WS grants Azure Surge (6s) making your next Blue Magic spell instant-cast, 0 MP, with an AoE 8y volatile enmity pulse.",
-        "Tradeoff & JAs (-20% ATK/RATK, -15% WSD): Enhances Burst Affinity (heavy VE + -15% MATK Down), Chain Affinity (3s Stun + 20% Max HP barrier), and Azure Lore (-25% DT, +50 Enmity, -50% Blue Magic MP)."
+        "Fight bare-handed or with Hand-to-Hand weapons. Your grafts grant A+ Hand-to-Hand and Guard. Martial Arts shortens attack delay.",
+        "Behemoth Roar grants five Chitin Carapace stacks. Each stack strengthens your defenses and the enmity of your punches.",
+        "Use Grafted Fist for enmity or Chitin Guard for a barrier. Follow a technique with Blue Magic within six seconds for an instant, free cast."
       ],
       "icon": "azurebastion",
       "iconPath": "crystalsocket/assets/azurebastion.png",
@@ -2336,18 +2334,32 @@
       "jobId": 16,
       "jobKey": "BLU",
       "legacyAliases": [],
-      "lore": "An Immortal sentinel who tempers body and spirit with assimilated monstrous resilience, adapting their carapace to every peril.",
+      "lore": "The first palace guards paid for their grafts in flesh. Chrysalis binds the beast to the spirit, growing claws and chitin for a single blow and shedding them at will.",
       "reqLevel": 10,
       "roleCategory": "tank",
-      "roleLabel": "Monster-Core Assimilator & Dual-Wield Tank",
-      "spellIds": [],
-      "summary": "Monster-forged frontliner (Lv10+): grants early Dual Wield at Lv.10+, 100% Spell Interruption Rate Down, Monster-Core Carapace mitigation, and physical Blue Magic threat & barrier weaving.",
+      "roleLabel": "Hand-to-Hand Blue Mage Tank",
+      "spellIds": [
+        "blu_tank_spell_682",
+        "blu_tank_spell_623",
+        "blu_tank_spell_547",
+        "blu_tank_spell_517",
+        "blu_tank_spell_697",
+        "blu_tank_spell_661",
+        "blu_tank_spell_658",
+        "blu_tank_spell_593",
+        "blu_tank_spell_632",
+        "blu_tank_spell_647",
+        "blu_tank_spell_662",
+        "blu_tank_spell_614",
+        "blu_tank_spell_690"
+      ],
+      "summary": "Manifest monster grafts on your fists. Guard incoming blows and build Chitin Carapace with Blue Magic.",
       "traitIds": [
         "blu_tank_trait_azure-carapace",
-        "blu_tank_trait_dual-wield"
+        "blu_tank_trait_martial-arts"
       ],
       "weaponMode": "vanilla",
-      "weaponModeLabel": "Standard Job Weapons"
+      "weaponModeLabel": "Hand-to-Hand or bare fists"
     },
     {
       "abbreviation": "FLT",

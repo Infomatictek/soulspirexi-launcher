@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "registryVersion": "2026.11.22-66-souls-approved",
-  "companionHash": "5a68863aec6a97d0",
+  "companionHash": "842c4b1e4f03b423",
   "trustSpellBaseId": 896,
   "trustSpellLastSoulId": 961,
   "trustSpellMaxId": 1023,
@@ -822,7 +822,7 @@
       "iconAsset": "assets/crystals/azurebastion.png",
       "iconId": 22,
       "iconIdV2": 1000,
-      "description": "Chrysalis (BLU Tank) - Monster-forged frontliner (Lv10+): grants early Dual Wield at Lv.10+, 100% Spell Interruption..."
+      "description": "Chrysalis (BLU Tank) - Manifest monster grafts on your fists. Guard incoming blows and build Chitin Carapace with..."
     },
     {
       "spellId": 944,

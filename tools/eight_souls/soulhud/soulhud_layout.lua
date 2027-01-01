@@ -1129,6 +1129,23 @@ BESPOKE.musician = function(kv)
 end
 
 BESPOKE.minstrel = function(kv)
+    if kv and kv.notes ~= nil then
+        local notes = num(kv, 'notes')
+        local guard = num(kv, 'guard_rem')
+        local bar = timerBar('aria', 'Iron Aria', num(kv, 'iron_aria_rem'), 'Idle', 15)
+        if guard > 0 then bar = timerBar('guard', 'Captive Audience', guard, 'Idle', 6) end
+        local right = 'COVERED'
+        if num(kv, 'shadows') > 0 then
+            right = 'SHADOWS'
+        elseif notes <= 1 then
+            if num(kv, 'min_cd') == 0 then right = 'MINNE'
+            elseif num(kv, 'pae_cd') == 0 then right = 'PAEON'
+            elseif num(kv, 'mam_cd') == 0 and num(kv, 'mambo') > 0 then right = 'MAMBO'
+            else right = 'RECHARGING' end
+        end
+        return { pips = pips('Notes', notes, 4, 'azure', notes == 4, right), bar = bar }
+    end
+    -- Older servers send only hymn flags.
     local minne   = num(kv, 'minne') > 0
     local paeon   = num(kv, 'paeon') > 0
     local scherzo = num(kv, 'scherzo') > 0

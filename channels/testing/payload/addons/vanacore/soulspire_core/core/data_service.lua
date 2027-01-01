@@ -1242,7 +1242,7 @@ DataService.SOUL_ELIGIBLE_SKILLS = {
     -- BLU
     blu_dps         = { 3, 11 },
     blu_healer      = { 3, 11 },
-    blu_tank        = { 3, 11 },
+    blu_tank        = { 1 },
     -- COR
     cor_ranged_dps  = { 26 },
     cor_tank        = { 3 },
