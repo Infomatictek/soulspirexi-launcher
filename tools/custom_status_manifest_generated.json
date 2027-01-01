@@ -1798,7 +1798,7 @@
       "aliases": [],
       "name": "commander_martial_focus",
       "displayName": "Martial Focus",
-      "tooltip": "Amplify your equipped weapon masteries.",
+      "tooltip": "Your weapon bonuses are stronger. A dagger gives even more TP per melee hit.",
       "flags": [
         "DISPELABLE",
         "DEATH",

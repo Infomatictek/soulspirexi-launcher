@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.125",
+  "manifestVersion": "2.2.3-testing.126",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
     "version": "main-df423d1ab045",
@@ -9,7 +9,7 @@
     "commit": "df423d1ab0457707b676d0c8d2d2f2c90000b89f",
     "dockerImage": "soulspirexi/server:main",
     "crystalJobsHooks": 27,
-    "notes": "The English battle log shows nearby players’ Soul weapon skills and job abilities. Close VanaCore and run Sync / Repair on Testing."
+    "notes": "Commander now explains what each equipped weapon gives you, how bonuses combine, and what Martial Focus strengthens. Close VanaCore and run Sync / Repair on Testing."
   },
   "serverName": "SoulspireXI",
   "tagline": "Soul Crystals • Soul Actions • Faerie Companions",
@@ -53,7 +53,7 @@
       "category": "dat",
       "sourcePath": "channels/testing/payload/dat-overlay/ROM/119/57.DAT",
       "targetPath": "ROM/119/57.DAT",
-      "sha256": "d56f3cdce6598af21d4a77fc4ddb404cc27b5b2d4c1d8e8807083f6e48754502",
+      "sha256": "abf27895e03c60d3973711c48898edf2abb9259898a6abe66d7c64ae65ccad3a",
       "size": 4208640
     },
     {
@@ -81,7 +81,7 @@
       "category": "dat",
       "sourcePath": "channels/testing/payload/dat-overlay/ROM/181/74.DAT",
       "targetPath": "ROM/181/74.DAT",
-      "sha256": "185f5b100caa46458b635dda27dab3b15c3ba2f5903238a3bb6f71d3042354ab",
+      "sha256": "920af70a1cf1a0fcefb6e3678574097f92f915f5ff48acd8da1dedd9d788ba6b",
       "size": 1507392
     },
     {
@@ -5835,8 +5835,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/ashita4/kazenoeye/status_catalog.lua",
       "targetPath": "kazenoeye/status_catalog.lua",
-      "sha256": "59b7e5cab8ac62afc994094a5bbc8dde5fde1217d76aa5454e1f856c03380bd2",
-      "size": 22923
+      "sha256": "551d1d2f2237d8f17e9b5abbaca3edc44fd5fbc9acb4aa4ba1ae29154fe8641c",
+      "size": 22960
     },
     {
       "category": "addon",
@@ -6500,8 +6500,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_soul_actions/data/soul_actions.tsv",
       "targetPath": "soulspire_soul_actions/data/soul_actions.tsv",
-      "sha256": "c1141e11e4a957b928643ff4fcd8bb9ed1b5ef5562ea7c49f69a41b0c159369e",
-      "size": 24595
+      "sha256": "facb1b295225a8573660e30dffddc89df36339b5df7c8af3a2a1783fa22af3dd",
+      "size": 24828
     },
     {
       "category": "addon",
@@ -7921,8 +7921,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_soulhud/status_catalog.lua",
       "targetPath": "soulspire_soulhud/status_catalog.lua",
-      "sha256": "59b7e5cab8ac62afc994094a5bbc8dde5fde1217d76aa5454e1f856c03380bd2",
-      "size": 22923
+      "sha256": "551d1d2f2237d8f17e9b5abbaca3edc44fd5fbc9acb4aa4ba1ae29154fe8641c",
+      "size": 22960
     },
     {
       "category": "addon",
@@ -9692,8 +9692,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/abilities.json",
       "targetPath": "vanacore/soulspire_core/cache/abilities.json",
-      "sha256": "6d331105f789418659c59ad777db1bfab6898bdf1e31a6528a213d3dca84b76b",
-      "size": 506954
+      "sha256": "227189becb2739d26ade3d78abe39d9d65b3dba52a768ebb48a79a5b91a5a348",
+      "size": 507187
     },
     {
       "category": "addon",
@@ -9706,15 +9706,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/manifest.json",
       "targetPath": "vanacore/soulspire_core/cache/manifest.json",
-      "sha256": "d447a7d6870f88334ac14654dfa492bfd4b4cc1ea9ea910edaab56aeafb7fa71",
+      "sha256": "335af412b76f2e8dc0529f3fc0c8026a1d861ae5781fa110926e191c0dbaf21d",
       "size": 1978
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/souls.json",
       "targetPath": "vanacore/soulspire_core/cache/souls.json",
-      "sha256": "3b4fe274f53e086cae69f6d943d3638feaa41db331e384210af90013c85693cd",
-      "size": 134671
+      "sha256": "0ad127e947227d5e0fd507563654cd5dacdbc8feb30ccd9f61b43131e8037a62",
+      "size": 134678
     },
     {
       "category": "addon",
@@ -9944,8 +9944,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-companions.json",
       "targetPath": "vanacore/soulspire_core/data/soul-companions.json",
-      "sha256": "a25ab7f1900b025c87f198fe79baf98c563a45fcfc84b11d288c3321da340767",
-      "size": 37099
+      "sha256": "fb66d4a8a52c2bb14d2b9b6b4cbcb1ae9274c87c2a56c44e4abf239a6bacbe5a",
+      "size": 37097
     },
     {
       "category": "addon",
@@ -9972,8 +9972,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_actions.tsv",
       "targetPath": "vanacore/soulspire_core/data/soul_actions.tsv",
-      "sha256": "022ae20386cc91fb09a174cf39bdb3c3ab87fa552edc6de382aa778e3c0766c4",
-      "size": 126942
+      "sha256": "b876e98c8791f75a2794753f0c244be547195cb8e3a111629bd99623b9023708",
+      "size": 127175
     },
     {
       "category": "addon",
@@ -10133,8 +10133,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/soulhud_tips.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_tips.lua",
-      "sha256": "0c55037c9c00ec049a429b0f6c94715c588bd9f4f0c700e92cac50ba4637facc",
-      "size": 123387
+      "sha256": "28a62df8b7bb4bbeda8ff4c5aa31e13049c2dc1e60b1434deffa301f8ab20bf7",
+      "size": 123970
     },
     {
       "category": "addon",
@@ -10175,8 +10175,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/status_catalog.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/status_catalog.lua",
-      "sha256": "59b7e5cab8ac62afc994094a5bbc8dde5fde1217d76aa5454e1f856c03380bd2",
-      "size": 22923
+      "sha256": "551d1d2f2237d8f17e9b5abbaca3edc44fd5fbc9acb4aa4ba1ae29154fe8641c",
+      "size": 22960
     },
     {
       "category": "addon",
@@ -11232,8 +11232,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_guides.lua",
       "targetPath": "vanacore/soulspire_core/data/soul_guides.lua",
-      "sha256": "bd1c8bfcbf96672b5c97c650ac3d4b3fc3c5988dab54bd0e83e331235c871fa2",
-      "size": 406561
+      "sha256": "acb7f4979cfa209b4073309760b94f7f076d012b461ba3191a7a49a280a84e20",
+      "size": 407399
     },
     {
       "category": "addon",
@@ -13637,8 +13637,8 @@
     "packageCount": 6
   },
   "candidateId": "default-27hook",
-  "version": "2.2.3-testing.125",
-  "notes": "The English battle log shows nearby players’ Soul weapon skills and job abilities. Close VanaCore and run Sync / Repair on Testing.",
+  "version": "2.2.3-testing.126",
+  "notes": "Commander now explains what each equipped weapon gives you, how bonuses combine, and what Martial Focus strengthens. Close VanaCore and run Sync / Repair on Testing.",
   "modernClient": {
     "engine": "vanacore",
     "version": "0.9.57-soulspire",
@@ -13657,7 +13657,7 @@
       "packageSize": 96652937,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "The English battle log shows nearby players’ Soul weapon skills and job abilities. Close VanaCore and run Sync / Repair on Testing."
+      "notes": "Commander now explains what each equipped weapon gives you, how bonuses combine, and what Martial Focus strengthens. Close VanaCore and run Sync / Repair on Testing."
     },
     "compat": {
       "profile": "compat",
@@ -13670,7 +13670,7 @@
       "packageSize": 96652937,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "The English battle log shows nearby players’ Soul weapon skills and job abilities. Close VanaCore and run Sync / Repair on Testing."
+      "notes": "Commander now explains what each equipped weapon gives you, how bonuses combine, and what Martial Focus strengthens. Close VanaCore and run Sync / Repair on Testing."
     },
     "native": {
       "profile": "native",
@@ -13683,10 +13683,10 @@
       "packageSize": 96652937,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "The English battle log shows nearby players’ Soul weapon skills and job abilities. Close VanaCore and run Sync / Repair on Testing.",
+      "notes": "Commander now explains what each equipped weapon gives you, how bonuses combine, and what Martial Focus strengthens. Close VanaCore and run Sync / Repair on Testing.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.125"
+    "manifestVersion": "2.2.3-testing.126"
   },
   "retailCompatibility": [
     {

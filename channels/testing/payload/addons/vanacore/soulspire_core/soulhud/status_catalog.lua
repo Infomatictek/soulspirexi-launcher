@@ -79,7 +79,7 @@ local list = {
     { effectId = 887, iconId = 642, name = 'Relentless Pursuit', tooltip = 'Missed swings improve subsequent accuracy.', isDebuff = false, soulKey = 'berserker', isShared = false },
     { effectId = 888, iconId = 643, name = 'Ruthless Momentum', tooltip = 'Additional Double Attack swings build momentum against the current target.', isDebuff = false, soulKey = 'berserker', isShared = false },
     { effectId = 889, iconId = 644, name = 'Executioner\'s Due', tooltip = 'Missing HP strengthens ordinary attacks and Savage Cleave.', isDebuff = false, soulKey = 'berserker', isShared = false },
-    { effectId = 890, iconId = 645, name = 'Martial Focus', tooltip = 'Amplify your equipped weapon masteries.', isDebuff = false, soulKey = 'commander', isShared = false },
+    { effectId = 890, iconId = 645, name = 'Martial Focus', tooltip = 'Your weapon bonuses are stronger. A dagger gives even more TP per melee hit.', isDebuff = false, soulKey = 'commander', isShared = false },
     { effectId = 891, iconId = 646, name = 'Call to Arms', tooltip = 'Maintain two commands for a short time.', isDebuff = false, soulKey = 'commander', isShared = false },
     { effectId = 892, iconId = 647, name = 'Strike True', tooltip = 'Improve the party’s accuracy.', isDebuff = false, soulKey = 'commander', isShared = false },
     { effectId = 893, iconId = 648, name = 'Press the Attack', tooltip = 'Accelerate attacks and spellcasting.', isDebuff = false, soulKey = 'commander', isShared = false },

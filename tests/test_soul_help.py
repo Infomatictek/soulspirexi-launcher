@@ -46,6 +46,20 @@ for _, guide in ipairs(guides) do
     assert(k == 'bishop' or counter ~= timer, k)
     assert(not table.concat(guide.lines, ' '):find('Earlier build',1,true), k)
 end
+local cmd = tips.soul(roster.get('commander'), {kv={},lvl=10})
+assert(cmd.lines[1].text:find('automatically'))
+local mixed = help('commander','pips',{main_skill=3,sub_skill=2,ranged_skill=25})
+assert(mixed:find('Sword gives melee weapon skills') and mixed:find('Dagger earns more TP'))
+assert(mixed:find('Bow boosts shot damage'))
+local swapped = help('commander','pips',{main_skill=8,ranged_skill=26})
+assert(swapped:find('Polearm raises the melee hit rate cap') and swapped:find('crossbow shots only'))
+assert(not swapped:find('Dagger') and not swapped:find('Sword'))
+for id, effect in pairs({[1]='fist weapon',[4]='maximum melee damage',[5]='Double Attack',
+        [6]='raises Attack',[7]='minimum melee damage',[11]='magic damage',[12]='Skillchains'}) do
+    assert(help('commander','pips',{main_skill=id}):find(effect,1,true), id)
+end
+assert(help('commander','pips',{}):find('no mastery'))
+assert(cat.byEffectId[890].tooltip:find('more TP per melee hit'))
 local idle = help('bishop','bar',{})
 assert(idle:find('Banish') and idle:find('Sanctuary Pulse') and idle:find('shield'))
 assert(help('bishop','pips',{grace=2}):find('Gain 1 more'))
@@ -173,6 +187,47 @@ assert(width==16)
         row = bytes(b ^ mask for b in data[start:start + stride])
         offset = struct.unpack_from("<I", row, 4)[0]
         return row[offset + 28:].split(b"\0", 1)[0].decode("ascii")
+
+    def test_commander_mastery_help(self):
+        def descriptions(path):
+            rows = (line.split("\t") for line in path.read_text().splitlines()
+                    if line.startswith("commander\tability\t"))
+            return {int(row[2]): row[4] for row in rows}
+
+        menu = descriptions(CORE / "data/soul_actions.tsv")
+        ashita = descriptions(CORE.parents[1] / "ashita4/soulspire_soul_actions/data/soul_actions.tsv")
+        souls = json.loads((CACHE / "souls.json").read_bytes())["souls"]
+        commander = next(s for s in souls if s["id"] == "war_support")
+        self.assertIn("automatically", commander["summary"])
+        self.assertIn("dagger", commander["highlights"][0])
+        self.assertIn("12 weapon types", commander["weaponModeLabel"])
+        entries = json.loads((CACHE / "abilities.json").read_bytes())["entries"]
+        cache = {e["actionId"]: e["description"] for e in entries if e["soulId"] == "war_support"}
+        for slot, phrase in {1676: "highest skill cap", 1756: "more TP per melee hit",
+                             1757: "shield or empty off hand", 1554: "no attack speed",
+                             1006: "3 minutes"}.items():
+            with self.subTest(slot=slot):
+                self.assertIn(phrase, menu[slot])
+                self.assertEqual(menu[slot], cache[slot])
+                self.assertEqual(menu[slot], ashita[slot])
+                if slot != 1554:  # Dual Wield uses shared native text and a Soul-specific overlay.
+                    self.assertEqual(menu[slot], self.dat_text(74, slot))
+        packaged = (CORE / "soulhud/soulhud_tips.lua").read_text()
+        template = (ROOT / "tools/eight_souls/soulhud/soulhud_tips.lua").read_text()
+        for text in (packaged, template):
+            self.assertIn("local warriorSkills =", text)
+        self.assertEqual(packaged.split("local warriorSkills =", 1)[1].split("E.berserker =", 1)[0],
+                         template.split("local warriorSkills =", 1)[1].split("E.berserker =", 1)[0])
+        status = json.loads((ROOT / "tools/custom_status_manifest.json").read_bytes())
+        focus = next(e["tooltip"] for e in status["effects"] if e["effectId"] == 890)
+        for path in ("ashita4/kazenoeye", "ashita4/soulspire_soulhud", "vanacore/soulspire_core/soulhud"):
+            catalog = (CORE.parents[1] / path / "status_catalog.lua").read_text()
+            row = next(line for line in catalog.splitlines() if "effectId = 890," in line)
+            self.assertIn(f"tooltip = '{focus}'", row)
+        guide = (CORE / "data/soul_guides.lua").read_text().split('key = "commander"', 1)[1].split("} },", 1)[0]
+        self.assertIn("Weapon / Mastery effect", guide)
+        self.assertIn("Polearm / Raise the maximum chance", guide)
+        self.assertIn("Bare fists give no bonus", guide)
 
     def test_dervish_exclusive_command_resources(self):
         rows = [line.split("\t") for line in (CORE / "data/soul_actions.tsv").read_text().splitlines()

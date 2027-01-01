@@ -1,6 +1,6 @@
 {
-  "contentHash": "8c17a7259261",
-  "contentVersion": "2026.11.22-66-souls-approved+8ccf7fd5.8c17a7259261",
+  "contentHash": "6ba4ae3f76ac",
+  "contentVersion": "2026.11.22-66-souls-approved+8ccf7fd5.6ba4ae3f76ac",
   "entitiesVersion": "2026.11.22-phase4-complete",
   "entries": [
     {
@@ -5397,7 +5397,7 @@
     },
     {
       "actionId": 1006,
-      "description": "Amplify your equipped weapon masteries.",
+      "description": "Boost your equipped weapon bonuses for 3 minutes. With a dagger, each melee hit earns even more TP.",
       "id": "war_support_ability_1006",
       "jobKey": "WAR",
       "kind": "ability",
@@ -5496,7 +5496,7 @@
     },
     {
       "actionId": 1676,
-      "description": "Grants A+ proficiency progression with supported offensive weapon families.",
+      "description": "All 12 supported weapon types get the highest skill cap for your level (A+). Bow skill can grow as high as sword skill.",
       "id": "war_support_trait_140",
       "jobKey": "WAR",
       "kind": "trait",
@@ -5507,7 +5507,7 @@
     },
     {
       "actionId": 1756,
-      "description": "Applies the mastery of each equipped, eligible weapon family.",
+      "description": "Daggers give more TP per melee hit. Swords make melee weapon skills count as if you spent more TP. Both work together.",
       "id": "war_support_trait_220",
       "jobKey": "WAR",
       "kind": "trait",
@@ -5518,7 +5518,7 @@
     },
     {
       "actionId": 1757,
-      "description": "Modifies weapon mastery bonuses according to your weapon configuration.",
+      "description": "A shield or empty off hand boosts your one-handed weapon bonus. Two one-handed weapons give both regular bonuses.",
       "id": "war_support_trait_221",
       "jobKey": "WAR",
       "kind": "trait",
@@ -5529,7 +5529,7 @@
     },
     {
       "actionId": 1554,
-      "description": "Allows two eligible one-handed weapons. Commander grants no innate delay reduction.",
+      "description": "Equip two one-handed weapons. Mix types to combine bonuses or match them to stack one. This adds no attack speed.",
       "id": "war_support_trait_18",
       "jobKey": "WAR",
       "kind": "trait",
