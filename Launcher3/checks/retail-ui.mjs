@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { setImmediate as tick } from "node:timers/promises";
 const app=readFileSync(new URL("../dist/app.js",import.meta.url),"utf8");
 const html=readFileSync(new URL("../web/index.html",import.meta.url),"utf8");
-for(const mode of ["new","wizard","blocked","copy-setup","optout","outdated","copy-play","failed","current","offline","unmanaged","restarting","unavailable","login"]){
+for(const mode of ["new","wizard","blocked","retry-wizard","copy-setup","optout","outdated","copy-play","failed","current","offline","unmanaged","restarting","unavailable","login"]){
   const controls=new Map(), calls=[];
   const node=id=>{
     if(!controls.has(id)) controls.set(id,{
@@ -18,7 +18,7 @@ for(const mode of ["new","wizard","blocked","copy-setup","optout","outdated","co
   };
   const document={getElementById(id){assert.ok(html.includes('id="'+id+'"'),id);return node(id)},
     querySelector:node,querySelectorAll(){return []},createElement:node};
-  const fresh=["new","wizard","blocked","copy-setup","optout"].includes(mode);
+  const fresh=["new","wizard","blocked","retry-wizard","copy-setup","optout"].includes(mode);
   let installed=!fresh, managed=!fresh&&mode!=="unmanaged",tried=false;
   const copy={gamePath:"C:\\Local\\Game",polPath:"C:\\Local\\Viewer",localCopy:true,registered:false,gameFound:true,viewerFound:true};
   let relocated=false;
@@ -51,7 +51,8 @@ for(const mode of ["new","wizard","blocked","copy-setup","optout","outdated","co
         return managed?{game:current,viewer:current}:{skipped:true};
       case "install":
         assert.equal(p.options.agreed,true);
-        assert.equal(p.options.quiet,mode!=="wizard");
+        assert.equal(p.options.quiet,mode!=="wizard" && !(mode==="retry-wizard" && tried));
+        if(mode==="retry-wizard"&&!tried){tried=true;throw Error("Windows Installer 1639")}
         if(mode==="blocked"&&!tried){tried=true;throw Error("Approval declined")}
         installed=true;
         break;
@@ -74,8 +75,14 @@ for(const mode of ["new","wizard","blocked","copy-setup","optout","outdated","co
     node("retail-wizard").checked=mode==="wizard";
     node("retail-auto").checked=mode!=="optout";
     node("retail-start").click();await tick();
-    if(mode==="blocked"){
+    if(mode==="blocked" || mode==="retry-wizard"){
       assert(!calls.includes("autopatch"));
+      if(mode==="retry-wizard"){
+        assert.match(node("retail-message").textContent,/1639/);
+        assert.equal(node("retail-get").hidden,false);
+        assert.equal(node("retail-start").textContent,"Agree & install");
+        node("retail-wizard").checked=true;
+      }
       node("retail-start").click();await tick();
     }
     assert.equal(node("retail-start").textContent,"Play",node("retail-message").textContent);

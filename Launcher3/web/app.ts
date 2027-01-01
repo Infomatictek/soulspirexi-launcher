@@ -178,7 +178,7 @@ async function refresh() {
     const data = await request<Data>("refresh");
     text("status", data.summaryText);
     $("refresh").classList.toggle("online", data.isOnline);
-    text("version", "Preview 13 · " + data.manifestVersion);
+    text("version", "Preview 15 · " + data.manifestVersion);
     patch = [
       {
         date: "VANACORE  /  " + data.tag,
@@ -212,7 +212,7 @@ async function load(save?: Record<string, unknown>, initial = false) {
   $("prod").hidden = !model.serverTarget;
   $<HTMLInputElement>("prod").querySelector("input")!.checked = false;
   $("rollback").hidden = !model.rollback;
-  text("version", model.updateChannel ? "Testing · Preview 13" : "Stable · Preview 13");
+  text("version", model.updateChannel ? "Testing · Preview 15" : "Stable · Preview 15");
   needsGame = !model.gameInstalled;
   retailManaged = !!model.retailManaged;
   text("play", needsGame ? "SET UP" : "PLAY");
