@@ -160,7 +160,7 @@ diviner	ability	859	Meridian Shift	Move the anchor to your current position and 
 diviner	spell	159	Ley Spark	Strike one enemy with earth magic. Costs 4 MP. 5s recast.
 diviner	spell	783	Lay Meridian	Anchor a point beneath you. Move 3-15 yalms away to form an accuracy corridor for your party. Costs 0 MP. 18s recast.
 commander	ability	544	Warcry	Raises attack, ranged attack and magic attack for nearby party members. Shares the battlefield command recast.
-commander	ability	1006	Martial Focus	Amplify your equipped weapon masteries.
+commander	ability	1006	Martial Focus	Boost your equipped weapon bonuses for 3 minutes. With a dagger, each melee hit earns even more TP.
 commander	ability	1007	Call to Arms	Maintain two commands for a short time.
 commander	ability	1008	Strike True	Improve the party's accuracy.
 commander	ability	1009	Press the Attack	Accelerate attacks and spellcasting.
@@ -169,10 +169,10 @@ commander	ability	1010	Rally	Increase the party's Store TP.
 commander	ability	1011	Defy Adversity	Protect wounded allies.
 commander	ability	1013	Hold the Opening	Extend an eligible skillchain opening.
 commander	ability	1012	Fight Through It	Suppress debilitating effects.
-commander	ability	1676	Universal Mastery	Grants A+ proficiency progression with supported offensive weapon families.
-commander	ability	1756	Adaptive Mastery	Applies the mastery of each equipped, eligible weapon family.
-commander	ability	1757	Martial Specialization	Modifies weapon mastery bonuses according to your weapon configuration.
-commander	ability	1554	Dual Wield	Allows two eligible one-handed weapons. Commander grants no innate delay reduction.
+commander	ability	1676	Universal Mastery	All 12 supported weapon types get the highest skill cap for your level (A+). Bow skill can grow as high as sword skill.
+commander	ability	1756	Adaptive Mastery	Daggers give more TP per melee hit. Swords make melee weapon skills count as if you spent more TP. Both work together.
+commander	ability	1757	Martial Specialization	A shield or empty off hand boosts your one-handed weapon bonus. Two one-handed weapons give both regular bonuses.
+commander	ability	1554	Dual Wield	Equip two one-handed weapons. Mix types to combine bonuses or match them to stack one. This adds no attack speed.
 commander	ability	1758	Commanding Authority	Successful eligible combat actions refresh your active battlefield commands.
 berserker	ability	912	Bloodlust Surge	Strengthens your attacks and lowers your defense.
 berserker	ability	913	Savage Cleave	Strike one enemy and suffer nonlethal recoil.

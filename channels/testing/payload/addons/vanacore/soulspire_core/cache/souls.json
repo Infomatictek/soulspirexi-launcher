@@ -1,11 +1,11 @@
 {
-  "contentHash": "8c17a7259261",
-  "contentVersion": "2026.11.22-66-souls-approved+8ccf7fd5.8c17a7259261",
+  "contentHash": "c2e239605aed",
+  "contentVersion": "2026.11.22-66-souls-approved+b58ee024.c2e239605aed",
   "entitiesVersion": "2026.11.22-phase4-complete",
   "idLockStatus": "locked",
   "minCoreSchemaVersion": 1,
   "packageId": "souls",
-  "registryHash": "8ccf7fd5deddfbce",
+  "registryHash": "b58ee02493e8fa07",
   "registryVersion": "2026.11.22-66-souls-approved",
   "schemaVersion": 1,
   "souls": [
@@ -29,7 +29,7 @@
       "canonicalKey": "commander",
       "displayName": "Commander",
       "highlights": [
-        "Choose a weapon mastery for the fight. Equip two different one-handed weapons to combine their masteries.",
+        "A sword boosts melee weapon skills. Add a shield for a stronger bonus or a dagger for more TP per hit.",
         "Use Strike True for accuracy or Press the Attack for speed. Land attacks to refresh your commands.",
         "Stay within 20 yalms of allies. Call to Arms lets you maintain two commands for a short time."
       ],
@@ -45,7 +45,7 @@
       "roleCategory": "support",
       "roleLabel": "Active Tactical Buffer",
       "spellIds": [],
-      "summary": "Choose weapon masteries and sustain battlefield commands through successful attacks.",
+      "summary": "Weapons grant bonuses automatically. Land hits to keep your party commands active.",
       "traitIds": [
         "war_support_trait_140",
         "war_support_trait_220",
@@ -54,7 +54,7 @@
         "war_support_trait_222"
       ],
       "weaponMode": "vanilla",
-      "weaponModeLabel": "Adaptable weapon masteries"
+      "weaponModeLabel": "12 weapon types with automatic bonuses"
     },
     {
       "abbreviation": "BRZ",

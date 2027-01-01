@@ -63,7 +63,13 @@ class TestingKits(unittest.TestCase):
         self.assertIn("Ni (Lv30, 3 clones)", tips)
         self.assertIn("Ni at Lv30", tips)
         guides = (CORE / "data/soul_guides.lua").read_text(encoding="utf8")
-        self.assertEqual(guides.count("Lv. 10, 20, 40, 50, and 75"), 3)
+        for key in ("commander", "berserker", "spartan"):
+            guide = guides.split(f'key = "{key}"', 1)[1].split("} },", 1)[0]
+            if key == "commander":
+                self.assertIn("from Lv. 10", guide)
+                self.assertIn("levels 20, 40, 50 and 75", guide)
+            else:
+                self.assertIn("Lv. 10, 20, 40, 50, and 75", guide)
 
     def test_every_character_reference_is_current_and_scoped(self):
         self.assertEqual(len({s["id"] for s in self.souls}), 66)

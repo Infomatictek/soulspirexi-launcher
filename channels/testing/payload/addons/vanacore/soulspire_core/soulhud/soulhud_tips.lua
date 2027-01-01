@@ -126,8 +126,8 @@ local SOULS = {
         p = 'Trade armor bonuses for offense. Condemn one foe and answer its attacks with a great sword strike.',
         scale = 'Steel and Light share one accuracy check. When the enemy injures your party, Indictment adds Light to your next damaging sword action.',
     },
-    commander      = { w = 'Any weapon', p = 'Choose a weapon mastery and a battlefield command. Land attacks to extend your command and open skillchains for allies.',
-        scale = "Hits refresh your commands. Call to Arms lets you maintain two at once." },
+    commander      = { w = '12 weapon types', p = 'Weapon bonuses apply automatically. Carry a shield to boost a sword or swap it for a dagger to gain more TP per hit. Land hits to keep your party command active.',
+        scale = "All 12 weapon types have an A+ skill cap. Martial Focus boosts your weapon bonuses for 3 minutes. Call to Arms lets you maintain two commands." },
     berserker      = { w = 'Dual Great Axes', p = 'Additional melee swings deal damage without granting TP. Time Savage Cleave around incoming damage and healing.',
         scale = "Extra Double Attack swings add damage without TP. Bloodlust Surge asks you to manage Savage Cleave recoil." },
     spartan        = { w = 'Polearm and shield', p = 'Build Grit through combat. Time Brace against incoming attacks and use Provoke to recover threat.',
@@ -386,9 +386,22 @@ E.oathbreaker = {
     },
 }
 
-local warriorSkills = { [1]='Hand-to-Hand',[2]='Dagger',[3]='Sword',[4]='Great Sword',[5]='Axe',[6]='Great Axe',[7]='Scythe',[8]='Polearm',[11]='Club',[12]='Staff',[25]='Bow',[26]='Marksmanship' }
+local warriorSkills = {
+    [1] = 'Hand-to-Hand ignores some Defense with a fist weapon',
+    [2] = 'Dagger earns more TP per melee hit',
+    [3] = 'Sword gives melee weapon skills extra effective TP',
+    [4] = 'Great Sword raises maximum melee damage',
+    [5] = 'Axe increases Double Attack chance',
+    [6] = 'Great Axe raises Attack',
+    [7] = 'Scythe raises minimum melee damage',
+    [8] = 'Polearm raises the melee hit rate cap',
+    [11] = 'Club turns part of normal melee damage into magic damage',
+    [12] = 'Staff boosts Skillchains you close in melee',
+    [25] = 'Bow boosts shot damage',
+    [26] = 'Marksmanship speeds up crossbow shots only',
+}
 local function masterySlot(kv, key)
-    return warriorSkills[num(kv,key)] or 'None'
+    return warriorSkills[num(kv,key)] or 'no mastery'
 end
 local supportFamilies = { 'attack', 'ranged attack', 'magic attack', 'accuracy', 'ranged accuracy', 'magic accuracy',
     'attack speed', 'cast speed', 'TP gain', 'protection', 'debuff suppression', 'Defiance' }
@@ -401,7 +414,7 @@ local function componentNames(mask)
 end
 E.commander = {
     pips={core='Issue a battlefield command. Land attacks to keep it active.',live=function(c)
-        return ('Second command %ds. Main %s. Sub %s. Ranged %s. Your effective components: %s. Suppressed: %s.'):format(
+        return ('Second command %ds. Main - %s. Off hand - %s. Ranged - %s. Active: %s. Suppressed: %s.'):format(
             num(c.kv,'shout2_rem'),masterySlot(c.kv,'main_skill'),masterySlot(c.kv,'sub_skill'),masterySlot(c.kv,'ranged_skill'),
             componentNames(num(c.kv,'eff')),componentNames(num(c.kv,'sup')))
     end},

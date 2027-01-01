@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "registryVersion": "2026.11.22-66-souls-approved",
-  "companionHash": "57211c5e61f3518c",
+  "companionHash": "8f52ba5f17bde195",
   "trustSpellBaseId": 896,
   "trustSpellLastSoulId": 961,
   "trustSpellMaxId": 1023,
@@ -23,7 +23,7 @@
       "iconAsset": "assets/crystals/commander.png",
       "iconId": 22,
       "iconIdV2": 1014,
-      "description": "Commander (WAR Support) - Choose weapon masteries and sustain battlefield commands through successful attacks."
+      "description": "Commander (WAR Support) - Weapons grant bonuses automatically. Land hits to keep your party commands active."
     },
     {
       "spellId": 897,
