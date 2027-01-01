@@ -9867,8 +9867,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/soulhud_bridge.lua",
       "targetPath": "vanacore/soulspire_core/core/soulhud_bridge.lua",
-      "sha256": "a5ce92827a5113755ea4a7588f08d3964ec371f0b877548bac167a0d9a723523",
-      "size": 22599
+      "sha256": "05cc729731d8aa194cbdd294aaa915715f308664494db065a62babe0d78e8c9a",
+      "size": 22850
     },
     {
       "category": "addon",

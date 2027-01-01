@@ -85,9 +85,19 @@ local roster = require('soulhud.soulhud_roster')
 bridge:handle_command('demo war_support')
 assert(bridge.demo_key == nil)
 bridge.dev_mode = true
+local layout = require('soulhud.soulhud_layout')
+local resets = 0
+bridge.gauge_mod = {reset = function() resets = resets + 1 end}
+bridge:handle_command('demo WAR_SUPPORT')
+bridge:handle_command('demooff')
+assert(bridge:handle_command('demo commander') == 'Unknown Soul role ID.')
+assert(bridge.demo_key == 'commander' and resets == 1)
+bridge:handle_command('demo')
+assert(bridge.demo_key == nil and resets == 2)
 assert(#roster.list == 66)
 for _, row in ipairs(roster.list) do
     bridge:handle_command('demo ' .. row.id)
+    assert(layout.hasBespoke(roster.get(row.id).key), row.id)
     assert(bridge.demo_key == row.key and roster.get(row.id) == row, row.id)
 end
 bridge:handle_command('demo off')

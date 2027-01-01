@@ -397,7 +397,7 @@ function M:refresh(now)
         self.last_soul = effective_key
         self:ensure_runtime(effective_key)
         if self.registry_mod and self.active_def and self.active_rt then
-            self.registry_mod.applyServerData(self.active_def, self.active_rt, st.kv, ts)
+            self.registry_mod.applyServerData(self.active_def, self.active_rt, effective_key == st.soul_key and st.kv or {}, ts)
             if type(vana) == 'table' and vana.game and type(vana.game.recasts) == 'function' then
                 local okR, recasts = pcall(vana.game.recasts)
                 if okR and type(recasts) == 'table' then
@@ -417,6 +417,13 @@ function M:refresh(now)
             self.registry_mod.tickTimers(self.active_def, self.active_rt, ts)
         end
     end
+end
+
+function M:set_demo(key)
+    if self.demo_key ~= key and self.gauge_mod and self.gauge_mod.reset then
+        self.gauge_mod.reset()
+    end
+    self.demo_key = key
 end
 
 function M:handle_command(args)
@@ -478,18 +485,18 @@ function M:handle_command(args)
             return string.format('Soul HUD opacity set to %.2f.', v)
         end
         return 'Usage: /soulhud opacity <0.2..1.0>'
-    elseif low:sub(1, 4) == 'demo' then
+    elseif low == 'demo' or low:match('^demo%s') then
         if not self.dev_mode then
             return 'Soul HUD demo preview requires developer mode (/soulspire devmode on).'
         end
-        local target = trim(a:sub(5))
+        local target = trim(low:sub(5))
         if target == '' or string.lower(target) == 'off' then
-            self.demo_key = nil
+            self:set_demo(nil)
             return 'Soul HUD demo preview cleared.'
         end
         local resolved = self:resolve_soul_key(target)
         if resolved == '' then return 'Unknown Soul role ID.' end
-        self.demo_key = resolved
+        self:set_demo(resolved)
         return 'Soul HUD demo preview set to ' .. target .. '.'
     end
     return 'Soul HUD commands: /soulhud [config|lock|unlock|minimal|standard|expanded|auto|show|hide|scale <n>|opacity <n>|reset]'
@@ -529,7 +536,7 @@ function M:render(imgui, hub_open)
         local buffs = (self.buffstrip_mod and self.buffstrip_mod.buffs) or {}
         local ctx = {
             soulKey           = soul_key,
-            kv                = st.kv or {},
+            kv                = soul_key == st.soul_key and st.kv or {},
             def               = self.active_def,
             rt                = self.active_rt,
             buffs             = buffs,
