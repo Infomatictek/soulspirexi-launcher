@@ -16,7 +16,7 @@
     "packageSize": 96652866,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Level 10 Spartans can spend Grit on Driving Thrust or Sweeping Spear from Job Abilities. Battle Instinct helps plan a five-second Brace with a 25-second recast. Close VanaCore and run Sync / Repair on Testing."
+    "notes": "Soul Sanctum now shows estimated capability ratings for reworked Souls. Hover over any rating for an explanation. Open Guides to see both Fangbound modes. Close VanaCore and run Sync / Repair on Testing."
   },
   "compat": {
     "profile": "compat",
@@ -29,7 +29,7 @@
     "packageSize": 96652866,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Level 10 Spartans can spend Grit on Driving Thrust or Sweeping Spear from Job Abilities. Battle Instinct helps plan a five-second Brace with a 25-second recast. Close VanaCore and run Sync / Repair on Testing."
+    "notes": "Soul Sanctum now shows estimated capability ratings for reworked Souls. Hover over any rating for an explanation. Open Guides to see both Fangbound modes. Close VanaCore and run Sync / Repair on Testing."
   },
   "native": {
     "profile": "native",
@@ -42,8 +42,8 @@
     "packageSize": 96652866,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Level 10 Spartans can spend Grit on Driving Thrust or Sweeping Spear from Job Abilities. Battle Instinct helps plan a five-second Brace with a 25-second recast. Close VanaCore and run Sync / Repair on Testing.",
+    "notes": "Soul Sanctum now shows estimated capability ratings for reworked Souls. Hover over any rating for an explanation. Open Guides to see both Fangbound modes. Close VanaCore and run Sync / Repair on Testing.",
     "independentFlintlockModels": true
   },
-  "manifestVersion": "2.2.3-testing.128"
+  "manifestVersion": "2.2.3-testing.129"
 }
