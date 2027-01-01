@@ -14,6 +14,7 @@
 -- Preserves 100% of server-authoritative OXTL v1/v2 protocols, unlock rules, costs,
 -- Skillchain Forging mechanics, gamepad/keyboard focus navigation, and sync honesty.
 
+local registry = require('core.soul_registry_generated')
 local imgui = require('imgui')
 local okArt, art = pcall(require, 'art')
 if not okArt then art = nil end
@@ -481,10 +482,8 @@ local function drawSoulforgeBanner(state, action, L, x, y, w, h, nav, standalone
     local medR = math.floor(math.min(30 * s, (h - 14) * 0.5))
     local medX = x + 18 * s + medR
     local medY = y + h * 0.5
-    local soulIconName = nil
-    if state.specKey and state.specKey ~= '' and state.specKey ~= 'base' then
-        soulIconName = tostring(state.specKey)
-    end
+    local soul = registry.byId[state.specKey]
+    local soulIconName = soul and soul.internalKey
     local soulTex = soulIconName and getTex(nav, soulIconName, 'crystalsocket') or nil
     F.drawCrystalMedallion(dl, medX, medY, medR, {
         texId = soulTex,

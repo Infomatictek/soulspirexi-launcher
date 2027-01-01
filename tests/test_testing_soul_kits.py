@@ -20,8 +20,7 @@ class TestingKits(unittest.TestCase):
     def setUpClass(cls):
         cls.souls = json.loads((CORE / "cache/souls.json").read_bytes())["souls"]
         cls.entries = json.loads((CORE / "cache/abilities.json").read_bytes())["entries"]
-        cls.aliases = {key: s["id"] for s in cls.souls
-                       for key in (s["internalKey"], s["canonicalKey"], *s["legacyAliases"])}
+        cls.ids = {s["id"] for s in cls.souls}
 
     def test_level_30_menu_and_chain(self):
         try:
@@ -63,9 +62,9 @@ class TestingKits(unittest.TestCase):
         self.assertIn("Ni (Lv30, 3 clones)", tips)
         self.assertIn("Ni at Lv30", tips)
         guides = (CORE / "data/soul_guides.lua").read_text(encoding="utf8")
-        for key in ("commander", "berserker", "spartan"):
+        for key in ("war_support", "war_dps", "war_tank"):
             guide = guides.split(f'key = "{key}"', 1)[1].split("} },", 1)[0]
-            if key == "commander":
+            if key == "war_support":
                 self.assertIn("from Lv. 10", guide)
                 self.assertIn("levels 20, 40, 50 and 75", guide)
             else:
@@ -98,14 +97,16 @@ class TestingKits(unittest.TestCase):
                 index[key] = e
         levels = {}
         for alias, kind, number, level, rule in rows("visibility.tsv"):
-            key = (self.aliases[alias], kind, int(number))
+            self.assertIn(alias, self.ids)
+            key = (alias, kind, int(number))
             self.assertNotIn(key, levels)
             if rule == "unlock" and 10 <= int(level) < 75:
                 self.assertEqual(int(level) % 10, 0, key)
             levels[key] = int(level) if rule == "unlock" else None
         seen = set()
         for alias, kind, number, name, help_text, *_ in rows("soul_actions.tsv"):
-            key = (self.aliases[alias], kind, int(number))
+            self.assertIn(alias, self.ids)
+            key = (alias, kind, int(number))
             self.assertNotIn(key, seen)
             seen.add(key)
             self.assertEqual(index[key]["name"], name, key)
@@ -146,7 +147,7 @@ class TestingKits(unittest.TestCase):
         if not lua:
             self.skipTest("Lua interpreter unavailable")
         subprocess.run([lua, "-e", """
-            local guide = require('modules.soul_guide').open('crimsonduelist', 'RDM')
+            local guide = require('modules.soul_guide').open('rdm_tank', 'RDM')
             guide.reference = true
             assert(table.concat(guide:paragraphs(), ' '):find('Thorn Magic by level'))
             guide.service = { get_abilities_for_soul = function() return {
@@ -165,16 +166,17 @@ class TestingKits(unittest.TestCase):
             local layout = dofile('soulhud/soulhud_layout.lua')
             local roster = require('data.soul_guides')
             local guide = require('modules.soul_guide')
+            local registry = require('core.soul_registry_generated')
             assert(#roster == 66)
             for i, row in ipairs(roster) do
                 assert(guide.open(row.id).index == i)
                 assert(guide.open(row.key).index == i)
-                assert(layout.hasBespoke(row.key), row.key)
+                assert(layout.hasBespoke(registry.resolve(row.id).internalKey), row.key)
                 for _, part in ipairs({'bar', 'pips'}) do
-                    assert(tips.element(row.key, part, {kv={}}), row.key)
+                    assert(tips.element(registry.resolve(row.id).internalKey, part, {kv={}}), row.key)
                 end
             end
-            assert(roster[guide.open('aegistemplar').index].name == 'Martyr')
+            assert(roster[guide.open('pld_tank').index].name == 'Martyr')
             local defs = {}
             for _, file in ipairs({'cor_flintlock','cor_gambler','dnc_mirage_sentinel','ox_effect_souls'}) do
                 dofile('soulhud/souls/' .. file .. '.lua')({registerSoul=function(d) defs[d.key]=d end})
@@ -199,16 +201,16 @@ class TestingKits(unittest.TestCase):
             assert(defs.flintlock.resources[3].timerKey=='chamber_rem')
             local bridge = require('core.soulhud_bridge').new('', '')
             local function decode(key, fields)
-                bridge:_apply_hud_payload(key,4,true,{h1=fields,eq1='v'},1)
+                bridge:_apply_hud_payload(key,registry.resolve(key).jobId,true,{h1=fields,eq1='v'},1)
                 assert(bridge.state.kv.eq1=='v')
                 return bridge.state.kv
             end
-            local c=decode('channeler','1,crisis,2,3,hostile_cast,4,5,6,7,15,8,9,1')
+            local c=decode('blm_support','1,crisis,2,3,hostile_cast,4,5,6,7,15,8,9,1')
             assert(c.trans_rem=='15' and c.enemy_kind=='hostile_cast')
-            local a=decode('astromancer','30,2,-50,200,1200,1080,1200,6,10,22,4,7,90')
+            local a=decode('blm_dps','30,2,-50,200,1200,1080,1200,6,10,22,4,7,90')
             assert(a.rb_granted=='1080' and a.we_bonus=='22' and a.aether_cd=='90')
-            assert(decode('berserker','2,3,4,1,6,7,8,9,10,11,12,13').due_rem=='13')
-            assert(decode('necromancer','1,wight,,90,0,0,0,1,2,3,4').thrall_hpp=='90')
-            bridge:_apply_hud_payload('channeler',4,true,{trans_rem='5'},2)
+            assert(decode('war_dps','2,3,4,1,6,7,8,9,10,11,12,13').due_rem=='13')
+            assert(decode('blm_tank','1,wight,,90,0,0,0,1,2,3,4').thrall_hpp=='90')
+            bridge:_apply_hud_payload('blm_support',4,true,{trans_rem='5'},2)
             assert(bridge.state.kv.trans_rem=='5' and not bridge.state.kv.enemy_kind)
         """], cwd=CORE, check=True)

@@ -4,7 +4,7 @@ local Character = require('modules.character')
 local roster = require('data.soul_guides')
 local F = require('core.foundations')
 assert(#roster == 66)
-local reader = Guide.open('crimsonduelist')
+local reader = Guide.open('rdm_tank')
 assert(roster[reader.index].name == 'Thornveil')
 local seen = {}
 for i = 1, 66 do
@@ -31,7 +31,7 @@ assert(roster[reader.index].name == 'Thornveil')
 local text = table.concat(roster[reader.index].lines)
 assert(text:find('1 MP every 3 seconds', 1, true) and text:find('4% of maximum MP', 1, true))
 for _, lvl in ipairs({10, 20, 30, 40, 50, 60, 70, 75}) do assert(text:find('Lv. ' .. lvl .. ' ', 1, true)) end
-assert(text:find('cannot cast cures or Regen', 1, true) and text:find('Thorn Ward', 1, true))
+assert(text:find('you can cast learned Cure and Regen spells', 1, true) and text:find('Thorn Ward', 1, true))
 assert(not text:find('40% of maximum MP', 1, true))
 local service = { get_abilities_for_soul = function(_, id)
     assert(id == 'rdm_tank')
@@ -45,7 +45,7 @@ local service = { get_abilities_for_soul = function(_, id)
     actions[4].description = 'Shortens another 15s recast.'
     return actions
 end }
-local ref = Guide.open('crimsonduelist', 'RDM', service)
+local ref = Guide.open('rdm_tank', 'RDM', service)
 ref:action('confirm')
 local lines = ref:paragraphs()
 assert(lines[1]:find(' / Recast 90s on activation$', 1))
@@ -57,11 +57,11 @@ assert(details:find('Lv. 10 Test 9 / Ability / 25s recast', 1, true))
 assert(details:find('Detail 9', 1, true) and details:find('Garden of Thorns', 1, true))
 ref:action('confirm')
 assert(ref:paragraphs() == roster[ref.index].lines)
-local fallback = Guide.open('bladewheel')
+local fallback = Guide.open('dnc_dps')
 fallback:action('confirm')
 assert(fallback:paragraphs()[1] == '#Key Mechanics & Stacks')
 local c = setmetatable({ selected_idx = 1, get_entries = function()
-    return {{ key = 'crimsonduelist', branch = 1 }}, {}, 1, 'RDM'
+    return {{ key = 'rdm_tank', branch = 1 }}, {}, 1, 'RDM'
 end }, Character)
 assert(c:on_action('details') and c:has_modal())
 assert(c:on_action('down') and c:on_action('confirm') and c.selected_idx == 1 and not c.confirm_entry)
@@ -103,10 +103,10 @@ for _, entry in ipairs(roster) do
         end
     end
 end
-assert(rated == 28 and Ratings.get('base') == nil and Ratings.get('skyborn') == nil)
-assert(Ratings.get('aegistemplar') == Ratings.get('pld_tank'))
-assert(Ratings.get('war_dps')[1] == 100 and Ratings.get('spartan')[1] == 48)
-assert(Ratings.get('sensei')[1] == 43 and Ratings.get('pld_tank')[3] == 100)
+assert(rated == 28 and Ratings.get('base') == nil and Ratings.get('drg_tank') == nil)
+assert(Ratings.get('aegistemplar') == nil)
+assert(Ratings.get('war_dps')[1] == 100 and Ratings.get('war_tank')[1] == 48)
+assert(Ratings.get('mnk_tank')[1] == 43 and Ratings.get('pld_tank')[3] == 100)
 
 local mx, my, tooltip, drawn, stack, wrapped, blocked = -1, -1, {}, {}, 0, 0, false
 local function noop() end
@@ -163,7 +163,7 @@ inspect()
 assert(#tooltip == 0 and not drawn.Damage)
 mx, my = -1, -1
 
-local guide = Guide.open('huntsman')
+local guide = Guide.open('rng_tank')
 local function guidePage()
     drawn, tooltip = {}, {}
     guide:draw(ui, dl, F, 0, 0, 800, 250, 1)
@@ -182,7 +182,7 @@ assert(drawn[guide.lines[1][1]] and not drawn.Utility)
 guide:action('confirm')
 guidePage()
 assert(guide.ratingRows == 0 and guide.page == 1 and #tooltip == 0)
-guide:select(Guide.open('skyborn').index)
+guide:select(Guide.open('drg_tank').index)
 guidePage()
 assert(drawn['Ratings pending'] and not drawn.Damage)
 print('Soul ratings, selection, modal, guide pagination and hover help passed')
@@ -215,14 +215,14 @@ inspect()
 assert(drawn['12'] and drawn['100'])
 preview.data_service = nil
 preview.crystal_state = { snapshot = function()
-    return {catalog={entries={{id=2, key='aegistemplar'}}}}
+    return {catalog={entries={{id=2, key='pld_tank'}}}}
 end }
 inspect()
 assert(drawn['12'] and drawn['100'])
 preview.crystal_state = nil
 
 -- Check a page that contains both modes, then the transition to guide text.
-guide = Guide.open('huntsman')
+guide = Guide.open('rng_tank')
 for page = 1, 2 do
     guide.page, drawn = page, {}
     guide:draw(ui, dl, F, 0, 0, 800, 290, 1)
@@ -279,7 +279,7 @@ local function hubFrame()
 end
 preview.player_info.main_job, preview.selected_idx = 1, 4
 for _, showGuide in ipairs({false, true}) do
-    preview.guide = showGuide and Guide.open('spartan') or nil
+    preview.guide = showGuide and Guide.open('war_tank') or nil
     mx, my = -1, -1
     hubFrame()
     mx, my = unpack(drawn.Damage)

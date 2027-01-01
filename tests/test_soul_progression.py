@@ -15,12 +15,13 @@ class SoulProgressionTests(unittest.TestCase):
         module = root / "channels/testing/payload/addons/vanacore/soulspire_core/modules/character.lua"
         lua = LuaRuntime()
         lua.globals().Character = lua.execute(module.read_text(encoding="utf-8"))
+        lua.globals().package.path = str(module.parent.parent / "?.lua") + ";" + lua.globals().package.path
         bridge = module.parent.parent / "core/soulhud_bridge.lua"
         lua.globals().Bridge = lua.execute(bridge.read_text(encoding="utf-8"))
         lua.execute("""
             local c = Character.new()
             c.player_info.main_job = 1
-            local hud = { updated_ms = 1, soul_key = 'commander', kv = {sp1 = '175175242575318942'} }
+            local hud = { updated_ms = 1, soul_key = 'war_support', kv = {sp1 = '175175242575318942'} }
             local id = { known = true, job = 1, branch = 1, soul_key = 'other' }
             vana = { soulspire = { hud = function() return hud end, identity = function() return id end } }
             local bridge = setmetatable({ state = {kv = {}}, character_mod = c,
@@ -31,7 +32,7 @@ class SoulProgressionTests(unittest.TestCase):
             assert(not c:_meets_socket_level(snap, entry))
             c.player_info.actual_lvl, c.player_info.effective_lvl = 18, 8
             assert(not c:_meets_socket_level(snap, entry))
-            id.soul_key = 'commander'
+            id.soul_key = 'war_support'
             bridge:refresh(2)
             assert(c:_meets_socket_level(snap, entry))
             assert(c.progression[1] == 'Lv.75 MAX')

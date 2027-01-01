@@ -34,8 +34,8 @@ local lines = tips.element('templar', 'pips', { kv = keeper.values })
 assert(lines[#lines].text == 'Equip a club and shield to resume healing.')
 
 local service = require('core.data_service')
-for _, key in ipairs({ 'bandit', 'trickster', 'phantom' }) do
+for _, key in ipairs({ 'thf_dps', 'thf_support', 'thf_tank' }) do
     local skills = service.resolve_eligible_weapon_skills('THF', key)
     assert(skills[2] and not skills[3] and not skills[9])
-    assert((skills[26] == true) == (key == 'phantom'))
+    assert((skills[26] == true) == (key == 'thf_tank'))
 end

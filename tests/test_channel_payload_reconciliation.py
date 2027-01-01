@@ -50,8 +50,8 @@ class ChannelPayloadReconciliationTests(unittest.TestCase):
         errors = pkg.verify_channel_policy(REPO_ROOT)
         self.assertEqual(errors, [])
         report = pkg.diff_report(REPO_ROOT)
-        self.assertEqual(report["totalOverrides"], 275)
-        self.assertEqual(report["stableFreezeShadows"], 59)
+        self.assertEqual(report["totalOverrides"], 281)
+        self.assertEqual(report["stableFreezeShadows"], 65)
         self.assertEqual(report["byCategory"]["ws_talent_retirement"]["stable_freeze_shadow"], 6)
         self.assertEqual(report["byCategory"]["soul_hud_decks"]["stable_freeze_shadow"], 4)
         self.assertEqual(report["testingOnly"], 216)
@@ -130,7 +130,7 @@ class ChannelPayloadReconciliationTests(unittest.TestCase):
             t1 = pkg.assemble_channel(REPO_ROOT, "testing", tmp_path / "testing_1")
             t2 = pkg.assemble_channel(REPO_ROOT, "testing", tmp_path / "testing_2")
             self.assertEqual(t1["fileCount"], 1657)
-            self.assertEqual(t1["overriddenCount"], 275)
+            self.assertEqual(t1["overriddenCount"], 281)
             self.assertEqual(t1["treeSha256"], t2["treeSha256"])
             self.assertNotEqual(s1["treeSha256"], t1["treeSha256"])
 
@@ -156,6 +156,7 @@ class ChannelPayloadReconciliationTests(unittest.TestCase):
             vana_core = tmp_path / "testing_1" / "addons" / "vanacore" / "soulspire_core"
             testing_root = tmp_path / "testing_1"
             core_cases.append((testing_root, REPO_ROOT / "tests/drachenward.lua"))
+            core_cases.append((vana_core, REPO_ROOT / "tests/soulforge_roles.lua"))
             allocation_test = stable_core.parents[1] / "vanacore/soulspire_core/tests/test_soulforge_allocation.lua"
             socket = testing_root / "addons" / "ashita4" / "crystalsocket"
             socket_test = socket / "tests" / "weapon_config_test.lua"

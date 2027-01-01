@@ -7,8 +7,7 @@ Guide.__index = Guide
 function Guide.open(selected, job, service)
     local index, first = nil, nil
     for i, row in ipairs(roster) do
-        if row.key == selected or row.id == selected or
-           (selected == 'aegistemplar' and row.key == 'defender') then index = i end
+        if row.id == selected then index = i end
         if row.job == job and not first then first = i end
     end
     return setmetatable({ service = service, index = index or first or 1, page = 1, pages = 1 }, Guide)

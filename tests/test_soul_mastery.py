@@ -17,7 +17,7 @@ EXPECTED_SOULS = {
     "blackbelt": ("mnk_dps", "MNK", ("fists", "Sub empty", "Soul page")),
     "bandit": ("thf_dps", "THF", ("two daggers", "Soul page")),
     "scarletweaver": ("rdm_dps", "RDM", ("main sword", "stitch spells", "Soul page", "spell help")),
-    "astromancer": ("blm_dps", "BLM", ("Goetist", "spell power", "finishers", "spell help")),
+    "astromancer": ("blm_dps", "BLM", ("Spell power", "elemental sequence", "finishers", "spell help")),
 }
 
 
@@ -47,7 +47,7 @@ class SoulMasteryTestingTests(unittest.TestCase):
 
         for soul_key, (sid, job_key, phrases) in EXPECTED_SOULS.items():
             with self.subTest(soul=soul_key):
-                row_key = (soul_key, "ability", 1786)
+                row_key = (sid, "ability", 1786)
                 self.assertIn(row_key, actions)
                 title, desc = actions[row_key][:2]
                 self.assertEqual(title, "Soul Mastery")
@@ -69,7 +69,7 @@ class SoulMasteryTestingTests(unittest.TestCase):
                 self.assertEqual(entry["unlockLevel"], 10)
                 self.assertEqual(entry["recast"], "")
 
-                marker = f'key = "{soul_key}", id = "{sid}"'
+                marker = f'key = "{sid}", id = "{sid}"'
                 start = guides.index(marker)
                 end = guides.index("} },", start)
                 self.assertIn("Soul Mastery", guides[start:end])

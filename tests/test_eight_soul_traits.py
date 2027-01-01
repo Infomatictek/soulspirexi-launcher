@@ -95,10 +95,10 @@ KITS = {
 
 
 def trait_rows(filename):
-    rows = {key: [] for key in KITS}
+    rows = {sid: [] for _, _, sid, _ in KITS.values()}
     for line in (CORE / "data" / filename).read_text(encoding="utf-8").splitlines():
         fields = line.split("\t")
-        if fields[0] in KITS and fields[1] == "ability" and 1536 <= int(fields[2]) < 1792:
+        if fields[0] in rows and fields[1] == "ability" and 1536 <= int(fields[2]) < 1792:
             rows[fields[0]].append((int(fields[2]), fields[3:]))
     return rows
 
@@ -112,9 +112,9 @@ class EightSoulTraits(unittest.TestCase):
         for key, (job, branch, sid, grants) in KITS.items():
             with self.subTest(soul=key):
                 expected = {1536 + bit: (title, level) for bit, title, level in grants}
-                self.assertCountEqual([(slot, fields[0]) for slot, fields in labels[key]],
+                self.assertCountEqual([(slot, fields[0]) for slot, fields in labels[sid]],
                                       [(slot, title) for slot, (title, _) in expected.items()])
-                self.assertCountEqual(rules[key], [(slot, [str(level), "unlock"])
+                self.assertCountEqual(rules[sid], [(slot, [str(level), "unlock"])
                                                    for slot, (_, level) in expected.items()])
                 soul = next(row for row in souls if row["id"] == sid)
                 self.assertEqual((soul["jobId"], soul["branchId"], soul["internalKey"]), (job, branch, key))
@@ -122,8 +122,8 @@ class EightSoulTraits(unittest.TestCase):
                 self.assertCountEqual(soul["traitIds"], [row["id"] for row in traits])
                 self.assertCountEqual([(row["actionId"], row["name"], row["description"], row["unlockLevel"])
                                        for row in traits],
-                                      [(slot, fields[0], fields[1], expected[slot][1]) for slot, fields in labels[key]])
-                for slot, fields in labels[key]:
+                                      [(slot, fields[0], fields[1], expected[slot][1]) for slot, fields in labels[sid]])
+                for slot, fields in labels[sid]:
                     self.assertLessEqual(len(fields[0].encode("ascii")), 16, slot)
                     self.assertTrue(fields[1].strip(), slot)
                     self.assertLessEqual(len(fields[1].encode("ascii")), 120, slot)
@@ -148,7 +148,7 @@ class EightSoulKits(unittest.TestCase):
             result = {}
             for line in (CORE / "data" / filename).read_text(encoding="utf-8").splitlines():
                 fields = line.split("\t")
-                if fields[0] in KITS:
+                if fields[0] in {kit[2] for kit in KITS.values()}:
                     key = fields[0], fields[1], int(fields[2])
                     self.assertNotIn(key, result)
                     result[key] = fields[3:]
@@ -162,22 +162,22 @@ class EightSoulKits(unittest.TestCase):
         for key, (count, slot, title) in self.ACTIONS.items():
             with self.subTest(soul=key):
                 sid = KITS[key][2]
-                self.assertEqual(labels[key, "ability", slot][0], title)
+                self.assertEqual(labels[sid, "ability", slot][0], title)
                 owned = [e for e in entries if e["soulId"] == sid]
                 self.assertEqual(len(owned), count + len(KITS[key][3]))
-                self.assertEqual(len(owned), sum(k[0] == key for k in labels))
+                self.assertEqual(len(owned), sum(k[0] == sid for k in labels))
                 self.assertEqual(len({e["id"] for e in owned}), len(owned))
                 for kind in ("ability", "spell", "trait"):
                     self.assertEqual(souls[sid][kind + "Ids"], [e["id"] for e in owned if e["kind"] == kind])
                 for entry in owned:
                     kind, number = entry["kind"], entry["actionId"]
                     self.assertEqual(entry["id"], f"{sid}_{kind}_{number}")
-                    row = key, "ability" if kind == "trait" else kind, number
+                    row = sid, "ability" if kind == "trait" else kind, number
                     self.assertEqual(labels[row], [entry["name"], entry["description"]])
                     self.assertEqual(rules[row], [str(entry["unlockLevel"]), "unlock"])
                     for value, limit in zip(labels[row], (16, 120)):
                         self.assertTrue(0 < len(value.strip().encode("ascii")) <= limit)
-                self.assertIn(f'key = "{key}", id = "{sid}"', guides)
+                self.assertIn(f'key = "{sid}", id = "{sid}"', guides)
         self.assertNotIn("Spellweave", guides)
         self.assertNotIn("Bladeweave", guides)
         self.assertFalse(any("Yin" in fields[1] for row, fields in labels.items() if row[0] == "scarletweaver"))

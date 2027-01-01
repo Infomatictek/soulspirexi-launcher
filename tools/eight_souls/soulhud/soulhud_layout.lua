@@ -1386,6 +1386,20 @@ BESPOKE.lancer = function(kv)
 end
 
 BESPOKE.skyborn = function(kv)
+    if kv.wyrm ~= nil and num(kv, 'live_max') > 0 then
+        local w = num(kv, 'wyrm') == 1
+        local hp, cap = num(kv, 'live_hp'), num(kv, 'live_max')
+        local rest, maximum = num(kv, 'rest_hp'), num(kv, 'rest_max')
+        local ready = maximum > 0 and rest * 2 >= maximum
+        local state = num(kv, 'guard_ready') == 1 and ' Guard' or ''
+        if w and num(kv, 'fang') == 1 then state = state .. ' Fang'
+        elseif w and num(kv, 'scent') == 1 then state = state .. ' Scent' end
+        local top = badge((w and 'Wyrm' or 'DRG') .. state, ('%d/%d'):format(hp, cap), hp * 10 <= cap * 3)
+        top.fraction = math.min(1, math.max(0, hp / cap))
+        return { pips = top, bar = { key = w and 'dragoon' or 'wyrm',
+            label = (w and 'DRG' or 'Wyrm') .. (ready and ' Ready' or ' Rest'),
+            cur = rest, max = maximum, fmt = 'frac', warn = not ready, notches = 2 } }
+    end
     local guard = num(kv, 'guard_ms') / 1000
     local ward = num(kv, 'ward_ms') / 1000
     local wardHP = num(kv, 'ward_hp')

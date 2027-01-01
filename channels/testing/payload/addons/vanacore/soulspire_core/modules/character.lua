@@ -109,7 +109,7 @@ function Character:_ensure_cached_catalog_in_state(job_id)
         entries[i] = {
             id           = s.branchId,
             permanent_id = s.id,
-            key          = s.internalKey,
+            key          = s.id,
             name         = s.displayName,
             role         = s.roleLabel or s.roleCategory,
             icon         = s.icon,
@@ -378,7 +378,7 @@ function Character:get_entries()
             entries[#entries + 1] = {
                 id           = cs.id,
                 branch       = cs.branchId,
-                key          = cs.internalKey,
+                key          = cs.id,
                 name         = cs.displayName,
                 abbr         = cs.abbreviation or jobKey,
                 role         = cs.roleLabel or cs.roleCategory,
@@ -399,7 +399,7 @@ function Character:get_entries()
     local catEntries = snap.catalog and snap.catalog.entries or nil
     if catEntries and #catEntries > 0 then
         for _, ce in ipairs(catEntries) do
-            local reg = self.soul_registry and self.soul_registry.resolve and self.soul_registry.resolve(ce.key) or nil
+            local reg = self.soul_registry and self.soul_registry.byId[ce.key] or nil
             local isOwned = self.protocol and self.protocol.owns(ownedMask, ce.id) or false
             entries[#entries + 1] = {
                 branch       = ce.id,
@@ -424,7 +424,7 @@ function Character:get_entries()
                 local isOwned = snap.loaded and self.protocol and self.protocol.owns(ownedMask, b) or false
                 entries[#entries + 1] = {
                     branch       = b,
-                    key          = reg.internalKey,
+                    key          = reg.id,
                     name         = reg.displayName,
                     abbr         = reg.abbreviation,
                     role         = reg.roleLabel or reg.roleCategory,

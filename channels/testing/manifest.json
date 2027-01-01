@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.129",
+  "manifestVersion": "2.2.3-testing.130",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
-    "version": "main-3af94b5a1d7d",
+    "version": "main-106c5609e38a",
     "branch": "main",
-    "commit": "3af94b5a1d7d4d0ea902c3514d58e7d5b8cd9b73",
+    "commit": "106c5609e38a010e36c274b9dcadac3f1944ca0c",
     "dockerImage": "soulspirexi/server:main",
     "crystalJobsHooks": 27,
-    "notes": "Soul Sanctum now shows estimated capability ratings for reworked Souls. Hover over any rating for an explanation. Open Guides to see both Fangbound modes. Close VanaCore and run Sync / Repair on Testing."
+    "notes": "All 66 Souls now use permanent job and role IDs. Close VanaCore and run Sync / Repair on Testing before logging in. Update saved guide links to use the new role IDs."
   },
   "serverName": "SoulspireXI",
   "tagline": "Soul Crystals • Soul Actions • Faerie Companions",
@@ -39,7 +39,7 @@
       "category": "dat",
       "sourcePath": "channels/testing/payload/dat-overlay/ROM/118/108.DAT",
       "targetPath": "ROM/118/108.DAT",
-      "sha256": "6d1456a93c3dd021bb33da74ac5cec7ff5c7f86ee643d1716f33fee1f8372242",
+      "sha256": "8ebdd9cfa2207ea0397889c0cb01f9b16d32d67324f0201a5c74bc6ed1db436d",
       "size": 34078720
     },
     {
@@ -459,14 +459,14 @@
       "category": "plugin",
       "sourcePath": "channels/testing/payload/plugins/ashita4/data/soul-identities.json",
       "targetPath": "data/soul-identities.json",
-      "sha256": "8bd3733f3a8ef994e12f0d7943ae9a120ce8fc2c915b3caa8fdfd78300297179",
-      "size": 6606
+      "sha256": "3d8596047d3255141d91c6a670d45fbd762095bc81da4b11b00dd41218fe15a7",
+      "size": 8249
     },
     {
       "category": "plugin",
       "sourcePath": "channels/testing/payload/plugins/ashita4/data/soul-weapon-config.json",
       "targetPath": "data/soul-weapon-config.json",
-      "sha256": "637f2fbe1a5d6d4ae4429c4607d5d512eb40718c74a647716d3324b15ce276bd",
+      "sha256": "73552c85b4df9e928490787748905fedc788c612ff97c38cec8bb686f6c7cbb0",
       "size": 12718
     },
     {
@@ -6031,15 +6031,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_core/cache/manifest.json",
       "targetPath": "soulspire_core/cache/manifest.json",
-      "sha256": "799bee03e47e7e36ea0d4be0e3b445b269de4757fcc728ea4d33d2f4f91f901c",
+      "sha256": "746a233f71dcecc52cde880a3c5a204c303c75a6897f104b7c31291bede1d8ce",
       "size": 1976
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_core/cache/souls.json",
       "targetPath": "soulspire_core/cache/souls.json",
-      "sha256": "b76a6364d6edab4133c195d38073ad39ec8a009f04a5e29862466aa2ea8b1a64",
-      "size": 129163
+      "sha256": "6338ce94349f423294740cde106db4573b2ee004da7df9235b4673f7bab7c989",
+      "size": 129196
     },
     {
       "category": "addon",
@@ -9692,8 +9692,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/abilities.json",
       "targetPath": "vanacore/soulspire_core/cache/abilities.json",
-      "sha256": "ae1c0c3b7791ebe868b9d43c65f9f2ebb603effbfd57ac762f04dcdf06ea8a57",
-      "size": 507946
+      "sha256": "f6188ec311426e1959b6c69968413b9a7a6e6fa145f5fdfdddaf84a95c90e5aa",
+      "size": 507938
     },
     {
       "category": "addon",
@@ -9706,14 +9706,14 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/manifest.json",
       "targetPath": "vanacore/soulspire_core/cache/manifest.json",
-      "sha256": "823b16e07a41fba1ad8f4e59beed7f1704018a409a18ca2ecb93666a285d81e4",
+      "sha256": "0334c508d76d3537c1b47e404b1bc34379c033ef5b6b8bb83b77a9662fb776fb",
       "size": 1978
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/souls.json",
       "targetPath": "vanacore/soulspire_core/cache/souls.json",
-      "sha256": "b0579a42c80655f2996bac8679d18d67bc98cd1c2ff6195fe5429eb1bf27f30a",
+      "sha256": "6957940da3967c600b785a4cf768769a23c2f2e03ffae5bdcbde50f5681e6a3d",
       "size": 134792
     },
     {
@@ -9748,8 +9748,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/drachenward.lua",
       "targetPath": "vanacore/soulspire_core/core/drachenward.lua",
-      "sha256": "fbd55e2722bbecb24dae0813caaa5fbbbb9ff87f14240a95c3af6f2e8f97c688",
-      "size": 7076
+      "sha256": "70069556b717462de7adcc2d5750d52a76453d8e0ca6de769d3148898be83fa0",
+      "size": 7078
     },
     {
       "category": "addon",
@@ -9769,15 +9769,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/data_service.lua",
       "targetPath": "vanacore/soulspire_core/core/data_service.lua",
-      "sha256": "9c0e2a15826c445450ad8b2e4039cac9d05161bd68898eccf0ae6af5954d2795",
-      "size": 56499
+      "sha256": "b2e4295ecf3d47eb2f889013b040286d88951682631667391d930acc038f1b30",
+      "size": 54743
     },
     {
       "category": "addon",
-      "sourcePath": "addons/vanacore/soulspire_core/core/flintlock.lua",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/flintlock.lua",
       "targetPath": "vanacore/soulspire_core/core/flintlock.lua",
-      "sha256": "04698cbe28683b746089ac493629a1e82a70c83a954233bb72ec1d8ce4cf0feb",
-      "size": 1475
+      "sha256": "eaf4544e288c64a9e074aca8dd955a27b4f99e8ead2b19acb9936b773e86573a",
+      "size": 1480
     },
     {
       "category": "addon",
@@ -9802,10 +9802,10 @@
     },
     {
       "category": "addon",
-      "sourcePath": "addons/vanacore/soulspire_core/core/identity.lua",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/identity.lua",
       "targetPath": "vanacore/soulspire_core/core/identity.lua",
-      "sha256": "c6d0ea701e7d37ca13996c536380059d370cc00b45aa048c42446120c962c5df",
-      "size": 9813
+      "sha256": "2d3adde8ee8aa9cb0cd22a5e0ef2477804b529184befe7564ad2636376937fce",
+      "size": 6996
     },
     {
       "category": "addon",
@@ -9853,22 +9853,22 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/soul_registry_generated.lua",
       "targetPath": "vanacore/soulspire_core/core/soul_registry_generated.lua",
-      "sha256": "f6d2f8516db8c136569c45a0d51916a5153bcf5052597f402f8dd9066fa2fb80",
-      "size": 18837
+      "sha256": "32cba4d33beebb9779f28ca99b11a700dadc4cbe77cfd7d4e834ff6b98353470",
+      "size": 17242
     },
     {
       "category": "addon",
-      "sourcePath": "addons/vanacore/soulspire_core/core/soulforge.lua",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/soulforge.lua",
       "targetPath": "vanacore/soulspire_core/core/soulforge.lua",
-      "sha256": "43cccdfe9975620a8790c1b253a1391f1f9c22ea25b5209c63935443c6e9b378",
-      "size": 16141
+      "sha256": "9b7c3364ec2295d3d12ab74a2e0f8ad5ee59d8d70a96243806e7f871474c3848",
+      "size": 16184
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/soulhud_bridge.lua",
       "targetPath": "vanacore/soulspire_core/core/soulhud_bridge.lua",
-      "sha256": "97de1bda812ef13ffa369db1e71f0331c7d1379d59dc3f35e478f96a3eebe6ff",
-      "size": 22972
+      "sha256": "cabd4d5f3fb7b3de973f0b2fc10c65f61abc787c97e9a8cc1d1b191db4bf53d7",
+      "size": 22476
     },
     {
       "category": "addon",
@@ -9914,10 +9914,10 @@
     },
     {
       "category": "addon",
-      "sourcePath": "addons/vanacore/soulspire_core/crystalsocket/state.lua",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/crystalsocket/state.lua",
       "targetPath": "vanacore/soulspire_core/crystalsocket/state.lua",
-      "sha256": "949055e0747858353b0fa6ba3b343b9f1b89ea55130913becbaea8dd3ab43f43",
-      "size": 11195
+      "sha256": "1afc79c731a4e4803d17327d9e8a3248627e52c6ce49d0b586997d0919bfeeeb",
+      "size": 11172
     },
     {
       "category": "addon",
@@ -9958,29 +9958,29 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-identities.json",
       "targetPath": "vanacore/soulspire_core/data/soul-identities.json",
-      "sha256": "8bd3733f3a8ef994e12f0d7943ae9a120ce8fc2c915b3caa8fdfd78300297179",
-      "size": 6606
+      "sha256": "3d8596047d3255141d91c6a670d45fbd762095bc81da4b11b00dd41218fe15a7",
+      "size": 8249
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-weapon-config.json",
       "targetPath": "vanacore/soulspire_core/data/soul-weapon-config.json",
-      "sha256": "637f2fbe1a5d6d4ae4429c4607d5d512eb40718c74a647716d3324b15ce276bd",
+      "sha256": "73552c85b4df9e928490787748905fedc788c612ff97c38cec8bb686f6c7cbb0",
       "size": 12718
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_actions.tsv",
       "targetPath": "vanacore/soulspire_core/data/soul_actions.tsv",
-      "sha256": "9893d86277e39ffbd8c22bd301d0d81e260c2159c5ca09e3eb265de136a84a81",
-      "size": 127504
+      "sha256": "6af869c4403984a75ec381667f3299e4462c34a5d4528a70629583cab19619d5",
+      "size": 127378
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/visibility.tsv",
       "targetPath": "vanacore/soulspire_core/data/visibility.tsv",
-      "sha256": "bc330f15a3d8ab84a7862117850a28927e7560caea0cbb173c666767403b5065",
-      "size": 41810
+      "sha256": "724c31035e49bb55d8bff3570ec12421362e5b3beea8621e3d5110c22bbe84ac",
+      "size": 41745
     },
     {
       "category": "addon",
@@ -10007,15 +10007,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/modules/character.lua",
       "targetPath": "vanacore/soulspire_core/modules/character.lua",
-      "sha256": "9e6fe8fb39e672076de56c961c2a58ceb8f555bbe94827d5fac07c0b65668bdb",
-      "size": 55538
+      "sha256": "5024909d7625f6037c74a9e1d9a33efe7a01287efb80135a03103fb880f64f04",
+      "size": 55477
     },
     {
       "category": "addon",
-      "sourcePath": "addons/vanacore/soulspire_core/modules/soul_talents.lua",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/modules/soul_talents.lua",
       "targetPath": "vanacore/soulspire_core/modules/soul_talents.lua",
-      "sha256": "c48d0e29e96a3979b9ed0055b0cdf26dfd7b54429b5f4419300d22f698940cb2",
-      "size": 27693
+      "sha256": "b5947abaf7cfa2155e63a53d0918d3f344336049ac7a77f7c401fd51b73d51ed",
+      "size": 27521
     },
     {
       "category": "addon",
@@ -10047,17 +10047,17 @@
     },
     {
       "category": "addon",
-      "sourcePath": "addons/vanacore/soulspire_core/soulforge/soulforge_state.lua",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulforge/soulforge_state.lua",
       "targetPath": "vanacore/soulspire_core/soulforge/soulforge_state.lua",
-      "sha256": "058432be66c42514032eb1b117775fb89eb2af975936ea3fd08337c27081b283",
-      "size": 77371
+      "sha256": "be9c4f7c46ef9e5338e1149a75cdbd86ed4936b25da2e4d81582cd50c05e32d5",
+      "size": 76789
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulforge/soulforge_ui.lua",
       "targetPath": "vanacore/soulspire_core/soulforge/soulforge_ui.lua",
-      "sha256": "392029822acb0cda0a96a76d017130093daba47b2cb7bd7df4e31c6a4cce4b0c",
-      "size": 100904
+      "sha256": "69aed9db199f5acebffd803a0c20474a39e39e06ed6f14ebb98a029a7d08a862",
+      "size": 100896
     },
     {
       "category": "addon",
@@ -10112,15 +10112,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/soulhud_roster.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_roster.lua",
-      "sha256": "9e0ae600791d2e3f69460c76b9f45040a1b9ebbdbff4b7946ef9e84a0ceece35",
-      "size": 4986
+      "sha256": "3862e3c398509d52e18df9b7fdf8a5213080314e950eb31d7b7a83d1de19fb13",
+      "size": 705
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/soulhud_roster_generated.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_roster_generated.lua",
-      "sha256": "70b4a32933732620cce97010da3c759cc161f1213225119d62db530d523b8f3a",
-      "size": 15501
+      "sha256": "557a0203d69232fab70c20d96e558c6afdc21521e0e5b1a89668b167668efeb1",
+      "size": 14850
     },
     {
       "category": "addon",
@@ -11190,8 +11190,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/peer_actions.lua",
       "targetPath": "vanacore/soulspire_core/core/peer_actions.lua",
-      "sha256": "058d99cd3c6c17f8ec22acf6f23f919c3ab26fdee35f4a70f8cbb4b3323ba6f8",
-      "size": 7057
+      "sha256": "5887e62ca42e171e57773fb5380d2629d9de97a513cfc0de60be48f4087ed1c8",
+      "size": 7022
     },
     {
       "category": "addon",
@@ -11232,15 +11232,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_guides.lua",
       "targetPath": "vanacore/soulspire_core/data/soul_guides.lua",
-      "sha256": "0f957ef9bf5bc6032e8b5458174040a08aaa853f13a09c34f54869872cea3683",
-      "size": 408563
+      "sha256": "c1a308ce4481482c18f346d43a3a3118c107e1f10defee96087a6aa0729962ef",
+      "size": 414723
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/modules/soul_guide.lua",
       "targetPath": "vanacore/soulspire_core/modules/soul_guide.lua",
-      "sha256": "88480192b522e4aeed199fa5d75b84d8b90e43a5447c863cce58feb2e4967865",
-      "size": 7833
+      "sha256": "4b1c9f45d85ec71a1170c265dc1963563429461fe930e56227173becf3322598",
+      "size": 7741
     },
     {
       "category": "addon",
@@ -13632,7 +13632,7 @@
   ],
   "registry": {
     "version": "2026.11.22-66-souls-approved",
-    "hash": "f95b646acdad785c",
+    "hash": "a6d88fe0d64ffee1",
     "idLockStatus": "locked",
     "nativeDllCompiledHash": "cf86aa59ff8d16c6",
     "nativeDllSha256": "e85092d753aabb50554ad7633435d3987b4179024e93c8dc7225e8f75c866e08",
@@ -13643,16 +13643,16 @@
   "clientDataCache": {
     "schemaVersion": 1,
     "protocolVersion": 2,
-    "contentVersion": "2026.11.22-66-souls-approved+f95b646a.4ba33ef50975",
-    "contentHash": "4ba33ef50975",
-    "registryHash": "f95b646acdad785c",
+    "contentVersion": "2026.11.22-66-souls-approved+a6d88fe0.2e26d815dde6",
+    "contentHash": "2e26d815dde6",
+    "registryHash": "a6d88fe0d64ffee1",
     "manifestTargetPath": "soulspire_core/cache/manifest.json",
-    "manifestSha256": "799bee03e47e7e36ea0d4be0e3b445b269de4757fcc728ea4d33d2f4f91f901c",
+    "manifestSha256": "746a233f71dcecc52cde880a3c5a204c303c75a6897f104b7c31291bede1d8ce",
     "packageCount": 6
   },
   "candidateId": "default-27hook",
-  "version": "2.2.3-testing.129",
-  "notes": "Soul Sanctum now shows estimated capability ratings for reworked Souls. Hover over any rating for an explanation. Open Guides to see both Fangbound modes. Close VanaCore and run Sync / Repair on Testing.",
+  "version": "2.2.3-testing.130",
+  "notes": "All 66 Souls now use permanent job and role IDs. Close VanaCore and run Sync / Repair on Testing before logging in. Update saved guide links to use the new role IDs.",
   "modernClient": {
     "engine": "vanacore",
     "version": "0.9.57-soulspire",
@@ -13663,44 +13663,44 @@
     "baseline": {
       "profile": "baseline",
       "version": "0.9.57",
-      "tag": "v0.9.57-soulspire-native.65",
-      "commitSha": "d373fe9431db3014936902dc681bf661e95932f0",
+      "tag": "v0.9.57-soulspire-native.66",
+      "commitSha": "6a335bf5e885d21385eceee49e5a8504bd2e3a05",
       "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.65/soulspirexi-client-experimental-0.9.57-d373fe9431-win32.zip",
-      "packageSha256": "73b4ebaccd6292b4ba4a816bda5b901b7328f7c5fa2b7dd7b72d17babfbcdf40",
-      "packageSize": 96652866,
+      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.66/soulspirexi-client-experimental-0.9.57-6a335bf5e8-win32.zip",
+      "packageSha256": "bb6b08c153e80753771aa660f68012b4af1740857e99a1b8b1efa1cfbb10d8a5",
+      "packageSize": 96652947,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Soul Sanctum now shows estimated capability ratings for reworked Souls. Hover over any rating for an explanation. Open Guides to see both Fangbound modes. Close VanaCore and run Sync / Repair on Testing."
+      "notes": "All 66 Souls now use permanent job and role IDs. Close VanaCore and run Sync / Repair on Testing before logging in. Update saved guide links to use the new role IDs."
     },
     "compat": {
       "profile": "compat",
       "version": "0.9.57",
-      "tag": "v0.9.57-soulspire-native.65",
-      "commitSha": "d373fe9431db3014936902dc681bf661e95932f0",
+      "tag": "v0.9.57-soulspire-native.66",
+      "commitSha": "6a335bf5e885d21385eceee49e5a8504bd2e3a05",
       "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.65/soulspirexi-client-experimental-0.9.57-d373fe9431-win32.zip",
-      "packageSha256": "73b4ebaccd6292b4ba4a816bda5b901b7328f7c5fa2b7dd7b72d17babfbcdf40",
-      "packageSize": 96652866,
+      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.66/soulspirexi-client-experimental-0.9.57-6a335bf5e8-win32.zip",
+      "packageSha256": "bb6b08c153e80753771aa660f68012b4af1740857e99a1b8b1efa1cfbb10d8a5",
+      "packageSize": 96652947,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Soul Sanctum now shows estimated capability ratings for reworked Souls. Hover over any rating for an explanation. Open Guides to see both Fangbound modes. Close VanaCore and run Sync / Repair on Testing."
+      "notes": "All 66 Souls now use permanent job and role IDs. Close VanaCore and run Sync / Repair on Testing before logging in. Update saved guide links to use the new role IDs."
     },
     "native": {
       "profile": "native",
       "version": "0.9.57",
-      "tag": "v0.9.57-soulspire-native.65",
-      "commitSha": "d373fe9431db3014936902dc681bf661e95932f0",
+      "tag": "v0.9.57-soulspire-native.66",
+      "commitSha": "6a335bf5e885d21385eceee49e5a8504bd2e3a05",
       "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.65/soulspirexi-client-experimental-0.9.57-d373fe9431-win32.zip",
-      "packageSha256": "73b4ebaccd6292b4ba4a816bda5b901b7328f7c5fa2b7dd7b72d17babfbcdf40",
-      "packageSize": 96652866,
+      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.66/soulspirexi-client-experimental-0.9.57-6a335bf5e8-win32.zip",
+      "packageSha256": "bb6b08c153e80753771aa660f68012b4af1740857e99a1b8b1efa1cfbb10d8a5",
+      "packageSize": 96652947,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Soul Sanctum now shows estimated capability ratings for reworked Souls. Hover over any rating for an explanation. Open Guides to see both Fangbound modes. Close VanaCore and run Sync / Repair on Testing.",
+      "notes": "All 66 Souls now use permanent job and role IDs. Close VanaCore and run Sync / Repair on Testing before logging in. Update saved guide links to use the new role IDs.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.129"
+    "manifestVersion": "2.2.3-testing.130"
   },
   "retailCompatibility": [
     {
@@ -13708,9 +13708,9 @@
       "region": "US",
       "version": "30261204_0",
       "adapter": "dec26",
-      "packageSha256": "73b4ebaccd6292b4ba4a816bda5b901b7328f7c5fa2b7dd7b72d17babfbcdf40",
-      "registryHash": "f95b646acdad785c",
-      "identityHash": "f95b646acdad785c",
+      "packageSha256": "bb6b08c153e80753771aa660f68012b4af1740857e99a1b8b1efa1cfbb10d8a5",
+      "registryHash": "a6d88fe0d64ffee1",
+      "identityHash": "a6d88fe0d64ffee1",
       "sha256": "B450DD1FE70208AF15B3FFB4E39B1F30F5FCCEB44229647CC4A3EE45A9A9758C",
       "size": 2918224,
       "timestamp": 1796291403,
@@ -13769,9 +13769,9 @@
       "region": "EU",
       "version": "30261204_0",
       "adapter": "dec26",
-      "packageSha256": "73b4ebaccd6292b4ba4a816bda5b901b7328f7c5fa2b7dd7b72d17babfbcdf40",
-      "registryHash": "f95b646acdad785c",
-      "identityHash": "f95b646acdad785c",
+      "packageSha256": "bb6b08c153e80753771aa660f68012b4af1740857e99a1b8b1efa1cfbb10d8a5",
+      "registryHash": "a6d88fe0d64ffee1",
+      "identityHash": "a6d88fe0d64ffee1",
       "sha256": "B450DD1FE70208AF15B3FFB4E39B1F30F5FCCEB44229647CC4A3EE45A9A9758C",
       "size": 2918224,
       "timestamp": 1796291403,
@@ -13830,9 +13830,9 @@
       "region": "JP",
       "version": "30261204_0",
       "adapter": "dec26",
-      "packageSha256": "73b4ebaccd6292b4ba4a816bda5b901b7328f7c5fa2b7dd7b72d17babfbcdf40",
-      "registryHash": "f95b646acdad785c",
-      "identityHash": "f95b646acdad785c",
+      "packageSha256": "bb6b08c153e80753771aa660f68012b4af1740857e99a1b8b1efa1cfbb10d8a5",
+      "registryHash": "a6d88fe0d64ffee1",
+      "identityHash": "a6d88fe0d64ffee1",
       "sha256": "B450DD1FE70208AF15B3FFB4E39B1F30F5FCCEB44229647CC4A3EE45A9A9758C",
       "size": 2918224,
       "timestamp": 1796291403,

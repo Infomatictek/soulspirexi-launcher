@@ -232,7 +232,7 @@ _G.vana = {
         version = function() return 2 end,
         capabilities = function() return 0x391FFD end,
         identity = function()
-            return { known = true, job = 14, branch = 2, effective_level = 75, soul_key = 'skyborn', short_name = 'DRW', full_name = 'Drachenward' }
+            return { known = true, job = 14, branch = 2, effective_level = 75, soul_key = 'drg_tank', short_name = 'DRW', full_name = 'Drachenward' }
         end,
         hud = function() return { soul_key = '', kv = {}, updated_ms = 0, packet_count = 0 } end,
         all_mob_statuses = function() return {} end,
@@ -512,7 +512,7 @@ end
 local pkts_before_drg = #packets_sent
 
 -- 3a. Server sends 0x1FC Dragoon form (wyrm=0)
-local pkt, sz = make_oxhd(14, 'skyborn', true, 'wyrm=0;live_hp=1500;live_max=1500;rest_hp=1650;rest_max=1650;guard_ready=0;ward_hp=0;scent=0;fang=0;cry_cd=0;guard_cd=0')
+local pkt, sz = make_oxhd(14, 'drg_tank', true, 'wyrm=0;live_hp=1500;live_max=1500;rest_hp=1650;rest_max=1650;guard_ready=0;ward_hp=0;scent=0;fang=0;cry_cd=0;guard_cd=0')
 fire('packet_in', { id = 0x1FC, data = pkt, size = sz })
 assert_eq(Drachenward.form, 0, '0x1FC wyrm=0 sets form=0')
 assert_overlay_form(0)
@@ -534,7 +534,7 @@ fire('packet_in', { id = 0x1FC, data = pkt, size = sz })
 assert_eq(replace_actions_calls, syncs_before, 'identical 0x1FC form must not re-sync actions')
 
 -- 3b. Server swaps to Wyrm form (wyrm=1) via 0x1FC
-pkt, sz = make_oxhd(14, 'skyborn', true, 'wyrm=1;live_hp=1650;live_max=1650;rest_hp=1500;rest_max=1500;guard_ready=0;ward_hp=0;scent=0;fang=0;cry_cd=0;guard_cd=0')
+pkt, sz = make_oxhd(14, 'drg_tank', true, 'wyrm=1;live_hp=1650;live_max=1650;rest_hp=1500;rest_max=1500;guard_ready=0;ward_hp=0;scent=0;fang=0;cry_cd=0;guard_cd=0')
 fire('packet_in', { id = 0x1FC, data = pkt, size = sz })
 assert_eq(Drachenward.form, 1, '0x1FC wyrm=1 sets form=1')
 assert_overlay_form(1)
@@ -640,7 +640,7 @@ cfg_store['camera.offset.y'] = '-6'
 cfg_store['camera.battle.distance'] = '1.5'
 
 -- Swap back to Dragoon via 0x017 [OXHUD]| text protocol
-local txt_drg, txt_drg_sz = make_0x017('[OXHUD]|14|skyborn|1|wyrm=0;live_hp=1500;live_max=1500;rest_hp=1650;rest_max=1650')
+local txt_drg, txt_drg_sz = make_0x017('[OXHUD]|14|drg_tank|1|wyrm=0;live_hp=1500;live_max=1500;rest_hp=1650;rest_max=1650')
 fire('packet_in', { id = 0x017, data = txt_drg, size = txt_drg_sz })
 assert_eq(Drachenward.form, 0, '[OXHUD] wyrm=0 restores Dragoon form')
 assert_overlay_form(0)
@@ -657,7 +657,7 @@ assert_eq(cfg_store['camera.zoom'], nil, 'exit restores unset camera.zoom back t
 cfg_store = { ['camera.zoom'] = '1', ['camera.offset.x'] = 'bad', ['camera.offset.y'] = '999', ['camera.battle.distance'] = '-5' }
 cfg_set_calls = {}
 target_state = { locked = false }
-local txt_wyrm, txt_wyrm_sz = make_0x017('[OXHUD]|14|skyborn|1|wyrm=1;live_hp=1650;live_max=1650;rest_hp=1500;rest_max=1500')
+local txt_wyrm, txt_wyrm_sz = make_0x017('[OXHUD]|14|drg_tank|1|wyrm=1;live_hp=1650;live_max=1650;rest_hp=1500;rest_max=1500')
 fire('packet_in', { id = 0x017, data = txt_wyrm, size = txt_wyrm_sz })
 assert_eq(Drachenward.form, 1, '[OXHUD] wyrm=1 activates Wyrm')
 fire('present')
@@ -668,7 +668,7 @@ assert_near(cam_previews['offset.y'], 25, 1e-4, 'out-of-range offset.y falls bac
 assert_near(cam_previews['battle.distance'], 0.75, 1e-4, 'out-of-range battle.distance falls back to 1 (* 0.75)')
 
 -- 4b. Old server packet while in Wyrm -> restores camera & base actions!
-local old_pkt, old_sz = make_oxhd(14, 'skyborn', true, 'guard_ms=1500;ward_ms=0;ward_hp=0;guard_cd=20;cry_cd=0')
+local old_pkt, old_sz = make_oxhd(14, 'drg_tank', true, 'guard_ms=1500;ward_ms=0;ward_hp=0;guard_cd=20;cry_cd=0')
 fire('packet_in', { id = 0x1FC, data = old_pkt, size = old_sz })
 assert_eq(Drachenward.form, nil, 'old-server skyborn packet (no wyrm) clears Drachenward form')
 assert_baseline_restored('old server')
@@ -686,7 +686,7 @@ assert_eq(cfg_store['camera.zoom'], 'distance', 'Wyrm switched game -> distance'
 -- Player toggles True Zoom off in /vana ('0') while in Wyrm form
 cfg_store['camera.zoom'] = '0'
 -- Soul swap to lancer triggers restoration
-local lancer_pkt, lancer_sz = make_oxhd(14, 'lancer', true, 'lane=2;followup=0;vault_cd=0')
+local lancer_pkt, lancer_sz = make_oxhd(14, 'drg_dps', true, 'lane=2;followup=0;vault_cd=0')
 fire('packet_in', { id = 0x1FC, data = lancer_pkt, size = lancer_sz })
 assert_eq(Drachenward.form, nil, 'soul swap to lancer clears form')
 assert_baseline_restored('soul swap')
@@ -734,8 +734,10 @@ end
 
 -- A late load in Wyrm form must not wait for another server packet.
 local original_hud = vana.soulspire.hud
+vana.soulspire.hud = function() return { soul_key = 'skyborn', kv = { wyrm = '1' } } end
+assert_eq(Drachenward.cached_form(), nil, 'retired keys cannot restore form')
 vana.soulspire.hud = function()
-    return { soul_key = 'skyborn', kv = { wyrm = '1', live_hp = '220', live_max = '600' }, updated_ms = 100 }
+    return { soul_key = 'drg_tank', kv = { wyrm = '1', live_hp = '220', live_max = '600' }, updated_ms = 100 }
 end
 cfg_store = { ['camera.zoom'] = 'game', ['camera.offset.x'] = '2', ['camera.offset.y'] = '-3' }
 fire('load')
@@ -753,7 +755,7 @@ vana.soulspire.hud = original_hud
 
 -- 5a. unlocked=0 (e.g. level sync < 10 or removed crystal)
 enter_wyrm()
-local unl_pkt, unl_sz = make_oxhd(14, 'skyborn', false, '')
+local unl_pkt, unl_sz = make_oxhd(14, 'drg_tank', false, '')
 fire('packet_in', { id = 0x1FC, data = unl_pkt, size = unl_sz })
 assert_restored('unlocked=0')
 

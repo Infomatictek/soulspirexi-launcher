@@ -1657,6 +1657,42 @@
       "category": "camp_picker",
       "promoteToBaseOnStableRelease": false,
       "reason": "Zoomable terrain and optional minimap for the Testing Camps tab."
+    },
+    "addons/vanacore/soulspire_core/core/flintlock.lua": {
+      "kind": "stable_freeze_shadow",
+      "category": "soul_identity",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Use permanent job and role IDs with the paired VanaCore Testing release."
+    },
+    "addons/vanacore/soulspire_core/core/identity.lua": {
+      "kind": "stable_freeze_shadow",
+      "category": "soul_identity",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Use permanent job and role IDs with the paired VanaCore Testing release."
+    },
+    "addons/vanacore/soulspire_core/core/soulforge.lua": {
+      "kind": "stable_freeze_shadow",
+      "category": "soul_identity",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Use permanent job and role IDs with the paired VanaCore Testing release."
+    },
+    "addons/vanacore/soulspire_core/crystalsocket/state.lua": {
+      "kind": "stable_freeze_shadow",
+      "category": "soul_identity",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Use permanent job and role IDs with the paired VanaCore Testing release."
+    },
+    "addons/vanacore/soulspire_core/soulforge/soulforge_state.lua": {
+      "kind": "stable_freeze_shadow",
+      "category": "soul_identity",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Use permanent job and role IDs with the paired VanaCore Testing release."
+    },
+    "addons/vanacore/soulspire_core/modules/soul_talents.lua": {
+      "kind": "stable_freeze_shadow",
+      "category": "soul_identity",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Resolve Soul talent labels from permanent job and role IDs on Testing."
     }
   }
 }

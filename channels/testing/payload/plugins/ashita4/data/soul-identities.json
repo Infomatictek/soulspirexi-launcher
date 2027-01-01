@@ -1,403 +1,469 @@
 {
   "schemaVersion": 1,
   "registryVersion": "2026.11.22-66-souls-approved",
-  "registryHash": "f95b646acdad785c",
+  "registryHash": "a6d88fe0d64ffee1",
   "integrityFnv1a64": "e68c49eaa45b32f1",
   "soulCount": 66,
   "souls": [
     {
       "jobId": 1,
       "branch": 1,
+      "id": "war_support",
       "name": "Commander",
       "abbr": "CDR"
     },
     {
       "jobId": 1,
       "branch": 2,
+      "id": "war_dps",
       "name": "Berserker",
       "abbr": "BRZ"
     },
     {
       "jobId": 1,
       "branch": 3,
+      "id": "war_tank",
       "name": "Spartan",
       "abbr": "SPT"
     },
     {
       "jobId": 2,
       "branch": 1,
+      "id": "mnk_tank",
       "name": "Sensei",
       "abbr": "SEN"
     },
     {
       "jobId": 2,
       "branch": 2,
+      "id": "mnk_healer",
       "name": "Stillwater",
       "abbr": "STW"
     },
     {
       "jobId": 2,
       "branch": 3,
+      "id": "mnk_dps",
       "name": "Wayfarer",
       "abbr": "WAY"
     },
     {
       "jobId": 3,
       "branch": 1,
+      "id": "whm_healer",
       "name": "Bishop",
       "abbr": "BSP"
     },
     {
       "jobId": 3,
       "branch": 2,
+      "id": "whm_dps",
       "name": "Penitent",
       "abbr": "PEN"
     },
     {
       "jobId": 3,
       "branch": 3,
+      "id": "whm_support",
       "name": "Intercessor",
       "abbr": "INC"
     },
     {
       "jobId": 4,
       "branch": 1,
+      "id": "blm_dps",
       "name": "Goetist",
       "abbr": "GOE"
     },
     {
       "jobId": 4,
       "branch": 2,
+      "id": "blm_support",
       "name": "Channeler",
       "abbr": "CNL"
     },
     {
       "jobId": 4,
       "branch": 3,
+      "id": "blm_tank",
       "name": "Necromancer",
       "abbr": "NEC"
     },
     {
       "jobId": 5,
       "branch": 1,
+      "id": "rdm_tank",
       "name": "Thornveil",
       "abbr": "TVL"
     },
     {
       "jobId": 5,
       "branch": 2,
+      "id": "rdm_support",
       "name": "Arbiter",
       "abbr": "ARB"
     },
     {
       "jobId": 5,
       "branch": 3,
+      "id": "rdm_dps",
       "name": "Conflux",
       "abbr": "CFL"
     },
     {
       "jobId": 6,
       "branch": 1,
+      "id": "thf_support",
       "name": "Trickster",
       "abbr": "TRK"
     },
     {
       "jobId": 6,
       "branch": 2,
+      "id": "thf_dps",
       "name": "Opportunist",
       "abbr": "OPP"
     },
     {
       "jobId": 6,
       "branch": 3,
+      "id": "thf_tank",
       "name": "Phantom",
       "abbr": "PTM"
     },
     {
       "jobId": 7,
       "branch": 1,
+      "id": "pld_healer",
       "name": "Lightkeeper",
       "abbr": "LTK"
     },
     {
       "jobId": 7,
       "branch": 2,
+      "id": "pld_tank",
       "name": "Martyr",
       "abbr": "MRT"
     },
     {
       "jobId": 7,
       "branch": 3,
+      "id": "pld_dps",
       "name": "Oathbreaker",
       "abbr": "OTB"
     },
     {
       "jobId": 8,
       "branch": 1,
+      "id": "drk_dps",
       "name": "Harbinger",
       "abbr": "HRB"
     },
     {
       "jobId": 8,
       "branch": 2,
+      "id": "drk_tank",
       "name": "Dreadnought",
       "abbr": "DRN"
     },
     {
       "jobId": 8,
       "branch": 3,
+      "id": "drk_support",
       "name": "Maleficar",
       "abbr": "MLF"
     },
     {
       "jobId": 9,
       "branch": 1,
+      "id": "bst_dps",
       "name": "Packmate",
       "abbr": "PKM"
     },
     {
       "jobId": 9,
       "branch": 2,
+      "id": "bst_tank",
       "name": "Alpha Warden",
       "abbr": "ALW"
     },
     {
       "jobId": 9,
       "branch": 3,
+      "id": "bst_support",
       "name": "Wildsavant",
       "abbr": "WSV"
     },
     {
       "jobId": 10,
       "branch": 1,
+      "id": "brd_dps",
       "name": "Skald",
       "abbr": "SKL"
     },
     {
       "jobId": 10,
       "branch": 2,
+      "id": "brd_support",
       "name": "Cantor",
       "abbr": "CNT"
     },
     {
       "jobId": 10,
       "branch": 3,
+      "id": "brd_tank",
       "name": "Provocateur",
       "abbr": "PRV"
     },
     {
       "jobId": 11,
       "branch": 1,
+      "id": "rng_dps",
       "name": "Sniper",
       "abbr": "SNP"
     },
     {
       "jobId": 11,
       "branch": 2,
+      "id": "rng_tank",
       "name": "Fangbound",
       "abbr": "FGB"
     },
     {
       "jobId": 11,
       "branch": 3,
+      "id": "rng_support",
       "name": "Spellfletcher",
       "abbr": "SFL"
     },
     {
       "jobId": 12,
       "branch": 1,
+      "id": "sam_tank",
       "name": "Ronin",
       "abbr": "RON"
     },
     {
       "jobId": 12,
       "branch": 2,
+      "id": "sam_ranged_dps",
       "name": "Amatsu",
       "abbr": "AMT"
     },
     {
       "jobId": 12,
       "branch": 3,
+      "id": "sam_support",
       "name": "Kensei",
       "abbr": "KEN"
     },
     {
       "jobId": 13,
       "branch": 1,
+      "id": "nin_dps",
       "name": "Shinobi",
       "abbr": "SNI"
     },
     {
       "jobId": 13,
       "branch": 2,
+      "id": "nin_tank",
       "name": "Kagemusha",
       "abbr": "KGM"
     },
     {
       "jobId": 13,
       "branch": 3,
+      "id": "nin_support",
       "name": "Shadowseal",
       "abbr": "SHS"
     },
     {
       "jobId": 14,
       "branch": 1,
+      "id": "drg_dps",
       "name": "Highlancer",
       "abbr": "HLC"
     },
     {
       "jobId": 14,
       "branch": 2,
+      "id": "drg_tank",
       "name": "Drachenward",
       "abbr": "DRW"
     },
     {
       "jobId": 14,
       "branch": 3,
+      "id": "drg_healer",
       "name": "Wyvernheart",
       "abbr": "WYV"
     },
     {
       "jobId": 15,
       "branch": 1,
+      "id": "smn_dps",
       "name": "Eidolarch",
       "abbr": "EID"
     },
     {
       "jobId": 15,
       "branch": 2,
+      "id": "smn_healer",
       "name": "Celestial",
       "abbr": "CEL"
     },
     {
       "jobId": 15,
       "branch": 3,
+      "id": "smn_support",
       "name": "Accordant",
       "abbr": "ACD"
     },
     {
       "jobId": 16,
       "branch": 1,
+      "id": "blu_dps",
       "name": "Assimilator",
       "abbr": "ASM"
     },
     {
       "jobId": 16,
       "branch": 2,
+      "id": "blu_healer",
       "name": "Magus",
       "abbr": "MAG"
     },
     {
       "jobId": 16,
       "branch": 3,
+      "id": "blu_tank",
       "name": "Chrysalis",
       "abbr": "CRY"
     },
     {
       "jobId": 17,
       "branch": 1,
+      "id": "cor_ranged_dps",
       "name": "Flintlock",
       "abbr": "FLT"
     },
     {
       "jobId": 17,
       "branch": 2,
+      "id": "cor_support",
       "name": "Gambler",
       "abbr": "GMB"
     },
     {
       "jobId": 17,
       "branch": 3,
+      "id": "cor_tank",
       "name": "Blackwake",
       "abbr": "BKW"
     },
     {
       "jobId": 18,
       "branch": 1,
+      "id": "pup_tank",
       "name": "Ironlink",
       "abbr": "IRN"
     },
     {
       "jobId": 18,
       "branch": 2,
+      "id": "pup_healer",
       "name": "Patchwork",
       "abbr": "PTW"
     },
     {
       "jobId": 18,
       "branch": 3,
+      "id": "pup_dps",
       "name": "Tandem",
       "abbr": "TDM"
     },
     {
       "jobId": 19,
       "branch": 1,
+      "id": "dnc_healer",
       "name": "Revel",
       "abbr": "RVL"
     },
     {
       "jobId": 19,
       "branch": 2,
+      "id": "dnc_dps",
       "name": "Bladewheel",
       "abbr": "BLW"
     },
     {
       "jobId": 19,
       "branch": 3,
+      "id": "dnc_tank",
       "name": "Dervish",
       "abbr": "DRV"
     },
     {
       "jobId": 20,
       "branch": 1,
+      "id": "sch_healer",
       "name": "Chirurgeon",
       "abbr": "CRG"
     },
     {
       "jobId": 20,
       "branch": 2,
+      "id": "sch_dps",
       "name": "Heliarch",
       "abbr": "HEL"
     },
     {
       "jobId": 20,
       "branch": 3,
+      "id": "sch_support",
       "name": "Archivist",
       "abbr": "ARC"
     },
     {
       "jobId": 21,
       "branch": 1,
+      "id": "geo_support",
       "name": "Meridian",
       "abbr": "MRD"
     },
     {
       "jobId": 21,
       "branch": 2,
+      "id": "geo_healer",
       "name": "Verdant",
       "abbr": "VRD"
     },
     {
       "jobId": 21,
       "branch": 3,
+      "id": "geo_dps",
       "name": "Seismancer",
       "abbr": "SEI"
     },
     {
       "jobId": 22,
       "branch": 1,
+      "id": "run_dps",
       "name": "Spellblade",
       "abbr": "SPB"
     },
     {
       "jobId": 22,
       "branch": 2,
+      "id": "run_healer",
       "name": "Lifebinder",
       "abbr": "LFB"
     },
     {
       "jobId": 22,
       "branch": 3,
+      "id": "run_tank",
       "name": "Runeweft",
       "abbr": "RNW"
     }
