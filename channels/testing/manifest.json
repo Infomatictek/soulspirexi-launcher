@@ -11232,8 +11232,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_guides.lua",
       "targetPath": "vanacore/soulspire_core/data/soul_guides.lua",
-      "sha256": "bac975b57daeda5803d3f4b3e38408e969ec138e46c7e66e74603008b354d047",
-      "size": 408495
+      "sha256": "0f957ef9bf5bc6032e8b5458174040a08aaa853f13a09c34f54869872cea3683",
+      "size": 408563
     },
     {
       "category": "addon",
