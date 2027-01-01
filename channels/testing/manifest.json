@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.125",
+  "manifestVersion": "2.2.3-testing.126",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
     "version": "main-df423d1ab045",
@@ -9,7 +9,7 @@
     "commit": "df423d1ab0457707b676d0c8d2d2f2c90000b89f",
     "dockerImage": "soulspirexi/server:main",
     "crystalJobsHooks": 27,
-    "notes": "The English battle log shows nearby players’ Soul weapon skills and job abilities. Close VanaCore and run Sync / Repair on Testing."
+    "notes": "Commander now explains what each equipped weapon gives you, how bonuses combine, and what Martial Focus strengthens. Close VanaCore and run Sync / Repair on Testing."
   },
   "serverName": "SoulspireXI",
   "tagline": "Soul Crystals • Soul Actions • Faerie Companions",
@@ -459,14 +459,14 @@
       "category": "plugin",
       "sourcePath": "channels/testing/payload/plugins/ashita4/data/soul-identities.json",
       "targetPath": "data/soul-identities.json",
-      "sha256": "6b20e93fca54a1f2f91f50d6d636e0ddbba52f428765704e85c621c099c01ec7",
+      "sha256": "d8b321e28a36707165619460ec14c5468e9326afc93c140926862350462d14fd",
       "size": 6606
     },
     {
       "category": "plugin",
       "sourcePath": "channels/testing/payload/plugins/ashita4/data/soul-weapon-config.json",
       "targetPath": "data/soul-weapon-config.json",
-      "sha256": "fb611914c3dae788cd4251d661aeabeff0d3f09d0efe0b9749e2640aa3d95f8c",
+      "sha256": "0361c5a387dfbe6114460aa16ae091ee198596b23100daa553b6bba5e33421c7",
       "size": 12718
     },
     {
@@ -6031,14 +6031,14 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_core/cache/manifest.json",
       "targetPath": "soulspire_core/cache/manifest.json",
-      "sha256": "1ea555fa8a1d4c42003532ad6a3d9771fbb4416e5fd5dae1bd66818bf9041973",
+      "sha256": "cad092d423dec31d4deb261fd2830217f88f122149e96c6f36d829b6ada54508",
       "size": 1976
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_core/cache/souls.json",
       "targetPath": "soulspire_core/cache/souls.json",
-      "sha256": "d54ef08643b74b0b4e275c56706ab2fe0089f23f79583d0136ce0c6dbddfadb7",
+      "sha256": "99a90c603cd8e528346d5812ad37aeaddcec668c745f7b4afc1743ed66a97101",
       "size": 129163
     },
     {
@@ -9692,7 +9692,7 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/abilities.json",
       "targetPath": "vanacore/soulspire_core/cache/abilities.json",
-      "sha256": "7a08e10a4ac6cf66c3bd7c327fa6f491d8d78e4d308077c27e99252657f12b06",
+      "sha256": "227189becb2739d26ade3d78abe39d9d65b3dba52a768ebb48a79a5b91a5a348",
       "size": 507187
     },
     {
@@ -9706,14 +9706,14 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/manifest.json",
       "targetPath": "vanacore/soulspire_core/cache/manifest.json",
-      "sha256": "fc66e4b9af8184b898798b5dbab3ca8e2b574b87b1cce4c9db3212b5004b68c3",
+      "sha256": "335af412b76f2e8dc0529f3fc0c8026a1d861ae5781fa110926e191c0dbaf21d",
       "size": 1978
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/souls.json",
       "targetPath": "vanacore/soulspire_core/cache/souls.json",
-      "sha256": "42b81c9a75b4a5887e435b493af29de254b7a44b0b720f07b1dc01f84705b6be",
+      "sha256": "0ad127e947227d5e0fd507563654cd5dacdbc8feb30ccd9f61b43131e8037a62",
       "size": 134678
     },
     {
@@ -9958,14 +9958,14 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-identities.json",
       "targetPath": "vanacore/soulspire_core/data/soul-identities.json",
-      "sha256": "6b20e93fca54a1f2f91f50d6d636e0ddbba52f428765704e85c621c099c01ec7",
+      "sha256": "d8b321e28a36707165619460ec14c5468e9326afc93c140926862350462d14fd",
       "size": 6606
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-weapon-config.json",
       "targetPath": "vanacore/soulspire_core/data/soul-weapon-config.json",
-      "sha256": "fb611914c3dae788cd4251d661aeabeff0d3f09d0efe0b9749e2640aa3d95f8c",
+      "sha256": "0361c5a387dfbe6114460aa16ae091ee198596b23100daa553b6bba5e33421c7",
       "size": 12718
     },
     {
@@ -13618,7 +13618,7 @@
   ],
   "registry": {
     "version": "2026.11.22-66-souls-approved",
-    "hash": "b58ee02493e8fa07",
+    "hash": "8ccf7fd5deddfbce",
     "idLockStatus": "locked",
     "nativeDllCompiledHash": "cf86aa59ff8d16c6",
     "nativeDllSha256": "e85092d753aabb50554ad7633435d3987b4179024e93c8dc7225e8f75c866e08",
@@ -13629,16 +13629,16 @@
   "clientDataCache": {
     "schemaVersion": 1,
     "protocolVersion": 2,
-    "contentVersion": "2026.11.22-66-souls-approved+b58ee024.c2e239605aed",
-    "contentHash": "c2e239605aed",
-    "registryHash": "b58ee02493e8fa07",
+    "contentVersion": "2026.11.22-66-souls-approved+8ccf7fd5.3391046f0f9f",
+    "contentHash": "3391046f0f9f",
+    "registryHash": "8ccf7fd5deddfbce",
     "manifestTargetPath": "soulspire_core/cache/manifest.json",
-    "manifestSha256": "1ea555fa8a1d4c42003532ad6a3d9771fbb4416e5fd5dae1bd66818bf9041973",
+    "manifestSha256": "cad092d423dec31d4deb261fd2830217f88f122149e96c6f36d829b6ada54508",
     "packageCount": 6
   },
   "candidateId": "default-27hook",
-  "version": "2.2.3-testing.125",
-  "notes": "The English battle log shows nearby players’ Soul weapon skills and job abilities. Close VanaCore and run Sync / Repair on Testing.",
+  "version": "2.2.3-testing.126",
+  "notes": "Commander now explains what each equipped weapon gives you, how bonuses combine, and what Martial Focus strengthens. Close VanaCore and run Sync / Repair on Testing.",
   "modernClient": {
     "engine": "vanacore",
     "version": "0.9.57-soulspire",
@@ -13657,7 +13657,7 @@
       "packageSize": 96652937,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "The English battle log shows nearby players’ Soul weapon skills and job abilities. Close VanaCore and run Sync / Repair on Testing."
+      "notes": "Commander now explains what each equipped weapon gives you, how bonuses combine, and what Martial Focus strengthens. Close VanaCore and run Sync / Repair on Testing."
     },
     "compat": {
       "profile": "compat",
@@ -13670,7 +13670,7 @@
       "packageSize": 96652937,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "The English battle log shows nearby players’ Soul weapon skills and job abilities. Close VanaCore and run Sync / Repair on Testing."
+      "notes": "Commander now explains what each equipped weapon gives you, how bonuses combine, and what Martial Focus strengthens. Close VanaCore and run Sync / Repair on Testing."
     },
     "native": {
       "profile": "native",
@@ -13683,10 +13683,10 @@
       "packageSize": 96652937,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "The English battle log shows nearby players’ Soul weapon skills and job abilities. Close VanaCore and run Sync / Repair on Testing.",
+      "notes": "Commander now explains what each equipped weapon gives you, how bonuses combine, and what Martial Focus strengthens. Close VanaCore and run Sync / Repair on Testing.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.125"
+    "manifestVersion": "2.2.3-testing.126"
   },
   "retailCompatibility": [
     {
@@ -13695,8 +13695,8 @@
       "version": "30261204_0",
       "adapter": "dec26",
       "packageSha256": "f7f6c3273a623caeaee5515ff08a5008b191e79633c3e5bc75bc4e579a73ca39",
-      "registryHash": "b58ee02493e8fa07",
-      "identityHash": "b58ee02493e8fa07",
+      "registryHash": "8ccf7fd5deddfbce",
+      "identityHash": "8ccf7fd5deddfbce",
       "sha256": "B450DD1FE70208AF15B3FFB4E39B1F30F5FCCEB44229647CC4A3EE45A9A9758C",
       "size": 2918224,
       "timestamp": 1796291403,
@@ -13756,8 +13756,8 @@
       "version": "30261204_0",
       "adapter": "dec26",
       "packageSha256": "f7f6c3273a623caeaee5515ff08a5008b191e79633c3e5bc75bc4e579a73ca39",
-      "registryHash": "b58ee02493e8fa07",
-      "identityHash": "b58ee02493e8fa07",
+      "registryHash": "8ccf7fd5deddfbce",
+      "identityHash": "8ccf7fd5deddfbce",
       "sha256": "B450DD1FE70208AF15B3FFB4E39B1F30F5FCCEB44229647CC4A3EE45A9A9758C",
       "size": 2918224,
       "timestamp": 1796291403,
@@ -13817,8 +13817,8 @@
       "version": "30261204_0",
       "adapter": "dec26",
       "packageSha256": "f7f6c3273a623caeaee5515ff08a5008b191e79633c3e5bc75bc4e579a73ca39",
-      "registryHash": "b58ee02493e8fa07",
-      "identityHash": "b58ee02493e8fa07",
+      "registryHash": "8ccf7fd5deddfbce",
+      "identityHash": "8ccf7fd5deddfbce",
       "sha256": "B450DD1FE70208AF15B3FFB4E39B1F30F5FCCEB44229647CC4A3EE45A9A9758C",
       "size": 2918224,
       "timestamp": 1796291403,

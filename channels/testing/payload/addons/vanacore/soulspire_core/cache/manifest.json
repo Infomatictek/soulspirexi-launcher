@@ -1,7 +1,7 @@
 {
   "authorityNotice": "Client presentation cache only. Server remains 100% authoritative over all ownership, eligibility, talent progression, resource costs, and combat outcomes.",
-  "contentHash": "c2e239605aed",
-  "contentVersion": "2026.11.22-66-souls-approved+b58ee024.c2e239605aed",
+  "contentHash": "6ba4ae3f76ac",
+  "contentVersion": "2026.11.22-66-souls-approved+8ccf7fd5.6ba4ae3f76ac",
   "counts": {
     "abilities": 1553,
     "equipmentItems": 13,
@@ -17,7 +17,7 @@
       "file": "abilities.json",
       "recordCount": 1553,
       "schemaVersion": 1,
-      "sha256": "7a08e10a4ac6cf66c3bd7c327fa6f491d8d78e4d308077c27e99252657f12b06",
+      "sha256": "227189becb2739d26ade3d78abe39d9d65b3dba52a768ebb48a79a5b91a5a348",
       "size": 507187
     },
     "equipment": {
@@ -31,7 +31,7 @@
       "file": "souls.json",
       "recordCount": 66,
       "schemaVersion": 1,
-      "sha256": "42b81c9a75b4a5887e435b493af29de254b7a44b0b720f07b1dc01f84705b6be",
+      "sha256": "0ad127e947227d5e0fd507563654cd5dacdbc8feb30ccd9f61b43131e8037a62",
       "size": 134678
     },
     "talents": {
@@ -57,7 +57,7 @@
     }
   },
   "protocolVersion": 2,
-  "registryHash": "b58ee02493e8fa07",
+  "registryHash": "8ccf7fd5deddfbce",
   "registryVersion": "2026.11.22-66-souls-approved",
   "schemaVersion": 1
 }
