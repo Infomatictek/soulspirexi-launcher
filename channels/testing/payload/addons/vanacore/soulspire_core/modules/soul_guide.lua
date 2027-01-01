@@ -1,5 +1,6 @@
 -- Soul Sanctum reader. Selection here never changes the equipped Soul.
 local roster = require('data.soul_guides')
+local Ratings = require('modules.soul_ratings')
 local Guide = {}
 Guide.__index = Guide
 
@@ -100,7 +101,14 @@ function Guide:layout(imgui, F, width, height, scale)
         lines[#lines + 1] = { line, heading }
     end
     self.lines = lines
-    self.pages = math.max(1, math.ceil(#lines / self.perPage))
+    -- Reserve line slots ahead of the prose, without modifying generated
+    -- guide content or adding any rows to the action reference.
+    self.profile = not self.reference and Ratings.get(roster[self.index].id)
+    self.ratingRows = self.reference and 0 or (self.profile and Ratings.rows or 1)
+    if self.profile and self.profile.alternate then
+        self.ratingRows = self.ratingRows + Ratings.rows
+    end
+    self.pages = math.max(1, math.ceil((#lines + self.ratingRows) / self.perPage))
     self.page = math.min(self.page, self.pages)
 end
 
@@ -132,10 +140,21 @@ function Guide:draw(imgui, dl, F, x, y, w, h, s)
     F.drawShadowText(imgui, dl, x + w - pad, y + pad, self.page .. ' / ' .. self.pages, F.u32.soul_gold, s, 'r')
     local offset = (self.page - 1) * self.perPage
     for line = 1, self.perPage do
-        local row = self.lines[offset + line]
-        if not row then break end
-        F.drawShadowText(imgui, dl, left, top + (line - 1) * self.step, row[1],
-            row[2] and F.u32.soul_gold_bright or F.u32.text_primary, s, 'l')
+        local n = offset + line
+        local rowY = top + (line - 1) * self.step
+        if n <= self.ratingRows then
+            local profile = self.profile
+            if n > Ratings.rows then
+                profile = profile.alternate
+                n = n - Ratings.rows
+            end
+            Ratings.drawRow(imgui, dl, F, profile, n, left, rowY, width, self.step, s)
+        else
+            local row = self.lines[n - self.ratingRows]
+            if not row then break end
+            F.drawShadowText(imgui, dl, left, rowY, row[1],
+                row[2] and F.u32.soul_gold_bright or F.u32.text_primary, s, 'l')
+        end
     end
     local bottom, half = y + h - pad - rowH, (side - pad - gap) / 2
     if button('up', x + pad, bottom, half, 'Up') then self:action('up') end

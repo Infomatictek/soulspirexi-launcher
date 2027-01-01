@@ -1372,7 +1372,10 @@ function F.drawTooltipCard(imgui, title, lines, opts)
     pc(IG and IG.Col.Border or 5, accentRgba)
     pc(IG and IG.Col.Text or 0, F.rgba.text_primary)
 
-    imgui.BeginTooltip()
+    if imgui.BeginTooltip() == false then
+        if pushed > 0 and imgui.PopStyleColor then imgui.PopStyleColor(pushed) end
+        return
+    end
     local wrapped = false
     if imgui.PushTextWrapPos then
         wrapped = pcall(imgui.PushTextWrapPos, wrapW)

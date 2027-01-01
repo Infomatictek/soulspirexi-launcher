@@ -85,3 +85,102 @@ for _, row in ipairs(require('data.soul_guides')) do
 end
 assert(count == #ability_package.entries)
 print('66 Soul guides, page content, input, MP help and all action descriptions passed', count)
+
+-- Exercise the Testing payload with the actual UI helpers and a recording
+-- draw list. No tooltip should need a button or change the socket target.
+local Ratings = require('modules.soul_ratings')
+local rated = 0
+for _, entry in ipairs(roster) do
+    local profile = Ratings.get(entry.id)
+    assert(profile == Ratings.get(entry.key), entry.name)
+    if profile then
+        rated = rated + 1
+        for i = 1, 5 do
+            local v = profile[i]
+            assert(v == false or (v >= 0 and v <= 100 and v == math.floor(v)))
+        end
+    end
+end
+assert(rated == 28 and Ratings.get('base') == nil and Ratings.get('skyborn') == nil)
+assert(Ratings.get('aegistemplar') == Ratings.get('pld_tank'))
+assert(Ratings.get('war_dps')[1] == 100 and Ratings.get('spartan')[1] == 48)
+assert(Ratings.get('sensei')[1] == 43 and Ratings.get('pld_tank')[3] == 100)
+
+local mx, my, tooltip, drawn, stack, wrapped, blocked = -1, -1, {}, {}, 0, 0, false
+local function noop() end
+local ui = {
+    SetCursorScreenPos = noop,
+    InvisibleButton = function() return false end,
+    IsMouseHoveringRect = function(a, b)
+        return mx >= a[1] and mx < b[1] and my >= a[2] and my < b[2]
+    end,
+    PushStyleColor = function() stack = stack + 1 end,
+    PopStyleColor = function(n) stack = stack - (n or 1) end,
+    PushTextWrapPos = function() wrapped = wrapped + 1 end,
+    PopTextWrapPos = function() wrapped = wrapped - 1 end,
+    BeginTooltip = function() return not blocked end,
+    TextUnformatted = function(value) tooltip[#tooltip + 1] = value end,
+    EndTooltip = function() assert(not blocked) end,
+}
+local dl = setmetatable({
+    AddText = function(_, pos, _, text) drawn[text] = pos end,
+}, { __index = function() return noop end })
+local labels = { 'Damage', 'Survivability', 'Party Protection', 'Self-Sustain', 'Utility' }
+local phrases = { 'whole fight', 'blocking', 'intercepting', 'own HP', 'removing ailments' }
+for index, label in ipairs(labels) do
+    for _, x in ipairs({ 21, 245, 419 }) do -- label, meter, number
+        mx, my, tooltip = x, 40, {}
+        Ratings.drawRow(ui, dl, F, Ratings.get('war_tank'), index + 1, 20, 32, 400, 21, 1)
+        assert(tooltip[1] == label and tooltip[3]:find(phrases[index], 1, true), label)
+        assert(stack == 0 and wrapped == 0)
+    end
+end
+assert(tooltip[2] == 'No separate rating yet')
+blocked, tooltip = true, {}
+Ratings.drawRow(ui, dl, F, Ratings.get('war_tank'), 2, 20, 32, 400, 21, 1)
+assert(#tooltip == 0 and stack == 0 and wrapped == 0)
+blocked, mx, my = false, -1, -1
+
+local preview = Character.new({soul_registry = require('core.soul_registry_generated')})
+preview.player_info.main_job = 1
+preview.refresh_player_context, preview.tick = noop, noop
+local function inspect()
+    drawn, tooltip = {}, {}
+    preview:draw(ui, dl, F, {uiScale=1, mode='balanced'}, 0, 0, 1300, 620)
+end
+inspect()
+assert(not drawn.Damage and not drawn['Ratings pending'])
+preview.selected_idx = 4
+inspect()
+assert(drawn.Damage and drawn['48'] and drawn.Utility and not drawn['100'])
+mx, my = unpack(drawn['Party Protection'])
+inspect()
+assert(tooltip[1] == 'Party Protection' and preview.selected_idx == 4 and not preview.confirm_entry)
+preview.region, preview.confirm_entry = 'confirm_socket', preview:get_entries()[4]
+inspect()
+assert(#tooltip == 0 and not drawn.Damage)
+mx, my = -1, -1
+
+local guide = Guide.open('huntsman')
+local function guidePage()
+    drawn, tooltip = {}, {}
+    guide:draw(ui, dl, F, 0, 0, 800, 250, 1)
+end
+guidePage()
+assert(drawn['19'] and guide.perPage == 6 and guide.ratingRows == 12)
+guide:action('right')
+guidePage()
+assert(drawn['58'])
+mx, my = unpack(drawn.Utility)
+guidePage()
+assert(tooltip[1] == 'Utility')
+guide:action('right')
+guidePage()
+assert(drawn[guide.lines[1][1]] and not drawn.Utility)
+guide:action('confirm')
+guidePage()
+assert(guide.ratingRows == 0 and guide.page == 1 and #tooltip == 0)
+guide:select(Guide.open('skyborn').index)
+guidePage()
+assert(drawn['Ratings pending'] and not drawn.Damage)
+print('Soul ratings, selection, modal, guide pagination and hover help passed')

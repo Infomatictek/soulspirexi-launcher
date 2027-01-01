@@ -707,7 +707,6 @@ function Character:draw(imgui, dl, F, L, x, y, w, h, ctx)
     local pad = math.floor(16 * s)
     local entries, snap, activeBranch, jobKey = self:get_entries()
     self.selected_idx = clamp(self.selected_idx, 1, math.max(1, #entries))
-    local focused = entries[self.selected_idx]
     local activeEntry = entries[1]
     for _, e in ipairs(entries) do
         if e.branch == activeBranch then activeEntry = e; break end
@@ -995,6 +994,7 @@ function Character:draw(imgui, dl, F, L, x, y, w, h, ctx)
     end
 
     -- 3. Right Panel: Rich Soul Crystal Inspector & Deliberate Socket CTA
+    local focused = entries[self.selected_idx]
     if rightW > 0 and focused then
         local rx = midPanelX + midW + gap
         local modalActive = self:has_modal()
@@ -1040,7 +1040,23 @@ function Character:draw(imgui, dl, F, L, x, y, w, h, ctx)
         end
         iy = iy + dBoxH + 14 * s
 
-        if focused.highlights and #focused.highlights > 0 then
+        -- Use the highlighted crystal, even when previewing a locked Soul.
+        -- Focused layouts have no inspector and show the same rows in Guides.
+        if focused.branch > 0 and not modalActive then
+            local ratings = require('modules.soul_ratings')
+            local profile = ratings.get(focused.id) or ratings.get(focused.key)
+            local rows = profile and ratings.rows or 1
+            local step = math.ceil(21 * s)
+            if iy + rows * step <= bodyY + bodyH - 76 * s then
+                for row = 1, rows do
+                    ratings.drawRow(imgui, dl, F, profile, row, rx + pad, iy, innerW, step, s)
+                    iy = iy + step
+                end
+                iy = iy + 8 * s
+            end
+        end
+
+        if focused.highlights and #focused.highlights > 0 and iy < bodyY + bodyH - 138 * s then
             F.drawShadowText(imgui, dl, rx + pad, iy, 'SIGNATURE TRAITS', F.u32.soul_gold, 0.88 * s, 'l')
             iy = iy + 22 * s
             for _, hl in ipairs(focused.highlights) do

@@ -1100,6 +1100,12 @@
       "promoteToBaseOnStableRelease": true,
       "reason": "Offer all 66 Soul guides inside Soul Sanctum."
     },
+    "addons/vanacore/soulspire_core/modules/soul_ratings.lua": {
+      "kind": "testing_only",
+      "category": "soul_guides",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Show per-Soul capability estimates and hover help in the Sanctum inspector and guides."
+    },
     "addons/vanacore/soulspire_core/modules/soul_guide.lua": {
       "kind": "testing_only",
       "category": "soul_guides",
