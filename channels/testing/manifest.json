@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.130",
+  "manifestVersion": "2.2.3-testing.131",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
-    "version": "main-106c5609e38a",
+    "version": "main-1e2418eec456",
     "branch": "main",
-    "commit": "106c5609e38a010e36c274b9dcadac3f1944ca0c",
+    "commit": "1e2418eec456e72835cef310ae70edfc4a6234a6",
     "dockerImage": "soulspirexi/server:main",
     "crystalJobsHooks": 27,
-    "notes": "All 66 Souls now use permanent job and role IDs. Close VanaCore and run Sync / Repair on Testing before logging in. Update saved guide links to use the new role IDs."
+    "notes": "Restored The First Descent instance script and fixed developer HUD previews for all 66 Soul role IDs. Close VanaCore and run Sync / Repair on Testing."
   },
   "serverName": "SoulspireXI",
   "tagline": "Soul Crystals • Soul Actions • Faerie Companions",
@@ -9867,8 +9867,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/soulhud_bridge.lua",
       "targetPath": "vanacore/soulspire_core/core/soulhud_bridge.lua",
-      "sha256": "cabd4d5f3fb7b3de973f0b2fc10c65f61abc787c97e9a8cc1d1b191db4bf53d7",
-      "size": 22476
+      "sha256": "a5ce92827a5113755ea4a7588f08d3964ec371f0b877548bac167a0d9a723523",
+      "size": 22599
     },
     {
       "category": "addon",
@@ -10112,8 +10112,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/soulhud_roster.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_roster.lua",
-      "sha256": "3862e3c398509d52e18df9b7fdf8a5213080314e950eb31d7b7a83d1de19fb13",
-      "size": 705
+      "sha256": "ef68b5947d938dc36e550538e16b3e49c300943cc1b7951530e3021048559cd0",
+      "size": 749
     },
     {
       "category": "addon",
@@ -13651,8 +13651,8 @@
     "packageCount": 6
   },
   "candidateId": "default-27hook",
-  "version": "2.2.3-testing.130",
-  "notes": "All 66 Souls now use permanent job and role IDs. Close VanaCore and run Sync / Repair on Testing before logging in. Update saved guide links to use the new role IDs.",
+  "version": "2.2.3-testing.131",
+  "notes": "Restored The First Descent instance script and fixed developer HUD previews for all 66 Soul role IDs. Close VanaCore and run Sync / Repair on Testing.",
   "modernClient": {
     "engine": "vanacore",
     "version": "0.9.57-soulspire",
@@ -13671,7 +13671,7 @@
       "packageSize": 96652947,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "All 66 Souls now use permanent job and role IDs. Close VanaCore and run Sync / Repair on Testing before logging in. Update saved guide links to use the new role IDs."
+      "notes": "Restored The First Descent instance script and fixed developer HUD previews for all 66 Soul role IDs. Close VanaCore and run Sync / Repair on Testing."
     },
     "compat": {
       "profile": "compat",
@@ -13684,7 +13684,7 @@
       "packageSize": 96652947,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "All 66 Souls now use permanent job and role IDs. Close VanaCore and run Sync / Repair on Testing before logging in. Update saved guide links to use the new role IDs."
+      "notes": "Restored The First Descent instance script and fixed developer HUD previews for all 66 Soul role IDs. Close VanaCore and run Sync / Repair on Testing."
     },
     "native": {
       "profile": "native",
@@ -13697,10 +13697,10 @@
       "packageSize": 96652947,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "All 66 Souls now use permanent job and role IDs. Close VanaCore and run Sync / Repair on Testing before logging in. Update saved guide links to use the new role IDs.",
+      "notes": "Restored The First Descent instance script and fixed developer HUD previews for all 66 Soul role IDs. Close VanaCore and run Sync / Repair on Testing.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.130"
+    "manifestVersion": "2.2.3-testing.131"
   },
   "retailCompatibility": [
     {

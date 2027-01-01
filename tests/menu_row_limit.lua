@@ -79,3 +79,17 @@ dofile('soulhud/souls/dnc_mirage_sentinel.lua')({registerSoul=function(def)
 end})
 assert(meters.fan_dance_dt.max == 25)
 assert(meters.deflecting_flourish.recastId == 152 and meters.deflecting_flourish.duration == 15)
+
+local bridge = setmetatable({}, {__index = require('core.soulhud_bridge')})
+local roster = require('soulhud.soulhud_roster')
+bridge:handle_command('demo war_support')
+assert(bridge.demo_key == nil)
+bridge.dev_mode = true
+assert(#roster.list == 66)
+for _, row in ipairs(roster.list) do
+    bridge:handle_command('demo ' .. row.id)
+    assert(bridge.demo_key == row.key and roster.get(row.id) == row, row.id)
+end
+bridge:handle_command('demo off')
+bridge:handle_command('demo commander')
+assert(bridge.demo_key == nil)

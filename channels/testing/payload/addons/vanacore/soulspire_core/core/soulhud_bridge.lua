@@ -487,7 +487,9 @@ function M:handle_command(args)
             self.demo_key = nil
             return 'Soul HUD demo preview cleared.'
         end
-        self.demo_key = target
+        local resolved = self:resolve_soul_key(target)
+        if resolved == '' then return 'Unknown Soul role ID.' end
+        self.demo_key = resolved
         return 'Soul HUD demo preview set to ' .. target .. '.'
     end
     return 'Soul HUD commands: /soulhud [config|lock|unlock|minimal|standard|expanded|auto|show|hide|scale <n>|opacity <n>|reset]'
