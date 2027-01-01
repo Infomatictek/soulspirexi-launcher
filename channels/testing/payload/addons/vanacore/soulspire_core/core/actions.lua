@@ -110,10 +110,16 @@ function M.new(install_dir, identity_mod, addon_dir)
         return active and active.known ~= false and active.job == 3 and active.branch == 3
     end
 
+    local function is_dervish(active)
+        return active and active.known ~= false and active.job == 19 and active.branch == 3
+    end
+
     function self:sync_row_limit(active)
         local wanted = self.row_limit
         if is_intercessor(active) then
             wanted = math.max(wanted, self.intercessor_length or 0)
+        elseif is_dervish(active) then
+            wanted = math.max(wanted, self.dervish_length or 0)
         elseif active and active.known ~= false and active.job == 1 then
             wanted = math.max(wanted, (self.warrior_name_lengths or {})[active.branch] or 0)
         end
@@ -237,10 +243,13 @@ function M.new(install_dir, identity_mod, addon_dir)
 
         if type(vana) == 'table' and vana.soulspire then
             self.intercessor_length = 0
+            self.dervish_length = 0
             self.warrior_name_lengths = {}
             for _, action in ipairs(actions) do
                 if is_intercessor(action) then
                     self.intercessor_length = math.max(self.intercessor_length, #action.name)
+                elseif is_dervish(action) and action.kind == KIND_MAP.ability then
+                    self.dervish_length = math.max(self.dervish_length, #action.name)
                 elseif action.job == 1 and action.kind == KIND_MAP.ability then
                     local lengths = self.warrior_name_lengths
                     lengths[action.branch] = math.max(lengths[action.branch] or 0, #action.name)

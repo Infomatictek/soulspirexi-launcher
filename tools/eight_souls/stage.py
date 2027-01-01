@@ -52,7 +52,10 @@ def verify_cache(out, server):
     for kit in kits:
         sid = kit['soulId']
         owned = [e for e in changed['abilities'] if e['soulId'] == sid]
-        if len(owned) != len(kit['actions']) + len(kit['traits']):
+        # Soul Mastery is generated separately from the eight base kits.
+        mastery = int(sid in ('rdm_dps', 'thf_dps', 'mnk_dps'))
+        if (len(owned) != len(kit['actions']) + len(kit['traits']) + mastery or
+                sum(e['kind'] == 'trait' and e.get('actionId') == 1786 for e in owned) != mastery):
             raise SystemExit(f'Incomplete action cache for {sid}')
         for kind in ('ability', 'spell', 'trait'):
             if souls[sid][kind + 'Ids'] != [e['id'] for e in owned if e['kind'] == kind]:
@@ -127,8 +130,9 @@ def main():
                  'data/soul-companions.json', 'cache/manifest.json', 'cache/abilities.json', 'cache/souls.json']:
         path = out / CORE / file
         hashes[path.relative_to(out).as_posix()] = hashlib.sha256(path.read_bytes()).hexdigest()
-    hints = Path('dat-overlay/ROM/181/74.DAT')
-    hashes[hints.as_posix()] = hashlib.sha256((out / hints).read_bytes()).hexdigest()
+    for table in ('72.DAT', '74.DAT'):
+        path = Path('dat-overlay/ROM/181') / table
+        hashes[path.as_posix()] = hashlib.sha256((out / path).read_bytes()).hexdigest()
     inventory = out / 'private-overlay.json'
     report = dict(files=hashes, channel='private', signed=False,
                   inputManifest=hashlib.sha256((ROOT / 'channels/testing/manifest.json').read_bytes()).hexdigest())

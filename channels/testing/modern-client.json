@@ -16,7 +16,7 @@
     "packageSize": 96652937,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Soul Mastery shows base damage on weapon comparison pages and power in spell help. Check party danger and estimated Soul XP before pulling. Tougher kills give more XP. Close VanaCore and run Sync / Repair on Testing."
+    "notes": "Dervish now shows its curved sword skills, Steps, Waltzes and defensive Flourishes. Close VanaCore and run Sync / Repair on Testing."
   },
   "compat": {
     "profile": "compat",
@@ -29,7 +29,7 @@
     "packageSize": 96652937,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Soul Mastery shows base damage on weapon comparison pages and power in spell help. Check party danger and estimated Soul XP before pulling. Tougher kills give more XP. Close VanaCore and run Sync / Repair on Testing."
+    "notes": "Dervish now shows its curved sword skills, Steps, Waltzes and defensive Flourishes. Close VanaCore and run Sync / Repair on Testing."
   },
   "native": {
     "profile": "native",
@@ -42,8 +42,8 @@
     "packageSize": 96652937,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Soul Mastery shows base damage on weapon comparison pages and power in spell help. Check party danger and estimated Soul XP before pulling. Tougher kills give more XP. Close VanaCore and run Sync / Repair on Testing.",
+    "notes": "Dervish now shows its curved sword skills, Steps, Waltzes and defensive Flourishes. Close VanaCore and run Sync / Repair on Testing.",
     "independentFlintlockModels": true
   },
-  "manifestVersion": "2.2.3-testing.123"
+  "manifestVersion": "2.2.3-testing.124"
 }

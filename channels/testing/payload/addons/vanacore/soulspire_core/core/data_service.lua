@@ -1276,7 +1276,7 @@ DataService.SOUL_ELIGIBLE_SKILLS = {
     -- DNC
     bladewheel     = { 27, 2, 3 },
     vampire        = { 2, 27 },
-    miragesentinel = { 2 },
+    miragesentinel = { 3 },
     -- SCH
     medic          = { 2, 11, 12 },
     archivist      = { 11, 12 },

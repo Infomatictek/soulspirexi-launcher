@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.123",
+  "manifestVersion": "2.2.3-testing.124",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
     "version": "main-df423d1ab045",
@@ -9,7 +9,7 @@
     "commit": "df423d1ab0457707b676d0c8d2d2f2c90000b89f",
     "dockerImage": "soulspirexi/server:main",
     "crystalJobsHooks": 27,
-    "notes": "Soul Mastery shows base damage on weapon comparison pages and power in spell help. Check party danger and estimated Soul XP before pulling. Tougher kills give more XP. Close VanaCore and run Sync / Repair on Testing."
+    "notes": "Dervish now shows its curved sword skills, Steps, Waltzes and defensive Flourishes. Close VanaCore and run Sync / Repair on Testing."
   },
   "serverName": "SoulspireXI",
   "tagline": "Soul Crystals • Soul Actions • Faerie Companions",
@@ -67,7 +67,7 @@
       "category": "dat",
       "sourcePath": "channels/testing/payload/dat-overlay/ROM/181/72.DAT",
       "targetPath": "ROM/181/72.DAT",
-      "sha256": "8a3109803723461f59fac12307b0c6d30af315fb2c6c57b03d6409a953cdb4ff",
+      "sha256": "4b8c802be1edaf9f341259db3535713319ab369a6ba95fedd4804f5852fbc58d",
       "size": 471104
     },
     {
@@ -81,7 +81,7 @@
       "category": "dat",
       "sourcePath": "channels/testing/payload/dat-overlay/ROM/181/74.DAT",
       "targetPath": "ROM/181/74.DAT",
-      "sha256": "2be96143579768a6043b3981b84127763aa2b0cdffa7ad9d58f557d7ae7368f9",
+      "sha256": "185f5b100caa46458b635dda27dab3b15c3ba2f5903238a3bb6f71d3042354ab",
       "size": 1507392
     },
     {
@@ -9692,8 +9692,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/abilities.json",
       "targetPath": "vanacore/soulspire_core/cache/abilities.json",
-      "sha256": "321f0346ddad58a3fc0a8f2ebb370eab912d16f0d47e336cd530de376d57c32b",
-      "size": 503301
+      "sha256": "6d331105f789418659c59ad777db1bfab6898bdf1e31a6528a213d3dca84b76b",
+      "size": 506954
     },
     {
       "category": "addon",
@@ -9706,15 +9706,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/manifest.json",
       "targetPath": "vanacore/soulspire_core/cache/manifest.json",
-      "sha256": "3a37c311217900c152edec586c1ead66dc8745167b0f92196e583a3ba60880da",
+      "sha256": "d447a7d6870f88334ac14654dfa492bfd4b4cc1ea9ea910edaab56aeafb7fa71",
       "size": 1978
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/souls.json",
       "targetPath": "vanacore/soulspire_core/cache/souls.json",
-      "sha256": "cf3f8df362c9e76216e165aa522b7da36d8efd958d85571cf8bc40308676f856",
-      "size": 134986
+      "sha256": "3b4fe274f53e086cae69f6d943d3638feaa41db331e384210af90013c85693cd",
+      "size": 134671
     },
     {
       "category": "addon",
@@ -9741,8 +9741,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/actions.lua",
       "targetPath": "vanacore/soulspire_core/core/actions.lua",
-      "sha256": "ae53be545dec43371e11e03742b4dd04a9ca3c19abd85d1b1851212c40e7c15a",
-      "size": 11789
+      "sha256": "0e9669016657f8d311c09f5f09a449cbca93d7991a18658c7b745bef7b6ae0c8",
+      "size": 12236
     },
     {
       "category": "addon",
@@ -9769,7 +9769,7 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/data_service.lua",
       "targetPath": "vanacore/soulspire_core/core/data_service.lua",
-      "sha256": "730615e2b04b0e67577ac506253996e3f72bd91d1ca149c86fd0ad95b71fa8a7",
+      "sha256": "9c0e2a15826c445450ad8b2e4039cac9d05161bd68898eccf0ae6af5954d2795",
       "size": 56499
     },
     {
@@ -9853,8 +9853,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/soul_registry_generated.lua",
       "targetPath": "vanacore/soulspire_core/core/soul_registry_generated.lua",
-      "sha256": "bb63a99b520edcbf85852e6705f3f878c07b9b0a7adcef97d53d58e8e570e748",
-      "size": 18839
+      "sha256": "f6d2f8516db8c136569c45a0d51916a5153bcf5052597f402f8dd9066fa2fb80",
+      "size": 18837
     },
     {
       "category": "addon",
@@ -9944,8 +9944,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-companions.json",
       "targetPath": "vanacore/soulspire_core/data/soul-companions.json",
-      "sha256": "e89cd7b86aa549b67688dcb1141fc25fa214946d3e6645d1324b3e25a09e9b0d",
-      "size": 37094
+      "sha256": "a25ab7f1900b025c87f198fe79baf98c563a45fcfc84b11d288c3321da340767",
+      "size": 37099
     },
     {
       "category": "addon",
@@ -9972,15 +9972,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_actions.tsv",
       "targetPath": "vanacore/soulspire_core/data/soul_actions.tsv",
-      "sha256": "7a1b38426f53f0593486c12c61d31de66e5bd14edfe2696068fcd3a2c0c290bc",
-      "size": 123619
+      "sha256": "022ae20386cc91fb09a174cf39bdb3c3ab87fa552edc6de382aa778e3c0766c4",
+      "size": 126942
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/visibility.tsv",
       "targetPath": "vanacore/soulspire_core/data/visibility.tsv",
-      "sha256": "2ecba21b4271037bdd37b5bae2401a044710c8037effbf941387603159c6a36c",
-      "size": 40862
+      "sha256": "9e172fc9c38737474b1184ba99fe556077db2fafb12210e7f581ffd4d731b2a7",
+      "size": 41750
     },
     {
       "category": "addon",
@@ -10133,8 +10133,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/soulhud_tips.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_tips.lua",
-      "sha256": "24f2a5e89bc51562ec1a4de710ed51ebb03f7ff828c5e472435e2c63c29f7952",
-      "size": 125503
+      "sha256": "0c55037c9c00ec049a429b0f6c94715c588bd9f4f0c700e92cac50ba4637facc",
+      "size": 123387
     },
     {
       "category": "addon",
@@ -10154,8 +10154,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/souls/dnc_mirage_sentinel.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/souls/dnc_mirage_sentinel.lua",
-      "sha256": "1aa4e90a6834dd3ab92fa58be3ea7c47619759ca37cbb9d97718c8f1c86cd547",
-      "size": 4695
+      "sha256": "9bd1901ee8052e80866cf512e1392c5f2bd0d74a6843479a38306cbd8aa9ffae",
+      "size": 3110
     },
     {
       "category": "addon",
@@ -11211,8 +11211,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/weapon_names.lua",
       "targetPath": "vanacore/soulspire_core/core/weapon_names.lua",
-      "sha256": "64a298d2f85cbdf4344cef50787f4fc675fbd3fdcf50c3edc924e46f3788eb8c",
-      "size": 3752
+      "sha256": "0a344e8a69dc9d02861be97d032bde998e21bbdc4a923ab4171a3681af8330b4",
+      "size": 5210
     },
     {
       "category": "addon",
@@ -11225,8 +11225,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_guides.lua",
       "targetPath": "vanacore/soulspire_core/data/soul_guides.lua",
-      "sha256": "ea627f11807a2662eb059c62b9e02ac17cf61799ca9e7127da2574e5d316dd93",
-      "size": 409546
+      "sha256": "bd1c8bfcbf96672b5c97c650ac3d4b3fc3c5988dab54bd0e83e331235c871fa2",
+      "size": 406561
     },
     {
       "category": "addon",
@@ -13630,8 +13630,8 @@
     "packageCount": 6
   },
   "candidateId": "default-27hook",
-  "version": "2.2.3-testing.123",
-  "notes": "Soul Mastery shows base damage on weapon comparison pages and power in spell help. Check party danger and estimated Soul XP before pulling. Tougher kills give more XP. Close VanaCore and run Sync / Repair on Testing.",
+  "version": "2.2.3-testing.124",
+  "notes": "Dervish now shows its curved sword skills, Steps, Waltzes and defensive Flourishes. Close VanaCore and run Sync / Repair on Testing.",
   "modernClient": {
     "engine": "vanacore",
     "version": "0.9.57-soulspire",
@@ -13650,7 +13650,7 @@
       "packageSize": 96652937,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Soul Mastery shows base damage on weapon comparison pages and power in spell help. Check party danger and estimated Soul XP before pulling. Tougher kills give more XP. Close VanaCore and run Sync / Repair on Testing."
+      "notes": "Dervish now shows its curved sword skills, Steps, Waltzes and defensive Flourishes. Close VanaCore and run Sync / Repair on Testing."
     },
     "compat": {
       "profile": "compat",
@@ -13663,7 +13663,7 @@
       "packageSize": 96652937,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Soul Mastery shows base damage on weapon comparison pages and power in spell help. Check party danger and estimated Soul XP before pulling. Tougher kills give more XP. Close VanaCore and run Sync / Repair on Testing."
+      "notes": "Dervish now shows its curved sword skills, Steps, Waltzes and defensive Flourishes. Close VanaCore and run Sync / Repair on Testing."
     },
     "native": {
       "profile": "native",
@@ -13676,10 +13676,10 @@
       "packageSize": 96652937,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Soul Mastery shows base damage on weapon comparison pages and power in spell help. Check party danger and estimated Soul XP before pulling. Tougher kills give more XP. Close VanaCore and run Sync / Repair on Testing.",
+      "notes": "Dervish now shows its curved sword skills, Steps, Waltzes and defensive Flourishes. Close VanaCore and run Sync / Repair on Testing.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.123"
+    "manifestVersion": "2.2.3-testing.124"
   },
   "retailCompatibility": [
     {

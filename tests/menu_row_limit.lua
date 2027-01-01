@@ -21,8 +21,8 @@ end
 local function stats(job)
     packet(0x061, string.rep('\0', 12) .. string.char(job, 0))
 end
-local function hud(key)
-    packet(0x1FC, string.rep('\0', 4) .. 'OXHD' .. string.char(1, 1, 3, #key) .. string.rep('\0', 4) .. key)
+local function hud(key, job)
+    packet(0x1FC, string.rep('\0', 4) .. 'OXHD' .. string.char(1, 1, job or 3, #key) .. string.rep('\0', 4) .. key)
 end
 assert(width == 19, 'load with Intercessor already selected')
 stats(3)
@@ -45,3 +45,35 @@ packet(0x00B, '')
 packet(0x00A, '')
 stats(3)
 assert(width == 19, 'first stats after zoning')
+
+-- The longest Dervish JA is Disorienting Flourish. A stale HUD must not
+-- leave its wider rows enabled for a different job or another Dancer Soul.
+hud('miragesentinel', 19)
+assert(width == 21, 'Dervish HUD before Dancer stats')
+stats(19)
+assert(width == 21, 'Dancer stats must preserve Dervish labels')
+for _, key in ipairs({'vampire', 'bladewheel'}) do
+    hud(key, 19)
+    assert(width == 16, key .. ' should restore normal rows')
+    hud('miragesentinel', 19)
+    assert(width == 21, 'Dervish should restore long labels')
+end
+stats(1)
+assert(width == 16, 'job change with stale Dervish identity')
+hud('bishop')
+stats(19)
+assert(width == 16, 'Dancer stats before Dervish HUD')
+hud('miragesentinel', 19)
+assert(width == 21, 'Dervish HUD after Dancer stats')
+packet(0x00B, '')
+packet(0x00A, '')
+stats(19)
+assert(width == 21, 'Dervish after zoning')
+local skills = require('core.data_service').resolve_eligible_weapon_skills('DNC', 'miragesentinel')
+assert(skills[3] and not skills[2], 'Dervish should list Sword')
+local meters = {}
+dofile('soulhud/souls/dnc_mirage_sentinel.lua')({registerSoul=function(def)
+    for _, resource in ipairs(def.resources) do meters[resource.id] = resource end
+end})
+assert(meters.fan_dance_dt.max == 25)
+assert(meters.deflecting_flourish.recastId == 152 and meters.deflecting_flourish.duration == 15)

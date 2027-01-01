@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import re
 import shutil
+import struct
 import subprocess
 import unittest
 
@@ -67,7 +68,8 @@ assert(help('animist','bar',{}):find('20 yalms') and help('animist','bar',{}):fi
 assert(help('channeler','pips',{torrent='cascade'}):find('sustaining'))
 assert(help('miragesentinel','pips',{prepared=454}):find('Deflecting Flourish'))
 assert(help('miragesentinel','pips',{prepared=208}):find('Whirling Flourish'))
-assert(help('miragesentinel','pips',{}):find('Dagger'))
+assert(help('miragesentinel','pips',{}):find('Fan Dance'))
+assert(tips.soul(roster.get('miragesentinel'), {kv={}}).weapon == 'Two curved swords')
 local grace = assert(cat.byEffectId[861])
 local name, lines = tips.buff({entry=grace, expiresAt=40}, 10, tostring)
 assert(name == 'Sacred Grace' and grace.soulKey == 'bishop')
@@ -82,16 +84,164 @@ assert(lines[2].text:find('Curaga') and not lines[2].text:find('potency'))
         trait = next(t for t in traits if t["name"] == "Mirage Rhythm")
         echoes = json.loads((CORE / "data/soul-companions.json").read_bytes())["companions"]
         echo = next(x["description"] for x in echoes if x["soulId"] == "dnc_tank")
-        sword = ("weaponskill", 32) in menu
-        self.assertNotEqual(sword, ("weaponskill", 16) in menu)
-        if sword:
-            self.assertIn("Heel Stamp", menu["weaponskill", 33])
-            self.assertEqual(menu["ability", 1704], trait["description"])
-            self.assertIn("curved swords", echo)
-            self.assertNotRegex(str(rows), "(?i)dagger|iron fan")
-        else:
-            for text in (echo, menu["ability", 1704], trait["description"]):
-                self.assertIn("dagger", text.lower())
+        self.assertEqual({n for kind, n in menu if kind == "weaponskill"}, set(range(32, 40)))
+        self.assertIn("Heel Stamp", menu["weaponskill", 33])
+        self.assertEqual(menu["ability", 1704], trait["description"])
+        self.assertIn("curved swords", echo)
+        self.assertNotRegex(str(rows), "(?i)dagger|iron fan")
+        guide = (CORE / "data/soul_guides.lua").read_text().split('key = "miragesentinel"', 1)[1].split("} },", 1)[0]
+        self.assertIn("Provoking Jig", guide)
+        self.assertNotRegex(guide, "(?i)dagger|pirouette deflect|dazzling cadence")
+
+    def test_dervish_job_abilities(self):
+        # Dervish has private effects on shared Dancer commands. Native JA IDs
+        # are offset by 512. Leave inherited utility dances and submenus alone.
+        expected = {
+            181: ("Trance", 10, 3600), 238: ("Fan Dance", 10, 15), 455: ("Provoking Jig", 10, 20),
+            201: ("Silken Sway", 10, 5), 202: ("Heel Stamp", 10, 5), 203: ("Veil Turn", 10, 5),
+            312: ("Mirage Slide", 10, 5), 454: ("Deflecting Flourish", 10, 15),
+            208: ("Whirling Flourish", 10, 15), 204: ("Captivating Flourish", 10, 12),
+            205: ("Reversal Flourish", 10, 20), 190: ("Curing Waltz", 10, 8),
+            191: ("Renewing Waltz", 10, 20), 192: ("Aegis Waltz", 10, 25),
+            314: ("Curtain Call", 10, 1), 193: ("Guardian Duet", 20, 30),
+            206: ("Veiled Flourish", 20, 30), 207: ("Disorienting Flourish", 40, 20),
+            313: ("Restorative Flourish", 50, 30), 384: ("Contradance", 50, 75),
+            209: ("Tempest Flourish", 60, 30), 239: ("No Foot Rise", 75, 45),
+            311: ("Last Dance", 75, 180), 264: ("Release Rhythm", 75, 1),
+        }
+
+        def commands(filename):
+            rows = {}
+            for line in (CORE / "data" / filename).read_text().splitlines():
+                if line.startswith("miragesentinel\tability\t"):
+                    _, _, number, *fields = line.split("\t")
+                    if int(number) < 1024:
+                        rows[int(number) - 512] = fields
+            return rows
+
+        labels = commands("soul_actions.tsv")
+        levels = commands("visibility.tsv")
+        entries = json.loads((CACHE / "abilities.json").read_bytes())["entries"]
+        reference = {r["actionId"] - 512: r for r in entries
+                     if r["soulId"] == "dnc_tank" and r["kind"] == "ability"}
+        for table in (labels, levels, reference):
+            self.assertEqual(table.keys(), expected.keys())
+        for number, (name, level, seconds) in expected.items():
+            row = reference[number]
+            self.assertEqual(labels[number][:2], [name, row["description"]])
+            self.assertEqual(levels[number], [str(level), "unlock"])
+            self.assertEqual((row["name"], row["unlockLevel"], row["recast"]), (name, level, f"{seconds}s"))
+            self.assertLessEqual(len(row["description"].encode()), 120)
+            self.assertIn(f"Recast {seconds}s.", row["description"])
+
+    @unittest.skipUnless(shutil.which("luajit") or shutil.which("lua"), "Lua runtime required")
+    def test_dervish_menu_width_follows_active_soul(self):
+        subprocess.run([shutil.which("luajit") or shutil.which("lua"), "-", str(CORE)], text=True, check=True, input=r"""
+local core, width, seen = arg[1], nil, {}
+local dervish = {job=19, branch=3, known=true}
+local identity = {active=function() return dervish end, by_key={miragesentinel={job_id=19,branch_id=3}}}
+vana = {soulspire={
+    set_row_limit=function(limit) width=limit end,
+    replace_actions=function(actions)
+        for _, a in ipairs(actions) do
+            if a.job==19 and a.branch==3 and a.kind==2 then seen[a.id]=a.name end
+        end
+        return #actions
+    end,
+}}
+local loader = dofile(core..'/core/actions.lua').new('', identity, core)
+loader:sync_to_native()
+assert(seen[967]=='Provoking Jig' and seen[966]=='Deflecting Flourish')
+assert(width==#'Disorienting Flourish')
+for _, name in pairs(seen) do assert(#name<=width, name) end
+for _, branch in ipairs({1,2}) do
+    loader:sync_row_limit({job=19,branch=branch})
+    assert(width==16)
+    loader:sync_row_limit(dervish)
+    assert(width==#'Disorienting Flourish')
+end
+loader:sync_row_limit(nil)
+assert(width==16)
+""")
+
+    @staticmethod
+    def dat_text(file, number):
+        data = (ROOT / f"channels/testing/payload/dat-overlay/ROM/181/{file}.DAT").read_bytes()
+        stride = struct.unpack_from("<I", data, 32)[0]
+        start = 64 + number * stride
+        mask = 255 if data[10] else 0
+        row = bytes(b ^ mask for b in data[start:start + stride])
+        offset = struct.unpack_from("<I", row, 4)[0]
+        return row[offset + 28:].split(b"\0", 1)[0].decode("ascii")
+
+    def test_dervish_exclusive_command_resources(self):
+        rows = [line.split("\t") for line in (CORE / "data/soul_actions.tsv").read_text().splitlines()
+                if line.startswith("miragesentinel\tability\t")]
+        menu = {int(r[2]): r[3:5] for r in rows}
+        for number in (966, 967, 1704):
+            self.assertEqual([self.dat_text(file, number) for file in (72, 74)], menu[number])
+        self.assertEqual(self.dat_text(72, 713), "Quickstep")
+        self.assertEqual(self.dat_text(72, 703), "Curing Waltz II")
+        souls = json.loads((CACHE / "souls.json").read_bytes())["souls"]
+        role = next(s["roleLabel"] for s in souls if s["id"] == "dnc_tank")
+        registry = (CORE / "core/soul_registry_generated.lua").read_text()
+        self.assertIn(f"roleLabel = '{role}'", next(s for s in registry.splitlines() if "id = 'dnc_tank'" in s))
+
+    def test_dervish_macro_and_combat_names(self):
+        try:
+            from lupa.luajit21 import LuaRuntime
+        except ImportError:
+            self.skipTest("LuaJIT via lupa required")
+        lua = LuaRuntime()
+        lua.globals().core = CORE.as_posix()
+        names = lua.table()
+        for line in (CORE / "data/soul_actions.tsv").read_text().splitlines():
+            if line.startswith("miragesentinel\tability\t"):
+                number, name = line.split("\t")[2:4]
+                if int(number) < 1024:
+                    names[int(number)] = lua.table_from(dict(name=name, native=self.dat_text(72, int(number))))
+        lua.globals().names = names
+        lua.execute(r"""
+local branch, visible = 3, true
+package.loaded['windower.res.weapon_skills'] = {}
+vana = {
+    game = {self=function() return 1 end, entity_by_id=function() return {name='Rin'} end},
+    soulspire = {
+        enabled=function() return true end,
+        identity=function() return {known=true,job=19,branch=branch} end,
+        lookup_action=function(kind,id) assert(kind==2) return names[id] end,
+        decide_visibility=function() return visible and 'show' or 'hide' end,
+    },
+}
+local m = dofile(core..'/core/weapon_names.lua')
+local function check(fn, text, expected)
+    local e = {mode=121,message_modified=text}
+    fn(e)
+    assert(e.message_modified==(expected or text), text..' -> '..e.message_modified)
+end
+for _,row in pairs(names) do
+    local cmd = '/ja "'..row.name..'" <stnpc> <wait 2>'
+    local log = 'Rin uses '..row.native..' on Crab.'
+    check(m.outgoing,cmd,'/ja "'..row.native..'" <stnpc> <wait 2>')
+    check(m.incoming,log,'Rin uses '..row.name..' on Crab.')
+    check(m.incoming,'Ally uses '..row.native..'.')
+    visible=false
+    check(m.outgoing,cmd)
+    check(m.incoming,log)
+    visible=true
+    for _,other in ipairs({1,2}) do
+        branch=other
+        check(m.outgoing,cmd)
+        check(m.incoming,log)
+    end
+    branch=3
+end
+check(m.outgoing,'/jobability "Dazzling Cadence" <t>', '/jobability "Provoking Jig" <t>')
+check(m.outgoing,'/ja "Pirouette Deflect" <me>', '/ja "Deflecting Flourish" <me>')
+check(m.outgoing,'/ja "Box Step" <t>')
+check(m.outgoing,'/ws "Heel Stamp" <t>')
+check(m.outgoing,'/ja "Heel Stampede" <t>')
+""")
 
     def test_canonical_owners_and_status_help(self):
         souls = {r["canonicalKey"]: r["id"] for r in json.loads((CACHE / "souls.json").read_bytes())["souls"]}
