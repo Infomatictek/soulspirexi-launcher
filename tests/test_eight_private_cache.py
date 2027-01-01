@@ -46,6 +46,16 @@ class PrivateCacheTests(unittest.TestCase):
         with self.assertRaisesRegex(SystemExit, 'integrity failure in equipment'):
             stage.verify_cache(self.out, self.server)
 
+    def test_mastery_is_additional_to_the_base_kit(self):
+        (self.server / 'registry/eight_souls.json').write_text(
+            '[{"soulId":"rdm_dps","actions":[],"traits":[]}]', encoding='utf8')
+        self.package('souls', [dict(id='rdm_dps', abilityIds=[], traitIds=['mastery'], spellIds=[])])
+        self.package('abilities', [dict(soulId='rdm_dps', kind='trait', id='mastery', actionId=1786)])
+        stage.verify_cache(self.out, self.server)
+        self.package('abilities', [dict(soulId='rdm_dps', kind='trait', id='mastery', actionId=1704)])
+        with self.assertRaisesRegex(SystemExit, 'Incomplete action cache'):
+            stage.verify_cache(self.out, self.server)
+
     def test_stale_reference_rejected_even_with_matching_package_hash(self):
         self.soul['abilityIds'] = ['retired_ability']
         self.package('souls', [self.soul])

@@ -53,7 +53,7 @@ def verify_cache(out, server):
         sid = kit['soulId']
         owned = [e for e in changed['abilities'] if e['soulId'] == sid]
         # Soul Mastery is generated separately from the eight base kits.
-        mastery = int(kit['key'] in ('scarletweaver', 'bandit', 'blackbelt'))
+        mastery = int(sid in ('rdm_dps', 'thf_dps', 'mnk_dps'))
         if (len(owned) != len(kit['actions']) + len(kit['traits']) + mastery or
                 sum(e['kind'] == 'trait' and e.get('actionId') == 1786 for e in owned) != mastery):
             raise SystemExit(f'Incomplete action cache for {sid}')
