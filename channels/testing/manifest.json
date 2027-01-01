@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.131",
+  "manifestVersion": "2.2.3-testing.132",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
-    "version": "main-1e2418eec456",
+    "version": "main-cf91817da226",
     "branch": "main",
-    "commit": "1e2418eec456e72835cef310ae70edfc4a6234a6",
+    "commit": "cf91817da2264a02bf9184105bacba5ec52211a0",
     "dockerImage": "soulspirexi/server:main",
     "crystalJobsHooks": 27,
-    "notes": "Restored The First Descent instance script and fixed developer HUD previews for all 66 Soul role IDs. Close VanaCore and run Sync / Repair on Testing."
+    "notes": "Tank update for all 18 Souls. Chrysalis uses Hand-to-Hand and fixed Blue Magic. Provocateur gains defensive songs and Resonance Notes. Phantom, Sensei and Blackwake have updated attacks. Close VanaCore and run Sync / Repair on Testing."
   },
   "serverName": "SoulspireXI",
   "tagline": "Soul Crystals • Soul Actions • Faerie Companions",
@@ -13651,8 +13651,8 @@
     "packageCount": 6
   },
   "candidateId": "default-27hook",
-  "version": "2.2.3-testing.131",
-  "notes": "Restored The First Descent instance script and fixed developer HUD previews for all 66 Soul role IDs. Close VanaCore and run Sync / Repair on Testing.",
+  "version": "2.2.3-testing.132",
+  "notes": "Tank update for all 18 Souls. Chrysalis uses Hand-to-Hand and fixed Blue Magic. Provocateur gains defensive songs and Resonance Notes. Phantom, Sensei and Blackwake have updated attacks. Close VanaCore and run Sync / Repair on Testing.",
   "modernClient": {
     "engine": "vanacore",
     "version": "0.9.57-soulspire",
@@ -13663,44 +13663,44 @@
     "baseline": {
       "profile": "baseline",
       "version": "0.9.57",
-      "tag": "v0.9.57-soulspire-native.66",
-      "commitSha": "6a335bf5e885d21385eceee49e5a8504bd2e3a05",
+      "tag": "v0.9.57-soulspire-native.67",
+      "commitSha": "77c4fb3128aeb204028b0a8056c2330ac6bb064c",
       "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.66/soulspirexi-client-experimental-0.9.57-6a335bf5e8-win32.zip",
-      "packageSha256": "bb6b08c153e80753771aa660f68012b4af1740857e99a1b8b1efa1cfbb10d8a5",
-      "packageSize": 96652947,
+      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.67/soulspirexi-client-experimental-0.9.57-77c4fb3128-win32.zip",
+      "packageSha256": "bfe89dd0d76b71cdc2c1c958cd72a331c77259929b905ad72846a72d687b01e1",
+      "packageSize": 96654993,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Restored The First Descent instance script and fixed developer HUD previews for all 66 Soul role IDs. Close VanaCore and run Sync / Repair on Testing."
+      "notes": "Tank update for all 18 Souls. Chrysalis uses Hand-to-Hand and fixed Blue Magic. Provocateur gains defensive songs and Resonance Notes. Phantom, Sensei and Blackwake have updated attacks. Close VanaCore and run Sync / Repair on Testing."
     },
     "compat": {
       "profile": "compat",
       "version": "0.9.57",
-      "tag": "v0.9.57-soulspire-native.66",
-      "commitSha": "6a335bf5e885d21385eceee49e5a8504bd2e3a05",
+      "tag": "v0.9.57-soulspire-native.67",
+      "commitSha": "77c4fb3128aeb204028b0a8056c2330ac6bb064c",
       "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.66/soulspirexi-client-experimental-0.9.57-6a335bf5e8-win32.zip",
-      "packageSha256": "bb6b08c153e80753771aa660f68012b4af1740857e99a1b8b1efa1cfbb10d8a5",
-      "packageSize": 96652947,
+      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.67/soulspirexi-client-experimental-0.9.57-77c4fb3128-win32.zip",
+      "packageSha256": "bfe89dd0d76b71cdc2c1c958cd72a331c77259929b905ad72846a72d687b01e1",
+      "packageSize": 96654993,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Restored The First Descent instance script and fixed developer HUD previews for all 66 Soul role IDs. Close VanaCore and run Sync / Repair on Testing."
+      "notes": "Tank update for all 18 Souls. Chrysalis uses Hand-to-Hand and fixed Blue Magic. Provocateur gains defensive songs and Resonance Notes. Phantom, Sensei and Blackwake have updated attacks. Close VanaCore and run Sync / Repair on Testing."
     },
     "native": {
       "profile": "native",
       "version": "0.9.57",
-      "tag": "v0.9.57-soulspire-native.66",
-      "commitSha": "6a335bf5e885d21385eceee49e5a8504bd2e3a05",
+      "tag": "v0.9.57-soulspire-native.67",
+      "commitSha": "77c4fb3128aeb204028b0a8056c2330ac6bb064c",
       "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.66/soulspirexi-client-experimental-0.9.57-6a335bf5e8-win32.zip",
-      "packageSha256": "bb6b08c153e80753771aa660f68012b4af1740857e99a1b8b1efa1cfbb10d8a5",
-      "packageSize": 96652947,
+      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.67/soulspirexi-client-experimental-0.9.57-77c4fb3128-win32.zip",
+      "packageSha256": "bfe89dd0d76b71cdc2c1c958cd72a331c77259929b905ad72846a72d687b01e1",
+      "packageSize": 96654993,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Restored The First Descent instance script and fixed developer HUD previews for all 66 Soul role IDs. Close VanaCore and run Sync / Repair on Testing.",
+      "notes": "Tank update for all 18 Souls. Chrysalis uses Hand-to-Hand and fixed Blue Magic. Provocateur gains defensive songs and Resonance Notes. Phantom, Sensei and Blackwake have updated attacks. Close VanaCore and run Sync / Repair on Testing.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.131"
+    "manifestVersion": "2.2.3-testing.132"
   },
   "retailCompatibility": [
     {
@@ -13708,7 +13708,7 @@
       "region": "US",
       "version": "30261204_0",
       "adapter": "dec26",
-      "packageSha256": "bb6b08c153e80753771aa660f68012b4af1740857e99a1b8b1efa1cfbb10d8a5",
+      "packageSha256": "bfe89dd0d76b71cdc2c1c958cd72a331c77259929b905ad72846a72d687b01e1",
       "registryHash": "a6d88fe0d64ffee1",
       "identityHash": "a6d88fe0d64ffee1",
       "sha256": "B450DD1FE70208AF15B3FFB4E39B1F30F5FCCEB44229647CC4A3EE45A9A9758C",
@@ -13769,7 +13769,7 @@
       "region": "EU",
       "version": "30261204_0",
       "adapter": "dec26",
-      "packageSha256": "bb6b08c153e80753771aa660f68012b4af1740857e99a1b8b1efa1cfbb10d8a5",
+      "packageSha256": "bfe89dd0d76b71cdc2c1c958cd72a331c77259929b905ad72846a72d687b01e1",
       "registryHash": "a6d88fe0d64ffee1",
       "identityHash": "a6d88fe0d64ffee1",
       "sha256": "B450DD1FE70208AF15B3FFB4E39B1F30F5FCCEB44229647CC4A3EE45A9A9758C",
@@ -13830,7 +13830,7 @@
       "region": "JP",
       "version": "30261204_0",
       "adapter": "dec26",
-      "packageSha256": "bb6b08c153e80753771aa660f68012b4af1740857e99a1b8b1efa1cfbb10d8a5",
+      "packageSha256": "bfe89dd0d76b71cdc2c1c958cd72a331c77259929b905ad72846a72d687b01e1",
       "registryHash": "a6d88fe0d64ffee1",
       "identityHash": "a6d88fe0d64ffee1",
       "sha256": "B450DD1FE70208AF15B3FFB4E39B1F30F5FCCEB44229647CC4A3EE45A9A9758C",

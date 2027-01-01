@@ -8,42 +8,42 @@
   "baseline": {
     "profile": "baseline",
     "version": "0.9.57",
-    "tag": "v0.9.57-soulspire-native.66",
-    "commitSha": "6a335bf5e885d21385eceee49e5a8504bd2e3a05",
+    "tag": "v0.9.57-soulspire-native.67",
+    "commitSha": "77c4fb3128aeb204028b0a8056c2330ac6bb064c",
     "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.66/soulspirexi-client-experimental-0.9.57-6a335bf5e8-win32.zip",
-    "packageSha256": "bb6b08c153e80753771aa660f68012b4af1740857e99a1b8b1efa1cfbb10d8a5",
-    "packageSize": 96652947,
+    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.67/soulspirexi-client-experimental-0.9.57-77c4fb3128-win32.zip",
+    "packageSha256": "bfe89dd0d76b71cdc2c1c958cd72a331c77259929b905ad72846a72d687b01e1",
+    "packageSize": 96654993,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Restored The First Descent instance script and fixed developer HUD previews for all 66 Soul role IDs. Close VanaCore and run Sync / Repair on Testing."
+    "notes": "Tank update for all 18 Souls. Chrysalis uses Hand-to-Hand and fixed Blue Magic. Provocateur gains defensive songs and Resonance Notes. Phantom, Sensei and Blackwake have updated attacks. Close VanaCore and run Sync / Repair on Testing."
   },
   "compat": {
     "profile": "compat",
     "version": "0.9.57",
-    "tag": "v0.9.57-soulspire-native.66",
-    "commitSha": "6a335bf5e885d21385eceee49e5a8504bd2e3a05",
+    "tag": "v0.9.57-soulspire-native.67",
+    "commitSha": "77c4fb3128aeb204028b0a8056c2330ac6bb064c",
     "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.66/soulspirexi-client-experimental-0.9.57-6a335bf5e8-win32.zip",
-    "packageSha256": "bb6b08c153e80753771aa660f68012b4af1740857e99a1b8b1efa1cfbb10d8a5",
-    "packageSize": 96652947,
+    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.67/soulspirexi-client-experimental-0.9.57-77c4fb3128-win32.zip",
+    "packageSha256": "bfe89dd0d76b71cdc2c1c958cd72a331c77259929b905ad72846a72d687b01e1",
+    "packageSize": 96654993,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Restored The First Descent instance script and fixed developer HUD previews for all 66 Soul role IDs. Close VanaCore and run Sync / Repair on Testing."
+    "notes": "Tank update for all 18 Souls. Chrysalis uses Hand-to-Hand and fixed Blue Magic. Provocateur gains defensive songs and Resonance Notes. Phantom, Sensei and Blackwake have updated attacks. Close VanaCore and run Sync / Repair on Testing."
   },
   "native": {
     "profile": "native",
     "version": "0.9.57",
-    "tag": "v0.9.57-soulspire-native.66",
-    "commitSha": "6a335bf5e885d21385eceee49e5a8504bd2e3a05",
+    "tag": "v0.9.57-soulspire-native.67",
+    "commitSha": "77c4fb3128aeb204028b0a8056c2330ac6bb064c",
     "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.66/soulspirexi-client-experimental-0.9.57-6a335bf5e8-win32.zip",
-    "packageSha256": "bb6b08c153e80753771aa660f68012b4af1740857e99a1b8b1efa1cfbb10d8a5",
-    "packageSize": 96652947,
+    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.67/soulspirexi-client-experimental-0.9.57-77c4fb3128-win32.zip",
+    "packageSha256": "bfe89dd0d76b71cdc2c1c958cd72a331c77259929b905ad72846a72d687b01e1",
+    "packageSize": 96654993,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Restored The First Descent instance script and fixed developer HUD previews for all 66 Soul role IDs. Close VanaCore and run Sync / Repair on Testing.",
+    "notes": "Tank update for all 18 Souls. Chrysalis uses Hand-to-Hand and fixed Blue Magic. Provocateur gains defensive songs and Resonance Notes. Phantom, Sensei and Blackwake have updated attacks. Close VanaCore and run Sync / Repair on Testing.",
     "independentFlintlockModels": true
   },
-  "manifestVersion": "2.2.3-testing.131"
+  "manifestVersion": "2.2.3-testing.132"
 }
