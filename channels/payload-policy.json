@@ -1004,6 +1004,12 @@
       "promoteToBaseOnStableRelease": false,
       "reason": "Opt-in WHM preview for idle VanaCore testers. Keep off Stable until verified in game."
     },
+    "addons/vanacore/soulspire_core/core/peer_actions.lua": {
+      "kind": "testing_only",
+      "category": "peer_action_names",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Resolve nearby players' battle log actions using their server-announced Souls."
+    },
     "addons/vanacore/soulspire_core/core/weapon_names.lua": {
       "kind": "testing_only",
       "category": "whm_weapon_names",

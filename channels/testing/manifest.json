@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.124",
+  "manifestVersion": "2.2.3-testing.125",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
     "version": "main-df423d1ab045",
@@ -9,7 +9,7 @@
     "commit": "df423d1ab0457707b676d0c8d2d2f2c90000b89f",
     "dockerImage": "soulspirexi/server:main",
     "crystalJobsHooks": 27,
-    "notes": "Dervish now shows its curved sword skills, Steps, Waltzes and defensive Flourishes. Close VanaCore and run Sync / Repair on Testing."
+    "notes": "The English battle log shows nearby players’ Soul weapon skills and job abilities. Close VanaCore and run Sync / Repair on Testing."
   },
   "serverName": "SoulspireXI",
   "tagline": "Soul Crystals • Soul Actions • Faerie Companions",
@@ -9741,8 +9741,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/actions.lua",
       "targetPath": "vanacore/soulspire_core/core/actions.lua",
-      "sha256": "0e9669016657f8d311c09f5f09a449cbca93d7991a18658c7b745bef7b6ae0c8",
-      "size": 12236
+      "sha256": "1badb1e4c77dd0e3cf94d705d2b1d54d865ea4c9ee3973d873a9ec445bc66813",
+      "size": 12311
     },
     {
       "category": "addon",
@@ -10182,8 +10182,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulspire_core.lua",
       "targetPath": "vanacore/soulspire_core/soulspire_core.lua",
-      "sha256": "45d16d3a603b747cfbf1d01960645f306d8338c5820c59101c0dc5eeb01c254d",
-      "size": 47343
+      "sha256": "b74f891b34fcb6fecb282ea13530cf06f87e34ab95e2e952afaee2e6b578c279",
+      "size": 47679
     },
     {
       "category": "addon",
@@ -11188,6 +11188,13 @@
     },
     {
       "category": "addon",
+      "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/peer_actions.lua",
+      "targetPath": "vanacore/soulspire_core/core/peer_actions.lua",
+      "sha256": "0fed94e7b8581ba4b00efb1acd4dfc2f81e977c3f1b2e3af8dee42d6d657dae1",
+      "size": 4697
+    },
+    {
+      "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/spartan.lua",
       "targetPath": "vanacore/soulspire_core/core/spartan.lua",
       "sha256": "c6f20012360e458d0dc271dcd0b4500c8a4e55138bd1f4aa9621fda356720660",
@@ -11211,8 +11218,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/weapon_names.lua",
       "targetPath": "vanacore/soulspire_core/core/weapon_names.lua",
-      "sha256": "0a344e8a69dc9d02861be97d032bde998e21bbdc4a923ab4171a3681af8330b4",
-      "size": 5210
+      "sha256": "09fa004af0727b782662aab5318a213574d8b179c13bfda7a9b0959ed52e6c0c",
+      "size": 5465
     },
     {
       "category": "addon",
@@ -13630,8 +13637,8 @@
     "packageCount": 6
   },
   "candidateId": "default-27hook",
-  "version": "2.2.3-testing.124",
-  "notes": "Dervish now shows its curved sword skills, Steps, Waltzes and defensive Flourishes. Close VanaCore and run Sync / Repair on Testing.",
+  "version": "2.2.3-testing.125",
+  "notes": "The English battle log shows nearby players’ Soul weapon skills and job abilities. Close VanaCore and run Sync / Repair on Testing.",
   "modernClient": {
     "engine": "vanacore",
     "version": "0.9.57-soulspire",
@@ -13650,7 +13657,7 @@
       "packageSize": 96652937,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Dervish now shows its curved sword skills, Steps, Waltzes and defensive Flourishes. Close VanaCore and run Sync / Repair on Testing."
+      "notes": "The English battle log shows nearby players’ Soul weapon skills and job abilities. Close VanaCore and run Sync / Repair on Testing."
     },
     "compat": {
       "profile": "compat",
@@ -13663,7 +13670,7 @@
       "packageSize": 96652937,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Dervish now shows its curved sword skills, Steps, Waltzes and defensive Flourishes. Close VanaCore and run Sync / Repair on Testing."
+      "notes": "The English battle log shows nearby players’ Soul weapon skills and job abilities. Close VanaCore and run Sync / Repair on Testing."
     },
     "native": {
       "profile": "native",
@@ -13676,10 +13683,10 @@
       "packageSize": 96652937,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Dervish now shows its curved sword skills, Steps, Waltzes and defensive Flourishes. Close VanaCore and run Sync / Repair on Testing.",
+      "notes": "The English battle log shows nearby players’ Soul weapon skills and job abilities. Close VanaCore and run Sync / Repair on Testing.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.124"
+    "manifestVersion": "2.2.3-testing.125"
   },
   "retailCompatibility": [
     {
