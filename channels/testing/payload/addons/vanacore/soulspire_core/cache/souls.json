@@ -1,6 +1,6 @@
 {
-  "contentHash": "412276b4d35b",
-  "contentVersion": "2026.11.22-66-souls-approved+a6d88fe0.412276b4d35b",
+  "contentHash": "8adb626e402f",
+  "contentVersion": "2026.11.22-66-souls-approved+a6d88fe0.8adb626e402f",
   "entitiesVersion": "2026.11.22-phase4-complete",
   "idLockStatus": "locked",
   "minCoreSchemaVersion": 1,
@@ -1567,9 +1567,9 @@
       "canonicalKey": "minstrel",
       "displayName": "Provocateur",
       "highlights": [
-        "Lullabies, Elegies, Requiems, and Finale generate heavy pre-nerf Volatile & Cumulative Enmity.",
-        "Passively empowers Minne (PDT), Paeon (Regen), and Scherzo (tank-buster dampening) without re-casting.",
-        "Unlocks Dissonant Chord (15s snap taunt) and Iron Aria (45s mitigation & sonic reflect)."
+        "Minne, Paeon and Mambo restore up to three, two and four Resonance Notes respectively.",
+        "Each Note blocks one physical hit. Captive Audience softens the next six seconds after the last Note breaks.",
+        "Use Dissonant Chord every 15 seconds and save Iron Aria for bursts. Any support job works."
       ],
       "icon": "bastion_shield",
       "iconPath": null,
@@ -1583,7 +1583,7 @@
       "roleCategory": "tank",
       "roleLabel": "Pre-Nerf Lv.75 Song Tank",
       "spellIds": [],
-      "summary": "Homage to the pre-nerf Lv.75 BRD tank: Uncapped enmity on Lullaby/Elegy/Requiem, Minne/Paeon aura mastery, and Scherzo survival.",
+      "summary": "Time defensive songs to block physical hits. Use Dissonant Chord to keep the enemy focused on you.",
       "traitIds": [
         "brd_tank_trait_provocateur-s-bulwark"
       ],

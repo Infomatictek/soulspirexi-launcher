@@ -6015,10 +6015,10 @@
     },
     {
       "category": "addon",
-      "sourcePath": "addons/ashita4/soulspire_core/cache/abilities.json",
+      "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_core/cache/abilities.json",
       "targetPath": "soulspire_core/cache/abilities.json",
-      "sha256": "bf42e6da64afd73d7ea89e0617b281fe66172fcf8870002d98a9396b5621a483",
-      "size": 194798
+      "sha256": "01b42c7e9e21cb877e63101c1cfb8647bbac764abc9dcab527bc6899f12b3c08",
+      "size": 512089
     },
     {
       "category": "addon",
@@ -6031,15 +6031,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_core/cache/manifest.json",
       "targetPath": "soulspire_core/cache/manifest.json",
-      "sha256": "b207a53fc9b93be4752f73f40f4d5aeff033ac8de0b5fa9dc35988cbc10aa5f6",
-      "size": 1976
+      "sha256": "9f33b54fa79441083f3eaa34c6d85e9842d6b7f8f628f601cd02b6b069ae181b",
+      "size": 1978
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_core/cache/souls.json",
       "targetPath": "soulspire_core/cache/souls.json",
-      "sha256": "975934b62faa4b3f5b2cc9eeae25c85a106ed7b8b46a4942cd75ec51b6dd01e9",
-      "size": 129196
+      "sha256": "e98980b3aabf30ab342e0920beab93d6dbbbeb9d8585ab946c0f83380a46b1ac",
+      "size": 134501
     },
     {
       "category": "addon",
@@ -9692,7 +9692,7 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/abilities.json",
       "targetPath": "vanacore/soulspire_core/cache/abilities.json",
-      "sha256": "9691abd5a1f3fcc3220f1c60367ed853b022353b095651364e2ffe79437d77bb",
+      "sha256": "01b42c7e9e21cb877e63101c1cfb8647bbac764abc9dcab527bc6899f12b3c08",
       "size": 512089
     },
     {
@@ -9706,15 +9706,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/manifest.json",
       "targetPath": "vanacore/soulspire_core/cache/manifest.json",
-      "sha256": "67bdfae2d1770f4f7dde2145c42e7ee9dc66258e431d117218fd893974f6b325",
+      "sha256": "9f33b54fa79441083f3eaa34c6d85e9842d6b7f8f628f601cd02b6b069ae181b",
       "size": 1978
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/souls.json",
       "targetPath": "vanacore/soulspire_core/cache/souls.json",
-      "sha256": "b2b11d3b25194d860b40e1bf93482d1db5c52d821532853f57a168af35efc220",
-      "size": 134531
+      "sha256": "e98980b3aabf30ab342e0920beab93d6dbbbeb9d8585ab946c0f83380a46b1ac",
+      "size": 134501
     },
     {
       "category": "addon",
@@ -9944,8 +9944,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-companions.json",
       "targetPath": "vanacore/soulspire_core/data/soul-companions.json",
-      "sha256": "b7401bcd01c4e436ec357bbb8c9d5ad8a5aa302f16d2fb4a77d6bef69daf8802",
-      "size": 37094
+      "sha256": "6d0667b7c35af4fd00ecbec6f9c490d52b7512b8add782e3f557b17a6ad25c50",
+      "size": 37105
     },
     {
       "category": "addon",
@@ -11232,8 +11232,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_guides.lua",
       "targetPath": "vanacore/soulspire_core/data/soul_guides.lua",
-      "sha256": "c7b59148fc3acbfd5b0495349b6ad608e7cf29df53bc3f3c939ed83d7ac1661c",
-      "size": 420566
+      "sha256": "e4a6908fc06ab866c204e0251614c8a84a066a030a9307f0e27584f000cc30ac",
+      "size": 420416
     },
     {
       "category": "addon",
@@ -13643,11 +13643,11 @@
   "clientDataCache": {
     "schemaVersion": 1,
     "protocolVersion": 2,
-    "contentVersion": "2026.11.22-66-souls-approved+a6d88fe0.412276b4d35b",
-    "contentHash": "412276b4d35b",
+    "contentVersion": "2026.11.22-66-souls-approved+a6d88fe0.8adb626e402f",
+    "contentHash": "8adb626e402f",
     "registryHash": "a6d88fe0d64ffee1",
     "manifestTargetPath": "soulspire_core/cache/manifest.json",
-    "manifestSha256": "b207a53fc9b93be4752f73f40f4d5aeff033ac8de0b5fa9dc35988cbc10aa5f6",
+    "manifestSha256": "9f33b54fa79441083f3eaa34c6d85e9842d6b7f8f628f601cd02b6b069ae181b",
     "packageCount": 6
   },
   "candidateId": "default-27hook",

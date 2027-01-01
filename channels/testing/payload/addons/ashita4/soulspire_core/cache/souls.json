@@ -1,5 +1,6 @@
 {
-  "contentVersion": "2026.11.22-66-souls-approved+a6d88fe0.412276b4d35b",
+  "contentHash": "8adb626e402f",
+  "contentVersion": "2026.11.22-66-souls-approved+a6d88fe0.8adb626e402f",
   "entitiesVersion": "2026.11.22-phase4-complete",
   "idLockStatus": "locked",
   "minCoreSchemaVersion": 1,
@@ -11,11 +12,16 @@
     {
       "abbreviation": "CDR",
       "abilityIds": [
-        "war_support_ability_battle-cadence",
-        "war_support_ability_formation-bulwark",
-        "war_support_ability_rallying-horn",
-        "war_support_ability_tactical-breach",
-        "war_support_ability_warcry"
+        "war_support_ability_544",
+        "war_support_ability_1006",
+        "war_support_ability_1007",
+        "war_support_ability_1008",
+        "war_support_ability_1009",
+        "war_support_ability_908",
+        "war_support_ability_1010",
+        "war_support_ability_1011",
+        "war_support_ability_1013",
+        "war_support_ability_1012"
       ],
       "branchId": 1,
       "calling": "tacticians",
@@ -23,12 +29,9 @@
       "canonicalKey": "commander",
       "displayName": "Commander",
       "highlights": [
-        "Passives (Lv10/30/50+): +5/8/12% Max HP, +8/16/28 Attack, +6/12/20 Acc, +4/8/12 Store TP.",
-        "Early & Rapid Warcry (Lv10, 60s CD): Shares your single active WAR stance (Berserk, Defender, Aggressor, Retaliation, or Restraint) with the party.",
-        "Tactical Breach (Lv10, 20s CD, 10s, Enemy 15y): +12/18/24/30% Skillchain DMG, +8/12/16/20% Magic Burst & Crit DMG, +100/150/200/250 TP on SC close.",
-        "Formation: Bulwark (Lv10, 25s CD, 15s, Party 10y): Stacking Phalanx (8 + 0.45*Lv), +5/10/15/20 MDEF, +12/18/25/35 Status Resist, +30/50/75/100% Knockback Resist.",
-        "Battle Cadence (Lv10, 20s CD, 12s, Party 10y): +12/18/24/30 Subtle Blow (+0/0/5/10 SB II), +10/15/22/30 Conserve TP, +8/12/16/20% Cure Rcvd.",
-        "Rallying Horn (Lv10, 45s CD, 12s, Party 12y): Cleanses Slow/Bind (Lv30+ Weight/Para; Lv50+ DEF/MDEF Down; Lv70+ Atk/Acc Down), +5/7/9/12% HP, +75/125/175/250 TP, +8/10/12/15% Move Speed."
+        "A sword boosts melee weapon skills. Add a shield for a stronger bonus or a dagger for more TP per hit.",
+        "Use Strike True for accuracy or Press the Attack for speed. Land attacks to refresh your commands.",
+        "Stay within 20 yalms of allies. Call to Arms lets you maintain two commands for a short time."
       ],
       "icon": "commander",
       "iconPath": "crystalsocket/assets/commander.png",
@@ -42,18 +45,27 @@
       "roleCategory": "support",
       "roleLabel": "Active Tactical Buffer",
       "spellIds": [],
-      "summary": "Active battlefield tactician (Lv10+): weaves short-cooldown party & mark JAs that scale stronger as you level (Lv10/30/50/70+), shares your active WAR stance with Warcry, and trades swing uptime for JA animation locks.",
+      "summary": "Weapons grant bonuses automatically. Land hits to keep your party commands active.",
       "traitIds": [
-        "war_support_trait_commander-s-tactics"
+        "war_support_trait_140",
+        "war_support_trait_220",
+        "war_support_trait_221",
+        "war_support_trait_18",
+        "war_support_trait_222"
       ],
       "weaponMode": "vanilla",
-      "weaponModeLabel": "Standard Job Weapons"
+      "weaponModeLabel": "12 weapon types with automatic bonuses"
     },
     {
       "abbreviation": "BRZ",
       "abilityIds": [
-        "war_dps_ability_bloodlust-surge",
-        "war_dps_ability_savage-cleave"
+        "war_dps_ability_912",
+        "war_dps_ability_913",
+        "war_dps_ability_1021",
+        "war_dps_ability_1022",
+        "war_dps_ability_1003",
+        "war_dps_ability_1004",
+        "war_dps_ability_1005"
       ],
       "branchId": 2,
       "calling": "strikers",
@@ -61,14 +73,9 @@
       "canonicalKey": "berserker",
       "displayName": "Berserker",
       "highlights": [
-        "Twin Executioner Axes (Lv10+): Dual-wield two separate Great Axes via the native Equipment menu (compact 1H axe visuals, balanced main/offhand damage, delay, TP, and main-only multi-attack).",
-        "Passives (Lv10/30/50+): +8/12/16% Attack, +6/10/14% Double Attack, +5/8/12% WS Damage, +5/10/15 Store TP.",
-        "Bloodlust Surge (Lv10, 25s CD, 10s, Self): +10/14/18/24% Attack% and +15/22/30/40% Double Attack Damage at -10% DEF%.",
-        "Savage Cleave (Lv10, 20s CD, Enemy 4y): Overstraining physical strike (0 TP gained) that inflicts 6/8/10/12% Max HP recoil.",
-        "Berserk: +10% extra Attack%, +60s duration, and instantly grants +300 TP on activation.",
-        "Aggressor: Removes -25 Evasion penalty and grants +5% Critical Hit Rate.",
-        "Blood Rage: +10% extra Critical Hit Rate and +15s duration.",
-        "Warcry: +8% extra Attack% potency."
+        "Equip a great axe in each hand. Use Bloodlust Surge when you can afford to lose Defense.",
+        "Savage Cleave costs HP and grants no TP. Let your healer know before using it at low HP.",
+        "Extra attacks grant no TP. Double Attack beyond the cap increases damage."
       ],
       "icon": "berserker",
       "iconPath": "crystalsocket/assets/berserker.png",
@@ -82,18 +89,27 @@
       "roleCategory": "dps",
       "roleLabel": "Fury / Heavy Burst DPS",
       "spellIds": [],
-      "summary": "Unrelenting fury (Lv10+): amplifies Berserk, Blood Rage, and Warcry with heavy Attack, Double Attack, and WSD.",
+      "summary": "Gain additional melee attacks and choose when to trade HP for Savage Cleave damage.",
       "traitIds": [
-        "war_dps_trait_berserker-s-fury"
+        "war_dps_trait_141",
+        "war_dps_trait_1786"
       ],
       "weaponMode": "vanilla",
-      "weaponModeLabel": "Standard Job Weapons"
+      "weaponModeLabel": "Two great axes"
     },
     {
       "abbreviation": "SPT",
       "abilityIds": [
-        "war_tank_ability_impaling-thrust",
-        "war_tank_ability_phalanx-ward"
+        "war_tank_ability_914",
+        "war_tank_ability_915",
+        "war_tank_ability_1014",
+        "war_tank_ability_547",
+        "war_tank_ability_1015",
+        "war_tank_ability_1020",
+        "war_tank_ability_1016",
+        "war_tank_ability_1017",
+        "war_tank_ability_1018",
+        "war_tank_ability_1019"
       ],
       "branchId": 3,
       "calling": "vanguard",
@@ -101,15 +117,9 @@
       "canonicalKey": "spartan",
       "displayName": "Spartan",
       "highlights": [
-        "Passives (Lv10/30/50/70+): +12/16/20/25% Max HP, +8/14/20/26 VIT, +14/20/26/32% DEF (+12/24/36/48 Shield DEF), -8/11/14/18% Damage Taken, +60/80/100/120 Enmity, +20/30/40/50% Enmity Retention.",
-        "Phalanx Spear & Buckler Mastery: +15/25/35/50 Polearm & Shield skill, +10/16/22/28% Block Rate, +15/25/35/45 Shield TP. Real Size-1 Buckler: +10% Block and Iron Resolve cap 40% Max HP; empty SUB: 10% virtual Aspis Buckler block.",
-        "Spartan's Grit: taking damage or blocking grants +1 Grit (max 5). Any Polearm WS consumes all Grit for an Iron Resolve barrier (4/5/6/7% Max HP per stack, cap 35%/40%), heavy enmity, and Maim.",
-        "Impaling Thrust (Lv10, 20s CD, Enemy 8y, Polearm): Stun 2s (+5s Silence mid-cast), Maim, +2 Grit (+4 during Defender / Mighty Strikes).",
-        "Phalanx Ward (Lv10, 35s CD, 2 Grit, Self 12s, Polearm): +15/22/30/38% Block, -10/12/15/18% DT, +25/35/45/55 Enmity, Knockback Immunity, arms a Heavy Brace.",
-        "Spear-Wall Brace: Defender (15s CD) arms a Light Brace (-25% next hit, +1 Grit, Off-Balance). Heavy Brace: -50% next hit, Grit to 5, 2s Stun, Exposed Guard (+4s Silence vs spells).",
-        "Tactical Instinct: warns when your target crosses 750 TP or begins casting.",
-        "Tier 6 Tank: -60% Physical & Magical Damage Dealt, no negative ATTP/RATTP/WSD penalties.",
-        "WAR JAs: Warcry (party -8% DMG, +20 self Enmity, Adrenaline Surge below 50% HP), Provoke (Adrenaline Surge below 50% HP), Mighty Strikes (-25% DT, +50 Enmity, instant 5 Grit)."
+        "Equip a polearm and a size-1 buckler. Both are required for your combat kit.",
+        "Open with Javelin Throw. Use Provoke to regain the lead if an enemy turns on an ally.",
+        "Spend Grit on Driving Thrust for one foe or Sweeping Spear for a group. Read Battle Instinct to plan Brace."
       ],
       "icon": "spartan",
       "iconPath": "crystalsocket/assets/spartan.png",
@@ -125,17 +135,35 @@
       "roleCategory": "tank",
       "roleLabel": "Phalanx Spear-Wall & Grit Barrier Tank",
       "spellIds": [],
-      "summary": "Frontline phalanx tank (Lv10+): requires a Polearm paired with a Size-1 Buckler (or an empty SUB for a virtual Aspis Buckler) to unlock Spear-Wall Guard/Block, Spartan's Grit damage-to-barrier conversion, and charge-based Melee & Spell Brace deflection.",
+      "summary": "Equip a polearm and shield to earn Grit, time Brace and control enemy threat.",
       "traitIds": [
-        "war_tank_trait_spartan-s-phalanx"
+        "war_tank_trait_142",
+        "war_tank_trait_223",
+        "war_tank_trait_224",
+        "war_tank_trait_225",
+        "war_tank_trait_226",
+        "war_tank_trait_227",
+        "war_tank_trait_228",
+        "war_tank_trait_229",
+        "war_tank_trait_230",
+        "war_tank_trait_231",
+        "war_tank_trait_232"
       ],
       "weaponMode": "vanilla",
-      "weaponModeLabel": "Standard Job Weapons"
+      "weaponModeLabel": "Polearm and size-1 buckler"
     },
     {
       "abbreviation": "SEN",
       "abilityIds": [
-        "mnk_tank_ability_iron-counterstance"
+        "mnk_tank_ability_548",
+        "mnk_tank_ability_549",
+        "mnk_tank_ability_550",
+        "mnk_tank_ability_551",
+        "mnk_tank_ability_552",
+        "mnk_tank_ability_594",
+        "mnk_tank_ability_765",
+        "mnk_tank_ability_785",
+        "mnk_tank_ability_836"
       ],
       "branchId": 1,
       "calling": "vanguard",
@@ -143,11 +171,8 @@
       "canonicalKey": "sensei",
       "displayName": "Sensei",
       "highlights": [
-        "Passives (Lv10/30/50+): +12/22/35 Staff, +8/15/25 Acc, +12/24/40 Evasion Skill, +10/22/38 EVA, +5/10/15% EVA, +6/12/20 AGI.",
-        "Counter & Deflection: +15/30/50 Parry Skill, +5/10/15% Parry Rate, +12/22/30% Counter, +8/16/28 Counter DMG, +15/25/40 Enmity, -25/40/60% Enmity Loss, +6/10/15% HP, -5/8/12% DT.",
-        "Staff Riposte (w/ Staff): +12% Parry Rate; Parrying heals 2% Max HP, grants +75 TP, +Enmity, and strikes back. Evading grants 1.5% Max HP, +50 TP, +Enmity, and deals an Evasive Counter.",
-        "Iron Counterstance (Lv10, 120s CD): +30% Counter, +20 Counter DMG, -10% DT, +20 Enmity, with no DEF halving penalty.",
-        "Tank JAs: Dodge (60s, +25 EVA, +15% EVA, +12% Parry, +15 Enmity, +25% Evasive Counter DMG), Focus (+15% Counter, +15 Parry, +10 Counter DMG), Boost (+15 Enmity, +50 TP), Chi Blast (heavy Enmity + Acc Down), Chakra (+50% heal, Regen, cleanses Slow/Silence), Perfect Counter (45s CD, +25 Counter DMG, +25 Enmity, 5% heal), Mantra (party -5% DT), Inner Strength (60s, -25% DT, +20% EVA%, +30 Counter DMG, +50 Enmity)."
+        "Open with Roaring Challenge. Spend TP on Master's Rebuke to hold hate.",
+        "Guard opens a five-second opportunity against that foe. Willow Snap keeps it. Split Reed protects against the next matching hit."
       ],
       "icon": "sensei",
       "iconPath": "crystalsocket/assets/sensei.png",
@@ -156,24 +181,27 @@
       "jobId": 2,
       "jobKey": "MNK",
       "legacyAliases": [],
-      "lore": "A serene master of the quarterstaff and martial stillness who turns an opponent\u2019s own momentum into poise and unshakable footing.",
+      "lore": "A serene master of the quarterstaff and martial stillness who turns an opponent’s own momentum into poise and unshakable footing.",
       "reqLevel": 10,
       "roleCategory": "tank",
       "roleLabel": "Staff Evasion & Counter Tank",
       "spellIds": [],
-      "summary": "Agile staff master (Lv10+): evades and parries incoming blows with a Staff, ripostes missed or parried strikes, and anchors aggro through Counterstance.",
+      "summary": "Guard with a staff and draw enemies away from your allies.",
       "traitIds": [
         "mnk_tank_trait_sensei-s-flow"
       ],
       "weaponMode": "vanilla",
-      "weaponModeLabel": "Standard Job Weapons"
+      "weaponModeLabel": "Staff"
     },
     {
       "abbreviation": "STW",
       "abilityIds": [
-        "mnk_healer_ability_inner-harmony",
-        "mnk_healer_ability_resonant-chi",
-        "mnk_healer_ability_tranquil-lotus"
+        "mnk_healer_ability_551",
+        "mnk_healer_ability_594",
+        "mnk_healer_ability_787",
+        "mnk_healer_ability_941",
+        "mnk_healer_ability_942",
+        "mnk_healer_ability_943"
       ],
       "branchId": 2,
       "calling": "tacticians",
@@ -181,12 +209,8 @@
       "canonicalKey": "chiweaver",
       "displayName": "Stillwater",
       "highlights": [
-        "Empty-Handed Vow: Cannot equip ANY weapon or item in Main or Sub slots (bare fists only).",
-        "Dual-Fist Chi & Boost Stacking (0-20y): Auto-attacks unleash main & off-hand Light Chi bolts (+Kick procs) and ranged H2H Weaponskills work up to 20y. Every landed bolt grants +1 Boost stack (WS +3/+4/+5, max 100, +1 Cure Pot/MACC/MAB per 5 stacks) plus light sustain pulses.",
-        "Healer Offense Tradeoff: -20% Attack% & -58% Weaponskill DMG; Light Chi bolts deal light healer chip damage in exchange for party sustain.",
-        "Passives (Lv10/30/50/70+): +8/12/16/20% Max HP, +8/16/26/38 Regen, +8/16/26/36 MND, +5/10/16/24 VIT, +12/20/28/35% Cure Potency, +8/15/24/35 H2H, +10/20/32/45 MACC, +8/15/24/34 MAB, -12/18/25/32 Enmity, -3/5/8/10% DT.",
-        "Custom JAs (Lv10+): Resonant Chi (20s CD, 20y Light burst + 1.75x target AoE heal & Cleanse), Tranquil Lotus (30s CD, 12y Party/Pet heal + 15s Regen, +Cure Rcvd, & Enmity-), Inner Harmony (45s CD, 18s +Cure Potency, +MAB/MACC, +Ability Haste, +Regen, & +40% Chi Bolt/Pulse power).",
-        "Healer MNK JAs: Chi Blast (5s CD, 0 damage, consumes all 0-100 Boost stacks for a massive 20y party AoE heal + up to 3 debuff cleanses), Boost (+5 Boost stacks, +50 TP & light engaged pulse), Focus (+25 MACC, +20 MAB, +15% Cure Pot), Dodge (+30 EVA, -10% DT, -25 Enmity), Chakra (projects 45% AoE heal + self cleanse), Mantra (party Regen + Cure Rcvd%), Formless Strikes (+15% Chi DMG/+20% Pulse), Hundred Fists (2x Chi Bolt speed & +25% Pulse)."
+        "Shifting Tides cycles Equilibrium, Yin and Yang. Spend Chi with Healing Ripple.",
+        "Use Lotus Palm for immediate healing. Stay within 16 yalms of your allies for weapon skill pulses."
       ],
       "icon": "chiweaver",
       "iconPath": "crystalsocket/assets/chiweaver.png",
@@ -200,27 +224,37 @@
       "roleCategory": "healer",
       "roleLabel": "Unarmed Ranged Chi & Pulse Healer",
       "spellIds": [],
-      "summary": "Bare-handed Chi channeler (Lv10+): cannot equip weapons in Main or Sub slots, firing dual 20y Light Chi bolts and ranged H2H Weaponskills that stack Boost up to 100 for massive 5s-CD Chi Blast 20y party heals.",
+      "summary": "Fight barehanded at range and heal allies around you.",
       "traitIds": [
         "mnk_healer_trait_stillwater-s-pulse"
       ],
       "weaponMode": "vanilla",
-      "weaponModeLabel": "Standard Job Weapons"
+      "weaponModeLabel": "Bare hands"
     },
     {
       "abbreviation": "WAY",
-      "abilityIds": [],
+      "abilityIds": [
+        "mnk_dps_ability_739",
+        "mnk_dps_ability_765",
+        "mnk_dps_ability_781",
+        "mnk_dps_ability_551",
+        "mnk_dps_ability_548",
+        "mnk_dps_ability_529",
+        "mnk_dps_ability_549",
+        "mnk_dps_ability_550",
+        "mnk_dps_ability_594",
+        "mnk_dps_ability_552",
+        "mnk_dps_ability_664"
+      ],
       "branchId": 3,
       "calling": "strikers",
       "callingTag": "Damage",
       "canonicalKey": "blackbelt",
       "displayName": "Wayfarer",
       "highlights": [
-        "H2H Oath: Restricted strictly to Hand-to-Hand weapons or bare fists (cannot equip Staves, Clubs, or non-H2H weapons in Main/Sub).",
-        "Passives (Lv10/30/50/70+): +10/20/32/45 H2H Skill, +8/16/26/38 Acc, +12/24/40/60 Attack, +6/10/15/20% Attack%, +5/8/12/16% Double Attack, +5/10/16/24 STR & DEX.",
-        "Martial Relentlessness: +6/10/15/20% Kick Rate, +8/15/24/35 Kick DMG, +3/5/8/12% Crit Rate, +5/9/14/20 Store TP, +5/10/15/20 Subtle Blow, +6/10/16/22% WSD.",
-        "Combo Momentum: Every Hand-to-Hand Weaponskill refunds +75 TP to sustain rapid skillchain pressure.",
-        "Aggressive JAs: Boost (+100 TP, +8% Crit & +15% next WSD), Focus (+10% Crit, +15% Crit DMG, +25 Acc), Dodge (+10% Abil Haste, +15 Subtle Blow), Chakra (+30% heal, +150 TP, cleanses Para/Blind/Weight), Chi Blast (+35% DMG, -15% DEF Down, +100 TP), Footwork (+15 Kick DMG, +10% Kick Rate, +10% Atk%), Hundred Fists (+25% Atk%, +15% Crit, +20% DA, +20 Store TP)."
+        "Fight barehanded or equip a hand-to-hand weapon. Choose Iron Palm for critical hits or Dancing Crane for kicks.",
+        "In Flowing River, use Combo, Dragon Kick and Shoulder Tackle to link all three technique families.",
+        "Choose your discipline before Hundred Fists. You cannot switch until it ends."
       ],
       "icon": "blackbelt",
       "iconPath": "crystalsocket/assets/blackbelt.png",
@@ -234,21 +268,33 @@
       "roleCategory": "dps",
       "roleLabel": "Hand-to-Hand Martial DPS",
       "spellIds": [],
-      "summary": "Pure Hand-to-Hand striker (Lv10+): restricted strictly to Hand-to-Hand weapons or bare fists, trading weapon variety for relentless Kick Attacks, Double Attack, Crit, WSD, and TP flow.",
+      "summary": "Switch between Iron Palm, Dancing Crane and Flowing River. Chain fist, kick and impact techniques with hand-to-hand weapons or bare fists.",
       "traitIds": [
-        "mnk_dps_trait_wayfarer-s-mastery"
+        "mnk_dps_trait_1559",
+        "mnk_dps_trait_1775",
+        "mnk_dps_trait_1776",
+        "mnk_dps_trait_1777",
+        "mnk_dps_trait_1778",
+        "mnk_dps_trait_1779",
+        "mnk_dps_trait_1780",
+        "mnk_dps_trait_1781",
+        "mnk_dps_trait_1782",
+        "mnk_dps_trait_1783",
+        "mnk_dps_trait_1784",
+        "mnk_dps_trait_1786"
       ],
       "weaponMode": "vanilla",
-      "weaponModeLabel": "Standard Job Weapons"
+      "weaponModeLabel": "Hand-to-hand or bare hands"
     },
     {
       "abbreviation": "BSP",
       "abilityIds": [
-        "whm_healer_ability_afflatus-solace",
         "whm_healer_ability_devotion",
         "whm_healer_ability_divine-veil",
         "whm_healer_ability_martyr",
-        "whm_healer_ability_sanctuary-pulse"
+        "whm_healer_ability_sanctuary-pulse",
+        "whm_healer_ability_757",
+        "whm_healer_ability_758"
       ],
       "branchId": 1,
       "calling": "tacticians",
@@ -256,11 +302,10 @@
       "canonicalKey": "bishop",
       "displayName": "Bishop",
       "highlights": [
-        "Passives (Lv10/30/50/70+): +14/18/22/28% HP & MP, +12/18/24/32 MND & VIT, +18/26/34/42% Cure Potency, +15/25/35/45% Fast Cast, -25/35/45/60 Enmity, +4/6/8/12 MP/tick Refresh, +10/14/18/22% Shield Block (Club+Shield), 100% SIRD in Afflatus.",
-        "Proactive Afflatus Solace: Unlocked @ Lv10+ (0s CD); Cure I-VI grant Solace Ward barrier (35-50% of heal, cap 30% Max HP) + -8% DT for 8s.",
-        "Sacred Grace Smite-Weaving: Banish/Holy or Club/Staff WS grants +1 Sacred Grace (max 3) & +6% Max MP; at 3 stacks, Curaga/Esuna/Auspice triggers a 10s party Regen (15 + 2.2% Max HP/tick).",
-        "JA Enhancements: Divine Seal (20s CD, +15% Max HP barrier), Martyr & Devotion (15s CD, 0 self-HP loss), Benediction (100% party heal/cleanse + 50% MP + -25% DT 15s).",
-        "Divine Veil (25s CD, 22% HP barrier + -12% DT + +30 MEVA + splash next Cure/Erase/Esuna) & Sanctuary Pulse (20s CD, 25% HP AoE heal + 3-debuff cleanse + 1 Sacred Grace)."
+        "Equip a club and shield. Both stances unlock at level 10 and share a ten-minute cooldown. Switch when you have no enmity.",
+        "Vigil Ward protects one ally. Chapel Ward covers the party within 16 yalms. Ordinary Cures grant no ward.",
+        "Afflatus Solace spreads protection and attacks from up to 20 yalms away.",
+        "Afflatus Misery mirrors Vigil Ward onto you. Melee hits reinforce your ward and restore MP. Banish I–III, Holy, Sanctuary Pulse and damaging Bishop club skills with a shield build Sacred Grace. Gains refresh 30 seconds. At 3, Curaga I–IV, Esuna or Auspice spends the stacks for 10 seconds of party Regen within 16 yalms. Ordinary Cure leaves the stacks unchanged."
       ],
       "icon": "bishop",
       "iconPath": "crystalsocket/assets/bishop.png",
@@ -273,26 +318,38 @@
       "reqLevel": 10,
       "roleCategory": "healer",
       "roleLabel": "Healer",
-      "spellIds": [],
-      "summary": "Proactive Barrier-Cure & Afflatus Solace Conduit (Lv10+): converts Cure healing and overhealing into Solace Ward Stoneskin barriers, weaves Banish/Holy/Club WSs into instant 0-MP Curagas, and protects the party with Divine Veil.",
+      "spellIds": [
+        "whm_healer_spell_109",
+        "whm_healer_spell_113"
+      ],
+      "summary": "Protect allies with dedicated wards. Choose Solace for ranged support or Misery for the front line.",
       "traitIds": [
         "whm_healer_trait_solace-conduit"
       ],
       "weaponMode": "vanilla",
-      "weaponModeLabel": "Standard Job Weapons"
+      "weaponModeLabel": "Club and Shield"
     },
     {
       "abbreviation": "PEN",
-      "abilityIds": [],
+      "abilityIds": [
+        "whm_dps_ability_586",
+        "whm_dps_ability_543",
+        "whm_dps_ability_545",
+        "whm_dps_ability_546",
+        "whm_dps_ability_548",
+        "whm_dps_ability_549"
+      ],
       "branchId": 2,
       "calling": "strikers",
       "callingTag": "Damage",
       "canonicalKey": "zealot",
       "displayName": "Penitent",
       "highlights": [
-        "Staff Communion restores MP on a damaging staff attack round, at most once every 3 seconds.",
-        "At Lv.10, use Dawnfire and Consecration. Sunbrand unlocks at Lv.30, then Pillar of Day and Last Light at Lv.50. Last Light intensifies at Lv.70.",
-        "Consecration amplifies the next damaging spell within 20 seconds, so hold it for an opening."
+        "Equip a supported staff. Choose Heavy Artillery, Rapid Fire or M. Penetration in Job Abilities.",
+        "Recover restores MP on damaging shots. Empower spends MP to hit harder.",
+        "Use Consecration before a heavy spell. Open with Dawnfire. Follow a damaging staff weapon skill with Daybreak within 6s.",
+        "Mark a target with Sunmark. Let staff hits use its charges or spend them together with Flareglass.",
+        "Follow a heavy hit with Second Sun, then land a staff hit within 8s. Save Day's End for the last quarter of enemy HP."
       ],
       "icon": "zealot",
       "iconPath": null,
@@ -306,28 +363,53 @@
       "roleCategory": "dps",
       "roleLabel": "Damage",
       "spellIds": [
-        "whm_dps_spell_dawnfire",
-        "whm_dps_spell_last-light",
-        "whm_dps_spell_pillar-of-day",
-        "whm_dps_spell_sunbrand"
+        "whm_dps_spell_23",
+        "whm_dps_spell_24",
+        "whm_dps_spell_25",
+        "whm_dps_spell_112",
+        "whm_dps_spell_22",
+        "whm_dps_spell_28",
+        "whm_dps_spell_29",
+        "whm_dps_spell_30",
+        "whm_dps_spell_21"
       ],
-      "summary": "Fight in melee to refill MP with Staff Communion. Spend it on powerful light magic against a single enemy.",
-      "traitIds": [],
+      "summary": "Fire divine staff shots up to 13 yalms away and spend MP on single-target Light spells.",
+      "traitIds": [
+        "whm_dps_trait_1537",
+        "whm_dps_trait_1541",
+        "whm_dps_trait_1661",
+        "whm_dps_trait_1720",
+        "whm_dps_trait_1721",
+        "whm_dps_trait_1722"
+      ],
       "weaponMode": "vanilla",
-      "weaponModeLabel": "Standard Job Weapons"
+      "weaponModeLabel": "Staff"
     },
     {
       "abbreviation": "INC",
-      "abilityIds": [],
+      "abilityIds": [
+        "whm_support_ability_543",
+        "whm_support_ability_545",
+        "whm_support_ability_549",
+        "whm_support_ability_552",
+        "whm_support_ability_548",
+        "whm_support_ability_551",
+        "whm_support_ability_546",
+        "whm_support_ability_550",
+        "whm_support_ability_560",
+        "whm_support_ability_555",
+        "whm_support_ability_556"
+      ],
       "branchId": 3,
       "calling": "tacticians",
       "callingTag": "Support",
       "canonicalKey": "valkyrie",
       "displayName": "Intercessor",
       "highlights": [
-        "Wingmate designates one party caster within 15y. Select yourself to practice with Vigil Lance.",
-        "Valkyrie's Escort secures one retry of the exact spell after a hostile interruption. Starts within 6s.",
-        "Lv.30 unlocks an ally MP refund, Lv.50 extends Escort range and introduces a reduced self refund, and Lv.70 increases the refund."
+        "Use one Covenant on yourself. Repeat to end it. Allies within 16 yalms benefit.",
+        "Divine Sight only previews. Press Absolve for one ailment per ally or Mass Absolution for several. Each blesses the ally and gives you a Sin.",
+        "Purification releases the oldest Sin. Blood Offering and Soul Transfer share HP or MP as party MP.",
+        "Excess party HP, MP and TP refill your reserves automatically. Only active actions give you Sins."
       ],
       "icon": "valkyrie",
       "iconPath": null,
@@ -341,25 +423,44 @@
       "roleCategory": "support",
       "roleLabel": "Support",
       "spellIds": [
-        "whm_support_spell_vigil-lance"
+        "whm_support_spell_23",
+        "whm_support_spell_28",
+        "whm_support_spell_29",
+        "whm_support_spell_24",
+        "whm_support_spell_112",
+        "whm_support_spell_25",
+        "whm_support_spell_21",
+        "whm_support_spell_30"
       ],
-      "summary": "A polearm support Soul that rescues one ally after enemy damage interrupts a spell.",
-      "traitIds": [],
+      "summary": "Stay on your spear target. Absorb ailments and turn overflow into party MP.",
+      "traitIds": [
+        "whm_support_trait_1723",
+        "whm_support_trait_1724",
+        "whm_support_trait_1725",
+        "whm_support_trait_1726",
+        "whm_support_trait_1727",
+        "whm_support_trait_1728",
+        "whm_support_trait_1729",
+        "whm_support_trait_1730"
+      ],
       "weaponMode": "vanilla",
-      "weaponModeLabel": "Standard Job Weapons"
+      "weaponModeLabel": "Polearm"
     },
     {
       "abbreviation": "GOE",
-      "abilityIds": [],
+      "abilityIds": [
+        "blm_dps_ability_587",
+        "blm_dps_ability_818"
+      ],
       "branchId": 1,
       "calling": "strikers",
       "callingTag": "Damage",
       "canonicalKey": "astromancer",
       "displayName": "Goetist",
       "highlights": [
-        "Lv.10: Elemental probes set Ancient Invocation alignment. Gather Aether restores MP.",
-        "Lv.30: Read the target with Elemental Survey. Lv.50: Choose from six powerful Ancient Magic spells. Lv.70: Their power increases.",
-        "Ancient resolves into 18s shared recovery. Astral Saturation reduces the unique damage bonus of allied follow-up Ancients for 20s."
+        "Start with Cinder and follow the Fire chain through Inferno to Supernova. Area spells work independently.",
+        "Use Aether Draw to restore MP. Stage V spells join the chain at level 30.",
+        "Starfall unlocks at 60. At 75, World Ender spends all remaining MP and triggers Astral Rebirth."
       ],
       "icon": "astromancer",
       "iconPath": null,
@@ -368,44 +469,111 @@
       "jobId": 4,
       "jobKey": "BLM",
       "legacyAliases": [],
-      "lore": "A stargazing archmage who reads celestial alignments to call down cataclysmic astral forces upon Vana\u2019diel\u2019s mightiest foes.",
+      "lore": "A stargazing archmage who reads celestial alignments to call down cataclysmic astral forces upon Vana’diel’s mightiest foes.",
       "reqLevel": 10,
       "roleCategory": "dps",
       "roleLabel": "Damage",
       "spellIds": [
-        "blm_dps_spell_ancient-invocation",
-        "blm_dps_spell_bedrock",
-        "blm_dps_spell_cinder",
-        "blm_dps_spell_elemental-survey",
-        "blm_dps_spell_gale",
-        "blm_dps_spell_rime",
-        "blm_dps_spell_rimefall",
-        "blm_dps_spell_skybreak",
-        "blm_dps_spell_solar-collapse",
-        "blm_dps_spell_starway",
-        "blm_dps_spell_static-spark",
-        "blm_dps_spell_thunderstar",
-        "blm_dps_spell_tidal-cataclysm",
-        "blm_dps_spell_tsunami",
-        "blm_dps_spell_worldsplitter"
+        "blm_dps_spell_144",
+        "blm_dps_spell_145",
+        "blm_dps_spell_146",
+        "blm_dps_spell_147",
+        "blm_dps_spell_149",
+        "blm_dps_spell_150",
+        "blm_dps_spell_151",
+        "blm_dps_spell_152",
+        "blm_dps_spell_154",
+        "blm_dps_spell_155",
+        "blm_dps_spell_156",
+        "blm_dps_spell_157",
+        "blm_dps_spell_159",
+        "blm_dps_spell_160",
+        "blm_dps_spell_161",
+        "blm_dps_spell_162",
+        "blm_dps_spell_164",
+        "blm_dps_spell_165",
+        "blm_dps_spell_166",
+        "blm_dps_spell_167",
+        "blm_dps_spell_169",
+        "blm_dps_spell_170",
+        "blm_dps_spell_171",
+        "blm_dps_spell_172",
+        "blm_dps_spell_174",
+        "blm_dps_spell_175",
+        "blm_dps_spell_176",
+        "blm_dps_spell_179",
+        "blm_dps_spell_180",
+        "blm_dps_spell_181",
+        "blm_dps_spell_184",
+        "blm_dps_spell_185",
+        "blm_dps_spell_186",
+        "blm_dps_spell_189",
+        "blm_dps_spell_190",
+        "blm_dps_spell_191",
+        "blm_dps_spell_194",
+        "blm_dps_spell_195",
+        "blm_dps_spell_196",
+        "blm_dps_spell_199",
+        "blm_dps_spell_200",
+        "blm_dps_spell_201",
+        "blm_dps_spell_204",
+        "blm_dps_spell_205",
+        "blm_dps_spell_206",
+        "blm_dps_spell_207",
+        "blm_dps_spell_208",
+        "blm_dps_spell_209",
+        "blm_dps_spell_210",
+        "blm_dps_spell_211",
+        "blm_dps_spell_212",
+        "blm_dps_spell_213",
+        "blm_dps_spell_214",
+        "blm_dps_spell_215",
+        "blm_dps_spell_218",
+        "blm_dps_spell_219"
       ],
-      "summary": "Read an enemy with elemental probes and commit to one decisive, single-target Ancient Magic cast.",
-      "traitIds": [],
+      "summary": "Build a chain in one element, then finish it. Magic Bursts advance the chain faster.",
+      "traitIds": [
+        "blm_dps_trait_1786"
+      ],
       "weaponMode": "vanilla",
-      "weaponModeLabel": "Standard Job Weapons"
+      "weaponModeLabel": "Staff"
     },
     {
       "abbreviation": "CNL",
-      "abilityIds": [],
+      "abilityIds": [
+        "blm_support_ability_513",
+        "blm_support_ability_514",
+        "blm_support_ability_515",
+        "blm_support_ability_516",
+        "blm_support_ability_517",
+        "blm_support_ability_518",
+        "blm_support_ability_519",
+        "blm_support_ability_521",
+        "blm_support_ability_522",
+        "blm_support_ability_523",
+        "blm_support_ability_524",
+        "blm_support_ability_526",
+        "blm_support_ability_646",
+        "blm_support_ability_780",
+        "blm_support_ability_802",
+        "blm_support_ability_806",
+        "blm_support_ability_811",
+        "blm_support_ability_520",
+        "blm_support_ability_525",
+        "blm_support_ability_527",
+        "blm_support_ability_827",
+        "blm_support_ability_812",
+        "blm_support_ability_1023"
+      ],
       "branchId": 2,
       "calling": "tacticians",
       "callingTag": "Hybrid Support",
       "canonicalKey": "channeler",
       "displayName": "Channeler",
       "highlights": [
-        "Lv.10: Use Conduit Link on one party caster, or self-link for a solo MP discount.",
-        "Lv.30: A successful allied cast relays 5% of its actual MP expenditure to you. Aether Tap drains enemy MP.",
-        "Later levels increase Link range and savings. Ancient Magic, instant casts and another Channeler cannot receive the allied link."
+        "Choose a buff in Torrent Current. Cast Arcane Torrent on an enemy to sustain it.",
+        "Watch the Ally and Enemy prompts. Target the affected ally or the responsible enemy for a reaction.",
+        "Switch buffs in Torrent Current without restarting the beam. Cast Arcane Torrent again to end it."
       ],
       "icon": "channeler",
       "iconPath": null,
@@ -414,57 +582,40 @@
       "jobId": 4,
       "jobKey": "BLM",
       "legacyAliases": [],
-      "lore": "A selfless conduit of arcane current who binds their own aetheric flow to an ally, amplifying a fellow caster\u2019s grandest incantations.",
+      "lore": "A selfless conduit of arcane current who binds their own aetheric flow to an ally, amplifying a fellow caster’s grandest incantations.",
       "reqLevel": 10,
       "roleCategory": "support",
       "roleLabel": "Support",
       "spellIds": [
-        "blm_support_spell_aether-tap",
-        "blm_support_spell_conduit-bolt"
+        "blm_support_spell_accelerate",
+        "blm_support_spell_conduit-bolt",
+        "blm_support_spell_arcane-torrent",
+        "blm_support_spell_arcane-cascade",
+        "blm_support_spell_aether-siphon"
       ],
-      "summary": "Give one ally a faster, cheaper cast by committing your own casting window.",
+      "summary": "Sustain a party buff with Arcane Torrent. React to events affecting your allies and enemies.",
       "traitIds": [],
       "weaponMode": "vanilla",
-      "weaponModeLabel": "Standard Job Weapons"
+      "weaponModeLabel": "Staff"
     },
     {
       "abbreviation": "NEC",
       "abilityIds": [
-        "blm_tank_ability_aegis-schism",
-        "blm_tank_ability_black-cloud",
-        "blm_tank_ability_blood-saber",
-        "blm_tank_ability_bone-aegis",
-        "blm_tank_ability_corpse-explosion",
-        "blm_tank_ability_covenant-of-ash",
-        "blm_tank_ability_curse-of-the-fallen",
-        "blm_tank_ability_danse-macabre",
         "blm_tank_ability_fight",
-        "blm_tank_ability_grave-provoke",
-        "blm_tank_ability_grim-incantations",
-        "blm_tank_ability_grim-reaping",
         "blm_tank_ability_heel",
-        "blm_tank_ability_necrotic-bolt",
+        "blm_tank_ability_leave",
         "blm_tank_ability_sic",
-        "blm_tank_ability_soul-harvest",
-        "blm_tank_ability_stay",
-        "blm_tank_ability_summon-corse-lv-75",
-        "blm_tank_ability_summon-dullahan-lv-75",
-        "blm_tank_ability_summon-undead-mage",
-        "blm_tank_ability_summon-undead-warrior"
+        "blm_tank_ability_stay"
       ],
       "branchId": 3,
       "calling": "vanguard",
-      "callingTag": "Tank \u00b7 Hybrid Support",
+      "callingTag": "Tank · Hybrid Support",
       "canonicalKey": "necromancer",
       "displayName": "Necromancer",
       "highlights": [
-        "HP +10%, Scythe Skill raised to A+, and enhanced Occult Acumen.",
-        "Undead Warrior & Dullahan (Tank Mode): Tier 6 -60% DMG Dealt (0.12x WS), 100% Thrall AoE/Conal boss immunity, 100% Master-to-Thrall single-target enmity transfer, and 80% Cure (+100% overheal) forwarding.",
-        "Undead Mage & Corse (Caster Mode / No Pet): Tier 2 Hybrid -25% DMG Dealt (0.50x WS) & -20 Enmity; ranged Dark casters that empower party DPS via Grim Incantations.",
-        "Harbinger's Drain: Scythe WSs heal Tank Thralls for 16/18/20/22% Max HP (clamp-proof) or Caster Thralls for 25-50% of WS damage.",
-        "Dark Pact: While an undead summon is alive, gain Double Attack, Store TP, and Accuracy.",
-        "Corpse Explosion: Implodes your summon onto your single engaged target for concentrated Dark damage without pulling nearby mobs.",
-        "Grim Conversion: Converts MACC->ACC, MATT->ATT, Fast Cast->Haste, and Magic Burst Bonus->WSD (Elemental Celerity unchanged)."
+        "Equip a scythe and raise Wight before battle. Use Grave Challenge to hold the enemy and Shield Brace to absorb blows.",
+        "Choose Assist or Manual with Grave Orders. Your spell list changes with your lead undead.",
+        "Reanimate can recover a fallen undead. It cannot restore one sacrificed to Corpse Explosion."
       ],
       "icon": "necromancer",
       "iconPath": "crystalsocket/assets/necromancer.png",
@@ -477,15 +628,82 @@
       "reqLevel": 10,
       "roleCategory": "tank",
       "roleLabel": "Scythe & Undead Summoner",
-      "spellIds": [],
-      "summary": "Scythe-wielding Black Mage who commands undead tank and ranged dark caster summons, drains life through weaponskills, and detonates thralls with Corpse Explosion.",
+      "spellIds": [
+        "blm_tank_spell_715",
+        "blm_tank_spell_716",
+        "blm_tank_spell_717",
+        "blm_tank_spell_718",
+        "blm_tank_spell_719",
+        "blm_tank_spell_720",
+        "blm_tank_spell_721",
+        "blm_tank_spell_722",
+        "blm_tank_spell_723",
+        "blm_tank_spell_724",
+        "blm_tank_spell_725",
+        "blm_tank_spell_726",
+        "blm_tank_spell_727",
+        "blm_tank_spell_728",
+        "blm_tank_spell_729",
+        "blm_tank_spell_730",
+        "blm_tank_spell_731",
+        "blm_tank_spell_732",
+        "blm_tank_spell_733",
+        "blm_tank_spell_734",
+        "blm_tank_spell_735",
+        "blm_tank_spell_747",
+        "blm_tank_spell_748",
+        "blm_tank_spell_749",
+        "blm_tank_spell_624",
+        "blm_tank_spell_756",
+        "blm_tank_spell_757",
+        "blm_tank_spell_758",
+        "blm_tank_spell_759",
+        "blm_tank_spell_760",
+        "blm_tank_spell_761",
+        "blm_tank_spell_762",
+        "blm_tank_spell_763",
+        "blm_tank_spell_764",
+        "blm_tank_spell_765",
+        "blm_tank_spell_766",
+        "blm_tank_spell_767",
+        "blm_tank_spell_607",
+        "blm_tank_spell_609",
+        "blm_tank_spell_514",
+        "blm_tank_spell_516",
+        "blm_tank_spell_518",
+        "blm_tank_spell_520",
+        "blm_tank_spell_523",
+        "blm_tank_spell_525",
+        "blm_tank_spell_526",
+        "blm_tank_spell_528",
+        "blm_tank_spell_546",
+        "blm_tank_spell_550",
+        "blm_tank_spell_552",
+        "blm_tank_spell_553",
+        "blm_tank_spell_556",
+        "blm_tank_spell_558",
+        "blm_tank_spell_559",
+        "blm_tank_spell_562",
+        "blm_tank_spell_566",
+        "blm_tank_spell_568",
+        "blm_tank_spell_571",
+        "blm_tank_spell_580",
+        "blm_tank_spell_583",
+        "blm_tank_spell_586",
+        "blm_tank_spell_590",
+        "blm_tank_spell_600",
+        "blm_tank_spell_601",
+        "blm_tank_spell_602",
+        "blm_tank_spell_619"
+      ],
+      "summary": "Raise one of eight undead. Your active companion changes the spells available in Magic.",
       "traitIds": [
         "blm_tank_trait_dark-pact",
         "blm_tank_trait_grim-conversion",
         "blm_tank_trait_harbinger-s-drain"
       ],
       "weaponMode": "vanilla",
-      "weaponModeLabel": "Standard Job Weapons"
+      "weaponModeLabel": "Scythe"
     },
     {
       "abbreviation": "TVL",
@@ -499,11 +717,12 @@
       "canonicalKey": "crimsonduelist",
       "displayName": "Thornveil",
       "highlights": [
-        "Crimson Fencer Mastery (1H Sword + Empty Sub): +15/25/35/50 Sword & Enfeebling/Enhancing skill, +14/20/26/32% Parry Rate, +15/25/35/45% Fast Cast, and 100% Spell Interruption Rate Down.",
-        "Hex-Mitigation: reduces target physical & magical damage dealt by 5% per active enfeeble (up to -25%) and grants +3% Parry Rate per enfeeble (+15% max).",
-        "Crimson Riposte: parrying triggers light/ice counter-damage, heavy volatile enmity, and restores +4% Max MP.",
-        "Barrier & WS Weaving: enhances Stoneskin (25% Max HP, 15s recast) & Phalanx (30s recast); Sword WSs grant Crimson Flow (next Enfeeble/Stoneskin/Phalanx instant, 0 MP, +50% VE).",
-        "Enhances Convert (30s CD, 50% HP floor + full Stoneskin), Composure (+30 ACC/MACC, +50% Enfeebling duration), and Chainspell (30s, -25% DT, enmity pulse)."
+        "Start with Briar Mantle. Use Wicked Thorn for lasting hate, Malice to punish attacks on others, and Brittle Will to weaken resistance. Veil of Dusk and Withering Grasp blunt incoming hits. At higher levels, extend your hexes or trade them for a ward.",
+        "Crimson Fencer Mastery (1H Sword + Empty Sub): Scales Sword, Enfeebling, and Enhancing skill, Parry Rate, Fast Cast, and grants full spell interruption immunity as you level.",
+        "Hex-Mitigation: Reduces incoming physical and magical damage from your attacker and raises your Parry Rate for each distinct active enfeeble on them, stacking up to 5 distinct effects.",
+        "Crimson Riposte: Parrying an attack triggers light/ice counter-damage, heavy enmity, MP recovery and one Thorn Charge. Gain 1 MP every 3 seconds while engaged with a sword and empty off hand.",
+        "Eight sword techniques unlock by level with a sword and empty off hand. Thorncall reclaims hate, Briar Stitch extends your hexes and Twist the Thorn strengthens them. A damaging technique grants six seconds of Crimson Flow. Your next hex is instant, costs no MP and generates extra hate. Convert and Crimson Fleche can grant Stoneskin.",
+        "Enhanced RDM Cooldowns: Convert (30s recast) renews Stoneskin without healing or dropping HP past half. Composure boosts Accuracy, Magic Accuracy, and Enfeebling duration; Chainspell delivers a 30s defensive and enmity surge."
       ],
       "icon": "crimsonduelist",
       "iconPath": "crystalsocket/assets/crimsonduelist.png",
@@ -516,26 +735,73 @@
       "reqLevel": 10,
       "roleCategory": "tank",
       "roleLabel": "Hex-Crippling Fencer & Barrier Weaver",
-      "spellIds": [],
-      "summary": "Frontline duelist tank (Lv10+): requires a 1H Sword with an empty off-hand to unlock Fencer Parry/Riposte mastery, Hex-Mitigation (cutting enemy damage per active enfeeble), and instant-cast Stoneskin/Phalanx barrier weaving.",
+      "spellIds": [
+        "rdm_tank_spell_625",
+        "rdm_tank_spell_700",
+        "rdm_tank_spell_701",
+        "rdm_tank_spell_702",
+        "rdm_tank_spell_703",
+        "rdm_tank_spell_704",
+        "rdm_tank_spell_705",
+        "rdm_tank_spell_706",
+        "rdm_tank_spell_627",
+        "rdm_tank_spell_707",
+        "rdm_tank_spell_708",
+        "rdm_tank_spell_630",
+        "rdm_tank_spell_709",
+        "rdm_tank_spell_710",
+        "rdm_tank_spell_635",
+        "rdm_tank_spell_711",
+        "rdm_tank_spell_712",
+        "rdm_tank_spell_639",
+        "rdm_tank_spell_713",
+        "rdm_tank_spell_714",
+        "rdm_tank_spell_649",
+        "rdm_tank_spell_857",
+        "rdm_tank_spell_858",
+        "rdm_tank_spell_676",
+        "rdm_tank_spell_859",
+        "rdm_tank_spell_860",
+        "rdm_tank_spell_691",
+        "rdm_tank_spell_861",
+        "rdm_tank_spell_862",
+        "rdm_tank_spell_750",
+        "rdm_tank_spell_865",
+        "rdm_tank_spell_866",
+        "rdm_tank_spell_751",
+        "rdm_tank_spell_867",
+        "rdm_tank_spell_752",
+        "rdm_tank_spell_868",
+        "rdm_tank_spell_753",
+        "rdm_tank_spell_869",
+        "rdm_tank_spell_754",
+        "rdm_tank_spell_870",
+        "rdm_tank_spell_755"
+      ],
+      "summary": "Only custom enemy hexes. No cures or Regen. Sword and empty off hand grant 1 MP every 3s while engaged and 4% max MP per parry (minimum 2).",
       "traitIds": [
         "rdm_tank_trait_crimson-riposte"
       ],
       "weaponMode": "vanilla",
-      "weaponModeLabel": "Standard Job Weapons"
+      "weaponModeLabel": "Sword and empty off hand"
     },
     {
       "abbreviation": "ARB",
-      "abilityIds": [],
+      "abilityIds": [
+        "rdm_support_ability_759",
+        "rdm_support_ability_532",
+        "rdm_support_ability_787",
+        "rdm_support_ability_595"
+      ],
       "branchId": 2,
       "calling": "tacticians",
       "callingTag": "Support",
       "canonicalKey": "royaltactician",
       "displayName": "Arbiter",
       "highlights": [
-        "Break Stride and Seize Initiative open Advance. Obscure Aim and Quiet Front open Recompose.",
-        "Lv.30 Unravel Defense repeats the last issued order. Lv.50+ a full resist can grant a half-potency order.",
-        "A new enfeeble replaces the pending order. Same-kind orders use the highest potency already active on the recipient."
+        "Open with Haste and Refresh. Bind Cure to an ally who expects to take damage.",
+        "Temporal Stasis delays part of the damage. Heal the ally to pay it back before it comes due.",
+        "Borrowed Time lends one early ability use. The remaining cooldown carries over."
       ],
       "icon": "royaltactician",
       "iconPath": null,
@@ -544,34 +810,89 @@
       "jobId": 5,
       "jobKey": "RDM",
       "legacyAliases": [],
-      "lore": "A courtly strategist of San d\u2019Orian and Jeunoan tradition who reads the ebb of battle to issue decisive, tailored commands.",
+      "lore": "A courtly strategist of San d’Orian and Jeunoan tradition who reads the ebb of battle to issue decisive, tailored commands.",
       "reqLevel": 10,
       "roleCategory": "support",
       "roleLabel": "Support",
       "spellIds": [
-        "rdm_support_spell_break-stride",
-        "rdm_support_spell_obscure-aim",
-        "rdm_support_spell_quiet-front",
-        "rdm_support_spell_seize-initiative",
-        "rdm_support_spell_unravel-defense"
+        "rdm_support_spell_57",
+        "rdm_support_spell_109",
+        "rdm_support_spell_106",
+        "rdm_support_spell_108",
+        "rdm_support_spell_43",
+        "rdm_support_spell_48",
+        "rdm_support_spell_60",
+        "rdm_support_spell_61",
+        "rdm_support_spell_62",
+        "rdm_support_spell_63",
+        "rdm_support_spell_64",
+        "rdm_support_spell_65",
+        "rdm_support_spell_1",
+        "rdm_support_spell_23",
+        "rdm_support_spell_258",
+        "rdm_support_spell_96",
+        "rdm_support_spell_99",
+        "rdm_support_spell_107",
+        "rdm_support_spell_113",
+        "rdm_support_spell_114",
+        "rdm_support_spell_115",
+        "rdm_support_spell_2",
+        "rdm_support_spell_116",
+        "rdm_support_spell_72",
+        "rdm_support_spell_73",
+        "rdm_support_spell_74",
+        "rdm_support_spell_75",
+        "rdm_support_spell_76",
+        "rdm_support_spell_77",
+        "rdm_support_spell_78",
+        "rdm_support_spell_117",
+        "rdm_support_spell_118",
+        "rdm_support_spell_216",
+        "rdm_support_spell_253",
+        "rdm_support_spell_119",
+        "rdm_support_spell_3",
+        "rdm_support_spell_260",
+        "rdm_support_spell_110",
+        "rdm_support_spell_143",
+        "rdm_support_spell_111",
+        "rdm_support_spell_44",
+        "rdm_support_spell_45",
+        "rdm_support_spell_259",
+        "rdm_support_spell_4",
+        "rdm_support_spell_46",
+        "rdm_support_spell_54",
+        "rdm_support_spell_84",
+        "rdm_support_spell_47",
+        "rdm_support_spell_55",
+        "rdm_support_spell_49",
+        "rdm_support_spell_97"
       ],
-      "summary": "Choose a useful enfeeble, then make the tactical decision of who receives your order.",
-      "traitIds": [],
+      "summary": "Prepare party enhancements and rescue spells. Lend allies an early ability use or delay incoming damage so healers can repay it.",
+      "traitIds": [
+        "rdm_support_trait_1774",
+        "rdm_support_trait_1775",
+        "rdm_support_trait_1776",
+        "rdm_support_trait_1777",
+        "rdm_support_trait_1778",
+        "rdm_support_trait_1779"
+      ],
       "weaponMode": "vanilla",
       "weaponModeLabel": "Standard Job Weapons"
     },
     {
       "abbreviation": "CFL",
-      "abilityIds": [],
+      "abilityIds": [
+        "rdm_dps_ability_784"
+      ],
       "branchId": 3,
       "calling": "strikers",
       "callingTag": "Damage",
       "canonicalKey": "scarletweaver",
       "displayName": "Conflux",
       "highlights": [
-        "Lv.10: Spellweave enters Yin and Bladeweave enters Yang. Start in Yang on activation.",
-        "Combat form changes share a 12s recast and a 2s offensive recovery. Change freely outside combat.",
-        "Lv.30/50/70 unlock stronger spells and raise the active form bonus from 15% to 18/22/25%."
+        "Equip a sword and land two elemental spells on the same foe to create a fusion.",
+        "Use Arcane Focus to choose a fusion. Rupture deals part of its remaining damage immediately.",
+        "Fusion weapon skills work even at zero TP. More TP strengthens the result."
       ],
       "icon": "scarletweaver",
       "iconPath": null,
@@ -585,33 +906,55 @@
       "roleCategory": "dps",
       "roleLabel": "Damage",
       "spellIds": [
-        "rdm_dps_spell_copper-stitch",
-        "rdm_dps_spell_gale-needle",
-        "rdm_dps_spell_rime-stitch",
-        "rdm_dps_spell_scarlet-spindle",
-        "rdm_dps_spell_searing-needle",
-        "rdm_dps_spell_storm-needle",
-        "rdm_dps_spell_tempest-loom",
-        "rdm_dps_spell_tide-stitch",
-        "rdm_dps_spell_violet-shuttle"
+        "rdm_dps_spell_144",
+        "rdm_dps_spell_149",
+        "rdm_dps_spell_154",
+        "rdm_dps_spell_159",
+        "rdm_dps_spell_164",
+        "rdm_dps_spell_169",
+        "rdm_dps_spell_145",
+        "rdm_dps_spell_165",
+        "rdm_dps_spell_156"
       ],
-      "summary": "Commit to one offensive form. Yin focuses elemental spell damage. Yang focuses ordinary Sword swings.",
-      "traitIds": [],
+      "summary": "Pair six elements into 21 fusions. Use a sword to release, copy, split or combine the damage still waiting to land.",
+      "traitIds": [
+        "rdm_dps_trait_1774",
+        "rdm_dps_trait_1775",
+        "rdm_dps_trait_1776",
+        "rdm_dps_trait_1777",
+        "rdm_dps_trait_1778",
+        "rdm_dps_trait_1779",
+        "rdm_dps_trait_1780",
+        "rdm_dps_trait_1781",
+        "rdm_dps_trait_1782",
+        "rdm_dps_trait_1786"
+      ],
       "weaponMode": "vanilla",
-      "weaponModeLabel": "Standard Job Weapons"
+      "weaponModeLabel": "Sword"
     },
     {
       "abbreviation": "TRK",
-      "abilityIds": [],
+      "abilityIds": [
+        "thf_support_ability_553",
+        "thf_support_ability_740",
+        "thf_support_ability_833",
+        "thf_support_ability_840",
+        "thf_support_ability_662",
+        "thf_support_ability_673",
+        "thf_support_ability_680",
+        "thf_support_ability_682",
+        "thf_support_ability_596",
+        "thf_support_ability_788"
+      ],
       "branchId": 1,
       "calling": "tacticians",
       "callingTag": "Support",
       "canonicalKey": "trickster",
       "displayName": "Trickster",
       "highlights": [
-        "Pass the Blame unlocks at Lv.10. Position an ally between yourself and the enemy to route threat.",
-        "A damaging Dagger or Sword WS applies 5/7/9/12% Attack Down for 16s, once every 20s.",
-        "A missed WS, an immunity or existing Attack Down keeps the cooldown available. Suppression works solo."
+        "Equip a dagger and steal up to three attributes for your party. Steal Momentum has its own timer.",
+        "Use Rigged Blade to weaken an incoming attack or Sleight of Hand to take more enemy TP.",
+        "Use Pass the Blame on your tank before your next damaging round or weapon skill."
       ],
       "icon": "trickster",
       "iconPath": null,
@@ -625,23 +968,45 @@
       "roleCategory": "support",
       "roleLabel": "Support",
       "spellIds": [],
-      "summary": "Position behind the party member who should take threat, and weaken the enemy with well-timed weapon skills.",
-      "traitIds": [],
+      "summary": "Steal enemy attributes and share resources with your party. A single dagger lets you sabotage attacks and direct enmity to your tank.",
+      "traitIds": [
+        "thf_support_trait_1774",
+        "thf_support_trait_1775",
+        "thf_support_trait_1776",
+        "thf_support_trait_1777",
+        "thf_support_trait_1554",
+        "thf_support_trait_1779",
+        "thf_support_trait_1538",
+        "thf_support_trait_1603",
+        "thf_support_trait_1782",
+        "thf_support_trait_1555"
+      ],
       "weaponMode": "vanilla",
-      "weaponModeLabel": "Standard Job Weapons"
+      "weaponModeLabel": "Dagger"
     },
     {
       "abbreviation": "OPP",
-      "abilityIds": [],
+      "abilityIds": [
+        "thf_dps_ability_553",
+        "thf_dps_ability_740",
+        "thf_dps_ability_833",
+        "thf_dps_ability_840",
+        "thf_dps_ability_662",
+        "thf_dps_ability_673",
+        "thf_dps_ability_556",
+        "thf_dps_ability_588",
+        "thf_dps_ability_667",
+        "thf_dps_ability_668"
+      ],
       "branchId": 2,
       "calling": "strikers",
       "callingTag": "Damage",
       "canonicalKey": "bandit",
       "displayName": "Opportunist",
       "highlights": [
-        "Find the Gap creates a personal opening. Existing enemy Defense Down also qualifies.",
-        "Opportunism refunds 75/100/125/150 TP on a qualified damaging weapon skill. 12s personal lockout.",
-        "Back Alley Strike prepares a positional critical attack. Both actions unlock at Lv.10."
+        "Equip two daggers. After the enemy lands a hit, use Rend to deepen Laceration.",
+        "Use Find the Gap to open a weakness when the enemy will not give you one.",
+        "No Mercy gains damage from every injury rank and leaves the injuries in place."
       ],
       "icon": "bandit",
       "iconPath": null,
@@ -650,28 +1015,43 @@
       "jobId": 6,
       "jobKey": "THF",
       "legacyAliases": [],
-      "lore": "A ruthless opportunist of back-alley steel who spots the faintest crack in a foe\u2019s guard and strikes without hesitation.",
+      "lore": "A ruthless opportunist of back-alley steel who spots the faintest crack in a foe’s guard and strikes without hesitation.",
       "reqLevel": 10,
       "roleCategory": "dps",
       "roleLabel": "Damage",
       "spellIds": [],
-      "summary": "Time a landed Dagger or Sword weapon skill to exploit a weakness and reclaim TP.",
-      "traitIds": [],
+      "summary": "Exploit openings with two daggers. Build four lasting injuries, then use No Mercy to turn their combined severity into damage.",
+      "traitIds": [
+        "thf_dps_trait_1774",
+        "thf_dps_trait_1775",
+        "thf_dps_trait_1776",
+        "thf_dps_trait_1777",
+        "thf_dps_trait_1778",
+        "thf_dps_trait_1554",
+        "thf_dps_trait_1786"
+      ],
       "weaponMode": "vanilla",
-      "weaponModeLabel": "Standard Job Weapons"
+      "weaponModeLabel": "Two daggers"
     },
     {
       "abbreviation": "PTM",
-      "abilityIds": [],
+      "abilityIds": [
+        "thf_tank_ability_553",
+        "thf_tank_ability_555",
+        "thf_tank_ability_557",
+        "thf_tank_ability_596",
+        "thf_tank_ability_554",
+        "thf_tank_ability_533"
+      ],
       "branchId": 3,
       "calling": "vanguard",
       "callingTag": "Tank",
       "canonicalKey": "phantom",
       "displayName": "Phantom",
       "highlights": [
-        "Phantom's Dare unlocks at Lv.10, adds base 180 CE / 650 VE, and arms a one-hit magic/breath guard for 6s.",
-        "Guard mitigation scales from 8% to 10/12/15%. Ordinary hits never spend it.",
-        "Genuine melee evades reinforce threat every 2s with a Dagger or Katana equipped."
+        "Equip a dagger in Main, a crossbow in Ranged and ordinary bolts in Ammo. Leave Sub empty or add a status bolt for its coating.",
+        "Pull with Pilfer, then use Fence within 30 seconds to spend the stolen trick.",
+        "Pilfer within six seconds of an enemy spell or special move to enhance the trick."
       ],
       "icon": "phantom",
       "iconPath": null,
@@ -685,18 +1065,33 @@
       "roleCategory": "tank",
       "roleLabel": "Tank",
       "spellIds": [],
-      "summary": "A Dagger or Katana evasion tank that opens with direct threat and maintains it as enemy swings miss.",
-      "traitIds": [],
+      "summary": "Hold enemy attention with a dagger and crossbow. Steal defensive tricks, evade attacks and choose a bolt coating for each threat.",
+      "traitIds": [
+        "thf_tank_trait_1774",
+        "thf_tank_trait_1775",
+        "thf_tank_trait_1776",
+        "thf_tank_trait_1769",
+        "thf_tank_trait_1778",
+        "thf_tank_trait_1779",
+        "thf_tank_trait_1552"
+      ],
       "weaponMode": "vanilla",
-      "weaponModeLabel": "Standard Job Weapons"
+      "weaponModeLabel": "Dagger, crossbow and ordinary bolts"
     },
     {
       "abbreviation": "LTK",
       "abilityIds": [
-        "pld_healer_ability_chivalry",
-        "pld_healer_ability_crusader-s-aegis",
-        "pld_healer_ability_holy-radiance",
-        "pld_healer_ability_majesty"
+        "pld_healer_ability_559",
+        "pld_healer_ability_560",
+        "pld_healer_ability_604",
+        "pld_healer_ability_669",
+        "pld_healer_ability_787",
+        "pld_healer_ability_785",
+        "pld_healer_ability_790",
+        "pld_healer_ability_534",
+        "pld_healer_ability_670",
+        "pld_healer_ability_705",
+        "pld_healer_ability_767"
       ],
       "branchId": 1,
       "calling": "tacticians",
@@ -704,11 +1099,9 @@
       "canonicalKey": "templar",
       "displayName": "Lightkeeper",
       "highlights": [
-        "Passives (Lv10/30/50/70+): +14/18/22/26% HP & MP, +10/16/22/28 MND & VIT, +18/26/34/42% Cure Potency, +15/25/35/45% Fast Cast, -25/35/45/60 Enmity, +4/6/8/12 MP/tick Refresh, +10/14/18/22% Block, 100% SIRD w/ Shield.",
-        "Perpetual Majesty: Always active @ Lv10+ (0s lockout); single-target Cures splash to party (15y) at 100% potency; overhealing grants Light's Grace (15 + 2.2% Max HP/tick HoT, 10s).",
-        "Beacon of Light: Melee hits and Club WSs heal the lowest-HP ally (12y) for 8/11/14/18% PLD Max HP and restore +5% Max MP.",
-        "JA Enhancements: Divine Seal (20s CD, 2-debuff party cleanse), Chivalry (15s CD, 40% MP + 15% AoE heal), Rampart (-15% DT aura), Sanctuary Benediction (replaces Invincible: 100% party heal/cleanse + -20% DT).",
-        "Holy Radiance (20s CD, Club+Shield: 25% HP AoE heal + 2-debuff cleanse + 10% MP) & Crusader's Aegis (25s CD, 10s -15% DT + Knockback Immune + 2x Beacon)."
+        "Equip a club and shield. Choose Grace to heal, Resolve to guard, Purity to cleanse or Deliverance to aid recovery.",
+        "Use Beacon of Light to prioritize one ally. Cast Holy Mend when that ally needs a direct heal.",
+        "Party damage builds Light, which strengthens your healing and reduces spell costs."
       ],
       "icon": "templar",
       "iconPath": "crystalsocket/assets/templar.png",
@@ -721,19 +1114,34 @@
       "reqLevel": 10,
       "roleCategory": "healer",
       "roleLabel": "Healer",
-      "spellIds": [],
-      "summary": "Frontline Holy Light & Perpetual Majesty AoE Cure Crusader (Lv10+, Club+Shield): splashes single-target Cures party-wide with Light's Grace HoTs, pulses Beacon of Light on melee/WS, and protects allies with Crusader's Aegis.",
+      "spellIds": [
+        "pld_healer_spell_1",
+        "pld_healer_spell_2",
+        "pld_healer_spell_28",
+        "pld_healer_spell_14",
+        "pld_healer_spell_3",
+        "pld_healer_spell_21",
+        "pld_healer_spell_4"
+      ],
+      "summary": "Consecrate your shield to heal, guard, cleanse or rescue allies. Build Light as your party takes damage to strengthen your cures.",
       "traitIds": [
-        "pld_healer_trait_perpetual-majesty"
+        "pld_healer_trait_1774",
+        "pld_healer_trait_1775",
+        "pld_healer_trait_1561",
+        "pld_healer_trait_1777",
+        "pld_healer_trait_1778",
+        "pld_healer_trait_1779",
+        "pld_healer_trait_1780",
+        "pld_healer_trait_1781"
       ],
       "weaponMode": "vanilla",
-      "weaponModeLabel": "Standard Job Weapons"
+      "weaponModeLabel": "Club and shield"
     },
     {
       "abbreviation": "MRT",
       "abilityIds": [
-        "pld_tank_ability_aegis-consecration",
-        "pld_tank_ability_judgment-gavel"
+        "pld_tank_ability_951",
+        "pld_tank_ability_952"
       ],
       "branchId": 2,
       "calling": "vanguard",
@@ -741,11 +1149,9 @@
       "canonicalKey": "defender",
       "displayName": "Martyr",
       "highlights": [
-        "Passives (Lv10/30/50/70+): +14/18/22/26% Max HP, +8/14/20/26 VIT & MND, +14/20/26/32% DEF, -8/12/16/20% DT, +25/35/45/60 Enmity & +25/35/45/60% Enmity Retention, +15/20/25/30% Cure Potency Received.",
-        "Club & Shield Mastery: +15/25/35/50 Club & Shield skill, +3/5/7/9 Shield DEF Bonus, +12/18/24/30% Block (+10% w/ Club+Shield), +20/30/40/50 Shield Mastery TP, 100% SIRD w/ Shield.",
-        "Divine Intercept: While Shield+Club equipped & >35% HP, redirects 25% of party damage within 10y (40% in Consecration) onto PLD (-20% dmg, capped at 12%/18% Max HP per hit and 30%/40% per 1.5s AoE window).",
-        "Zeal & Holy Retribution (Max 5): Blocking or intercepting grants +1 Zeal; at 5 Zeal, Flash / Shield Bash / Club WS detonates Holy Nova (+8% Max MP, party -10% DT for 8s, heavy enmity).",
-        "Club WS Engine & JAs: Club WSs scale off VIT+MND, inflict -15% ATK/MATK Down (Skullbreaker/Brainshaker), and restore party HP/MP; enhances Sentinel, Rampart, Chivalry, and Invincible."
+        "Keep your Paladin spells and learn three Martyr prayers as you level.",
+        "Use Vow of Shelter to shield an ally and Beacon of Dawn to draw their attacker away.",
+        "Spend five Zeal on Sanctuary Bell for healing and protection even between fights."
       ],
       "icon": "aegistemplar",
       "iconPath": "crystalsocket/assets/aegistemplar.png",
@@ -754,12 +1160,16 @@
       "jobId": 7,
       "jobKey": "PLD",
       "legacyAliases": [],
-      "lore": "An oathbound bastion of royal steel who steps willingly into harm\u2019s path, interposing shield and sacred vow between danger and comrades.",
+      "lore": "An oathbound bastion of royal steel who steps willingly into harm’s path, interposing shield and sacred vow between danger and comrades.",
       "reqLevel": 10,
       "roleCategory": "tank",
       "roleLabel": "Party-Intercepting Holy Bastion",
-      "spellIds": [],
-      "summary": "Order of the Silver Aegis tank (Lv10+): requires a Club + Shield to unlock Divine Intercept (absorbing 25% of damage taken by nearby party members), Zeal stack generation on block/intercept, and Holy Retribution party auras.",
+      "spellIds": [
+        "pld_tank_spell_94",
+        "pld_tank_spell_286",
+        "pld_tank_spell_493"
+      ],
+      "summary": "Protect allies with a club and shield. Divine Intercept builds Zeal for Holy Nova or Sanctuary Bell.",
       "traitIds": [
         "pld_tank_trait_aegis-devotion"
       ],
@@ -769,8 +1179,12 @@
     {
       "abbreviation": "OTB",
       "abilityIds": [
-        "pld_dps_ability_sentinel",
-        "pld_dps_ability_shield-bash"
+        "pld_dps_ability_789",
+        "pld_dps_ability_560",
+        "pld_dps_ability_558",
+        "pld_dps_ability_534",
+        "pld_dps_ability_767",
+        "pld_dps_ability_790"
       ],
       "branchId": 3,
       "calling": "strikers",
@@ -778,9 +1192,9 @@
       "canonicalKey": "oathbreaker",
       "displayName": "Oathbreaker",
       "highlights": [
-        "Condemn increases regular Great Sword damage by 10/13/16/18% and enemy damage received by 10%.",
-        "Absolve opens retaliation after a single enemy hit costs at least 8% max HP. It provides no mitigation.",
-        "Reckoning doubles against the enemy that opened retaliation. Vows can only change outside combat."
+        "Equip a great sword with an empty off hand. Use Condemnation to mark your target.",
+        "Strike the marked foe after it hits an ally to spend your Indictment.",
+        "Use !oathgear body to compare spare armor after defensive bonuses convert to damage."
       ],
       "icon": "oathbreaker",
       "iconPath": null,
@@ -794,16 +1208,38 @@
       "roleCategory": "dps",
       "roleLabel": "Damage",
       "spellIds": [
-        "pld_dps_spell_ashen-judgment"
+        "pld_dps_spell_21",
+        "pld_dps_spell_28",
+        "pld_dps_spell_100",
+        "pld_dps_spell_101",
+        "pld_dps_spell_97",
+        "pld_dps_spell_22",
+        "pld_dps_spell_102",
+        "pld_dps_spell_103",
+        "pld_dps_spell_112",
+        "pld_dps_spell_29",
+        "pld_dps_spell_104",
+        "pld_dps_spell_105",
+        "pld_dps_spell_30",
+        "pld_dps_spell_310",
+        "pld_dps_spell_311"
       ],
-      "summary": "Commit before combat to vulnerable Great Sword pressure or a reactive retaliation vow.",
-      "traitIds": [],
+      "summary": "Turn armor into great sword and divine damage. Condemn an enemy and answer attacks against your party with an Indictment.",
+      "traitIds": [
+        "pld_dps_trait_1774",
+        "pld_dps_trait_1775",
+        "pld_dps_trait_1776",
+        "pld_dps_trait_1777",
+        "pld_dps_trait_1778"
+      ],
       "weaponMode": "vanilla",
-      "weaponModeLabel": "Standard Job Weapons"
+      "weaponModeLabel": "Great sword and empty off hand"
     },
     {
       "abbreviation": "HRB",
-      "abilityIds": [],
+      "abilityIds": [
+        "drk_dps_ability_589"
+      ],
       "branchId": 1,
       "calling": "strikers",
       "callingTag": "Damage",
@@ -822,12 +1258,12 @@
       "jobId": 8,
       "jobKey": "DRK",
       "legacyAliases": [],
-      "lore": "A patient executioner of the curved scythe who watches for a foe\u2019s fleeting moment of vulnerability and harvests it in silence.",
+      "lore": "A patient executioner of the curved scythe who watches for a foe’s fleeting moment of vulnerability and harvests it in silence.",
       "reqLevel": 10,
       "roleCategory": "dps",
       "roleLabel": "Damage",
       "spellIds": [
-        "drk_dps_spell_grave-toll"
+        "drk_dps_spell_245"
       ],
       "summary": "A Scythe executioner who times powerful single-target strikes as enemies recover from their own attacks.",
       "traitIds": [],
@@ -837,8 +1273,8 @@
     {
       "abbreviation": "DRN",
       "abilityIds": [
-        "drk_tank_ability_abyssal-cleave",
-        "drk_tank_ability_dread-bastion"
+        "drk_tank_ability_961",
+        "drk_tank_ability_962"
       ],
       "branchId": 2,
       "calling": "vanguard",
@@ -846,11 +1282,10 @@
       "canonicalKey": "dreadnought",
       "displayName": "Dreadnought",
       "highlights": [
-        "Passives (Lv10/30/50/70+): +15/20/25/32% Max HP, +8/14/20/26 VIT & INT, +12/18/24/30% DEF, -8/11/14/18% DT, +60/80/100/120 Enmity & +25/35/45/60% Enmity Retention.",
-        "Scythe & Dark Magic Mastery: +15/25/35/50 Scythe & Dark Magic skill, +10/14/18/22% Parry Rate (Inquartata), -20/30/40/50% Dark Magic Cast Time & 100% SIRD on Dark Magic.",
-        "Blood-Pool, Blood Tithe & Dread Spikes: Drain II (12 MP, 30s CD) scales off 12/15/18/22% Max HP + VIT (+25% Max HP overcap 30s); Absorb-STR/VIT/TP/ACC (18s shared CD, instant) restore +6% Max MP & grant +1 Blood Tithe (max 3); Dread Spikes (45s CD, no MP, 10% Current HP cost) builds 25% + 5%/Tithe Max HP shield (up to 40%).",
-        "Scythe WS Reap & Souleater: Scythe WSs heal 5/6/7/8% Max HP (10/12/14/16% w/ Drain II or Souleater; 2x in Dread Bastion), extend Drain II +6s, and inflict Cripple (-15% ATTP / -15 MATT / -20 ACC, 15s); Souleater (45s CD, 12s, -12% DT) spends 2% HP/hit for VE + Blood Tithe + Blood Reap (+20% WS heal).",
-        "JAs: Abyssal Cleave (25s CD, 2s Stun, heavy VE, Breach -15% DEF/-15 MDEF, +8% MP, +1 Blood Tithe); Dread Bastion (60s CD, 12s: -18% DT, Knockback Immune, +35 Enmity, 2s AoE VE pulses, 2x WS heal); Blood Weapon (+4% Max HP/swing, +50 Enmity, -20% DT); Arcane Circle (shared Ward -10% DMG/+25 MEVA)."
+        "Twelve tank spells cover pulling, control, recovery and protection.",
+        "Use Dread Spikes for physical blows and Ashen Veil for magic.",
+        "Spend three stacks on Red Reckoning for yourself or Black Citadel for the party.",
+        "Eight scythe skills unlock as you level."
       ],
       "icon": "dreadnought",
       "iconPath": "crystalsocket/assets/dreadnought.png",
@@ -863,8 +1298,21 @@
       "reqLevel": 10,
       "roleCategory": "tank",
       "roleLabel": "Blood-Pool & Dread Spikes Tank",
-      "spellIds": [],
-      "summary": "Abyssal blood-knight tank (Lv10+): requires a Scythe to unlock Max-HP scaled Drain II Blood-Pool overcap, Blood Tithe Absorb weaving, costed Dread Spikes barriers, and Scythe WS Blood Reap sustain.",
+      "spellIds": [
+        "drk_tank_spell_43",
+        "drk_tank_spell_54",
+        "drk_tank_spell_246",
+        "drk_tank_spell_247",
+        "drk_tank_spell_249",
+        "drk_tank_spell_252",
+        "drk_tank_spell_254",
+        "drk_tank_spell_258",
+        "drk_tank_spell_266",
+        "drk_tank_spell_270",
+        "drk_tank_spell_275",
+        "drk_tank_spell_277"
+      ],
+      "summary": "Wield a scythe and build Blood Tithe to guard the party. Turn damage absorbed by Dread Spikes into a counterattack.",
       "traitIds": [
         "drk_tank_trait_dreadnought-s-carapace"
       ],
@@ -873,7 +1321,9 @@
     },
     {
       "abbreviation": "MLF",
-      "abilityIds": [],
+      "abilityIds": [
+        "drk_support_ability_562"
+      ],
       "branchId": 3,
       "calling": "tacticians",
       "callingTag": "Support",
@@ -892,14 +1342,14 @@
       "jobId": 8,
       "jobKey": "DRK",
       "legacyAliases": [],
-      "lore": "A feared hex-bearer who lays targeted maledictions upon a monster\u2019s deadliest nature, stifling ruin before it can unfold.",
+      "lore": "A feared hex-bearer who lays targeted maledictions upon a monster’s deadliest nature, stifling ruin before it can unfold.",
       "reqLevel": 10,
       "roleCategory": "support",
       "roleLabel": "Support",
       "spellIds": [
-        "drk_support_spell_ash",
-        "drk_support_spell_famine",
-        "drk_support_spell_withering"
+        "drk_support_spell_230",
+        "drk_support_spell_266",
+        "drk_support_spell_271"
       ],
       "summary": "Choose one curse to dampen a dangerous enemy action, with a short ward against explicit dark immunity.",
       "traitIds": [],
@@ -909,12 +1359,15 @@
     {
       "abbreviation": "PKM",
       "abilityIds": [
-        "bst_dps_ability_bestial-loyalty",
-        "bst_dps_ability_call-beast",
-        "bst_dps_ability_fight",
-        "bst_dps_ability_heel",
-        "bst_dps_ability_ready",
-        "bst_dps_ability_reward"
+        "bst_dps_ability_1184",
+        "bst_dps_ability_564",
+        "bst_dps_ability_581",
+        "bst_dps_ability_582",
+        "bst_dps_ability_583",
+        "bst_dps_ability_590",
+        "bst_dps_ability_597",
+        "bst_dps_ability_763",
+        "bst_dps_ability_899"
       ],
       "branchId": 1,
       "calling": "strikers",
@@ -965,7 +1418,7 @@
       "canonicalKey": "alphawarden",
       "displayName": "Alpha Warden",
       "highlights": [
-        "Passives (Lv10/30/50/70+): +14/18/22/26% Max HP (Master & Pet), +8/14/20/26 VIT/CHR, +14/20/26/32% DEF, -12/15/18/22% Master DT (-30% Pet DT + 100% AoE/Conal immunity), +60/80/100/120 Enmity & +25-60% Retention, +15-50 Axe, +10-22% Guard/Parry, 15s Ready CD.",
+        "Passives (Lv10/30/50/70+): +20/25/30/35% Master HP, +14/18/22/26% Pet HP, +8/14/20/26 VIT/CHR, +14/20/26/32% DEF, -12/15/18/22% Master DT (-30% Pet DT + 100% AoE/Conal immunity), +60/80/100/120 Enmity & +25-60% Retention, +15-50 Axe, +10-22% Guard/Parry, 15s Ready CD.",
         "Tank Beast Roster (0 Jugs): Bestial Loyalty (5s CD) cycles Crab / Beetle / Tortoise / Tiger; Call Beast (15s CD, usable in combat) summons @ 100% Master level; Zero-Biscuit Reward (25s CD) heals both 20% + 2 cleanse + 12s Hybrid Regen.",
         "Always-On 50% Soul-Link & Cure Mirroring: splits 50% Master damage to Pet (pauses <15% HP), funnels 100% Pet melee & Ready enmity to Master, mirrors 60% Cure/Waltz/Regen + 100% overheal to Pet; 1H Axe WSs heal Pet 15-25% + Cripple.",
         "Tank-Reworked Ready Skills: grant Master +100 TP, heavy enmity, and spec utility (Crab DEF/MDT/Stoneskin/Cripple/Breach; Beetle Guard/Stun/Slow+Expose/Spoil; Tortoise DT+KB-Immune/Stun+Breach/AccDown; Tiger Para+Cripple/PackTP/Heal).",
@@ -995,10 +1448,13 @@
     {
       "abbreviation": "WSV",
       "abilityIds": [
-        "bst_support_ability_call-beast",
-        "bst_support_ability_fight",
-        "bst_support_ability_heel",
-        "bst_support_ability_stay"
+        "bst_support_ability_565",
+        "bst_support_ability_566",
+        "bst_support_ability_581",
+        "bst_support_ability_582",
+        "bst_support_ability_583",
+        "bst_support_ability_585",
+        "bst_support_ability_597"
       ],
       "branchId": 3,
       "calling": "tacticians",
@@ -1009,7 +1465,7 @@
         "Lv.10: Call Tracker, Track Quarry, Read Quarry, and Expose Quarry enable targeted party support from the first fight.",
         "Expose Quarry boosts two matching physical hits per party member at most, with a maximum of one claim per attack round.",
         "Known family bonus scales to 8/10/10/12%. Unknown family yields 4/4/4/6%. Exposure lasts 8 seconds, or 10 from Lv.50.",
-        "Lv.30: Observe the quarry\u2019s latest completed hostile action after a read. Lv.50: Choose Weakness overrides the next exposure type."
+        "Lv.30: Observe the quarry’s latest completed hostile action after a read. Lv.50: Choose Weakness overrides the next exposure type."
       ],
       "icon": "beastspeaker",
       "iconPath": null,
@@ -1018,12 +1474,12 @@
       "jobId": 9,
       "jobKey": "BST",
       "legacyAliases": [],
-      "lore": "A keen naturalist of Vana\u2019diel\u2019s ecosystems who reads a creature\u2019s lineage and guides companions toward its natural vulnerability.",
+      "lore": "A keen naturalist of Vana’diel’s ecosystems who reads a creature’s lineage and guides companions toward its natural vulnerability.",
       "reqLevel": 10,
       "roleCategory": "support",
       "roleLabel": "Support",
       "spellIds": [],
-      "summary": "Identify your quarry\u2019s physical weakness and ask your tracker to open it up for your party\u2019s regular attacks.",
+      "summary": "Identify your quarry’s physical weakness and ask your tracker to open it up for your party’s regular attacks.",
       "traitIds": [],
       "weaponMode": "vanilla",
       "weaponModeLabel": "Standard Job Weapons"
@@ -1087,7 +1543,7 @@
       "jobId": 10,
       "jobKey": "BRD",
       "legacyAliases": [],
-      "lore": "A concert virtuoso of Vana\u2019diel\u2019s ancient harmonies whose dramatic crescendos both uplift companions and shatter foes with sound.",
+      "lore": "A concert virtuoso of Vana’diel’s ancient harmonies whose dramatic crescendos both uplift companions and shatter foes with sound.",
       "reqLevel": 10,
       "roleCategory": "support",
       "roleLabel": "Magical Song Nuker",
@@ -1111,9 +1567,9 @@
       "canonicalKey": "minstrel",
       "displayName": "Provocateur",
       "highlights": [
-        "Lullabies, Elegies, Requiems, and Finale generate heavy pre-nerf Volatile & Cumulative Enmity.",
-        "Passively empowers Minne (PDT), Paeon (Regen), and Scherzo (tank-buster dampening) without re-casting.",
-        "Unlocks Dissonant Chord (15s snap taunt) and Iron Aria (45s mitigation & sonic reflect)."
+        "Minne, Paeon and Mambo restore up to three, two and four Resonance Notes respectively.",
+        "Each Note blocks one physical hit. Captive Audience softens the next six seconds after the last Note breaks.",
+        "Use Dissonant Chord every 15 seconds and save Iron Aria for bursts. Any support job works."
       ],
       "icon": "bastion_shield",
       "iconPath": null,
@@ -1127,7 +1583,7 @@
       "roleCategory": "tank",
       "roleLabel": "Pre-Nerf Lv.75 Song Tank",
       "spellIds": [],
-      "summary": "Homage to the pre-nerf Lv.75 BRD tank: Uncapped enmity on Lullaby/Elegy/Requiem, Minne/Paeon aura mastery, and Scherzo survival.",
+      "summary": "Time defensive songs to block physical hits. Use Dissonant Chord to keep the enemy focused on you.",
       "traitIds": [
         "brd_tank_trait_provocateur-s-bulwark"
       ],
@@ -1136,7 +1592,10 @@
     },
     {
       "abbreviation": "SNP",
-      "abilityIds": [],
+      "abilityIds": [
+        "rng_dps_ability_569",
+        "rng_dps_ability_571"
+      ],
       "branchId": 1,
       "calling": "strikers",
       "callingTag": "Damage",
@@ -1177,19 +1636,29 @@
         "rng_tank_ability_primeval-takedown",
         "rng_tank_ability_rimetusk-gore",
         "rng_tank_ability_saurian-rend",
-        "rng_tank_ability_stay"
+        "rng_tank_ability_stay",
+        "rng_tank_ability_568",
+        "rng_tank_ability_569",
+        "rng_tank_ability_764",
+        "rng_tank_ability_765",
+        "rng_tank_ability_777",
+        "rng_tank_ability_784",
+        "rng_tank_ability_785",
+        "rng_tank_ability_790",
+        "rng_tank_ability_799"
       ],
       "branchId": 2,
       "calling": "vanguard",
-      "callingTag": "Tank \u00b7 Hybrid Support",
+      "callingTag": "Tank · Hybrid Support",
       "canonicalKey": "huntsman",
       "displayName": "Fangbound",
       "highlights": [
-        "Lv.10 QoL: Auto-equips Crossbow & Bolts if empty, 100% Ammo Recycle, zero ranged distance penalty; +12/16/20/25% HP, +15/25/35/50 Archery/Marksmanship, +12/20/28/38 RACC, +15/22/30/40% Snapshot/Rapid Shot, +8/12/16/22 Store TP with active pet.",
-        "Warden's Ration: Ranged WSs heal your active beast for 15/18/20/22% Beast Max HP and grant +250 Pet TP.",
-        "Glacial Tusker (Wild Raaz Lv.10+ / Cehuetzi Lv.75): Tier 6 -60% DMG Dealt (0.12x WS, 0.25x Pet Mobskill), +40..70% Pet HP, -30% Pet DT, 100% AoE/Conal immunity, +60..120 Pet Enmity, 100% Master->Pet enmity transfer & 80% Cure (+100% overheal) forwarding.",
-        "Volcanic Saurian (Stalker Raptor Lv.10+ / Gabbrath Lv.75): Tier 2 Hybrid -25% DMG Dealt (0.50x WS) + -25 Enmity, 15y Party Pack Aura (+8..20 ACC/RACC & +8..15% ATK/RATK).",
-        "100% Single-Target JAs: Rimetusk Gore, Saurian Rend, Primeval Takedown."
+        "Equip a one-handed axe in Main and a dagger in Sub for Dual Wield and A+ melee proficiency outside Saurian stance.",
+        "Call Wild Raaz or Cehuetzi to hold hate. Fight beside your Tusker in melee and use Rimetusk Gore to recover hate.",
+        "Call a Saurian to switch to bow or crossbow techniques and support nearby allies.",
+        "Mark a foe and land four melee hits. Land an axe technique to guard yourself and your Tusker against its next damaging TP move.",
+        "Last Trail inherits your fallen companion's hate. Survival Instinct protects you while you fight on foot.",
+        "Warden's Ration heals your beast and grants it TP when a technique deals damage."
       ],
       "icon": "huntsman",
       "iconPath": "crystalsocket/assets/huntsman.png",
@@ -1203,18 +1672,23 @@
       "roleCategory": "tank",
       "roleLabel": "Modal Beastmaster Ranger",
       "spellIds": [],
-      "summary": "Modal Pet-Tank & Pack Ranger who bonds with Glacial Tuskers (Wild Raaz / Cehuetzi) to anchor bosses or Volcanic Saurians (Stalker Raptor / Gabbrath) to empower party offense.",
+      "summary": "Track a quarry with axe and dagger beside your Tusker. Take over when it falls or call a Saurian for ranged support.",
       "traitIds": [
         "rng_tank_trait_apex-bond",
         "rng_tank_trait_primeval-pack",
-        "rng_tank_trait_warden-s-ration"
+        "rng_tank_trait_warden-s-ration",
+        "rng_tank_trait_dual_wield"
       ],
       "weaponMode": "vanilla",
-      "weaponModeLabel": "Standard Job Weapons"
+      "weaponModeLabel": "Axe and dagger with a Tusker. Bow or crossbow with a Saurian."
     },
     {
       "abbreviation": "SFL",
-      "abilityIds": [],
+      "abilityIds": [
+        "rng_support_ability_569",
+        "rng_support_ability_570",
+        "rng_support_ability_571"
+      ],
       "branchId": 3,
       "calling": "tacticians",
       "callingTag": "Support",
@@ -1242,7 +1716,7 @@
       "summary": "Each landed arrow carries your scroll's magic. Add a focus to help the party with Attunement Arrow and release a second effect when an ally answers.",
       "traitIds": [],
       "weaponMode": "vanilla",
-      "weaponModeLabel": "Standard Job Weapons"
+      "weaponModeLabel": "Bow, arrows, scroll and optional focus"
     },
     {
       "abbreviation": "RON",
@@ -1301,7 +1775,7 @@
       "canonicalKey": "imperialarcher",
       "displayName": "Amatsu",
       "highlights": [
-        "Open weapon choice; equipping a Bow grants A+ Archery skill, 100% Recycle (0 arrows used), +R.Acc/R.Atk/Snapshot.",
+        "Open weapon choice; equipping a Bow grants A+ Archery skill, free shots except for bow weapon skills, +R.Acc/R.Atk/Snapshot.",
         "Auto-attacks with Bow + Arrow up to 20y outside melee range and suffers zero point-blank Bow penalty.",
         "Oisoya Shot (25s CD, 20y): ranged piercing arrow that restores +200-350 TP, primes Chainbound, and grants Drawn Oisoya & Cosmic Brand.",
         "Tachi WS -> Drawn Oisoya (+TP Bonus, +WSD, +R.Atk%, +125 TP refund on next Archery WS); Archery WS -> Cosmic Brand (+TP Bonus, +WSD, +SC Dmg on next Tachi).",
@@ -1373,8 +1847,8 @@
     {
       "abbreviation": "SNI",
       "abilityIds": [
-        "nin_dps_ability_phantom-assault",
-        "nin_dps_ability_shadow-legion"
+        "nin_dps_ability_1000",
+        "nin_dps_ability_999"
       ],
       "branchId": 1,
       "calling": "strikers",
@@ -1382,9 +1856,9 @@
       "canonicalKey": "kurogane",
       "displayName": "Shinobi",
       "highlights": [
-        "Tier 1 Damage: PHYS_DMG_DEALT, MAG_DMG_DEALT, and RANGED_DMG_DEALT remain at 0 (full DPS scaling).",
+        "Your physical, magical and ranged attacks deal full damage.",
         "Passives (Lv10/30/50/70+): +10/16/22/28 STR & DEX, +15/25/35/50 Katana skill, +8/12/16/20% Attack, +5/8/12/16% WS damage, +5/8/11/14 Double Attack, +5/10/15/20 Store TP, and -20/-25/-30/-40 Enmity.",
-        "Shadow Squadron (Utsusemi Ichi @ Lv10 / Ni @ Lv37): Summons 2 or 3 offensive shadow clones (max 5 active, 25-30s lifetime, up to 170 HP at Lv75, zero defensive shadows) that copy your appearance and independently attack your engaged target.",
+        "Shadow Squadron (Utsusemi Ichi @ Lv10 / Ni @ Lv30): Summons 2 or 3 offensive shadow clones (max 5 active, 25-30s lifetime, up to 170 HP at Lv75, zero defensive shadows) that copy your appearance and independently attack your engaged target.",
         "Feint -> Switch -> Cascade Tactical Cycle: 2 distinct living clones landing verified hits within 6s establish Feint Ready (20s). Issue varied squad commands (False Assault, Mirror Step, Crosscut, Shadow Pin, Thunder Relay, Final Mirage, Shadow Legion, Phantom Assault) to advance Feint -> Switch -> Cascade and unleash a capped coordinated strike.",
         "Squad Commands (Zero-Tool Ninjutsu): False Assault (Lv10, 12s CD: feint + 12s Opening for +25% next different command), Mirror Step (Lv10, 16s CD: 10s alternating fast/heavy cadence scaling with squad size), Crosscut (Lv10, 14s CD: rapid single-target clone strikes), Shadow Pin (Lv30, 18s CD: 12s target lock +ACC/+melee & phase extension), Thunder Relay (Lv50, 22s CD: escalating sequential relay for 2+ clones), Final Mirage (Lv70, 45s CD: high-commitment phase-consuming finisher).",
         "Custom JAs (Lv10+): Shadow Legion (90s CD: staggered full-squad burst) and Phantom Assault (30s CD, 8s: -25% attack interval for living clones) integrate directly into the tactical cycle."
@@ -1403,14 +1877,14 @@
       "roleCategory": "dps",
       "roleLabel": "Damage",
       "spellIds": [
-        "nin_dps_spell_crosscut",
-        "nin_dps_spell_false-assault",
-        "nin_dps_spell_final-mirage",
-        "nin_dps_spell_mirror-step",
-        "nin_dps_spell_shadow-pin",
-        "nin_dps_spell_shadow-squadron-ichi",
-        "nin_dps_spell_shadow-squadron-ni",
-        "nin_dps_spell_thunder-relay"
+        "nin_dps_spell_320",
+        "nin_dps_spell_323",
+        "nin_dps_spell_326",
+        "nin_dps_spell_329",
+        "nin_dps_spell_332",
+        "nin_dps_spell_335",
+        "nin_dps_spell_338",
+        "nin_dps_spell_339"
       ],
       "summary": "Tier 1 Pure Physical DPS Ninja (Lv10+, Katana): shadow-clone commander that fields up to 5 offensive shadow clones via Shadow Squadron Ichi/Ni and sequences squad commands through a Feint -> Switch -> Cascade tactical cycle.",
       "traitIds": [],
@@ -1431,7 +1905,7 @@
       "canonicalKey": "kagemusha",
       "displayName": "Kagemusha",
       "highlights": [
-        "Passives (Lv10/30/50/70+): +12/16/20/25% Max HP, +8/14/20/26 VIT & AGI, +10/16/22/28% DEF, -6/9/12/16% DT, +12/20/28/38 MEVA, +8/12/16/20% Parry (Inquartata), +60/80/100/120 Enmity & +25/35/45/60% Retention.",
+        "Passives (Lv10/30/50/70+): +18/22/26/30% Max HP, +8/14/20/26 VIT & AGI, +10/16/22/28% DEF, -6/9/12/16% DT, +12/20/28/38 MEVA, +8/12/16/20% Parry (Inquartata), +60/80/100/120 Enmity & +25/35/45/60% Retention.",
         "Dual Katana & Ninjutsu Mastery: +15/25/35/50 Katana & Ninjutsu skill, +15/22/30/38 Subtle Blow, -20/30/40/50% Ninjutsu Cast Time, 100% SIRD, and 0 Ninja Tool consumption.",
         "Shadow Economy & Kawarimi Ash: Ichi (3 shadows, 1.5s/18s) & Ni (4 shadows, 1.2s/28s) overwrite cleanly; broken shadows grant +35 TP, VE, Shadow Smoke (-4% ATTP/MATT, -6 ACC/stack, max 4), and +1 Kawarimi Ash; AoEs consume max 2 shadows w/ 50% bleedthrough.",
         "Katana WS Sustain & Custom JAs: Katana WSs refresh Shadow Smoke & spend 3 Ash for +1 shadow + 8/10/12/14% HP; Kage Bunshin (45s CD: +3 shadows, 1 cleanse, -15% MDT 6s); Smoke Lotus (30s CD: 4x Shadow Smoke, 20% Slow, +2 Ash).",
@@ -1458,7 +1932,9 @@
     },
     {
       "abbreviation": "SHS",
-      "abilityIds": [],
+      "abilityIds": [
+        "nin_support_ability_761"
+      ],
       "branchId": 3,
       "calling": "tacticians",
       "callingTag": "Support",
@@ -1477,14 +1953,14 @@
       "jobId": 13,
       "jobKey": "NIN",
       "legacyAliases": [],
-      "lore": "A vigilant watcher of the unseen clan who reads an enemy\u2019s smallest tell and seals away looming danger with swift hand-signs.",
+      "lore": "A vigilant watcher of the unseen clan who reads an enemy’s smallest tell and seals away looming danger with swift hand-signs.",
       "reqLevel": 10,
       "roleCategory": "support",
       "roleLabel": "Support",
       "spellIds": [
-        "nin_support_spell_blunting-seal",
-        "nin_support_spell_severing-seal",
-        "nin_support_spell_signal-flare"
+        "nin_support_spell_320",
+        "nin_support_spell_341",
+        "nin_support_spell_344"
       ],
       "summary": "React to enemy telegraphs with a seal that disrupts one hostile spell or weakens one physical move.",
       "traitIds": [],
@@ -1494,8 +1970,8 @@
     {
       "abbreviation": "HLC",
       "abilityIds": [
-        "drg_dps_ability_high-jump",
-        "drg_dps_ability_jump"
+        "drg_dps_ability_578",
+        "drg_dps_ability_579"
       ],
       "branchId": 1,
       "calling": "strikers",
@@ -1528,7 +2004,11 @@
     {
       "abbreviation": "DRW",
       "abilityIds": [
-        "drg_tank_ability_jump"
+        "drg_tank_ability_573",
+        "drg_tank_ability_577",
+        "drg_tank_ability_578",
+        "drg_tank_ability_579",
+        "drg_tank_ability_785"
       ],
       "branchId": 2,
       "calling": "vanguard",
@@ -1554,7 +2034,9 @@
       "roleLabel": "Tank",
       "spellIds": [],
       "summary": "A polearm tank who opens with an enmity challenge and times a short guard without leaving melee.",
-      "traitIds": [],
+      "traitIds": [
+        "drg_tank_trait_1770"
+      ],
       "weaponMode": "vanilla",
       "weaponModeLabel": "Standard Job Weapons"
     },
@@ -1577,10 +2059,10 @@
       "displayName": "Wyvernheart",
       "highlights": [
         "Passives (Lv10/30/50/70+): +14/18/22/28% Max HP, +10/16/22/28 VIT/MND/STR, +20/28/36/45% Cure/Breath Potency, +15/20/25/30% Subtle Blow, +15/25/35/50 Polearm, +10/14/18/22% Parry (Inquartata), -25/35/45/60 Enmity; Wyvern +40/50/60/75% HP, -40% DT, -60 Enmity & 100% AoE Breath/Magic resist.",
-        "Lv.10+ Kit & Polearm Triage: Unlocks Call Wyvern (15s CD, in-combat, 100% HP), Jump, High Jump, Spirit Link, and Restoring Breath @ Lv.10+ (Super Jump @ Lv.50+); Polearm WSs command Wyvern Crimson Triage (18/21/24/28% DRG Max HP on lowest-HP ally + overheal -> 12% Stoneskin) + 1 Wyrmscale (max 3).",
-        "Distinct Jump Directives & Spirit Link: Jump (20s CD, +150 TP, +1 Wyrmscale, 2 lowest-HP allies Hybrid Regen 15 + 2.2% Max HP/t + 1 Erase); High Jump (35s CD, +1 Wyrmscale, 15y 2-debuff party cleanse + 10% Stoneskin); Spirit Link (15s CD, 0 HP cost, 22/25/28/32% single-target heal + 2 Erase + 40% Wyvern HP + 1 Wyrmscale).",
-        "Restoring Breath & Super Jump: Restoring Breath (20s CD) spends 0..3 Wyrmscale for 14/20/26/32% DRG Max HP party heal (3 stacks -> 15% Dragonscale Stoneskin); Super Jump (75s CD) wipes enmity, hides Wyvern 8s, and grants 3 Wyrmscale (Spirit Surge halves Jump CDs & +2 Wyrmscale).",
-        "Wyrmblood Pulse (45s CD, 24% DRG Max HP party heal + 2-debuff cleanse + resets Jump/High Jump) & Dragonscale Sanctuary (75s CD, 15s: 15% Max HP Stoneskin, Knockback Immune & shared Ward -12% DMG / +30 MEVA)."
+        "Call Wyvern (1200s) summons your partner. Spirit Link (90s) heals an ally and your wyvern, removes two ailments and builds one Wyrmscale.",
+        "Distinct Jump Directives & Spirit Link: Jump (60s CD, +150 TP, +1 Wyrmscale, 2 lowest-HP allies Hybrid Regen 15 + 2.2% Max HP/t + 1 Erase); High Jump (120s CD, +1 Wyrmscale, 15y 2-debuff party cleanse + 10% Stoneskin); Spirit Link (90s CD, 0 HP cost, 22/25/28/32% single-target heal + 2 Erase + 40% Wyvern HP + 1 Wyrmscale).",
+        "Restoring Breath & Super Jump: Restoring Breath (60s CD) spends 0..3 Wyrmscale for 14/20/26/32% DRG Max HP party heal (3 stacks -> 15% Dragonscale Stoneskin); Super Jump (180s CD) wipes enmity, hides Wyvern 8s, and grants 3 Wyrmscale (Spirit Surge grants 2 Wyrmscale).",
+        "Wyrmblood Pulse (45s CD, 24% DRG Max HP party heal + 2-debuff cleanse + resets Jump/High Jump) & Dragonscale Sanctuary (75s CD, 15s: 15% Max HP Stoneskin, shared Ward -12% DMG / +30 MEVA)."
       ],
       "icon": "wyvernheart",
       "iconPath": "crystalsocket/assets/wyvernheart.png",
@@ -1594,7 +2076,7 @@
       "roleCategory": "healer",
       "roleLabel": "Healer",
       "spellIds": [],
-      "summary": "Pure martial Dragon-Blood Lancer & Wyvern Triage Healer (Lv10+, Polearm): unlocks Call Wyvern, Jumps, Spirit Link, and Restoring Breath @ Lv10+, weaves Wyrmscale stacks into scaled AoE Healing Breaths, and commands Wyvern Crimson Triage on Polearm WSs.",
+      "summary": "Pure martial Dragon-Blood Polearm and Wyvern triage healer (Lv. 10+, Polearm): unlocks Call Wyvern, Jumps, Spirit Link, and Restoring Breath from Lv. 10+, builds Wyrmscale stacks into Max-HP-scaled party Healing Breaths, and commands Wyvern Crimson Triage on Polearm weapon skills.",
       "traitIds": [
         "drg_healer_trait_wyrmblood-breath"
       ],
@@ -1603,7 +2085,21 @@
     },
     {
       "abbreviation": "EID",
-      "abilityIds": [],
+      "abilityIds": [
+        "smn_dps_ability_1028",
+        "smn_dps_ability_1057",
+        "smn_dps_ability_1073",
+        "smn_dps_ability_1089",
+        "smn_dps_ability_1105",
+        "smn_dps_ability_1121",
+        "smn_dps_ability_1137",
+        "smn_dps_ability_600",
+        "smn_dps_ability_601",
+        "smn_dps_ability_602",
+        "smn_dps_ability_603",
+        "smn_dps_ability_744",
+        "smn_dps_ability_808"
+      ],
       "branchId": 1,
       "calling": "strikers",
       "callingTag": "Damage",
@@ -1626,15 +2122,15 @@
       "roleCategory": "dps",
       "roleLabel": "Damage",
       "spellIds": [
-        "smn_dps_spell_call-carbuncle",
-        "smn_dps_spell_call-garuda",
-        "smn_dps_spell_call-ifrit",
-        "smn_dps_spell_call-leviathan",
-        "smn_dps_spell_call-ramuh",
-        "smn_dps_spell_call-shiva",
-        "smn_dps_spell_call-titan"
+        "smn_dps_spell_296",
+        "smn_dps_spell_298",
+        "smn_dps_spell_299",
+        "smn_dps_spell_300",
+        "smn_dps_spell_301",
+        "smn_dps_spell_302",
+        "smn_dps_spell_303"
       ],
-      "summary": "Commit an avatar\u2019s element to a single target and exploit the enemy\u2019s weakest elemental resistance.",
+      "summary": "Commit an avatar’s element to a single target and exploit the enemy’s weakest elemental resistance.",
       "traitIds": [],
       "weaponMode": "vanilla",
       "weaponModeLabel": "Standard Job Weapons"
@@ -1652,10 +2148,10 @@
       "displayName": "Celestial",
       "highlights": [
         "Passives (Lv10/30/50/70+): +14/18/22/28% HP & MP, +12/18/24/32 MND & CHR, +18/26/34/42% Cure & Ward Potency, +15/25/35/45% Fast Cast, -25/35/45/60 Enmity, +5/8/11/15 MP/tick Refresh, -100% Avatar Perpetuation.",
-        "Astral Avatar Resonance: Summoned Avatar projects Celestial Sanctuary (15y): 12/16/20/24 + 1.5% Max HP/t Regen, +4/6/8/10 MP/t Refresh, -10% DT.",
+        "Keep your avatar alive. Celestial Sanctuary grants Regen, Refresh and damage reduction to party members within 20 yalms of you.",
         "Ward-Loop & Starlight Mend: Blood Pact: Ward has a flat 12s recast (6s Apogee); Wards and Staff/Club WSs heal Avatar 50% HP and pulse 15% Max HP party heal.",
-        "JA Enhancements: Elemental Siphon (20s CD, 45% MP without dismissing Avatar + 20% AoE heal) & Astral Flow (5s Ward CD, 25% Stoneskin).",
-        "Astral Benediction (22s CD, 32% HP AoE heal + 3-debuff cleanse + Reraise III) & Celestial Convergence (25s CD, 12s -18% DT + +30 MEVA + 10% MP per Ward/WS)."
+        "JA Enhancements: Elemental Siphon (300s base recast, 45% MP without dismissing Avatar + 20% AoE heal) & Astral Flow (5s Ward CD, 25% Stoneskin).",
+        "Astral Benediction (22s CD, 20y, 32% HP AoE heal + 3-debuff cleanse + Reraise III) & Celestial Convergence (25s CD, 20y, 12s -15% DT + +30 MEVA + 10% MP per Ward/WS)."
       ],
       "icon": "celestial",
       "iconPath": "crystalsocket/assets/celestial.png",
@@ -1671,7 +2167,7 @@
       "roleCategory": "healer",
       "roleLabel": "Healer",
       "spellIds": [],
-      "summary": "Astral Avatar Conduit, Sanctuary & Ward-Reset Healer (Lv10+): projects a 15y Celestial Sanctuary aura from your Avatar, resets Blood Pact: Ward to 12s (6s in Apogee / 5s in Astral Flow), and pulses Starlight Mend on Wards and WSs.",
+      "summary": "Keep your avatar alive to project Celestial Sanctuary around yourself. Use Blood Pact: Ward for party support and time Celestial Convergence before heavy damage.",
       "traitIds": [
         "smn_healer_trait_astral-sanctuary"
       ],
@@ -1680,16 +2176,29 @@
     },
     {
       "abbreviation": "ACD",
-      "abilityIds": [],
+      "abilityIds": [
+        "smn_support_ability_1028",
+        "smn_support_ability_1057",
+        "smn_support_ability_1073",
+        "smn_support_ability_1089",
+        "smn_support_ability_1105",
+        "smn_support_ability_1121",
+        "smn_support_ability_1137",
+        "smn_support_ability_600",
+        "smn_support_ability_601",
+        "smn_support_ability_602",
+        "smn_support_ability_603",
+        "smn_support_ability_762"
+      ],
       "branchId": 3,
       "calling": "tacticians",
       "callingTag": "Support",
       "canonicalKey": "herald",
       "displayName": "Accordant",
       "highlights": [
-        "Lv.10: Invite Carbuncle or Ifrit, cast Astral Accord and follow through with the avatar\u2019s response.",
+        "Lv.10: Invite Carbuncle or Ifrit, cast Astral Accord and follow through with the avatar’s response.",
         "Astral Accord snapshots party members within 15 yalms, costs 8% Max MP and recasts in 30 seconds.",
-        "One matching direct elemental hit per member. Pets share their master\u2019s claim. The bonus scales to 8/10/10/12%.",
+        "One matching direct elemental hit per member. Pets share their master’s claim. The bonus scales to 8/10/10/12%.",
         "Shiva and Garuda open at Lv.30. Titan, Leviathan and Ramuh open at Lv.50. The window extends from 8 to 10 seconds at Lv.70."
       ],
       "icon": "herald",
@@ -1699,27 +2208,29 @@
       "jobId": 15,
       "jobKey": "SMN",
       "legacyAliases": [],
-      "lore": "A voice of the astral accords who announces an avatar\u2019s elemental chorus, uniting allies in a shared symphony of planar power.",
+      "lore": "A voice of the astral accords who announces an avatar’s elemental chorus, uniting allies in a shared symphony of planar power.",
       "reqLevel": 10,
       "roleCategory": "support",
       "roleLabel": "Support",
       "spellIds": [
-        "smn_support_spell_invite-carbuncle",
-        "smn_support_spell_invite-garuda",
-        "smn_support_spell_invite-ifrit",
-        "smn_support_spell_invite-leviathan",
-        "smn_support_spell_invite-ramuh",
-        "smn_support_spell_invite-shiva",
-        "smn_support_spell_invite-titan"
+        "smn_support_spell_296",
+        "smn_support_spell_298",
+        "smn_support_spell_299",
+        "smn_support_spell_300",
+        "smn_support_spell_301",
+        "smn_support_spell_302",
+        "smn_support_spell_303"
       ],
-      "summary": "Invite a party to follow your avatar\u2019s element. Each member has a separate opportunity to strengthen one matching hit.",
+      "summary": "Invite a party to follow your avatar’s element. Each member has a separate opportunity to strengthen one matching hit.",
       "traitIds": [],
       "weaponMode": "vanilla",
       "weaponModeLabel": "Standard Job Weapons"
     },
     {
       "abbreviation": "ASM",
-      "abilityIds": [],
+      "abilityIds": [
+        "blu_dps_ability_606"
+      ],
       "branchId": 1,
       "calling": "strikers",
       "callingTag": "Damage",
@@ -1738,22 +2249,22 @@
       "jobId": 16,
       "jobKey": "BLU",
       "legacyAliases": [],
-      "lore": "A calculating student of bestial lore who curates an arsenal of stolen monster arts to answer any foe\u2019s defenses.",
+      "lore": "A calculating student of bestial lore who curates an arsenal of stolen monster arts to answer any foe’s defenses.",
       "reqLevel": 10,
       "roleCategory": "dps",
       "roleLabel": "Damage",
       "spellIds": [
-        "blu_dps_spell_briar-hammer",
-        "blu_dps_spell_ember-charge",
-        "blu_dps_spell_furnace-breath",
-        "blu_dps_spell_gale-knuckle",
-        "blu_dps_spell_guillotine-shears",
-        "blu_dps_spell_iron-cleave",
-        "blu_dps_spell_needle-lunge",
-        "blu_dps_spell_razor-heel",
-        "blu_dps_spell_serrated-bite",
-        "blu_dps_spell_skullbreaker-volley",
-        "blu_dps_spell_storm-gaze"
+        "blu_dps_spell_527",
+        "blu_dps_spell_529",
+        "blu_dps_spell_543",
+        "blu_dps_spell_551",
+        "blu_dps_spell_554",
+        "blu_dps_spell_569",
+        "blu_dps_spell_577",
+        "blu_dps_spell_591",
+        "blu_dps_spell_597",
+        "blu_dps_spell_626",
+        "blu_dps_spell_644"
       ],
       "summary": "Read one enemy and select the monster technique that best answers its defenses.",
       "traitIds": [],
@@ -1765,7 +2276,8 @@
       "abilityIds": [
         "blu_healer_ability_diffusion",
         "blu_healer_ability_osmotic-conduit",
-        "blu_healer_ability_white-wind-surge"
+        "blu_healer_ability_white-wind-surge",
+        "blu_healer_ability_819"
       ],
       "branchId": 2,
       "calling": "tacticians",
@@ -1775,9 +2287,9 @@
       "highlights": [
         "Passives (Lv10/30/50/70+): Dual Wield @ Lv10+ (+15/20/25/30% DW), +12/16/20/25% HP & MP, +10/16/22/28 MND & INT, +18/26/34/42% Cure Potency, +15/25/35/45% Fast Cast, -25/35/45/60 Enmity, +4/6/8/12 MP/tick Refresh, 100% SIRD in Diffusion/Unbridled.",
         "Azure Mending & AoE Diffusion: Healing Blue Magic splashes to all party members within 15y at 85% potency.",
-        "Sanguine Catalyst: Dual-wield hits stack Azure Catalyst (max 5); at 5 stacks or on Sword/Club WS, unleashes Azure Mending Wave (12/16/20/24% Max HP AoE heal + 6% Max MP).",
-        "JA Enhancements: Diffusion (20s CD) & Azure Lore (doubles Azure Mending Wave heals).",
-        "White Wind Surge (20s CD, 28% HP AoE heal + 2-debuff cleanse + 15% Stoneskin) & Osmotic Conduit (25s CD, 12s -10% MDT + 3% HP / 2% MP party siphon per swing)."
+        "Dual-wield to build Azure Catalyst. The fifth qualifying hit or an eligible sword or club skill immediately triggers a Mending Wave and resets the counter. Party members regain HP and you regain MP.",
+        "JA Enhancements: Diffusion (600s CD) & Azure Lore (doubles Azure Mending Wave heals).",
+        "White Wind Surge (40s) heals, cleanses and shields nearby allies. Osmotic Conduit (60s) restores each recipient’s HP and MP when you attack during its 12 seconds."
       ],
       "icon": "magus",
       "iconPath": "crystalsocket/assets/magus.png",
@@ -1791,7 +2303,7 @@
       "roleCategory": "healer",
       "roleLabel": "Healer",
       "spellIds": [],
-      "summary": "Azure Alchemist, Dual-Wielding Siphon-Healer & Blue Magic Mender (Lv10+): splashes Blue Magic heals across the party, builds Azure Catalyst on dual-wield hits/WSs, and links blades to allies via Osmotic Conduit.",
+      "summary": "Dual-wielding Blue Mage combat healer (Lv. 10+): splashes healing Blue Magic across the party, builds Azure Catalyst on melee hits and weapon skills, and siphons HP and MP for allies through Osmotic Conduit.",
       "traitIds": [
         "blu_healer_trait_azure-diffusion",
         "blu_healer_trait_dual-wield"
@@ -1811,11 +2323,9 @@
       "canonicalKey": "azurebastion",
       "displayName": "Chrysalis",
       "highlights": [
-        "Passives (Lv10/30/50/70+): +14/18/22/26% Max HP, +8/14/20/26 VIT/STR/MND, +14/20/26/32% DEF, -8/11/14/18% DT, +25/35/45/60 Enmity & +25/35/45/60% Enmity Retention.",
-        "Early Dual Wield & Mastery: Unlocks Dual Wield at Lv.10+ (-15/20/25/30% delay), +15/25/35/50 Sword/Club/Blue skill, +14/20/26/32% Parry, +20/30/40/50% Fast Cast, and 100% SIRD.",
-        "Monster-Core Carapace: Physical Blue Magic (Head Butt, Sudden Lunge, Bludgeon, Smite of Rage, Heavy Strike, Goblin Rush) deals 3x VE, costs -30% MP, and grants Chitin Carapace (max 5: +4% DEF & -3% DT each for 15s); Defensive spells gain +35% potency & +6% Max MP at 3+ stacks.",
-        "Azure Assimilation: Sword/Club WS grants Azure Surge (6s) making your next Blue Magic spell instant-cast, 0 MP, with an AoE 8y volatile enmity pulse.",
-        "Tradeoff & JAs (-20% ATK/RATK, -15% WSD): Enhances Burst Affinity (heavy VE + -15% MATK Down), Chain Affinity (3s Stun + 20% Max HP barrier), and Azure Lore (-25% DT, +50 Enmity, -50% Blue Magic MP)."
+        "Fight bare-handed or with Hand-to-Hand weapons. Your grafts grant A+ Hand-to-Hand and Guard. Martial Arts shortens attack delay.",
+        "Behemoth Roar grants five Chitin Carapace stacks. Each stack strengthens your defenses and the enmity of your punches.",
+        "Use Grafted Fist for enmity or Chitin Guard for a barrier. Follow a technique with Blue Magic within six seconds for an instant, free cast."
       ],
       "icon": "azurebastion",
       "iconPath": "crystalsocket/assets/azurebastion.png",
@@ -1824,18 +2334,32 @@
       "jobId": 16,
       "jobKey": "BLU",
       "legacyAliases": [],
-      "lore": "An Immortal sentinel who tempers body and spirit with assimilated monstrous resilience, adapting their carapace to every peril.",
+      "lore": "The first palace guards paid for their grafts in flesh. Chrysalis binds the beast to the spirit, growing claws and chitin for a single blow and shedding them at will.",
       "reqLevel": 10,
       "roleCategory": "tank",
-      "roleLabel": "Monster-Core Assimilator & Dual-Wield Tank",
-      "spellIds": [],
-      "summary": "Monster-forged frontliner (Lv10+): grants early Dual Wield at Lv.10+, 100% Spell Interruption Rate Down, Monster-Core Carapace mitigation, and physical Blue Magic threat & barrier weaving.",
+      "roleLabel": "Hand-to-Hand Blue Mage Tank",
+      "spellIds": [
+        "blu_tank_spell_682",
+        "blu_tank_spell_623",
+        "blu_tank_spell_547",
+        "blu_tank_spell_517",
+        "blu_tank_spell_697",
+        "blu_tank_spell_661",
+        "blu_tank_spell_658",
+        "blu_tank_spell_593",
+        "blu_tank_spell_632",
+        "blu_tank_spell_647",
+        "blu_tank_spell_662",
+        "blu_tank_spell_614",
+        "blu_tank_spell_690"
+      ],
+      "summary": "Manifest monster grafts on your fists. Guard incoming blows and build Chitin Carapace with Blue Magic.",
       "traitIds": [
         "blu_tank_trait_azure-carapace",
-        "blu_tank_trait_dual-wield"
+        "blu_tank_trait_martial-arts"
       ],
       "weaponMode": "vanilla",
-      "weaponModeLabel": "Standard Job Weapons"
+      "weaponModeLabel": "Hand-to-Hand or bare fists"
     },
     {
       "abbreviation": "FLT",
@@ -1860,7 +2384,7 @@
       "highlights": [
         "Passives (Lv10/30/50/70+, Gun): +15/22/30/40% R.Atk & M.Atk, +20/30/40/50% Snapshot & Rapid Shot, +10/14/18/22% Ranged Crit, +15/25/35/50 Marksmanship, -15/20/25/35 Enmity.",
         "Deadeye Chamber (Phantom Roll, 15s CD, self-only): +15/20/25/30% Ranged/Magic WS DMG & +15% Ranged Crit DMG for 30s.",
-        "Powder Mark (Quick Draw, 10s charge, 2 charges): marks target for 10s; Marksmanship WS detonates +20% elemental dmg & refunds +150 TP.",
+        "Powder Mark (Quick Draw, 10s below Lv.40, shared charges from Lv.40): marks target for 10s; Marksmanship WS detonates +20% elemental dmg & refunds +150 TP.",
         "Crystal JAs: Hair Trigger (30s CD, +30% Snapshot & +25% WS DMG / -15% DEF), Broadside Salvo (22s CD, 20y single-target 2.0-3.2x shot, +250 TP, +1 QD charge)."
       ],
       "icon": "flintlock",
@@ -1875,7 +2399,7 @@
       "roleCategory": "dps",
       "roleLabel": "Damage",
       "spellIds": [],
-      "summary": "Tier 1 Pure Damage Corsair spec (Lv10+): Deadeye Chamber, Powder Mark Quick Draw detonations, zero self-healing, and 100% Bullet/Card recycle.",
+      "summary": "Pure single-target Gun damage Corsair (Lv. 10+): replaces party rolls with Deadeye Chamber, primes Powder Mark via Quick Draw for Marksmanship weapon-skill detonations. Red Powder provides incidental HP recovery. Ranged weapon skills spend bullets.",
       "traitIds": [
         "cor_ranged_dps_trait_flintlock-deadeye"
       ],
@@ -1917,12 +2441,12 @@
       "jobId": 17,
       "jobKey": "COR",
       "legacyAliases": [],
-      "lore": "A daring fortune-weaver of ivory dice and phantom cards who steadies the crew\u2019s luck while flirting with audacious wagers.",
+      "lore": "A daring fortune-weaver of ivory dice and phantom cards who steadies the crew’s luck while flirting with audacious wagers.",
       "reqLevel": 10,
       "roleCategory": "support",
       "roleLabel": "Support",
       "spellIds": [],
-      "summary": "Tier 3 Pure Support Corsair spec (Lv10+): High-Roller Stakes with Safe Standing (Roll 8-9 floor), 150% Overdrive on Lucky/XI, 3 active rolls, Card Counting Quick Draw, and 100% Bullet/Card recycle.",
+      "summary": "Tier 3 Pure Support Corsair spec (Lv10+): High-Roller Stakes with Safe Standing (Roll 8-9 floor), 150% Overdrive on Lucky/XI, 3 active rolls, Card Counting Quick Draw, and full Card recycle. Only ranged weapon skills spend bullets.",
       "traitIds": [
         "cor_support_trait_high-roller-stakes"
       ],
@@ -1950,7 +2474,7 @@
       "canonicalKey": "buccaneer",
       "displayName": "Blackwake",
       "highlights": [
-        "Passives (Lv10/30/50/70+): +14/18/22/26% Max HP, +8/14/20/26 VIT/AGI, +12/18/24/30% DEF, -8/11/14/18% DT, +12/16/20/24% Parry, +60/80/100/120 Enmity & +25..60% Retention.",
+        "Passives (Lv10/30/50/70+): +20/25/30/35% Max HP, +8/14/20/26 VIT/AGI, +12/18/24/30% DEF, -8/11/14/18% DT, +12/16/20/24% Parry, +60/80/100/120 Enmity & +25..60% Retention.",
         "Galleon's Roll (20s CD, self-only): -12% DT, +20% DEF, +25 Enmity for 60s.",
         "Point-Blank Pistol (1H Sword WS): strictly single-target enmity blast, heals 8/10/12/14% Max HP, +1 Grapeshot (max 3); Quick Draw consumes Grapeshot for 6%/stack Stoneskin + utility.",
         "Crystal JAs: Grapeshot Broadside (25s CD, single-target 12y enmity + Blind + Slow + 2 Grapeshot), Iron Hull (45s CD, -18% DT, Knockback Immunity, 20% heal + cleanse)."
@@ -1967,7 +2491,7 @@
       "roleCategory": "tank",
       "roleLabel": "Tank",
       "spellIds": [],
-      "summary": "Tier 6 Pure Tank Corsair spec (Lv10+): requires 1H Sword + Gun (optional Buckler or 12% Pistol-Guard block), single-target Point-Blank Pistol WSs, Salt-Spray Stoneskin, and 100% Bullet/Card recycle.",
+      "summary": "Tier 6 Pure Tank Corsair spec (Lv10+): requires 1H Sword + Gun (optional Buckler or 12% Pistol-Guard block), single-target Point-Blank Pistol WSs, Salt-Spray Stoneskin, and full Card recycle. Only ranged weapon skills spend bullets.",
       "traitIds": [
         "cor_tank_trait_blackwake-bulwark"
       ],
@@ -2001,10 +2525,10 @@
       "canonicalKey": "vanguard",
       "displayName": "Ironlink",
       "highlights": [
-        "Passives (Lv10/30/50/70+, H2H): +14/18/22/28% Master & Pet HP, +8/14/20/26 VIT/DEX, +14/20/26/32% DEF, -10/13/16/20% Master DT, -35% Pet DT + 100% AoE/Conal Immunity, +60/80/100/120 Enmity, +12/16/20/24% Guard, +15/25/35/50 H2H & Auto Melee.",
-        "Single-Target Valoredge AI: Strobe (12s CD Provoke + -20 ACC Blind), Shield Bash (18s CD 2s NM-safe Stun), Cannibal Blade (20% Auto Max HP heal + VE), Ventriloquy (20s CD swap + 25% VE + -18% DT 8s).",
-        "H2H WS & Repair: H2H WSs heal Valoredge 18% HP, grant Master 10% Alloy Plating Stoneskin (12s) & inflict EFF_OX_DEB_CRIPPLE; Repair (25s CD, 0 oil) heals Valoredge 50% + Master 18% + 1-debuff cleanse.",
-        "Custom JAs: Clockwork Bulwark (35s CD, 12s 50% hit split reduced by 25%, -15% DT & Knockback Immunity) & Hydraulic Slam (22s CD, ST 6y strike + 2s Stun + EFF_OX_DEB_BREACH)."
+        "Passives (Lv10/30/50/70+, H2H): +18/23/28/33% Master HP, +14/18/22/28% Pet HP, +8/14/20/26 VIT/DEX, +14/20/26/32% DEF, -10/13/16/20% Master DT, -35% Pet DT + 100% AoE/Conal Immunity, +60/80/100/120 Enmity, +12/16/20/24% Guard, +15/25/35/50 H2H & Auto Melee.",
+        "Single-Target Valoredge AI: Strobe (12s CD Provoke + -20 ACC Blind), Shield Bash (18s CD 2s NM-safe Stun), Cannibal Blade (20% Auto Max HP heal + VE), Ventriloquy (60s CD swap + 25% VE + -18% DT 8s).",
+        "H2H WS & Repair: H2H WSs heal Valoredge 18% HP, grant Master 10% Alloy Plating Stoneskin (12s) & inflict Cripple; Repair (25s CD, 0 oil) heals Valoredge 50% + Master 18% + 1-debuff cleanse.",
+        "Custom JAs: Clockwork Bulwark (35s CD, 12s 50% hit split reduced by 25%, -15% DT & Knockback Immunity) & Hydraulic Slam (22s CD, ST 6y strike + 2s Stun + Breach)."
       ],
       "icon": "vanguard",
       "iconPath": "crystalsocket/assets/vanguard.png",
@@ -2055,10 +2579,10 @@
       "displayName": "Patchwork",
       "highlights": [
         "Passives (Lv10/30/50/70+): +14/18/22/28% Max HP, +10/16/22/28 MND/VIT/DEX, +18/26/34/42% Cure & Repair Potency, +15/20/25/30% Subtle Blow, +10/14/18/22% Guard, +15/25/35/50 H2H & Auto Melee/Magic, -25/35/45/60 Enmity, 100% Overload Immunity.",
-        "Automaton Medic (Harlequin/Stormwaker/Soulsoother): +40/50/60/75% HP/MP, -35% DT, +40/50/60/70% Fast Cast, +6/9/12/16 MP/t Refresh, -60 Enmity, 100% AoE/Breath resist, and built-in Cure I-V, Erase & -na White Magic @ Lv10+.",
-        "Maneuver Directives (10s shared CD): Light (16/19/22/25% single-target mend + 15/30/45% Cure splash), Water (+12% Auto MP, 1 Erase + 12y Hybrid Regen mist), Earth (12% Stoneskin + Cure overheal -> 18% Stoneskin).",
-        "H2H Synchronized Overclock: H2H WSs restore +10% Auto MP, shave -4s Auto recasts, grant +1 Aether Cell (max 3), and fire Light/Water/Earth pulses; Repair (30s CD, 0 oil, 50% Auto HP/MP + 12s Hybrid Regen); Ventriloquy/Cooldown (30s CD, -40% Enmity + 1 Cell).",
-        "Aether Overhaul (45s CD, spends 0..3 Cells for 16/21/26/31% party+pet heal, 2-3 cleanse & Auto reset) & Clockwork Aegis (75s CD, 15s: 18% Stoneskin + shared Ward -12% DMG / +30 MEVA)."
+        "Your automaton has built-in White Magic for healing, enhancements and status removal. Light, Water and Dark Maneuvers guide its priorities.",
+        "Light can immediately heal an ally at or below 65% HP. Water spreads Regen within 20 yalms. Dark restores automaton MP over time.",
+        "H2H Synchronized Overclock: H2H WSs restore +10% Auto MP, shave -4s Auto recasts, grant +1 Aether Cell (max 3), and fire Light/Water/Dark pulses; Repair (30s CD, 0 oil, 50% Auto HP/MP + 12s Hybrid Regen); Ventriloquy (60s) sheds enmity. Cooldown (300s) reduces burden. Both grant a cell.",
+        "Aether Overhaul (45s) spends up to three cells to heal allies and pets below 85% HP within 15 yalms. It cleanses and resets automaton recasts even at full HP. Clockwork Aegis (75s) grants 15s of Stoneskin, 12% damage reduction and +30 magic evasion."
       ],
       "icon": "animist",
       "iconPath": "crystalsocket/assets/animist.png",
@@ -2072,7 +2596,7 @@
       "roleCategory": "healer",
       "roleLabel": "Healer",
       "spellIds": [],
-      "summary": "Pure martial Automaton Medic & Tactical Maneuver Healer (Lv10+, Hand-to-Hand): unlocks Activate, Repair, Ventriloquy, Cooldown, and Light/Water/Earth Maneuvers @ Lv10+ with built-in Automaton White Magic, 0% Overload, and H2H Synchronized Overclock.",
+      "summary": "Martial Automaton Medic and tactical maneuver healer (Lv. 10+, Hand-to-Hand): pairs built-in Automaton White Magic and full Overload Immunity with Light/Water/Dark Maneuver directives and Hand-to-Hand Synchronized Overclock.",
       "traitIds": [
         "pup_healer_trait_clockwork-medic"
       ],
@@ -2147,8 +2671,8 @@
         "Passives (Lv10/30/50/70+): +14/18/22/28% HP, +10/16/22/28 DEX/AGI/CHR, +20/30/40/50% Waltz Potency, +15/22/30/38% Subtle Blow, +10/15/20/25 Store TP, +12/18/24/30 TP/tick Regain, -25/35/45/60 Enmity.",
         "Crimson Drain Samba: Party (15y) heals for 18/24/30/36% of physical damage dealt; overhealing converts into Crimson Veil Stoneskin (up to 20% Max HP).",
         "Sanguine Flourish: Steps grant +2 FM & 10% party heal; Dagger/Throwing WSs consume up to 5 FM for 6%/FM AoE heal + party cleanse.",
-        "JA Enhancements: Trance (0 TP Waltzes, infinite FMs, 2x Drain Samba) & Contradance (15s CD, +100% Waltz & -15% DT 10s).",
-        "Sanguine Waltz (18s CD, 200 TP: 30% HP AoE heal + 2-debuff cleanse + 25 + 3.5% Max HP/t Regen) & Nocturne Feast (25s CD: drains 15% foe HP into party HP + 250 TP + 5 FMs)."
+        "JA Enhancements: Trance (0 TP Waltzes, infinite FMs, 2x Drain Samba). Contradance empowers Curing Waltz I–V or Divine Waltz I–II and grants Crimson Veil. Sanguine Waltz does not trigger it.",
+        "Sanguine Waltz (18s CD, 200 TP: 30% HP AoE heal + 2-debuff cleanse + 25 + 3.5% Max HP/t Regen) & Nocturne Feast (25s CD: drains a portion of current enemy HP capped by your Max HP into party HP + 250 TP + 5 FMs)."
       ],
       "icon": "vampire",
       "iconPath": "crystalsocket/assets/vampire.png",
@@ -2171,9 +2695,7 @@
     },
     {
       "abbreviation": "BLW",
-      "abilityIds": [
-        "dnc_dps_ability_throwing-stance"
-      ],
+      "abilityIds": [],
       "branchId": 2,
       "calling": "strikers",
       "callingTag": "Damage",
@@ -2182,7 +2704,7 @@
       "highlights": [
         "Stand still and face the enemy to throw. Moving restarts the delay.",
         "Equip a second chakram in Sub to alternate hands. Leave Ranged empty.",
-        "Equip a chakram in Main. More skills unlock as Throwing rises, with all 12 available at level 75."
+        "Equip a chakram in Main. Throwing skills unlock at levels 10, 20, 30, 40, 50, 60, 70 and 75, when all 12 are available."
       ],
       "icon": "bladewheel",
       "iconPath": "crystalsocket/assets/bladewheel.png",
@@ -2199,20 +2721,35 @@
       "summary": "Throw a Main chakram automatically at any distance up to 20 yalms. Add a second chakram in Sub to alternate hands. Steps, Flourishes and Sambas work at range.",
       "traitIds": [],
       "weaponMode": "vanilla",
-      "weaponModeLabel": "Standard Job Weapons"
+      "weaponModeLabel": "Chakram"
     },
     {
       "abbreviation": "DRV",
       "abilityIds": [
-        "dnc_tank_ability_animated-flourish",
-        "dnc_tank_ability_box-step",
-        "dnc_tank_ability_curing-waltz",
-        "dnc_tank_ability_dazzling-cadence",
-        "dnc_tank_ability_desperate-flourish",
-        "dnc_tank_ability_fan-dance",
-        "dnc_tank_ability_pirouette-deflect",
-        "dnc_tank_ability_quickstep",
-        "dnc_tank_ability_violent-flourish"
+        "dnc_tank_ability_693",
+        "dnc_tank_ability_750",
+        "dnc_tank_ability_967",
+        "dnc_tank_ability_713",
+        "dnc_tank_ability_714",
+        "dnc_tank_ability_715",
+        "dnc_tank_ability_824",
+        "dnc_tank_ability_966",
+        "dnc_tank_ability_720",
+        "dnc_tank_ability_716",
+        "dnc_tank_ability_717",
+        "dnc_tank_ability_702",
+        "dnc_tank_ability_703",
+        "dnc_tank_ability_704",
+        "dnc_tank_ability_826",
+        "dnc_tank_ability_705",
+        "dnc_tank_ability_718",
+        "dnc_tank_ability_719",
+        "dnc_tank_ability_825",
+        "dnc_tank_ability_896",
+        "dnc_tank_ability_721",
+        "dnc_tank_ability_751",
+        "dnc_tank_ability_823",
+        "dnc_tank_ability_776"
       ],
       "branchId": 3,
       "calling": "vanguard",
@@ -2220,11 +2757,9 @@
       "canonicalKey": "miragesentinel",
       "displayName": "Dervish",
       "highlights": [
-        "Passives (Lv10/30/50/70+): +12/16/20/25% Max HP, +8/14/20/26 VIT/DEX, +12/18/24/30% DEF, -8/11/14/18% DT, +60/80/100/120 Enmity & +25..60% Retention.",
-        "Dual Dagger Mastery: Dual Wield (-15/20/25/30% delay), +12/16/20/24% Parry Rate, +15/20/25/30 Subtle Blow, +15/25/35/50 Dagger & Parrying.",
-        "Fan Dance Rhythm (15s CD, does not lock Waltzes): -30% Phys/Mag DT (decays 5%/hit, floor -10%); Dagger WSs restore +10% & +1 FM.",
-        "Steps (5s CD, 0 TP): +2 FMs, snap enmity, EFF_OX_DEB_CRIPPLE (-5% ATTP/MATT & -7 ACC/stack, max 3); Flourishes grant 3% Max HP/FM Stoneskin + cleanse.",
-        "Pirouette Deflect (40s CD, Self 8s) & Dazzling Cadence (25s CD, Single-Target 6y): reset Fan Dance, +20% Parry + Knockback Immunity; 2s Stun + Blind + Slow + 3 FMs."
+        "Finish on Heel Stamp or Veil Turn for Deflecting Flourish. Silken Sway and Mirage Slide prepare Whirling Flourish.",
+        "Steps build Finishing Moves. Spend TP on a Waltz or sword skill.",
+        "Pull with Provoking Jig. Time Deflecting Flourish for a special or spell and Whirling Flourish for physical attacks."
       ],
       "icon": "miragesentinel",
       "iconPath": "crystalsocket/assets/miragesentinel.png",
@@ -2233,23 +2768,24 @@
       "jobId": 19,
       "jobKey": "DNC",
       "legacyAliases": [],
-      "lore": "A mesmerizing troupe-guardian whose whirling twin daggers and fan-lit footwork lure strikes into graceful, dazzling deflections.",
+      "lore": "A guardian who draws attacks with twin curved swords and a flurry of Steps.",
       "reqLevel": 10,
       "roleCategory": "tank",
-      "roleLabel": "Fan-Dance Rhythm & Waltz-Shield Tank",
+      "roleLabel": "Fan Dance and defensive Flourishes",
       "spellIds": [],
-      "summary": "Acrobatic frontline dancer tank (Lv10+): requires Dual Daggers to unlock Fan Dance Rhythm (recharged by Dagger WSs), Aegis Waltz Stoneskin, and single-target Step/Cadence wards.",
+      "summary": "Equip two curved swords and chain different Steps to open Fan Dance. Time a defensive Flourish to the incoming attack.",
       "traitIds": [
         "dnc_tank_trait_dual-wield",
         "dnc_tank_trait_mirage-rhythm"
       ],
       "weaponMode": "vanilla",
-      "weaponModeLabel": "Standard Job Weapons"
+      "weaponModeLabel": "Two curved swords"
     },
     {
       "abbreviation": "CRG",
       "abilityIds": [
-        "sch_healer_ability_call-eos"
+        "sch_healer_ability_call-eos",
+        "sch_healer_ability_820"
       ],
       "branchId": 1,
       "calling": "tacticians",
@@ -2284,7 +2820,8 @@
     {
       "abbreviation": "HEL",
       "abilityIds": [
-        "sch_dps_ability_call-titania"
+        "sch_dps_ability_call-titania",
+        "sch_dps_ability_820"
       ],
       "branchId": 2,
       "calling": "strikers",
@@ -2319,7 +2856,10 @@
     },
     {
       "abbreviation": "ARC",
-      "abilityIds": [],
+      "abilityIds": [
+        "sch_support_ability_726",
+        "sch_support_ability_745"
+      ],
       "branchId": 3,
       "calling": "tacticians",
       "callingTag": "Support",
@@ -2338,13 +2878,13 @@
       "jobId": 20,
       "jobKey": "SCH",
       "legacyAliases": [],
-      "lore": "A meticulous chronicler of monster lore who studies a foe\u2019s signature habits and drafts tailored countermeasures on the parchment of battle.",
+      "lore": "A meticulous chronicler of monster lore who studies a foe’s signature habits and drafts tailored countermeasures on the parchment of battle.",
       "reqLevel": 10,
       "roleCategory": "support",
       "roleLabel": "Support",
       "spellIds": [
-        "sch_support_spell_file-countermeasure",
-        "sch_support_spell_margin-note"
+        "sch_support_spell_159",
+        "sch_support_spell_99"
       ],
       "summary": "Observe one enemy, record an exact hostile action, and prepare a specific countermeasure for an ally.",
       "traitIds": [],
@@ -2353,14 +2893,17 @@
     },
     {
       "abbreviation": "MRD",
-      "abilityIds": [],
+      "abilityIds": [
+        "geo_support_ability_857",
+        "geo_support_ability_859"
+      ],
       "branchId": 1,
       "calling": "tacticians",
       "callingTag": "Support",
       "canonicalKey": "diviner",
       "displayName": "Meridian",
       "highlights": [
-        "Lv.10: Lay Meridian and step 3\u201315 yalms from your anchor to form a corridor granting +12 ACC and MACC.",
+        "Lv.10: Lay Meridian and step 3–15 yalms from your anchor to form a corridor granting +12 ACC and MACC.",
         "The corridor is two yalms from the segment center and within three vertical yalms of its interpolated height.",
         "Lv.30: Meridian Shift moves the anchor without extending duration. Scale to +20/+28/+35 ACC and MACC.",
         "Lv.50: Radius becomes 2.5 yalms. Lv.70: Lifetime increases from 30 to 40 seconds. Only the strongest covering corridor applies."
@@ -2377,8 +2920,8 @@
       "roleCategory": "support",
       "roleLabel": "Support",
       "spellIds": [
-        "geo_support_spell_lay-meridian",
-        "geo_support_spell_ley-spark"
+        "geo_support_spell_159",
+        "geo_support_spell_783"
       ],
       "summary": "Use your position and a fixed anchor to create a lane of physical and magical accuracy for your party.",
       "traitIds": [],
@@ -2398,10 +2941,10 @@
       "displayName": "Verdant",
       "highlights": [
         "Passives (Lv10/30/50/70+): +14/18/22/28% HP & MP, +12/18/24/32 MND & VIT, +18/26/34/42% Cure & Geomancy Potency, +15/25/35/45% Fast Cast, -25/35/45/60 Enmity, +4/6/8/12 MP/tick Refresh, -50% Luopan Drain.",
-        "Living Luopan Sanctuary: Luopan pulses Verdant Bloom every 3s (15y): 6/8/10/12% Max HP heal, +15 MP, and overheal Barkskin Stoneskin (cap 25% Max HP).",
+        "Living Luopan Sanctuary: Luopan pulses Verdant Bloom every 3s (20y): 6/8/10/12% Max HP heal, +15 MP, and overheal Barkskin Stoneskin (cap 25% Max HP).",
         "Sylvan Resonance: Indi/Geo/Cure or Club/Staff WS heals Luopan to 100% HP and triggers Nature's Surge (16% Max HP party heal + 1-debuff cleanse).",
-        "JA Enhancements: Life Cycle (15s CD, 0 self-HP loss + 25% party heal) & Bolster (doubles Verdant Bloom).",
-        "Verdant Renewal (20s CD, 30% HP AoE heal + 3-debuff cleanse + 25 + 3.5% Max HP/t Regen + 8/t Refresh 15s) & Canopy of the Ancients (25s CD, 12s -18% DT + Knockback Immune + 10% AoE heal per spell/WS)."
+        "JA Enhancements: Life Cycle (600s base recast, 0 self-HP loss + 25% party heal) & Bolster (doubles Verdant Bloom).",
+        "Verdant Renewal (20s CD, 20y, 30% HP AoE heal + 3-debuff cleanse + 25 + 3.5% Max HP/t Regen + 8/t Refresh 15s) & Canopy of the Ancients (25s CD, 20y, 12s -15% DT + Knockback Immune + 10% AoE heal per spell/WS)."
       ],
       "icon": "verdant",
       "iconPath": "crystalsocket/assets/verdant.png",
@@ -2424,7 +2967,9 @@
     },
     {
       "abbreviation": "SEI",
-      "abilityIds": [],
+      "abilityIds": [
+        "geo_dps_ability_857"
+      ],
       "branchId": 3,
       "calling": "strikers",
       "callingTag": "Damage",
@@ -2447,11 +2992,11 @@
       "roleCategory": "dps",
       "roleLabel": "Damage",
       "spellIds": [
-        "geo_dps_spell_deep-fault",
-        "geo_dps_spell_shallow-fault",
-        "geo_dps_spell_stone-chip"
+        "geo_dps_spell_159",
+        "geo_dps_spell_160",
+        "geo_dps_spell_161"
       ],
-      "summary": "Predict a claimed quarry\u2019s position and erupt a single-target fault beneath it.",
+      "summary": "Predict a claimed quarry’s position and erupt a single-target fault beneath it.",
       "traitIds": [],
       "weaponMode": "vanilla",
       "weaponModeLabel": "Standard Job Weapons"
@@ -2478,7 +3023,7 @@
         "Effusion Slash (Lv10, 20s CD, Enemy 4y): Non-consuming Great Sword arcane strike (1.5x-2.8x +20%/Rune) aligned to newest Rune; can Magic Burst (+35% DMG) and grants +100/150/200/250 TP.",
         "Overcharge Runes (Lv10, 30s CD, Self): 12s overdrive granting +15/22/30/40 MAB, +10/14/18/24% Attack%, +15/20/25/30 MB Bonus, 2x Runic Brand damage, and refreshes active Rune durations.",
         "Magic Spell: Runic Bolt (Lv10, 2.0s cast, 8s CD, 8-24 MP, 10y): High-potency arcane bolt scaling with Elemental Skill, Weapon DMG, INT, STR, Runes (+5%/Rune), & Conduction (+10% DMG, -0.5s cast, -15% MP/stack).",
-        "Magic Spell: Runic Sever (Lv55, 3.0s cast, 30s CD, 40 MP, 10y): Heavy arcane finisher scaling with Elemental Skill, Weapon DMG, INT, STR, Runes (+8%/Rune), & Conduction (+12% DMG, -0.5s cast, -15% MP/stack); Magic Bursts.",
+        "Magic Spell: Runic Sever (Lv50, 3.0s cast, 30s CD, 40 MP, 10y): Heavy arcane finisher scaling with Elemental Skill, Weapon DMG, INT, STR, Runes (+8%/Rune), & Conduction (+12% DMG, -0.5s cast, -15% MP/stack); Magic Bursts.",
         "Edgeflare & Kit: Positive damage from Bolt, Sever, or Effusion Slash grants +25% Rune Edge for 12s (Lv30+); Swordplay (+10 ACC/MACC), Vallation, Gambit (1.10x target element DMG), Runic Ascendance (2hr)."
       ],
       "icon": "spellblade",
@@ -2492,7 +3037,10 @@
       "reqLevel": 10,
       "roleCategory": "dps",
       "roleLabel": "Greatsword & Conduction Spellweaver DPS",
-      "spellIds": [],
+      "spellIds": [
+        "run_dps_spell_runic-bolt",
+        "run_dps_spell_runic-sever"
+      ],
       "summary": "Elemental Greatsword spellweaver (Lv10+): Enchanted attacks (Rune Edge), Effusion Slash & Overcharge Runes -> Conduction (up to 3) & MP -> Prepared offensive magic (Runic Bolt / Runic Sever) -> Edgeflare (+25% Rune Edge).",
       "traitIds": [
         "run_dps_trait_runic-brand"
@@ -2517,8 +3065,8 @@
       "highlights": [
         "Passives (Lv10/30/50/70+): +10/18/28/35% Max MP, +2/4/7/10 Refresh, +8/16/25/32 MND & VIT, +12/20/30/35% Cure Potency, +15/25/40/50 Enhancing/Divine/Healing Skill, +10/18/25/30% Fast Cast, -15/25/35/40 Enmity.",
         "Sacred Pulse (Vivacious Pulse at Lv10, 15s CD, Party 12y AoE): Party heal + per-Rune boons (Lux: +25% heal & Regen; Unda: Party debuff cleanse; Tenebrae: Caster MP & Party Refresh; Elemental: 25% Stoneskin).",
-        "Font of Life (Lv10, 20s CD, Ally 15y): Restores 22/30/38/48% Max HP, cleanses 2 status ailments, and grants -10/14/18/22% DT & +10/15/20/25% Cure Rcvd for 12s.",
-        "Sanctified Ward (Lv10, 35s CD, 15s, Party 12y): Instant 10/14/18/22% Party HP heal + 15s Sanctuary (25 + 3.5% Max HP/tick Regen, -8/12/16/20% DT, +15/25/35/50 MEVA).",
+        "Font of Life (Lv10, 20s CD, Ally 20y): Restores 22/30/38/48% Max HP, cleanses 2 status ailments, and grants -10/14/18/22% DT & +10/15/20/25% Cure Rcvd for 12s.",
+        "Sanctified Ward (Lv10, 35s CD, 15s, Party 12y): Instant 10/14/18/22% Party HP heal + 15s Sanctuary (25 + 3.5% Max HP/tick Regen, -8/12/15/15% DT, +15/25/35/35 MEVA).",
         "Runic Lifetap: Melee hits & WSs while holding Runes mend the most injured party member (2.5-5% HP + 0.5*MND) and restore 1-3% Max MP.",
         "AoE Regen & Wards: Regen I-IV project as 10y Party AoE with +50% potency & +60s duration; One for All (60s CD) also heals the party for 18% of your Max HP; Valiance (60s CD) grants +15% Cure Rcvd & Fast Cast."
       ],
@@ -2558,7 +3106,7 @@
       "canonicalKey": "inquisitor",
       "displayName": "Runeweft",
       "highlights": [
-        "Passives (Lv10/30/50/70+): +8/14/20/24% Max HP, +6/12/20/25 VIT & AGI, -5/8/12/15% DT, +15/25/40/50 Enmity, -20/35/50/60% Enmity Loss.",
+        "Passives (Lv10/30/50/70+): +20/25/30/35% Max HP, +6/12/20/25 VIT & AGI, -5/8/12/15% DT, +15/25/40/50 Enmity, -20/35/50/60% Enmity Loss.",
         "Parry & Runic Persistence: +12/24/40/50 Parry & Great Sword Skill, +6/10/15/18% Parry Rate (+10% w/ GS); 3 Runes at Lv10+; Swipe/Lunge/Gambit/Rayke preserve Runes & add Enmity.",
         "Runic Riposte: Parrying heals 1.5% Max HP, restores 1% Max MP, grants +50 TP & +Enmity, and deals an elemental counter-slash.",
         "Stance: Iron Battuta (Lv10, 15s CD): +15/22/30/40% Parry Rate, -8/12/16/20% PDT, +15/25/35/50% DEF; swap triggers Steel Flash (+Enmity & 4/6/8/10% HP Stoneskin).",
@@ -2573,7 +3121,7 @@
       "jobId": 22,
       "jobKey": "RUN",
       "legacyAliases": [],
-      "lore": "A stern sentinel of the Sacred City\u2019s arcane traditions who shifts effortlessly between honed swordplay and shimmering runic wards.",
+      "lore": "A stern sentinel of the Sacred City’s arcane traditions who shifts effortlessly between honed swordplay and shimmering runic wards.",
       "reqLevel": 10,
       "roleCategory": "tank",
       "roleLabel": "Hybrid Stance-Swapping Ward Tank",
@@ -2585,6 +3133,5 @@
       "weaponMode": "vanilla",
       "weaponModeLabel": "Standard Job Weapons"
     }
-  ],
-  "contentHash": "412276b4d35b"
+  ]
 }

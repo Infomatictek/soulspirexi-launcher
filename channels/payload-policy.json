@@ -1693,6 +1693,12 @@
       "category": "soul_identity",
       "promoteToBaseOnStableRelease": true,
       "reason": "Resolve Soul talent labels from permanent job and role IDs on Testing."
+    },
+    "addons/ashita4/soulspire_core/cache/abilities.json": {
+      "kind": "stable_freeze_shadow",
+      "category": "soul_identity",
+      "promoteToBaseOnStableRelease": true,
+      "reason": "Keep Testing ability and spell references paired with the Testing Soul catalog."
     }
   }
 }

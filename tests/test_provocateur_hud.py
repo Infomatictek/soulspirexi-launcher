@@ -5,12 +5,23 @@ import unittest
 
 
 class ProvocateurHUD(unittest.TestCase):
+    def test_testing_tank_caches_agree(self):
+        addons = Path(__file__).resolve().parents[1] / 'channels/testing/payload/addons'
+        for name in ('souls.json', 'abilities.json', 'manifest.json'):
+            with self.subTest(name=name):
+                self.assertEqual(*[(addons / client / 'soulspire_core/cache' / name).read_bytes()
+                                   for client in ('vanacore', 'ashita4')])
+
     def test_native_and_legacy_payloads(self):
         root = Path(__file__).resolve().parents[1] / 'tools/eight_souls/soulhud'
         script = """
             local hud = dofile(root .. '/soulhud_layout.lua')
             local tips = dofile(root .. '/soulhud_tips.lua')
-            local function show(data) return hud.build('minstrel', data) end
+            package.path = root .. '/../../../channels/testing/payload/addons/vanacore/soulspire_core/?.lua;' .. package.path
+            local roster = require('soulhud.soulhud_roster')
+            local key = roster.get('brd_tank').key
+            assert(key == 'minstrel' and roster.get('blu_tank').key == 'azurebastion')
+            local function show(data) return hud.build(key, data) end
             assert(show({minne=1}).pips.label == 'Hymns')
             local v = {notes='4', iron_aria_rem='8'}
             local panel = show(v)

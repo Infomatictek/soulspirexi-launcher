@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "registryVersion": "2026.11.22-66-souls-approved",
-  "companionHash": "842c4b1e4f03b423",
+  "companionHash": "fe1874bef245ac0f",
   "trustSpellBaseId": 896,
   "trustSpellLastSoulId": 961,
   "trustSpellMaxId": 1023,
@@ -516,7 +516,7 @@
       "iconAsset": "assets/crystals/minstrel.png",
       "iconId": 22,
       "iconIdV2": 1000,
-      "description": "Provocateur (BRD Tank) - Homage to the pre-nerf Lv.75 BRD tank: Uncapped enmity on Lullaby/Elegy/Requiem..."
+      "description": "Provocateur (BRD Tank) - Time defensive songs to block physical hits. Use Dissonant Chord to keep the enemy focused..."
     },
     {
       "spellId": 926,
