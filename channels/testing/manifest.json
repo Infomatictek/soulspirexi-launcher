@@ -4,9 +4,9 @@
   "manifestVersion": "2.2.3-testing.130",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
-    "version": "main-7c68595e6ca0",
+    "version": "main-106c5609e38a",
     "branch": "main",
-    "commit": "7c68595e6ca008a2f37833992c11958e59f06c6a",
+    "commit": "106c5609e38a010e36c274b9dcadac3f1944ca0c",
     "dockerImage": "soulspirexi/server:main",
     "crystalJobsHooks": 27,
     "notes": "All 66 Souls now use permanent job and role IDs. Close VanaCore and run Sync / Repair on Testing before logging in. Update saved guide links to use the new role IDs."
