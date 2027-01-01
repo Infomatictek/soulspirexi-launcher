@@ -8,42 +8,42 @@
   "baseline": {
     "profile": "baseline",
     "version": "0.9.57",
-    "tag": "v0.9.57-soulspire-native.64",
-    "commitSha": "62f8d694598b56b698f747db1535430033deeb44",
+    "tag": "v0.9.57-soulspire-native.65",
+    "commitSha": "d373fe9431db3014936902dc681bf661e95932f0",
     "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.64/soulspirexi-client-experimental-0.9.57-62f8d69459-win32.zip",
-    "packageSha256": "f7f6c3273a623caeaee5515ff08a5008b191e79633c3e5bc75bc4e579a73ca39",
-    "packageSize": 96652937,
+    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.65/soulspirexi-client-experimental-0.9.57-d373fe9431-win32.zip",
+    "packageSha256": "73b4ebaccd6292b4ba4a816bda5b901b7328f7c5fa2b7dd7b72d17babfbcdf40",
+    "packageSize": 96652866,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Commander now explains what each equipped weapon gives you, how bonuses combine, and what Martial Focus strengthens. Close VanaCore and run Sync / Repair on Testing."
+    "notes": "Every Soul can use learned spells and abilities from its equipped subjob within normal level limits. Subjob cures and regeneration use standard healing. Close VanaCore and run Sync / Repair on Testing."
   },
   "compat": {
     "profile": "compat",
     "version": "0.9.57",
-    "tag": "v0.9.57-soulspire-native.64",
-    "commitSha": "62f8d694598b56b698f747db1535430033deeb44",
+    "tag": "v0.9.57-soulspire-native.65",
+    "commitSha": "d373fe9431db3014936902dc681bf661e95932f0",
     "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.64/soulspirexi-client-experimental-0.9.57-62f8d69459-win32.zip",
-    "packageSha256": "f7f6c3273a623caeaee5515ff08a5008b191e79633c3e5bc75bc4e579a73ca39",
-    "packageSize": 96652937,
+    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.65/soulspirexi-client-experimental-0.9.57-d373fe9431-win32.zip",
+    "packageSha256": "73b4ebaccd6292b4ba4a816bda5b901b7328f7c5fa2b7dd7b72d17babfbcdf40",
+    "packageSize": 96652866,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Commander now explains what each equipped weapon gives you, how bonuses combine, and what Martial Focus strengthens. Close VanaCore and run Sync / Repair on Testing."
+    "notes": "Every Soul can use learned spells and abilities from its equipped subjob within normal level limits. Subjob cures and regeneration use standard healing. Close VanaCore and run Sync / Repair on Testing."
   },
   "native": {
     "profile": "native",
     "version": "0.9.57",
-    "tag": "v0.9.57-soulspire-native.64",
-    "commitSha": "62f8d694598b56b698f747db1535430033deeb44",
+    "tag": "v0.9.57-soulspire-native.65",
+    "commitSha": "d373fe9431db3014936902dc681bf661e95932f0",
     "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.64/soulspirexi-client-experimental-0.9.57-62f8d69459-win32.zip",
-    "packageSha256": "f7f6c3273a623caeaee5515ff08a5008b191e79633c3e5bc75bc4e579a73ca39",
-    "packageSize": 96652937,
+    "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.65/soulspirexi-client-experimental-0.9.57-d373fe9431-win32.zip",
+    "packageSha256": "73b4ebaccd6292b4ba4a816bda5b901b7328f7c5fa2b7dd7b72d17babfbcdf40",
+    "packageSize": 96652866,
     "experimentalEligible": true,
     "clientVerified": false,
-    "notes": "Commander now explains what each equipped weapon gives you, how bonuses combine, and what Martial Focus strengthens. Close VanaCore and run Sync / Repair on Testing.",
+    "notes": "Every Soul can use learned spells and abilities from its equipped subjob within normal level limits. Subjob cures and regeneration use standard healing. Close VanaCore and run Sync / Repair on Testing.",
     "independentFlintlockModels": true
   },
-  "manifestVersion": "2.2.3-testing.126"
+  "manifestVersion": "2.2.3-testing.127"
 }
