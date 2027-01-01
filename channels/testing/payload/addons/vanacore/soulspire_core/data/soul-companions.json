@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "registryVersion": "2026.11.22-66-souls-approved",
-  "companionHash": "5a68863aec6a97d0",
+  "companionHash": "fe1874bef245ac0f",
   "trustSpellBaseId": 896,
   "trustSpellLastSoulId": 961,
   "trustSpellMaxId": 1023,
@@ -516,7 +516,7 @@
       "iconAsset": "assets/crystals/minstrel.png",
       "iconId": 22,
       "iconIdV2": 1000,
-      "description": "Provocateur (BRD Tank) - Homage to the pre-nerf Lv.75 BRD tank: Uncapped enmity on Lullaby/Elegy/Requiem..."
+      "description": "Provocateur (BRD Tank) - Time defensive songs to block physical hits. Use Dissonant Chord to keep the enemy focused..."
     },
     {
       "spellId": 926,
@@ -822,7 +822,7 @@
       "iconAsset": "assets/crystals/azurebastion.png",
       "iconId": 22,
       "iconIdV2": 1000,
-      "description": "Chrysalis (BLU Tank) - Monster-forged frontliner (Lv10+): grants early Dual Wield at Lv.10+, 100% Spell Interruption..."
+      "description": "Chrysalis (BLU Tank) - Manifest monster grafts on your fists. Guard incoming blows and build Chitin Carapace with..."
     },
     {
       "spellId": 944,

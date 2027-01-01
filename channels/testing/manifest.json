@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "channel": "testing",
-  "manifestVersion": "2.2.3-testing.131",
+  "manifestVersion": "2.2.3-testing.132",
   "minLauncherVersion": "2.1.0",
   "serverCompatibility": {
-    "version": "main-1e2418eec456",
+    "version": "main-cf91817da226",
     "branch": "main",
-    "commit": "1e2418eec456e72835cef310ae70edfc4a6234a6",
+    "commit": "cf91817da2264a02bf9184105bacba5ec52211a0",
     "dockerImage": "soulspirexi/server:main",
     "crystalJobsHooks": 27,
-    "notes": "Restored The First Descent instance script and fixed developer HUD previews for all 66 Soul role IDs. Close VanaCore and run Sync / Repair on Testing."
+    "notes": "Tank update for all 18 Souls. Chrysalis uses Hand-to-Hand and fixed Blue Magic. Provocateur gains defensive songs and Resonance Notes. Phantom, Sensei and Blackwake have updated attacks. Close VanaCore and run Sync / Repair on Testing."
   },
   "serverName": "SoulspireXI",
   "tagline": "Soul Crystals • Soul Actions • Faerie Companions",
@@ -6015,10 +6015,10 @@
     },
     {
       "category": "addon",
-      "sourcePath": "addons/ashita4/soulspire_core/cache/abilities.json",
+      "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_core/cache/abilities.json",
       "targetPath": "soulspire_core/cache/abilities.json",
-      "sha256": "bf42e6da64afd73d7ea89e0617b281fe66172fcf8870002d98a9396b5621a483",
-      "size": 194798
+      "sha256": "01b42c7e9e21cb877e63101c1cfb8647bbac764abc9dcab527bc6899f12b3c08",
+      "size": 512089
     },
     {
       "category": "addon",
@@ -6031,15 +6031,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_core/cache/manifest.json",
       "targetPath": "soulspire_core/cache/manifest.json",
-      "sha256": "746a233f71dcecc52cde880a3c5a204c303c75a6897f104b7c31291bede1d8ce",
-      "size": 1976
+      "sha256": "9f33b54fa79441083f3eaa34c6d85e9842d6b7f8f628f601cd02b6b069ae181b",
+      "size": 1978
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/ashita4/soulspire_core/cache/souls.json",
       "targetPath": "soulspire_core/cache/souls.json",
-      "sha256": "6338ce94349f423294740cde106db4573b2ee004da7df9235b4673f7bab7c989",
-      "size": 129196
+      "sha256": "e98980b3aabf30ab342e0920beab93d6dbbbeb9d8585ab946c0f83380a46b1ac",
+      "size": 134501
     },
     {
       "category": "addon",
@@ -9692,8 +9692,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/abilities.json",
       "targetPath": "vanacore/soulspire_core/cache/abilities.json",
-      "sha256": "f6188ec311426e1959b6c69968413b9a7a6e6fa145f5fdfdddaf84a95c90e5aa",
-      "size": 507938
+      "sha256": "01b42c7e9e21cb877e63101c1cfb8647bbac764abc9dcab527bc6899f12b3c08",
+      "size": 512089
     },
     {
       "category": "addon",
@@ -9706,15 +9706,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/manifest.json",
       "targetPath": "vanacore/soulspire_core/cache/manifest.json",
-      "sha256": "0334c508d76d3537c1b47e404b1bc34379c033ef5b6b8bb83b77a9662fb776fb",
+      "sha256": "9f33b54fa79441083f3eaa34c6d85e9842d6b7f8f628f601cd02b6b069ae181b",
       "size": 1978
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/souls.json",
       "targetPath": "vanacore/soulspire_core/cache/souls.json",
-      "sha256": "6957940da3967c600b785a4cf768769a23c2f2e03ffae5bdcbde50f5681e6a3d",
-      "size": 134792
+      "sha256": "e98980b3aabf30ab342e0920beab93d6dbbbeb9d8585ab946c0f83380a46b1ac",
+      "size": 134501
     },
     {
       "category": "addon",
@@ -9769,8 +9769,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/data_service.lua",
       "targetPath": "vanacore/soulspire_core/core/data_service.lua",
-      "sha256": "b2e4295ecf3d47eb2f889013b040286d88951682631667391d930acc038f1b30",
-      "size": 54743
+      "sha256": "d2cd3cf9680bc5652ef5b6c13911974ac3c08bf2015d8a427da8edfc3a1d0855",
+      "size": 54739
     },
     {
       "category": "addon",
@@ -9853,8 +9853,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/core/soul_registry_generated.lua",
       "targetPath": "vanacore/soulspire_core/core/soul_registry_generated.lua",
-      "sha256": "32cba4d33beebb9779f28ca99b11a700dadc4cbe77cfd7d4e834ff6b98353470",
-      "size": 17242
+      "sha256": "5e4ff3b1d68431dcff8b2efc589e96364f5cbf6223956d7d59fb13d258329f8b",
+      "size": 17227
     },
     {
       "category": "addon",
@@ -9944,8 +9944,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-companions.json",
       "targetPath": "vanacore/soulspire_core/data/soul-companions.json",
-      "sha256": "5683037a3327ba975ccb16ac073b8874f063dd47055f656af8c665645ff45ab1",
-      "size": 37097
+      "sha256": "6d0667b7c35af4fd00ecbec6f9c490d52b7512b8add782e3f557b17a6ad25c50",
+      "size": 37105
     },
     {
       "category": "addon",
@@ -9972,15 +9972,15 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_actions.tsv",
       "targetPath": "vanacore/soulspire_core/data/soul_actions.tsv",
-      "sha256": "6af869c4403984a75ec381667f3299e4462c34a5d4528a70629583cab19619d5",
-      "size": 127378
+      "sha256": "4bf9695db89553d2eab5b3956f5f144a0a2c1bfb0005b75b545e7cbf3e8cf0d2",
+      "size": 128909
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/visibility.tsv",
       "targetPath": "vanacore/soulspire_core/data/visibility.tsv",
-      "sha256": "724c31035e49bb55d8bff3570ec12421362e5b3beea8621e3d5110c22bbe84ac",
-      "size": 41745
+      "sha256": "ff4a4dd1b5feaef8ab2c23b9abc66dc06250a9d2ea5d4a5e8a5671abd90957e3",
+      "size": 42114
     },
     {
       "category": "addon",
@@ -10091,8 +10091,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/soulhud_layout.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_layout.lua",
-      "sha256": "bf32653dd91f953c1c1782fbc7dce39da41805f46e28d8fadd36b8341b77680b",
-      "size": 86345
+      "sha256": "82d118ed5bf17e305eb78794076ad9f8dde2a49b77bdc5709286cac1c8931f88",
+      "size": 87178
     },
     {
       "category": "addon",
@@ -10133,8 +10133,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/soulhud/soulhud_tips.lua",
       "targetPath": "vanacore/soulspire_core/soulhud/soulhud_tips.lua",
-      "sha256": "02bfae440046fe3f65cef6acba6e964489c5e0fdd57ba6fb28c3619be95facac",
-      "size": 124108
+      "sha256": "60b56be17afa168c8ba8195b03dce5577e0889b5041a28093448d12d81492ae2",
+      "size": 125946
     },
     {
       "category": "addon",
@@ -11232,8 +11232,8 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul_guides.lua",
       "targetPath": "vanacore/soulspire_core/data/soul_guides.lua",
-      "sha256": "c1a308ce4481482c18f346d43a3a3118c107e1f10defee96087a6aa0729962ef",
-      "size": 414723
+      "sha256": "e4a6908fc06ab866c204e0251614c8a84a066a030a9307f0e27584f000cc30ac",
+      "size": 420416
     },
     {
       "category": "addon",
@@ -13643,16 +13643,16 @@
   "clientDataCache": {
     "schemaVersion": 1,
     "protocolVersion": 2,
-    "contentVersion": "2026.11.22-66-souls-approved+a6d88fe0.2e26d815dde6",
-    "contentHash": "2e26d815dde6",
+    "contentVersion": "2026.11.22-66-souls-approved+a6d88fe0.8adb626e402f",
+    "contentHash": "8adb626e402f",
     "registryHash": "a6d88fe0d64ffee1",
     "manifestTargetPath": "soulspire_core/cache/manifest.json",
-    "manifestSha256": "746a233f71dcecc52cde880a3c5a204c303c75a6897f104b7c31291bede1d8ce",
+    "manifestSha256": "9f33b54fa79441083f3eaa34c6d85e9842d6b7f8f628f601cd02b6b069ae181b",
     "packageCount": 6
   },
   "candidateId": "default-27hook",
-  "version": "2.2.3-testing.131",
-  "notes": "Restored The First Descent instance script and fixed developer HUD previews for all 66 Soul role IDs. Close VanaCore and run Sync / Repair on Testing.",
+  "version": "2.2.3-testing.132",
+  "notes": "Tank update for all 18 Souls. Chrysalis uses Hand-to-Hand and fixed Blue Magic. Provocateur gains defensive songs and Resonance Notes. Phantom, Sensei and Blackwake have updated attacks. Close VanaCore and run Sync / Repair on Testing.",
   "modernClient": {
     "engine": "vanacore",
     "version": "0.9.57-soulspire",
@@ -13663,44 +13663,44 @@
     "baseline": {
       "profile": "baseline",
       "version": "0.9.57",
-      "tag": "v0.9.57-soulspire-native.66",
-      "commitSha": "6a335bf5e885d21385eceee49e5a8504bd2e3a05",
+      "tag": "v0.9.57-soulspire-native.67",
+      "commitSha": "77c4fb3128aeb204028b0a8056c2330ac6bb064c",
       "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.66/soulspirexi-client-experimental-0.9.57-6a335bf5e8-win32.zip",
-      "packageSha256": "bb6b08c153e80753771aa660f68012b4af1740857e99a1b8b1efa1cfbb10d8a5",
-      "packageSize": 96652947,
+      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.67/soulspirexi-client-experimental-0.9.57-77c4fb3128-win32.zip",
+      "packageSha256": "bfe89dd0d76b71cdc2c1c958cd72a331c77259929b905ad72846a72d687b01e1",
+      "packageSize": 96654993,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Restored The First Descent instance script and fixed developer HUD previews for all 66 Soul role IDs. Close VanaCore and run Sync / Repair on Testing."
+      "notes": "Tank update for all 18 Souls. Chrysalis uses Hand-to-Hand and fixed Blue Magic. Provocateur gains defensive songs and Resonance Notes. Phantom, Sensei and Blackwake have updated attacks. Close VanaCore and run Sync / Repair on Testing."
     },
     "compat": {
       "profile": "compat",
       "version": "0.9.57",
-      "tag": "v0.9.57-soulspire-native.66",
-      "commitSha": "6a335bf5e885d21385eceee49e5a8504bd2e3a05",
+      "tag": "v0.9.57-soulspire-native.67",
+      "commitSha": "77c4fb3128aeb204028b0a8056c2330ac6bb064c",
       "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.66/soulspirexi-client-experimental-0.9.57-6a335bf5e8-win32.zip",
-      "packageSha256": "bb6b08c153e80753771aa660f68012b4af1740857e99a1b8b1efa1cfbb10d8a5",
-      "packageSize": 96652947,
+      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.67/soulspirexi-client-experimental-0.9.57-77c4fb3128-win32.zip",
+      "packageSha256": "bfe89dd0d76b71cdc2c1c958cd72a331c77259929b905ad72846a72d687b01e1",
+      "packageSize": 96654993,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Restored The First Descent instance script and fixed developer HUD previews for all 66 Soul role IDs. Close VanaCore and run Sync / Repair on Testing."
+      "notes": "Tank update for all 18 Souls. Chrysalis uses Hand-to-Hand and fixed Blue Magic. Provocateur gains defensive songs and Resonance Notes. Phantom, Sensei and Blackwake have updated attacks. Close VanaCore and run Sync / Repair on Testing."
     },
     "native": {
       "profile": "native",
       "version": "0.9.57",
-      "tag": "v0.9.57-soulspire-native.66",
-      "commitSha": "6a335bf5e885d21385eceee49e5a8504bd2e3a05",
+      "tag": "v0.9.57-soulspire-native.67",
+      "commitSha": "77c4fb3128aeb204028b0a8056c2330ac6bb064c",
       "upstreamCommit": "e5ff4dd5027832823502f2cdf2c2dcda6b3db739",
-      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.66/soulspirexi-client-experimental-0.9.57-6a335bf5e8-win32.zip",
-      "packageSha256": "bb6b08c153e80753771aa660f68012b4af1740857e99a1b8b1efa1cfbb10d8a5",
-      "packageSize": 96652947,
+      "packageUrl": "https://downloads.soulspirexi.com/client/vanacore/v0.9.57-soulspire-native.67/soulspirexi-client-experimental-0.9.57-77c4fb3128-win32.zip",
+      "packageSha256": "bfe89dd0d76b71cdc2c1c958cd72a331c77259929b905ad72846a72d687b01e1",
+      "packageSize": 96654993,
       "experimentalEligible": true,
       "clientVerified": false,
-      "notes": "Restored The First Descent instance script and fixed developer HUD previews for all 66 Soul role IDs. Close VanaCore and run Sync / Repair on Testing.",
+      "notes": "Tank update for all 18 Souls. Chrysalis uses Hand-to-Hand and fixed Blue Magic. Provocateur gains defensive songs and Resonance Notes. Phantom, Sensei and Blackwake have updated attacks. Close VanaCore and run Sync / Repair on Testing.",
       "independentFlintlockModels": true
     },
-    "manifestVersion": "2.2.3-testing.131"
+    "manifestVersion": "2.2.3-testing.132"
   },
   "retailCompatibility": [
     {
@@ -13708,7 +13708,7 @@
       "region": "US",
       "version": "30261204_0",
       "adapter": "dec26",
-      "packageSha256": "bb6b08c153e80753771aa660f68012b4af1740857e99a1b8b1efa1cfbb10d8a5",
+      "packageSha256": "bfe89dd0d76b71cdc2c1c958cd72a331c77259929b905ad72846a72d687b01e1",
       "registryHash": "a6d88fe0d64ffee1",
       "identityHash": "a6d88fe0d64ffee1",
       "sha256": "B450DD1FE70208AF15B3FFB4E39B1F30F5FCCEB44229647CC4A3EE45A9A9758C",
@@ -13769,7 +13769,7 @@
       "region": "EU",
       "version": "30261204_0",
       "adapter": "dec26",
-      "packageSha256": "bb6b08c153e80753771aa660f68012b4af1740857e99a1b8b1efa1cfbb10d8a5",
+      "packageSha256": "bfe89dd0d76b71cdc2c1c958cd72a331c77259929b905ad72846a72d687b01e1",
       "registryHash": "a6d88fe0d64ffee1",
       "identityHash": "a6d88fe0d64ffee1",
       "sha256": "B450DD1FE70208AF15B3FFB4E39B1F30F5FCCEB44229647CC4A3EE45A9A9758C",
@@ -13830,7 +13830,7 @@
       "region": "JP",
       "version": "30261204_0",
       "adapter": "dec26",
-      "packageSha256": "bb6b08c153e80753771aa660f68012b4af1740857e99a1b8b1efa1cfbb10d8a5",
+      "packageSha256": "bfe89dd0d76b71cdc2c1c958cd72a331c77259929b905ad72846a72d687b01e1",
       "registryHash": "a6d88fe0d64ffee1",
       "identityHash": "a6d88fe0d64ffee1",
       "sha256": "B450DD1FE70208AF15B3FFB4E39B1F30F5FCCEB44229647CC4A3EE45A9A9758C",

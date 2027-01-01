@@ -987,14 +987,14 @@ blu_healer	weaponskill	36	Vital Solution	Give Regen for 15s to the most wounded 
 blu_healer	weaponskill	37	Clear Solution	Clear Silence from one nearby party member. Detonation.
 blu_healer	weaponskill	38	Aether Shell	Raise magic evasion for 30s on the nearby party member under attack or yourself. Distortion.
 blu_healer	weaponskill	39	Perfect Serum	Shield the nearby party member under attack or yourself for up to 45s. Fusion.
-blu_tank	weaponskill	32	Threat Display	Draw extra enmity. Impaction.
-blu_tank	weaponskill	33	Blue Carapace	Gain an HP shield for up to 45s. Reverberation.
-blu_tank	weaponskill	34	Shell Spines	Strike with increased accuracy. Scission.
-blu_tank	weaponskill	35	Gorge	Recover HP based on damage dealt. Compression.
-blu_tank	weaponskill	36	Molt	Clear elemental damage-over-time effects from yourself. More TP clears more. Detonation.
-blu_tank	weaponskill	37	Mana Feed	Recover some of your MP. Transfixion.
-blu_tank	weaponskill	38	Brood Defense	Draw extra enmity. Double the bonus while below half HP. Gravitation.
-blu_tank	weaponskill	39	Diamond Husk	Reduce damage per hit for 30s on the nearby party member under attack or yourself. Distortion.
+blu_tank	weaponskill	1	Grafted Fist	Draw extra enmity. Impaction.
+blu_tank	weaponskill	2	Chitin Guard	Gain an HP shield for up to 45s. Reverberation.
+blu_tank	weaponskill	3	Raptor Claw	Strike with increased accuracy. Scission.
+blu_tank	weaponskill	4	Gorge	Recover HP based on damage dealt. Compression.
+blu_tank	weaponskill	5	Molt	Clear elemental damage-over-time effects from yourself. More TP clears more. Detonation.
+blu_tank	weaponskill	6	Mana Feed	Recover some of your MP. Transfixion.
+blu_tank	weaponskill	7	Brood Defense	Draw extra enmity. Double the bonus while below half HP. Gravitation.
+blu_tank	weaponskill	8	Perfect Specimen	Reduce damage per hit for 30s on the nearby party member under attack or yourself. Distortion.
 cor_ranged_dps	weaponskill	208	Flash Pan	Deal physical damage. More TP increases damage. Liquefaction.
 cor_ranged_dps	weaponskill	209	True Bore	Strike with increased accuracy. Transfixion.
 cor_ranged_dps	weaponskill	210	Powder Haze	Shed some of your enmity. Compression.
@@ -1218,6 +1218,19 @@ drk_tank	spell	266	Sunder Might	Weaken physical attacks for 20s and gain 1 Blood
 drk_tank	spell	270	Witchbane	Lower Magic Attack for 20s and gain 1 Blood Tithe. Raise Ashen Veil against the next spell.
 drk_tank	spell	275	War Tax	Steal up to 300 enemy TP to delay a special attack. Gain 1 Blood Tithe if any TP is taken.
 drk_tank	spell	277	Dread Spikes	Trade HP for a physical barrier. Spend all Blood Tithe to strengthen it. Absorbing damage builds hate.
+blu_tank	spell	682	Rattle Fang	Rattle your fangs to draw one enemy without dealing damage. Grow one Carapace stack. 6 MP.
+blu_tank	spell	623	Head Butt	Strike and briefly stun a foe. A damaging hit grows one Carapace stack and draws extra enmity. 8 MP.
+blu_tank	spell	547	Cocoon	Raise Defense for 90s. 10 MP.
+blu_tank	spell	517	Metallic Body	Shield yourself for 60s. Your max HP, Blue Magic skill and Carapace stacks strengthen the barrier. 10 MP.
+blu_tank	spell	697	Scissor Maw	Snap both pincers for two slashing hits. A hit draws extra enmity and grows two Carapace stacks. 14 MP.
+blu_tank	spell	661	Shed Skin	Spend one Carapace stack to heal yourself and shed paralysis, slow, bind, poison or blindness. 16 MP.
+blu_tank	spell	658	Broodshell	Spend one Carapace stack to shield yourself or a party member for 25s. Scales with your HP and Blue Magic skill. 28 MP.
+blu_tank	spell	593	Magic Fruit	Deliver a stronger heal to yourself or a party member. 36 MP.
+blu_tank	spell	632	Diamondhide	Shield the party for 90s. Your max HP, Blue Magic skill and Carapace stacks strengthen the barrier. 48 MP.
+blu_tank	spell	647	Zephyr Mantle	Create four Blink shadows to evade attacks. 24 MP.
+blu_tank	spell	662	Siphon Gills	For 15s, face your engaged foe. Its next three melee rounds each restore MP and grow one Carapace stack. 18 MP.
+blu_tank	spell	614	Saline Coat	Raise Magic Defense Bonus. Protection fades over time. 32 MP.
+blu_tank	spell	690	Last Instar	Spend three Carapace stacks to reduce each hit for 20s. Scales with Blue Magic skill. 36 MP.
 dnc_dps	weaponskill	241	Pirouette Toss	Lv. 10. Requires a Main chakram. Gain one Finishing Move, or two at 3000 TP.
 dnc_dps	weaponskill	242	Whirling Waltz	Lv. 10. Requires a Main chakram. Deal Light damage and heal nearby allies.
 dnc_dps	weaponskill	243	Ricochet Tango	Lv. 20. Requires a Main chakram. Throw a three-hit attack.
