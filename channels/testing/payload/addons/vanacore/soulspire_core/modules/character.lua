@@ -700,14 +700,13 @@ function Character:draw(imgui, dl, F, L, x, y, w, h, ctx)
 
     local s   = L.uiScale or 1.0
     if self.guide then
-        if self.guide:draw(imgui, dl, F, x, y, w, h, s) then self.guide = nil end
+        if self.guide:draw(imgui, dl, F, x, y, w, h, s, ctx and ctx.overlay_open) then self.guide = nil end
         return
     end
     local gap = L.gap or math.floor(10 * s)
     local pad = math.floor(16 * s)
     local entries, snap, activeBranch, jobKey = self:get_entries()
     self.selected_idx = clamp(self.selected_idx, 1, math.max(1, #entries))
-    local focused = entries[self.selected_idx]
     local activeEntry = entries[1]
     for _, e in ipairs(entries) do
         if e.branch == activeBranch then activeEntry = e; break end
@@ -995,6 +994,7 @@ function Character:draw(imgui, dl, F, L, x, y, w, h, ctx)
     end
 
     -- 3. Right Panel: Rich Soul Crystal Inspector & Deliberate Socket CTA
+    local focused = entries[self.selected_idx]
     if rightW > 0 and focused then
         local rx = midPanelX + midW + gap
         local modalActive = self:has_modal()
@@ -1040,7 +1040,40 @@ function Character:draw(imgui, dl, F, L, x, y, w, h, ctx)
         end
         iy = iy + dBoxH + 14 * s
 
-        if focused.highlights and #focused.highlights > 0 then
+        -- Use the highlighted crystal, even when previewing a locked Soul.
+        -- Focused layouts have no inspector and show the same rows in Guides.
+        if focused.branch > 0 and not modalActive then
+            local ratings = require('modules.soul_ratings')
+            local profile = ratings.get(focused.id) or ratings.get(focused.key)
+            local rows = ratings.rowCount(profile)
+            local step = math.ceil(21 * s)
+            local available = math.floor((bodyY + bodyH - 76 * s - iy) / step)
+            -- Never split a mode or crowd the socket button. In smaller
+            -- inspectors point players to the complete profiles in Guides.
+            local hint
+            if profile and rows > available and available >= 1 then
+                if profile.alternate and available > ratings.rows then
+                    rows = ratings.rows
+                    hint = profile.alternate.mode .. ' ratings in Guides'
+                else
+                    rows = 0
+                    hint = profile.alternate and 'Both modes in Guides' or 'Ratings in Guides'
+                end
+            end
+            if rows <= available then
+                for row = 1, rows do
+                    ratings.drawRow(imgui, dl, F, profile, row, rx + pad, iy, innerW, step, s, ctx and ctx.overlay_open)
+                    iy = iy + step
+                end
+                if hint then
+                    F.drawShadowText(imgui, dl, rx + pad, iy, hint, F.u32.aether_cyan, 0.85 * s, 'l')
+                    iy = iy + step
+                end
+                iy = iy + 8 * s
+            end
+        end
+
+        if focused.highlights and #focused.highlights > 0 and iy < bodyY + bodyH - 138 * s then
             F.drawShadowText(imgui, dl, rx + pad, iy, 'SIGNATURE TRAITS', F.u32.soul_gold, 0.88 * s, 'l')
             iy = iy + 22 * s
             for _, hl in ipairs(focused.highlights) do
