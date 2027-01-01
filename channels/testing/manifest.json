@@ -9692,7 +9692,7 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/abilities.json",
       "targetPath": "vanacore/soulspire_core/cache/abilities.json",
-      "sha256": "61bf560e55b0e1bb79155e79903352a6ca5f0c585ecd0af8ddf1ec145d5d6655",
+      "sha256": "6d331105f789418659c59ad777db1bfab6898bdf1e31a6528a213d3dca84b76b",
       "size": 506954
     },
     {
@@ -9706,14 +9706,14 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/manifest.json",
       "targetPath": "vanacore/soulspire_core/cache/manifest.json",
-      "sha256": "9c7b2194c06737ca1da7a59d7b7577b29af8abf6095a59407cf4e6f54be77bd0",
+      "sha256": "d447a7d6870f88334ac14654dfa492bfd4b4cc1ea9ea910edaab56aeafb7fa71",
       "size": 1978
     },
     {
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/cache/souls.json",
       "targetPath": "vanacore/soulspire_core/cache/souls.json",
-      "sha256": "7b33c20e0bfbf3408af36bcb09b0b7c69a01cd9d20a19f99647ff08080f16b30",
+      "sha256": "3b4fe274f53e086cae69f6d943d3638feaa41db331e384210af90013c85693cd",
       "size": 134671
     },
     {
@@ -9944,7 +9944,7 @@
       "category": "addon",
       "sourcePath": "channels/testing/payload/addons/vanacore/soulspire_core/data/soul-companions.json",
       "targetPath": "vanacore/soulspire_core/data/soul-companions.json",
-      "sha256": "b7846b94a5e6ef866ae6a2904f43b693ff55d2f06f28440dcc4cefef1477f04d",
+      "sha256": "a25ab7f1900b025c87f198fe79baf98c563a45fcfc84b11d288c3321da340767",
       "size": 37099
     },
     {

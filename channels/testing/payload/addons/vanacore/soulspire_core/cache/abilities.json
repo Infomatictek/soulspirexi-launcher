@@ -1,6 +1,6 @@
 {
-  "contentHash": "fbd390320a10",
-  "contentVersion": "2026.11.22-66-souls-approved+8ccf7fd5.fbd390320a10",
+  "contentHash": "8c17a7259261",
+  "contentVersion": "2026.11.22-66-souls-approved+8ccf7fd5.8c17a7259261",
   "entitiesVersion": "2026.11.22-phase4-complete",
   "entries": [
     {
@@ -6494,6 +6494,26 @@
       "recast": "45s",
       "soulId": "mnk_healer",
       "unlockLevel": 10
+    },
+    {
+      "description": "Cast within 10 yalms with a Great Sword and an active Rune. Spend your stored Conduction to cast faster, spend less MP and deal more damage.",
+      "id": "run_dps_spell_runic-bolt",
+      "jobKey": "RUN",
+      "kind": "spell",
+      "name": "Runic Bolt",
+      "recast": "8s",
+      "soulId": "run_dps",
+      "unlockLevel": 10
+    },
+    {
+      "description": "Heavy finisher for Magic Bursts within 10 yalms. Requires a Great Sword and an active Rune. Spends stored Conduction for a faster, stronger cast at lower MP cost.",
+      "id": "run_dps_spell_runic-sever",
+      "jobKey": "RUN",
+      "kind": "spell",
+      "name": "Runic Sever",
+      "recast": "30s",
+      "soulId": "run_dps",
+      "unlockLevel": 50
     },
     {
       "actionId": 543,
@@ -16851,26 +16871,6 @@
       "recast": "180s",
       "soulId": "rdm_tank",
       "unlockLevel": 75
-    },
-    {
-      "description": "Cast within 10 yalms with a Great Sword and an active Rune. Spend your stored Conduction to cast faster, spend less MP and deal more damage.",
-      "id": "run_dps_spell_runic-bolt",
-      "jobKey": "RUN",
-      "kind": "spell",
-      "name": "Runic Bolt",
-      "recast": "8s",
-      "soulId": "run_dps",
-      "unlockLevel": 10
-    },
-    {
-      "description": "Heavy finisher for Magic Bursts within 10 yalms. Requires a Great Sword and an active Rune. Spends stored Conduction for a faster, stronger cast at lower MP cost.",
-      "id": "run_dps_spell_runic-sever",
-      "jobKey": "RUN",
-      "kind": "spell",
-      "name": "Runic Sever",
-      "recast": "30s",
-      "soulId": "run_dps",
-      "unlockLevel": 50
     }
   ],
   "idLockStatus": "locked",
