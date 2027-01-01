@@ -63,7 +63,7 @@ class SpellfletcherReady(unittest.TestCase):
             self.assertEqual(hashlib.sha256(data).hexdigest(), packages[key]["sha256"])
             self.assertEqual(len(data), packages[key]["size"])
         rows = [line.split("\t") for line in (root / "data/soul_actions.tsv").read_text(
-            encoding="utf-8").splitlines() if line.startswith("arcanearcher\tability\t")]
+            encoding="utf-8").splitlines() if line.startswith("rng_support\tability\t")]
         actions = {int(row[2]): tuple(row[3:5]) for row in rows}
         self.assertEqual(set(actions), {569, 570, 571})
         abilities = json.loads((root / "cache/abilities.json").read_bytes())["entries"]
@@ -80,7 +80,7 @@ class SpellfletcherReady(unittest.TestCase):
             self.assertEqual((row["name"], row["description"]), actions[row["actionId"]])
             self.assertIn("scroll", row["description"].lower())
         reader = (root / "data/soul_guides.lua").read_text(encoding="utf-8")
-        section = reader.split('key = "arcanearcher"', 1)[1].split('} },', 1)[0]
+        section = reader.split('key = "rng_support"', 1)[1].split('} },', 1)[0]
         self.assertNotIn("!fletch", section)
         self.assertIn("180 seconds", section)
         for page in ("Cure", "Regen", "Refresh", "Erase", "Protect", "Shell", "Stoneskin", "Haste"):
@@ -95,9 +95,10 @@ class SpellfletcherReady(unittest.TestCase):
         lua = LuaRuntime()
         lua.globals().root = root.as_posix()
         lua.execute("""
+            package.path = root .. '/?.lua;' .. package.path
             local bridge = dofile(root .. '/core/soulhud_bridge.lua').new()
             local build = dofile(root .. '/soulhud/soulhud_layout.lua').build
-            local key = 'arcanearcher'
+            local key = 'rng_support'
             local function update(kv)
                 local packet = string.rep(' ', 4) .. 'OXHD' .. string.char(1, 1, 11, #key, #kv, 0, 0, 0) .. key .. kv
                 assert(bridge:handle_packet_in(0x1FC, packet))

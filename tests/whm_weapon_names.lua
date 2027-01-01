@@ -3,9 +3,9 @@ local core=arg[2] or 'channels/testing/payload/addons/vanacore/soulspire_core/'
 package.path=assert(arg[1])..'/addons/vanacore/libs/?.lua;'..package.path
 do
     local launcher=assert((arg[3] or core):match('^(.*)channels/testing/payload/'))
-    package.path=launcher..'addons/vanacore/soulspire_core/?.lua;'..package.path
+    package.path=core..'?.lua;'..launcher..'addons/vanacore/soulspire_core/?.lua;'..package.path
     local service=dofile(core..'core/data_service.lua')
-    local skills=service.resolve_eligible_weapon_skills('RNG','huntsman')
+    local skills=service.resolve_eligible_weapon_skills('RNG','rng_tank')
     assert(skills[5] and skills[25] and skills[26] and not skills[2])
     local layout=dofile(core..'soulhud/soulhud_layout.lua')
     for i=1,4 do
@@ -35,7 +35,7 @@ do
     end
     local visible=0
     for row in io.lines(core..'data/visibility.tsv') do
-        local id,level=row:match('^huntsman\tability\t(%d+)\t(%d+)\tunlock\r?$')
+        local id,level=row:match('^rng_tank\tability\t(%d+)\t(%d+)\tunlock\r?$')
         if levels[tonumber(id)] then
             assert(levels[tonumber(id)]==tonumber(level))
             levels[tonumber(id)]=nil
@@ -45,7 +45,7 @@ do
     assert(visible==9)
     local count=0
     for row in io.lines(core..'data/soul_actions.tsv') do
-        if row:match('^huntsman\tability\t568\t') then
+        if row:match('^rng_tank\tability\t568\t') then
             assert(row:find("Hunter's Whistle",1,true))
             count=count+1
         end
@@ -56,7 +56,7 @@ local resources=require('windower.res.weapon_skills')
 local callbacks,active,labels={},1,{}
 local unlocks,level={},75
 for line in io.lines(core..'data/visibility.tsv') do
-    local soul,id,min=line:match('^(%w+)\tweaponskill\t(%d+)\t(%d+)\tunlock\r?$')
+    local soul,id,min=line:match('^([%w_]+)\tweaponskill\t(%d+)\t(%d+)\tunlock\r?$')
     if soul then
         unlocks[soul]=unlocks[soul] or {}
         assert(not unlocks[soul][tonumber(id)],line)
@@ -89,8 +89,8 @@ local function check(key,msg,want)
 end
 local n=0
 for line in io.lines(core..'data/soul_actions.tsv') do
-    local soul,id,name=line:match('^(%w+)\tweaponskill\t(%d+)\t([^\t]+)')
-    if soul and soul~='blackbelt' and tonumber(id)<=216 then
+    local soul,id,name=line:match('^([%w_]+)\tweaponskill\t(%d+)\t([^\t]+)')
+    if soul and soul~='mnk_dps' and tonumber(id)<=216 then
         local profile=assert(registry.resolve(soul), soul)
         job,active=profile.jobId,profile.branchId
         ownerJob,ownerBranch=job,active
@@ -176,8 +176,8 @@ do
         end
         assert(count==expected,count)
     end
-    checkSpells('dreadnought',12)
-    checkSpells('defender',3)
+    checkSpells('drk_tank',12)
+    checkSpells('pld_tank',3)
     local layout=dofile(core..'soulhud/soulhud_layout.lua')
     local veil=layout.build('dreadnought',{veil_hp=110,veil_max=210,veil_rem=6,spikes_hp=400,spite_rem=4})
     assert(veil.pips.glow and veil.bar.max==210 and veil.bar.cur==110 and veil.bar.label=='Ashen Veil 6s' and veil.pips.right=='SPITE 4s')

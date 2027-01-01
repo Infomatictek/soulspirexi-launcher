@@ -1,6 +1,6 @@
 {
-  "contentHash": "4ba33ef50975",
-  "contentVersion": "2026.11.22-66-souls-approved+f95b646a.4ba33ef50975",
+  "contentHash": "2e26d815dde6",
+  "contentVersion": "2026.11.22-66-souls-approved+a6d88fe0.2e26d815dde6",
   "entitiesVersion": "2026.11.22-phase4-complete",
   "entries": [
     {
@@ -10906,7 +10906,7 @@
     },
     {
       "actionId": 1786,
-      "description": "Goetist spell power follows the elemental sequence. See spell help for base power, including finishers.",
+      "description": "Spell power follows the elemental sequence. See spell help for base power, including finishers.",
       "id": "blm_dps_trait_1786",
       "jobKey": "BLM",
       "kind": "trait",
@@ -16898,7 +16898,7 @@
   "idLockStatus": "locked",
   "minCoreSchemaVersion": 1,
   "packageId": "abilities",
-  "registryHash": "f95b646acdad785c",
+  "registryHash": "a6d88fe0d64ffee1",
   "registryVersion": "2026.11.22-66-souls-approved",
   "schemaVersion": 1
 }

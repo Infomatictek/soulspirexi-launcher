@@ -42,14 +42,14 @@ function M.index(rows, visibility, intercessor)
     end
     for _, row in ipairs(rows) do
         local soul = registry.byJob(row.job, row.branch)
-        if soul and soul.internalKey ~= 'skyborn' then
+        if soul and soul.id ~= 'drg_tank' then
             labels[soul] = labels[soul] or {}
             local level = levels[soul] and levels[soul][row.id]
-            if row.kind == 2 and soul.internalKey == 'valkyrie' then level = intercessor[row.id] end
+            if row.kind == 2 and soul.id == 'whm_support' then level = intercessor[row.id] end
             index_row(labels[soul], row, level)
         end
     end
-    local drw = registry.resolve('skyborn')
+    local drw = registry.byId['drg_tank']
     local ok, kit = pcall(require, 'core.drachenward')
     if not drw or not ok then return end
     labels[drw] = {}
@@ -82,7 +82,7 @@ function M.receive(e, now)
         local actor = d:sub(24):match('^(%a[%w_%-]+) uses High Jump%.%z*$')
         if actor and actor == d:sub(9,23):match('^[^%z]*') then
             for _, peer in pairs(peers) do
-                if peer.name == actor and peer.soul.internalKey == 'skyborn' then
+                if peer.name == actor and peer.soul.id == 'drg_tank' then
                     peer.swap_until = now + 2
                 end
             end
@@ -106,7 +106,7 @@ function M.receive(e, now)
         return
     end
     if op ~= 1 or k < 2 then return end
-    local soul = registry.resolve(d:sub(23+n, last))
+    local soul = registry.byId[d:sub(23+n, last)]
     if not soul or soul.jobId ~= job or soul.branchId ~= branch then
         peers[id] = nil
         return
@@ -143,7 +143,7 @@ function M.label(actor, name)
     local soul = peer.soul
     local book = labels[soul]
     -- Costume2 sends the full Wyrm model in the player's first look slot.
-    if soul.internalKey == 'skyborn' then
+    if soul.id == 'drg_tank' then
         if name == 'High Jump' and peer.swap_until and now < peer.swap_until then
             peer.swap_until = nil
             return

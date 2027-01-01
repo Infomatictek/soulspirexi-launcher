@@ -20,7 +20,7 @@ class SoulHelpTests(unittest.TestCase):
         runtime = shutil.which("luajit") or shutil.which("lua")
         subprocess.run([runtime, "-", str(CORE)], text=True, check=True, input=r"""
 local core = arg[1]
-package.path = core .. '/soulhud/?.lua;' .. package.path
+package.path = core .. '/?.lua;' .. core .. '/soulhud/?.lua;' .. package.path
 local roster, tips = require('soulhud_roster'), require('soulhud_tips')
 local layout, cat = require('soulhud_layout'), require('status_catalog')
 local armed = layout.build('spartan', {grit=22, bi=3, brace_rem=5, bq=2})
@@ -42,7 +42,7 @@ local found = {}
 local guides = dofile(core .. '/data/soul_guides.lua')
 assert(#guides == 66)
 for _, guide in ipairs(guides) do
-    local k = guide.key
+    local k = require('core.soul_registry_generated').resolve(guide.id).internalKey
     assert(not found[k] and #guide.lines > 0, k)
     found[k] = true
     local header = tips.soul(assert(roster.get(k)), { kv={}, lvl=10 })
@@ -98,7 +98,7 @@ assert(lines[2].text:find('Curaga') and not lines[2].text:find('potency'))
 
     def test_dervish_build_matches_the_equipped_weapons(self):
         rows = [line.split("\t") for line in (CORE / "data/soul_actions.tsv").read_text().splitlines()
-                if line.startswith("miragesentinel\t")]
+                if line.startswith("dnc_tank\t")]
         menu = {(x[1], int(x[2])): x[4] for x in rows}
         traits = json.loads((CACHE / "abilities.json").read_bytes())["entries"]
         trait = next(t for t in traits if t["name"] == "Mirage Rhythm")
@@ -109,7 +109,7 @@ assert(lines[2].text:find('Curaga') and not lines[2].text:find('potency'))
         self.assertEqual(menu["ability", 1704], trait["description"])
         self.assertIn("curved swords", echo)
         self.assertNotRegex(str(rows), "(?i)dagger|iron fan")
-        guide = (CORE / "data/soul_guides.lua").read_text().split('key = "miragesentinel"', 1)[1].split("} },", 1)[0]
+        guide = (CORE / "data/soul_guides.lua").read_text().split('key = "dnc_tank"', 1)[1].split("} },", 1)[0]
         self.assertIn("Provoking Jig", guide)
         self.assertNotRegex(guide, "(?i)dagger|pirouette deflect|dazzling cadence")
 
@@ -133,7 +133,7 @@ assert(lines[2].text:find('Curaga') and not lines[2].text:find('potency'))
         def commands(filename):
             rows = {}
             for line in (CORE / "data" / filename).read_text().splitlines():
-                if line.startswith("miragesentinel\tability\t"):
+                if line.startswith("dnc_tank\tability\t"):
                     _, _, number, *fields = line.split("\t")
                     if int(number) < 1024:
                         rows[int(number) - 512] = fields
@@ -159,7 +159,7 @@ assert(lines[2].text:find('Curaga') and not lines[2].text:find('potency'))
         subprocess.run([shutil.which("luajit") or shutil.which("lua"), "-", str(CORE)], text=True, check=True, input=r"""
 local core, width, seen = arg[1], nil, {}
 local dervish = {job=19, branch=3, known=true}
-local identity = {active=function() return dervish end, by_key={miragesentinel={job_id=19,branch_id=3}}}
+local identity = {active=function() return dervish end, by_key={dnc_tank={job_id=19,branch_id=3}}}
 vana = {soulspire={
     set_row_limit=function(limit) width=limit end,
     replace_actions=function(actions)
@@ -244,7 +244,7 @@ assert(sounds==4)
         self.assertEqual((entry["actionId"], entry["unlockLevel"], entry["recast"]), (914, 10, "5s"))
         self.assertEqual(self.dat_text(72, 914), "Driving Thrust")
         self.assertEqual(self.dat_text(74, 914), entry["description"])
-        self.assertIn("spartan\tability\t914\t10\tunlock", (CORE / "data/visibility.tsv").read_text().splitlines())
+        self.assertIn("war_tank\tability\t914\t10\tunlock", (CORE / "data/visibility.tsv").read_text().splitlines())
         self.assertIn("Job Abilities -> Driving Thrust", (CORE / "data/soul_guides.lua").read_text())
 
         data = (ROOT / "channels/testing/payload/dat-overlay/ROM/118/114.DAT").read_bytes()
@@ -277,13 +277,13 @@ assert(sounds==4)
         self.assertEqual(thrust[16:20], hostile[16:20])
 
     def test_commander_mastery_help(self):
-        def descriptions(path):
+        def descriptions(path, key):
             rows = (line.split("\t") for line in path.read_text().splitlines()
-                    if line.startswith("commander\tability\t"))
+                    if line.startswith(f"{key}\tability\t"))
             return {int(row[2]): row[4] for row in rows}
 
-        menu = descriptions(CORE / "data/soul_actions.tsv")
-        ashita = descriptions(CORE.parents[1] / "ashita4/soulspire_soul_actions/data/soul_actions.tsv")
+        menu = descriptions(CORE / "data/soul_actions.tsv", "war_support")
+        ashita = descriptions(CORE.parents[1] / "ashita4/soulspire_soul_actions/data/soul_actions.tsv", "commander")
         souls = json.loads((CACHE / "souls.json").read_bytes())["souls"]
         commander = next(s for s in souls if s["id"] == "war_support")
         self.assertIn("automatically", commander["summary"])
@@ -312,14 +312,14 @@ assert(sounds==4)
             catalog = (CORE.parents[1] / path / "status_catalog.lua").read_text()
             row = next(line for line in catalog.splitlines() if "effectId = 890," in line)
             self.assertIn(f"tooltip = '{focus}'", row)
-        guide = (CORE / "data/soul_guides.lua").read_text().split('key = "commander"', 1)[1].split("} },", 1)[0]
+        guide = (CORE / "data/soul_guides.lua").read_text().split('key = "war_support"', 1)[1].split("} },", 1)[0]
         self.assertIn("Weapon / Mastery effect", guide)
         self.assertIn("Polearm / Raise the maximum chance", guide)
         self.assertIn("Bare fists give no bonus", guide)
 
     def test_dervish_exclusive_command_resources(self):
         rows = [line.split("\t") for line in (CORE / "data/soul_actions.tsv").read_text().splitlines()
-                if line.startswith("miragesentinel\tability\t")]
+                if line.startswith("dnc_tank\tability\t")]
         menu = {int(r[2]): r[3:5] for r in rows}
         for number in (966, 967, 1704):
             self.assertEqual([self.dat_text(file, number) for file in (72, 74)], menu[number])
@@ -339,7 +339,7 @@ assert(sounds==4)
         lua.globals().core = CORE.as_posix()
         names = lua.table()
         for line in (CORE / "data/soul_actions.tsv").read_text().splitlines():
-            if line.startswith("miragesentinel\tability\t"):
+            if line.startswith("dnc_tank\tability\t"):
                 number, name = line.split("\t")[2:4]
                 if int(number) < 1024:
                     names[int(number)] = lua.table_from(dict(name=name, native=self.dat_text(72, int(number))))

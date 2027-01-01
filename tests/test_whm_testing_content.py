@@ -12,11 +12,11 @@ SOULS = {"bishop": "whm_healer", "zealot": "whm_dps", "valkyrie": "whm_support"}
 def table(name):
     for line in (CORE / "data" / name).read_text(encoding="utf-8").splitlines():
         row = line.split("\t")
-        if row[0] in SOULS:
+        if row[0] in SOULS.values():
             slot = int(row[2])
             # Native trait labels occupy the 1536 + trait ID command range.
             kind = "trait" if row[1] == "ability" and 1536 < slot < 1792 else row[1]
-            yield (SOULS[row[0]], kind, slot), row[3:]
+            yield (row[0], kind, slot), row[3:]
 
 
 class WhiteMageContent(unittest.TestCase):

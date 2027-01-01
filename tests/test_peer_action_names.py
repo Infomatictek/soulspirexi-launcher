@@ -14,7 +14,7 @@ CORE = PAYLOAD / "addons/vanacore/soulspire_core"
 BASE = ROOT / "addons/vanacore/soulspire_core"
 
 
-def announcement(actor=22, name="Rin", job=1, branch=2, key="berserker", magic=b"OXSI"):
+def announcement(actor=22, name="Rin", job=1, branch=2, key="war_dps", magic=b"OXSI"):
     frame = struct.pack("<4x4sBBIIBBBB", magic, 1, int(bool(branch)), actor, actor,
                         job, branch, len(name), len(key)) + (name + key).encode()
     return frame + bytes(-len(frame) % 4)
@@ -76,24 +76,24 @@ class PeerActionNames(unittest.TestCase):
 
     def test_shared_ws_and_ja_carriers_and_formatting(self):
         self.packet(announcement())
-        self.packet(announcement(23, "Lin", 1, 1, "commander", b"SSSI"))
+        self.packet(announcement(23, "Lin", 1, 1, "war_support", b"SSSI"))
         self.packet(struct.pack("<4x4sBBBBI", b"SSSI", 1, 1, 2, 75, 22))
         self.check_line("Rin readies Shield Break.", "Rin readies Hew and Haul.")
         self.check_line("Lin uses Shield Break.", "Lin uses Bellwether.")
-        self.packet(announcement(job=3, branch=3, key="valkyrie"))
-        self.packet(announcement(23, "Lin", 2, 1, "sensei"))
+        self.packet(announcement(job=3, branch=3, key="whm_support"))
+        self.packet(announcement(23, "Lin", 2, 1, "mnk_tank"))
         self.check_line("Rin uses Shield Break.")
         prefix, tail = "\x7f\xfcRin\x7f\xfb uses \x1e\x03", "\x1e\x01 on Lin.\nNo effect on Focus."
         self.check_line(prefix + "Focus" + tail, prefix + "Absolve" + tail, 0x365)
         self.check_line("Lin uses Focus.", "Lin uses Read the Wind.")
-        self.packet(announcement(job=19, branch=3, key="miragesentinel"))
+        self.packet(announcement(job=19, branch=3, key="dnc_tank"))
         self.check_line("Rin uses Quickstep.", "Rin uses Silken Sway.")
 
     def test_testing_dat_name_and_ambiguous_peers(self):
-        self.packet(announcement(job=19, branch=2, key="bladewheel"))
+        self.packet(announcement(job=19, branch=2, key="dnc_dps"))
         self.check_line("Rin uses Terpsichore's Halo.", "Rin uses Terpsichore Halo.")
         self.packet(announcement())
-        self.packet(announcement(23, "Rin", 1, 1, "commander"))
+        self.packet(announcement(23, "Rin", 1, 1, "war_support"))
         self.check_line("Rin uses Shield Break.")
         self.packet(announcement(23, "Rin", 1, 0, ""))
         self.check_line("Rin uses Shield Break.", "Rin uses Hew and Haul.")
@@ -124,7 +124,7 @@ class PeerActionNames(unittest.TestCase):
         msg = 'Rin uses Shield Break.'
         frame = announcement()
         for bad in (frame[:-1], frame[:-1]+b'x', frame[:14]+bytes(4)+frame[18:],
-                    frame[:8]+b'\x02'+frame[9:], announcement(key="commander"),
+                    frame[:8]+b'\x02'+frame[9:], announcement(key="war_support"),
                     announcement(magic=b'XXXX')):
             self.packet(bad)
             self.check_line(msg)
@@ -142,7 +142,7 @@ class PeerActionNames(unittest.TestCase):
         self.check_line(msg)
 
     def test_drachenward_form_comes_from_peer(self):
-        self.packet(announcement(job=14, branch=2, key="skyborn"))
+        self.packet(announcement(job=14, branch=2, key="drg_tank"))
         self.g.entities[22].models = self.lua.table_from([0])
         self.check_line('Rin uses Double Thrust.')
         self.check_line('Rin uses High Jump.')
@@ -159,7 +159,7 @@ class PeerActionNames(unittest.TestCase):
         swap = struct.pack('<4xB3x15s', 6, b'Rin') + b'Rin uses High Jump.'
         swap += bytes(-len(swap) % 4)
         self.packet(swap, 0x017)
-        self.packet(announcement(job=14, branch=2, key="skyborn"))
+        self.packet(announcement(job=14, branch=2, key="drg_tank"))
         self.check_line('Rin uses High Jump.')
         self.check_line('Rin uses High Jump.', 'Rin uses Rending Maw.')
         self.check_line('Rin uses Skycall.')
@@ -175,10 +175,10 @@ class PeerActionNames(unittest.TestCase):
             vana.game.party = function() return {members={member}} end
         """)
         for job, branch, key, level, retail, label in (
-            (11, 1, "sniper", 50, "Sharpshot", "Deep Sight"),
-            (6, 2, "bandit", 40, "Trick Attack", "Play Dirty"),
-            (20, 3, "archivist", 50, "Sublimation", "Index Pages"),
-            (3, 3, "valkyrie", 30, "Boost", "Mass Absolution"),
+            (11, 1, "rng_dps", 50, "Sharpshot", "Deep Sight"),
+            (6, 2, "thf_dps", 40, "Trick Attack", "Play Dirty"),
+            (20, 3, "sch_support", 50, "Sublimation", "Index Pages"),
+            (3, 3, "whm_support", 30, "Boost", "Mass Absolution"),
         ):
             self.packet(announcement(job=job, branch=branch, key=key))
             self.g.member.main_job = job
@@ -217,10 +217,10 @@ class PeerActionNames(unittest.TestCase):
             self.packet(announcement(i+200, f'Peer{i}'))
         self.check_line('Peer0 uses Shield Break.')
         raw = announcement(328, 'Peer128')
-        for invalid in (raw[:9]+bytes(1)+raw[10:], raw[:-1]+b'x', raw[:4]+b'XXXX'+raw[8:]):
+        for invalid in (raw[:9]+bytes(1)+raw[10:], raw+b'x', raw[:4]+b'XXXX'+raw[8:]):
             self.packet(invalid)
             self.check_line('Peer128 uses Shield Break.', 'Peer128 uses Hew and Haul.')
-        self.packet(announcement(328, 'Peer128', key='commander'))
+        self.packet(announcement(328, 'Peer128', key='war_support'))
         self.check_line('Peer128 uses Shield Break.')
 
     def test_legacy_key_line_break_and_viewer_coexistence(self):
@@ -233,6 +233,8 @@ class PeerActionNames(unittest.TestCase):
             api.decide_visibility = function() return 'show' end
         """)
         self.packet(announcement(job=13, branch=1, key='shinobi'))
+        self.check_line('Rin uses Blade: Rin.')
+        self.packet(announcement(job=13, branch=1, key='nin_dps'))
         self.check_line('Rin uses Blade: Rin\x07Crab takes damage.',
                         'Rin uses Mirror Fang\x07Crab takes damage.')
         self.packet(announcement())

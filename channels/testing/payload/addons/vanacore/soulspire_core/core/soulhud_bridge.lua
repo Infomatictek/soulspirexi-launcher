@@ -195,30 +195,13 @@ function M:save()
     end
 end
 
-function M:resolve_soul_key(soul_key, job_id, branch_id)
-    if type(soul_key) == 'string' and soul_key ~= '' then
-        if not self.roster_mod or self.roster_mod.get(soul_key) then
-            return soul_key
-        end
-    end
-    if self.identity and type(self.identity.by_job_branch) == 'function'
-        and tonumber(job_id) and tonumber(job_id) > 0
-        and tonumber(branch_id) and tonumber(branch_id) > 0 then
-        local entry = self.identity:by_job_branch(tonumber(job_id), tonumber(branch_id))
-        if entry and type(entry.key) == 'string' and entry.key ~= '' then
-            return entry.key
-        end
-    end
-    if self.roster_mod and type(self.roster_mod.list) == 'function'
-        and tonumber(job_id) and tonumber(job_id) > 0
-        and tonumber(branch_id) and tonumber(branch_id) > 0 then
-        for _, entry in ipairs(self.roster_mod.list()) do
-            if tonumber(entry.jobId) == tonumber(job_id) and tonumber(entry.branch) == tonumber(branch_id) then
-                return entry.key
-            end
-        end
-    end
-    return soul_key or ''
+local identities = require('core.soul_registry_generated')
+
+function M:resolve_soul_key(key, job, branch)
+    local entry = identities.byId[key]
+    if key == nil or key == '' then entry = identities.byJob(job, branch) end
+    if not entry or (job and job > 0 and job ~= entry.jobId) then return '' end
+    return entry.internalKey
 end
 
 function M:ensure_runtime(soul_key)
@@ -241,6 +224,9 @@ function M:ensure_runtime(soul_key)
 end
 
 function M:_apply_hud_payload(soul_key, job_id, unlocked, kv, now)
+    local role_id = soul_key
+    soul_key = self:resolve_soul_key(role_id, job_id)
+    if role_id ~= '' and soul_key == '' then return false end
     local st = self.state
     local ts = now or ((type(vana) == 'table' and vana.time and vana.time.clock and vana.time.clock()) or os.clock())
     if tonumber(job_id) and tonumber(job_id) > 0 then
@@ -253,7 +239,7 @@ function M:_apply_hud_payload(soul_key, job_id, unlocked, kv, now)
         end
         st.soul_key = soul_key
         self.last_soul = soul_key
-        local entry = self.identity and self.identity.by_key and self.identity.by_key[soul_key] or nil
+        local entry = self.identity and self.identity.by_key and self.identity.by_key[role_id] or nil
         if entry and tonumber(entry.branch_id) then
             st.branch = tonumber(entry.branch_id)
         end
@@ -328,10 +314,10 @@ function M:refresh(now)
     -- 1. Merge native C++ HUD snapshot (0x1FC / [OXHUD])
     if type(vana) == 'table' and vana.soulspire and type(vana.soulspire.hud) == 'function' then
         local snap = vana.soulspire.hud()
-        if type(snap) == 'table' then
+        if type(snap) == 'table' and (not snap.soul_key or snap.soul_key == '' or self:resolve_soul_key(snap.soul_key) ~= '') then
             local snap_ms = tonumber(snap.updated_ms) or 0
             if type(snap.soul_key) == 'string' and snap.soul_key ~= '' then
-                st.soul_key = snap.soul_key
+                st.soul_key = self:resolve_soul_key(snap.soul_key)
                 st.unlocked = true
             end
             if type(snap.kv) == 'table' and next(snap.kv) ~= nil then

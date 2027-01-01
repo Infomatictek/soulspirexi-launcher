@@ -1,10 +1,10 @@
 {
-  "contentVersion": "2026.11.22-66-souls-approved+f95b646a.4ba33ef50975",
+  "contentVersion": "2026.11.22-66-souls-approved+a6d88fe0.2e26d815dde6",
   "entitiesVersion": "2026.11.22-phase4-complete",
   "idLockStatus": "locked",
   "minCoreSchemaVersion": 1,
   "packageId": "souls",
-  "registryHash": "f95b646acdad785c",
+  "registryHash": "a6d88fe0d64ffee1",
   "registryVersion": "2026.11.22-66-souls-approved",
   "schemaVersion": 1,
   "souls": [
@@ -2585,5 +2585,6 @@
       "weaponMode": "vanilla",
       "weaponModeLabel": "Standard Job Weapons"
     }
-  ]
+  ],
+  "contentHash": "2e26d815dde6"
 }

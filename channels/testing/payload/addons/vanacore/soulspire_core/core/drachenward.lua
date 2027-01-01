@@ -1,4 +1,4 @@
--- The server's skyborn HUD packet selects the form. Never inject a model
+-- The server's drg_tank HUD packet selects the form. Never inject a model
 -- or change a target here. Carrier IDs remain stable across High Jump.
 local M = {}
 local kit = {
@@ -113,7 +113,7 @@ function M.cached_form()
     local identity = api.identity and api.identity()
     if identity and identity.known and (identity.job ~= 14 or identity.branch ~= 2) then return end
     local snap = api.hud()
-    if snap and snap.soul_key == 'skyborn' and type(snap.kv) == 'table' then
+    if snap and snap.soul_key == 'drg_tank' and type(snap.kv) == 'table' then
         return tonumber(snap.kv.wyrm)
     end
 end

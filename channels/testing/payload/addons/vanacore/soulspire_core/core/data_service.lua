@@ -13,6 +13,7 @@
 --   4. Corrupted, missing, or schema-incompatible caches fail safely with an explicit
 --      launcher update/repair prompt and allow clean fallback to legacy server sync.
 
+local registry = require('core.soul_registry_generated')
 local json   = require('core.json')
 local sha256 = require('core.sha256')
 
@@ -255,22 +256,6 @@ function DataService:_index_souls(pkg)
         if type(s) == 'table' and type(s.id) == 'string' and s.id ~= '' then
             self.souls_ordered[#self.souls_ordered + 1] = s
             self.souls_by_id[s.id] = s
-            if type(s.internalKey) == 'string' and s.internalKey ~= '' then
-                self.souls_by_key[string.lower(s.internalKey)] = s
-            end
-            if type(s.canonicalKey) == 'string' and s.canonicalKey ~= '' then
-                self.souls_by_key[string.lower(s.canonicalKey)] = s
-            end
-            if type(s.displayName) == 'string' and s.displayName ~= '' then
-                self.souls_by_key[string.lower(s.displayName)] = s
-            end
-            if type(s.legacyAliases) == 'table' then
-                for _, alias in ipairs(s.legacyAliases) do
-                    if type(alias) == 'string' and alias ~= '' then
-                        self.souls_by_key[string.lower(alias)] = s
-                    end
-                end
-            end
             local jid = tonumber(s.jobId)
             local bid = tonumber(s.branchId)
             if jid and bid then
@@ -638,7 +623,7 @@ end
 
 function DataService:get_soul_by_key(key_or_name)
     if not self:is_cache_usable() or type(key_or_name) ~= 'string' or key_or_name == '' then return nil end
-    return self.souls_by_id[key_or_name] or self.souls_by_key[string.lower(key_or_name)]
+    return self.souls_by_id[key_or_name]
 end
 
 function DataService:get_soul_by_job_branch(job_id, branch_id)
@@ -1049,7 +1034,8 @@ function DataService:get_ws_tree(ws_id, spec_key)
     if not raw then return nil end
 
     local norm_spec = type(spec_key) == 'string' and string.lower(spec_key) or ''
-    local variant = (norm_spec ~= '' and raw.specVariants and raw.specVariants[norm_spec]) or nil
+    local soul = registry.byId[norm_spec]
+    local variant = soul and raw.specVariants and raw.specVariants[soul.internalKey]
     local cache_key = tostring(wid) .. ':' .. (variant and norm_spec or (raw.defaultVariant or 'generic'))
     if self.resolved_trees[cache_key] then
         self:record_metric('cache_hits_ws', 1)
@@ -1194,101 +1180,93 @@ DataService.BASE_JOB_WEAPON_SKILLS = {
 
 DataService.SOUL_ELIGIBLE_SKILLS = {
     -- WAR
-    commander      = { 6 },
-    berserker      = { 6 },
-    spartan        = { 8 },
-    gladiator      = { 8 },
+    war_support     = { 6 },
+    war_dps         = { 6 },
+    war_tank        = { 8 },
     -- MNK
-    blackbelt      = { 1 },
-    chiweaver      = { 1 },
-    sensei         = { 12 },
+    mnk_dps         = { 1 },
+    mnk_healer      = { 1 },
+    mnk_tank        = { 12 },
     -- WHM
-    bishop         = { 11 },
-    zealot         = { 12 },
-    valkyrie       = { 8 },
+    whm_healer      = { 11 },
+    whm_dps         = { 12 },
+    whm_support     = { 8 },
     -- BLM
-    astromancer    = { 12 },
-    channeler      = { 12 },
-    necromancer    = { 7 },
+    blm_dps         = { 12 },
+    blm_support     = { 12 },
+    blm_tank        = { 7 },
     -- RDM
-    crimsonduelist = { 3 },
-    royaltactician = { 3 },
-    scarletweaver  = { 3 },
+    rdm_tank        = { 3 },
+    rdm_support     = { 3 },
+    rdm_dps         = { 3 },
     -- THF
-    bandit         = { 2 },
-    trickster      = { 2 },
-    phantom        = { 2, 26 },
+    thf_dps         = { 2 },
+    thf_support     = { 2 },
+    thf_tank        = { 2, 26 },
     -- PLD
-    defender       = { 3, 11 },
-    templar        = { 11 },
-    lightkeeper    = { 11 },
-    aegistemplar   = { 11 },
-    oathbreaker    = { 4 },
+    pld_healer      = { 11 },
+    pld_tank        = { 11 },
+    pld_dps         = { 4 },
     -- DRK
-    reaper         = { 7 },
-    scourge        = { 7 },
-    dreadnought    = { 7 },
+    drk_dps         = { 7 },
+    drk_support     = { 7 },
+    drk_tank        = { 7 },
     -- BST
-    alphawarden    = { 5 },
-    untamed        = { 5, 6 },
-    beastspeaker   = { 5 },
+    bst_tank        = { 5 },
+    bst_dps         = { 5, 6 },
+    bst_support     = { 5 },
     -- BRD
-    adventurer     = { 2, 3 },
-    musician       = { 2, 3, 11, 12 },
-    minstrel       = { 2, 11, 12 },
+    brd_dps         = { 2, 3 },
+    brd_support     = { 2, 3, 11, 12 },
+    brd_tank        = { 2, 11, 12 },
     -- RNG
-    sniper         = { 26 },
-    arcanearcher   = { 25 },
-    huntsman       = { 5, 25, 26 },
+    rng_dps         = { 26 },
+    rng_support     = { 25 },
+    rng_tank        = { 5, 25, 26 },
     -- SAM
-    ronin          = { 10 },
-    warlord        = { 10 },
-    imperialarcher = { 10, 25 },
+    sam_tank        = { 10 },
+    sam_support     = { 10 },
+    sam_ranged_dps  = { 10, 25 },
     -- NIN
-    shinobi        = { 9 },
-    kagemusha      = { 9 },
-    kurogane       = { 9 },
-    nightblade     = { 9 },
-    fuin           = { 9 },
-    shadowseal     = { 9 },
+    nin_tank        = { 9 },
+    nin_dps         = { 9 },
+    nin_support     = { 9 },
     -- DRG
-    lancer         = { 8 },
-    skyborn        = { 8 },
-    wyvernheart    = { 8 },
+    drg_dps         = { 8 },
+    drg_tank        = { 8 },
+    drg_healer      = { 8 },
     -- SMN
-    celestial      = { 12, 11 },
-    caller         = { 12, 11 },
-    primalist      = { 11, 12 },
-    herald         = { 11, 12 },
+    smn_healer      = { 12, 11 },
+    smn_dps         = { 11, 12 },
+    smn_support     = { 11, 12 },
     -- BLU
-    warmage        = { 3, 11 },
-    magus          = { 3, 11 },
-    azurebastion   = { 3, 11 },
+    blu_dps         = { 3, 11 },
+    blu_healer      = { 3, 11 },
+    blu_tank        = { 3, 11 },
     -- COR
-    flintlock      = { 26 },
-    buccaneer      = { 3 },
-    gambler        = { 26, 2 },
+    cor_ranged_dps  = { 26 },
+    cor_tank        = { 3 },
+    cor_support     = { 26, 2 },
     -- PUP
-    pugilist       = { 1 },
-    vanguard       = { 1 },
-    marionettist   = { 1 },
-    animist        = { 1 },
+    pup_dps         = { 1 },
+    pup_tank        = { 1 },
+    pup_healer      = { 1 },
     -- DNC
-    bladewheel     = { 27, 2, 3 },
-    vampire        = { 2, 27 },
-    miragesentinel = { 3 },
+    dnc_dps         = { 27, 2, 3 },
+    dnc_healer      = { 2, 27 },
+    dnc_tank        = { 3 },
     -- SCH
-    medic          = { 2, 11, 12 },
-    archivist      = { 11, 12 },
-    sage           = { 2, 3, 11, 12 },
+    sch_healer      = { 2, 11, 12 },
+    sch_support     = { 11, 12 },
+    sch_dps         = { 2, 3, 11, 12 },
     -- GEO
-    verdant        = { 11, 12 },
-    terramancer    = { 11, 12 },
-    diviner        = { 11, 12 },
+    geo_healer      = { 11, 12 },
+    geo_dps         = { 11, 12 },
+    geo_support     = { 11, 12 },
     -- RUN
-    spellblade     = { 4 },
-    inquisitor     = { 4, 3, 5, 6, 11 },
-    lifebinder     = { 4, 3, 5, 6, 11 },
+    run_dps         = { 4 },
+    run_tank        = { 4, 3, 5, 6, 11 },
+    run_healer      = { 4, 3, 5, 6, 11 },
 }
 
 local function add_mask_skills(set, mask)
@@ -1299,10 +1277,6 @@ local function add_mask_skills(set, mask)
             set[sid] = true
         end
     end
-end
-
-local function normalize_spec_token(raw)
-    return string.lower(tostring(raw or '')):gsub('[^a-z0-9]', '')
 end
 
 function DataService:get_weapon_config()
@@ -1339,25 +1313,10 @@ function DataService.resolve_eligible_weapon_skills(job_key, spec_key, opts)
     local ds = opts.data_service
     local wc = opts.weapon_config or (ds and ds.get_weapon_config and ds:get_weapon_config()) or nil
 
-    local raw_spec = tostring(spec_key or '')
-    local norm_spec = normalize_spec_token(raw_spec)
+    local norm_spec = string.lower(tostring(spec_key or ''))
     local job_u = string.upper(tostring(job_key or ''))
-    if job_u == '---' then job_u = '' end
-
-    -- Resolve canonical Soul key via DataService's 66-Soul registry if available
-    if ds and norm_spec ~= '' and norm_spec ~= 'base' and norm_spec ~= 'unspecced' and norm_spec ~= 'none' then
-        local soul = ds.get_soul_by_key and ds:get_soul_by_key(raw_spec) or nil
-        if type(soul) == 'table' then
-            if type(soul.canonicalKey) == 'string' and soul.canonicalKey ~= '' then
-                norm_spec = normalize_spec_token(soul.canonicalKey)
-            elseif type(soul.internalKey) == 'string' and soul.internalKey ~= '' then
-                norm_spec = normalize_spec_token(soul.internalKey)
-            end
-            if job_u == '' and type(soul.jobKey) == 'string' then
-                job_u = string.upper(soul.jobKey)
-            end
-        end
-    end
+    local soul = registry.byId[norm_spec]
+    if soul and job_u ~= '' and job_u ~= '---' and job_u ~= soul.jobKey then return nil end
 
     local is_base = (norm_spec == '' or norm_spec == 'base' or norm_spec == 'unspecced' or norm_spec == 'none')
     if is_base then
@@ -1370,11 +1329,12 @@ function DataService.resolve_eligible_weapon_skills(job_key, spec_key, opts)
         return set
     end
 
+    if not soul then return nil end
     local set = {}
     -- 1. Authoritative soul-weapon-config.json rangedOnly restrictions (e.g. Flintlock firearm-only)
     if type(wc) == 'table' and type(wc.rangedOnly) == 'table' then
         for _, ro in ipairs(wc.rangedOnly) do
-            if type(ro) == 'table' and normalize_spec_token(ro.soulKey) == norm_spec and ro.firearmOnly == true then
+            if type(ro) == 'table' and ro.soulKey == soul.internalKey and ro.firearmOnly == true then
                 set[26] = true
                 return set
             end
@@ -1390,7 +1350,7 @@ function DataService.resolve_eligible_weapon_skills(job_key, spec_key, opts)
         -- A second one-handed weapon grants equipment access only. Keep the explicit mastery list.
         if type(wc) == 'table' and type(wc.rules) == 'table' then
             for _, rule in ipairs(wc.rules) do
-                if type(rule) == 'table' and rule.mode ~= 'dual_1h' and normalize_spec_token(rule.soulKey) == norm_spec then
+                if type(rule) == 'table' and rule.mode ~= 'dual_1h' and rule.soulKey == soul.internalKey then
                     add_mask_skills(set, rule.mainSkillMask)
                     add_mask_skills(set, rule.subSkillMask)
                 end

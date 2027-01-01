@@ -168,8 +168,8 @@ local SOULS = {
         scale = "Steps build Finishing Moves. Spend them on a weapon skill for party healing or use a Waltz for immediate help." },
     bladewheel     = { w = 'Chakram (throwing)', p = 'Ranged dancer. Throws your chakram automatically up to 20 yalms and lets Steps, Flourishes and Sambas work at range.',
         scale = "Build Finishing Moves with Steps while attacking automatically. Crimson Samba returns HP against living targets." },
-    miragesentinel = { w = 'Dual Daggers', p = 'Acrobatic frontline dancer. Steps and Dagger weaponskills build Finishing Moves that Flourishes turn into barriers, with Fan Dance cutting damage.',
-        scale = "Steps build Finishing Moves. Time your Flourishes against incoming attacks and check Aegis Waltz before the next hit." },
+    miragesentinel = { w = 'Two curved swords', p = 'Use Fan Dance and land two different Steps. Your second Step prepares a defensive Flourish.',
+        scale = 'Heel Stamp or Veil Turn prepares Deflecting Flourish. Silken Sway or Mirage Slide prepares Whirling Flourish.' },
     wyvernheart    = { w = 'Polearm + Wyvern', p = 'Dragoon healer. Polearm weaponskills, Jumps and Spirit Link build Wyrmscale that fuels party heals, while your wyvern patches up whoever is lowest.',
         scale = "Only Restoring Breath spends Wyrmscale. Three stacks add Stoneskin. Wyrmblood Pulse preserves the stacks." },
     verdant        = { w = 'Club / Staff + Luopan', p = 'Nature healer. Your Luopan pulses heals, MP and Barkskin every few seconds, and weaponskills trigger an extra surge.',
@@ -211,16 +211,8 @@ local SOULS = {
 SOULS.gladiator = SOULS.spartan
 SOULS.aegistemplar = SOULS.defender
 
--- A sword Dervish sends the prepared Flourish even when no pair is open.
--- Dagger clients have neither this key nor the sword menu.
-local swordDervish = {
-    w = 'Two curved swords',
-    p = 'Use Fan Dance and land two different Steps. Your second Step prepares a defensive Flourish.',
-    scale = 'Heel Stamp or Veil Turn prepares Deflecting Flourish. Silken Sway or Mirage Slide prepares Whirling Flourish.',
-}
 local function resolveSoul(entry, ctx)
     local d = SOULS[entry.key]
-    if entry.key == 'miragesentinel' and ctx and ctx.kv and ctx.kv.prepared ~= nil then d = swordDervish end
     local role = entry.role
     local p = d and d.p or ROLE_PLAY[role]
     local scale = d and d.scale or ROLE_SCALE[role]
@@ -1436,9 +1428,9 @@ E.vampire = {
     },
 }
 
-local swordTips = {
+E.miragesentinel = {
     pips = {
-        core = swordDervish.p, scale = swordDervish.scale,
+        core = SOULS.miragesentinel.p, scale = SOULS.miragesentinel.scale,
         live = function(c)
             local pair = num(c.kv, 'prepared')
             if pair == 454 then return 'Deflecting Flourish prepared. Spend 2 moves to guard a special or spell.' end
@@ -1455,33 +1447,6 @@ local swordTips = {
         scale = 'The bar shows the damage your remaining barrier can absorb.',
         live = function(c) return ('%d HP remaining.'):format(num(c.kv, 'aegis_hp')) end,
         nxt = function() return 'Keep TP available to renew the barrier before heavy damage.' end,
-    },
-}
-
-E.miragesentinel = {
-    pips = {
-        core  = 'Build: Steps and Dagger weaponskills add Finishing Moves. Spend: Flourishes turn them into a Stoneskin barrier and a cleanse.',
-        scale = 'Barriers are a share of your Max HP per Finishing Move. Steps draw threat, and VIT/DEX keep you standing.',
-        live  = function(c)
-            local fm = math.floor(num(c.kv, 'fm'))
-            if fm <= 0 then return 'No Finishing Moves. Land a Step or a Dagger weaponskill.' end
-            return ('%d Finishing %s: a Flourish now would shield about %d%% of your Max HP.'):format(fm, plural(fm, 'Move', 'Moves'), 3 * fm)
-        end,
-        nxt   = function(c)
-            local fm = math.floor(num(c.kv, 'fm'))
-            if fm >= 5 then return 'Finishing Moves are full. Spend them with a Flourish.' end
-            return ('Each Finishing Move adds 3%% more barrier. %d more fills the gauge.'):format(5 - fm)
-        end,
-    },
-    bar = {
-        core  = 'Aegis Waltz is the Stoneskin barrier your Flourishes raised.',
-        scale = 'Its size comes from your Max HP and how many Finishing Moves you spent.',
-        live  = function(c)
-            local hp = num(c.kv, 'aegis_hp')
-            if hp > 0 then return ('Aegis Waltz will absorb the next %d damage.'):format(math.floor(hp)) end
-            return 'No barrier up.'
-        end,
-        nxt   = function() return 'Build Finishing Moves, then Flourish to raise a new barrier.' end,
     },
 }
 
@@ -1845,7 +1810,6 @@ function M.element(soulKey, which, ctx)
     if not def[which] then which = def.pips and 'pips' or 'bar' end
     ctx = ctx or {}
     ctx.kv = ctx.kv or {}
-    if soulKey == 'miragesentinel' and ctx.kv.prepared ~= nil then def = swordTips end
     if soulKey == 'bishop' and which == 'bar' then
         if num(ctx.kv, 'veil_rem') > 0 then def = { bar = veil }
         elseif num(ctx.kv, 'ward_rem') > 0 then def = { bar = bishopWard } end

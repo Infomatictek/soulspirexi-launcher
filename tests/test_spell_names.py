@@ -58,10 +58,10 @@ class SpellNamesTests(unittest.TestCase):
             }
         """)
         for line in (CORE / 'data/soul_actions.tsv').read_text().splitlines():
-            if line.startswith('valkyrie\tability\t'):
+            if line.startswith('whm_support\tability\t'):
                 _, _, action_id, name, *_ = line.split('\t')
                 self.g.labels[int(action_id)] = name
-            if line.startswith('channeler\tspell\t'):
+            if line.startswith('blm_support\tspell\t'):
                 _, _, spell_id, name, *_ = line.split('\t')
                 self.g.actions[int(spell_id)] = name
         rows = json.loads((CORE / 'data/soul-companions.json').read_text())['companions']

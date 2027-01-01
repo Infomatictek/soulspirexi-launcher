@@ -77,116 +77,24 @@ def verify_cache(out, server):
                 raise SystemExit(f'Stale {kind} reference for {sid}')
 
 
-def role_hud(source):
-    """Select the local renderer only after validating a permanent role ID."""
-    start = source.index('function M:resolve_soul_key(')
-    end = source.index('function M:ensure_runtime(', start)
-    source = source[:start] + """local identities = require('core.soul_registry_generated')
-
-function M:resolve_soul_key(key, job, branch)
-    local entry = identities.byId[key]
-    if key == nil or key == '' then entry = identities.byJob(job, branch) end
-    if not entry or (job and job > 0 and job ~= entry.jobId) then return '' end
-    return entry.internalKey
-end
-
-""" + source[end:]
-    for old, new in (
-        ('function M:_apply_hud_payload(soul_key, job_id, unlocked, kv, now)',
-         'function M:_apply_hud_payload(soul_key, job_id, unlocked, kv, now)\n'
-         '    local role_id = soul_key\n'
-         '    soul_key = self:resolve_soul_key(role_id, job_id)\n'
-         "    if role_id ~= '' and soul_key == '' then return false end"),
-        ('self.identity.by_key[soul_key]', 'self.identity.by_key[role_id]'),
-        ("if type(snap) == 'table' then",
-         "if type(snap) == 'table' and (not snap.soul_key or snap.soul_key == '' or "
-         "self:resolve_soul_key(snap.soul_key) ~= '') then"),
-        ('st.soul_key = snap.soul_key', 'st.soul_key = self:resolve_soul_key(snap.soul_key)'),
-    ):
-        if source.count(old) != 1:
-            raise ValueError('Review the Testing HUD identity decoder')
-        source = source.replace(old, new)
-    return source
-
-
-def identity_reader(source):
-    """Read the same ID as VanaCore, without deriving identifiers from labels."""
-    def replace_block(start, end, replacement=''):
-        nonlocal source
-        i = source.index(start)
-        source = source[:i] + replacement + source[source.index(end, i):]
-
-    replace_block('local function normalize_key(', 'local function decode_json(')
-    replace_block('local function build_generated_key_map()', 'local function read_first(')
-    replace_block('    local gen_keys = build_generated_key_map()', '\n')
-    replace_block('                local gen_meta =', '                    local rec =', """                local key = item.id
-                local role = generatedReg and generatedReg.byId[key]
-                if role and j == role.jobId and b == role.branchId and name ~= '' then
-""")
-    replace_block('                    -- Index canonicalKey', '                    self.by_pair[pair] = rec')
-    replace_block('        local k = normalize_key(key)', '    end', '        return self.by_key[key]\n')
-    return source
-
-
 def stage_identity(out, check):
-    paths = []
-    for file, patches in (
-        ('core/identity.lua', []),
-        ('crystalsocket/state.lua', [
-            ("pcall(require, 'soul_registry_generated')", "pcall(require, 'core.soul_registry_generated')"),
-            ("soulRegistry and soulRegistry.resolve and soulRegistry.resolve(e.key)", "soulRegistry and soulRegistry.byId[e.key]"),
-        ]),
-        ('core/soulforge.lua', [
-            ('self.spec_name    = parts[9] or self.spec_name',
-             "self.spec_name    = require('core.soul_registry_generated').displayName(parts[9], 'Base')"),
-        ]),
-        ('soulforge/soulforge_state.lua', []),
-        ('soulhud/soulhud_roster.lua', []),
-        ('modules/character.lua', [
-            ('key          = s.internalKey,', 'key          = s.id,'),
-            ('key          = cs.internalKey,', 'key          = cs.id,'),
-            ('key          = reg.internalKey,', 'key          = reg.id,'),
-            ('self.soul_registry.resolve and self.soul_registry.resolve(ce.key)', 'self.soul_registry.byId[ce.key]'),
-        ]),
-        ('modules/soul_guide.lua', [
-            ("if row.key == selected or row.id == selected or\n"
-             "           (selected == 'aegistemplar' and row.key == 'defender') then", "if row.id == selected then"),
-        ]),
-        ('core/peer_actions.lua', [
-            ('registry.resolve(d:sub(23+n, last))', 'registry.byId[d:sub(23+n, last)]'),
-            ("registry.resolve('skyborn')", "registry.byId['drg_tank']"),
-            ("internalKey == 'skyborn'", "id == 'drg_tank'"),
-            ("internalKey ~= 'skyborn'", "id ~= 'drg_tank'"),
-            ("internalKey == 'valkyrie'", "id == 'whm_support'"),
-        ]),
-        ('core/flintlock.lua', [("== 'flintlock'", "== 'cor_ranged_dps'")]),
-    ):
-        path = CORE / file
-        text = ((PAYLOAD / path) if (PAYLOAD / path).exists() else (ROOT / path)).read_text(encoding='utf8')
-        if file == 'soulhud/soulhud_roster.lua':
-            text = """local M = { list = {} }
-local byKey = {}
-for _, row in ipairs(require('soulhud.soulhud_roster_generated')) do
-    byKey[row.key] = row
-    if row.primary then M.list[#M.list + 1] = row end
-end
-""" + text[text.index('M.ROLE_LABEL ='):]
-        if file == 'soulforge/soulforge_state.lua':
-            start = text.index("            if parts[10] and parts[10] ~= '' then", text.index("state.rawSpecKey  = parts[9]"))
-            end = text.index("            state.soulRole =", start)
-            text = text[:start] + "            state.specKey = parts[10] or 'base'\n" + text[end:]
-        if file == 'core/identity.lua':
-            text = identity_reader(text)
-        for before, after in patches:
-            if before not in text:
-                raise ValueError(f'Review the role IDs in {file}')
-            text = text.replace(before, after)
+    """Include the same role readers as the signed Testing channel."""
+    paths = (
+        'core/identity.lua', 'crystalsocket/state.lua', 'core/soulforge.lua',
+        'soulforge/soulforge_state.lua', 'soulhud/soulhud_roster.lua',
+        'modules/character.lua', 'modules/soul_guide.lua', 'modules/soul_ratings.lua',
+        'core/drachenward.lua', 'soulforge/soulforge_ui.lua', 'modules/soul_talents.lua',
+        'core/peer_actions.lua', 'core/flintlock.lua', 'core/data_service.lua',
+        'core/soulhud_bridge.lua', 'core/weapon_names.lua',
+    )
+    for file in paths:
+        target = out / CORE / file
+        expected = (PAYLOAD / CORE / file).read_bytes()
         if not check:
-            (out / path).parent.mkdir(parents=True, exist_ok=True)
-            (out / path).write_bytes(text.encode())
-        if (out / path).read_bytes() != text.encode():
-            raise SystemExit(f'Stale role IDs in {file}')
-        paths.append(file)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(expected)
+        if target.read_bytes() != expected:
+            raise SystemExit(f'Stale role reader: {file}')
     return paths
 
 
@@ -211,47 +119,14 @@ def main():
     hud = list((HERE / 'soulhud').glob('*.lua'))
     if len(hud) != 3:
         raise SystemExit('Incomplete HUD overlay')
-    # Preserve the Testing macro gate alongside the action and visibility tables.
-    names = CORE / 'core/weapon_names.lua'
-    translated = (PAYLOAD / names).read_bytes()
-    if not args.check:
-        (out / names).parent.mkdir(parents=True, exist_ok=True)
-        (out / names).write_bytes(translated)
-    if (out / names).read_bytes() != translated:
-        raise SystemExit('Stale Soul weapon name mapping')
-    # Axe techniques are available alongside the two Saurian weapon families.
-    service = CORE / 'core/data_service.lua'
-    source = (PAYLOAD / service).read_text(encoding='utf8')
-    # Role IDs are the only cache keys. Job/branch indexing stays numeric.
-    start = source.index("            if type(s.internalKey)")
-    end = source.index("            local jid = tonumber(s.jobId)", start)
-    source = source[:start] + source[end:]
-    source = source.replace(" or self.souls_by_key[string.lower(key_or_name)]", "")
-    old = '    huntsman       = { 25, 26 },'
-    current = '    huntsman       = { 5, 25, 26 },'
-    if source.count(old) + source.count(current) != 1:
-        raise SystemExit('Review the paired Fangbound weapon families')
-    expected = source.replace(old, current).encode('utf8')
-    if not args.check:
-        (out / service).write_bytes(expected)
-    if (out / service).read_bytes() != expected:
-        raise SystemExit('Stale Fangbound weapon families')
-    # Keep the order of the compact barrier fields identical at both ends.
-    bridge = CORE / 'core/soulhud_bridge.lua'
-    source = role_hud((PAYLOAD / bridge).read_text(encoding='utf8'))
-    marker = 'local compactHud =\n{\n'
+    # Keep the compact barrier fields identical at both ends.
+    source = (PAYLOAD / CORE / 'core/soulhud_bridge.lua').read_text(encoding='utf8')
     fields = """    dreadnought = { 'tithe', 'tithe_rem', 'reap_rem', 'veil_hp', 'veil_rem', 'veil_max',
         'spite_hp', 'spite_rem', 'carapace_rem', 'carapace_pow', 'bastion_rem', 'bastion_pow', 'spikes_hp', 'spikes_max' },
 """
     provider = args.server / 'modules/custom/lua/soulspire_soul_hud.lua'
-    if marker not in source or fields not in provider.read_text(encoding='utf8'):
+    if fields not in source or fields not in provider.read_text(encoding='utf8'):
         raise SystemExit('Review the paired Dreadnought HUD fields')
-    if fields not in source:
-        source = source.replace(marker, marker + fields, 1)
-    if not args.check:
-        (out / bridge).write_bytes(source.encode('utf8'))
-    if (out / bridge).read_bytes() != source.encode('utf8'):
-        raise SystemExit('Stale Dreadnought HUD bridge')
     hashes = {}
     for file in hud:
         path = out / CORE / 'soulhud' / file.name
@@ -260,7 +135,7 @@ def main():
             path.write_bytes(file.read_bytes())
         if path.read_bytes() != file.read_bytes():
             raise SystemExit(f'Unexpected HUD file: {path}')
-    for file in [*stage_identity(out, args.check), 'core/weapon_names.lua', 'core/data_service.lua', 'core/soulhud_bridge.lua', 'core/soul_registry_generated.lua', 'soulhud/soulhud_roster_generated.lua', *('soulhud/' + f.name for f in hud), 'data/visibility.tsv', 'data/soul_actions.tsv',
+    for file in [*stage_identity(out, args.check), 'core/soul_registry_generated.lua', 'soulhud/soulhud_roster_generated.lua', *('soulhud/' + f.name for f in hud), 'data/visibility.tsv', 'data/soul_actions.tsv',
                  'data/soul_guides.lua', 'data/soul-identities.json', 'data/soul-weapon-config.json',
                  'data/soul-companions.json', 'cache/manifest.json', 'cache/abilities.json', 'cache/souls.json']:
         path = out / CORE / file

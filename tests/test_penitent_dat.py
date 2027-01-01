@@ -40,7 +40,7 @@ class PenitentDatTest(unittest.TestCase):
                 self.assertEqual(left[0x280:], right[0x280:])
                 self.assertFalse(any(right[end:0x280]))
                 text = right[desc:end].decode('ascii')
-                self.assertTrue(text.startswith('Spellfletcher - '))
+                self.assertTrue(text.startswith('RNG Support - '))
                 self.assertIn('scroll in Ranged', text)
                 self.assertNotRegex(text, r'Accuracy|Haste|Damage taken|damage limit')
                 for word in roles[item]:
@@ -53,13 +53,13 @@ class PenitentDatTest(unittest.TestCase):
             self.assertFalse(any(left[start:end]))
             self.assertLessEqual(right[desc:end].count(b'\n') + 1, 20)
             changes[item] = right[start:end].decode('ascii')
-            self.assertRegex(changes[item], r'^\n\[Penitent Lv\.\d+\]\nPower \d+  Delay \d+  Range 13y\n')
-            self.assertEqual(changes[item].count('[Penitent'), 1)
+            self.assertRegex(changes[item], r'^\n\[WHM DPS Lv\.\d+\]\nPower \d+  Delay \d+  Range 13y\n')
+            self.assertEqual(changes[item].count('[WHM DPS'), 1)
         # The signed staff-only payload remains valid until the paired release.
         if focus:
             self.assertEqual(set(focus), set(roles))
         self.assertEqual(len(changes), 129)
-        self.assertIn('[Penitent Lv.10]\nPower 14  Delay 390  Range 13y\nWith Heavy Artillery', changes[17594])
+        self.assertIn('[WHM DPS Lv.10]\nPower 14  Delay 390  Range 13y\nWith Heavy Artillery', changes[17594])
         self.assertIn('Empower damage +2%', changes[17594])
         self.assertIn('With Rapid Fire', changes[17130])
         self.assertIn('Store TP +3', changes[17130])
