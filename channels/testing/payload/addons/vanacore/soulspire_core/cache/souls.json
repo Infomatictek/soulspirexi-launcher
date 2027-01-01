@@ -1,11 +1,11 @@
 {
-  "contentHash": "bf5c3def242c",
-  "contentVersion": "2026.11.22-66-souls-approved+131a04fc.bf5c3def242c",
+  "contentHash": "4ba33ef50975",
+  "contentVersion": "2026.11.22-66-souls-approved+f95b646a.4ba33ef50975",
   "entitiesVersion": "2026.11.22-phase4-complete",
   "idLockStatus": "locked",
   "minCoreSchemaVersion": 1,
   "packageId": "souls",
-  "registryHash": "131a04fcd1cd94c7",
+  "registryHash": "f95b646acdad785c",
   "registryVersion": "2026.11.22-66-souls-approved",
   "schemaVersion": 1,
   "souls": [
@@ -101,6 +101,7 @@
       "abbreviation": "SPT",
       "abilityIds": [
         "war_tank_ability_914",
+        "war_tank_ability_915",
         "war_tank_ability_1014",
         "war_tank_ability_547",
         "war_tank_ability_1015",
@@ -118,7 +119,7 @@
       "highlights": [
         "Equip a polearm and a size-1 buckler. Both are required for your combat kit.",
         "Open with Javelin Throw. Use Provoke to regain the lead if an enemy turns on an ally.",
-        "Use Driving Thrust every five seconds to build enmity on your next hit. Save Grit for Brace."
+        "Spend Grit on Driving Thrust for one foe or Sweeping Spear for a group. Read Battle Instinct to plan Brace."
       ],
       "icon": "spartan",
       "iconPath": "crystalsocket/assets/spartan.png",

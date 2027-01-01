@@ -23,6 +23,12 @@ local core = arg[1]
 package.path = core .. '/soulhud/?.lua;' .. package.path
 local roster, tips = require('soulhud_roster'), require('soulhud_tips')
 local layout, cat = require('soulhud_layout'), require('status_catalog')
+local armed = layout.build('spartan', {grit=22, bi=3, brace_rem=5, bq=2})
+assert(armed.bar.max==5 and armed.bar.label=='Brace armed')
+assert(armed.sight[1].right=='Threatening' and armed.sight[2].text=='Sweeping Spear')
+local caught = layout.build('spartan', {bi=1, bp=1, bs=480, br=10, brace_rem=3})
+assert(caught.bar.label=='Brace' and caught.sight[2].right=='480 saved +10 Grit')
+assert(layout.build('spartan', {bc=1}).bar.idle=='Recast')
 local function help(key, part, kv)
     local lines = assert(tips.element(key, part, { kv=kv, lvl=75 }), key)
     local text = {}
@@ -188,6 +194,50 @@ assert(width==16)
         offset = struct.unpack_from("<I", row, 4)[0]
         return row[offset + 28:].split(b"\0", 1)[0].decode("ascii")
 
+    @unittest.skipUnless(shutil.which("luajit") or shutil.which("lua"), "Lua runtime required")
+    def test_perfect_brace_feedback(self):
+        runtime = shutil.which("luajit") or shutil.which("lua")
+        stable = ROOT / "addons/vanacore/soulspire_core"
+        subprocess.run([runtime, "-", str(CORE), str(stable)], check=True, text=True, input=r"""
+package.path=arg[1]..'/soulhud/?.lua;'..arg[1]..'/?.lua;'..arg[2]..'/?.lua;'..arg[2]..'/soulhud/?.lua;'..package.path
+package.loaded['core.foundations'] = {}
+package.loaded['ox_icons'] = {crystal=function() end}
+local sounds, strokes = 0,0
+vana={paths={addon='folder'},system={play_sound=function(path)
+    assert(path == 'folder\\spartan\\brace.wav')
+    sounds=sounds+1
+end}}
+local ui=setmetatable({
+ Begin=function() return true end, GetWindowPos=function() return {20,20} end,
+ GetWindowDrawList=function() return setmetatable({
+    AddLine=function(...) strokes=strokes+1 end,
+ },{__index=function() return function() end end}) end
+},{__index=function() return function() return false end end})
+local hud=require('soulhud_gauge')
+local ctx={cfg={x=20,y=20,scale=1,locked=true,layout='standard'},soulKey='spartan',kv={grit=40,bi=3,brace_rem=5},now=1}
+local function step(t, saved, demo)
+ ctx.kv.bs,ctx.kv.br,ctx.now,ctx.demo=saved,10,t,demo
+ local lines=strokes
+ hud.render(ui,ctx)
+ return strokes-lines
+end
+local base=step(1,0)
+assert(step(2,100)==base+6 and sounds==1)
+assert(step(2.5,150)==base+6 and sounds==1)
+assert(step(3,150)==base and sounds==1)
+ctx.kv.bn = 2
+assert(step(4,150)==base+6 and sounds==2)
+step(6,0)
+step(32,100)
+assert(sounds==3)
+step(36,0)
+step(62,100,true)
+assert(sounds==3)
+hud.reset()
+step(64,100,false)
+assert(sounds==4)
+""")
+
     def test_spartan_driving_thrust_native_menu(self):
         entry, = [a for a in json.loads((CACHE / "abilities.json").read_bytes())["entries"]
                   if a["id"] == "war_tank_ability_914"]
@@ -213,7 +263,14 @@ assert(width==16)
                     row[i] = ((byte >> shift) | (byte << (8 - shift))) & 255
             return row
 
+        entries = json.loads((CACHE / "abilities.json").read_bytes())["entries"]
+        for index, name, recast in [(915, "Sweeping Spear", "5s"), (1014, "Brace", "25s")]:
+            row, = [a for a in entries if a["id"] == f"war_tank_ability_{index}"]
+            self.assertEqual((row["unlockLevel"], row["recast"]), (10, recast))
+            self.assertEqual(self.dat_text(72, index), name)
+            self.assertEqual(self.dat_text(74, index), row["description"])
         thrust, hostile = command(914), command(913)
+        self.assertEqual(command(915)[8:12], thrust[8:12])
         self.assertEqual(thrust[2], 1)
         self.assertEqual(struct.unpack_from("<H", thrust, 8)[0], 7)
         self.assertEqual(thrust[10:12], hostile[10:12])

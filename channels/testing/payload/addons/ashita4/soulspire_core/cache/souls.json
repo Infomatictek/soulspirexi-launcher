@@ -1,10 +1,10 @@
 {
-  "contentVersion": "2026.11.22-66-souls-approved+131a04fc.bf5c3def242c",
+  "contentVersion": "2026.11.22-66-souls-approved+f95b646a.4ba33ef50975",
   "entitiesVersion": "2026.11.22-phase4-complete",
   "idLockStatus": "locked",
   "minCoreSchemaVersion": 1,
   "packageId": "souls",
-  "registryHash": "131a04fcd1cd94c7",
+  "registryHash": "f95b646acdad785c",
   "registryVersion": "2026.11.22-66-souls-approved",
   "schemaVersion": 1,
   "souls": [

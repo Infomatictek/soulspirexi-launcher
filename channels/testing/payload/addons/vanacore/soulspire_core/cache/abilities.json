@@ -1,6 +1,6 @@
 {
-  "contentHash": "bf5c3def242c",
-  "contentVersion": "2026.11.22-66-souls-approved+131a04fc.bf5c3def242c",
+  "contentHash": "4ba33ef50975",
+  "contentVersion": "2026.11.22-66-souls-approved+f95b646a.4ba33ef50975",
   "entitiesVersion": "2026.11.22-phase4-complete",
   "entries": [
     {
@@ -5650,7 +5650,7 @@
     },
     {
       "actionId": 914,
-      "description": "Your next polearm hit on your engaged foe generates extra enmity. Costs no TP or Grit.",
+      "description": "Spend 10 Grit. Your next polearm hit generates high enmity on your foe.",
       "id": "war_tank_ability_914",
       "jobKey": "WAR",
       "kind": "ability",
@@ -5660,13 +5660,24 @@
       "unlockLevel": 10
     },
     {
+      "actionId": 915,
+      "description": "Spend 20 Grit. Your next polearm hit generates enmity on your foe and nearby enemies fighting your party.",
+      "id": "war_tank_ability_915",
+      "jobKey": "WAR",
+      "kind": "ability",
+      "name": "Sweeping Spear",
+      "recast": "5s",
+      "soulId": "war_tank",
+      "unlockLevel": 10
+    },
+    {
       "actionId": 1014,
-      "description": "Spend Grit to brace against incoming attacks.",
+      "description": "Spend 20 Grit to reduce damage for 5s. The first damaging TP move or spell gets stronger protection and refunds up to 10 Grit.",
       "id": "war_tank_ability_1014",
       "jobKey": "WAR",
       "kind": "ability",
       "name": "Brace",
-      "recast": "15s",
+      "recast": "25s",
       "soulId": "war_tank",
       "unlockLevel": 10
     },
@@ -16887,7 +16898,7 @@
   "idLockStatus": "locked",
   "minCoreSchemaVersion": 1,
   "packageId": "abilities",
-  "registryHash": "131a04fcd1cd94c7",
+  "registryHash": "f95b646acdad785c",
   "registryVersion": "2026.11.22-66-souls-approved",
   "schemaVersion": 1
 }
