@@ -90,7 +90,7 @@ function M.incoming(e)
     local id = vana.game.self()
     local me = id and id ~= 0 and vana.game.entity_by_id(id)
     if not me or not me.name or me.name == '' then return end
-    local field = body:match('^[^.,!\r\n]*')
+    local field = body:match('^[^.,!\r\n\007]*')
     local name = field:match('^(.-) on ') or field
     local label
     if actor == me.name or actor == 'You' then

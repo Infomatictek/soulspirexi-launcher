@@ -29,10 +29,12 @@ class PeerActionNames(unittest.TestCase):
         self.lua.execute("""
             package.path = core .. '/?.lua;' .. base .. '/?.lua;' .. base .. '/crystalsocket/?.lua;' .. package.path
             package.loaded['windower.res.weapon_skills'] = {
-                [80]={en='Shield Break'}, [112]={en='Double Thrust'},
+                [80]={en='Shield Break'}, [112]={en='Double Thrust'}, [128]={en='Blade: Rin'},
             }
             package.loaded['windower.res.job_abilities'] = {
                 [36]={en='Focus'}, [201]={en='Quickstep'}, [66]={en='Jump'}, [67]={en='High Jump'},
+                [61]={en='Call Wyvern'}, [59]={en='Sharpshot'}, [76]={en='Trick Attack'},
+                [233]={en='Sublimation'}, [39]={en='Boost'},
             }
             addon = {path=core}
             now, enabled, handlers = 10, true, {}
@@ -141,10 +143,100 @@ class PeerActionNames(unittest.TestCase):
 
     def test_drachenward_form_comes_from_peer(self):
         self.packet(announcement(job=14, branch=2, key="skyborn"))
-        self.g.entities[22].models = self.lua.table_from([257])
+        self.g.entities[22].models = self.lua.table_from([0])
+        self.check_line('Rin uses Double Thrust.')
+        self.check_line('Rin uses High Jump.')
+        self.g.entities[22].models[1] = 257
         self.check_line('Rin uses Double Thrust.', 'Rin uses Sky Challenge.')
+        self.check_line('Rin uses High Jump.\nCrab takes 12 points of damage.',
+                        'Rin uses Skybreaker.\nCrab takes 12 points of damage.')
+        self.check_line('Rin uses Call Wyvern.')
         self.g.entities[22].models[1] = 2383
         self.check_line('Rin uses Double Thrust.', 'Rin uses Dominion Roar.')
         self.check_line('Rin uses Jump.', 'Rin uses Horrid Roar.')
+        self.check_line('Rin uses Call Wyvern.')
+        # 0183 sends a literal pre-swap announcement alongside the new look.
+        swap = struct.pack('<4xB3x15s', 6, b'Rin') + b'Rin uses High Jump.'
+        swap += bytes(-len(swap) % 4)
+        self.packet(swap, 0x017)
+        self.packet(announcement(job=14, branch=2, key="skyborn"))
         self.check_line('Rin uses High Jump.')
+        self.check_line('Rin uses High Jump.', 'Rin uses Rending Maw.')
         self.check_line('Rin uses Skycall.')
+        self.packet(swap, 0x017, injected=True)
+        self.check_line('Rin uses High Jump.', 'Rin uses Rending Maw.')
+        self.packet(swap, 0x017)
+        self.g.now += 3
+        self.check_line('Rin uses High Jump.', 'Rin uses Rending Maw.')
+
+    def test_party_level_checks_for_shared_actions(self):
+        self.lua.execute("""
+            member = {active=true, id=22}
+            vana.game.party = function() return {members={member}} end
+        """)
+        for job, branch, key, level, retail, label in (
+            (11, 1, "sniper", 50, "Sharpshot", "Deep Sight"),
+            (6, 2, "bandit", 40, "Trick Attack", "Play Dirty"),
+            (20, 3, "archivist", 50, "Sublimation", "Index Pages"),
+            (3, 3, "valkyrie", 30, "Boost", "Mass Absolution"),
+        ):
+            self.packet(announcement(job=job, branch=branch, key=key))
+            self.g.member.main_job = job
+            self.g.member.main_job_level = level - 1
+            self.check_line(f'Rin uses {retail}.')
+            self.g.member.main_job_level = level
+            self.check_line(f'Rin uses {retail}.', f'Rin uses {label}.')
+
+    def test_zone_coalescing_and_logout(self):
+        msg, custom = 'Rin uses Shield Break.', 'Rin uses Hew and Haul.'
+        self.g.now += 3
+        self.packet(bytes(8), 0x00A)
+        self.packet(announcement())
+        self.packet(bytes(8), 0x00A)
+        self.packet(bytes(8), 0x00B, injected=True)
+        self.packet(bytes(8), 0x00B, blocked=True)
+        self.check_line(msg, custom)
+        self.packet(bytes(8), 0x00B)
+        self.packet(announcement())
+        self.packet(bytes(8), 0x00A)
+        self.check_line(msg)
+        self.packet(announcement())
+        self.check_line(msg, custom)
+        self.g.emit('logout', self.lua.table())
+        self.check_line(msg)
+        self.packet(bytes(8), 0x00A)
+        self.packet(announcement())
+        self.check_line(msg, custom)
+        self.g.emit('unload', self.lua.table())
+        self.check_line(msg)
+
+    def test_cache_capacity_malformed_refresh_and_revocation(self):
+        for i in range(129):
+            self.g.now += 1 / 10
+            self.g.entities[i+200] = self.lua.table(id=i+200, name=f'Peer{i}', is_pc=True)
+            self.packet(announcement(i+200, f'Peer{i}'))
+        self.check_line('Peer0 uses Shield Break.')
+        raw = announcement(328, 'Peer128')
+        for invalid in (raw[:9]+bytes(1)+raw[10:], raw[:-1]+b'x', raw[:4]+b'XXXX'+raw[8:]):
+            self.packet(invalid)
+            self.check_line('Peer128 uses Shield Break.', 'Peer128 uses Hew and Haul.')
+        self.packet(announcement(328, 'Peer128', key='commander'))
+        self.check_line('Peer128 uses Shield Break.')
+
+    def test_legacy_key_line_break_and_viewer_coexistence(self):
+        self.lua.execute("""
+            local api = vana.soulspire
+            api.identity = function() return {known=true, job=1, branch=1} end
+            api.lookup_action = function(kind,id)
+                if kind==3 and id==80 then return {name='Bellwether'} end
+            end
+            api.decide_visibility = function() return 'show' end
+        """)
+        self.packet(announcement(job=13, branch=1, key='shinobi'))
+        self.check_line('Rin uses Blade: Rin\x07Crab takes damage.',
+                        'Rin uses Mirror Fang\x07Crab takes damage.')
+        self.packet(announcement())
+        self.check_line('Rin uses Shield Break.', 'Rin uses Hew and Haul.')
+        self.check_line('Viewer uses Shield Break.', 'Viewer uses Bellwether.')
+        macro = self.lua.table(message_modified='/ws "Bellwether" <t>')
+        self.assertEqual(self.g.emit('text_out', macro), '/ws "Shield Break" <t>')

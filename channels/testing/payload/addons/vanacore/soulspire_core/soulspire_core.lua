@@ -660,12 +660,8 @@ if type(vana) == 'table' and vana.events then
             return true
         end
         local now = native_clock()
-        if PeerActions then
-            if id == 0x00A or id == 0x00B then
-                PeerActions.reset()
-            elseif id == 0x1FC and not between_zones then
-                PeerActions.receive(e, now)
-            end
+        if PeerActions and not between_zones and (id == 0x1FC or id == 0x017) then
+            PeerActions.receive(e, now)
         end
         if id == 0x1FC and type(data) == 'string' and data:sub(5, 8) == 'SSAT' then
             if Torrent and not between_zones and not e.injected and not e.blocked then
@@ -738,6 +734,7 @@ if type(vana) == 'table' and vana.events then
             end
         end
         if id == 0x00A or id == 0x00B then
+            if e.injected or e.blocked then return end
             if Drachenward then Drachenward.update(actions, nil) end
             if Spartan then pcall(Spartan.reset) end
             if BowReady then pcall(BowReady.reset) end
@@ -764,6 +761,7 @@ if type(vana) == 'table' and vana.events then
                 between_zones, last_zone_in = false, now
                 caps_sync_due_at = now + 1.5
             end
+            if PeerActions then PeerActions.reset() end
             caps_sent_this_zone = false
             close_hub(id == 0x00A and 'zone_in' or 'zone_out')
             if id == 0x00A and character_mod and type(character_mod.sync) == 'function' then
@@ -1013,6 +1011,7 @@ if type(vana) == 'table' and vana.events then
     end)
 
     vana.events.on('logout', function()
+        if PeerActions then PeerActions.reset() end
         if camps then camps.trip = nil end
         if Spartan then pcall(Spartan.reset) end
         if BowReady then pcall(BowReady.reset) end
@@ -1025,6 +1024,7 @@ if type(vana) == 'table' and vana.events then
     end)
 
     vana.events.on('unload', function()
+        if PeerActions then PeerActions.reset() end
         if camps then camps.trip = nil end
         if Spartan then pcall(Spartan.reset) end
         if BowReady then pcall(BowReady.reset) end
